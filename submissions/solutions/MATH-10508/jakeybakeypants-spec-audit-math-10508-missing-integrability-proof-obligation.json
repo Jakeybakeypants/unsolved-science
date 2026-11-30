@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10508",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "The exact verification criterion leaves integrability implicit. The reproduction checks 1,372 scalar coefficient equalities for the octonionic almost-complex structure on S^6 and computes a Nijenhuis tensor value with squared norm 16.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "The catalog permits exact algebraic or numeric verification without specifying what the exact certificate must prove. A checker confined to global smoothness, tangency, and J squared equal to minus the identity would accept the octonionic cross-product construction on S^6. Exact polynomial coefficient comparison proves that it satisfies the square identity on every tangent space, while its Nijenhuis tensor at x = e1 on (e2, e4) equals 4e7. This demonstrates a false positive for that choice of acceptance test. The catalog lists the verifier as pending.",
+    "proposed_fix": "Specify the decision target as the existence of an integrable complex structure on the standard smooth six-sphere. Require an affirmative certificate to establish a compatible holomorphic atlas or a globally smooth tangent endomorphism J with J squared equal to minus the identity and identically vanishing Nijenhuis tensor. In the second case, apply the Newlander–Nirenberg theorem under its hypotheses. Require a negative certificate to rule out every such structure. Apply the same decision target to formal proofs and exact certificates."
+  }
+}
