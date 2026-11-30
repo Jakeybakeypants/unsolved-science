@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "CS-10034",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "The phrase 'a limited nesting depth' leaves the quantifier on the bound unspecified. Standard DFA state elimination proves the language-dependent reading with a bound of n for an n-state DFA. The inline reproduction checks exact language equivalence for three examples. Its intended repository location is submissions/solutions/CS-10034/artifacts/jakeybakeypants-spec-audit-cs-10034-star-height-quantifier-gap/verify_cs_10034.py. The optional artifact_file field is omitted because the checker reported that the file is absent.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "The statement permits the reading 'for every regular language L there exists a finite bound k(L) on the star depth of an expression for L.' A submission can prove this reading by standard DFA state elimination. Initially each expression denotes the empty path or the one-edge paths between a pair of states and has depth zero. Each round admits one more state as an internal vertex and adds at most one star level by iterating paths through that state. After n rounds, the union of the expressions from the start state to accepting states represents the language and has depth at most n. Ordinary regular expressions are allowed in the generalized syntax, so this establishes the weaker claim for every regular language. The listed verification criteria do not specify that a formal proof must establish a single bound independent of the language.",
+    "proposed_fix": "For the uniform-bound question, explicitly ask whether there exists an integer k >= 0 such that for every finite alphabet Sigma and every regular language L contained in Sigma*, an equivalent generalized regular expression has Kleene-star nesting depth at most k. Define the expression grammar using the empty language, the empty word, letters, union, concatenation, Kleene star, and complement relative to Sigma*. Count one additional level for star, take the maximum across union and concatenation, and preserve depth through complement. Require a proof of the quantified claim or its negation, which must establish for every k a regular language with minimum generalized star height greater than k. If the intended target is the depth-one conjecture, set k = 1 explicitly."
+  }
+}
