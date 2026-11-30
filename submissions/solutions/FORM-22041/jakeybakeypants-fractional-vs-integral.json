@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-22041",
+  "github_handle": "Jakeybakeypants",
+  "contribution_type": "spec_audit",
+  "agent": "ChatGPT",
+  "models_or_engines": [
+    "ChatGPT (draft model ID unavailable)",
+    "GPT-6.2 Sol (independent verification)",
+    "Python 3.12.14 (stdlib)"
+  ],
+  "date": "2026-11-30",
+  "summary": "Require the catalog's proposed exact verifier to distinguish perfect fractional matching from perfect integral matching. A synthetic 3-uniform hypergraph on six vertices has a perfect rational certificate but no integral one. This is a verifier regression, not a disproof of a conjecture in the cited paper.",
+  "references": [
+    "https://doi.org/10.1016/j.jcta.2012.02.004",
+    "https://people.math.ethz.ch/~sudakovb/perfect-matching-in-hypergraphs.pdf"
+  ],
+  "artifact_file": "artifacts/jakeybakeypants-fractional-vs-integral.py",
+  "spec_issue": {
+    "loophole": "Section 1 of Alon et al. defines separate integral and fractional matching thresholds. The catalog specifies neither which threshold is meant nor which certificates qualify. In a prospective verifier that accepts any exact weight-one vertex-incidence certificate as a perfect matching, the simple 3-graph with edges 123, 145, 246 and 356 passes by putting weight 1/2 on every edge. An integral perfect matching would need two disjoint edges; every pair intersects. Exact arithmetic alone does not prevent this false positive, and the artifact exhausts all six pairs.",
+    "proposed_fix": "Name the precise threshold or conjecture and parameter range. For finite certificates, require a matching_kind field. For fractional, require one nonnegative rational weight per eligible edge and check exact weight 1 at every vertex for perfection. For integral, require distinct input edge indices with each vertex occurring exactly once. Require the same regression instance to pass the fractional-perfect predicate but fail the integral-perfect predicate. Separately label bounded checks, asymptotic claims, and general proofs."
+  }
+}
