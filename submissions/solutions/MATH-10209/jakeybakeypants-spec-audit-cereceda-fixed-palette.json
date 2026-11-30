@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10209",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "date": "2026-11-30",
+  "agent": "ChatGPT",
+  "models_or_engines": [
+    "GPT-6.2",
+    "Python 3.12 (stdlib)"
+  ],
+  "summary": "The catalog statement omits the palette and move rule in Cereceda's quadratic recoloring conjecture. An exact C6 regression exhibits a frozen proper 3-coloring at d+1 and complete reachability at d+2. It also checks the exact shortest distance between two fixed endpoints with the required four-color palette.",
+  "references": [
+    "https://arxiv.org/abs/1903.05619",
+    "https://doi.org/10.1016/j.jctb.2022.01.006"
+  ],
+  "artifact_file": "artifacts/jakeybakeypants-audit-math-10209.py",
+  "spec_issue": {
+    "loophole": "An interpretation that uses d+1 colors, as in the ordinary degeneracy coloring bound, can label disconnected recoloring graphs as counterexamples. The proper periodic coloring 012012 of the 2-degenerate C6 has no legal 3-color move, although four colors connect it to every proper four-coloring. Allowing extra colors in a claimed d+2 certificate can instead accept a result for the wrong state graph.",
+    "proposed_fix": "For each fixed d>=0 and k>=d+2 require a constant C(d,k) such that for every n-vertex finite simple d-degenerate graph, any two proper colorings with labels in {0,...,k-1} are joined by at most C(d,k)*n^2 single-vertex recolorings. Every intermediate coloring is proper and uses only the fixed palette. Define degeneracy through vertex deletion order and preserve the hard k=d+2 case. For finite witnesses state d and k explicitly and check properness and exactly one changed vertex per step. A lower bound on a shortest path requires a reachability or mathematical certificate."
+  }
+}
