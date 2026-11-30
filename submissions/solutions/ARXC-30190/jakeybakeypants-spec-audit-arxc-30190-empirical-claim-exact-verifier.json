@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXC-30190",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "summary": "Spec audit of ARXC-30190 (R3GAN adapted to time series imputation): the catalog statement truncates mid-sentence ('We adapt R3GAN to 1D...'), asks an empirical question ('when does adversarial refinement help?') without fixing any dataset, missing-data protocol, metric or baseline, and attaches a tier1_formal / exact_numeric_verifier zero-approximation criterion that cannot be applied to a stochastic training outcome. A stdlib-only runnable toy script shows the 'helps' verdict flips with metric scope alone.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-arxc-30190-empirical-claim-exact-verifier/verify_arxc_30190.py",
+  "spec_issue": {
+    "loophole": "Three defects, checked only against the catalog entry (the arXiv paper itself was not consulted). (1) The statement truncates mid-sentence at 'We adapt R3GAN to 1D...', so the actual claim and the open problem are never stated. (2) The question 'do stable, modern GANs revive adversarial imputation / when does adversarial refinement help?' is empirical, yet the spec fixes no dataset, missingness mechanism or rate, metric, baseline set, number of seeds or significance rule. The attached script shows that for the same two imputers on the same data, 'refinement helps' is true in ~100% of seeds under missing-only MSE and false in ~100% of seeds under all-entries MSE, when the refiner overwrites observed values. A submitter can therefore choose the protocol that yields either verdict. (3) The verification block is tier1_formal with exact_numeric_verifier and 'zero approximation' criteria (formal proof or exact algebra). Neural-network training outcomes are stochastic and seed-dependent, so no exact numeric value exists, and the verifier at verifiers/pending/arxc-30190 gives no machine-checkable target. The criterion is either vacuous or unsatisfiable, and any verifier written for it would be arbitrary.",
+    "proposed_fix": "Restore the full statement and state one concrete, checkable problem, for example a proven or disproven inequality about the relativistic-regularized objective on 1D time series, or a pre-registered benchmark. For a benchmark, fix datasets, mask generation and rate, imputed-positions-only metric (observed entries copied through unchanged), baselines, seed count, and a statistical decision rule such as a paired test with a stated alpha. Reclassify verification from tier1_formal/exact_numeric to an empirical or statistical tier, or reduce the claim to a formal statement that a Lean/Coq or exact-arithmetic checker can verify."
+  },
+  "references": [
+    "http://arxiv.org/abs/2609.23102v1"
+  ]
+}
