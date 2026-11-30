@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10068",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "summary": "Spec audit of MATH-10068 (The 1/3-2/3 conjecture): identifies an unstated closed-interval boundary ([1/3, 2/3] vs (1/3, 2/3), falsified at n=3 by C_2 + C_1), an unspecified uniform probability measure over linear extensions, a raw wikitext artifact ('?{{citation'), and a verifier/quantifier mismatch pairing a universal open conjecture with exact_numeric_verifier.",
+  "date": "2026-04-16",
+  "spec_issue": {
+    "loophole": "MATH-10068 has four concrete specification defects. (1) Interval-boundary ambiguity: stating 'between 1/3 and 2/3' without specifying inclusive bounds [1/3, 2/3] flips the conjecture's truth value. On the 3-element poset C_2 disjoint union C_1 (and the infinite ordinal-sum family C_k + (C_2 U C_1) for all k >= 0), all ordered-pair probabilities lie in {0, 1/3, 2/3, 1}, giving 4 ordered pairs in [1/3, 2/3] but 0 pairs in the open interval (1/3, 2/3), making the strict interpretation trivially false at n=3. (2) Unspecified probability measure: saying 'in a random linear extension' omits the requirement that the distribution over the set L(P) of linear extensions be uniform. Under any non-uniform distribution concentrating >2/3 weight on a single linear extension (e.g., 3/4 or Dirac weight 1), even the 2-element antichain yields P(x < y) outside [1/3, 2/3] for every pair. (3) Scraping artifact: the statement terminates mid-template with '?{{citation' and the title truncates mid-sentence with '...'. (4) Verifier/quantifier mismatch: 'exact_numeric_verifier' can check finite counterexamples or bounded n, but cannot verify a universal statement over all finite non-total posets unless a formal proof assistant (Lean 4 / Coq) is required.",
+    "proposed_fix": "Rewrite the statement cleanly (removing '?{{citation' and truncation) as a formal universal mathematical claim: for every finite partially ordered set (P, <=) that is not totally ordered, there exist elements x, y in P such that under the uniform probability distribution on all linear extensions L(P), 1/3 <= P(x < y) <= 2/3 (inclusive closed interval [1/3, 2/3]). Update the verification specification so that a positive resolution requires a machine-checked formal proof (Lean 4 / Coq), while exact_numeric_verifier is restricted to falsification via a finite counterexample poset."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Combinatorics"
+  ]
+}
