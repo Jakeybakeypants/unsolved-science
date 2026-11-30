@@ -2992,20 +2992,23 @@ lemma lollipopCycle_eus {n g : ℕ} (hg : 3 ≤ g) (hgn : g ≤ n) :
       have hw1 : edgeWeight (lollipopCycle n (n - 1)) e1 = Real.sqrt 13 := by
         simp only [e1, edgeWeight_mk]
         have ha : (lollipopCycle n (n - 1)).degree ⟨n - 2, by omega⟩ = 3 := by
-          convert hdeg_hub using 2; ext; simp; omega
+          rw [show (⟨n - 2, by omega⟩ : Fin n) = ⟨(n - 1) - 1, by omega⟩ from Fin.ext (by dsimp; omega)]
+          exact hdeg_hub
         have hb : (lollipopCycle n (n - 1)).degree ⟨n - 1, by omega⟩ = 1 := hdeg_tip
         rw [ha, hb, eusWeight_3_1]
       have hw2 : edgeWeight (lollipopCycle n (n - 1)) e2 = Real.sqrt 19 := by
         simp only [e2, edgeWeight_mk]
         have ha : (lollipopCycle n (n - 1)).degree ⟨0, by omega⟩ = 2 := hdeg_pt _ (by simp; omega) (by simp; omega)
         have hb : (lollipopCycle n (n - 1)).degree ⟨n - 2, by omega⟩ = 3 := by
-          convert hdeg_hub using 2; ext; simp; omega
+          rw [show (⟨n - 2, by omega⟩ : Fin n) = ⟨(n - 1) - 1, by omega⟩ from Fin.ext (by dsimp; omega)]
+          exact hdeg_hub
         rw [ha, hb, eusWeight_2_3]
       have hw3 : edgeWeight (lollipopCycle n (n - 1)) e3 = Real.sqrt 19 := by
         simp only [e3, edgeWeight_mk]
         have ha : (lollipopCycle n (n - 1)).degree ⟨n - 3, by omega⟩ = 2 := hdeg_pt _ (by simp; omega) (by simp; omega)
         have hb : (lollipopCycle n (n - 1)).degree ⟨n - 2, by omega⟩ = 3 := by
-          convert hdeg_hub using 2; ext; simp; omega
+          rw [show (⟨n - 2, by omega⟩ : Fin n) = ⟨(n - 1) - 1, by omega⟩ from Fin.ext (by dsimp; omega)]
+          exact hdeg_hub
         rw [ha, hb, eusWeight_2_3]
       rw [hw1, hw2, hw3]; ring
     · have hg2 : g ≤ n - 2 := by omega
