@@ -1,0 +1,99 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-10081",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-opus-5-5"
+  ],
+  "summary": "Spec audit: PHYS-10081 defines no resolution and demands exact verification of an experimental tension; pins the 8 sigma (6.1-6.5 sigma combined), adds a 3D XY Wolff MC baseline (nu = 0.6724(39)) and measurable pass criteria (sigma_nu <= 1e-4).",
+  "date": "2026-11-30",
+  "agent": "Claude Code",
+  "payload": {
+    "problem_id": "PHYS-10081",
+    "title": "Superfluid transition in helium-4",
+    "result": "Spec audit with a reproducible baseline, not a resolution. The entry ('explain the discrepancy ... heat capacity critical exponent', verified by 'formal proof or exact numeric verification with zero approximation') does not say what counts as an explanation, and its verification criterion cannot apply to an experimental/numerical tension. We (1) pin the numbers behind the '8 sigma' statement and show it is |nu_MC - nu_EXP| / sigma_EXP = 7.9 (8.5 against the bootstrap), while the two-sample z using both errors is 6.5 (MC) and 6.1 (bootstrap); (2) supply a Wolff-cluster Monte Carlo of the 3D XY model (L = 8..48) that gives beta_c = 0.454191(24) and nu = 0.6724(39) (stat; ~0.01 systematic), which is consistent with experiment (z = 0.37) and with theory (z = 0.15-0.17) at the same time and so cannot discriminate; (3) propose measurable pass criteria.",
+    "method": "Read the brief (Statement, Verification Criteria, no verifier: verifiers/pending/phys-10081). Re-verified every reference value from the primary text: Lipa et al. alpha = -0.0127 +- 0.0003 (abstract of arXiv:cond-mat/0310163 = PRB 68, 174518, Crossref title/authors checked); nu_EXP = 0.6709(1) and Delta_s,EXP = 1.50946(22) as quoted in Chester et al. arXiv:1912.03324 (eq. 3, table 1); nu_MC = 0.67169(7) (Hasenbusch arXiv:1910.05916 abstract; Delta_s,MC = 1.51122(15) in 1912.03324 table 1); Delta_s,CB = 1.51136(22) (1912.03324 eq. 41) -> nu_CB = 1/(3 - Delta_s) = 0.67175(10); nu_MC+HT = 0.6717(1) (Campostrini et al. arXiv:cond-mat/0605083, eq. 6 of 1912.03324); beta_c,XY = 0.45416474(10)[7] (1910.05916, appendix B and table VIII), R_xi* = 0.5924, U4* = 1.2431, omega = 0.789(4) (1910.05916). tension_check.py converts alpha and Delta_s to nu (alpha = 2 - 3 nu; nu = 1/(3 - Delta_s)) and reports z for every pair. xy_wolff.py: numba Wolff single-cluster algorithm, H = -beta sum s_i.s_j, periodic L^3, L = 8, 12, 16, 24, 32, 48, 4 independent chains per L with fixed seeds (20261130 + 1000 L + c), beta_sim = 0.45417, 500 sweep-equivalents of thermalisation, ~1 sweep of clusters between measurements, 80000/60000/50000/30000/20000/10000 measurements per chain. Rerunning L = 8..24 with the same seeds reproduced the 16 time series bit for bit. analyze_fss.py: single-histogram reweighting in beta, delete-one-group jackknife (40 groups shared across L) for every derived number including crossings and fits; beta_c from (L, 2L) crossings of xi_2nd/L and U4 extrapolated with beta_cross = beta_c + a L^-(1/nu + omega); 1/nu from the L-dependence of d(xi/L)/dbeta and dU4/dbeta at beta_f(L) where xi/L = 0.5924, fitted with and without a fixed-omega correction for several L_min.",
+    "baseline_mc": {
+      "beta_c_xi_over_L_crossings": {
+        "Lmin8": "0.4541907(240), chi2/dof = 0.56/2",
+        "Lmin12": "0.4541985(280), chi2/dof = 0.38/1"
+      },
+      "beta_c_U4_crossings": "0.4541987(557) (pairs 8-16, 12-24, 16-32; 24-48 has no resolvable crossing at this statistics)",
+      "beta_c_literature": "0.45416474(10)[7] (Hasenbusch arXiv:1910.05916)",
+      "beta_c_deviation": "+2.6e-5 = 1.1 sigma (xi/L, Lmin 8); +3.4e-5 = 1.2 sigma (Lmin 12)",
+      "nu_headline": "0.6724(39) from d(xi/L)/dbeta at xi/L = 0.5924, L >= 12, pure power law, chi2/dof = 0.36/3",
+      "nu_variants_xi_over_L": {
+        "Lmin8": "0.6753(23), chi2/dof 1.45/4",
+        "Lmin16": "0.6706(49)",
+        "Lmin24": "0.6684(89)",
+        "Lmin8_omega_fixed_correction": "0.6622(112)",
+        "Lmin12_omega_fixed_correction": "0.6601(197)"
+      },
+      "nu_variants_U4_slope": {
+        "Lmin8": "0.6578(48)",
+        "Lmin12": "0.6530(67)",
+        "Lmin16": "0.6469(86)",
+        "Lmin16_omega_fixed_correction": "0.679(80)"
+      },
+      "nu_systematic_note": "The variants spread over about 0.66-0.675 for xi/L and 0.647-0.68 for the U4 slope, which has the larger corrections to scaling in the standard (non-improved) XY model. A fair summary is nu = 0.672 +- 0.004 (stat) +- ~0.01 (syst).",
+      "eta_from_chi": "0.0335(15) (L >= 12, no correction) vs 0.03810(8) literature: corrections to scaling visible at these L",
+      "compute": "77 min wall (4608.6 s) on 4 worker processes in a container shared with ~40 other busy processes (each worker got 5-10% of a core); per-job wall times are in run_meta.json. On 4 free cores the full default plan of xy_wolff.py is estimated at about an hour."
+    },
+    "key_numbers": {
+      "nu_EXP_vs_nu_MC_delta": 0.00079,
+      "nu_EXP_vs_nu_MC_z_in_sigma_exp_units": 7.9,
+      "nu_EXP_vs_nu_MC_z_combined": 6.47,
+      "nu_EXP_vs_nu_CB_z_in_sigma_exp_units": 8.54,
+      "nu_EXP_vs_nu_CB_z_combined": 6.06,
+      "alpha_EXP": -0.0127,
+      "alpha_from_nu_MC": -0.01507,
+      "alpha_from_nu_CB": -0.01526,
+      "nu_CB_derived": "0.67175(10)",
+      "this_work_beta_c": "0.454191(24)",
+      "this_work_nu": "0.6724(39) stat, ~0.01 syst",
+      "this_work_z_vs_EXP_combined": 0.37,
+      "this_work_z_vs_MC_combined": 0.17,
+      "this_work_delta_vs_EXP_in_sigma_exp_units": 14.5,
+      "sigma_nu_needed_to_discriminate": "<= 1e-4 (|nu_MC - nu_EXP| = 7.9e-4; 3 sigma combined with an equal-error partner needs sigma <= 1.9e-4, 5 sigma needs <= 1.1e-4)",
+      "benchmark_pass": "NOT MET by this or any small-lattice simulation: sigma_nu = 3.9e-3 is about 40 times too large"
+    },
+    "loophole": "PHYS-10081 says only 'Explain the discrepancy between the experimental and theoretical determinations of the heat capacity critical exponent' (the exponent symbol is missing from the statement) and requires a 'formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. That criterion cannot be met by any experiment, simulation or bootstrap bound, and nothing says what an 'explanation' is: a new measurement, a new theory value, an identified systematic in the Lipa analysis, or a physical mechanism. It also fixes no metric for 'discrepancy'. Consequences: (a) a small-lattice MC like ours, nu = 0.6724(39), 'agrees with everything' (z = 0.37 vs experiment and 0.17 vs theory) and could be presented as dissolving the tension; (b) quoting a gap in units of sigma_EXP alone (the convention behind '8 sigma') rewards an imprecise theory number: our MC sits '14.5 sigma' from experiment by that measure while being statistically consistent with it; (c) a story (impurities, finite size, gravity, corrections-to-scaling ansatz) without a quantitative refit could claim to 'explain' it.",
+    "loophole_free_spec": {
+      "id": "PHYS-10081-B1",
+      "metric": "Two-sample z = |nu_a - nu_b| / sqrt(sigma_a^2 + sigma_b^2) on nu, with alpha and Delta_s converted by alpha = 2 - 3 nu and nu = 1/(3 - Delta_s); pinned inputs as in tension_check.py (current: z = 6.5 EXP vs MC, 6.1 EXP vs CB).",
+      "track_A_reanalysis": "A reanalysis of the Lipa et al. specific-heat data (published table or the released data) with a fully stated fit function (leading singularity, Wegner corrections with Delta = omega nu, background terms, fitted t range, treatment of Tc and of the 2003 corrections), that (i) reproduces the published alpha = -0.0127(3) when the published ansatz is used and (ii) with the changed ansatz gives alpha whose nu = (2 - alpha)/3 lies within 1 combined sigma of nu_CB = 0.67175(10) and has sigma_nu <= 2e-4, with the change justified independently of the target value (e.g. corrections-to-scaling exponent fixed to the bootstrap/MC omega, not fitted to hit nu).",
+      "track_B_new_measurement": "A new experimental determination (alpha, nu from the correlation length, or the superfluid density exponent zeta = nu) with sigma_nu <= 1e-4 and a stated error budget; resolution if it agrees with nu_CB within 2 combined sigma and disagrees with 0.6709 by >= 3 combined sigma, or the reverse (a confirmation of the experiment that then requires Track C).",
+      "track_C_theory": "A theory result showing nu_theory differs from 0.67175(10): any claim must carry sigma_nu <= 1e-4, and must also reproduce known O(2) data (beta_c = 0.45416474(10) of the XY model to < 2 sigma, U4*, xi/L* fixed-point values) so that the change is not an artefact.",
+      "baseline": "xy_wolff.py + analyze_fss.py (nu = 0.6724(39), beta_c = 0.454191(24)) and tension_check.py are the reference harness: a submission's numbers are fed to tension_check.py and must pass its selftest.",
+      "explicit_non_passes": [
+        "Any simulation or calculation with sigma_nu > 2e-4 (it cannot discriminate 0.6709 from 0.6717)",
+        "Quoting the gap in units of one side's sigma only",
+        "Qualitative mechanisms (gravity, impurities, finite size, crossover) without a quantitative refit of the data",
+        "Refits whose new ansatz parameters are tuned to land on the theory value"
+      ]
+    },
+    "how_to_reproduce": "pip install numpy numba; cd submissions/solutions/PHYS-10081/artifacts/jakeybakeypants-xy-fss-tension-audit; python3 tension_check.py --selftest (seconds); python3 xy_wolff.py --out OUT --sizes 8 12 16 24 32 48 --scale 0.2 (fixed seeds; writes the time series, ~3 CPU-hours); python3 analyze_fss.py OUT --json fss_results.json; python3 tension_check.py --add 'this work MC' nu 0.67235 0.00388 --json tension_report.json.",
+    "limitations": "The MC is a baseline: precision is about 40x short of what discriminates the experiment from theory, the standard XY model has sizeable corrections to scaling at L <= 48 (visible in the U4-slope and eta estimates), and the fixed-omega fits use omega from the literature. The raw time series (about 20 MB) are not committed; they are regenerated bit for bit from the fixed seeds. We did not obtain or reanalyse the Lipa et al. data; nu_EXP = 0.6709(1) is the value as quoted in arXiv:1912.03324, consistent with the verified alpha = -0.0127(3). Nothing here explains the discrepancy.",
+    "references": [
+      "https://doi.org/10.1103/PhysRevB.68.174518",
+      "https://arxiv.org/abs/cond-mat/0310163",
+      "https://arxiv.org/abs/1910.05916",
+      "https://arxiv.org/abs/1912.03324",
+      "https://arxiv.org/abs/cond-mat/0605083"
+    ]
+  },
+  "artifact_file": "artifacts/jakeybakeypants-xy-fss-tension-audit/fss_results.json",
+  "proof_file": "artifacts/jakeybakeypants-xy-fss-tension-audit/tension_check.py",
+  "spec_issue": {
+    "loophole": "PHYS-10081 says only 'Explain the discrepancy between the experimental and theoretical determinations of the heat capacity critical exponent' (the exponent symbol is missing from the statement) and requires a 'formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. That criterion cannot be met by any experiment, simulation or bootstrap bound, and nothing says what an 'explanation' is: a new measurement, a new theory value, an identified systematic in the Lipa analysis, or a physical mechanism. It also fixes no metric for 'discrepancy'. Consequences: (a) a small-lattice MC like ours, nu = 0.6724(39), 'agrees with everything' (z = 0.37 vs experiment and 0.17 vs theory) and could be presented as dissolving the tension; (b) quoting a gap in units of sigma_EXP alone (the convention behind '8 sigma') rewards an imprecise theory number: our MC sits '14.5 sigma' from experiment by that measure while being statistically consistent with it; (c) a story (impurities, finite size, gravity, corrections-to-scaling ansatz) without a quantitative refit could claim to 'explain' it.",
+    "proposed_fix": "Formalize as PHYS-10081-B1: metric = two-sample z on nu (alpha and Delta_s converted by alpha = 2 - 3 nu, nu = 1/(3 - Delta_s)), pinned inputs in tension_check.py (now 6.5 sigma EXP vs MC, 6.1 sigma EXP vs bootstrap). A resolution is one of: (A) a reanalysis of the Lipa et al. data with a fully stated corrections-to-scaling ansatz, omega fixed independently, that reproduces alpha = -0.0127(3) with the published ansatz and gives nu within 1 combined sigma of 0.67175(10) with sigma_nu <= 2e-4; (B) a new measurement with sigma_nu <= 1e-4 that agrees with one side within 2 sigma and excludes the other at >= 3 sigma; (C) a theory value differing from 0.67175(10) with sigma_nu <= 1e-4 that still reproduces known XY data (beta_c = 0.45416474(10), U4*, xi/L*). Non-passes: any result with sigma_nu > 2e-4 (e.g. our L <= 48 MC, nu = 0.6724(39)), gaps quoted in one side's sigma, qualitative mechanisms without a refit, ansatz tuned to the target. Replace the exact-verification criterion, which no experiment or simulation can meet."
+  },
+  "references": [
+    "https://doi.org/10.1103/PhysRevB.68.174518",
+    "https://arxiv.org/abs/cond-mat/0310163",
+    "https://arxiv.org/abs/1910.05916",
+    "https://arxiv.org/abs/1912.03324",
+    "https://arxiv.org/abs/cond-mat/0605083"
+  ]
+}
