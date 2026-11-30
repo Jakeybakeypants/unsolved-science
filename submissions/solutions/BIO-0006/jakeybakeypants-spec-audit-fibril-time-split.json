@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-0006",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "numpy/scipy (Kabsch RMSD, ODE kinetics)"
+  ],
+  "summary": "BIO-0006 is satisfiable by lookup as written: 'benchmarked against Amyloid Atlas cryo-EM structures' names no held-out set, no time split, no metric or threshold, and no kinetic target. The attached script queries the RCSB PDB live (2026-11-30): 232 tau, 236 alpha-synuclein and 79 Abeta EM fibril entries, 85-95% released after the 2021-09-30 AlphaFold 3 training cutoff. Returning the nearest pre-cutoff deposit as the 'prediction' lands within 2.0 A single-chain C-alpha RMSD for 53% of later tau and 54% of later alpha-synuclein entries (median 1.19 and 1.80 A), and a synthetic kinetics test shows one aggregation curve is fit to noise level by a mechanistically wrong model. Proposes a time-split, per-polymorph, concentration-series benchmark.",
+  "date": "2026-11-30",
+  "agent": "Claude Code",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-fibril-time-split/bio0006_results.json",
+  "proof_file": "artifacts/jakeybakeypants-spec-audit-fibril-time-split/bio0006_spec_audit.py",
+  "spec_issue": {
+    "loophole": "(1) No held-out set or time split: cryo-EM fibril structures of the three named proteins are all public (RCSB, keyword FIBRIL: tau 232, alpha-synuclein 236, Abeta/APP 79 entries; 198, 207 and 75 of them released after 2021-09-30), so a retrieval 'predictor' that returns the nearest older deposit scores well. In the attached run it is within 2.0 A single-chain C-alpha RMSD of 53.3% of post-cutoff tau and 53.6% of post-cutoff alpha-synuclein targets (median nearest 1.185 and 1.799 A); only Abeta, with 4 pre-cutoff entries, defeats it (8.1%). (2) 'Which polymorph' is ambiguous: deposited helical twists form 22 (tau), 24 (alpha-synuclein) and 18 (Abeta) distinct clusters at 0.25 deg per layer, and a single post-cutoff tau target has up to 14 pre-cutoff entries within 2 A, so 'matches an Atlas structure' passes by best-of-N without saying which polymorph forms under which condition (patient tissue, seed, cofactor, buffer). Single-chain RMSD also cannot see protofilament number or interface. (3) 'Aggregation-rate prediction' has no observable, conditions or error bound: in the attached synthetic test a two-step Finke-Watzky model fits one sigmoid from a secondary-nucleation model to the noise level (RMS 0.0113 vs noise 0.010) but mispredicts half-times across a 1.25-20 uM series by up to 0.32 log10 units and gives scaling exponent -0.82 instead of -1.36. (4) 'Misfolding cascade' and 'polymorph-selective blocker' have no metric at all.",
+    "proposed_fix": "Replace the criterion with a prospective, time-split benchmark. (a) Targets: EM fibril entries of tau (P10636), alpha-synuclein (P37840) and Abeta (P05067) released after a stated cutoff later than the training-data cutoff of every model used (2021-09-30 at the earliest; for current models, a frozen list released after submission), selected by the attached RCSB query and frozen with IDs and retrieval date. (b) Input is only sequence plus declared condition (tissue/disease of origin or seed, construct, buffer, cofactors, mutations); outputs are a ranked polymorph call plus a full multi-chain model. Scoring per target: protofilament count and helical twist per layer (within 0.25 deg) and rise, plus core C-alpha RMSD <= 2.0 A on the ordered residues of a 3-layer stack, taken on the top-ranked model only (no best-of-N). (c) Baseline to beat: the nearest-earlier-deposit lookup in the attached script (53-54% at 2 A for tau and alpha-synuclein); a claim must beat it on the same targets with a stated margin and confidence interval. (d) Kinetics: predict half-times and the scaling exponent gamma for a held-out concentration series of at least 5 monomer concentrations (with and without seeds), within 0.15 log10 units per half-time and 0.15 in gamma, scored with AmyloFit-style global fits rather than a single curve. (e) A blocker claim needs a predicted polymorph-specific effect on a named kinetic step, confirmed on held-out kinetic data and ideally by cryo-EM of the product."
+  },
+  "references": [
+    "https://people.mbi.ucla.edu/sawaya/amyloidatlas/",
+    "https://doi.org/10.1016/j.cell.2021.08.013",
+    "https://doi.org/10.1038/s41586-021-03911-7",
+    "https://doi.org/10.1073/pnas.1218402110",
+    "https://doi.org/10.1038/nprot.2016.010",
+    "https://doi.org/10.1038/s41586-024-07487-w",
+    "https://search.rcsb.org/"
+  ]
+}
