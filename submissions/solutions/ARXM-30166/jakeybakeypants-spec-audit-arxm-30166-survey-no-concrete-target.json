@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30166",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "summary": "Spec audit of ARXM-30166 (arXiv:2506.13103v4, 'Descriptions of Cantor Sets: A Set-Theoretic Survey and Open Problems'): the statement truncates mid-sentence ('four hierarchically ordered representations-general, nested,...'). The entry wraps a survey without formulating any concrete problem. It is filed under Optimization & Operations Research although it is descriptive set theory. Its exact_numeric_verifier cannot express the survey's claims, which is shown by a repro script (submissions/solutions/ARXM-30166/artifacts/jakeybakeypants-spec-audit-arxm-30166-survey-no-concrete-target/verify_arxm_30166.py).",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-arxm-30166-survey-no-concrete-target/verify_arxm_30166.py",
+  "spec_issue": {
+    "loophole": "Four defects. (1) The catalog statement is truncated mid-list at 'four hierarchically ordered representations-general, nested,...', so the representations the survey is about are never named. (2) The entry wraps a survey and states no single concrete, checkable open problem, so no acceptance criterion exists. (3) The subfield is 'Optimization & Operations Research', but the content is descriptive set theory / Borel hierarchy (Mathematics: Set Theory / Topology). (4) The verification block assigns tier1_formal with adapter exact_numeric_verifier, 'zero approximation' and 'contributor_local' compute, but claims about Cantor sets (perfect, nowhere dense, Borel class, representation hierarchy) concern infinite objects and cannot be tested by exact numeric checks. The repro shows a finite exact-rational check at stage N=6 (2^6 interval endpoints, total length (2/3)^6 = 64/729) is identical for the true ternary Cantor set and for the plain union of those level-6 intervals. The union has interior and positive measure and is not a Cantor set. The witness midpoint of the first level-6 interval lies in the union but not in C. A submitter can therefore pass an exact numeric verifier with a trivially true finite identity, or an incorrect object, with no defined target to reject it.",
+    "proposed_fix": "Replace the truncated survey abstract with one or more specific problems from arXiv:2506.13103v4 (for example, a precise statement about the Borel class of a named family of Cantor-set representations), each with an explicit formal statement. Change the verifier to Lean 4/Coq checking of that statement rather than exact_numeric_verifier. Reclassify the subfield to Mathematics / Set Theory & Topology (or Mathematical Logic). If a numeric adapter is kept, require a machine-checkable certificate of the infinite property, such as a proof of the nowhere-dense and perfect conditions or an explicit homeomorphism to 2^omega, instead of finite-stage data."
+  },
+  "references": [
+    "http://arxiv.org/abs/2506.13103v4"
+  ]
+}
