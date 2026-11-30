@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20050",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "Gemini Flash",
+    "Python 3.12 (stdlib)"
+  ],
+  "agent": "Antigravity",
+  "date": "2026-11-30",
+  "summary": "Spec audit: FORM-20050 wraps Ellul, Krawetz, Shallit & Wang's 2004 survey on regular-expression descriptional complexity ('Regular Expressions: New Results and Open Problems', JALC, doi:10.25596/jalc-2004-233; 102 OpenAlex cites, Crossref 404) in an ungrounded tier1_formal exact_numeric_verifier stub (verifiers/pending/form-20050) specifying no operator set, alphabet size, or target bound. Live Python 3.12 audits expose three loopholes: (1) state elimination over n=3..6 states stays linear [3,4,5,6] on simple cycles yet explodes as 4^{n-1} [16,64,256,1024] on dense K_n DFAs; (2) intersecting coprime (a^3)*, (a^5)*, (a^7)* jumps shortest non-empty word length 3->15->105; (3) backtracking `re` on ^(a+)+b$ against a^n+'c' (n=16,19,22) blows up [3.03, 23.433, 134.559] ms vs 0.0118 ms for Thompson NFA (11,403x slower at n=22). Formalizes FORM-20050-B1.",
+  "artifact_file": "artifacts/jakeybakeypants-audit-form-20050.py",
+  "references": [
+    "https://doi.org/10.25596/jalc-2004-233",
+    "https://openalex.org/W1539025858"
+  ],
+  "spec_issue": {
+    "loophole": "FORM-20050 cites Ellul, Krawetz, Shallit & Wang (2004, 'Regular Expressions: New Results and Open Problems', J. Autom. Lang. Comb., doi:10.25596/jalc-2004-233; 102 OpenAlex citations, non-Crossref DOI returning 404)—a multi-problem descriptional-complexity survey covering DFA-to-regex alphabetic width, star height, shortest unaccepted strings, and intersection/complement blow-up—under tier1_formal / exact_numeric_verifier (verifiers/pending/form-20050) without specifying an alphabet, operator basis, or target bound. Three loopholes break ungrounded checks: (1) Sparse/cyclic DFA substitution: across n in {3,4,5,6}, state-elimination alphabetic width is linear [3,4,5,6] on simple cycles but explodes as 4^{n-1} [16,64,256,1024] on dense Ehrenfeucht-Zeiger K_n DFAs. (2) Coprime intersection & shortest-word blow-up: intersecting (a^3)*, (a^5)*, and (a^7)* forces multiplicative minimal DFA states and shortest non-empty word length 3 -> 15 -> 105. (3) PCRE/backtracking engine confusion: testing ^(a+)+b$ on a^n+'c' (n=16,19,22) causes Python `re` to take [3.03, 23.433, 134.559] ms (11,403x slower than linear Thompson NFA's 0.0118 ms at n=22).",
+    "proposed_fix": "Decompose FORM-20050 by open descriptional-complexity question and formalize benchmark FORM-20050-B1: (1) Pin classical regular-expression operators ({empty, eps, a, +, ., *}, explicitly forbidding non-regular backreferences) and fixed vs growing alphabet |Sigma|; (2) Isolate exact target bounds—e.g., shortest unaccepted word length for length-n regexes over |Sigma|=2, or exact alphabetic-width bounds on dense K_n / binary Ehrenfeucht-Zeiger DFAs; (3) Enforce linear-time Thompson-NFA / DFA equivalence checking alongside Lean 4 / algebraic lower-bound certificates so backtracking ReDoS artifacts cannot contaminate timing benchmarks."
+  }
+}
