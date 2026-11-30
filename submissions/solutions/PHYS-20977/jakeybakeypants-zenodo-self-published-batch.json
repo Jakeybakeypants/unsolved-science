@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-opus-5-5"
+  ],
+  "agent": "Claude Code",
+  "date": "2026-11-30",
+  "problem_id": "PHYS-20977",
+  "summary": "Batch spec audit (representative entry PHYS-20977, 'PFUS V14.0 Ultimate Framework: Unified Solutions to the Eight Major Unsolved Problems in Physics'): 362 catalog entries (147 physical, 215 formal sciences) are sourced from self-deposited Zenodo records, every one with the auto-statement 'Peer-reviewed open frontier'; 99 of them are titled or abstracted as resolutions or derivations of open problems. Full list with DataCite metadata attached; fix: exclude self-published 'resolution' records from the open catalog and flag the rest for review.",
+  "artifact_file": "artifacts/jakeybakeypants-zenodo-self-published-list/zenodo_entries.json",
+  "proof_file": "artifacts/jakeybakeypants-zenodo-self-published-list/list_zenodo_entries.py",
+  "payload": {
+    "full_list_page": "https://claude.ai/artifact/Dzr45P2E2AXgvxYkXt6X31 (private viewer of zenodo_entries.json; the attached JSON is the record)",
+    "scope": "physical-sciences.json and formal-sciences.json as served on 2026-11-30 (other domains not scanned). Selection: any sources[].url containing 10.5281/zenodo or zenodo.org.",
+    "how_to_reproduce": "cd artifacts/jakeybakeypants-zenodo-self-published-list && python3 list_zenodo_entries.py physical-sciences.json formal-sciences.json (catalog exports passed as paths; fetches https://api.datacite.org/dois/<doi> for each record, cached; about 3 min uncached). Writes zenodo_entries.json.",
+    "key_numbers": {
+      "n_entries": 362,
+      "by_catalog": {
+        "physical-sciences.json": 147,
+        "formal-sciences.json": 215
+      },
+      "by_claim_class": {
+        "open_problems_or_survey_title_no_resolution_keyword": 249,
+        "resolution_or_derivation_claim": 99,
+        "other": 14
+      },
+      "by_catalog_and_claim_class": {
+        "formal-sciences.json|open_problems_or_survey_title_no_resolution_keyword": 149,
+        "formal-sciences.json|other": 11,
+        "formal-sciences.json|resolution_or_derivation_claim": 55,
+        "physical-sciences.json|open_problems_or_survey_title_no_resolution_keyword": 100,
+        "physical-sciences.json|other": 3,
+        "physical-sciences.json|resolution_or_derivation_claim": 44
+      },
+      "datacite_publisher": {
+        "Zenodo": 357,
+        "Blankline": 1,
+        "EulerSolve": 1,
+        "Grzegorz Szczerba": 1,
+        "Modulith Research CIC": 1,
+        "Thiago Braga Nobre": 1
+      },
+      "datacite_resource_type_general": {
+        "Text": 78,
+        "Preprint": 261,
+        "JournalArticle": 23
+      },
+      "datacite_citation_count_zero": 334,
+      "catalog_statement_says_peer_reviewed": 362,
+      "catalog_source_type": {
+        "openalex_literature": 362
+      },
+      "verification_tier": {
+        "tier1_formal": 347,
+        "tier2_simulation": 12,
+        "tier3_hybrid_lab": 3
+      },
+      "registered_in_2026": 333,
+      "largest_single_first_author_count": 79
+    },
+    "checked_examples": {
+      "PHYS_21377": "paper's mass-deficit formula: E_rad/M = 0.0541 vs NR 0.0484 (equal mass), 1.89x the exact test-particle value",
+      "PHYS_20313": "M = 8 Lambda uses a full-QCD Lambda in a pure-gauge formula; lattice m(0++)/Lambda^(0) = 6.99(59); (N^2-1) scaling 9x lattice at N = 8",
+      "PHYS_20300": "2 of 26 printed formulas reproduce their printed values from the paper's own inputs"
+    },
+    "claim_class_note": "claim_class is a keyword heuristic on each record's own DataCite title and abstract: resolution_or_derivation_claim (resolve/solve/proof/derivation/closing/answer...), open_problems_or_survey_title_no_resolution_keyword (titles naming open problems, challenges, surveys), other. Spot checks show both kinds of error (e.g. a series whose title says 'The End of Open Problems' counts as a resolution; some framework papers titled '... and Open Questions' fall in the second class), so each entry needs a human look; the list is complete, the classes are triage only.",
+    "fairness_note": "Zenodo is a legitimate open repository and some listed records are ordinary reports, surveys or datasets (e.g. engineering 'grand challenges' notes); the problem is not where a work is posted but that the ingestion labels every record 'Peer-reviewed' and turns its title, often the author's own claimed result or a problem numbered inside the author's own series, into an open problem."
+  },
+  "spec_issue": {
+    "loophole": "The OpenAlex ingestion treats any record carrying a DOI as peer-reviewed literature. All 362 Zenodo-sourced entries get the same template statement 'Peer-reviewed open frontier (YEAR, N citations) ... Ready for anti-loophole formalization, benchmarking, or verifiable breakthroughs.', although DataCite shows 357 published by Zenodo itself (the other 5 under the depositor's own name or organisation), resource types Preprint (261), Text (78) or self-declared JournalArticle (23, none with a journal container but one community series), 334 with zero citations, and 333 registered in 2026. For 99 entries the record's title or abstract announces a resolution, derivation or proof (e.g. PHYS-20977 'Unified Solutions to the Eight Major Unsolved Problems', PHYS-20300 'Solutions to All Open Problems', PHYS-20313 'Resolution of Open Problem O1'), so the catalog lists the author's own unrefereed answer as the problem, with no measurable criterion: 347 of the 362 are placed in tier1_formal / exact_numeric_verifier, which none of these papers can meet or fail. Many 'open problems' are numbered items inside one author's own series (Open Problem O1, XXXIX, XLVI.1), and one author alone accounts for 79 entries. The three checked claims (PHYS-21377, PHYS-20313, PHYS-20300) each fail a numeric test against established results.",
+    "proposed_fix": "(1) In the ingestion, do not mark DataCite records from repository publishers (prefix 10.5281 Zenodo, and similar self-deposit services) as 'Peer-reviewed'; use the DataCite resourceTypeGeneral and an external publication link (IsPublishedIn / a journal DOI) to decide. (2) Exclude from the open catalog every self-published record whose title or abstract claims a resolution, derivation or proof (claim_class = resolution_or_derivation_claim, 99 entries in the attached list), or move them to a separate 'claims needing review' list that is not counted as open problems. (3) Flag the remaining 263 for human review: keep a record only if it states a community problem that exists independently of the record, then restate it with a measurable criterion and baseline, as done for PHYS-21377, PHYS-20313 and PHYS-20300. (4) Cap entries per author series and drop problems defined only inside the author's own series. The attached zenodo_entries.json lists all 362 entries with id, title, DOI and DataCite metadata."
+  },
+  "references": [
+    "https://api.datacite.org/dois/10.5281/zenodo.19908174",
+    "https://doi.org/10.5281/zenodo.19908174"
+  ]
+}

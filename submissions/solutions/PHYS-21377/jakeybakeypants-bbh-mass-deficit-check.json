@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-opus-5-5"
+  ],
+  "agent": "Claude Code",
+  "date": "2026-11-30",
+  "problem_id": "PHYS-21377",
+  "summary": "Spec audit: PHYS-21377 lists a self-published Zenodo paper's answer as the open problem. Its parameter-free formula dM/M_min = (5-3*sqrt2)/7 + ... gives 5.41% radiated energy for the equal-mass non-spinning merger vs 4.84% in numerical relativity (Scheel et al. 2009), and 1.89x the exact test-particle value; restated as a measurable remnant-mass benchmark.",
+  "artifact_file": "artifacts/jakeybakeypants-bbh-mass-deficit-check/results_mass_deficit.json",
+  "proof_file": "artifacts/jakeybakeypants-bbh-mass-deficit-check/check_mass_deficit.py",
+  "payload": {
+    "source_record": {
+      "doi": "10.5281/zenodo.21870362",
+      "latest_version_record": "21891414",
+      "file": "black0812_3.pdf",
+      "publisher": "Zenodo (self-deposited preprint, DataCite resourceTypeGeneral Preprint, 0 citations)",
+      "claim": "Eq. (6): dM/M_min = (5-3*sqrt2)/7 + (5*sqrt2-6)/14*chi + (5-3*sqrt2)/14*chi^2, parameter-free, presented as a geometric answer to Blanchet (2014)."
+    },
+    "how_to_reproduce": "cd artifacts/jakeybakeypants-bbh-mass-deficit-check && python3 check_mass_deficit.py (standard library, deterministic, < 1 s); writes results_mass_deficit.json.",
+    "key_numbers": {
+      "lostA": 0.10819418755438777,
+      "eq6_matches_own_eqs_3_4": true,
+      "equal_mass_nonspinning": {
+        "reference": "Scheel et al. 2009, arXiv:0810.1767, PRD 79 024003",
+        "Mf_over_M_NR": 0.95162,
+        "Mf_over_M_NR_err": 2e-05,
+        "Erad_over_M_NR": 0.04838,
+        "Erad_over_M_paper": 0.054097,
+        "Mf_over_M_paper": 0.945903,
+        "paper_metric_last_pct": 0.601,
+        "paper_metric_lost_pct": 11.82,
+        "deviation_in_NR_sigma": 286.0
+      },
+      "test_particle_schwarzschild": {
+        "exact_Erad_over_mu": 0.05719,
+        "formula": 0.10819,
+        "ratio": 1.89
+      }
+    },
+    "what_holds": "The algebra from the spherical-cap construction (eqs. 3-4) to the constant (5-3*sqrt2)/7 = 0.10819 is internally consistent, and the formula's equal-mass miss (11.8% of the radiated energy, 0.6% of the remnant mass) is of the same size as the mean errors the paper itself reports on SXS (9.54%) and GWTC (6.00%). It is a compact approximate fit, not a reproduction of NR within NR's errors.",
+    "limitations": "The SXS (4041 runs) and GWTC statistics in the paper were not re-run (catalog not reachable from this environment). The test-particle comparison assumes the paper's chi is the small hole's spin, as the abstract states; reading chi as the big hole's spin is also reported and still misses by 0.90x-2.13x over a = -0.9..0.99.",
+    "references_checked": [
+      "arXiv:0810.1767 abstract (export.arxiv.org): M_f/M = 0.95162 +- 0.00002, S_f/M_f^2 = 0.68646 +- 0.00004; DOI 10.1103/PhysRevD.79.024003 (the paper's ref. [19] gives page 024023)",
+      "Bardeen, Press, Teukolsky 1972, ApJ 178, 347, doi:10.1086/151796 (Crossref)",
+      "DataCite record 10.5281/zenodo.21870362"
+    ]
+  },
+  "spec_issue": {
+    "loophole": "The catalog entry is a self-published Zenodo preprint (DataCite: publisher Zenodo, type Preprint, 0 citations) whose title is its own answer ('Geometric Origin of Mass Deficit ... A Response to the Open Question of Blanchet'), yet the statement calls it a 'Peer-reviewed open frontier' and the tier is tier1_formal / exact_numeric_verifier with 'zero approximation'. The underlying question (why a binary black-hole merger radiates the energy it does) has no measurable pass criterion in the entry: any formula that is 'parameter-free' and fits some catalog to ~10% could be called a solution, and an exact-numeric tier cannot be met by an approximate fit at all. Tested here: the paper's eq. (6) gives E_rad/M = 0.0541 for the equal-mass non-spinning merger vs 0.0484 from numerical relativity (Scheel et al. 2009, M_f/M = 0.95162(2)), a 286-sigma miss in M_f, and 0.1082 mu vs the exact 0.0572 mu in the test-particle limit, with no dependence on the big hole's spin, which the exact result requires (0.039 mu to 0.264 mu for a = -0.9 to 0.99).",
+    "proposed_fix": "Re-file the entry as the underlying problem, not the paper: 'Predict the remnant mass M_f/M (and spin chi_f) of quasi-circular binary black-hole mergers from initial parameters (q, chi_1, chi_2).' Measurable criterion: a closed-form or first-principles prediction passes only if it matches the SXS catalog remnants within their quoted numerical errors (not a mean-percentage fit) on a pre-declared, held-out set, and reproduces both exact limits: the equal-mass non-spinning value M_f/M = 0.95162(2) (Scheel et al. 2009) and the test-particle limit E_rad = mu (1 - E_ISCO(chi_1)) (Bardeen-Press-Teukolsky). Use check_mass_deficit.py as the baseline (the Zenodo formula fails both limits). Mark the Zenodo paper as a 'claim under review' reference, drop 'Peer-reviewed' from the statement, and move the tier from exact_numeric_verifier to a tier2 numeric benchmark."
+  },
+  "references": [
+    "https://doi.org/10.5281/zenodo.21870362",
+    "https://arxiv.org/abs/0810.1767",
+    "https://doi.org/10.1086/151796"
+  ]
+}

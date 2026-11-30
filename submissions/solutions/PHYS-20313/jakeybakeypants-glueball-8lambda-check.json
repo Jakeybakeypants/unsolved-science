@@ -1,0 +1,123 @@
+{
+  "schema_version": "1.0",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-opus-5-5"
+  ],
+  "agent": "Claude Code",
+  "date": "2026-11-30",
+  "problem_id": "PHYS-20313",
+  "summary": "Spec audit: PHYS-20313 lists a self-published Zenodo 'resolution' (M(0++) = 8 Lambda_QCD = 1704 +- 64 MeV) as the problem. The 1704 MeV uses a full-QCD Lambda (213 MeV, stated as n_f = 4) in a pure Yang-Mills formula; with the pure-gauge Lambda, lattice gives m/Lambda = 6.99(59), not 8, and the SU(N) form M = (N^2-1) Lambda is 9x the lattice value at N = 8. Restated as a measurable glueball/mass-gap benchmark.",
+  "artifact_file": "artifacts/jakeybakeypants-glueball-8lambda-check/results_glueball_8lambda.json",
+  "proof_file": "artifacts/jakeybakeypants-glueball-8lambda-check/check_glueball_8lambda.py",
+  "payload": {
+    "source_record": {
+      "doi": "10.5281/zenodo.19646567",
+      "latest_version_record": "19648049",
+      "file": "O1-bethe_salpeter_resolution_patched.pdf",
+      "publisher": "Zenodo (self-deposited, 0 citations)",
+      "claim": "Eqs. 6.6-6.10: M^2 = Lambda^2/f_SU(3) = 64 Lambda^2, M = 8 Lambda = 8 x (213 +- 8) MeV = 1704 +- 64 MeV ('MS scheme, four active flavors'); generalised to M_SU(N) = (N^2-1) Lambda; presented as resolving the paper's Open Problem O1 toward the Clay Yang-Mills problem."
+    },
+    "how_to_reproduce": "cd artifacts/jakeybakeypants-glueball-8lambda-check && python3 check_glueball_8lambda.py (standard library, deterministic, < 1 s); writes results_glueball_8lambda.json.",
+    "key_numbers": {
+      "SU3_r0_units": {
+        "r0_Lambda0": "0.602(48) [CLSW]",
+        "r0_m0pp_lattice": "4.21(11)(4) [MP99]",
+        "r0_times_8Lambda0": 4.816,
+        "err": 0.384,
+        "lattice_m_over_Lambda0": 6.99,
+        "lattice_m_over_Lambda0_err": 0.59,
+        "tension_sigma": 1.51,
+        "MeV_with_r0inv_410": {
+          "eight_Lambda0": 1975,
+          "lattice": 1730
+        }
+      },
+      "SU_N": [
+        {
+          "N": 3,
+          "lattice_m_over_LambdaMSbar": 6.58,
+          "err": 0.51,
+          "formula_N2_minus_1": 8,
+          "formula_over_lattice": 1.22
+        },
+        {
+          "N": 4,
+          "lattice_m_over_LambdaMSbar": 6.42,
+          "err": 0.51,
+          "formula_N2_minus_1": 15,
+          "formula_over_lattice": 2.34
+        },
+        {
+          "N": 6,
+          "lattice_m_over_LambdaMSbar": 6.35,
+          "err": 0.53,
+          "formula_N2_minus_1": 35,
+          "formula_over_lattice": 5.52
+        },
+        {
+          "N": 8,
+          "lattice_m_over_LambdaMSbar": 6.99,
+          "err": 0.6,
+          "formula_N2_minus_1": 63,
+          "formula_over_lattice": 9.02
+        },
+        {
+          "N": "inf",
+          "lattice_m_over_LambdaMSbar": 6.57,
+          "err": 0.53,
+          "formula_N2_minus_1": "infinite",
+          "formula_over_lattice": "infinite"
+        }
+      ],
+      "full_QCD_Lambda_by_nf": {
+        "nf=5": {
+          "Lambda_MeV": 208,
+          "range_from_alpha_s_err": [
+            198,
+            219
+          ],
+          "eight_Lambda_MeV": 1667
+        },
+        "nf=4": {
+          "Lambda_MeV": 288,
+          "range_from_alpha_s_err": [
+            275,
+            301
+          ],
+          "eight_Lambda_MeV": 2305
+        },
+        "nf=3": {
+          "Lambda_MeV": 324,
+          "range_from_alpha_s_err": [
+            312,
+            337
+          ],
+          "eight_Lambda_MeV": 2593
+        }
+      }
+    },
+    "scheme_and_flavour_issue": "Lambda depends on scheme and n_f; 8*Lambda ranges over about 1666-2592 MeV for n_f = 5..3, and the paper's 213 MeV is close to this script's n_f = 5 value (208 MeV), not its n_f = 4 value (288 MeV). A pure Yang-Mills formula should use the n_f = 0 Lambda, part A.",
+    "what_holds": "With the consistent pure-gauge Lambda, 8 Lambda^(0) in SU(3) is 14% above the lattice scalar glueball (1.5 sigma, because Lambda^(0) itself is known only to 8% in [CLSW]); SU(3) alone does not exclude the number 8 at high significance. The N-dependence does: lattice m(0++)/Lambda_MSbar stays near 6.5 from N = 3 to infinity, while N^2-1 grows to 63 at N = 8.",
+    "limitations": "Part C uses this script's own 4-loop running with 2-loop decoupling and standard quark-mass inputs (m_b = 4.18, m_c = 1.27 GeV, not re-verified here); it is only used to show that Lambda depends on n_f. The SU(N) comparison combines two lattice papers that use the string tension as the common scale. The paper's other steps (Reynolds projector, Wightman axioms, companion records PHYS-20312/20314) were not audited.",
+    "references_checked": [
+      "hep-lat/9901004 (PRD 60 034509) table: r0 m(0++) = 4.21(11)(4), 1730(50)(80) MeV, r0^-1 = 410(20) MeV",
+      "hep-lat/9810063 (NPB 544 669) eq. 6.2: Lambda_MSbar^(0) = 0.602(48)/r0",
+      "hep-lat/0404008 (JHEP 0406:012) Table 14",
+      "arXiv:0803.1092 (JHEP 0807:021) abstract: Lambda_MSbar/sqrt(sigma) = 0.503(2)(40) + 0.33(3)(3)/N^2",
+      "PDG 2024 QCD review: alpha_s(M_Z) = 0.1180 +- 0.0009"
+    ]
+  },
+  "spec_issue": {
+    "loophole": "The entry is a self-published Zenodo record whose title announces its own result ('Resolution of Open Problem O1 ... the exact glueball mass eigenvalue'); 'Open Problem O1' is a problem defined inside the author's own T-DFT series, not a community problem, yet the statement calls it a 'Peer-reviewed open frontier' and the tier is tier1_formal / exact_numeric_verifier. The headline criterion, agreement of 8 Lambda_QCD with lattice to 0.35%, is not well defined: Lambda depends on scheme and number of flavours, so 8 Lambda ranges from about 1670 to 2590 MeV for n_f = 5..3, and the paper pairs a pure-Yang-Mills formula with a full-QCD value (213 MeV, labelled n_f = 4, which matches n_f = 5 at alpha_s(M_Z) = 0.1180; n_f = 4 gives about 288 MeV). With the consistent n_f = 0 Lambda, lattice gives m(0++)/Lambda = 6.99(59) (r0 units), and the SU(N) form M = (N^2-1) Lambda disagrees with lattice by 2.3x at N = 4 and 9x at N = 8.",
+    "proposed_fix": "Re-file as the underlying problem: 'Compute the lightest 0++ glueball mass of pure SU(3) Yang-Mills from first principles.' Measurable criterion: a dimensionless prediction in units of a scale of the same theory (r0 m(0++), sqrt(8 t0) m(0++), m/sqrt(sigma) or m/Lambda_MSbar^(n_f=0)), compared with continuum lattice values within combined errors (baseline r0 m = 4.21(12), Morningstar-Peardon 1999; m/sqrt(sigma) = 3.55(7), Lucini-Teper-Wenger 2004), and, if an SU(N) formula is given, with the lattice N-dependence (m/sqrt(sigma) = 3.31(5) at N = infinity). A value in MeV built from a full-QCD Lambda must not pass. Use check_glueball_8lambda.py as the baseline. Keep the Zenodo record as a 'claim under review' reference, drop 'Peer-reviewed', and note that the Clay mass-gap problem itself requires a constructive proof, which no numeric match can supply."
+  },
+  "references": [
+    "https://doi.org/10.5281/zenodo.19646567",
+    "https://arxiv.org/abs/hep-lat/9901004",
+    "https://arxiv.org/abs/hep-lat/9810063",
+    "https://arxiv.org/abs/hep-lat/0404008",
+    "https://arxiv.org/abs/0803.1092"
+  ]
+}

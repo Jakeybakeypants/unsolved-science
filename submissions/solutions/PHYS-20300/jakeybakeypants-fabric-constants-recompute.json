@@ -1,0 +1,140 @@
+{
+  "schema_version": "1.0",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-opus-5-5"
+  ],
+  "agent": "Claude Code",
+  "date": "2026-11-30",
+  "problem_id": "PHYS-20300",
+  "summary": "Spec audit: PHYS-20300 lists a self-published Zenodo paper claiming to derive all fundamental constants from two parameters. Re-evaluating its 26 printed formulas with its own printed inputs reproduces only 2 of its printed results (m_mu/m_e and the 1.65 GeV gap); e.g. Gamma = ln(1e5)/t0 is 2.65e-17 s^-1, not 2.4e-18, alpha = Gamma L_p/(4 pi c) is 1.0e-62, and m_tau = m_e r^2 is 21.8 GeV. Restated as a measurable parameter-count benchmark.",
+  "artifact_file": "artifacts/jakeybakeypants-fabric-constants-recompute/results_fabric_constants.json",
+  "proof_file": "artifacts/jakeybakeypants-fabric-constants-recompute/recompute_fabric_constants.py",
+  "payload": {
+    "source_record": {
+      "doi": "10.5281/zenodo.20466214",
+      "latest_version_record": "20466215",
+      "file": "all_constants.pdf",
+      "publisher": "Zenodo (self-deposited, DataCite type JournalArticle with no journal container, 0 citations)",
+      "claim": "From two parameters (Gamma = 2.4e-18 s^-1, lambda = 200 kpc) the paper derives c, hbar, G, L_p, alpha, all fermion masses, CKM/PMNS angles, rho_DE, H0, r_p, a_mu and the Yang-Mills gap, and lists solutions to ten open problems."
+    },
+    "how_to_reproduce": "cd artifacts/jakeybakeypants-fabric-constants-recompute && python3 recompute_fabric_constants.py (standard library, deterministic, < 1 s); writes results_fabric_constants.json with one row per formula (paper section, formula, recomputed, printed, ratio).",
+    "key_numbers": {
+      "n_formulas": 26,
+      "n_reproduced_within_5pct": 2,
+      "reproduced": [
+        "m_mu/m_e",
+        "Yang-Mills gap"
+      ],
+      "examples": {
+        "Gamma": {
+          "step": "4.1",
+          "quantity": "Gamma",
+          "formula": "ln(1e5)/t0",
+          "recomputed": 2.647e-17,
+          "printed_in_paper": 2.4e-18,
+          "unit": "s^-1",
+          "recomputed_over_printed": 11.0,
+          "note": "ln(1e5) = 11.513 as printed, but 11.513/4.35e17 = 2.65e-17, 11x the printed value used everywhere after"
+        },
+        "L_p": {
+          "step": "5.3",
+          "quantity": "L_p",
+          "formula": "lambda/(c/(Gamma lambda))^13",
+          "recomputed": 6.37e-35,
+          "printed_in_paper": 1.616e-35,
+          "unit": "m",
+          "recomputed_over_printed": 3.94,
+          "measured": 1.616255e-35,
+          "note": "10^(13*4.3065)=9.7e55, not 3.82e56, so the formula gives 6.4e-35 m, 4x the Planck length"
+        },
+        "hbar": {
+          "step": "6",
+          "quantity": "hbar",
+          "formula": "4 pi^2 eta kB T / ln(lambda/Lp)",
+          "recomputed": 1.367e-26,
+          "printed_in_paper": 1.055e-34,
+          "unit": "J s (dimension of result: J s/m)",
+          "recomputed_over_printed": 130000000.0,
+          "measured": 1.0545718176461565e-34
+        },
+        "G": {
+          "step": "7",
+          "quantity": "G",
+          "formula": "c^4/(4 pi Gamma^2 lambda^4)",
+          "recomputed": 7.722e-20,
+          "printed_in_paper": 6.67e-11,
+          "unit": "SI (dimension of result: s^-2, not m^3 kg^-1 s^-2)",
+          "recomputed_over_printed": 1.16e-09,
+          "measured": 6.6743e-11
+        },
+        "alpha": {
+          "step": "8",
+          "quantity": "alpha",
+          "formula": "Gamma Lp/(4 pi c)",
+          "recomputed": 1.029e-62,
+          "printed_in_paper": 0.0072973525205055605,
+          "unit": "1 (dimension of result: 1)",
+          "recomputed_over_printed": 1.41e-60,
+          "measured": 0.0072973525643
+        },
+        "m_e": {
+          "step": "9",
+          "quantity": "m_e",
+          "formula": "hbar Gamma/c^2",
+          "recomputed": 1.58e-39,
+          "printed_in_paper": 0.511,
+          "unit": "MeV",
+          "recomputed_over_printed": 3.09e-39,
+          "measured": 0.51099895069
+        },
+        "m_tau": {
+          "step": "10.3",
+          "quantity": "m_tau",
+          "formula": "m_e r^2",
+          "recomputed": 21850.0,
+          "printed_in_paper": 1777.0,
+          "unit": "MeV",
+          "recomputed_over_printed": 12.3,
+          "measured": 1776.86,
+          "note": "0.511 x 206.768^2 = 21,846 MeV = 21.8 GeV, not 1.777 GeV"
+        },
+        "proton radius": {
+          "step": "19",
+          "quantity": "proton radius",
+          "formula": "(hbar/(m_e c)) sqrt(Gamma lambda/c)",
+          "recomputed": 2.713,
+          "printed_in_paper": 0.84,
+          "unit": "fm",
+          "recomputed_over_printed": 3.23,
+          "note": "386 fm x 0.00703 = 2.71 fm, not 0.84 fm"
+        },
+        "CKM delta_CP": {
+          "step": "12",
+          "quantity": "CKM delta_CP",
+          "formula": "2 pi lambda_n/lambda (rad)",
+          "recomputed": 8.519e-35,
+          "printed_in_paper": 212.0,
+          "unit": "deg",
+          "recomputed_over_printed": 4.02e-37,
+          "note": "sec. 16 of the paper itself evaluates the same expression as 1.49e-36 rad"
+        }
+      }
+    },
+    "what_holds": "The lepton ratio exp(ln(lambda/Lp)/24) x 0.9076 = 206.7 and the 1.65 GeV gap follow arithmetically from their printed inputs, but both use factors (0.9076, 7e15) that the text does not derive: the sec. 10.2 integral said to give 0.9076 evaluates to about 5e169. Rows test the paper's own arithmetic and dimensions, not the physical postulate.",
+    "limitations": "Only closed-form formulas printed in the paper were recomputed; prose claims (strong CP, measurement problem, Navier-Stokes) have no number to check. H0 needs Omega_DE, which the paper does not print; 0.685 is assumed. Measured values are CODATA 2022 as shipped in scipy.constants 1.18.1.",
+    "references_checked": [
+      "DataCite record 10.5281/zenodo.20466214",
+      "CODATA 2022, Mohr et al., Rev. Mod. Phys. 97, 025002, doi:10.1103/RevModPhys.97.025002 (Crossref)"
+    ]
+  },
+  "spec_issue": {
+    "loophole": "The entry is a self-published Zenodo record (DataCite: publisher Zenodo, 0 citations; its self-chosen type 'JournalArticle' has no journal) whose title is a claim of complete success ('Complete Derivation of All Fundamental Constants and Solutions to All Open Problems'), yet the statement calls it a 'Peer-reviewed open frontier' and the tier is tier1_formal / exact_numeric_verifier. No measurable problem is stated: 'derive all constants' has no criterion for what counts as a derivation (how many inputs, which measured values are allowed in, what accuracy), so a paper can calibrate L_p from the measured c (sec. 5.3, as the paper itself says in sec. 29.2) and still be counted. Tested here: re-evaluating the 26 printed formulas with the paper's own printed inputs reproduces 2 printed results; the others differ by factors of 1.9 to about 1e169, and the hbar, G and a_mu formulas do not have the dimensions of the quantities they are said to give.",
+    "proposed_fix": "Do not list this record as an open problem. If an entry is kept, restate the underlying question measurably: 'Predict a dimensionless Standard-Model constant (alpha, m_mu/m_e, m_tau/m_e, a CKM angle) from N_in < N_out inputs, where the inputs are listed and no output is used as an input.' Pass criterion: every output reproduced from the stated inputs by a published script, matching the CODATA/PDG value within its uncertainty, with dimensional consistency checked automatically and a look-elsewhere count of the formulas tried. Use recompute_fabric_constants.py as the baseline (2 of 26 rows self-consistent). Flag the Zenodo record as a 'claim needing review' and drop 'Peer-reviewed' from the statement."
+  },
+  "references": [
+    "https://doi.org/10.5281/zenodo.20466214",
+    "https://doi.org/10.1103/RevModPhys.97.025002"
+  ]
+}
