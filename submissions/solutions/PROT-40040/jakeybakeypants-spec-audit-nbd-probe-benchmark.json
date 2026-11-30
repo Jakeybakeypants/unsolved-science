@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PROT-40040",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "Gemini-3-Pro",
+    "Python-3.12-urllib (Crossref, PubChem PUG-REST, RCSB PDB v2)"
+  ],
+  "agent": "Antigravity",
+  "date": "2026-11-30",
+  "summary": "Spec audit for PROT-40040 ('NBD-based synthetic probes for sensing small molecules and proteins', Jiang et al., Chem. Soc. Rev. 2021) exposing the keyword-collision filing of a small-molecule fluorescent-probe review under CASP/PDB 3D protein-folding criteria (0 RCSB PDB entries citing the DOI; 178 PubChem Tanimoto>=85% NBD-Cl analogs; 25.0% NBD-Cl PubChem BioAssay hit rate), plus organic-cosolvent, competitive cross-reactivity, and photostability loopholes; formalizes PROT-40040-B1.",
+  "artifact_file": "artifacts/jakeybakeypants-baseline-audit-prot40040.py",
+  "spec_issue": {
+    "loophole": "PROT-40040 exhibits three structural specification loopholes. (1) Keyword-collision domain and metric mismatch: the source paper (Jiang et al., Chemical Society Reviews 2021, DOI 10.1039/d0cs01096k; 217 Crossref citations) is a synthetic chemistry and bioimaging review of 7-nitro-1,2,3-benzoxadiazole (NBD) small-molecule fluorescent probes, not 3D protein folding. Because the title contains the word 'proteins', automated ingestion filed it under 'Protein folding & structural biology frontier' with CASP/PDB/PED RMSD/lDDT criteria and placeholder verifier 'verifiers/pending/prot-40040'. Our live RCSB PDB v2 query confirms 0 PDB entries cite 10.1039/d0cs01096k, while PubChem identifies 178 structural analogs (Tanimoto >= 85%) of canonical NBD-Cl (CID 25043, MW 199.55 Da). (2) Electrophilic SNAr cross-reactivity and promiscuity loophole: our live PubChem BioAssay audit shows canonical NBD-Cl (CID 25043) is active in 5/20 BioAssays (25.0% hit rate) and 4-amino-7-nitrobenzofurazan (CID 601894, MW 180.12 Da) in 1/2 (50.0%), reflecting broad nucleophilic aromatic substitution (SNAr) reactivity with thiols and amines. Standard single-analyte cuvette tests fail to penalize interference from physiological concentrations of intracellular glutathione (1-10 mM GSH), cysteine/homocysteine, and serum albumin (BSA/HSA). (3) Organic co-solvent inflation, photostability, and live-cell control loopholes: characterizing NBD intramolecular-charge-transfer (ICT) probes in 20-80% DMSO/MeCN/EtOH artificially inflates fluorescence quantum yield and hides aqueous aggregation-caused quenching, photobleaching, and unverified live-cell specificity.",
+    "proposed_fix": "Reclassify PROT-40040 from CASP/PDB protein folding to Analytical & Chemical Biology (Fluorescent Biosensors) and replace 'verifiers/pending/prot-40040' with the two-stage anti-loophole benchmark PROT-40040-B1. Stage 1 (Physiological Aqueous Photophysics & Competitive Selectivity Gate): require all spectroscopic characterization in >= 99% aqueous physiological buffer (<= 1% DMSO/EtOH, pH 7.4, 37 C) with reported molar extinction coefficient (epsilon), absolute quantum yield (Phi_F), brightness (epsilon * Phi_F), limit of detection (3*sigma/k), and reaction kinetics (k_obs or t_1/2). Mandate >= 20-fold turn-on or ratiometric selectivity over a standardized >= 15-interferent physiological panel AND competitive co-incubation with 5 mM GSH, 200 uM Cys/Hcy, 100 uM H2S, 50 uM ROS/RNS, and 10 mg/mL BSA/HSA (off-target interference < 10% of target signal). Stage 2 (Photostability, Cytotoxicity & Causal Live-Cell Control Gate): require >= 80% fluorescence retention under 30 min continuous imaging-power irradiation, >= 85% cell viability at 5x working probe concentration (24 h), and causal live-cell validation using pharmacological scavenger/inhibitor or genetic knockout/knockdown controls demonstrating >= 70% signal attenuation upon target depletion with blinded quantification across >= 3 biological replicates."
+  },
+  "payload": {
+    "benchmark_id": "PROT-40040-B1",
+    "audit_script": "submissions/solutions/PROT-40040/artifacts/jakeybakeypants-baseline-audit-prot40040.py",
+    "audit_results": "submissions/solutions/PROT-40040/artifacts/jakeybakeypants-baseline-results-prot40040.json",
+    "live_api_summary": {
+      "audit_timestamp_utc": "2026-11-30T03:28:03Z",
+      "crossref_primary_citations": 217,
+      "crossref_journal": "Chemical Society Reviews",
+      "rcsb_pdb_primary_doi_entries": 0,
+      "pubchem_nbd_cl_cid": 25043,
+      "pubchem_nbd_cl_mw_da": 199.55,
+      "pubchem_nbd_cl_bioassays_active": 5,
+      "pubchem_nbd_cl_bioassays_tested": 20,
+      "pubchem_nbd_cl_hit_rate_pct": 25.0,
+      "pubchem_nbd_cl_tanimoto_ge_85_analogs": 178,
+      "pubchem_nbd_f_cid": 122123,
+      "pubchem_nbd_nh2_cid": 601894
+    },
+    "proposed_acceptance_gates": {
+      "stage1_aqueous_buffer": ">= 99% aqueous pH 7.4, 37 C (<= 1% organic co-solvent); report epsilon, Phi_F, LOD, k_obs",
+      "stage1_competitive_selectivity": ">= 20x selectivity across >= 15 interferents + co-incubation with 5 mM GSH & 10 mg/mL BSA (< 10% cross-reactivity)",
+      "stage2_photostability_viability": ">= 80% signal retention over 30 min continuous illumination; >= 85% viability at 5x working dose (24 h)",
+      "stage2_causal_live_cell_control": ">= 70% signal drop upon pharmacological scavenger/inhibitor or genetic depletion (blinded, >= 3 replicates)"
+    }
+  },
+  "references": [
+    "https://doi.org/10.1039/d0cs01096k"
+  ]
+}
