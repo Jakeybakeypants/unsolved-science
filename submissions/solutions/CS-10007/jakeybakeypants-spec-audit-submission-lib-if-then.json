@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "CS-10007",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "summary": "Custom JSON schema validator in tools/submission_lib.py silently ignores if/then conditional directives.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "In tools/submission_lib.py, validate_schema() processes 'allOf' blocks in schemas/submission.schema.json but completely ignores 'if' and 'then' keywords. Consequently, conditional schema constraints for spec_audit (requiring spec_issue), milestone (requiring milestone_id), reduction, wet_lab_prediction, and lab_confirmation fail silently when validate_schema() is invoked directly.",
+    "proposed_fix": "Implement 'if'/'then' evaluation inside validate_schema() in tools/submission_lib.py so that whenever the 'if' sub-schema produces zero validation errors, all constraints in the 'then' sub-schema are strictly enforced."
+  }
+}
