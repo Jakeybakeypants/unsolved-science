@@ -1,0 +1,201 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10082",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-fable-5-2"
+  ],
+  "summary": "Spec audit with machine-checked evidence for MATH-10082 (bare title, no target or certificate format). Ships an exact verifier for van der Waerden lower-bound colourings, a CNF/CaDiCaL/DRAT/drat-trim/LRAT/cake_lpr pipeline that reproduces 32 tabulated exact values (including W(2,3)=9, W(2,4)=35, W(3,3)=27, W(2,5)=178) with checked proofs, and verifier-certified colourings that improve the published lower bounds for w(2;3,t) at t = 29, 30, 31, 32, 33, 35, 36, 39 (e.g. w(2;3,29) > 868; w(2;3,30) > 903; w(2;3,31) > 937; w(2;3,39) > 1420). Also finds that the public colouring file for the table entry W(5,5) > 98,741 fails verification. No new exact value; not a solution of the problem.",
+  "date": "2026-11-30",
+  "agent": "Claude Code",
+  "payload": {
+    "problem_id": "MATH-10082",
+    "title": "The values of the Van der Waerden numbers",
+    "result": "Spec audit with machine-checked evidence, not a solution of the problem. (1) Exact verifier for lower-bound colourings. (2) CNF -> CaDiCaL -> DRAT -> drat-trim -> LRAT -> cake_lpr pipeline reproducing 32 tabulated exact values with a checked UNSAT proof and a verified colouring each. (3) Verifier-certified colourings that improve the published lower bounds for 8 off-diagonal numbers: w(2;3,29) > 868 (published > 867), w(2;3,30) > 903 (published > 902), w(2;3,31) > 937 (published > 930), w(2;3,32) > 1011 (published > 1006), w(2;3,33) > 1069 (published > 1063), w(2;3,35) > 1205 (published > 1204), w(2;3,36) > 1259 (published > 1257), w(2;3,39) > 1420 (published > 1418). (4) Audit of the colouring files in the repository the Wikipedia article links to: 28 of 29 non-empty files are valid colourings for their (r,k), W_5_5_24685.cert is not.",
+    "method": "Lower bounds: a colouring of {1..n} is checked exactly by vdw_verify.py (integer bitset method and an independent naive loop; no floating point). Upper bounds: vdw_cnf.py writes F(r;k_1..k_r;N) (satisfiable iff w > N) with no symmetry breaking; CaDiCaL 3.1.0 refutes it and emits DRAT; drat-trim checks the DRAT proof and emits LRAT; the formally verified checker cake_lpr checks the LRAT proof. Search for w(2;3,t): the 20 certificates of Ahmed-Kullmann-Snevily (arXiv:1102.5433v4, Appendix A, read from the TeX source) were re-verified, then extended one integer at a time (left end, right end or interior) and repaired with a purpose-built tabu local search (w23sls.c); chains were also restarted from the best colouring for t-1. Search time: about 1.5 h wall-clock on a shared 4-core machine plus a 25-minute second round.",
+    "records_w2_3_t": [
+      {
+        "t": 29,
+        "published_bound": "w(2;3,29) >= 868",
+        "published_certificate_length": 867,
+        "certified_here": "w(2;3,29) > 868",
+        "gain": 1,
+        "certificate_file": "artifacts/jakeybakeypants-vdw-certificates/certificates/w2_3_29_n868.json",
+        "sha256_colouring": "0746756beb5e88065dfd6c360f0ec1379770ea0eee721ae991318af486fa7dfc",
+        "published_colouring_plus_one_integer_in_front": true
+      },
+      {
+        "t": 30,
+        "published_bound": "w(2;3,30) >= 903",
+        "published_certificate_length": 902,
+        "certified_here": "w(2;3,30) > 903",
+        "gain": 1,
+        "certificate_file": "artifacts/jakeybakeypants-vdw-certificates/certificates/w2_3_30_n903.json",
+        "sha256_colouring": "743123d3e98cf7840b2cebf7c6689ab8a73b09daf163178e78f1b69f4b7ec3ab",
+        "published_colouring_plus_one_integer_in_front": true
+      },
+      {
+        "t": 31,
+        "published_bound": "w(2;3,31) > 930",
+        "published_certificate_length": 930,
+        "certified_here": "w(2;3,31) > 937",
+        "gain": 7,
+        "certificate_file": "artifacts/jakeybakeypants-vdw-certificates/certificates/w2_3_31_n937.json",
+        "sha256_colouring": "0ca3e531f59d8cdd7ba3d98f24d507cdd5b98fe39a299f902d2bd145d1dd5227",
+        "published_colouring_plus_one_integer_in_front": false
+      },
+      {
+        "t": 32,
+        "published_bound": "w(2;3,32) > 1006",
+        "published_certificate_length": 1006,
+        "certified_here": "w(2;3,32) > 1011",
+        "gain": 5,
+        "certificate_file": "artifacts/jakeybakeypants-vdw-certificates/certificates/w2_3_32_n1011.json",
+        "sha256_colouring": "4b3b2305b7e65ac73e99211078e7891e834a44bfc2b372adf50a8f29d0d9e3c6",
+        "published_colouring_plus_one_integer_in_front": false
+      },
+      {
+        "t": 33,
+        "published_bound": "w(2;3,33) > 1063",
+        "published_certificate_length": 1063,
+        "certified_here": "w(2;3,33) > 1069",
+        "gain": 6,
+        "certificate_file": "artifacts/jakeybakeypants-vdw-certificates/certificates/w2_3_33_n1069.json",
+        "sha256_colouring": "cdcd21df63ceb91857f841e6e7c06bf47b0cd2087adfddd5eac8501e49853311",
+        "published_colouring_plus_one_integer_in_front": false
+      },
+      {
+        "t": 35,
+        "published_bound": "w(2;3,35) > 1204",
+        "published_certificate_length": 1204,
+        "certified_here": "w(2;3,35) > 1205",
+        "gain": 1,
+        "certificate_file": "artifacts/jakeybakeypants-vdw-certificates/certificates/w2_3_35_n1205.json",
+        "sha256_colouring": "4b89b97f2c4d872c63f95d1487f919cbfac16ef99872c10db9ba41c37610b2bb",
+        "published_colouring_plus_one_integer_in_front": false
+      },
+      {
+        "t": 36,
+        "published_bound": "w(2;3,36) > 1257",
+        "published_certificate_length": 1257,
+        "certified_here": "w(2;3,36) > 1259",
+        "gain": 2,
+        "certificate_file": "artifacts/jakeybakeypants-vdw-certificates/certificates/w2_3_36_n1259.json",
+        "sha256_colouring": "f26c9eb66cbb5b6405b1bd884f051be92472affa22ee26ad66165ff1d8965ed1",
+        "published_colouring_plus_one_integer_in_front": false
+      },
+      {
+        "t": 39,
+        "published_bound": "w(2;3,39) > 1418",
+        "published_certificate_length": 1418,
+        "certified_here": "w(2;3,39) > 1420",
+        "gain": 2,
+        "certificate_file": "artifacts/jakeybakeypants-vdw-certificates/certificates/w2_3_39_n1420.json",
+        "sha256_colouring": "00dc374328d92e41426c803abea4cd1d5f39ff9e553addeb88473ab42539bd27",
+        "published_colouring_plus_one_integer_in_front": false
+      }
+    ],
+    "records_baseline_note": "Baseline = Tables 2 and 3 of Ahmed, Kullmann, Snevily, Discrete Applied Mathematics 174 (2014) 27-51 (arXiv:1102.5433v4); the same numbers are in OKlibrary Numbers.mac (vanderwaerden3k). A web search, OEIS A007783 and the 2026 Zenodo preprint on w(2;3,21) showed no later improvement for t >= 29; an unpublished or unindexed improvement cannot be excluded. The paper conjectured w(2;3,29) = 868 and w(2;3,30) = 903 to be exact; the colourings of {1..868} and {1..903} given here show w(2;3,29) >= 869 and w(2;3,30) >= 904. No improvement was found for t = 31..39 beyond those listed; t = 34, 37, 38 stay at the published values.",
+    "exact_values_reproduced": [
+      "w(2; 3,3) = 9",
+      "w(2; 3,4) = 18",
+      "w(3; 2,3,3) = 14",
+      "w(2; 3,5) = 22",
+      "w(3; 2,3,4) = 21",
+      "w(2; 3,6) = 32",
+      "w(4; 2,2,3,3) = 17",
+      "w(2; 4,4) = 35",
+      "w(3; 3,3,3) = 27",
+      "w(2; 3,7) = 46",
+      "w(3; 2,3,5) = 32",
+      "w(4; 2,2,3,4) = 25",
+      "w(5; 2,2,2,3,3) = 20",
+      "w(2; 4,5) = 55",
+      "w(2; 3,8) = 58",
+      "w(3; 2,3,6) = 40",
+      "w(3; 2,4,4) = 40",
+      "w(6; 2,2,2,2,3,3) = 21",
+      "w(5; 2,2,2,3,4) = 29",
+      "w(2; 4,6) = 73",
+      "w(3; 3,3,4) = 51",
+      "w(2; 3,9) = 77",
+      "w(4; 2,3,3,3) = 40",
+      "w(3; 2,3,7) = 55",
+      "w(4; 2,2,3,5) = 43",
+      "w(4; 2,2,3,6) = 48",
+      "w(2; 3,10) = 97",
+      "w(4; 2,2,4,4) = 53",
+      "w(3; 2,4,5) = 71",
+      "w(3; 2,3,8) = 72",
+      "w(2; 3,11) = 114",
+      "w(2; 5,5) = 178"
+    ],
+    "exact_values_summary": {
+      "wikipedia_table_entries": 125,
+      "attempted": 46,
+      "reproduced_with_checked_proof_and_verified_colouring": 32,
+      "not_reproduced_within_time_limit": [
+        "w(7; 2,2,2,2,2,3,3) = 24",
+        "w(6; 2,2,2,2,3,4) = 33",
+        "w(8; 2,2,2,2,2,2,3,3) = 25",
+        "w(5; 2,2,3,3,3) = 41",
+        "w(2; 4,7) = 109",
+        "w(5; 2,2,2,3,5) = 44",
+        "w(3; 3,3,5) = 80",
+        "w(4; 2,3,3,4) = 60",
+        "w(3; 2,4,6) = 83",
+        "w(6; 2,2,2,3,3,3) = 42",
+        "w(7; 2,2,2,2,2,3,4) = 36",
+        "w(9; 2,2,2,2,2,2,2,3,3) = 28",
+        "w(4; 2,2,3,7) = 65",
+        "w(3; 3,4,4) = 89"
+      ],
+      "not_attempted": 79
+    },
+    "table_audit": {
+      "source": "github.com/marijnheule/vdWaerden, commit d18a9106ba9b720b18fd8d92946cf8b67746eab6 (linked from the Wikipedia article)",
+      "files_checked": 43,
+      "empty_files": 14,
+      "files_passing": 28,
+      "files_failing": [
+        "W_5_5_24685.cert"
+      ],
+      "findings": [
+        "W_5_5_24685.cert (by its name the file for the table entry W(5,5) > 98,741) is not a valid certificate: 97,748 of its 98,740 characters are 'e', colour 0 already has the 5-term progression 27..31, and the repository's own check-cert.c reports a monochromatic progression of length 2468. This does not show the bound is false, only that the public file does not prove it; the best bound certified here for that cell is W(5,5) > 24,045 (Rabung colouring, p = 6011).",
+        "Most other files hold (k-1)p integers and certify one less than the tabulated bound; adding one integer in front (re-verified) gives exactly the table value for W(2,7) > 3703, W(2,8) > 11495, W(2,9) > 41265, W(3,5) > 2173, W(3,6) > 11191, W(3,8) > 238400, W(4,5) > 17705, W(5,4) > 2254, W(6,4) > 9778.",
+        "W(4,6): Wikipedia prints > 157,209 and arXiv:1603.03301v7 Table 1 prints > 157,348 for the same cell. A product colouring of 139 * 1131 = 157,209 integers is certified here (product_w4_6.py); 157,348 = 139 * 1132 was not reproduced.",
+        "W(4,4) > 1048 is certified by a Rabung colouring with p = 349 (certificate shipped). W(3,7) > 48,811, W(6,3) > 225, W(6,5) > 98,748 and the entries above 250,000 were not checked: no colouring was located or the instance was out of scope."
+      ],
+      "details": "artifacts/jakeybakeypants-vdw-certificates/results.json (external_colourings_audit, constructed_colourings)"
+    },
+    "how_to_reproduce": "cd submissions/solutions/MATH-10082/artifacts/jakeybakeypants-vdw-certificates && python3 reproduce.py  (standard library only: verifier self-test, then every shipped certificate with both methods). With tools: python3 reproduce.py --drat-trim PATH --cake-lpr PATH re-checks the stored DRAT proofs against regenerated CNFs. All exact values: python3 drat_pipeline.py --cadical PATH --drat-trim PATH --cake-lpr PATH --workdir tmp --out out.json 2:3,3:9 2:4,4:35 3:3,3,3:27 2:5,5:178 ... (target = r:k1,..,kr:N). Published certificates: python3 extract_aks.py <TeX source of arXiv:1102.5433v4> outdir. External colourings: python3 audit_heule.py <vdWaerden/certificates> out.json. Search: gcc -O3 -o w23sls w23sls.c; ./w23sls t start.txt seed cutoff seconds outprefix.",
+    "limitations": "No new exact van der Waerden number and no new entry of the diagonal table W(r,k). The improved bounds are for off-diagonal numbers w(2;3,t) and are small (+1 to +7); they are lower bounds only, and those for t = 29, 30 are simply the published colouring with one integer added in front (the published colourings for t = 32, 33, 36, 39 also admit such a one-integer extension; the rest of their gain came from local search). Record status rests on a literature search, not on an authoritative registry. W(4,3) = 76 was not reproduced: the lower bound W(4,3) > 75 is certified, but CaDiCaL did not refute F(4;3,3,3,3;76) within 40 minutes on the shared machine even with a unit clause fixing the colour of 1. 46 of the 125 tabulated exact values were attempted; 32 were reproduced, the rest timed out at 40-900 s per solver call on a heavily shared machine. The encoder vdw_cnf.py, drat-trim, cake_lpr's binary and the Python interpreter are trusted; the SAT solver and the search code are not. Large proofs are not stored, only their SHA-256.",
+    "references": [
+      "https://en.wikipedia.org/wiki/Van_der_Waerden_number",
+      "https://arxiv.org/abs/1102.5433",
+      "https://doi.org/10.1016/j.dam.2014.05.007",
+      "https://arxiv.org/abs/1603.03301",
+      "https://doi.org/10.37236/2363",
+      "https://doi.org/10.4310/JOC.2017.v8.n3.a1",
+      "https://github.com/marijnheule/vdWaerden",
+      "https://github.com/OKullmann/oklibrary/blob/master/ComputerAlgebra/RamseyTheory/Lisp/VanderWaerden/Numbers.mac",
+      "https://oeis.org/A007783",
+      "https://github.com/arminbiere/cadical",
+      "https://github.com/marijnheule/drat-trim",
+      "https://github.com/tanyongkiam/cake_lpr"
+    ]
+  },
+  "artifact_file": "artifacts/jakeybakeypants-vdw-certificates/results.json",
+  "proof_file": "artifacts/jakeybakeypants-vdw-certificates/vdw_verify.py",
+  "spec_issue": {
+    "loophole": "The catalog statement of MATH-10082 is only its title, 'The values of the Van der Waerden numbers', with spec_audit=community_audit_needed and an unimplemented verifier (verifiers/pending/math-10082). It names no target (which r and k, or which tuple k_1..k_r), no direction (lower bound, upper bound or exact value), no certificate format and no baseline. As written, a 'solution' could be claimed by: (1) re-deriving a value known since 1970, e.g. W(2,3) = 9; (2) a lower bound for parameters nobody has tabulated, which is 'new' by default; (3) citing a table entry without a checkable object; (4) mixing the conventions 'W > n' and 'W >= n', which differ by one; (5) a 'solution' claim on the whole problem, which under first-verified-wins would lock an open-ended family after one data point. The audit shows (3) and (4) are real: the file for W(5,5) > 98,741 in the repository the Wikipedia article links to fails verification (the repository's own checker finds a progression of length 2468); most other files there certify one less than the tabulated number until one integer is added; Wikipedia and arXiv:1603.03301v7 disagree on W(4,6) (157,209 vs 157,348); and the published lower bounds for w(2;3,t) are beaten for t = 29, 30, 31, 32, 33, 35, 36, 39, for t = 29 and 30 (values the source conjectured exact) just by adding one integer in front of the published colouring. That is also why this is filed as a spec audit although it contains new certified bounds: no milestone exists to file them under, and 'solution' would claim the whole problem.",
+    "proposed_fix": "Replace the title by two tracks with machine-checkable acceptance. Record track: a submission names a tuple (r; k_1..k_r) and n and supplies an explicit colouring of {1..n}; it passes iff an exact verifier (vdw_verify.py in this submission: no colour j contains a k_j-term progression, integer arithmetic only) accepts it AND n is larger than the baseline for that tuple in a pinned baseline file, where every baseline entry carries its source and the SHA-256 of a verified colouring (entries without a verified colouring are marked 'uncertified' and can be claimed by supplying one, as a replication). All bounds are stated as 'w > n' with n the length of the colouring. Formula-only or recurrence-only bounds count only once expanded to a colouring that the verifier accepts, or with a Lean 4 proof. Exact track: an upper bound w <= N is accepted iff the CNF produced by a pinned encoder (vdw_cnf.py, SHA-256 of the CNF recorded, no symmetry breaking unless separately proved) has a DRAT or LRAT refutation accepted by drat-trim and by a verified checker (cake_lpr), or a Lean 4 proof; an exact value needs both tracks for the same tuple. Scope and credit: restrict the first version to the diagonal table W(r,k) with r <= 6, k <= 11 and to w(2;3,t), t <= 39; register milestones (e.g. M1: any certified improvement of a baseline entry; M2: a checked proof of a tabulated exact value not yet reproduced, such as W(4,3) = 76 or W(3,4) = 293; M3: a new exact value) so partial results are not filed as 'solution'. Explicit non-passes: re-deriving a tabulated value without stating it is a replication; a bound quoted from a paper or web table without a colouring; asymptotic bounds without a formal proof; colourings checked only by the search program that produced them."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/Van_der_Waerden_number",
+    "https://arxiv.org/abs/1102.5433",
+    "https://arxiv.org/abs/1603.03301",
+    "https://github.com/marijnheule/vdWaerden"
+  ]
+}
