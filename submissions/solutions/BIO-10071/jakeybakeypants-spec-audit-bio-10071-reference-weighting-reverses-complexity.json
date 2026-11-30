@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10071",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "summary": "BIO-10071 does not specify whether relative brain complexity is judged against a typical sampled specimen or a typical reference species. With the metric, reference panel, and observations held fixed in a synthetic counterexample, the focal mean is 33.33% above the specimen-weighted baseline but 14.29% below the species-weighted baseline. The stated reproducibility criterion does not distinguish these opposing conclusions.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "Unequal sampling across species lets the choice of reference weighting determine whether the phenomenon to be explained is present at all. In the synthetic reproduction, two reference species with 12 specimens each have means of 5, while four species with two specimens each have means of 14, 15, 15, and 16. With the same observations and scoring metric, the focal mean of 10 exceeds the specimen-weighted baseline of 7.5 but falls below the species-weighted baseline of 35/3. Both calculations are reproducible, and the published criteria do not specify which comparison reviewers should use. This demonstrates ambiguity in the written criteria, not acceptance by a live verifier.",
+    "proposed_fix": "Prespecify the target reference population, eligibility rules, complexity metric, and primary estimand. If the intended comparator is a typical reference species, weight species means equally unless a different weighting is justified by the stated target population. Prespecify a minimum meaningful excess and an uncertainty criterion. Require reviewers to establish that the focal contrast meets those criteria before assessing explanations, and report whether other scientifically justified weightings change the conclusion."
+  }
+}
