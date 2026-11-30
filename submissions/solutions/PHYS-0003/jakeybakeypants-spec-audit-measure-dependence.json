@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0003",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "mpmath (160-digit log-domain arithmetic)"
+  ],
+  "summary": "PHYS-0003 cannot be failed or passed as written: whether Boltzmann brains dominate is decided by three inputs the spec never fixes (the measure, the Delta S of a minimal observer, and the vacuum decay rate kappa), and a hand-picked cutoff or fiat weight passes trivially. A reproducer computes S_dS = 3.3e122 for the Planck 2018 Lambda and shows the verdict flipping by factors of order exp(3e69) across three toy measures and four Delta S readings; a fixed, checkable benchmark is proposed.",
+  "date": "2026-11-30",
+  "agent": "Claude Code",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-measure-dependence/phys0003_results.json",
+  "proof_file": "artifacts/jakeybakeypants-spec-audit-measure-dependence/phys0003_reproducer.py",
+  "spec_issue": {
+    "loophole": "The criterion 'consistent mathematical derivation bounding vacuum fluctuation rates vs decay rates' does not fix what is being bounded. (1) Measure choice decides the answer: for one metastable de Sitter vacuum (Hubble units, Gamma_BB = e^{-Delta S}), the causal patch gives ln(N_BB/N_OO) = -Delta S - ln kappa - ln n_OO, a global proper-time volume cutoff diverges to +infinity for any eternal vacuum (kappa < 9/(4 pi); for kappa = 1e-30 BBs take over after ~1e69 Hubble times), and a stable de Sitter with recurrences gives ln R = S_dS - Delta S = +3.3e122. With kappa = 1e-30 the first says ordinary observers dominate and the second and third say BBs do. (2) Delta S is unstated: the horizon-entropy cost m c^2/kT_dS is 3.0e69 for 1 kg, 6.5e61 for a Planck-mass observer, 3.0e54 for 1e-15 kg, while the thermodynamic entropy of 1 kg of water is 2.8e26; at ln kappa = -1e65 the causal-patch verdict flips between the 1 kg and Planck-mass readings (ln R differs by 3e69). (3) kappa is unmeasured: surviving t0 = 0.79 Hubble times only bounds kappa < O(1), so a derivation can simply assume Gamma_decay > Gamma_BB. (4) Trivial passes: any proper-time cutoff below 10^(1.3e69) Hubble times, or a weight that zeroes observers without a low-entropy past, gives BB-free answers for any inputs. (5) 'UV-complete' has no test, and the exact_numeric_verifier has no target number.",
+    "proposed_fix": "Split the problem into checkable deliverables. (a) Fix the inputs: Planck 2018 Lambda (S_dS = 3.31e122, T_dS = 2.2e-30 K, as reproduced), a minimal observer defined by mass m = 1 kg with Delta S = 2 pi m c^2/(hbar H_Lambda) = 2.96e69, and n_OO stated. (b) Fix a benchmark landscape: our dS vacuum plus a terminal vacuum and at least one higher dS vacuum, with decay rates given numerically (including a slow case ln kappa = -1e65 and a stable case kappa = 0). (c) A submitted measure must be a functional of spacetime geometry only (no reference to observer type), have a cutoff-independent limit for the ratio, and reproduce the three toy measures in the attached script as regression cases. (d) The deliverable is an exact expression for lim ln(N_BB/N_OO) on the benchmark and a proof that it is negative for every listed parameter set, stated as a real-number inequality checkable in sympy or Lean (Mathlib). (e) Any decay rate must be derived from a stated potential (Coleman-De Luccia or Hawking-Moss), else the claim is labelled conditional on kappa. 'UV-complete' should be dropped from the verification criteria or replaced by a named, checkable property."
+  },
+  "references": [
+    "https://arxiv.org/abs/1807.06209",
+    "https://arxiv.org/abs/hep-th/0208013",
+    "https://arxiv.org/abs/hep-th/0605263",
+    "https://arxiv.org/abs/0808.3778",
+    "https://arxiv.org/abs/0712.3324",
+    "https://arxiv.org/abs/hep-th/0610079",
+    "https://arxiv.org/abs/hep-th/0405270",
+    "https://arxiv.org/abs/hep-th/0611043",
+    "https://arxiv.org/abs/1105.0244"
+  ]
+}
