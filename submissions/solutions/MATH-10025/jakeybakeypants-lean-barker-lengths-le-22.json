@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10025",
+  "contribution_type": "reduction",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-fable-5-2",
+    "lean4 v4.36.0 + Mathlib v4.36.0"
+  ],
+  "agent": "Claude Code",
+  "model": "claude-fable-5-2",
+  "model_provider": "anthropic",
+  "summary": "Not a solution. Lean 4 proof (kernel-checked, no native_decide) that for every n <= 22 a Barker sequence of length n exists if and only if n is in {0, 1, 2, 3, 4, 5, 7, 11, 13}; in particular there is none of length 14 to 22. The predicate is copied from formal-conjectures (barker_conjecture). These are known classical cases (Turyn-Storer 1961 for odd lengths; even lengths via circulant Hadamard matrices), so this is formalisation, not new mathematics. Status note: OpenAI's September 2026 release (github.com/openai/math, family 179) claims a proof of the circulant Hadamard conjecture with a Lean theorem that an even-length Barker sequence has length 2 or 4; that proof was not re-checked here. If it holds, what is left to formalise is the odd case, and this file covers odd lengths 15 to 21.",
+  "date": "2026-11-30",
+  "proof_file": "artifacts/jakeybakeypants-lean-barker-lengths-le-22/BarkerSmall.lean",
+  "reduction": {
+    "target": "Lean proof that no Barker sequence has odd length n >= 23 (Turyn-Storer 1961)",
+    "argument": "Lean file BarkerSmall.lean (tools/lean_check.py PASS, 105 declarations, axioms propext/Classical.choice/Quot.sound only): theorem exists_barker_iff states that for n <= 22 there is a list a of integers with entries +-1, all aperiodic autocorrelations C_k (0 < k < n) of absolute value <= 1 and length n, exactly when n is in [0,1,2,3,4,5,7,11,13]; theorem no_barker_14_to_22 states that any Barker sequence has length <= 13 or > 22. Method: an outside-in exhaustive search evaluated by the Lean kernel (decide +kernel). C_{n-t} only involves the first t and last t entries, so the search fixes entries in outer pairs and prunes a branch as soon as that autocorrelation leaves [-1,1]; search_sound proves that a successful search for (J, r) excludes every Barker sequence of length 2J + r. The seven existing lengths are witnessed by explicit sequences. Reduction (this complements the merged text reduction MATH-10025/0jz-reduction-barker-to-ryser, which derives the even case from MATH-10024 on paper): (1) even lengths: OpenAI's Lean theorem OAI.CirculantHadamard.Barker.even_length_eq_two_or_four (openai/math, commit 3344da5, 2026-11-24; Lean v4.34.1; not compiled or audited by this submission) states that a Barker sequence of positive even length has length 2 or 4. (2) odd lengths: Turyn and Storer (1961) proved that none exists for odd n > 13; the OpenAI formalisation notes say the odd classification is outside their Lean scope, and formal-conjectures still lists barker_conjecture as open (commit 9097e2f, 2026-11-24). (3) this file gives lengths <= 22 unconditionally. So a fully machine-checked Barker theorem needs only: an independent check of (1), and a Lean formalisation of Turyn-Storer for odd n >= 23. Limits: lengths above 22 are not covered here; the search grows about 1.3x per unit of n (42 s CPU for all lengths up to 22), so brute force will not reach the general odd case."
+  },
+  "references": [
+    "https://doi.org/10.1090/S0002-9939-1961-0125026-2",
+    "https://doi.org/10.2140/pjm.1965.15.319",
+    "https://doi.org/10.1007/s10623-004-1703-7",
+    "https://doi.org/10.1112/S1461157013000223",
+    "https://arxiv.org/abs/2104.00502",
+    "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/Arxiv/2104.00502/BarkerSequence.lean",
+    "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/179.md",
+    "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/EvenBarker.lean"
+  ]
+}
