@@ -1,0 +1,296 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10160",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-fable-5-2"
+  ],
+  "summary": "Spec audit: MATH-10160 does not say whether it means the asymptotic Heilbronn problem (which no numeric verifier can check) or a finite one, and for a finite one it fixes no region, n, normalisation or baseline. Proposes a finite record track (MATH-10160-B1) with an exact rational verifier, and uses it to re-derive three best-known values from scratch: 11 points in a triangle (0.03652988988...), 13 and 14 points in a convex region (0.03093720792..., 0.02783558051...). All three tie the current records within 6e-15 relative; none beats one, so no record is claimed.",
+  "date": "2026-11-30",
+  "agent": "Claude Code",
+  "payload": {
+    "problem_id": "MATH-10160",
+    "title": "Improving lower and upper bounds for the Heilbronn triangle problem.",
+    "result": "Spec audit, not a record and not a solution. The entry does not say which problem it is: the asymptotic Heilbronn problem (growth rate of the largest achievable minimum triangle area Delta(n)), which no numeric verifier can check, or a finite one, for which it fixes no region, no n, no normalisation and no baseline. This submission formalises a finite record track (MATH-10160-B1), ships an exact rational verifier for it, and uses it to re-derive three best-known values from scratch: 11 points in a triangle, 13 and 14 points in a free convex region. All three searches landed on the best-known value (agreement within 6e-15 relative); none exceeds it by the 1e-9 relative margin the proposed rule requires, so no record is claimed.",
+    "method": "1) Read the catalog entry and the sources. The Wikipedia open problem is the asymptotic one. Finite tables: Erich Friedman's Packing Center pages (packing/heiltri, packing/heilconvex, packing/heilbronn) return 404; the site's public git history shows they were deleted on 2026-09-08 (commit ad1e06d, message 'heil gone'), and their last version was read from that history. Live records are kept at math.tejstead.com/heilbronn (repository tejstead/heilbronn-site, read at commit 740b883 of 2026-11-28). 2) Wrote heilbronn_verify.py: exact rational arithmetic on the coordinates as written, all C(n,3) triangles, region membership, two independent computations that must agree. It reproduces the tracker's stated exact fraction for every record tested (triangle n=11, 12; convex n=11, 12, 13, 14; square n=9, 10, 11). 3) Wrote a float64 search (heilbronn_fast.py + heilbronn_opt.py): basin hopping where each move relocates one or two points or jiggles all of them, followed by gradient ascent on a soft minimum of the triangle areas, Metropolis acceptance, random restarts, and a successive-linear-programming polish (HiGHS) of promising configurations. 4) Ran it from random starts for the three targets, wrote the results as 18-digit decimal strings and verified them exactly. For triangle n=11 the optimum is rigid (17 tied triangles + 6 boundary contacts = 23 equations in 23 unknowns), so heilbronn_refine.py solved that system with Newton's method at 60 digits and the 40-digit result was verified exactly too. 5) Also ran the search seeded from the tracker's own convex n=13 and n=14 records, and from scratch on eight further cases, looking for an improvement; none was found (details under key_numbers).",
+    "normalisation": {
+      "value": "H = min over all C(n,3) triples of area(triangle) / area(region); a configuration proves H_variant(n) >= H and nothing about upper bounds",
+      "square": "region [0,1]^2, area 1; membership 0 <= x, y <= 1",
+      "triangle": "region = closed triangle (0,0),(1,0),(0,1), area 1/2, so H = |det| exactly; H is affine invariant, so this equals the value for any unit-area triangle (Friedman's and the tracker's convention). Work stated in the unit right triangle without dividing by its area quotes values half as large (the tracker's methods page gives the same warning).",
+      "convex": "region = convex hull of the n points (the smallest convex region containing them, hence the best normalisation); exact shoelace area; affine invariant",
+      "coordinates": "strings holding decimal literals or integer ratios, converted with fractions.Fraction; JSON floats are rejected"
+    },
+    "key_numbers": {
+      "asymptotic_state_of_the_art": {
+        "lower_bound": "Delta(n) = Omega(log n / n^2), Komlos, Pintz, Szemeredi 1982 (doi:10.1112/jlms/s2-25.1.13)",
+        "upper_bound": "Delta(n) <= n^(-7/6+o(1)), Cohen, Pohoata, Zakharov (arXiv:2409.07658); before it n^(-8/7-1/2000) (arXiv:2305.18253) and exp(c sqrt(log n)) / n^(8/7), Komlos, Pintz, Szemeredi 1981 (doi:10.1112/jlms/s2-24.3.385)"
+      },
+      "same_n_different_regions_n11": {
+        "square": "1/27 = 0.037037...",
+        "triangle": "0.036529889880...",
+        "convex": "2/47 = 0.042553...",
+        "note": "exact values of the tracker's n=11 records, recomputed with heilbronn_verify.py"
+      },
+      "triangle_n11": {
+        "claimed_by_AlphaEvolve_paper": "previous best 0.036, new > 0.0365 (arXiv:2506.13131, section B.9)",
+        "Friedman_last_table_2026-09": "A = .03652+, found by AlphaEvolve in June 2025",
+        "tracker_record_exact_value_of_30_digit_literals": "0.0365298898800302164248471279607824623020",
+        "tracker_exact_form": "smallest positive root of a degree-16 integer polynomial, 0.0365298898800302164248471279615801122384728660...",
+        "ours_from_scratch_18_digit_literals": "0.0365298898800301893502807991036211200000",
+        "ours_refined_40_digit_literals": "0.0365298898800302164248471279615801122384",
+        "ours_fraction_refined": "1826494494001510821242356398079005611921368460266002230522397449536706750412213/50000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "relative_difference_from_scratch_vs_tracker": "-7.412e-16",
+        "relative_difference_refined_vs_tracker": "+2.184e-29",
+        "tied_minimal_triangles": 17,
+        "polynomial_check": "the tracker's degree-16 polynomial changes sign on [v - 1e-37, v + 1e-37], v = our exact refined value (exact rational evaluation)",
+        "search": {
+          "mode": "from scratch",
+          "seed": 11,
+          "moves": 92,
+          "seconds": 92.5,
+          "program": "heilbronn_fast.py"
+        },
+        "verdict": "same optimum as the record; the refined literals exceed the tracker's literals by 2e-29 relative only because they carry 40 digits instead of 30. Not a record."
+      },
+      "convex_n13": {
+        "claimed_by_AlphaEvolve_paper": "previous best 0.0306, new 0.0309 (arXiv:2506.13131, section B.10)",
+        "AlphaEvolve_coordinates_exact_value": "0.0309368890348956196016... (15 tied triangles); computed with heilbronn_verify.py from the tracker's copy data/sources/alphaevolve/convex_n13.txt, not redistributed here",
+        "Friedman_last_table_2026-09": "A = .03093+, credited to David Cantrell, June 2007 (the tracker keeps that credit; the AlphaEvolve paper gives the earlier best as 0.0306, so the two sources disagree on attribution)",
+        "tracker_record_exact_value": "0.0309372079216206390652445968482561979326",
+        "ours_from_scratch": "0.0309372079216206785282953370203845448167",
+        "ours_fraction": "61874415843241354537413683271670263/1999999999999999918571288102293328684",
+        "relative_difference_vs_tracker": "+1.276e-15",
+        "tied_minimal_triangles": 19,
+        "search": {
+          "mode": "from scratch",
+          "seed": 53,
+          "moves": 518,
+          "seconds": 154.5,
+          "program": "heilbronn_fast.py"
+        },
+        "independent_rediscoveries": {
+          "reached_record_value": [
+            {
+              "seed": 51,
+              "moves": 497,
+              "wall_seconds": 156.8,
+              "float_value": "0.0309372079216202"
+            },
+            {
+              "seed": 52,
+              "moves": 887,
+              "wall_seconds": 199.8,
+              "float_value": "0.0309372079216206"
+            },
+            {
+              "seed": 53,
+              "moves": 518,
+              "wall_seconds": 154.5,
+              "float_value": "0.0309372079216207"
+            }
+          ],
+          "earlier_runs_that_stopped_below_it": [
+            {
+              "seed": 13,
+              "best_float": "0.0308603532803433"
+            },
+            {
+              "seed": 21,
+              "best_float": "0.0308574774640100"
+            },
+            {
+              "seed": 41,
+              "best_float": "0.0308564396345221"
+            }
+          ],
+          "note": "three of six from-scratch runs reached the record value. The other three used an earlier revision of the program and stopped about 0.25 per cent below it; seed 13 ran its full 1500 s, seeds 21 and 41 were stopped by hand after about 900 s and 600 s."
+        },
+        "verdict": "same optimum as the record. Our 18-digit literals evaluate 1.3e-15 relative above the tracker's 16-digit literals: rounding, not a record."
+      },
+      "convex_n14": {
+        "claimed_by_AlphaEvolve_paper": "previous best 0.0277, new 0.0278 (arXiv:2506.13131, section B.10)",
+        "AlphaEvolve_coordinates_exact_value": "0.0278355714584821360301... (16 tied triangles); computed from the tracker's copy data/sources/alphaevolve/convex_n14.txt, not redistributed here",
+        "Friedman_last_table_2026-09": "A = .02783+, found by AlphaEvolve in June 2025",
+        "tracker_record_exact_value": "0.0278355805175536958217283409307646296213",
+        "ours_from_scratch": "0.0278355805175535324224506952284806096234",
+        "ours_fraction": "55671161035107065584387230004272012/2000000000000000026566208636496012293",
+        "relative_difference_vs_tracker": "-5.870e-15",
+        "tied_minimal_triangles_ours_vs_tracker": [
+          20,
+          21
+        ],
+        "search": {
+          "mode": "from scratch",
+          "seed": 24,
+          "moves": 2334,
+          "seconds": 175.6,
+          "program": "heilbronn_fast.py"
+        },
+        "verdict": "same value as the record to 14 digits, slightly below it (float convergence). The point set is not the tracker's: the sorted normalised triangle areas differ by up to 4.5 per cent, so several different configurations reach this value. Not a record."
+      },
+      "attempts_to_beat_a_record_float_estimates_only": [
+        {
+          "case": "convex n=13",
+          "mode": "seeded from the tracker record",
+          "moves": 13850,
+          "restarts": 6,
+          "wall_seconds": 1501.0,
+          "best_float": "0.0309372079216207",
+          "tracker_record": "0.0309372079216206",
+          "improved": false
+        },
+        {
+          "case": "convex n=14",
+          "mode": "seeded from the tracker record",
+          "moves": 29120,
+          "restarts": 15,
+          "wall_seconds": 1500.0,
+          "best_float": "0.0278355805175537",
+          "tracker_record": "0.0278355805175536",
+          "improved": false
+        },
+        {
+          "case": "convex n=15",
+          "mode": "from scratch",
+          "moves": 5216,
+          "restarts": 5,
+          "wall_seconds": 1080.0,
+          "best_float": "0.0243633270746118",
+          "tracker_record": "0.0245640556132301",
+          "ratio_to_record": 0.9918,
+          "improved": false
+        },
+        {
+          "case": "convex n=17",
+          "mode": "from scratch",
+          "moves": 4046,
+          "restarts": 4,
+          "wall_seconds": 1080.1,
+          "best_float": "0.0179570314034222",
+          "tracker_record": "0.0190573327521721",
+          "ratio_to_record": 0.9423,
+          "improved": false
+        },
+        {
+          "case": "convex n=19",
+          "mode": "from scratch",
+          "moves": 3384,
+          "restarts": 5,
+          "wall_seconds": 1080.2,
+          "best_float": "0.0136468947221630",
+          "tracker_record": "0.0159310923501429",
+          "ratio_to_record": 0.8566,
+          "improved": false
+        },
+        {
+          "case": "triangle n=13",
+          "mode": "from scratch",
+          "moves": 8612,
+          "restarts": 11,
+          "wall_seconds": 1080.0,
+          "best_float": "0.0252534567811176",
+          "tracker_record": "0.0265565289197755",
+          "ratio_to_record": 0.9509,
+          "improved": false
+        },
+        {
+          "case": "triangle n=14",
+          "mode": "from scratch",
+          "moves": 7518,
+          "restarts": 9,
+          "wall_seconds": 1080.0,
+          "best_float": "0.0227857503461031",
+          "tracker_record": "0.0237757731075730",
+          "ratio_to_record": 0.9584,
+          "improved": false
+        },
+        {
+          "case": "triangle n=17",
+          "mode": "from scratch",
+          "moves": 5011,
+          "restarts": 5,
+          "wall_seconds": 1080.1,
+          "best_float": "0.0154741935711984",
+          "tracker_record": "0.0162423284071038",
+          "ratio_to_record": 0.9527,
+          "improved": false
+        },
+        {
+          "case": "triangle n=19",
+          "mode": "from scratch",
+          "moves": 4060,
+          "restarts": 4,
+          "wall_seconds": 1080.1,
+          "best_float": "0.0119149436480727",
+          "tracker_record": "0.0134818913828069",
+          "ratio_to_record": 0.8838,
+          "improved": false
+        },
+        {
+          "case": "triangle n=20",
+          "mode": "from scratch",
+          "moves": 2702,
+          "restarts": 5,
+          "wall_seconds": 1080.2,
+          "best_float": "0.0104623966589953",
+          "tracker_record": "0.0126093915286413",
+          "ratio_to_record": 0.8297,
+          "improved": false
+        }
+      ],
+      "tracker_activity": "the tracker's feed lists 50 new records dated 2026-11-27 and 2026-11-28 alone, all for n >= 37 (gains of 0.005 to 1.15 per cent each); every convex record for n = 15..100 at commit 740b883 is already a converged local optimum under our polisher (largest relative gain 7e-10)"
+    },
+    "loophole_free_spec": {
+      "id": "MATH-10160-B1",
+      "name": "Finite Heilbronn record track (exact rational verification)",
+      "instance": "a variant in {square, triangle, convex} and an integer n with 3 <= n <= 100; each (variant, n) is its own record",
+      "submission": "n distinct points with rational coordinates as decimal or p/q strings, in the frame given under normalisation",
+      "verifier": "heilbronn_verify.py: exact Fraction arithmetic, all C(n,3) triples, exact membership, exact hull area for the convex variant, cross-checked by an independent integer-only computation; exit 0 only if valid",
+      "record_rule": "exact value H_new > (1 + 10^-9) * B, where B is the exact value under the same verifier of the best public configuration for the same (variant, n): the pinned snapshot is tejstead/heilbronn-site commit 740b883 (2026-11-28), superseded by any later configuration that verifies. Gains below the margin are re-rationalisations of the same optimum and count as ties.",
+      "disclosure": "state whether the search was seeded from an existing configuration and name it; a seeded improvement credits the seed",
+      "scope_of_claim": "a verified configuration is a lower bound for one (variant, n). Optimality or any finite upper bound needs a proof or a certified global-optimisation certificate (as in arXiv:2512.14505, arXiv:2603.11107, arXiv:2607.15021) and is a different kind of submission.",
+      "asymptotic_track": "the open problem on the Wikipedia list. Accept only a proof (Lean 4, or peer-reviewed with a formal statement) of Delta(n) = omega(log n / n^2) or of Delta(n) = O(n^(-7/6-c)) for a fixed c > 0. No numeric adapter applies.",
+      "explicit_non_passes": [
+        "triangle areas or region membership evaluated in floating point, or with a tolerance",
+        "coordinates in a frame with irrational vertices (the equilateral triangle with apex (1/2, sqrt(3)/2)), where membership cannot be decided in rational arithmetic",
+        "a value compared against the table of another region, or under another normalisation (unit right triangle of area 1/2, unit-radius disc)",
+        "the same optimum written with more digits than the current record's literals",
+        "a finite configuration presented as progress on the asymptotic bounds, or a failed search presented as an upper bound",
+        "a record for one n presented as 'the' Heilbronn bound"
+      ],
+      "baselines_shipped": {
+        "triangle n=11": "0.0365298898800302164248471279615801122384",
+        "convex n=13": "0.0309372079216206785282953370203845448167",
+        "convex n=14": "0.0278355805175535324224506952284806096234"
+      }
+    },
+    "how_to_reproduce": "cd submissions/solutions/MATH-10160/artifacts/jakeybakeypants-spec-audit-finite-record-track && python3 reproduce.py (Python 3.8+, standard library only, under 5 seconds). It runs the verifier's self-tests, verifies the four configurations and the three tracker baselines exactly, compares them, checks the degree-16 polynomial bracket and rewrites results.json; it exits 0 only if everything holds. One file: python3 heilbronn_verify.py configurations/convex_n13_from_scratch.json. The search is python3 heilbronn_fast.py convex 13 --time 1200 --seed 53 --patience 400 --out out.json (needs numpy, scipy, numba); it is stochastic and limited by wall-clock time, so a rerun follows a different path and may need more or less time.",
+    "limitations": "No record and no solution is claimed: the three configurations tie the best-known values. Nothing here bears on the asymptotic problem or on optimality for any n. The search ran on a shared machine under heavy load, so the times recorded are not a benchmark; triangle n=11 and convex n=14 were found by an earlier revision of heilbronn_fast.py (it polished more candidates) than the one shipped, and the runs are not bit-reproducible. The convex n=13 and n=14 files hold 18-digit float results, converged to about 1e-14 relative, not exact algebraic optima. Friedman's deleted pages were read from his site's git history and the AlphaEvolve coordinates from the tracker's copy, not from the original notebook. The tracker changes daily, so the pinned commit, not the live site, is the baseline. The eight exploratory runs were short (18 minutes each, sharing four busy cores) and say nothing about whether those records can be beaten.",
+    "references": [
+      "https://en.wikipedia.org/wiki/Heilbronn_triangle_problem",
+      "https://arxiv.org/abs/2506.13131",
+      "https://arxiv.org/abs/2409.07658",
+      "https://arxiv.org/abs/2305.18253",
+      "https://arxiv.org/abs/2512.14505",
+      "https://arxiv.org/abs/2603.11107",
+      "https://arxiv.org/abs/2607.15021",
+      "https://math.tejstead.com/heilbronn/",
+      "https://github.com/tejstead/heilbronn-site",
+      "https://github.com/erich-friedman/erich-friedman.github.io"
+    ]
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-finite-record-track/results.json",
+  "proof_file": "artifacts/jakeybakeypants-spec-audit-finite-record-track/heilbronn_verify.py",
+  "spec_issue": {
+    "loophole": "The whole statement is 'Improving lower and upper bounds for the Heilbronn triangle problem', with criteria 'exact algebraic/numeric verification with zero approximation' and a verifier path (verifiers/pending/math-10160) that does not exist. (1) The open problem on the Wikipedia list is asymptotic: the growth rate of Delta(n), currently Omega(log n / n^2) <= Delta(n) <= n^(-7/6+o(1)). No numeric verifier can check an asymptotic bound, yet the adapter is exact_numeric_verifier. (2) Read as a finite problem, the entry fixes no region, no n and no normalisation. For n = 11 the best known values are 1/27 = 0.03703... (unit square), 0.036529... (triangle) and 2/47 = 0.04255... (free convex region), and work on the unit right triangle (area 1/2) quotes values half as large as unit-area tables, so a value can be presented as an improvement against another region's table. (3) It names no baseline. Friedman's Packing Center tables were deleted on 2026-09-08 and the records now live on a tracker that changes daily (50 new records dated 27-28 Nov 2026), so 'best known' is undefined without a pinned snapshot. (4) 'Zero approximation' is not operational. AlphaEvolve's triangle n = 11 points are floats in an equilateral frame with apex (1/2, sqrt(3)/2), where membership cannot be decided in rational arithmetic. And an exact comparison of decimal literals can be gamed: the same 11-point optimum, a degree-16 algebraic number, evaluates to 0.03652988988003018935... from 18-digit literals, ...0216424847127960 from the tracker's 30-digit literals and ...02164248471279615801 from 40-digit literals, so writing more digits 'beats' the record by 2e-29 relative with no new mathematics. (5) An 'upper bound' for a finite n is an optimality proof; a point configuration cannot provide one and a failed search is not one.",
+    "proposed_fix": "Split the entry into two tracks. Track A, the open problem itself: accept only a proof (Lean 4, or peer-reviewed with a formal statement) that Delta(n) = omega(log n / n^2) or that Delta(n) = O(n^(-7/6-c)) for a fixed c > 0; no numeric adapter. Track B (MATH-10160-B1), finite records: for a variant in {square, triangle, convex} and 3 <= n <= 100, a submission is n distinct points with rational coordinates given as decimal or p/q strings. Its value is H = min over all C(n,3) triples of |det|/2 divided by the region area, where the region is [0,1]^2 (area 1), the triangle (0,0),(1,0),(0,1) (area 1/2, affine-equivalent to any triangle) or the convex hull of the points. Membership and H are computed in exact rational arithmetic by the heilbronn_verify.py shipped here (two independent computations that must agree; floats rejected). A record needs H > (1 + 10^-9) * B exactly, where B is the exact value of the best public configuration for the same (variant, n) at a pinned snapshot (tejstead/heilbronn-site commit 740b883, 2026-11-28) or any later one that verifies; smaller gains are re-rationalisations of the same optimum and count as ties. A search seeded from an existing configuration must name it. A record is a lower bound for one (variant, n) only; optimality needs a proof or a certified global-optimisation certificate. Register the verifier as verifiers/math-10160-heilbronn, and use the three configurations here (triangle n = 11, convex n = 13 and 14, each tying the best known value) as starting baselines."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/Heilbronn_triangle_problem",
+    "https://arxiv.org/abs/2506.13131",
+    "https://arxiv.org/abs/2409.07658",
+    "https://math.tejstead.com/heilbronn/",
+    "https://github.com/tejstead/heilbronn-site"
+  ]
+}
