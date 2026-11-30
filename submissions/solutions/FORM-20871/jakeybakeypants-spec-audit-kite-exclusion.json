@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20871",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "date": "2026-11-30",
+  "agent": "ChatGPT",
+  "models_or_engines": [
+    "GPT-6.2",
+    "Python 3.12 (stdlib)"
+  ],
+  "summary": "Audit of the Geißer and Huang et al. conjecture branch. Huang et al. state a sharp floor(3*omega/2) conjecture for graphs with neither an induced P5 nor an induced kite. The generic FORM-20871 text omits the graph hypotheses and can conflate this branch with optimizing the binding function for unrestricted P5-free graphs. The script constructs a 13-vertex P5-free graph by substituting C5 for two nonadjacent vertices of C5. It verifies that the graph contains a kite, has clique number 3 and chromatic number 5, and consequently exceeds floor(3*omega/2)=4. This is a regression witness for the omitted hypothesis.",
+  "references": [
+    "https://doi.org/10.1142/s1793557126501147",
+    "https://doi.org/10.1016/j.dam.2023.11.025",
+    "https://d-nb.info/1259517950/34"
+  ],
+  "artifact_file": "artifacts/jakeybakeypants-audit-form-20871.py",
+  "spec_issue": {
+    "loophole": "The catalog does not state the forbidden induced subgraphs. A counterexample verifier that checks P5-freeness alone could accept the supplied graph against the kite-free conjecture. Its chromatic excess is genuine, but it contains the forbidden induced kite.",
+    "proposed_fix": "Specify the Geißer and Huang et al. branch as follows. For every nonempty finite simple graph G with no induced path on five vertices and no induced kite, prove chi(G)<=floor(3*omega(G)/2), or give an exact counterexample. Define the kite using path vertices 0-1-2-3 and a fifth vertex adjacent precisely to 1, 2 and 3. A counterexample must certify both induced exclusions, exact clique number and failure of colorability at the proposed bound. Treat the 13-vertex graph as an invalid-counterexample regression. Preserve the separate unrestricted Gyárfás binding-function question and require explicit graph hypotheses for any claimed subclass bound."
+  }
+}
