@@ -1,0 +1,69 @@
+name: Auto-merge safe submissions
+
+# Runs from the default branch only. Never checks out or executes pull-request
+# (especially fork) code: the script inspects metadata, file lists, blobs, and
+# check runs via the GitHub REST API.
+on:
+  workflow_run:
+    workflows:
+      - "Verify submissions & catalog"
+      - "Lean 4 formal verification"
+      - "Chemistry & biology in-silico verification"
+    types: [completed]
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# SHA-targeted workflow_run jobs must not starve the scheduled/dispatch full
+# sweep: GitHub skips a scheduled run when the same concurrency group is busy.
+# SHA jobs may cancel each other; the 10-minute sweep catches anything missed.
+concurrency:
+  group: auto-merge-submissions-${{ github.event_name == 'workflow_run' && 'sha' || 'sweep' }}
+  cancel-in-progress: ${{ github.event_name == 'workflow_run' }}
+
+jobs:
+  auto-merge:
+    # Skip push-to-main verify runs (merge commits are not open PRs and were
+    # flooding this workflow with no-op SHA lookups). Pull-request CI
+    # completions still trigger a targeted merge attempt.
+    if: >
+      github.event_name != 'workflow_run'
+      || (
+        github.event.workflow_run.conclusion == 'success'
+        && github.event.workflow_run.event != 'push'
+      )
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pull-requests: write
+      checks: read
+      actions: read
+    steps:
+      - name: Checkout trusted default branch only
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Evaluate and squash-merge eligible submission PRs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          WORKFLOW_HEAD_SHA: ${{ github.event.workflow_run.head_sha || '' }}
+          MAX_MERGES_PER_RUN: "80"
+          MAX_INSPECT_PER_RUN: "200"
+        run: |
+          extra=()
+          if [ -n "$WORKFLOW_HEAD_SHA" ]; then
+            extra+=(--sha "$WORKFLOW_HEAD_SHA")
+          fi
+          python .github/scripts/auto_merge_submissions.py --repo "$GITHUB_REPOSITORY" "${extra[@]}"
