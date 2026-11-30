@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "NEURO-10015",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "summary": "The protocol does not require a Bayesian observer's likelihood to be specified independently of the reports it explains. An inverse-Bayes construction fits both calibrated and cue-reversed reports exactly while preserving the same prior and cue frequencies. Their expected accuracies under the controlled task are 90% and 10%, respectively, so exact report fit alone is not evidence for a Bayesian mechanism.",
+  "date": "2026-11-30",
+  "payload": {
+    "repro_filename": "verify_neuro_10015.py",
+    "repro_code": "from math import isclose, log\n\nm = (0.5, 0.5)\ntruth = (0.9, 0.1)\nlosses = []\nfor name, report in [('calibrated', truth), ('cue-reversed', truth[::-1])]:\n    prior = sum(w * r for w, r in zip(m, report))\n    l1 = [w * r / prior for w, r in zip(m, report)]\n    l0 = [w * (1 - r) / (1 - prior) for w, r in zip(m, report)]\n    implied_m = [prior * a + (1 - prior) * b for a, b in zip(l1, l0)]\n    posterior = [prior * a / w for a, w in zip(l1, implied_m)]\n    error = max(abs(p - r) for p, r in zip(posterior, report))\n    accuracy = sum(w * (t if p > 0.5 else 1 - t) for w, t, p in zip(m, truth, posterior))\n    loss = -sum(w * (t * log(p) + (1 - t) * log(1 - p)) for w, t, p in zip(m, truth, posterior))\n    assert isclose(prior, 0.5) and isclose(sum(l1), 1) and isclose(sum(l0), 1)\n    assert all(isclose(a, b) for a, b in zip(implied_m, m)) and error < 1e-12\n    losses.append(loss)\n    print(f'{name}: prior={prior:.1f}, cue masses={implied_m}, max fit error={error:.3g}, accuracy={accuracy:.1%}, expected log loss={loss:.6f}')\ngap = losses[1] - losses[0]\nassert isclose(gap, 0.8 * log(9), abs_tol=1e-12)\nprint(f'Expected log-loss gap: {gap:.6f} nats/trial despite equally exact posterior fits.')\n"
+  },
+  "spec_issue": {
+    "loophole": "The stated validation criteria do not require the observer's likelihood to be constrained independently of the behavior it is meant to explain. For any finite cue distribution m(x) and reports r(x) in [0,1] with 0 < pi = sum_x m(x)r(x) < 1, set P(x|1)=m(x)r(x)/pi and P(x|0)=m(x)(1-r(x))/(1-pi). These likelihoods normalize, preserve m(x), and yield r(x) exactly on all positive-mass cues. The two opposite report policies in the reproduction share prior 0.5 and both fit exactly, but their expected log losses under the actual task law differ by 1.757780 nats per trial. A lookup table and its reverse-engineered Bayesian observer remain indistinguishable on repeated trials with the same cues. This demonstrates a non-identifiability problem for fit-based validation, not acceptance by a deployed verifier.",
+    "proposed_fix": "Define a task-specific Bayesian observer with a prespecified target, information set, and constrained prior, likelihood, and report mapping. If the model uses subjective beliefs, measure them independently or estimate them on training data and freeze the model before testing. Preregister a non-Bayesian comparator and a model-comparison rule. Evaluate forecasts without refitting on held-out cue-reliability or base-rate interventions where the models disagree. State that the result tests the specified observer model against those alternatives, not Bayesian cognition in general."
+  }
+}
