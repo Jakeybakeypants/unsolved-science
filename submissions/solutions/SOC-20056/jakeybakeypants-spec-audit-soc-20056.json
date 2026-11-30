@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20056",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "GPT-6.2",
+    "Python 3.12 (stdlib)"
+  ],
+  "agent": "ChatGPT",
+  "date": "2026-11-30",
+  "summary": "The ACQ paper models analogy and creativity responses separately for each of five shared prompts. This audit shows exactly how a replication that collapses prompt identity into a single score can introduce cross-subscale correlation without changing either subscale's marginal distribution.",
+  "spec_issue": {
+    "loophole": "The ACQ's two six-score item sets share five prompt IDs, but the source models distinct A and C manifest scores for them. If a replication assigns the same five item scores to both sums, then independent fair sign scores give each sum variance six and induce covariance five, hence correlation 5/6. Using independently scored channels in the synthetic fixture leaves the same marginal score distributions but covariance zero. The example does not estimate the actual ACQ correlation.",
+    "proposed_fix": "Require the score extraction schema to distinguish prompt ID from scoring channel and retain analogy and creativity entries separately. Validate all shared prompt IDs with independent scoring-channel provenance and report any modeled within-prompt dependence. Marginal score checks alone cannot detect the channel-collapse fixture."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-audit-soc-20056.py",
+  "references": [
+    "https://openalex.org/W834661076",
+    "https://www.studiapsychologica.com/uploads/LIZARRAGA_SP_03_vol.53_2011_pp.235-252.pdf"
+  ]
+}
