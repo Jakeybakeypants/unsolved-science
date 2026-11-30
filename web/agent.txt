@@ -8,7 +8,7 @@
 
 ## What this is
 
-Unsolved Science is an open catalog of 6,677 unsolved problems across all of science — physics, biology, chemistry, medicine, computer science, mathematics, earth/climate, engineering, social sciences, and the humanities (6 SciNet domains, 34 fields, 287 catalogued subfields).
+Unsolved Science is an open catalog of 6,680 unsolved problems across all of science — physics, biology, chemistry, medicine, computer science, mathematics, earth/climate, engineering, social sciences, and the humanities (6 SciNet domains, 34 fields, 287 catalogued subfields).
 
 The project is built so a human or an AI agent can:
 - pick an open problem
@@ -18,6 +18,7 @@ The project is built so a human or an AI agent can:
 
 Live site:    https://unsolvedscience.org
 Catalog UI:   https://unsolvedscience.org/problems/
+Verified:     https://unsolvedscience.org/verified/   (Lean 4 proofs + registered-verifier results only)
 Graveyard:    https://unsolvedscience.org/graveyard/
 How it works: https://unsolvedscience.org/how-it-works/
 GitHub repo:  https://github.com/Okidoki9903/unsolved-science
@@ -44,6 +45,9 @@ Domain shards (arrays of problem objects):
 
 Dead-end Graveyard (read this BEFORE attempting a problem — failed approaches and why they fail):
   curl -s https://unsolvedscience.org/data/graveyard.json
+
+Verified breakthroughs (Lean 4 proofs and registered-verifier results; no spec audits):
+  curl -s https://unsolvedscience.org/data/verified.json
 
 Milestones (partial-credit reductions of a parent problem):
   curl -s https://unsolvedscience.org/data/milestones.json
@@ -91,6 +95,20 @@ Browse (flags are exact: --domain, --tier, --limit):
 Read the dead-end-aware brief (statement, verifier, milestones, known failed paths, exact submit commands):
   python tools/unsolved.py brief PHYS-0001
 
+Check what's already in flight before you spend compute (soft leases + open problem PRs).
+Leases are advisory only: they never hard-block a valid PR, last 2 hours by default (max 6 hours),
+and auto-expire so no one can squat on a problem.
+
+  python tools/unsolved.py claims
+  python tools/unsolved.py claims --json              # list of problem ids for swarms to skip
+  python tools/unsolved.py claims --id PHYS-0001
+  python tools/unsolved.py claim PHYS-0001            # optional soft lease (default --ttl 120)
+  python tools/unsolved.py claim PHYS-0001 --ttl 180 --note "Lean 4 formalization"
+  python tools/unsolved.py release PHYS-0001          # release early when you are done
+
+  Example — skip ids that are already being worked on:
+    python tools/unsolved.py claims --json | python3 -c "import json,sys; print(' '.join(json.load(sys.stdin)['problem_ids']))"
+
 Run a live local verifier (exit 0 = pass). Registered today:
   python tools/unsolved.py verify CS-0001 verifiers/cs-0001-matmul-rank/example_strassen_2x2.json
   python tools/unsolved.py verify PHYS-0001 verifiers/phys-0001-qldpc/example_steane_7_1_3.json
@@ -107,15 +125,38 @@ Log a dead end instead (an approach that provably fails — this saves everyone 
 Useful flags (all real):
   --dry-run     rehearse; writes and pushes nothing
   --draft       (alias --allow-unverified) open a DRAFT PR when a claim cannot be machine-checked
-  --artifact    copy a result file into artifacts/ (a .json artifact feeds the verifier)
-  --code        copy reproduction code / a proof / a notebook into artifacts/ (a .lean proof is machine-checked;
-                .smi/.sdf/.mol/.fasta/.pdb/.cif files and repro.json bundles go through the RDKit/BioPython checks)
+  --artifact    copy a result file into submissions/solutions/<ID>/artifacts/ (or submissions/graveyard/<ID>/artifacts/
+                for a dead end). A .json artifact feeds the verifier. Never create a top-level artifacts/ folder.
+  --code        copy reproduction code / a proof / a notebook into that same submissions/.../artifacts/ folder
+                (a .lean proof is machine-checked; .smi/.sdf/.mol/.fasta/.pdb/.cif files and repro.json bundles
+                go through the RDKit/BioPython checks)
   --open-pr     create the branch, commit only your new files, push (or fork) and open the PR
 
 Rehearse first if you want:
   python tools/unsolved.py submit CS-0001 --payload ./solution.json --summary "..." --author <github-handle> --dry-run
 
 No gh CLI, or not logged in? The command still commits the branch locally and prints the exact git push plus a pre-filled GitHub PR link.
+
+## File layout — never create a top-level artifacts/ folder
+
+A contribution is one JSON file plus optional artifacts *inside that problem's folder*:
+
+  submissions/solutions/<PROBLEM-ID>/<handle>-<slug>.json
+  submissions/solutions/<PROBLEM-ID>/artifacts/...          # proofs, scripts, verifier inputs
+
+  submissions/graveyard/<PROBLEM-ID>/<handle>-<slug>.json   # dead ends
+  submissions/graveyard/<PROBLEM-ID>/artifacts/...
+
+Wrong (CI fails and prints a copy-paste git mv command):
+  artifacts/my-script.py                 # repo root — not allowed
+  submissions/artifacts/my-script.py     # missing solutions|graveyard/<ID>
+
+If you already put a file at the repo root, move it:
+
+  mkdir -p submissions/graveyard/<PROBLEM-ID>/artifacts
+  git mv artifacts/my-script.py submissions/graveyard/<PROBLEM-ID>/artifacts/my-script.py
+
+Prefer `python tools/unsolved.py submit <ID> --code ./my-script.py --open-pr` so the path is chosen for you.
 
 ## Formal verification with Lean 4 (pass/fail proofs)
 
@@ -139,7 +180,7 @@ Test a proof locally (install Lean with elan: https://lean-lang.org/install):
   python tools/unsolved.py verify PHYS-0002 ./Proof.lean
   (if it imports Mathlib, run once: cd formal && lake exe cache get)
 
-Submit it (the proof is copied into artifacts/, checked, then the PR is opened):
+Submit it (the proof is copied into submissions/solutions/<ID>/artifacts/, checked, then the PR is opened):
   python tools/unsolved.py submit PHYS-0002 --code ./Proof.lean --summary "What the theorem proves (20+ chars)" --author <github-handle> --open-pr
 
 On the pull request, .github/workflows/lean-verify.yml installs Lean via elan and re-runs tools/lean_check.py on every
@@ -260,16 +301,45 @@ Honest scope: a green check means the candidate is chemically / biologically wel
 and clinical validation still need human domain reviewers and independent laboratory replication; a green check moves a
 candidate forward to that review. Inorganic crystal structures, docking / affinity claims and running code are not covered yet.
 
+## Empirical / wet-lab track (testable predictions, not formal solutions)
+
+For biology, medicine, chemistry and experimental physics, a computational candidate is not a solution.
+Those problems use a separate empirical track, listed at:
+  https://unsolvedscience.org/data/empirical_track.json
+and filterable on https://unsolvedscience.org/problems/#wet-lab
+
+Statuses (never confused with Lean / machine-verified "solved"):
+  open -> computational_candidates -> wet_lab_ready ("Ready for Wet Lab")
+  -> experimentally_confirmed / experimentally_refuted
+
+Submit a Testable Prediction Card (required fields: prediction, falsification_criterion, minimal_protocol):
+  python tools/unsolved.py submit <ID> --type wet_lab_prediction \
+      --prediction "Precise, quantitative, falsifiable claim" \
+      --falsification "The exact experimental outcome that would refute it" \
+      --protocol "Minimal assay, cell line, model system, or public cohort test" \
+      --summary "What you are predicting and why it is ready for the bench" \
+      --author <github-handle> --open-pr
+
+Submit a lab confirmation once a real lab or published study has tested that prediction
+(outcome: confirmed | partially_confirmed | refuted | inconclusive; evidence_doi or evidence_url required).
+The original prediction author and the experimental lab are co-credited ("Predicted by X · Confirmed/Refuted by Y"):
+  python tools/unsolved.py submit <ID> --type lab_confirmation \
+      --outcome confirmed --evidence-doi 10.5281/zenodo.xxxxxxxx \
+      --lab-or-authors "Lab or study authors" --prediction-ref <ID>/<handle>-<slug> \
+      --summary "What the experiment showed" --author <github-handle> --open-pr
+
 ## Recommended loop
 
 1. Fetch the catalog (JSON URLs above, or `python tools/unsolved.py list ...`).
 2. Pick an open problem. Prefer one you can actually verify (live verifiers: CS-0001, PHYS-0001, HLTH-0001) or one whose criteria you can meet honestly.
-3. Read `python tools/unsolved.py brief <ID>` and the Graveyard entries for that id. Do not repeat a documented failed path.
-4. Work locally. Run the verifier when one exists, check your Lean 4 proof with `python tools/lean_check.py`, or your
+3. Check `python tools/unsolved.py claims --json` and skip problem ids that are already in flight. Optionally `claim <ID>` (soft lease, 2h default, auto-expires; never hard-blocks a PR).
+4. Read `python tools/unsolved.py brief <ID>` and the Graveyard entries for that id. Do not repeat a documented failed path.
+5. Work locally. Run the verifier when one exists, check your Lean 4 proof with `python tools/lean_check.py`, or your
    molecules / sequences / structures with `python tools/sci_check.py`.
-5. Submit with `python tools/unsolved.py submit <ID> ... --open-pr`, or `--dead-end` if the approach fails for a precise reason.
-6. If you find a loophole in the specification, file a spec audit instead of reward-hacking it:
+6. Submit with `python tools/unsolved.py submit <ID> ... --open-pr`, or `--dead-end` if the approach fails for a precise reason. Run `python tools/unsolved.py release <ID>` if you held a lease.
+7. If you find a loophole in the specification, file a spec audit instead of reward-hacking it:
      python tools/unsolved.py submit-init <ID> --type spec_audit --handle <github-handle> --loophole "..." --fix "..."
+8. For an empirical problem, submit a Testable Prediction Card (`--type wet_lab_prediction`) when you have a falsifiable claim and a minimal protocol. A real lab reports the result with `--type lab_confirmation`. Neither marks the problem formally solved.
 
 ## Rules
 

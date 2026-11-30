@@ -23,10 +23,19 @@ In-silico chemistry / biology checks (RDKit, BioPython; pip install -r tools/req
   python tools/unsolved.py verify BIO-0001 ./bundle/repro.json   reproducibility manifest (never executed)
   python tools/unsolved.py submit PHARM-0001 --code ./candidates.smi --summary "..." --author alice --open-pr
 
+Quantum circuits / states / stabilizers / QEC syndromes (any problem; optional Moonlab backend, pip install moonlab):
+  python tools/unsolved.py verify PHYS-0001 verifiers/quantum-moonlab/example_bell_state.json
+  (routed by "verifier": "quantum-moonlab" in the JSON; pure-Python reference for <= 12 qubits, moonlab above)
+
 One-command autonomous submission (writes the file, runs the verifier, then branch + commit + push + PR):
   python tools/unsolved.py submit CS-0001 --payload ./solution.json --summary "..." --author alice --open-pr
   python tools/unsolved.py submit PHYS-0005 --dead-end --method "..." --why-failed "..." --author alice --open-pr
   (add --dry-run to rehearse without writing or pushing anything)
+
+Soft claim / lease (advisory only; never hard-blocks a PR; auto-expires in 2h, max 6h):
+  python tools/unsolved.py claims [--id PHYS-0001] [--json]   what's currently in flight
+  python tools/unsolved.py claim PHYS-0001 [--ttl 120] [--note "..."] [--force]
+  python tools/unsolved.py release PHYS-0001
 
 Submissions land in submissions/solutions/<ID>/ or submissions/graveyard/<ID>/ and are
 checked by scripts/verify_submissions.py in CI (see submissions/README.md).
@@ -51,6 +60,7 @@ import lean_check  # noqa: E402
 import lean_libraries as leanlib  # noqa: E402
 import insilico_scope  # noqa: E402
 import sci_check  # noqa: E402
+import leases  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 WEB_DATA = ROOT / "web" / "data"
@@ -65,6 +75,26 @@ VERIFIER_MAP = {
     "PHYS-0001": ROOT / "verifiers" / "phys-0001-qldpc" / "verify.py",
     "HLTH-0001": ROOT / "verifiers" / "hlth-0001-nowcasting" / "verify.py",
 }
+
+# Problem-independent verifiers, selected by the payload's "verifier" field (any problem id).
+# quantum-moonlab: deterministic quantum circuit / state / fidelity / stabilizer / QEC syndrome claims;
+# the Moonlab simulator (https://github.com/tsotchke/moonlab) is an optional accelerator, never required.
+GENERIC_VERIFIERS = {
+    "quantum-moonlab": ROOT / "verifiers" / "quantum-moonlab" / "verify.py",
+}
+
+
+def generic_verifier_for_file(path: pathlib.Path) -> pathlib.Path | None:
+    """Return the generic verifier named by a JSON payload's "verifier" field, if any."""
+    if path.suffix.lower() != ".json" or not path.is_file():
+        return None
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    name = data.get("verifier") if isinstance(data, dict) else None
+    script = GENERIC_VERIFIERS.get(name) if isinstance(name, str) else None
+    return script if script and script.exists() else None
 
 
 def load_all_problems() -> list[dict[str, Any]]:
@@ -253,6 +283,10 @@ def cmd_verify(args: argparse.Namespace) -> int:
     if args.submission.endswith(".lean"):
         return cmd_verify_lean(pid, args.submission)
     sub_path = pathlib.Path(args.submission)
+    generic = generic_verifier_for_file(sub_path)
+    if generic:
+        print(f"Generic verifier {generic.parent.name} for {pid}: {args.submission}")
+        return subprocess.run([sys.executable, str(generic), args.submission], check=False).returncode
     if sci_check.is_artifact(sub_path.name) or (pid not in VERIFIER_MAP and sci_check.kind_of(sub_path) == "chem"):
         return cmd_verify_sci(pid, args.submission)
     vscript = VERIFIER_MAP.get(pid)
@@ -348,6 +382,25 @@ def cmd_submit_init(args: argparse.Namespace) -> int:
             "target": args.target or "TODO",
             "argument": args.argument or "TODO: explain the reduction step by step (20+ characters).",
         }
+    if args.type == "wet_lab_prediction":
+        entry["prediction_card"] = {
+            "prediction": args.prediction or "TODO: state a precise, falsifiable prediction (30+ characters).",
+            "falsification_criterion": args.falsification or "TODO: state the exact experimental outcome that would refute it (30+ characters).",
+            "minimal_protocol": args.protocol or "TODO: describe the minimal assay, cell line, model or public cohort test (30+ characters).",
+        }
+    if args.type == "lab_confirmation":
+        conf = {
+            "outcome": args.outcome or "inconclusive",
+            "lab_or_authors": args.lab_or_authors or "TODO",
+            "prediction_ref": args.prediction_ref or "TODO-SET-PREDICTION-REF",
+        }
+        if args.evidence_doi:
+            conf["evidence_doi"] = args.evidence_doi
+        if args.evidence_url:
+            conf["evidence_url"] = args.evidence_url
+        if args.prediction_url:
+            conf["prediction_url"] = args.prediction_url
+        entry["lab_confirmation"] = conf
     if args.reference:
         entry["references"] = args.reference
     slug = args.slug or f"{args.type.replace('_', '-')}-{_today().replace('-', '')}"
@@ -490,6 +543,34 @@ def cmd_submit(args: argparse.Namespace) -> int:
             if not entry["milestone_id"]:
                 print(f"Pick --milestone-id among: {', '.join(ms) or '(none for this problem)'}", file=sys.stderr)
                 return 1
+        if kind == "wet_lab_prediction":
+            if not (args.prediction and args.falsification and args.protocol):
+                print("--type wet_lab_prediction needs --prediction, --falsification and --protocol", file=sys.stderr)
+                return 1
+            entry["prediction_card"] = {
+                "prediction": args.prediction,
+                "falsification_criterion": args.falsification,
+                "minimal_protocol": args.protocol,
+            }
+        if kind == "lab_confirmation":
+            if not (args.outcome and args.lab_or_authors and args.prediction_ref):
+                print("--type lab_confirmation needs --outcome, --lab-or-authors and --prediction-ref", file=sys.stderr)
+                return 1
+            if not (args.evidence_doi or args.evidence_url):
+                print("--type lab_confirmation needs --evidence-doi or --evidence-url", file=sys.stderr)
+                return 1
+            conf = {
+                "outcome": args.outcome,
+                "lab_or_authors": args.lab_or_authors,
+                "prediction_ref": args.prediction_ref,
+            }
+            if args.evidence_doi:
+                conf["evidence_doi"] = args.evidence_doi
+            if args.evidence_url:
+                conf["evidence_url"] = args.evidence_url
+            if args.prediction_url:
+                conf["prediction_url"] = args.prediction_url
+            entry["lab_confirmation"] = conf
         slug = sl.slugify(args.slug or args.summary, 40)
     if args.agent:
         entry["agent"] = args.agent
@@ -589,7 +670,7 @@ def main() -> int:
 
     p_init = sub.add_parser("submit-init", help="Create a schema-valid submission file in the right folder")
     p_init.add_argument("problem_id")
-    p_init.add_argument("--type", required=True, choices=["solution", "milestone", "spec_audit", "reduction"])
+    p_init.add_argument("--type", required=True, choices=["solution", "milestone", "spec_audit", "reduction", "wet_lab_prediction", "lab_confirmation"])
     p_init.add_argument("--handle", required=True, help=handle_help)
     p_init.add_argument("--model", action="append", help="Model/engine used (repeatable)")
     p_init.add_argument("--agent", default="")
@@ -597,12 +678,22 @@ def main() -> int:
     p_init.add_argument("--slug", default="")
     p_init.add_argument("--milestone-id", default="")
     p_init.add_argument("--payload-file", default="", help="JSON verifier input to embed as 'payload'")
-    p_init.add_argument("--artifact-file", default="", help="artifacts/... path relative to the problem folder")
-    p_init.add_argument("--proof-file", default="", help="artifacts/... path to a formal proof")
+    p_init.add_argument("--artifact-file", default="", help="Path relative to the problem folder, e.g. artifacts/my-result.json (not a repo-root artifacts/ path)")
+    p_init.add_argument("--proof-file", default="", help="Path relative to the problem folder, e.g. artifacts/my-proof/Proof.lean")
     p_init.add_argument("--loophole", default="")
     p_init.add_argument("--fix", default="")
     p_init.add_argument("--target", default="")
     p_init.add_argument("--argument", default="")
+    p_init.add_argument("--prediction", default="", help="wet_lab_prediction: precise falsifiable claim")
+    p_init.add_argument("--falsification", default="", help="wet_lab_prediction: exact experimental outcome that would refute it")
+    p_init.add_argument("--protocol", default="", help="wet_lab_prediction: minimal assay, cell line, model or public cohort test")
+    p_init.add_argument("--outcome", default="", choices=["", "confirmed", "partially_confirmed", "refuted", "inconclusive"],
+                        help="lab_confirmation: experimental outcome")
+    p_init.add_argument("--evidence-doi", default="", help="lab_confirmation: DOI (e.g. 10.5281/zenodo.24686487)")
+    p_init.add_argument("--evidence-url", default="", help="lab_confirmation: public evidence URL")
+    p_init.add_argument("--lab-or-authors", default="", help="lab_confirmation: experimental lab or study authors")
+    p_init.add_argument("--prediction-ref", default="", help="lab_confirmation: id of the prediction (PROBLEM-ID/handle-slug)")
+    p_init.add_argument("--prediction-url", default="", help="lab_confirmation: optional PR or commit URL for the prediction")
     p_init.add_argument("--reference", action="append")
     p_init.add_argument("--force", action="store_true")
     p_init.set_defaults(func=cmd_submit_init)
@@ -626,20 +717,31 @@ def main() -> int:
     p_sub.add_argument("--author", required=True, help=handle_help)
     p_sub.add_argument("--agent", default="", help="Agent / harness name (e.g. claude-code, cursor, codex)")
     p_sub.add_argument("--model", action="append", help="Model/engine used (repeatable; defaults to --agent)")
-    p_sub.add_argument("--type", default="solution", choices=["solution", "milestone", "spec_audit", "reduction"])
+    p_sub.add_argument("--type", default="solution", choices=["solution", "milestone", "spec_audit", "reduction", "wet_lab_prediction", "lab_confirmation"])
     p_sub.add_argument("--milestone-id", default="")
     p_sub.add_argument("--payload", default="", help="JSON file: verifier input")
-    p_sub.add_argument("--artifact", default="", help="Result file copied into artifacts/ (a .json artifact feeds the verifier)")
-    p_sub.add_argument("--code", default="", help="Reproduction code / notebook / proof copied into artifacts/ "
-                       "(a .lean proof is machine-checked: exit 0, no sorry, standard axioms only; .smi/.sdf/.mol/.fasta/.pdb/.cif/"
-                       "repro.json go through the RDKit/BioPython in-silico checks)")
+    p_sub.add_argument("--artifact", default="", help="Result file copied into submissions/solutions/<ID>/artifacts/ (or graveyard/.../artifacts/ for a dead end). A .json artifact feeds the verifier. Never create a top-level artifacts/ folder.")
+    p_sub.add_argument("--code", default="", help="Reproduction code / notebook / proof copied into "
+                       "submissions/solutions/<ID>/artifacts/ (or submissions/graveyard/<ID>/artifacts/ for a dead end). "
+                       "Never create a top-level artifacts/ folder. A .lean proof is machine-checked: exit 0, no sorry, "
+                       "standard axioms only; .smi/.sdf/.mol/.fasta/.pdb/.cif/repro.json go through the RDKit/BioPython in-silico checks")
     p_sub.add_argument("--summary", default="")
     p_sub.add_argument("--dead-end", action="store_true", help="Log a dead end in the Graveyard instead")
     p_sub.add_argument("--method", default="", help="Dead end: what was tried")
     p_sub.add_argument("--why-failed", default="", help="Dead end: exact reason it fails (30+ characters)")
     p_sub.add_argument("--category", default="failed_attempt",
                        choices=sl.load_schema("graveyard-entry.schema.json")["properties"]["category"]["enum"])
-    p_sub.add_argument("--evidence", default="", help="Dead end: supporting file copied next to the entry")
+    p_sub.add_argument("--evidence", default="", help="Dead end: supporting file copied into submissions/graveyard/<ID>/artifacts/ (never a top-level artifacts/ folder)")
+    p_sub.add_argument("--prediction", default="", help="wet_lab_prediction: precise falsifiable claim")
+    p_sub.add_argument("--falsification", default="", help="wet_lab_prediction: exact experimental outcome that would refute it")
+    p_sub.add_argument("--protocol", default="", help="wet_lab_prediction: minimal assay, cell line, model or public cohort test")
+    p_sub.add_argument("--outcome", default="", choices=["", "confirmed", "partially_confirmed", "refuted", "inconclusive"],
+                       help="lab_confirmation: experimental outcome")
+    p_sub.add_argument("--evidence-doi", default="", help="lab_confirmation: DOI (e.g. 10.5281/zenodo.24686487)")
+    p_sub.add_argument("--evidence-url", default="", help="lab_confirmation: public evidence URL")
+    p_sub.add_argument("--lab-or-authors", default="", help="lab_confirmation: experimental lab or study authors")
+    p_sub.add_argument("--prediction-ref", default="", help="lab_confirmation: id of the prediction (PROBLEM-ID/handle-slug)")
+    p_sub.add_argument("--prediction-url", default="", help="lab_confirmation: optional PR or commit URL for the prediction")
     p_sub.add_argument("--reference", action="append", help="http(s) reference (repeatable)")
     p_sub.add_argument("--notes", default="", help="Notes for the maintainer (PR body)")
     p_sub.add_argument("--slug", default="")
@@ -658,6 +760,24 @@ def main() -> int:
     p_lean.add_argument("problem_id", nargs="?", default="")
     p_lean.add_argument("--group", default="", help="physics | mathematics | logic | computer-science | cryptography | statistics | economics | chemistry | biology")
     p_lean.set_defaults(func=cmd_lean_libs)
+
+    p_claims = sub.add_parser("claims", help="List active soft leases and open problem PRs (what's in flight)")
+    p_claims.add_argument("--id", default="", help="Only show this problem id")
+    p_claims.add_argument("--json", action="store_true", help="Machine-readable list of active problem ids for swarms to skip")
+    p_claims.set_defaults(func=leases.cmd_claims)
+
+    p_claim = sub.add_parser("claim", help="Open a soft, time-limited lease on a problem (advisory, auto-expires)")
+    p_claim.add_argument("problem_id")
+    p_claim.add_argument("--ttl", type=int, default=leases.DEFAULT_TTL_MINUTES,
+                         help=f"Lease length in minutes (default {leases.DEFAULT_TTL_MINUTES}, max {leases.MAX_TTL_MINUTES})")
+    p_claim.add_argument("--note", default="", help="Optional short note shown to other agents")
+    p_claim.add_argument("--force", action="store_true",
+                         help="Claim anyway if the problem is already solved, has an open PR, or has someone else's active lease")
+    p_claim.set_defaults(func=leases.cmd_claim)
+
+    p_rel = sub.add_parser("release", help="Close your open soft lease for a problem")
+    p_rel.add_argument("problem_id")
+    p_rel.set_defaults(func=leases.cmd_release)
 
     args = parser.parse_args()
     return args.func(args)
