@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10216",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "CaDiCaL 3.1.0",
+    "drat-trim",
+    "SymPy"
+  ],
+  "agent": "Claude Code",
+  "summary": "Spec audit: MATH-10216 has no certificate format, so float-tolerance edges or an unchecked 'UNSAT' would pass. Adds an exact pipeline: Parts' 509-vertex graph certified (2442 exact unit edges, drat-trim-checked DRAT proof of no 4-colouring); notes the new 449-vertex record (edges checked here) and the claimed chi>=6 preprint.",
+  "date": "2026-11-30",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-509-drat/results.json",
+  "proof_file": "artifacts/jakeybakeypants-spec-audit-509-drat/run_all.sh",
+  "payload": {
+    "problem_id": "MATH-10216",
+    "result": "Spec audit with a certified verification pipeline, not a new bound. Parts' 509-vertex graph, fetched from the Polymath16 Dropbox folder Parts linked, is certified exactly: 2442 exact unit edges (all coordinates lie in Q(sqrt3, sqrt5, sqrt11) once Sqrt[5(7+-Sqrt33)/2] is denested to (Sqrt55+-Sqrt15)/2), every other pair a certified non-edge, and no 4-colouring, by a CaDiCaL DRAT proof checked by drat-trim. Heule's 510-vertex graph reproduces his published edge list exactly and is also DRAT-certified. The newer 449-vertex record graph G449 is independently checked to be a unit-distance graph with 2198 edges matching its sparse6 file, but its UNSAT proof was not re-run.",
+    "key_numbers": {
+      "parts_509_vertices": 509,
+      "parts_509_edges_exact": 2442,
+      "parts_509_vtx_sha256": "9e2cc20364b3db2b4a032bfec2c89ea6791ddb6d80379df2de659536be6624ae",
+      "parts_509_edges_sha256": "5a95127767cb370f25f5865f057cab9b4a7ee9a72e2f73ad126ae390d71d487c",
+      "parts_509_pairs_certified_non_edges": 126844,
+      "parts_509_sympy_crosscheck_edges_zero": 2442,
+      "parts_509_sat_sbp": "UNSAT in 13.26 s, DRAT proof 22,199,334 bytes (112,226 lemmas, sha256 7fde2e39a092b36ca8c2ffbeecc763eabb92a51678d94649d097266f735bcc7b), drat-trim s VERIFIED in 9.56 s",
+      "parts_509_sat_plain": "UNSAT in 1127.12 s, DRAT proof 546,795,617 bytes (2,352,651 lemmas, sha256 a36a5ca150e3ac84faa43e850bdec71455b66256286d66d6810700bc6a5215a3), drat-trim s VERIFIED in 933.2 s",
+      "parts_509_five_colouring_proper": true,
+      "heule_510_edges_exact": 2504,
+      "heule_510_edges_match_published_510_edge": true,
+      "heule_510_sat_sbp": "UNSAT in 10.47 s, DRAT proof 14,332,468 bytes (82,003 lemmas, sha256 5d71eec1a8a079a0bda01933b5f7b099433e06c862d7f219a8fe70f647cdeb14), drat-trim s VERIFIED in 8.75 s",
+      "g449_vertices": 449,
+      "g449_edges_exact": 2198,
+      "g449_k21_sha256": "58a45c4e653ff63e0218e1dec988e0a532905969dda3fc7bf84a3c83874a3848",
+      "g449_edges_match_published_sparse6": true,
+      "g449_stated_5_colouring_proper": true,
+      "float_demo_fake_edges_accepted_at_tol_1e-9": 10
+    },
+    "method": "verify_unit_distance.py parses each coordinate into Q[s_p]/(s_p^2-p), a ring that maps homomorphically onto the reals, so D=|p_u-p_v|^2-1 being the zero element proves an exact unit distance; non-edges are certified by 240-bit outward-rounded interval enclosures excluding 1. crosscheck_sympy.py redoes every edge with SymPy's own parser (expand gives exactly 0). sat_pipeline.py writes the standard 4-colouring CNF (plain, and with one triangle's colours fixed), solves it with CaDiCaL writing a text DRAT proof, and checks the proof with drat-trim against the same CNF. verify_g449.py implements arithmetic in Z[X]/Phi_42 (Phi_42 from SymPy) from the G449 README's format description and decodes sparse6 itself. five_colouring.py finds and checks proper 5-colourings. loophole_demo.py shows the float-tolerance attack.",
+    "sources": {
+      "parts_509": "https://www.dropbox.com/sh/o5jdo163zycx5sc/AAB7ll1DfO36ILTISP4G0TX9a (file v509e2442.vtx, linked by J. Parts in his 2020-03-07 comment on the Polymath16 fifteenth thread; zip sha256 5463ebae9639235024ca29034bfc321c1dfb079c277581a6251eed72be4f6741). Byte-identical after LF->CRLF to vtx/509_parts.vtx in github.com/vasnesterov/HadwigerNelson at ad78435.",
+      "heule_510": "github.com/marijnheule/CNP-SAT at bb41495, vtx/510.vtx and edge/510.edge",
+      "g449": "github.com/bprzybocki/G449 at 125bfda, G449.k21 and G449.s6",
+      "tools": "CaDiCaL 3.1.0 (github.com/arminbiere/cadical e4d9bd9), drat-trim (github.com/marijnheule/drat-trim 2e3b2dc), python-sat 1.9.dev25, SymPy 1.14.0, mpmath 1.3.0"
+    },
+    "status_notes": [
+      "Smallest published 5-chromatic planar unit-distance graph: 449 vertices, 2198 edges (Heule and Przybocki, arXiv:2611.28518, submitted 2026-11-21); edges verified here, non-4-colourability taken from the authors' LSR proof log (not re-run).",
+      "Previous record 509 vertices, 2442 edges: J. Parts, 'Graph minimization, focusing on the example of 5-chromatic unit-distance graphs in the plane', Geombinatorics 29(4) (2020) 137-166, arXiv:2010.12665; fully re-certified here.",
+      "Claimed chi(R^2)>=6: OpenAI, 'The Euclidean plane is not five-colorable' (preprint dated 2026-09-23, github.com/openai/math); non-constructive, not peer reviewed, not checked here. No finite 6-chromatic unit-distance graph is known (as stated in arXiv:2611.28518).",
+      "Spherical 5-chromatic unit-distance graphs (e.g. the 231-vertex graph in preprints.org 10.20944/preprints202610.0589.v1) are on spheres in R^3, not planar, and do not bear on this record.",
+      "The Lean formalisation vasnesterov/HadwigerNelson says Parts' graph is beyond its build_edge tactic because of Sqrt[(5*(7+Sqrt[33]))/2]; that radical equals (Sqrt[55]+Sqrt[15])/2, so all 509 coordinates are linear combinations of square roots and should be within the tactic's scope after rewriting."
+    ],
+    "how_to_reproduce": "cd artifacts/jakeybakeypants-spec-audit-509-drat && bash run_all.sh  (builds pinned CaDiCaL and drat-trim with build_tools.sh, downloads and hash-checks the graphs with fetch_data.sh, regenerates data/*.edges and results.json; VARIANTS=sbp skips the slow symmetry-free run). CaDiCaL is deterministic for fixed version, options and input, so the proof hashes in results.json are reproducible on the same build.",
+    "limitations": "No new graph and no new bound. G449's non-4-colourability was not re-run (about 4.6 h of solver and checker time on the authors' machine). The OpenAI chi>=6 claim was not examined. The Geombinatorics paper itself was not read; the 509/2442 figures are from Parts' arXiv abstract and file name. Timings are from a heavily shared 4-core container.",
+    "loophole": "The catalog statement is a truncated wiki fragment ('The Hadwiger-Nelson problem on the chromatic number of unit distance graphs{{citation'): it names no quantity to improve, no target bound and no certificate format, and the adapter (exact_numeric_verifier, verifiers/pending/math-10216) has no verifier. 'Exact algebraic/numeric verification' is not defined for the two things a chromatic-number claim needs: (1) that every edge is exactly unit length and (2) that no 4- (or 5-)colouring exists. Gaming routes that the wording does not exclude: edges found with a float tolerance (perturbing one vertex of Parts' 509-vertex graph by 1e-11 keeps all 2442 edges under |d-1|<1e-9, although 10 of them are no longer unit distances); a solver's bare 'UNSAT' with no checked proof; an encoding with unjustified symmetry-breaking or a CNF the submitter wrote, so the checked formula is not the colouring formula of the graph; a re-derivation of the known chi>=5 presented as progress; a measurable or regular-colouring bound (Falconer's chi_m>=5) passed off as the unrestricted problem. The stated state of the art is also stale: the smallest published 5-chromatic unit-distance graph now has 449 vertices (Heule and Przybocki, arXiv:2611.28518, 2026-11-21; previously 509, Parts 2020), and an OpenAI preprint (2026-09-23) claims chi(R^2)>=6 by a non-constructive argument, which this audit did not check."
+  },
+  "spec_issue": {
+    "loophole": "The catalog statement is a truncated wiki fragment ('The Hadwiger-Nelson problem on the chromatic number of unit distance graphs{{citation'): it names no quantity to improve, no target bound and no certificate format, and the adapter (exact_numeric_verifier, verifiers/pending/math-10216) has no verifier. 'Exact algebraic/numeric verification' is not defined for the two things a chromatic-number claim needs: (1) that every edge is exactly unit length and (2) that no 4- (or 5-)colouring exists. Gaming routes that the wording does not exclude: edges found with a float tolerance (perturbing one vertex of Parts' 509-vertex graph by 1e-11 keeps all 2442 edges under |d-1|<1e-9, although 10 of them are no longer unit distances); a solver's bare 'UNSAT' with no checked proof; an encoding with unjustified symmetry-breaking or a CNF the submitter wrote, so the checked formula is not the colouring formula of the graph; a re-derivation of the known chi>=5 presented as progress; a measurable or regular-colouring bound (Falconer's chi_m>=5) passed off as the unrestricted problem. The stated state of the art is also stale: the smallest published 5-chromatic unit-distance graph now has 449 vertices (Heule and Przybocki, arXiv:2611.28518, 2026-11-21; previously 509, Parts 2020), and an OpenAI preprint (2026-09-23) claims chi(R^2)>=6 by a non-constructive argument, which this audit did not check.",
+    "proposed_fix": "Restate MATH-10216 as three tracks with machine-checkable certificates. (A) Record track: a planar unit-distance graph with fewer than 449 vertices that is not 4-colourable. Payload: exact coordinates in a declared format (Mathematica radicals over Q(sqrt p) with only denestable nested roots, or integer vectors over a cyclotomic basis as in G449.k21). The verifier, not the submitter, recomputes all O(n^2) pairs exactly (zero test in the number field; no tolerances), builds the standard CNF (one at-least-one clause per vertex, k clauses per edge), and checks a DRAT/LRAT/LSR proof of UNSAT with drat-trim, cake_lpr or lsr-check against that CNF; symmetry breaking must be derived inside the proof or limited to fixing one verified triangle's colours. Store proof hash plus regeneration script, not the proof. (B) 6-chromatic track: a finite unit-distance graph with the same certificate for 5 colours (none is known); a non-constructive chi>=6 argument counts only as a Lean 4 proof with the standard axioms. (C) Upper-bound track: an explicit proper 6-colouring of the plane with exact geometry. The attached pipeline (exact verifier, SymPy cross-check, CNF builder, CaDiCaL+drat-trim, independent cyclotomic check of G449) is a ready reference implementation for track A."
+  },
+  "references": [
+    "https://arxiv.org/abs/1804.02385",
+    "https://arxiv.org/abs/1805.12181",
+    "https://arxiv.org/abs/2010.12665",
+    "https://arxiv.org/abs/2611.28518",
+    "https://github.com/bprzybocki/G449",
+    "https://github.com/marijnheule/CNP-SAT",
+    "https://github.com/vasnesterov/HadwigerNelson",
+    "https://dustingmixon.wordpress.com/2019/12/12/polymath16-fifteenth-thread-writing-the-paper-and-chasing-down-loose-ends/",
+    "https://github.com/openai/math/blob/main/preprints/The-Euclidean-plane-is-not-five-colorable-September-23-2026/paper.pdf",
+    "https://github.com/marijnheule/drat-trim",
+    "https://github.com/arminbiere/cadical"
+  ]
+}
