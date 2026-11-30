@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21510",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "date": "2026-11-30",
+  "agent": "ChatGPT",
+  "models_or_engines": [
+    "GPT-6.2",
+    "Python 3.12 (stdlib)"
+  ],
+  "summary": "For an orthogonal signed charge basis with positive lengths a_i, the squared inradius is 1/sum_i(a_i^-2). In the paper's d=4 normalization, individual norm checks pass for two lengths 3/4, while the convex hull fails.",
+  "artifact_file": "artifacts/jakeybakeypants-audit-phys-21510.py",
+  "spec_issue": {
+    "loophole": "Section 3 states a multi-cycle convex-hull condition in the charge metric. Testing individual vector lengths does not certify this condition. In an orthonormal basis, the hull of the signed points \u00b1a_i e_i is exactly the intersection of halfspaces sum_i sigma_i*x_i/a_i <= 1 over sign vectors sigma. Every facet normal has squared norm sum_i(a_i^-2), so its reciprocal is the exact squared inradius. With two lengths 3/4, each squared vector length is 9/16, above the d=4 squared radius 1/2, while the hull inradius squared is 9/32. These synthetic vectors do not stand for cycles in a particular compactification.",
+    "proposed_fix": "Require a metric-aware all-facet containment check for any finite explicit hull, with the dimension, radius, charge vectors and normalization provided. For an orthogonal signed basis the verifier can use the exact reciprocal-sum comparison. Include equal lengths 3/4 as a rejection control and equal lengths 1 as an equality control."
+  },
+  "references": [
+    "https://doi.org/10.1007/jhep04(2016)157",
+    "https://arxiv.org/abs/1512.03768"
+  ]
+}
