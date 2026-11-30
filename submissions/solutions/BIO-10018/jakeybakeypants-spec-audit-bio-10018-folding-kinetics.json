@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10018",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "summary": "Spec audit of BIO-10018 (protein folding pathways and kinetics): exposes missing falsifiable observables, endpoint RMSD/TM-score loophole blind to 10^6x rate differences, optional wet-lab \"or\" expert review, fast-folder benchmark gaming, single-trajectory anecdotes, and unverifiable local compute.",
+  "date": "2026-11-30",
+  "agent": "Antigravity",
+  "references": [
+    "https://doi.org/10.1126/science.1208351"
+  ],
+  "proof_file": "artifacts/jakeybakeypants-spec-audit-bio-10018-folding-kinetics/verify_bio_10018_kinetics_vs_endpoint.py",
+  "spec_issue": {
+    "loophole": "1) Spec describes a research gap rather than a measurable task (no target proteins, observables, or error tolerances). 2) Native endpoint metrics (RMSD/TM-score/pLDDT) are not excluded, allowing static structure predictors to pass despite zero kinetic/pathway information (identical RMSD=0.0 A can differ by >10^6x in k_f). 3) \"Experimental lab confirmation or expert review\" lets subjective review bypass empirical testing without reviewer rubrics or COI rules. 4) Submitter-chosen benchmarks allow cherry-picking microsecond fast folders with public D.E. Shaw/Folding@home trajectories. 5) Single folding trajectories or unconverged MSMs pass without transition-count or CI requirements. 6) Specialized-hardware trajectories on contributor_local cannot be independently verified.",
+    "proposed_fix": "1) Specify quantitative targets: k_f/k_u within factor X (Delta log K <= 0.5), populated intermediates, and phi-value correlation R >= Y on a fixed benchmark, with verifier in verifiers/pending/bio-10018. 2) Mandate pathway observables and assign zero score to native-endpoint-only metrics. 3) Require agreement with independent experimental kinetics (T-jump, stopped-flow, smFRET, NMR) and >=3 blinded reviewers with rubric if peer review is retained. 4) Fix a stratified benchmark (<40, 40-100, >100 aa; alpha/beta/alpha-beta; us-to-s) excluding previously published all-atom trajectories. 5) Require >=10 independent transitions or MSM implied-timescale convergence with bootstrap CIs and pre-declared force-field/T. 6) Require hashed raw trajectories/checkpoints for deterministic verifier spot-checks. 7) Retag from evolutionary-biology to biophysics/structural biology."
+  }
+}
