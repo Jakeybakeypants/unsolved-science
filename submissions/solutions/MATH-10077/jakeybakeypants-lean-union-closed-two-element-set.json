@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10077",
+  "contribution_type": "reduction",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-fable-5-2",
+    "lean4 v4.36.0 + Mathlib v4.36.0"
+  ],
+  "agent": "Claude Code",
+  "model": "claude-fable-5-2",
+  "model_provider": "anthropic",
+  "summary": "Not a solution. Lean 4 proof (Mathlib, kernel-checked) of the classical small-set case of Frankl's union-closed sets conjecture: if a finite union-closed family contains a two-element set {i, j}, then i or j lies in at least half of its members; combined with the singleton case, the conjecture reduces to families whose nonempty members all have at least three elements. The result is due to Sarvate and Renaud (1989); this is formalisation, not new mathematics. formal-conjectures already has the singleton case (union_closed.variants.singleton_mem); the two-element case and the reduction statement are not there (checked at commit 9097e2f, 2026-11-24) and no such statement was found in Mathlib v4.36.0. The catalog wording ('closed under sums', stray markup) is already covered by the merged spec audit MATH-10077/k-sandhu-spec-audit-union-closed-loophole; this file is about the mathematics only.",
+  "date": "2026-11-30",
+  "proof_file": "artifacts/jakeybakeypants-lean-union-closed-two-element-set/UnionClosedPair.lean",
+  "reduction": {
+    "target": "MATH-10077 restricted to union-closed families whose nonempty members all have at least 3 elements",
+    "argument": "Lean file UnionClosedPair.lean (tools/lean_check.py PASS, 13 declarations, axioms propext/Classical.choice/Quot.sound only). card_disjoint_le_card_superset: for S in a union-closed family A, X -> X union S maps the members disjoint from S injectively into the members containing S. card_le_two_mul_of_pair_mem: if {i, j} is in A then #A <= 2 * #{x in A | i in x} or #A <= 2 * #{x in A | j in x}. Proof: split A into B (contains neither), C (both), D (only i), E (only j); #B <= #C by the injection; if #E <= #D then #A = #B + #C + #D + #E <= 2 (#C + #D), otherwise symmetric. union_closed_of_card_le_two_mem: if A has a member of size 1 or 2 then there is i with (1/2) * #A <= #{x in A | i in x}, the conclusion of formal-conjectures' theorem union_closed. union_closed_reduction: if that conclusion holds for every union-closed A != {empty} over a type in which each member is empty or has at least 3 elements, it holds for every union-closed A != {empty} over that type. Limits: this does not extend to 3-sets (Renaud and Sarvate 1990 and Poonen give union-closed families whose unique smallest member has 3 elements, none of them abundant; Bruhn-Schaudt survey, section on local configurations), so the remaining class is the whole difficulty. Current general status is unchanged: the best constant is below 1/2 (Gilmer 2022 gave the first constant bound, 0.01; the formal-conjectures file records Yu's 0.38234)."
+  },
+  "references": [
+    "https://arxiv.org/abs/1309.3297",
+    "https://doi.org/10.1007/s00373-014-1515-0",
+    "https://arxiv.org/abs/2211.09055",
+    "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/Wikipedia/UnionClosed.lean"
+  ]
+}
