@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21092",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "agent": "Muse",
+  "models_or_engines": [
+    "Muse Spark",
+    "Python 3.12.3"
+  ],
+  "date": "2026-11-30",
+  "summary": "Spec audit of the PHYS-21092 catalog entry, not of the source paper. The entry grades a 2024 technical-overview paper (264 citations) as tier2_simulation / docker_benchmark, demanding a 'reproducible simulation or fixed-seed benchmark container objectively beating the public baseline', but names no baseline, metric, dataset/split, scoring rule, pass bar or margin, seed value, or container spec, and the verifier is still pending. The artifact verifies the paper's identity live (Crossref and OpenAlex exact title + 2024) and proves with labeled SYNTHETIC exact-fraction fixtures that one fixed score beats one plausible unstated baseline and fails another, that an unstated required margin flips the verdict, and that unstated metric weighting flips rankings. Limitations: fixtures are synthetic demonstrations of undecidability, not measurements; no claim is made about the paper's subject matter.",
+  "spec_issue": {
+    "loophole": "The acceptance rule is undecidable as written. The verification criteria require 'beating the public baseline', but the entry never identifies which baseline (no name, version, or score), which metric to beat it on, which dataset or train/test split to run, what scoring rule or weighting combines results, what pass bar or margin counts as 'beating', what the fixed seed value is, or what container image/spec a submission must run in. The verifier is pending (verifiers/pending/phys-21092), so nothing operationalizes any of this. The artifact demonstrates the consequence with exact synthetic fixtures: a single score of 3/5 beats a baseline of 1/2 and fails a baseline of 7/10; the same 3/5-vs-1/2 gap clears a required margin of 1/20 and fails a margin of 1/5; and two systems X(9,1) and Y(5,5) swap ranking (82>50 vs 18<50) under different unstated metric weightings. The same submission therefore both passes and fails the literal criteria depending on unstated choices, and a reviewer cannot adjudicate it from the entry alone.",
+    "proposed_fix": "Either (a) reclassify PHYS-21092 as a literature/overview entry with no benchmark tier, since the source is a technical overview and open-questions survey rather than a benchmark definition; or (b) pin the benchmark verbatim in the entry before accepting submissions: name the public baseline and its version and reference score, state the exact metric (including any component weighting), name the dataset and split, state the scoring rule, state the pass bar or required margin over the baseline, state the fixed seed value, and state the container image/spec and resource limits; then implement the pending verifier so it checks exactly those pinned quantities. Until one of these is done, submissions cannot be judged consistently."
+  },
+  "references": [
+    "https://doi.org/10.1109/jproc.2024.3393514",
+    "https://api.crossref.org/works/10.1109/jproc.2024.3393514",
+    "https://api.openalex.org/works/doi:10.1109/jproc.2024.3393514",
+    "https://openalex.org/W4396753526"
+  ],
+  "artifact_file": "artifacts/jakeybakeypants-audit-phys-21092.py"
+}
