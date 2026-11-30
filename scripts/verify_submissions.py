@@ -9,8 +9,9 @@ Modes
 
 For every submission file it checks: folder layout and file name, JSON schema
 (schemas/submission.schema.json or schemas/graveyard-entry.schema.json), that the
-problem_id (and milestone_id) exist, that referenced artifacts exist inside artifacts/,
-and, when the problem has a machine verifier registered in tools/unsolved.py, it RUNS
+problem_id (and milestone_id) exist, that referenced artifacts exist inside the problem's artifacts/ folder, and that
+no artifact file was added at the repo root (artifacts/) or another disallowed path.
+When the problem has a machine verifier registered in tools/unsolved.py, it RUNS
 that verifier on the contributor's own payload. "solution" claims must also reach
 record_status == "new_record" when the verifier reports one.
 
@@ -34,6 +35,7 @@ import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
+import claim_guard  # noqa: E402
 import submission_lib as sl  # noqa: E402
 from unsolved import VERIFIER_MAP  # noqa: E402
 
@@ -101,6 +103,23 @@ def find_duplicates(results: list[sl.Result], targets: set[str]) -> None:
                 seen.setdefault(r.payload_sha256, r.path)
 
 
+def apply_claim_guard(results: list[sl.Result]) -> None:
+    """First-verified-wins guard (PR / explicit mode): compare each new file with the
+    submissions already on main. Merged history is never re-judged."""
+    targets = {r.path for r in results}
+    existing = claim_guard.load_existing((sl.rel(p), p) for p in sl.all_submission_files() if sl.rel(p) not in targets)
+    accepted: list[tuple[str, dict]] = []
+    for r in sorted(results, key=lambda x: x.path):
+        if not r.data or "/solutions/" not in f"/{r.path}":
+            continue
+        errors, review = claim_guard.check(r.path, r.data, existing + accepted)
+        for e in errors:
+            r.fail(e)
+        r.human_review += review
+        if not errors:
+            accepted.append((r.path, r.data))
+
+
 def write_summary(results: list[sl.Result], notes: list[str]) -> None:
     path = os.environ.get("GITHUB_STEP_SUMMARY")
     if not path:
@@ -111,7 +130,10 @@ def write_summary(results: list[sl.Result], notes: list[str]) -> None:
         ver = rep.get("record_status") or ("pass" if r.verifier_report and r.ok else "n/a")
         lines.append(f"| {'PASS' if r.ok else 'FAIL'} | `{r.path}` | {r.contribution_type} | {ver} | {'; '.join(r.human_review) or '-'} |")
         for e in r.errors:
-            lines.append(f"|  | ↳ {e} | | | |")
+            first, *rest = e.splitlines() or [e]
+            lines.append(f"|  | ↳ {first} | | | |")
+            for line in rest:
+                lines.append(f"|  | `{line.strip()}` | | | |")
     if notes:
         lines += ["", "### Maintainer attention", *[f"- {n}" for n in notes]]
     with open(path, "a", encoding="utf-8") as fh:
@@ -126,8 +148,11 @@ def main() -> int:
     args = ap.parse_args()
 
     notes: list[str] = []
+    changed: list[str] = []
     if args.files:
         targets = [pathlib.Path(f).resolve() for f in args.files]
+        layout_paths = [sl.rel(p) if p.exists() else pathlib.Path(f).as_posix()
+                        for p, f in zip(targets, args.files)]
     elif args.base:
         changed = changed_files(args.base)
         infra = sorted(f for f in changed if f.startswith(INFRA_PREFIXES))
@@ -141,12 +166,24 @@ def main() -> int:
                     targets.append(p)
                 elif "/artifacts/" not in f:
                     targets.append(p)  # misplaced JSON: reported as a layout error
+        layout_paths = changed
     else:
         targets = sl.all_submission_files()
+        layout_paths = sl.stray_artifact_paths()
 
     resolver = BaseRefVerifiers(args.base if not args.files else None)
-    results = [sl.check_submission(p, resolver) for p in targets]
+    layout_results = sl.check_artifact_layout(layout_paths)
+    flagged = {r.path for r in layout_results}
+
+    def _as_rel(p: pathlib.Path) -> str:
+        return sl.rel(p) if p.exists() else p.as_posix()
+
+    results = layout_results + [
+        sl.check_submission(p, resolver) for p in targets if _as_rel(p) not in flagged
+    ]
     find_duplicates(results, {r.path for r in results})
+    if args.base or args.files:
+        apply_claim_guard(results)
     notes += resolver.notes
 
     mode = f"diff vs {args.base}" if args.base and not args.files else ("explicit files" if args.files else "all submissions")
@@ -154,9 +191,13 @@ def main() -> int:
     for r in results:
         print(f"[{'PASS' if r.ok else 'FAIL'}] {r.path} ({r.contribution_type})")
         for e in r.errors:
-            print(f"   x {e}")
+            first, *rest = e.splitlines() or [e]
+            print(f"   x {first}")
+            for line in rest:
+                print(f"     {line}")
             if os.environ.get("GITHUB_ACTIONS"):
-                print(f"::error file={r.path}::{e}")
+                hint = next((ln.strip() for ln in rest if "git mv" in ln), first)
+                print(f"::error file={r.path}::{hint}")
         for h in r.human_review:
             print(f"   ~ needs human review: {h}")
         if r.verifier_report:
