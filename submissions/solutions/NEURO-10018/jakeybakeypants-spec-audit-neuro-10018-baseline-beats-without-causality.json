@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "NEURO-10018",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "summary": "Beating a baseline does not establish whether body state affects a cognitive decision. In a fixed-seed counterexample, a cue-only model and a body-dependent model agree on all 1,024 scored trials and both beat the baseline by 50 percentage points. Changing body state while holding the cue fixed changes 0% of the cue-only model's decisions and 100% of the body-dependent model's decisions.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "The written criterion requires reproducible baseline improvement but does not require the evaluation to distinguish reliance on body state from reliance on a stimulus cue. In the reproduction, both body states appear on scored trials, but each occurs only with its matching cue. A rule that ignores body state and a rule that relies entirely on it therefore produce identical predictions and score 100% against a 50% baseline, despite opposite responses to a body-only intervention. No metric computed solely from those scored predictions and labels can distinguish the two rules. This demonstrates that the written criterion is insufficient, not that the pending verifier uses this dataset or metric.",
+    "proposed_fix": "Specify the organism or model class, cognitive endpoint, body or environment intervention, causal estimand, and decision rule. Require held-out trials that manipulate body state independently of the task cue, and assess the resulting decision contrast against a prespecified no-effect null with an uncertainty rule. Control for changes in the ability to report the decision without excluding effects mediated by subsequent neural activity. Keep predictive baseline improvement as a secondary metric. If the claim concerns real organisms, require independent empirical evidence for the simulated intervention response."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_neuroscience#Consciousness"
+  ]
+}
