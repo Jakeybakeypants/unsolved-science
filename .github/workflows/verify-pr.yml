@@ -50,6 +50,9 @@ jobs:
       - name: Chemistry / biology in-silico tests, dependency-free part (repro manifests, problem tagging, JS parity, gate; RDKit runs in chem-bio-verify.yml)
         run: python tests/test_chem_bio.py
 
+      - name: Optional quantum circuit verifier (pure-Python fallback; moonlab not required)
+        run: python tests/test_quantum_moonlab_verifier.py
+
       - name: Reference baseline - Tier 1 CS-0001 (exact tensor rank, Strassen 2x2)
         run: python tools/unsolved.py verify CS-0001 verifiers/cs-0001-matmul-rank/example_strassen_2x2.json
 
@@ -61,6 +64,36 @@ jobs:
 
       - name: First-verified-wins claim guard tests (duplicate milestones, replications, spec audits)
         run: python tests/test_claim_guard.py
+
+      - name: Soft claim / lease tests (parsing, expiry, collisions, TTL clamp)
+        run: python tests/test_leases.py
+
+      - name: Artifact path hygiene (root artifacts/ rejected with a git mv hint)
+        run: python tests/test_artifact_layout.py
+
+      - name: Auto-merge eligibility guards (path, checks, static safety; no network)
+        run: python tests/test_auto_merge_submissions.py
+
+      - name: Community problem-proposal pipeline (parse, source, dedupe, schema, IDs)
+        run: python tests/test_propose_problem.py
+
+      - name: Agent brief, llms.txt, and impact-classification checks
+        run: python tests/test_agent_and_impact.py
+
+      - name: Verified breakthroughs showcase (Lean 4 + registered verifiers only; no broken paths)
+        run: python tests/test_verified_showcase.py
+
+      - name: Empirical / wet-lab track (prediction cards, lab confirmations, backwards compatibility, UI hooks)
+        run: python tests/test_empirical_track.py
+
+      - name: Zenodo packaging and publish helpers (dry-run bundles, metadata, mocked API)
+        run: python tests/test_zenodo_publish.py
+
+      - name: DOI registry and automatic Zenodo --sync-missing (dedup, cap, skip without token)
+        run: python tests/test_doi_registry.py
+
+      - name: Mathlib4 one-click upstream prep (filters, hygiene, pre-filled issue URL; never opens a PR)
+        run: python tests/test_mathlib_prep.py
 
       - name: End-to-end pipeline self-test (temporary submissions, auto-cleaned)
         run: python tests/e2e_submission_pipeline.py
