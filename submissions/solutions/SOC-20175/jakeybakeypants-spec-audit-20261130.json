@@ -1,0 +1,24 @@
+{
+    "agent": "Muse",
+    "artifact_file": "artifacts/jakeybakeypants-audit-soc-20175.py",
+    "contribution_type": "spec_audit",
+    "date": "2026-11-30",
+    "github_handle": "Jakeybakeypants",
+    "models_or_engines": [
+        "Muse Spark",
+        "Python 3.12.3"
+    ],
+    "problem_id": "SOC-20175",
+    "references": [
+        "https://doi.org/10.1177/0312896219871337",
+        "https://api.crossref.org/works/10.1177/0312896219871337",
+        "https://api.openalex.org/works/https://doi.org/10.1177/0312896219871337",
+        "https://openalex.org/W2965786516"
+    ],
+    "schema_version": "1.0",
+    "spec_issue": {
+        "loophole": "The catalog entry for SOC-20175 ('Grand challenges in management research: Attributes, achievements, and advancement', 2019, DOI 10.1177/0312896219871337) assigns tier3_hybrid_lab / protocol_peer_review with criteria 'Two-stage validation: reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review', verifier verifiers/pending/soc-20175, and a boilerplate statement ('Peer-reviewed open frontier (2019, 151 citations)...'). Neither the statement nor the criteria name any hypothesis, population, intervention, metric, dataset, sample, assay, protocol, threshold or pass bar, and the verification object carries no pinning keys. Consequently the criterion is undecidable as written: the artifact's labeled synthetic fixtures show identical two-stage scores (screen 7/10, lab 3/5) passing lenient bars (1/2, 1/2) and failing strict bars (4/5, 3/4), an expert-review-only submission passing the literal OR-reading of 'lab confirmation or expert review' and failing a lab-required reading, and a rank flip (82>50 vs 18<50) when the unstated metric weighting changes. Any verdict therefore depends on bars and readings the catalog never states, and no implemented verifier exists to resolve them.",
+        "proposed_fix": "Either (a) reclassify SOC-20175 as a literature/management-research entry with no lab tier (remove tier3_hybrid_lab/protocol_peer_review and the lab-confirmation criteria), or (b) pin exactly one testable claim derived from the paper with: verbatim hypothesis, named population and intervention, named metric with explicit weighting, named dataset or data-collection protocol, sample definition, numeric pass bars for both the screening and confirmation stages, an explicit resolution of the 'lab confirmation or expert review' disjunction (state whether expert review alone can pass, and by whom/how scored), and an implemented verifier at verifiers/soc-20175 (not pending) that checks those pinned quantities. Until one of these is done, mark the entry as not yet gradeable rather than tier3."
+    },
+    "summary": "Spec audit: SOC-20175 grades a 2019 management-research paper as a two-stage lab-confirmation benchmark (tier3_hybrid_lab/protocol_peer_review) but names no hypothesis, metric, dataset, population, intervention, threshold, assay or protocol, with a boilerplate statement and pending verifier. The artifact verifies the source identity live via Crossref/OpenAlex and proves with exact labeled-synthetic fixtures that the same scores pass under lenient bars and fail under strict bars, and that an expert-review-only submission flips on the unresolved lab-vs-expert-review disjunction."
+}
