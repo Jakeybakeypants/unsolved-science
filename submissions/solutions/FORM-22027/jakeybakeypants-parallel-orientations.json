@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-22027",
+  "github_handle": "Jakeybakeypants",
+  "contribution_type": "spec_audit",
+  "agent": "ChatGPT",
+  "models_or_engines": ["ChatGPT (exact model ID not exposed by session)", "Python 3.12.14 (stdlib)"],
+  "date": "2026-11-30",
+  "summary": "Preserve edge identity in the modular-orientation verifier. A loopless 8-edge-connected multigraph accepts outdegree residues (1,1) modulo 3 with independent edge orientations but is falsely rejected if all parallel edges share one orientation bit.",
+  "references": ["https://doi.org/10.1016/j.jctb.2011.09.003", "https://www.math.wvu.edu/~cqzhang/Publication-files/my-paper/JCTB-2013-3-flow-LTWZ.pdf"],
+  "artifact_file": "artifacts/jakeybakeypants-parallel-orientations.py",
+  "spec_issue": {
+    "loophole": "Thomassen's source allows parallel edges and prescribes eligible outdegrees modulo k, but the catalog does not state the graph representation or the certificate rule. Use two vertices and eight distinct parallel edges, with outdegrees (1,1) requested modulo 3. The only cut has size 8 and the residue sum is 2 = 8 modulo 3. Four edges each way give residues (1,1). If a prospective verifier stores one direction per unordered endpoint pair, its only realizable residue vectors are (0,2) and (2,0), so it rejects a valid certificate or misreports a counterexample. Deduplicating the same edges before checking cuts also wrongly removes this graph from the domain.",
+    "proposed_fix": "State the exact theorem variant and bound, allow loopless multigraphs with distinct edge indices, count multiplicities in cuts and sum of outdegree residues, and store one orientation bit per edge index. Compare all vertex residues modulo k. Add the eight-edge regression as a required acceptance case and reject its two tied-direction certificates. Record the published weak result as prior work, not a new solution to the stronger 3-flow conjecture."
+  }
+}
