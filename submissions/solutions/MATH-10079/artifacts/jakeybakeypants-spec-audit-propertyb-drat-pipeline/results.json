@@ -1,0 +1,4380 @@
+{
+ "problem_id": "MATH-10079",
+ "literature": {
+  "values": {
+   "m(1)": 1,
+   "m(2)": 3,
+   "m(3)": 7,
+   "m(4)": 23,
+   "m(5)": "32 <= m(5) <= 51"
+  },
+  "sources": [
+   {
+    "claim": "sequence 1, 3, 7, 23; '29 <= a(5) <= 51' in the comments (not yet updated to 32)",
+    "source": "OEIS A392185 (the id A005468 is a different sequence)",
+    "url": "https://oeis.org/A392185",
+    "checked": "fetched 2026-11-30"
+   },
+   {
+    "claim": "m(4) = 23 (lower bound by exhaustive computer search)",
+    "source": "P. R. J. Ostergard, On the minimum size of 4-uniform hypergraphs without property B, Discrete Applied Mathematics 163 (2014) 199-204",
+    "url": "https://doi.org/10.1016/j.dam.2011.11.035",
+    "checked": "Crossref record fetched; the paper itself was not read"
+   },
+   {
+    "claim": "m(4) <= 23 (construction)",
+    "source": "P. D. Seymour, A note on a combinatorial problem of Erdos and Hajnal, J. London Math. Soc. s2-8 (1974) 681-682",
+    "url": "https://doi.org/10.1112/jlms/s2-8.4.681",
+    "checked": "Crossref record fetched; attribution taken from arXiv:1602.00218; the 23 sets used here are the OEIS file, certified in this folder"
+   },
+   {
+    "claim": "m(n) <= 2^(n-1) + n m(n-2) for odd n, hence m(5) <= 16 + 5*7 = 51",
+    "source": "H. L. Abbott and D. Hanson, On a combinatorial problem of Erdos, Canadian Mathematical Bulletin 12 (1969) 823-829",
+    "url": "https://doi.org/10.4153/CMB-1969-107-X",
+    "checked": "Crossref record fetched; the construction was taken from its description in arXiv:1602.00218 section 2.2 and certified here"
+   },
+   {
+    "claim": "m(5) >= 29; table of best known bounds with m(5) <= 51",
+    "source": "S. Aglave, V. A. Amarnath, S. Shannigrahi, S. Singh, Improved bounds for uniform hypergraphs without property B, Australasian J. Combin. 76(1) (2020) 73-86",
+    "url": "https://arxiv.org/abs/1602.00218",
+    "checked": "arXiv PDF read (sha256 7671fee9d4d64b242d23e81fd1c99688c4e6886a98b5528666c5c9053d5d6dd5)"
+   },
+   {
+    "claim": "m(5) >= 32 (Theorem 1); their Table 1 still lists 51 as the upper bound",
+    "source": "K. Grill and D. Linzmayer, Improved Lower Bounds for Property B, arXiv:2403.05674v2 (2024)",
+    "url": "https://arxiv.org/abs/2403.05674",
+    "checked": "arXiv PDF read (sha256 dda64e0bfda2631755be377ca5eeb5f0b0191f082c21d9cbaf7ecc5b1052fe20); a preprint whose bound comes from numerically evaluated probability estimates; not re-derived here"
+   }
+  ],
+  "not_verified": [
+   "Wikipedia's Property B page could not be opened from this environment (host not reachable).",
+   "Whether anything newer than arXiv:2403.05674 improves either bound: one web search and Crossref queries found nothing; Crossref lists a 2026 survey chapter by Grill and Linzmayer (doi 10.1007/978-3-032-18810-6_9) that was not read.",
+   "Toft's 1975 paper (even n) was not located in Crossref."
+  ]
+ },
+ "tools": {
+  "kissat": "4.0.4, commit 8af8e56f174b778aef3aa45af9f739b2a5f492c2",
+  "drat-trim (and lrat-check)": "commit 2e3b2dc0ecf938addbd779d42877b6ed69d9a985",
+  "cake_lpr": "commit 033aad53d1733bd4b8ca41cf6f1b5fb5d84f8de2",
+  "integer programs": "HiGHS through scipy.optimize.milp (scipy 1.18.1)"
+ },
+ "inputs": {
+  "aht_5u_51.txt": "f2c2e7dca623e1cb356544615c34c680c498b6612d2c20428ccf2852f50e52d0",
+  "fano_3u_7.txt": "a56195140d07d3844147c516567843cfd14a0a3681668ddf48d0f1e1f71e6ea4",
+  "oeis_a392185_4u_23.txt": "aaa977d0e33727ef91b7431fad4db748db60908669db6a05514be0dace5c23a5"
+ },
+ "certificates": [
+  {
+   "input": "aht_5u_51.txt",
+   "input_sha256": "f2c2e7dca623e1cb356544615c34c680c498b6612d2c20428ccf2852f50e52d0",
+   "structure": {
+    "n": 5,
+    "edge_lines": 51,
+    "distinct_edges": 51,
+    "vertices": 17,
+    "edge_sizes_seen": [
+     5
+    ],
+    "degree_min": 15,
+    "degree_max": 15,
+    "problems": [],
+    "ok": true
+   },
+   "cnf": {
+    "file": "aht_5u_51.cnf",
+    "sha256": "540f062c0a37b467a1c3c5e15a981b990f0b8e782f523838a6fc389da3cfa29a",
+    "variables": 17,
+    "clauses": 102
+   },
+   "kissat": {
+    "available": true,
+    "exit_code": 20,
+    "seconds": 0.07,
+    "answer": "UNSAT"
+   },
+   "drat": {
+    "file": "aht_5u_51.drat",
+    "sha256": "0a799422a44dee741c11298d733c46a1cf1647acb2f3c0bcecba3654276a1ffb",
+    "bytes": 19324
+   },
+   "lrat": {
+    "sha256": "d3aab5b2d4ac5605b04cd1eb6f5333bad673fcc33bc318fbffe3554a08786a3a",
+    "bytes": 47553,
+    "kept": false
+   },
+   "proof_checks": {
+    "drat-trim": {
+     "verified": true,
+     "seconds": 0.07
+    },
+    "lrat-check": {
+     "verified": true,
+     "seconds": 0.02
+    },
+    "cake_lpr": {
+     "verified": true,
+     "seconds": 0.01
+    }
+   },
+   "exhaustive_recount": {
+    "proper_colourings_up_to_swap": 0,
+    "colourings_examined": 65536,
+    "seconds": 0.17
+   },
+   "edge_critical": {
+    "edges_whose_removal_gives_a_checked_proper_colouring": 51,
+    "of": 51,
+    "all": true
+   },
+   "verdict": "CERTIFIED: 51 edges, 5-uniform, 17 vertices, no proper 2-colouring (so m(5) <= 51)"
+  },
+  {
+   "input": "fano_3u_7.txt",
+   "input_sha256": "a56195140d07d3844147c516567843cfd14a0a3681668ddf48d0f1e1f71e6ea4",
+   "structure": {
+    "n": 3,
+    "edge_lines": 7,
+    "distinct_edges": 7,
+    "vertices": 7,
+    "edge_sizes_seen": [
+     3
+    ],
+    "degree_min": 3,
+    "degree_max": 3,
+    "problems": [],
+    "ok": true
+   },
+   "cnf": {
+    "file": "fano_3u_7.cnf",
+    "sha256": "43c3cbdf268b67b78445d878b53d27df7a200b10faaf5c4fbbf52446ec509241",
+    "variables": 7,
+    "clauses": 14
+   },
+   "kissat": {
+    "available": true,
+    "exit_code": 20,
+    "seconds": 0.31,
+    "answer": "UNSAT"
+   },
+   "drat": {
+    "file": "fano_3u_7.drat",
+    "sha256": "86c5a5c54f0715a3a444c5aeef4ee4fd3e1caf892b53b8830f9b38fde4988f3a",
+    "bytes": 72
+   },
+   "lrat": {
+    "sha256": "1eaa24415fac7ef00cc670195adc4e0881f9d7079bd9fdcfdc80ff1ff3ffd5c4",
+    "bytes": 291,
+    "kept": false
+   },
+   "proof_checks": {
+    "drat-trim": {
+     "verified": true,
+     "seconds": 0.11
+    },
+    "lrat-check": {
+     "verified": true,
+     "seconds": 0.02
+    },
+    "cake_lpr": {
+     "verified": true,
+     "seconds": 0.0
+    }
+   },
+   "exhaustive_recount": {
+    "proper_colourings_up_to_swap": 0,
+    "colourings_examined": 64,
+    "seconds": 0.17
+   },
+   "edge_critical": {
+    "edges_whose_removal_gives_a_checked_proper_colouring": 7,
+    "of": 7,
+    "all": true
+   },
+   "verdict": "CERTIFIED: 7 edges, 3-uniform, 7 vertices, no proper 2-colouring (so m(3) <= 7)"
+  },
+  {
+   "input": "oeis_a392185_4u_23.txt",
+   "input_sha256": "aaa977d0e33727ef91b7431fad4db748db60908669db6a05514be0dace5c23a5",
+   "structure": {
+    "n": 4,
+    "edge_lines": 23,
+    "distinct_edges": 23,
+    "vertices": 11,
+    "edge_sizes_seen": [
+     4
+    ],
+    "degree_min": 8,
+    "degree_max": 9,
+    "problems": [],
+    "ok": true
+   },
+   "cnf": {
+    "file": "oeis_a392185_4u_23.cnf",
+    "sha256": "471d8f505382953bcb9949d462fed26b6c5dd3df9cf0b1c28e49cfcd0c5d25cb",
+    "variables": 11,
+    "clauses": 46
+   },
+   "kissat": {
+    "available": true,
+    "exit_code": 20,
+    "seconds": 0.1,
+    "answer": "UNSAT"
+   },
+   "drat": {
+    "file": "oeis_a392185_4u_23.drat",
+    "sha256": "802139f4dfec5f7e3d27d71aa1a3653e4c22e727b7efdcfb44fec5fc61888e95",
+    "bytes": 772
+   },
+   "lrat": {
+    "sha256": "24713482d036091c5b251390d23d5e4838ac9f365cac2c7bf8e09bdbdd0e49b7",
+    "bytes": 2545,
+    "kept": false
+   },
+   "proof_checks": {
+    "drat-trim": {
+     "verified": true,
+     "seconds": 0.07
+    },
+    "lrat-check": {
+     "verified": true,
+     "seconds": 0.01
+    },
+    "cake_lpr": {
+     "verified": true,
+     "seconds": 0.0
+    }
+   },
+   "exhaustive_recount": {
+    "proper_colourings_up_to_swap": 0,
+    "colourings_examined": 1024,
+    "seconds": 0.15
+   },
+   "edge_critical": {
+    "edges_whose_removal_gives_a_checked_proper_colouring": 23,
+    "of": 23,
+    "all": true
+   },
+   "verdict": "CERTIFIED: 23 edges, 4-uniform, 11 vertices, no proper 2-colouring (so m(4) <= 23)"
+  }
+ ],
+ "record_attempt": {
+  "cyclic_exhaust": [
+   {
+    "v": 11,
+    "max_edges": 50,
+    "orbits_of_5_subsets": 42,
+    "full_orbits": 42,
+    "short_orbit_used": false,
+    "full_orbits_per_union": 4,
+    "edges_per_union": 44,
+    "colouring_classes": 94,
+    "unions_tested": 111930,
+    "witnesses": 0,
+    "fewest_surviving_colouring_classes": 14,
+    "cpu_s": 0.0
+   },
+   {
+    "v": 12,
+    "max_edges": 50,
+    "orbits_of_5_subsets": 66,
+    "full_orbits": 66,
+    "short_orbit_used": false,
+    "full_orbits_per_union": 4,
+    "edges_per_union": 48,
+    "colouring_classes": 180,
+    "unions_tested": 720720,
+    "witnesses": 0,
+    "fewest_surviving_colouring_classes": 22,
+    "cpu_s": 0.0
+   },
+   {
+    "v": 13,
+    "max_edges": 50,
+    "orbits_of_5_subsets": 99,
+    "full_orbits": 99,
+    "short_orbit_used": false,
+    "full_orbits_per_union": 3,
+    "edges_per_union": 39,
+    "colouring_classes": 316,
+    "unions_tested": 156849,
+    "witnesses": 0,
+    "fewest_surviving_colouring_classes": 32,
+    "cpu_s": 0.0
+   },
+   {
+    "v": 14,
+    "max_edges": 50,
+    "orbits_of_5_subsets": 143,
+    "full_orbits": 143,
+    "short_orbit_used": false,
+    "full_orbits_per_union": 3,
+    "edges_per_union": 42,
+    "colouring_classes": 596,
+    "unions_tested": 477191,
+    "witnesses": 0,
+    "fewest_surviving_colouring_classes": 56,
+    "cpu_s": 0.0
+   },
+   {
+    "v": 15,
+    "max_edges": 50,
+    "orbits_of_5_subsets": 201,
+    "full_orbits": 200,
+    "short_orbit_used": true,
+    "full_orbits_per_union": 3,
+    "edges_per_union": 48,
+    "colouring_classes": 1096,
+    "unions_tested": 1313400,
+    "witnesses": 0,
+    "fewest_surviving_colouring_classes": 47,
+    "cpu_s": 0.0
+   },
+   {
+    "v": 16,
+    "max_edges": 50,
+    "orbits_of_5_subsets": 273,
+    "full_orbits": 273,
+    "short_orbit_used": false,
+    "full_orbits_per_union": 3,
+    "edges_per_union": 48,
+    "colouring_classes": 2068,
+    "unions_tested": 3353896,
+    "witnesses": 0,
+    "fewest_surviving_colouring_classes": 93,
+    "cpu_s": 0.2
+   },
+   {
+    "v": 17,
+    "max_edges": 50,
+    "orbits_of_5_subsets": 364,
+    "full_orbits": 364,
+    "short_orbit_used": false,
+    "full_orbits_per_union": 2,
+    "edges_per_union": 34,
+    "colouring_classes": 3856,
+    "unions_tested": 66066,
+    "witnesses": 0,
+    "fewest_surviving_colouring_classes": 406,
+    "cpu_s": 0.0
+   },
+   {
+    "v": 18,
+    "max_edges": 50,
+    "orbits_of_5_subsets": 476,
+    "full_orbits": 476,
+    "short_orbit_used": false,
+    "full_orbits_per_union": 2,
+    "edges_per_union": 36,
+    "colouring_classes": 7316,
+    "unions_tested": 113050,
+    "witnesses": 0,
+    "fewest_surviving_colouring_classes": 671,
+    "cpu_s": 0.0
+   },
+   {
+    "v": 19,
+    "max_edges": 50,
+    "orbits_of_5_subsets": 612,
+    "full_orbits": 612,
+    "short_orbit_used": false,
+    "full_orbits_per_union": 2,
+    "edges_per_union": 38,
+    "colouring_classes": 13798,
+    "unions_tested": 186966,
+    "witnesses": 0,
+    "fewest_surviving_colouring_classes": 964,
+    "cpu_s": 0.1
+   },
+   {
+    "v": 20,
+    "max_edges": 50,
+    "orbits_of_5_subsets": 776,
+    "full_orbits": 775,
+    "short_orbit_used": true,
+    "full_orbits_per_union": 2,
+    "edges_per_union": 44,
+    "colouring_classes": 26272,
+    "unions_tested": 299925,
+    "witnesses": 0,
+    "fewest_surviving_colouring_classes": 1212,
+    "cpu_s": 0.2
+   },
+   {
+    "v": 21,
+    "max_edges": 50,
+    "orbits_of_5_subsets": 969,
+    "full_orbits": 969,
+    "short_orbit_used": false,
+    "full_orbits_per_union": 2,
+    "edges_per_union": 42,
+    "colouring_classes": 49940,
+    "unions_tested": 468996,
+    "witnesses": 0,
+    "fewest_surviving_colouring_classes": 1943,
+    "cpu_s": 0.7
+   },
+   {
+    "v": 22,
+    "max_edges": 50,
+    "orbits_of_5_subsets": 1197,
+    "full_orbits": 1197,
+    "short_orbit_used": false,
+    "full_orbits_per_union": 2,
+    "edges_per_union": 44,
+    "colouring_classes": 95420,
+    "unions_tested": 715806,
+    "witnesses": 0,
+    "fewest_surviving_colouring_classes": 3347,
+    "cpu_s": 2.5
+   },
+   {
+    "v": 23,
+    "max_edges": 50,
+    "orbits_of_5_subsets": 1463,
+    "full_orbits": 1463,
+    "short_orbit_used": false,
+    "full_orbits_per_union": 2,
+    "edges_per_union": 46,
+    "colouring_classes": 182362,
+    "unions_tested": 1069453,
+    "witnesses": 0,
+    "fewest_surviving_colouring_classes": 5595,
+    "cpu_s": 7.7
+   },
+   {
+    "v": 24,
+    "max_edges": 50,
+    "orbits_of_5_subsets": 1771,
+    "full_orbits": 1771,
+    "short_orbit_used": false,
+    "full_orbits_per_union": 2,
+    "edges_per_union": 48,
+    "colouring_classes": 349716,
+    "unions_tested": 1567335,
+    "witnesses": 0,
+    "fewest_surviving_colouring_classes": 8921,
+    "cpu_s": 20.9
+   },
+   {
+    "v": 25,
+    "max_edges": 50,
+    "orbits_of_5_subsets": 2126,
+    "full_orbits": 2125,
+    "short_orbit_used": false,
+    "full_orbits_per_union": 2,
+    "edges_per_union": 50,
+    "colouring_classes": 671092,
+    "unions_tested": 2256750,
+    "witnesses": 0,
+    "fewest_surviving_colouring_classes": 14092,
+    "cpu_s": 59.7
+   },
+   {
+    "v": 11,
+    "max_edges": 66,
+    "orbits_of_5_subsets": 42,
+    "full_orbits": 42,
+    "short_orbit_used": false,
+    "full_orbits_per_union": 6,
+    "edges_per_union": 66,
+    "colouring_classes": 94,
+    "unions_tested": 5245786,
+    "witnesses": 2,
+    "fewest_surviving_colouring_classes": 0,
+    "cpu_s": 0.0
+   }
+  ],
+  "gadget_cover": [
+   {
+    "w": 8,
+    "core_uniformity": 3,
+    "core_edges": 7,
+    "colourings": 256,
+    "candidate_G_edges": 56,
+    "candidate_attachments": 28,
+    "time_limit_s": 120.0,
+    "lp_relaxation": 60.666667,
+    "lp_seconds": 0.1,
+    "milp_seconds": 2.2,
+    "milp_status": 0,
+    "milp_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "milp_dual_bound": 67.0,
+    "incumbent_edges": 67,
+    "incumbent_G": 18,
+    "incumbent_D": [
+     [
+      0,
+      3
+     ],
+     [
+      0,
+      4
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      2,
+      5
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      6,
+      7
+     ]
+    ],
+    "proved_optimal_in_family": true,
+    "family_needs_at_least": 67,
+    "incumbent_certify_verdict": "CERTIFIED: 67 edges, 5-uniform, 15 vertices, no proper 2-colouring (so m(5) <= 67)"
+   },
+   {
+    "w": 9,
+    "core_uniformity": 3,
+    "core_edges": 7,
+    "colourings": 512,
+    "candidate_G_edges": 126,
+    "candidate_attachments": 36,
+    "time_limit_s": 300.0,
+    "lp_relaxation": 49.636364,
+    "lp_seconds": 0.1,
+    "milp_seconds": 40.0,
+    "milp_status": 0,
+    "milp_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "milp_dual_bound": 66.0,
+    "incumbent_edges": 66,
+    "incumbent_G": 24,
+    "incumbent_D": [
+     [
+      0,
+      8
+     ],
+     [
+      1,
+      7
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      2,
+      5
+     ],
+     [
+      3,
+      5
+     ],
+     [
+      4,
+      6
+     ]
+    ],
+    "proved_optimal_in_family": true,
+    "family_needs_at_least": 66,
+    "incumbent_certify_verdict": "CERTIFIED: 66 edges, 5-uniform, 16 vertices, no proper 2-colouring (so m(5) <= 66)"
+   },
+   {
+    "w": 10,
+    "core_uniformity": 3,
+    "core_edges": 7,
+    "colourings": 1024,
+    "candidate_G_edges": 252,
+    "candidate_attachments": 45,
+    "time_limit_s": 900.0,
+    "lp_relaxation": 47.25,
+    "lp_seconds": 0.7,
+    "milp_seconds": 158.0,
+    "milp_status": 0,
+    "milp_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "milp_dual_bound": 51.0,
+    "incumbent_edges": 51,
+    "incumbent_G": 16,
+    "incumbent_D": [
+     [
+      0,
+      6
+     ],
+     [
+      1,
+      7
+     ],
+     [
+      2,
+      8
+     ],
+     [
+      3,
+      5
+     ],
+     [
+      4,
+      9
+     ]
+    ],
+    "proved_optimal_in_family": true,
+    "family_needs_at_least": 51,
+    "incumbent_certify_verdict": "CERTIFIED: 51 edges, 5-uniform, 17 vertices, no proper 2-colouring (so m(5) <= 51)"
+   },
+   {
+    "w": 8,
+    "core_uniformity": 2,
+    "core_edges": 3,
+    "colourings": 256,
+    "candidate_G_edges": 56,
+    "candidate_attachments": 56,
+    "time_limit_s": 120.0,
+    "lp_relaxation": 84.0,
+    "lp_seconds": 0.1,
+    "milp_seconds": 36.9,
+    "milp_status": 0,
+    "milp_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "milp_dual_bound": 96.0,
+    "incumbent_edges": 96,
+    "incumbent_G": 36,
+    "incumbent_D": [
+     [
+      0,
+      1,
+      4
+     ],
+     [
+      0,
+      1,
+      6
+     ],
+     [
+      0,
+      2,
+      5
+     ],
+     [
+      0,
+      2,
+      7
+     ],
+     [
+      0,
+      3,
+      6
+     ],
+     [
+      0,
+      4,
+      6
+     ],
+     [
+      0,
+      5,
+      7
+     ],
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      1,
+      2,
+      4
+     ],
+     [
+      1,
+      3,
+      5
+     ],
+     [
+      1,
+      3,
+      7
+     ],
+     [
+      1,
+      4,
+      6
+     ],
+     [
+      1,
+      4,
+      7
+     ],
+     [
+      2,
+      3,
+      4
+     ],
+     [
+      2,
+      5,
+      6
+     ],
+     [
+      2,
+      5,
+      7
+     ],
+     [
+      2,
+      6,
+      7
+     ],
+     [
+      3,
+      4,
+      5
+     ],
+     [
+      3,
+      4,
+      7
+     ],
+     [
+      5,
+      6,
+      7
+     ]
+    ],
+    "proved_optimal_in_family": true,
+    "family_needs_at_least": 96,
+    "incumbent_certify_verdict": "CERTIFIED: 96 edges, 5-uniform, 11 vertices, no proper 2-colouring (so m(5) <= 96)"
+   },
+   {
+    "w": 9,
+    "core_uniformity": 2,
+    "core_edges": 3,
+    "colourings": 512,
+    "candidate_G_edges": 126,
+    "candidate_attachments": 84,
+    "time_limit_s": 300.0,
+    "lp_relaxation": 71.217391,
+    "lp_seconds": 0.2,
+    "milp_seconds": 300.1,
+    "milp_status": 1,
+    "milp_message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+    "milp_dual_bound": 78.0,
+    "incumbent_edges": 84,
+    "incumbent_G": 21,
+    "incumbent_D": [
+     [
+      0,
+      1,
+      2
+     ],
+     [
+      0,
+      1,
+      4
+     ],
+     [
+      0,
+      2,
+      6
+     ],
+     [
+      0,
+      3,
+      6
+     ],
+     [
+      0,
+      3,
+      7
+     ],
+     [
+      0,
+      4,
+      7
+     ],
+     [
+      0,
+      5,
+      8
+     ],
+     [
+      1,
+      2,
+      4
+     ],
+     [
+      1,
+      3,
+      5
+     ],
+     [
+      1,
+      6,
+      7
+     ],
+     [
+      1,
+      6,
+      8
+     ],
+     [
+      1,
+      7,
+      8
+     ],
+     [
+      2,
+      3,
+      5
+     ],
+     [
+      2,
+      3,
+      6
+     ],
+     [
+      2,
+      3,
+      8
+     ],
+     [
+      2,
+      4,
+      8
+     ],
+     [
+      2,
+      5,
+      7
+     ],
+     [
+      3,
+      4,
+      7
+     ],
+     [
+      3,
+      4,
+      8
+     ],
+     [
+      4,
+      5,
+      6
+     ],
+     [
+      6,
+      7,
+      8
+     ]
+    ],
+    "proved_optimal_in_family": false,
+    "family_needs_at_least": 78,
+    "incumbent_certify_verdict": "CERTIFIED: 84 edges, 5-uniform, 12 vertices, no proper 2-colouring (so m(5) <= 84)"
+   },
+   {
+    "w": 10,
+    "core_uniformity": 3,
+    "core_edges": 7,
+    "fixed_D": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      6,
+      7
+     ],
+     [
+      8,
+      9
+     ]
+    ],
+    "colourings": 1024,
+    "rows": 243,
+    "candidate_G_edges": 252,
+    "candidate_attachments": 0,
+    "time_limit_s": 90.0,
+    "lp_relaxation": 16.0,
+    "lp_seconds": 1.3,
+    "milp_seconds": 0.2,
+    "milp_status": 0,
+    "milp_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "milp_dual_bound": 16.0,
+    "incumbent_edges": 51,
+    "incumbent_G": 16,
+    "incumbent_D": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      6,
+      7
+     ],
+     [
+      8,
+      9
+     ]
+    ],
+    "proved_optimal_in_family": true,
+    "family_needs_at_least": 51,
+    "lp_plus_attachments": 51.0,
+    "incumbent_certify_verdict": "CERTIFIED: 51 edges, 5-uniform, 17 vertices, no proper 2-colouring (so m(5) <= 51)"
+   },
+   {
+    "w": 11,
+    "core_uniformity": 3,
+    "core_edges": 7,
+    "fixed_D": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      6,
+      7
+     ],
+     [
+      8,
+      9
+     ]
+    ],
+    "colourings": 2048,
+    "rows": 486,
+    "candidate_G_edges": 462,
+    "candidate_attachments": 0,
+    "time_limit_s": 90.0,
+    "lp_relaxation": 16.0,
+    "lp_seconds": 0.1,
+    "milp_seconds": 0.3,
+    "milp_status": 0,
+    "milp_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "milp_dual_bound": 16.0,
+    "incumbent_edges": 51,
+    "incumbent_G": 16,
+    "incumbent_D": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      6,
+      7
+     ],
+     [
+      8,
+      9
+     ]
+    ],
+    "proved_optimal_in_family": true,
+    "family_needs_at_least": 51,
+    "lp_plus_attachments": 51.0,
+    "incumbent_certify_verdict": "CERTIFIED: 51 edges, 5-uniform, 17 vertices, no proper 2-colouring (so m(5) <= 51)"
+   },
+   {
+    "w": 12,
+    "core_uniformity": 3,
+    "core_edges": 7,
+    "fixed_D": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      6,
+      7
+     ],
+     [
+      8,
+      9
+     ]
+    ],
+    "colourings": 4096,
+    "rows": 972,
+    "candidate_G_edges": 792,
+    "candidate_attachments": 0,
+    "time_limit_s": 90.0,
+    "lp_relaxation": 16.0,
+    "lp_seconds": 0.3,
+    "milp_seconds": 1.1,
+    "milp_status": 0,
+    "milp_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "milp_dual_bound": 16.0,
+    "incumbent_edges": 51,
+    "incumbent_G": 16,
+    "incumbent_D": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      6,
+      7
+     ],
+     [
+      8,
+      9
+     ]
+    ],
+    "proved_optimal_in_family": true,
+    "family_needs_at_least": 51,
+    "lp_plus_attachments": 51.0,
+    "incumbent_certify_verdict": "CERTIFIED: 51 edges, 5-uniform, 17 vertices, no proper 2-colouring (so m(5) <= 51)"
+   },
+   {
+    "w": 13,
+    "core_uniformity": 3,
+    "core_edges": 7,
+    "fixed_D": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      6,
+      7
+     ],
+     [
+      8,
+      9
+     ]
+    ],
+    "colourings": 8192,
+    "rows": 1944,
+    "candidate_G_edges": 1287,
+    "candidate_attachments": 0,
+    "time_limit_s": 90.0,
+    "lp_relaxation": 16.0,
+    "lp_seconds": 0.7,
+    "milp_seconds": 2.7,
+    "milp_status": 0,
+    "milp_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "milp_dual_bound": 16.0,
+    "incumbent_edges": 51,
+    "incumbent_G": 16,
+    "incumbent_D": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      6,
+      7
+     ],
+     [
+      8,
+      9
+     ]
+    ],
+    "proved_optimal_in_family": true,
+    "family_needs_at_least": 51,
+    "lp_plus_attachments": 51.0,
+    "incumbent_certify_verdict": "CERTIFIED: 51 edges, 5-uniform, 17 vertices, no proper 2-colouring (so m(5) <= 51)"
+   },
+   {
+    "w": 10,
+    "core_uniformity": 3,
+    "core_edges": 7,
+    "fixed_D": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      6,
+      7
+     ]
+    ],
+    "colourings": 1024,
+    "rows": 324,
+    "candidate_G_edges": 252,
+    "candidate_attachments": 0,
+    "time_limit_s": 90.0,
+    "lp_relaxation": 48.0,
+    "lp_seconds": 0.1,
+    "milp_seconds": 0.2,
+    "milp_status": 0,
+    "milp_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "milp_dual_bound": 48.0,
+    "incumbent_edges": 76,
+    "incumbent_G": 48,
+    "incumbent_D": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      6,
+      7
+     ]
+    ],
+    "proved_optimal_in_family": true,
+    "family_needs_at_least": 76,
+    "lp_plus_attachments": 76.0,
+    "incumbent_certify_verdict": "CERTIFIED: 76 edges, 5-uniform, 17 vertices, no proper 2-colouring (so m(5) <= 76)"
+   },
+   {
+    "w": 11,
+    "core_uniformity": 3,
+    "core_edges": 7,
+    "fixed_D": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      6,
+      7
+     ]
+    ],
+    "colourings": 2048,
+    "rows": 648,
+    "candidate_G_edges": 462,
+    "candidate_attachments": 0,
+    "time_limit_s": 90.0,
+    "lp_relaxation": 32.0,
+    "lp_seconds": 0.2,
+    "milp_seconds": 90.0,
+    "milp_status": 1,
+    "milp_message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+    "milp_dual_bound": 33.0,
+    "incumbent_edges": 66,
+    "incumbent_G": 38,
+    "incumbent_D": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      6,
+      7
+     ]
+    ],
+    "proved_optimal_in_family": false,
+    "family_needs_at_least": 61,
+    "lp_plus_attachments": 60.0,
+    "incumbent_certify_verdict": "CERTIFIED: 66 edges, 5-uniform, 18 vertices, no proper 2-colouring (so m(5) <= 66)"
+   },
+   {
+    "w": 12,
+    "core_uniformity": 3,
+    "core_edges": 7,
+    "fixed_D": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      6,
+      7
+     ]
+    ],
+    "colourings": 4096,
+    "rows": 1296,
+    "candidate_G_edges": 792,
+    "candidate_attachments": 0,
+    "time_limit_s": 90.0,
+    "lp_relaxation": 32.0,
+    "lp_seconds": 0.7,
+    "milp_seconds": 90.1,
+    "milp_status": 1,
+    "milp_message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+    "milp_dual_bound": 33.0,
+    "incumbent_edges": 65,
+    "incumbent_G": 37,
+    "incumbent_D": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      6,
+      7
+     ]
+    ],
+    "proved_optimal_in_family": false,
+    "family_needs_at_least": 61,
+    "lp_plus_attachments": 60.0,
+    "incumbent_certify_verdict": "CERTIFIED: 65 edges, 5-uniform, 19 vertices, no proper 2-colouring (so m(5) <= 65)"
+   },
+   {
+    "w": 13,
+    "core_uniformity": 3,
+    "core_edges": 7,
+    "fixed_D": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      6,
+      7
+     ]
+    ],
+    "colourings": 8192,
+    "rows": 2592,
+    "candidate_G_edges": 1287,
+    "candidate_attachments": 0,
+    "time_limit_s": 90.0,
+    "lp_relaxation": 26.833333,
+    "lp_seconds": 1.9,
+    "milp_seconds": 90.2,
+    "milp_status": 1,
+    "milp_message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+    "milp_dual_bound": 28.0,
+    "incumbent_edges": 72,
+    "incumbent_G": 44,
+    "incumbent_D": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      6,
+      7
+     ]
+    ],
+    "proved_optimal_in_family": false,
+    "family_needs_at_least": 56,
+    "lp_plus_attachments": 54.833333,
+    "incumbent_certify_verdict": "CERTIFIED: 72 edges, 5-uniform, 20 vertices, no proper 2-colouring (so m(5) <= 72)"
+   },
+   {
+    "w": 10,
+    "core_uniformity": 3,
+    "core_edges": 7,
+    "fixed_D": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      4,
+      5
+     ]
+    ],
+    "colourings": 1024,
+    "rows": 432,
+    "candidate_G_edges": 252,
+    "candidate_attachments": 0,
+    "time_limit_s": 90.0,
+    "lp_relaxation": 78.0,
+    "lp_seconds": 0.1,
+    "milp_seconds": 0.2,
+    "milp_status": 0,
+    "milp_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "milp_dual_bound": 78.0,
+    "incumbent_edges": 99,
+    "incumbent_G": 78,
+    "incumbent_D": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      4,
+      5
+     ]
+    ],
+    "proved_optimal_in_family": true,
+    "family_needs_at_least": 99,
+    "lp_plus_attachments": 99.0,
+    "incumbent_certify_verdict": "CERTIFIED: 99 edges, 5-uniform, 17 vertices, no proper 2-colouring (so m(5) <= 99)"
+   },
+   {
+    "w": 11,
+    "core_uniformity": 3,
+    "core_edges": 7,
+    "fixed_D": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      4,
+      5
+     ]
+    ],
+    "colourings": 2048,
+    "rows": 864,
+    "candidate_G_edges": 462,
+    "candidate_attachments": 0,
+    "time_limit_s": 90.0,
+    "lp_relaxation": 47.25,
+    "lp_seconds": 0.4,
+    "milp_seconds": 90.2,
+    "milp_status": 1,
+    "milp_message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+    "milp_dual_bound": 48.0,
+    "incumbent_edges": 75,
+    "incumbent_G": 54,
+    "incumbent_D": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      4,
+      5
+     ]
+    ],
+    "proved_optimal_in_family": false,
+    "family_needs_at_least": 69,
+    "lp_plus_attachments": 68.25,
+    "incumbent_certify_verdict": "CERTIFIED: 75 edges, 5-uniform, 18 vertices, no proper 2-colouring (so m(5) <= 75)"
+   },
+   {
+    "w": 12,
+    "core_uniformity": 3,
+    "core_edges": 7,
+    "fixed_D": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      4,
+      5
+     ]
+    ],
+    "colourings": 4096,
+    "rows": 1728,
+    "candidate_G_edges": 792,
+    "candidate_attachments": 0,
+    "time_limit_s": 90.0,
+    "lp_relaxation": 46.0,
+    "lp_seconds": 1.9,
+    "milp_seconds": 90.1,
+    "milp_status": 1,
+    "milp_message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+    "milp_dual_bound": 46.0,
+    "incumbent_edges": 76,
+    "incumbent_G": 55,
+    "incumbent_D": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      4,
+      5
+     ]
+    ],
+    "proved_optimal_in_family": false,
+    "family_needs_at_least": 67,
+    "lp_plus_attachments": 67.0,
+    "incumbent_certify_verdict": "CERTIFIED: 76 edges, 5-uniform, 19 vertices, no proper 2-colouring (so m(5) <= 76)"
+   },
+   {
+    "w": 13,
+    "core_uniformity": 3,
+    "core_edges": 7,
+    "fixed_D": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      4,
+      5
+     ]
+    ],
+    "colourings": 8192,
+    "rows": 3456,
+    "candidate_G_edges": 1287,
+    "candidate_attachments": 0,
+    "time_limit_s": 90.0,
+    "lp_relaxation": 37.380952,
+    "lp_seconds": 10.0,
+    "milp_seconds": 90.2,
+    "milp_status": 1,
+    "milp_message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+    "milp_dual_bound": 38.0,
+    "incumbent_edges": 346,
+    "incumbent_G": 325,
+    "incumbent_D": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      4,
+      5
+     ]
+    ],
+    "proved_optimal_in_family": false,
+    "family_needs_at_least": 59,
+    "lp_plus_attachments": 58.380952,
+    "incumbent_certify_verdict": "CERTIFIED: 346 edges, 5-uniform, 20 vertices, no proper 2-colouring (so m(5) <= 346)"
+   },
+   {
+    "w": 10,
+    "core_uniformity": 3,
+    "core_edges": 7,
+    "fixed_D": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "colourings": 1024,
+    "rows": 576,
+    "candidate_G_edges": 252,
+    "candidate_attachments": 0,
+    "time_limit_s": 90.0,
+    "lp_relaxation": 106.0,
+    "lp_seconds": 0.1,
+    "milp_seconds": 0.3,
+    "milp_status": 0,
+    "milp_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "milp_dual_bound": 106.0,
+    "incumbent_edges": 120,
+    "incumbent_G": 106,
+    "incumbent_D": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "proved_optimal_in_family": true,
+    "family_needs_at_least": 120,
+    "lp_plus_attachments": 120.0,
+    "incumbent_certify_verdict": "CERTIFIED: 120 edges, 5-uniform, 17 vertices, no proper 2-colouring (so m(5) <= 120)"
+   },
+   {
+    "w": 11,
+    "core_uniformity": 3,
+    "core_edges": 7,
+    "fixed_D": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "colourings": 2048,
+    "rows": 1152,
+    "candidate_G_edges": 462,
+    "candidate_attachments": 0,
+    "time_limit_s": 90.0,
+    "lp_relaxation": 58.592593,
+    "lp_seconds": 1.2,
+    "milp_seconds": 90.0,
+    "milp_status": 1,
+    "milp_message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+    "milp_dual_bound": 59.0,
+    "incumbent_edges": 90,
+    "incumbent_G": 76,
+    "incumbent_D": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "proved_optimal_in_family": false,
+    "family_needs_at_least": 73,
+    "lp_plus_attachments": 72.592593,
+    "incumbent_certify_verdict": "CERTIFIED: 90 edges, 5-uniform, 18 vertices, no proper 2-colouring (so m(5) <= 90)"
+   },
+   {
+    "w": 12,
+    "core_uniformity": 3,
+    "core_edges": 7,
+    "fixed_D": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "colourings": 4096,
+    "rows": 2304,
+    "candidate_G_edges": 792,
+    "candidate_attachments": 0,
+    "time_limit_s": 90.0,
+    "lp_relaxation": 57.544715,
+    "lp_seconds": 5.7,
+    "milp_seconds": 90.1,
+    "milp_status": 1,
+    "milp_message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+    "milp_dual_bound": 58.0,
+    "incumbent_edges": 88,
+    "incumbent_G": 74,
+    "incumbent_D": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "proved_optimal_in_family": false,
+    "family_needs_at_least": 72,
+    "lp_plus_attachments": 71.544715,
+    "incumbent_certify_verdict": "CERTIFIED: 88 edges, 5-uniform, 19 vertices, no proper 2-colouring (so m(5) <= 88)"
+   },
+   {
+    "w": 13,
+    "core_uniformity": 3,
+    "core_edges": 7,
+    "fixed_D": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "colourings": 8192,
+    "rows": 4608,
+    "candidate_G_edges": 1287,
+    "candidate_attachments": 0,
+    "time_limit_s": 90.0,
+    "lp_relaxation": 44.107098,
+    "lp_seconds": 65.7,
+    "milp_seconds": 90.7,
+    "milp_status": 1,
+    "milp_message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+    "milp_dual_bound": 45.0,
+    "incumbent_edges": 708,
+    "incumbent_G": 694,
+    "incumbent_D": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "proved_optimal_in_family": false,
+    "family_needs_at_least": 59,
+    "lp_plus_attachments": 58.107098,
+    "incumbent_certify_verdict": "CERTIFIED: 708 edges, 5-uniform, 20 vertices, no proper 2-colouring (so m(5) <= 708)"
+   },
+   {
+    "w": 12,
+    "core_uniformity": 3,
+    "core_edges": 7,
+    "fixed_D": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      6,
+      7
+     ],
+     [
+      8,
+      9
+     ],
+     [
+      10,
+      11
+     ]
+    ],
+    "colourings": 4096,
+    "rows": 729,
+    "candidate_G_edges": 792,
+    "candidate_attachments": 0,
+    "time_limit_s": 90.0,
+    "lp_relaxation": 16.0,
+    "lp_seconds": 0.4,
+    "milp_seconds": 5.5,
+    "milp_status": 0,
+    "milp_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "milp_dual_bound": 16.0,
+    "incumbent_edges": 58,
+    "incumbent_G": 16,
+    "incumbent_D": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      6,
+      7
+     ],
+     [
+      8,
+      9
+     ],
+     [
+      10,
+      11
+     ]
+    ],
+    "proved_optimal_in_family": true,
+    "family_needs_at_least": 58,
+    "lp_plus_attachments": 58.0,
+    "incumbent_certify_verdict": "CERTIFIED: 58 edges, 5-uniform, 19 vertices, no proper 2-colouring (so m(5) <= 58)"
+   },
+   {
+    "w": 13,
+    "core_uniformity": 3,
+    "core_edges": 7,
+    "fixed_D": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      6,
+      7
+     ],
+     [
+      8,
+      9
+     ],
+     [
+      10,
+      11
+     ]
+    ],
+    "colourings": 8192,
+    "rows": 1458,
+    "candidate_G_edges": 1287,
+    "candidate_attachments": 0,
+    "time_limit_s": 90.0,
+    "lp_relaxation": 16.0,
+    "lp_seconds": 1.3,
+    "milp_seconds": 10.1,
+    "milp_status": 0,
+    "milp_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "milp_dual_bound": 16.0,
+    "incumbent_edges": 58,
+    "incumbent_G": 16,
+    "incumbent_D": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      6,
+      7
+     ],
+     [
+      8,
+      9
+     ],
+     [
+      10,
+      11
+     ]
+    ],
+    "proved_optimal_in_family": true,
+    "family_needs_at_least": 58,
+    "lp_plus_attachments": 58.0,
+    "incumbent_certify_verdict": "CERTIFIED: 58 edges, 5-uniform, 19 vertices, no proper 2-colouring (so m(5) <= 58)"
+   }
+  ],
+  "core_cover": [
+   {
+    "core": "fano168",
+    "core_points": 7,
+    "w": 8,
+    "points": 15,
+    "core_colouring_classes": 10,
+    "rows": 1280,
+    "orbit_columns": 255,
+    "time_limit_s": 120.0,
+    "lp_relaxation": 60.666667,
+    "lp_seconds": 0.3,
+    "milp_seconds": 29.2,
+    "milp_status": 0,
+    "milp_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "milp_dual_bound": 67.0,
+    "family_needs_at_least": 67,
+    "incumbent_edges": 67,
+    "proved_optimal_in_family": true,
+    "incumbent_orbit_sizes": [
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "incumbent_certify_verdict": "CERTIFIED: 67 edges, 5-uniform, 15 vertices, no proper 2-colouring (so m(5) <= 67)"
+   },
+   {
+    "core": "fano168",
+    "core_points": 7,
+    "w": 9,
+    "points": 16,
+    "core_colouring_classes": 10,
+    "rows": 2560,
+    "orbit_columns": 427,
+    "time_limit_s": 300.0,
+    "lp_relaxation": 49.636364,
+    "lp_seconds": 0.8,
+    "milp_seconds": 182.6,
+    "milp_status": 0,
+    "milp_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "milp_dual_bound": 66.0,
+    "family_needs_at_least": 66,
+    "incumbent_edges": 66,
+    "proved_optimal_in_family": true,
+    "incumbent_orbit_sizes": [
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "incumbent_certify_verdict": "CERTIFIED: 66 edges, 5-uniform, 16 vertices, no proper 2-colouring (so m(5) <= 66)"
+   },
+   {
+    "core": "fano168",
+    "core_points": 7,
+    "w": 10,
+    "points": 17,
+    "core_colouring_classes": 10,
+    "rows": 5120,
+    "orbit_columns": 693,
+    "time_limit_s": 900.0,
+    "lp_relaxation": 47.25,
+    "lp_seconds": 5.5,
+    "milp_seconds": 392.9,
+    "milp_status": 0,
+    "milp_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "milp_dual_bound": 51.0,
+    "family_needs_at_least": 51,
+    "incumbent_edges": 51,
+    "proved_optimal_in_family": true,
+    "incumbent_orbit_sizes": [
+     7,
+     7,
+     7,
+     7,
+     7,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "incumbent_certify_verdict": "CERTIFIED: 51 edges, 5-uniform, 17 vertices, no proper 2-colouring (so m(5) <= 51)"
+   },
+   {
+    "core": "fano168",
+    "core_points": 7,
+    "w": 11,
+    "points": 18,
+    "core_colouring_classes": 10,
+    "rows": 10240,
+    "orbit_columns": 1090,
+    "time_limit_s": 1200.0,
+    "lp_relaxation": 43.083333,
+    "lp_seconds": 8.5,
+    "milp_seconds": 421.4,
+    "milp_status": 0,
+    "milp_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "milp_dual_bound": 51.0,
+    "family_needs_at_least": 51,
+    "incumbent_edges": 51,
+    "proved_optimal_in_family": true,
+    "incumbent_orbit_sizes": [
+     7,
+     7,
+     7,
+     7,
+     7,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "incumbent_certify_verdict": "CERTIFIED: 51 edges, 5-uniform, 17 vertices, no proper 2-colouring (so m(5) <= 51)"
+   },
+   {
+    "core": "fano168",
+    "core_points": 7,
+    "w": 12,
+    "points": 19,
+    "core_colouring_classes": 10,
+    "rows": 20480,
+    "orbit_columns": 1664,
+    "time_limit_s": 1200.0,
+    "lp_relaxation": 40.857143,
+    "lp_seconds": 86.2,
+    "milp_seconds": 1397.9,
+    "milp_status": 1,
+    "milp_message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+    "milp_dual_bound": 41.0,
+    "family_needs_at_least": 41,
+    "incumbent_edges": 953,
+    "proved_optimal_in_family": false,
+    "incumbent_orbit_sizes": [
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "incumbent_certify_verdict": "CERTIFIED: 953 edges, 5-uniform, 19 vertices, no proper 2-colouring (so m(5) <= 953)"
+   },
+   {
+    "core": "fano21",
+    "core_points": 7,
+    "w": 10,
+    "points": 17,
+    "core_colouring_classes": 12,
+    "rows": 6144,
+    "orbit_columns": 748,
+    "time_limit_s": 600.0,
+    "lp_relaxation": 47.25,
+    "lp_seconds": 1.9,
+    "milp_seconds": 117.4,
+    "milp_status": 0,
+    "milp_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "milp_dual_bound": 51.0,
+    "family_needs_at_least": 51,
+    "incumbent_edges": 51,
+    "proved_optimal_in_family": true,
+    "incumbent_orbit_sizes": [
+     7,
+     7,
+     7,
+     7,
+     7,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "incumbent_certify_verdict": "CERTIFIED: 51 edges, 5-uniform, 17 vertices, no proper 2-colouring (so m(5) <= 51)"
+   },
+   {
+    "core": "tri6",
+    "core_points": 3,
+    "w": 10,
+    "points": 13,
+    "core_colouring_classes": 4,
+    "rows": 2048,
+    "orbit_columns": 627,
+    "time_limit_s": 400.0,
+    "lp_relaxation": 55.58063,
+    "lp_seconds": 8.2,
+    "milp_seconds": 400.1,
+    "milp_status": 1,
+    "milp_message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+    "milp_dual_bound": 57.0,
+    "family_needs_at_least": 57,
+    "incumbent_edges": 85,
+    "proved_optimal_in_family": false,
+    "incumbent_orbit_sizes": [
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "incumbent_certify_verdict": "CERTIFIED: 85 edges, 5-uniform, 13 vertices, no proper 2-colouring (so m(5) <= 85)"
+   },
+   {
+    "core": "tri6",
+    "core_points": 3,
+    "w": 12,
+    "points": 15,
+    "core_colouring_classes": 4,
+    "rows": 8192,
+    "orbit_columns": 1573,
+    "time_limit_s": 600.0,
+    "lp_relaxation": 45.375,
+    "lp_seconds": 90.6,
+    "milp_seconds": 600.5,
+    "milp_status": 1,
+    "milp_message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+    "milp_dual_bound": 47.0,
+    "family_needs_at_least": 47,
+    "incumbent_edges": 105,
+    "proved_optimal_in_family": false,
+    "incumbent_orbit_sizes": [
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "incumbent_certify_verdict": "CERTIFIED: 105 edges, 5-uniform, 15 vertices, no proper 2-colouring (so m(5) <= 105)"
+   },
+   {
+    "core": "s5on55",
+    "core_points": 10,
+    "w": 7,
+    "points": 17,
+    "core_colouring_classes": 56,
+    "rows": 3584,
+    "orbit_columns": 432,
+    "time_limit_s": 600.0,
+    "lp_relaxation": 51.0,
+    "lp_seconds": 3.2,
+    "milp_seconds": 3.9,
+    "milp_status": 0,
+    "milp_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "milp_dual_bound": 51.0,
+    "family_needs_at_least": 51,
+    "incumbent_edges": 51,
+    "proved_optimal_in_family": true,
+    "incumbent_orbit_sizes": [
+     10,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     1
+    ],
+    "incumbent_certify_verdict": "CERTIFIED: 51 edges, 5-uniform, 17 vertices, no proper 2-colouring (so m(5) <= 51)"
+   },
+   {
+    "core": "aglon55",
+    "core_points": 10,
+    "w": 7,
+    "points": 17,
+    "core_colouring_classes": 76,
+    "rows": 4864,
+    "orbit_columns": 515,
+    "time_limit_s": 900.0,
+    "lp_relaxation": 48.048392,
+    "lp_seconds": 1.0,
+    "milp_seconds": 92.7,
+    "milp_status": 0,
+    "milp_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "milp_dual_bound": 51.0,
+    "family_needs_at_least": 51,
+    "incumbent_edges": 51,
+    "proved_optimal_in_family": true,
+    "incumbent_orbit_sizes": [
+     10,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     1
+    ],
+    "incumbent_certify_verdict": "CERTIFIED: 51 edges, 5-uniform, 17 vertices, no proper 2-colouring (so m(5) <= 51)"
+   },
+   {
+    "core": "s5on55",
+    "core_points": 10,
+    "w": 8,
+    "points": 18,
+    "core_colouring_classes": 56,
+    "rows": 7168,
+    "orbit_columns": 672,
+    "time_limit_s": 900.0,
+    "lp_relaxation": 51.0,
+    "lp_seconds": 3.7,
+    "milp_seconds": 15.9,
+    "milp_status": 0,
+    "milp_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "milp_dual_bound": 51.0,
+    "family_needs_at_least": 51,
+    "incumbent_edges": 51,
+    "proved_optimal_in_family": true,
+    "incumbent_orbit_sizes": [
+     10,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     1
+    ],
+    "incumbent_certify_verdict": "CERTIFIED: 51 edges, 5-uniform, 17 vertices, no proper 2-colouring (so m(5) <= 51)"
+   },
+   {
+    "core": "z5on55",
+    "core_points": 10,
+    "w": 7,
+    "points": 17,
+    "core_colouring_classes": 208,
+    "rows": 13312,
+    "orbit_columns": 1256,
+    "time_limit_s": 900.0,
+    "lp_relaxation": 38.725006,
+    "lp_seconds": 190.1,
+    "milp_seconds": 901.8,
+    "milp_status": 1,
+    "milp_message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+    "milp_dual_bound": 39.0,
+    "family_needs_at_least": 39,
+    "incumbent_edges": 557,
+    "proved_optimal_in_family": false,
+    "incumbent_orbit_sizes": [
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "incumbent_certify_verdict": "CERTIFIED: 557 edges, 5-uniform, 17 vertices, no proper 2-colouring (so m(5) <= 557)"
+   },
+   {
+    "core": "fano2",
+    "core_points": 14,
+    "w": 3,
+    "points": 17,
+    "core_colouring_classes": 264,
+    "rows": 1056,
+    "orbit_columns": 124,
+    "time_limit_s": 600.0,
+    "lp_relaxation": 75.0,
+    "lp_seconds": 0.1,
+    "milp_seconds": 0.4,
+    "milp_status": 0,
+    "milp_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "milp_dual_bound": 77.0,
+    "family_needs_at_least": 77,
+    "incumbent_edges": 77,
+    "proved_optimal_in_family": true,
+    "incumbent_orbit_sizes": [
+     28,
+     28,
+     7,
+     7,
+     7
+    ],
+    "incumbent_certify_verdict": "CERTIFIED: 77 edges, 5-uniform, 16 vertices, no proper 2-colouring (so m(5) <= 77)"
+   },
+   {
+    "core": "fanopl",
+    "core_points": 14,
+    "w": 3,
+    "points": 17,
+    "core_colouring_classes": 264,
+    "rows": 1056,
+    "orbit_columns": 124,
+    "time_limit_s": 600.0,
+    "lp_relaxation": 76.222222,
+    "lp_seconds": 0.1,
+    "milp_seconds": 1.5,
+    "milp_status": 0,
+    "milp_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "milp_dual_bound": 91.0,
+    "family_needs_at_least": 91,
+    "incumbent_edges": 91,
+    "proved_optimal_in_family": true,
+    "incumbent_orbit_sizes": [
+     21,
+     21,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7
+    ],
+    "incumbent_certify_verdict": "CERTIFIED: 91 edges, 5-uniform, 16 vertices, no proper 2-colouring (so m(5) <= 91)"
+   }
+  ],
+  "orbit_families": [
+   {
+    "family": "Z7xZ5 on 7+5+5 (Abbott-Hanson symmetry), budget 51",
+    "points": 17,
+    "budget_edges": 51,
+    "orbits_of_5_subsets": 224,
+    "colouring_classes": 2080,
+    "fewest_orbits_covering_a_class": 23,
+    "nodes": 133801,
+    "exhausted": true,
+    "witnesses": 20,
+    "best_witness_edges": 51,
+    "cpu_s": 0.2,
+    "certify_verdict": "CERTIFIED: 51 edges, 5-uniform, 17 vertices, no proper 2-colouring (so m(5) <= 51)",
+    "cpu_limit_s": 40.0
+   },
+   {
+    "family": "Z7xZ5 on 7+5+5 (Abbott-Hanson symmetry)",
+    "points": 17,
+    "budget_edges": 50,
+    "orbits_of_5_subsets": 224,
+    "colouring_classes": 2080,
+    "fewest_orbits_covering_a_class": 23,
+    "nodes": 59225,
+    "exhausted": true,
+    "witnesses": 0,
+    "best_witness_edges": -1,
+    "cpu_s": 0.1,
+    "cpu_limit_s": 40.0
+   },
+   {
+    "family": "Z7xZ5 on 7+5+5+5",
+    "points": 22,
+    "budget_edges": 50,
+    "orbits_of_5_subsets": 1272,
+    "colouring_classes": 65600,
+    "fewest_orbits_covering_a_class": 78,
+    "nodes": 41216,
+    "exhausted": false,
+    "witnesses": 0,
+    "best_witness_edges": -1,
+    "cpu_s": 40.1,
+    "cpu_limit_s": 40.0
+   },
+   {
+    "family": "Z7xZ5 on 7+7+5",
+    "points": 19,
+    "budget_edges": 50,
+    "orbits_of_5_subsets": 562,
+    "colouring_classes": 9376,
+    "fewest_orbits_covering_a_class": 29,
+    "nodes": 606976,
+    "exhausted": false,
+    "witnesses": 0,
+    "best_witness_edges": -1,
+    "cpu_s": 40.0,
+    "cpu_limit_s": 40.0
+   },
+   {
+    "family": "Z7xZ5 on 7+7+5+5",
+    "points": 24,
+    "budget_edges": 50,
+    "orbits_of_5_subsets": 1488,
+    "colouring_classes": 243776,
+    "fewest_orbits_covering_a_class": 52,
+    "nodes": 18432,
+    "exhausted": false,
+    "witnesses": 0,
+    "best_witness_edges": -1,
+    "cpu_s": 40.5,
+    "cpu_limit_s": 40.0
+   },
+   {
+    "family": "Z7xZ3 on 7+3+3+3",
+    "points": 16,
+    "budget_edges": 50,
+    "orbits_of_5_subsets": 252,
+    "colouring_classes": 1760,
+    "fewest_orbits_covering_a_class": 18,
+    "nodes": 149967,
+    "exhausted": true,
+    "witnesses": 0,
+    "best_witness_edges": -1,
+    "cpu_s": 0.7,
+    "cpu_limit_s": 40.0
+   },
+   {
+    "family": "Z7xZ3 on 7+7+3",
+    "points": 17,
+    "budget_edges": 50,
+    "orbits_of_5_subsets": 494,
+    "colouring_classes": 4688,
+    "fewest_orbits_covering_a_class": 19,
+    "nodes": 1935360,
+    "exhausted": false,
+    "witnesses": 0,
+    "best_witness_edges": -1,
+    "cpu_s": 40.0,
+    "cpu_limit_s": 40.0
+   },
+   {
+    "family": "Z7xZ3 on 7+7+3+3",
+    "points": 20,
+    "budget_edges": 50,
+    "orbits_of_5_subsets": 948,
+    "colouring_classes": 28128,
+    "fewest_orbits_covering_a_class": 32,
+    "nodes": 530944,
+    "exhausted": false,
+    "witnesses": 0,
+    "best_witness_edges": -1,
+    "cpu_s": 40.0,
+    "cpu_limit_s": 40.0
+   },
+   {
+    "family": "Z5xZ3 on 5+5+3+3",
+    "points": 16,
+    "budget_edges": 50,
+    "orbits_of_5_subsets": 340,
+    "colouring_classes": 2496,
+    "fewest_orbits_covering_a_class": 12,
+    "nodes": 4013893,
+    "exhausted": true,
+    "witnesses": 0,
+    "best_witness_edges": -1,
+    "cpu_s": 35.8,
+    "cpu_limit_s": 40.0
+   },
+   {
+    "family": "Z5xZ3 on 5+5+5+3",
+    "cpu_limit_s": 10.0,
+    "points": 18,
+    "budget_edges": 50,
+    "orbits_of_5_subsets": 988,
+    "colouring_classes": 13120,
+    "fewest_orbits_covering_a_class": 58,
+    "nodes": 48896,
+    "exhausted": false,
+    "witnesses": 0,
+    "best_witness_edges": -1,
+    "cpu_s": 10.0
+   },
+   {
+    "family": "Z5xZ3 on 5+5+3+3+3",
+    "cpu_limit_s": 10.0,
+    "points": 19,
+    "budget_edges": 50,
+    "orbits_of_5_subsets": 862,
+    "colouring_classes": 18304,
+    "fewest_orbits_covering_a_class": 42,
+    "nodes": 93952,
+    "exhausted": false,
+    "witnesses": 0,
+    "best_witness_edges": -1,
+    "cpu_s": 10.0
+   },
+   {
+    "family": "Z5xZ5 on (5+5)+(5+5)",
+    "cpu_limit_s": 10.0,
+    "points": 20,
+    "budget_edges": 50,
+    "orbits_of_5_subsets": 704,
+    "colouring_classes": 21632,
+    "fewest_orbits_covering_a_class": 24,
+    "nodes": 553728,
+    "exhausted": false,
+    "witnesses": 0,
+    "best_witness_edges": -1,
+    "cpu_s": 10.0
+   },
+   {
+    "family": "Z5xZ5 on (5+5)+5",
+    "cpu_limit_s": 10.0,
+    "points": 15,
+    "budget_edges": 50,
+    "orbits_of_5_subsets": 163,
+    "colouring_classes": 832,
+    "fewest_orbits_covering_a_class": 12,
+    "nodes": 22829,
+    "exhausted": true,
+    "witnesses": 0,
+    "best_witness_edges": -1,
+    "cpu_s": 0.0
+   },
+   {
+    "family": "Z7xZ7 on 7+7",
+    "cpu_limit_s": 10.0,
+    "points": 14,
+    "budget_edges": 50,
+    "orbits_of_5_subsets": 46,
+    "colouring_classes": 200,
+    "fewest_orbits_covering_a_class": 6,
+    "nodes": 14,
+    "exhausted": true,
+    "witnesses": 0,
+    "best_witness_edges": -1,
+    "cpu_s": 0.0
+   },
+   {
+    "family": "Z7xZ7 on 7+(7+7)",
+    "cpu_limit_s": 10.0,
+    "points": 21,
+    "budget_edges": 50,
+    "orbits_of_5_subsets": 663,
+    "colouring_classes": 23440,
+    "fewest_orbits_covering_a_class": 49,
+    "nodes": 60416,
+    "exhausted": false,
+    "witnesses": 0,
+    "best_witness_edges": -1,
+    "cpu_s": 10.0
+   },
+   {
+    "family": "Z7xZ4 on 7+4+4",
+    "cpu_limit_s": 10.0,
+    "points": 15,
+    "budget_edges": 50,
+    "orbits_of_5_subsets": 129,
+    "colouring_classes": 700,
+    "fewest_orbits_covering_a_class": 16,
+    "nodes": 1449,
+    "exhausted": true,
+    "witnesses": 0,
+    "best_witness_edges": -1,
+    "cpu_s": 0.0
+   },
+   {
+    "family": "Z7xZ4 on 7+4+4+4",
+    "cpu_limit_s": 10.0,
+    "points": 19,
+    "budget_edges": 50,
+    "orbits_of_5_subsets": 600,
+    "colouring_classes": 10440,
+    "fewest_orbits_covering_a_class": 36,
+    "nodes": 201472,
+    "exhausted": false,
+    "witnesses": 0,
+    "best_witness_edges": -1,
+    "cpu_s": 10.0
+   },
+   {
+    "family": "Z7xZ6 on 7+6+6",
+    "cpu_limit_s": 10.0,
+    "points": 19,
+    "budget_edges": 50,
+    "orbits_of_5_subsets": 404,
+    "colouring_classes": 7000,
+    "fewest_orbits_covering_a_class": 40,
+    "nodes": 14477,
+    "exhausted": true,
+    "witnesses": 0,
+    "best_witness_edges": -1,
+    "cpu_s": 0.3
+   },
+   {
+    "family": "Z7xZ6 on 7+6",
+    "cpu_limit_s": 10.0,
+    "points": 13,
+    "budget_edges": 50,
+    "orbits_of_5_subsets": 39,
+    "colouring_classes": 140,
+    "fewest_orbits_covering_a_class": 4,
+    "nodes": 33,
+    "exhausted": true,
+    "witnesses": 0,
+    "best_witness_edges": -1,
+    "cpu_s": 0.0
+   },
+   {
+    "family": "Z3xZ5 on 3+(5+5+5)",
+    "cpu_limit_s": 10.0,
+    "points": 18,
+    "budget_edges": 50,
+    "orbits_of_5_subsets": 988,
+    "colouring_classes": 13120,
+    "fewest_orbits_covering_a_class": 58,
+    "nodes": 48384,
+    "exhausted": false,
+    "witnesses": 0,
+    "best_witness_edges": -1,
+    "cpu_s": 10.0
+   },
+   {
+    "family": "Z3xZ7 on 3+7+7",
+    "cpu_limit_s": 10.0,
+    "points": 17,
+    "budget_edges": 50,
+    "orbits_of_5_subsets": 494,
+    "colouring_classes": 4688,
+    "fewest_orbits_covering_a_class": 19,
+    "nodes": 480512,
+    "exhausted": false,
+    "witnesses": 0,
+    "best_witness_edges": -1,
+    "cpu_s": 10.0
+   },
+   {
+    "family": "regular action of Z4xZ4 on 16 points",
+    "cpu_limit_s": 10.0,
+    "points": 16,
+    "budget_edges": 50,
+    "orbits_of_5_subsets": 273,
+    "colouring_classes": 2108,
+    "fewest_orbits_covering_a_class": 7,
+    "nodes": 57,
+    "exhausted": true,
+    "witnesses": 0,
+    "best_witness_edges": -1,
+    "cpu_s": 0.0
+   },
+   {
+    "family": "regular action of Z2xZ8 on 16 points",
+    "cpu_limit_s": 10.0,
+    "points": 16,
+    "budget_edges": 50,
+    "orbits_of_5_subsets": 273,
+    "colouring_classes": 2102,
+    "fewest_orbits_covering_a_class": 7,
+    "nodes": 57,
+    "exhausted": true,
+    "witnesses": 0,
+    "best_witness_edges": -1,
+    "cpu_s": 0.0
+   },
+   {
+    "family": "regular action of Z2xZ2xZ4 on 16 points",
+    "cpu_limit_s": 10.0,
+    "points": 16,
+    "budget_edges": 50,
+    "orbits_of_5_subsets": 273,
+    "colouring_classes": 2168,
+    "fewest_orbits_covering_a_class": 7,
+    "nodes": 57,
+    "exhausted": true,
+    "witnesses": 0,
+    "best_witness_edges": -1,
+    "cpu_s": 0.0
+   },
+   {
+    "family": "regular action of Z2xZ2xZ2xZ2 on 16 points",
+    "cpu_limit_s": 10.0,
+    "points": 16,
+    "budget_edges": 50,
+    "orbits_of_5_subsets": 273,
+    "colouring_classes": 2288,
+    "fewest_orbits_covering_a_class": 7,
+    "nodes": 57,
+    "exhausted": true,
+    "witnesses": 0,
+    "best_witness_edges": -1,
+    "cpu_s": 0.0
+   },
+   {
+    "family": "regular action of Z3xZ6 on 18 points",
+    "cpu_limit_s": 10.0,
+    "points": 18,
+    "budget_edges": 50,
+    "orbits_of_5_subsets": 476,
+    "colouring_classes": 7328,
+    "fewest_orbits_covering_a_class": 14,
+    "nodes": 567,
+    "exhausted": true,
+    "witnesses": 0,
+    "best_witness_edges": -1,
+    "cpu_s": 0.0
+   },
+   {
+    "family": "regular action of Z2xZ3xZ3 on 18 points",
+    "cpu_limit_s": 10.0,
+    "points": 18,
+    "budget_edges": 50,
+    "orbits_of_5_subsets": 476,
+    "colouring_classes": 7328,
+    "fewest_orbits_covering_a_class": 14,
+    "nodes": 563,
+    "exhausted": true,
+    "witnesses": 0,
+    "best_witness_edges": -1,
+    "cpu_s": 0.0
+   },
+   {
+    "family": "regular action of Z2xZ10 on 20 points",
+    "cpu_limit_s": 10.0,
+    "points": 20,
+    "budget_edges": 50,
+    "orbits_of_5_subsets": 776,
+    "colouring_classes": 26372,
+    "fewest_orbits_covering_a_class": 26,
+    "nodes": 3204,
+    "exhausted": true,
+    "witnesses": 0,
+    "best_witness_edges": -1,
+    "cpu_s": 0.2
+   },
+   {
+    "family": "regular action of Z2xZ2xZ5 on 20 points",
+    "cpu_limit_s": 10.0,
+    "points": 20,
+    "budget_edges": 50,
+    "orbits_of_5_subsets": 776,
+    "colouring_classes": 26372,
+    "fewest_orbits_covering_a_class": 26,
+    "nodes": 3252,
+    "exhausted": true,
+    "witnesses": 0,
+    "best_witness_edges": -1,
+    "cpu_s": 0.2
+   },
+   {
+    "family": "regular action of Z3xZ3xZ2 on 18 points",
+    "cpu_limit_s": 10.0,
+    "points": 18,
+    "budget_edges": 50,
+    "orbits_of_5_subsets": 476,
+    "colouring_classes": 7328,
+    "fewest_orbits_covering_a_class": 14,
+    "nodes": 563,
+    "exhausted": true,
+    "witnesses": 0,
+    "best_witness_edges": -1,
+    "cpu_s": 0.0
+   },
+   {
+    "family": "regular action of Z2xZ9 on 18 points",
+    "cpu_limit_s": 10.0,
+    "points": 18,
+    "budget_edges": 50,
+    "orbits_of_5_subsets": 476,
+    "colouring_classes": 7316,
+    "fewest_orbits_covering_a_class": 14,
+    "nodes": 629,
+    "exhausted": true,
+    "witnesses": 0,
+    "best_witness_edges": -1,
+    "cpu_s": 0.0
+   },
+   {
+    "family": "regular action of Z4xZ5 on 20 points",
+    "cpu_limit_s": 10.0,
+    "points": 20,
+    "budget_edges": 50,
+    "orbits_of_5_subsets": 776,
+    "colouring_classes": 26272,
+    "fewest_orbits_covering_a_class": 26,
+    "nodes": 4415,
+    "exhausted": true,
+    "witnesses": 0,
+    "best_witness_edges": -1,
+    "cpu_s": 0.2
+   },
+   {
+    "family": "regular action of Z2xZ7 on 14 points",
+    "cpu_limit_s": 10.0,
+    "points": 14,
+    "budget_edges": 50,
+    "orbits_of_5_subsets": 143,
+    "colouring_classes": 596,
+    "fewest_orbits_covering_a_class": 3,
+    "nodes": 49,
+    "exhausted": true,
+    "witnesses": 0,
+    "best_witness_edges": -1,
+    "cpu_s": 0.0
+   },
+   {
+    "family": "regular action of Z2xZ11 on 22 points",
+    "cpu_limit_s": 10.0,
+    "points": 22,
+    "budget_edges": 50,
+    "orbits_of_5_subsets": 1197,
+    "colouring_classes": 95420,
+    "fewest_orbits_covering_a_class": 42,
+    "nodes": 8337,
+    "exhausted": true,
+    "witnesses": 0,
+    "best_witness_edges": -1,
+    "cpu_s": 1.0
+   },
+   {
+    "family": "regular action of Z3xZ7 on 21 points",
+    "cpu_limit_s": 10.0,
+    "points": 21,
+    "budget_edges": 50,
+    "orbits_of_5_subsets": 969,
+    "colouring_classes": 49940,
+    "fewest_orbits_covering_a_class": 210,
+    "nodes": 41020,
+    "exhausted": true,
+    "witnesses": 0,
+    "best_witness_edges": -1,
+    "cpu_s": 0.6
+   },
+   {
+    "family": "regular action of Z4xZ6 on 24 points",
+    "cpu_limit_s": 10.0,
+    "points": 24,
+    "budget_edges": 50,
+    "orbits_of_5_subsets": 1771,
+    "colouring_classes": 350064,
+    "fewest_orbits_covering_a_class": 66,
+    "nodes": 67,
+    "exhausted": true,
+    "witnesses": 0,
+    "best_witness_edges": -1,
+    "cpu_s": 6.3
+   },
+   {
+    "family": "regular action of Z2xZ12 on 24 points",
+    "cpu_limit_s": 10.0,
+    "points": 24,
+    "budget_edges": 50,
+    "orbits_of_5_subsets": 1771,
+    "colouring_classes": 350064,
+    "fewest_orbits_covering_a_class": 66,
+    "nodes": 67,
+    "exhausted": true,
+    "witnesses": 0,
+    "best_witness_edges": -1,
+    "cpu_s": 5.8
+   },
+   {
+    "family": "regular action of Z2xZ2xZ6 on 24 points",
+    "cpu_limit_s": 10.0,
+    "points": 24,
+    "budget_edges": 50,
+    "orbits_of_5_subsets": 1771,
+    "colouring_classes": 350740,
+    "fewest_orbits_covering_a_class": 66,
+    "nodes": 67,
+    "exhausted": true,
+    "witnesses": 0,
+    "best_witness_edges": -1,
+    "cpu_s": 6.4
+   },
+   {
+    "family": "Z12 on 12 points plus 1 fixed",
+    "cpu_limit_s": 10.0,
+    "points": 13,
+    "budget_edges": 50,
+    "orbits_of_5_subsets": 109,
+    "colouring_classes": 352,
+    "fewest_orbits_covering_a_class": 4,
+    "nodes": 915,
+    "exhausted": true,
+    "witnesses": 0,
+    "best_witness_edges": -1,
+    "cpu_s": 0.0
+   },
+   {
+    "family": "Z12 on 12 points plus 2 fixed",
+    "cpu_limit_s": 10.0,
+    "points": 14,
+    "budget_edges": 50,
+    "orbits_of_5_subsets": 171,
+    "colouring_classes": 704,
+    "fewest_orbits_covering_a_class": 7,
+    "nodes": 4395,
+    "exhausted": true,
+    "witnesses": 0,
+    "best_witness_edges": -1,
+    "cpu_s": 0.0
+   },
+   {
+    "family": "Z13 on 13 points plus 1 fixed",
+    "cpu_limit_s": 10.0,
+    "points": 14,
+    "budget_edges": 50,
+    "orbits_of_5_subsets": 154,
+    "colouring_classes": 632,
+    "fewest_orbits_covering_a_class": 25,
+    "nodes": 8270,
+    "exhausted": true,
+    "witnesses": 0,
+    "best_witness_edges": -1,
+    "cpu_s": 0.0
+   },
+   {
+    "family": "Z13 on 13 points plus 2 fixed",
+    "cpu_limit_s": 10.0,
+    "points": 15,
+    "budget_edges": 50,
+    "orbits_of_5_subsets": 231,
+    "colouring_classes": 1264,
+    "fewest_orbits_covering_a_class": 45,
+    "nodes": 60079,
+    "exhausted": true,
+    "witnesses": 0,
+    "best_witness_edges": -1,
+    "cpu_s": 0.0
+   },
+   {
+    "family": "Z14 on 14 points plus 1 fixed",
+    "cpu_limit_s": 10.0,
+    "points": 15,
+    "budget_edges": 50,
+    "orbits_of_5_subsets": 216,
+    "colouring_classes": 1182,
+    "fewest_orbits_covering_a_class": 8,
+    "nodes": 2490,
+    "exhausted": true,
+    "witnesses": 0,
+    "best_witness_edges": -1,
+    "cpu_s": 0.0
+   },
+   {
+    "family": "Z14 on 14 points plus 2 fixed",
+    "cpu_limit_s": 10.0,
+    "points": 16,
+    "budget_edges": 50,
+    "orbits_of_5_subsets": 315,
+    "colouring_classes": 2364,
+    "fewest_orbits_covering_a_class": 13,
+    "nodes": 22891,
+    "exhausted": true,
+    "witnesses": 0,
+    "best_witness_edges": -1,
+    "cpu_s": 0.1
+   },
+   {
+    "family": "Z15 on 15 points plus 1 fixed",
+    "cpu_limit_s": 10.0,
+    "points": 16,
+    "budget_edges": 50,
+    "orbits_of_5_subsets": 292,
+    "colouring_classes": 2192,
+    "fewest_orbits_covering_a_class": 45,
+    "nodes": 3827,
+    "exhausted": true,
+    "witnesses": 0,
+    "best_witness_edges": -1,
+    "cpu_s": 0.0
+   },
+   {
+    "family": "Z15 on 15 points plus 2 fixed",
+    "cpu_limit_s": 10.0,
+    "points": 17,
+    "budget_edges": 50,
+    "orbits_of_5_subsets": 414,
+    "colouring_classes": 4384,
+    "fewest_orbits_covering_a_class": 55,
+    "nodes": 17394,
+    "exhausted": true,
+    "witnesses": 0,
+    "best_witness_edges": -1,
+    "cpu_s": 0.5
+   },
+   {
+    "family": "Z16 on 16 points plus 1 fixed",
+    "cpu_limit_s": 10.0,
+    "points": 17,
+    "budget_edges": 50,
+    "orbits_of_5_subsets": 389,
+    "colouring_classes": 4116,
+    "fewest_orbits_covering_a_class": 17,
+    "nodes": 14947,
+    "exhausted": true,
+    "witnesses": 0,
+    "best_witness_edges": -1,
+    "cpu_s": 0.1
+   },
+   {
+    "family": "Z16 on 16 points plus 2 fixed",
+    "cpu_limit_s": 10.0,
+    "points": 18,
+    "budget_edges": 50,
+    "orbits_of_5_subsets": 540,
+    "colouring_classes": 8232,
+    "fewest_orbits_covering_a_class": 27,
+    "nodes": 99882,
+    "exhausted": true,
+    "witnesses": 0,
+    "best_witness_edges": -1,
+    "cpu_s": 0.6
+   },
+   {
+    "family": "Z17 on 17 points plus 1 fixed",
+    "cpu_limit_s": 10.0,
+    "points": 18,
+    "budget_edges": 50,
+    "orbits_of_5_subsets": 504,
+    "colouring_classes": 7712,
+    "fewest_orbits_covering_a_class": 105,
+    "nodes": 10791,
+    "exhausted": true,
+    "witnesses": 0,
+    "best_witness_edges": -1,
+    "cpu_s": 0.1
+   },
+   {
+    "family": "Z17 on 17 points plus 2 fixed",
+    "cpu_limit_s": 10.0,
+    "points": 19,
+    "budget_edges": 50,
+    "orbits_of_5_subsets": 684,
+    "colouring_classes": 15424,
+    "fewest_orbits_covering_a_class": 161,
+    "nodes": 24886,
+    "exhausted": true,
+    "witnesses": 0,
+    "best_witness_edges": -1,
+    "cpu_s": 0.1
+   },
+   {
+    "family": "Z18 on 18 points plus 1 fixed",
+    "cpu_limit_s": 10.0,
+    "points": 19,
+    "budget_edges": 50,
+    "orbits_of_5_subsets": 648,
+    "colouring_classes": 14602,
+    "fewest_orbits_covering_a_class": 28,
+    "nodes": 2454,
+    "exhausted": true,
+    "witnesses": 0,
+    "best_witness_edges": -1,
+    "cpu_s": 0.1
+   },
+   {
+    "family": "Z18 on 18 points plus 2 fixed",
+    "cpu_limit_s": 10.0,
+    "points": 20,
+    "budget_edges": 50,
+    "orbits_of_5_subsets": 866,
+    "colouring_classes": 29204,
+    "fewest_orbits_covering_a_class": 42,
+    "nodes": 7496,
+    "exhausted": true,
+    "witnesses": 0,
+    "best_witness_edges": -1,
+    "cpu_s": 0.2
+   },
+   {
+    "family": "Z19 on 19 points plus 1 fixed",
+    "cpu_limit_s": 10.0,
+    "points": 20,
+    "budget_edges": 50,
+    "orbits_of_5_subsets": 816,
+    "colouring_classes": 27596,
+    "fewest_orbits_covering_a_class": 182,
+    "nodes": 30815,
+    "exhausted": true,
+    "witnesses": 0,
+    "best_witness_edges": -1,
+    "cpu_s": 0.3
+   },
+   {
+    "family": "Z19 on 19 points plus 2 fixed",
+    "cpu_limit_s": 10.0,
+    "points": 21,
+    "budget_edges": 50,
+    "orbits_of_5_subsets": 1071,
+    "colouring_classes": 55192,
+    "fewest_orbits_covering_a_class": 266,
+    "nodes": 65811,
+    "exhausted": true,
+    "witnesses": 0,
+    "best_witness_edges": -1,
+    "cpu_s": 0.8
+   },
+   {
+    "family": "Z20 on 20 points plus 1 fixed",
+    "cpu_limit_s": 10.0,
+    "points": 21,
+    "budget_edges": 50,
+    "orbits_of_5_subsets": 1021,
+    "colouring_classes": 52488,
+    "fewest_orbits_covering_a_class": 48,
+    "nodes": 32481,
+    "exhausted": true,
+    "witnesses": 0,
+    "best_witness_edges": -1,
+    "cpu_s": 1.2
+   },
+   {
+    "family": "Z11 on 11 points (cross-check of cyclic_exhaust)",
+    "cpu_limit_s": 10.0,
+    "points": 11,
+    "budget_edges": 50,
+    "orbits_of_5_subsets": 42,
+    "colouring_classes": 94,
+    "fewest_orbits_covering_a_class": 5,
+    "nodes": 46,
+    "exhausted": true,
+    "witnesses": 0,
+    "best_witness_edges": -1,
+    "cpu_s": 0.0
+   },
+   {
+    "family": "Z12 on 12 points (cross-check of cyclic_exhaust)",
+    "cpu_limit_s": 10.0,
+    "points": 12,
+    "budget_edges": 50,
+    "orbits_of_5_subsets": 66,
+    "colouring_classes": 180,
+    "fewest_orbits_covering_a_class": 1,
+    "nodes": 4,
+    "exhausted": true,
+    "witnesses": 0,
+    "best_witness_edges": -1,
+    "cpu_s": 0.0
+   },
+   {
+    "family": "Z13 on 13 points (cross-check of cyclic_exhaust)",
+    "cpu_limit_s": 10.0,
+    "points": 13,
+    "budget_edges": 50,
+    "orbits_of_5_subsets": 99,
+    "colouring_classes": 316,
+    "fewest_orbits_covering_a_class": 15,
+    "nodes": 367,
+    "exhausted": true,
+    "witnesses": 0,
+    "best_witness_edges": -1,
+    "cpu_s": 0.0
+   },
+   {
+    "family": "Z14 on 14 points (cross-check of cyclic_exhaust)",
+    "cpu_limit_s": 10.0,
+    "points": 14,
+    "budget_edges": 50,
+    "orbits_of_5_subsets": 143,
+    "colouring_classes": 596,
+    "fewest_orbits_covering_a_class": 3,
+    "nodes": 49,
+    "exhausted": true,
+    "witnesses": 0,
+    "best_witness_edges": -1,
+    "cpu_s": 0.0
+   },
+   {
+    "family": "Z15 on 15 points (cross-check of cyclic_exhaust)",
+    "cpu_limit_s": 10.0,
+    "points": 15,
+    "budget_edges": 50,
+    "orbits_of_5_subsets": 201,
+    "colouring_classes": 1096,
+    "fewest_orbits_covering_a_class": 35,
+    "nodes": 1333,
+    "exhausted": true,
+    "witnesses": 0,
+    "best_witness_edges": -1,
+    "cpu_s": 0.0
+   },
+   {
+    "family": "Z16 on 16 points (cross-check of cyclic_exhaust)",
+    "cpu_limit_s": 10.0,
+    "points": 16,
+    "budget_edges": 50,
+    "orbits_of_5_subsets": 273,
+    "colouring_classes": 2068,
+    "fewest_orbits_covering_a_class": 7,
+    "nodes": 106,
+    "exhausted": true,
+    "witnesses": 0,
+    "best_witness_edges": -1,
+    "cpu_s": 0.0
+   },
+   {
+    "family": "Z17 on 17 points (cross-check of cyclic_exhaust)",
+    "cpu_limit_s": 10.0,
+    "points": 17,
+    "budget_edges": 50,
+    "orbits_of_5_subsets": 364,
+    "colouring_classes": 3856,
+    "fewest_orbits_covering_a_class": 70,
+    "nodes": 4878,
+    "exhausted": true,
+    "witnesses": 0,
+    "best_witness_edges": -1,
+    "cpu_s": 0.0
+   },
+   {
+    "family": "Z18 on 18 points (cross-check of cyclic_exhaust)",
+    "cpu_limit_s": 10.0,
+    "points": 18,
+    "budget_edges": 50,
+    "orbits_of_5_subsets": 476,
+    "colouring_classes": 7316,
+    "fewest_orbits_covering_a_class": 14,
+    "nodes": 629,
+    "exhausted": true,
+    "witnesses": 0,
+    "best_witness_edges": -1,
+    "cpu_s": 0.0
+   },
+   {
+    "family": "Z19 on 19 points (cross-check of cyclic_exhaust)",
+    "cpu_limit_s": 10.0,
+    "points": 19,
+    "budget_edges": 50,
+    "orbits_of_5_subsets": 612,
+    "colouring_classes": 13798,
+    "fewest_orbits_covering_a_class": 126,
+    "nodes": 14661,
+    "exhausted": true,
+    "witnesses": 0,
+    "best_witness_edges": -1,
+    "cpu_s": 0.1
+   },
+   {
+    "family": "Z20 on 20 points (cross-check of cyclic_exhaust)",
+    "cpu_limit_s": 10.0,
+    "points": 20,
+    "budget_edges": 50,
+    "orbits_of_5_subsets": 776,
+    "colouring_classes": 26272,
+    "fewest_orbits_covering_a_class": 26,
+    "nodes": 4415,
+    "exhausted": true,
+    "witnesses": 0,
+    "best_witness_edges": -1,
+    "cpu_s": 0.2
+   },
+   {
+    "family": "Z21 on 21 points (cross-check of cyclic_exhaust)",
+    "cpu_limit_s": 10.0,
+    "points": 21,
+    "budget_edges": 50,
+    "orbits_of_5_subsets": 969,
+    "colouring_classes": 49940,
+    "fewest_orbits_covering_a_class": 210,
+    "nodes": 41905,
+    "exhausted": true,
+    "witnesses": 0,
+    "best_witness_edges": -1,
+    "cpu_s": 0.7
+   },
+   {
+    "family": "Z22 on 22 points (cross-check of cyclic_exhaust)",
+    "cpu_limit_s": 10.0,
+    "points": 22,
+    "budget_edges": 50,
+    "orbits_of_5_subsets": 1197,
+    "colouring_classes": 95420,
+    "fewest_orbits_covering_a_class": 42,
+    "nodes": 8337,
+    "exhausted": true,
+    "witnesses": 0,
+    "best_witness_edges": -1,
+    "cpu_s": 0.8
+   },
+   {
+    "family": "Z23 on 23 points (cross-check of cyclic_exhaust)",
+    "cpu_limit_s": 10.0,
+    "points": 23,
+    "budget_edges": 50,
+    "orbits_of_5_subsets": 1463,
+    "colouring_classes": 182362,
+    "fewest_orbits_covering_a_class": 330,
+    "nodes": 23270,
+    "exhausted": true,
+    "witnesses": 0,
+    "best_witness_edges": -1,
+    "cpu_s": 4.8
+   },
+   {
+    "family": "Z24 on 24 points (cross-check of cyclic_exhaust)",
+    "cpu_limit_s": 10.0,
+    "points": 24,
+    "budget_edges": 50,
+    "orbits_of_5_subsets": 1771,
+    "colouring_classes": 349716,
+    "fewest_orbits_covering_a_class": 66,
+    "nodes": 67,
+    "exhausted": true,
+    "witnesses": 0,
+    "best_witness_edges": -1,
+    "cpu_s": 5.4
+   },
+   {
+    "family": "Z25 on 25 points (cross-check of cyclic_exhaust)",
+    "cpu_limit_s": 10.0,
+    "points": 25,
+    "budget_edges": 50,
+    "orbits_of_5_subsets": 2126,
+    "colouring_classes": 671092,
+    "fewest_orbits_covering_a_class": 495,
+    "nodes": 256,
+    "exhausted": false,
+    "witnesses": 0,
+    "best_witness_edges": -1,
+    "cpu_s": 24.5
+   },
+   {
+    "family": "Z5 on 5+5 plus 7 fixed (contains Abbott-Hanson)",
+    "cpu_limit_s": 10.0,
+    "points": 17,
+    "budget_edges": 50,
+    "orbits_of_5_subsets": 1256,
+    "colouring_classes": 13312,
+    "fewest_orbits_covering_a_class": 38,
+    "nodes": 19456,
+    "exhausted": false,
+    "witnesses": 0,
+    "best_witness_edges": -1,
+    "cpu_s": 10.1
+   },
+   {
+    "family": "Z7 on 7 plus 10 fixed (contains Abbott-Hanson)",
+    "cpu_limit_s": 10.0,
+    "points": 17,
+    "budget_edges": 50,
+    "orbits_of_5_subsets": 1100,
+    "colouring_classes": 10240,
+    "fewest_orbits_covering_a_class": 57,
+    "nodes": 28416,
+    "exhausted": false,
+    "witnesses": 0,
+    "best_witness_edges": -1,
+    "cpu_s": 10.0
+   }
+  ],
+  "exchange": [
+   {
+    "n": 5,
+    "vertices": 17,
+    "edges": 51,
+    "k_removed": 2,
+    "k_minus_1_added": 1,
+    "removal_sets_tested": 1275,
+    "hits": 0,
+    "undecided_node_cap": 0,
+    "mean_colourings_to_cover": 744.0,
+    "max_colourings_to_cover": 960,
+    "colourings_by_number_of_mono_edges_1_to_6": [
+     18543,
+     21395,
+     3430,
+     11800,
+     560,
+     2730
+    ],
+    "cpu_s": 0.0
+   },
+   {
+    "n": 5,
+    "vertices": 17,
+    "edges": 51,
+    "k_removed": 3,
+    "k_minus_1_added": 2,
+    "removal_sets_tested": 20825,
+    "hits": 0,
+    "undecided_node_cap": 0,
+    "mean_colourings_to_cover": 1141.3,
+    "max_colourings_to_cover": 1536,
+    "colourings_by_number_of_mono_edges_1_to_6": [
+     18543,
+     21395,
+     3430,
+     11800,
+     560,
+     2730
+    ],
+    "cpu_s": 2.2
+   },
+   {
+    "n": 5,
+    "vertices": 17,
+    "edges": 51,
+    "k_removed": 4,
+    "k_minus_1_added": 3,
+    "removal_sets_tested": 249900,
+    "hits": 0,
+    "undecided_node_cap": 222869,
+    "mean_colourings_to_cover": 1555.7,
+    "max_colourings_to_cover": 2240,
+    "colourings_by_number_of_mono_edges_1_to_6": [
+     18543,
+     21395,
+     3430,
+     11800,
+     560,
+     2730
+    ],
+    "cpu_s": 1122.2
+   }
+  ],
+  "cover_search": [
+   {
+    "n": 4,
+    "V": 11,
+    "m": 23,
+    "seed": 1,
+    "steps_done": 9573,
+    "best_uncovered": 0,
+    "at_step": 9573,
+    "cpu_s": 0.0
+   },
+   {
+    "n": 4,
+    "V": 11,
+    "m": 22,
+    "seed": 1,
+    "steps_done": 200000,
+    "best_uncovered": 8,
+    "at_step": 4038,
+    "cpu_s": 1.0
+   },
+   {
+    "n": 5,
+    "V": 17,
+    "m": 51,
+    "seed": 1,
+    "steps_done": 200000,
+    "best_uncovered": 2190,
+    "at_step": 44960,
+    "cpu_s": 25.4
+   },
+   {
+    "n": 5,
+    "V": 17,
+    "m": 50,
+    "seed": 1,
+    "steps_done": 200000,
+    "best_uncovered": 2385,
+    "at_step": 95839,
+    "cpu_s": 25.7
+   }
+  ],
+  "summary": {
+   "outcome": "No 5-uniform hypergraph with 50 or fewer edges and no proper 2-colouring was found. The verified upper bound stays m(5) <= 51.",
+   "smallest_certified_5_uniform_witness_produced_by_any_search": 51,
+   "certified_witnesses_produced_by_the_integer_programs": 37,
+   "cyclic": {
+    "v": [
+     11,
+     25
+    ],
+    "unions_tested": 12878333,
+    "witnesses_with_at_most_50_edges": 0,
+    "note": "complete for every v listed except that for v = 25 the unions containing the 5-edge short orbit (at most 30 edges, below every published lower bound) were not tested"
+   },
+   "orbit_families_budget_50": {
+    "groups": 71,
+    "exhausted_without_witness": 56,
+    "witnesses": 0,
+    "stopped_at_cpu_cap": [
+     "Z7xZ5 on 7+5+5+5",
+     "Z7xZ5 on 7+7+5",
+     "Z7xZ5 on 7+7+5+5",
+     "Z7xZ3 on 7+7+3",
+     "Z7xZ3 on 7+7+3+3",
+     "Z5xZ3 on 5+5+5+3",
+     "Z5xZ3 on 5+5+3+3+3",
+     "Z5xZ5 on (5+5)+(5+5)",
+     "Z7xZ7 on 7+(7+7)",
+     "Z7xZ4 on 7+4+4+4",
+     "Z3xZ5 on 3+(5+5+5)",
+     "Z3xZ7 on 3+7+7",
+     "Z25 on 25 points (cross-check of cyclic_exhaust)",
+     "Z5 on 5+5 plus 7 fixed (contains Abbott-Hanson)",
+     "Z7 on 7 plus 10 fixed (contains Abbott-Hanson)"
+    ]
+   },
+   "integer_programs": {
+    "family_excluded_dual_bound_above_50": [
+     "gadget_cover k=3 w=8: needs >= 67",
+     "gadget_cover k=3 w=9: needs >= 66",
+     "gadget_cover k=3 w=10: needs >= 51",
+     "gadget_cover k=2 w=8: needs >= 96",
+     "gadget_cover k=2 w=9: needs >= 78",
+     "gadget_cover k=3 w=10 with 5 fixed disjoint pairs: needs >= 51",
+     "gadget_cover k=3 w=11 with 5 fixed disjoint pairs: needs >= 51",
+     "gadget_cover k=3 w=12 with 5 fixed disjoint pairs: needs >= 51",
+     "gadget_cover k=3 w=13 with 5 fixed disjoint pairs: needs >= 51",
+     "gadget_cover k=3 w=10 with 4 fixed disjoint pairs: needs >= 76",
+     "gadget_cover k=3 w=11 with 4 fixed disjoint pairs: needs >= 61",
+     "gadget_cover k=3 w=12 with 4 fixed disjoint pairs: needs >= 61",
+     "gadget_cover k=3 w=13 with 4 fixed disjoint pairs: needs >= 56",
+     "gadget_cover k=3 w=10 with 3 fixed disjoint pairs: needs >= 99",
+     "gadget_cover k=3 w=11 with 3 fixed disjoint pairs: needs >= 69",
+     "gadget_cover k=3 w=12 with 3 fixed disjoint pairs: needs >= 67",
+     "gadget_cover k=3 w=13 with 3 fixed disjoint pairs: needs >= 59",
+     "gadget_cover k=3 w=10 with 2 fixed disjoint pairs: needs >= 120",
+     "gadget_cover k=3 w=11 with 2 fixed disjoint pairs: needs >= 73",
+     "gadget_cover k=3 w=12 with 2 fixed disjoint pairs: needs >= 72",
+     "gadget_cover k=3 w=13 with 2 fixed disjoint pairs: needs >= 59",
+     "gadget_cover k=3 w=12 with 6 fixed disjoint pairs: needs >= 58",
+     "gadget_cover k=3 w=13 with 6 fixed disjoint pairs: needs >= 58",
+     "core_cover fano168 w=8 (15 points): needs >= 67",
+     "core_cover fano168 w=9 (16 points): needs >= 66",
+     "core_cover fano168 w=10 (17 points): needs >= 51",
+     "core_cover fano168 w=11 (18 points): needs >= 51",
+     "core_cover fano21 w=10 (17 points): needs >= 51",
+     "core_cover tri6 w=10 (13 points): needs >= 57",
+     "core_cover s5on55 w=7 (17 points): needs >= 51",
+     "core_cover aglon55 w=7 (17 points): needs >= 51",
+     "core_cover s5on55 w=8 (18 points): needs >= 51",
+     "core_cover fano2 w=3 (17 points): needs >= 77",
+     "core_cover fanopl w=3 (17 points): needs >= 91"
+    ],
+    "undecided_dual_bound_at_most_50": [
+     "core_cover fano168 w=12 (19 points): dual bound 41, best found 953",
+     "core_cover tri6 w=12 (15 points): dual bound 47, best found 105",
+     "core_cover z5on55 w=7 (17 points): dual bound 39, best found 557"
+    ]
+   },
+   "exchange": [
+    {
+     "k_removed": 2,
+     "removal_sets": 1275,
+     "hits": 0,
+     "undecided": 0
+    },
+    {
+     "k_removed": 3,
+     "removal_sets": 20825,
+     "hits": 0,
+     "undecided": 0
+    },
+    {
+     "k_removed": 4,
+     "removal_sets": 249900,
+     "hits": 0,
+     "undecided": 222869
+    }
+   ],
+   "caveats": [
+    "Every exclusion above is about a restricted family (a symmetry group, or the attach-to-a-core shape). None of it is a lower bound on m(5).",
+    "The integer-program bounds come from HiGHS (floating-point branch and bound) and the orbit searches from this folder's own C code; neither produces a checked proof. Only the witnesses (the hypergraphs) are certified, by DRAT/LRAT.",
+    "The exchange search is complete for k = 2 and 3 only; for k = 4 most removal sets hit the node cap and are undecided.",
+    "Unstructured local search (cover_search) does not rediscover the known 51-edge example from a random start, so its failure at 50 edges carries no weight."
+   ]
+  }
+ }
+}

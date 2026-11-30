@@ -1,0 +1,137 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10079",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-fable-5-2"
+  ],
+  "summary": "Spec audit plus a working certificate pipeline for MATH-10079 (Property B, m(5)). The entry asks for exact values with no certificate format; this adds one: edge list -> uniformity check -> CNF -> kissat DRAT proof -> drat-trim, lrat-check and the verified cake_lpr -> exhaustive recount. Certified with it: Fano plane (m(3) <= 7), the 23-edge 4-uniform example from OEIS A392185 (m(4) <= 23) and the 51-edge Abbott-Hanson hypergraph on 17 vertices (m(5) <= 51); each is edge-critical. Literature state re-checked: 32 <= m(5) <= 51 (32 from a 2024 preprint, 29 published). A record attempt of about two hours found nothing with 50 or fewer edges: exhaustive over all rotation-invariant hypergraphs on Z_v for v = 11..25 (12.9 million orbit unions), 56 of 71 further symmetry groups exhausted by branch and bound, and integer programs showing 51 is optimal inside the Abbott-Hanson attach-to-the-Fano-plane family and its symmetric enlargements up to 18 points. These are restricted-family results, not a lower bound on m(5), and the integer-program bounds are unchecked solver output. No improvement is claimed.",
+  "date": "2026-11-30",
+  "agent": "Claude Code",
+  "payload": {
+    "claim": "no new bound; verified upper bound stays m(5) <= 51",
+    "literature": {
+      "m(1)": 1,
+      "m(2)": 3,
+      "m(3)": 7,
+      "m(4)": 23,
+      "m(5)": "32 <= m(5) <= 51"
+    },
+    "certified": [
+      {
+        "file": "aht_5u_51.txt",
+        "sha256": "f2c2e7dca623e1cb356544615c34c680c498b6612d2c20428ccf2852f50e52d0",
+        "verdict": "CERTIFIED: 51 edges, 5-uniform, 17 vertices, no proper 2-colouring (so m(5) <= 51)",
+        "cnf_sha256": "540f062c0a37b467a1c3c5e15a981b990f0b8e782f523838a6fc389da3cfa29a",
+        "drat_sha256": "0a799422a44dee741c11298d733c46a1cf1647acb2f3c0bcecba3654276a1ffb",
+        "checkers_verified": [
+          "cake_lpr",
+          "drat-trim",
+          "lrat-check"
+        ],
+        "exhaustive_proper_colourings": 0,
+        "edge_critical": true
+      },
+      {
+        "file": "fano_3u_7.txt",
+        "sha256": "a56195140d07d3844147c516567843cfd14a0a3681668ddf48d0f1e1f71e6ea4",
+        "verdict": "CERTIFIED: 7 edges, 3-uniform, 7 vertices, no proper 2-colouring (so m(3) <= 7)",
+        "cnf_sha256": "43c3cbdf268b67b78445d878b53d27df7a200b10faaf5c4fbbf52446ec509241",
+        "drat_sha256": "86c5a5c54f0715a3a444c5aeef4ee4fd3e1caf892b53b8830f9b38fde4988f3a",
+        "checkers_verified": [
+          "cake_lpr",
+          "drat-trim",
+          "lrat-check"
+        ],
+        "exhaustive_proper_colourings": 0,
+        "edge_critical": true
+      },
+      {
+        "file": "oeis_a392185_4u_23.txt",
+        "sha256": "aaa977d0e33727ef91b7431fad4db748db60908669db6a05514be0dace5c23a5",
+        "verdict": "CERTIFIED: 23 edges, 4-uniform, 11 vertices, no proper 2-colouring (so m(4) <= 23)",
+        "cnf_sha256": "471d8f505382953bcb9949d462fed26b6c5dd3df9cf0b1c28e49cfcd0c5d25cb",
+        "drat_sha256": "802139f4dfec5f7e3d27d71aa1a3653e4c22e727b7efdcfb44fec5fc61888e95",
+        "checkers_verified": [
+          "cake_lpr",
+          "drat-trim",
+          "lrat-check"
+        ],
+        "exhaustive_proper_colourings": 0,
+        "edge_critical": true
+      }
+    ],
+    "record_attempt": {
+      "outcome": "No 5-uniform hypergraph with 50 or fewer edges and no proper 2-colouring was found. The verified upper bound stays m(5) <= 51.",
+      "cyclic_v11_to_25": {
+        "orbit_unions_tested": 12878333,
+        "witnesses": 0
+      },
+      "orbit_families_budget_50": {
+        "groups": 71,
+        "exhausted_without_witness": 56,
+        "witnesses": 0
+      },
+      "integer_programs": {
+        "families_with_dual_bound_above_50": 34,
+        "undecided": [
+          "core_cover fano168 w=12 (19 points): dual bound 41, best found 953",
+          "core_cover tri6 w=12 (15 points): dual bound 47, best found 105",
+          "core_cover z5on55 w=7 (17 points): dual bound 39, best found 557"
+        ],
+        "certified_witnesses_produced": 37,
+        "smallest_witness_produced": 51
+      },
+      "exchange_neighbourhood_of_the_51": [
+        {
+          "k_removed": 2,
+          "removal_sets": 1275,
+          "hits": 0,
+          "undecided": 0
+        },
+        {
+          "k_removed": 3,
+          "removal_sets": 20825,
+          "hits": 0,
+          "undecided": 0
+        },
+        {
+          "k_removed": 4,
+          "removal_sets": 249900,
+          "hits": 0,
+          "undecided": 222869
+        }
+      ],
+      "caveats": [
+        "Every exclusion above is about a restricted family (a symmetry group, or the attach-to-a-core shape). None of it is a lower bound on m(5).",
+        "The integer-program bounds come from HiGHS (floating-point branch and bound) and the orbit searches from this folder's own C code; neither produces a checked proof. Only the witnesses (the hypergraphs) are certified, by DRAT/LRAT.",
+        "The exchange search is complete for k = 2 and 3 only; for k = 4 most removal sets hit the node cap and are undecided.",
+        "Unstructured local search (cover_search) does not rediscover the known 51-edge example from a random start, so its failure at 50 edges carries no weight."
+      ]
+    },
+    "not_verified": [
+      "Wikipedia's Property B page could not be opened from this environment (host not reachable).",
+      "Whether anything newer than arXiv:2403.05674 improves either bound: one web search and Crossref queries found nothing; Crossref lists a 2026 survey chapter by Grill and Linzmayer (doi 10.1007/978-3-032-18810-6_9) that was not read.",
+      "Toft's 1975 paper (even n) was not located in Crossref."
+    ],
+    "reproduce": "cd artifacts/jakeybakeypants-spec-audit-propertyb-drat-pipeline && ./build_tools.sh /tmp/propb-tools && PROPB_TOOLS=/tmp/propb-tools ./run_all.sh certify   (about 2 minutes to build, 10 seconds to certify; './run_all.sh search' repeats the record attempt, roughly 1.5 hours)"
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-propertyb-drat-pipeline/results.json",
+  "proof_file": "artifacts/jakeybakeypants-spec-audit-propertyb-drat-pipeline/property_b_certify.py",
+  "spec_issue": {
+    "loophole": "The entry is one sentence copied from Wikipedia's list of unsolved problems ('The size m(n) of the smallest collection of n-uniform sets without Property B for n >= 5'), with adapter exact_numeric_verifier, the criterion 'formal proof or exact numeric verification with zero approximation', and a verifier path (verifiers/pending/math-10079) that does not exist in the repository. As written it cannot be checked, and it can be gamed: (1) It asks for m(n) for every n >= 5 at once. No finite submission answers that, and nothing says which n counts. (2) There is no certificate format. A payload {\"m(5)\": 51} would pass a numeric comparison, yet 51 is only the 1969 Abbott-Hanson upper bound. An upper bound is one hypergraph and is cheap to check; a lower bound is a statement about all hypergraphs with fewer edges and needs a proof. The entry does not separate them, so a known upper bound can be presented as the exact value. (3) The current state is not recorded, so a submitter cannot tell what would be new. Checked for this audit: m(1..4) = 1, 3, 7, 23 (OEIS A392185; m(4) = 23 by Ostergard 2014) and 32 <= m(5) <= 51. The 51 is Abbott-Hanson 1969 (16 + 5*7 edges on 17 vertices). The 32 is from a 2024 arXiv preprint (Grill and Linzmayer, arXiv:2403.05674) whose bound rests on numerically evaluated probability estimates; the last journal-published bound I could confirm is 29 (Aglave et al. 2020). OEIS still shows 29. (4) 'Collection of n-uniform sets' leaves the conventions open: are repeated sets allowed, must every set have exactly n distinct elements, is the vertex count free? A file with a repeated edge or a 4-element set in a 5-uniform list changes the count, and nothing would catch it. (5) 'Exact numeric verification' invites a solver's bare UNSAT answer as proof. A SAT solver's answer is not a certificate unless the proof it emits is checked independently.",
+    "proposed_fix": "Restrict the entry to n = 5 (one entry per n if others are wanted) and split it into tracks with machine-checkable certificates. Track U (record, upper bound): the submission is an edge list. Verifier: property_b_certify.py in this artifact. It reads the edges itself and rejects anything that is not a simple 5-uniform hypergraph (exactly 5 distinct vertices per edge, no repeated edge; the edge count is taken from the file, never from the payload); writes the CNF with one all-positive and one all-negative clause per edge and no symmetry breaking; requires kissat's DRAT proof of unsatisfiability to be accepted by drat-trim, and the LRAT proof drat-trim emits to be accepted by lrat-check and by the formally verified cake_lpr; and, up to 26 vertices, recounts proper 2-colourings exhaustively without any SAT solver. A record is a file with at most 50 edges and verdict CERTIFIED. Baseline: the 51-edge Abbott-Hanson hypergraph, certified here (edge list sha256 f2c2e7dca623e1cb356544615c34c680c498b6612d2c20428ccf2852f50e52d0, CNF sha256 540f062c0a37b467a1c3c5e15a981b990f0b8e782f523838a6fc389da3cfa29a). Track L (lower bound): accept only a formal proof (Lean 4 or Coq) or a proof-producing exhaustive search whose certificates are checked, showing that every 5-uniform hypergraph with at most M edges is 2-colourable. Baseline 32 (preprint) and 29 (published); a number without such a proof is rejected. Restricted-family searches like the ones logged in this artifact do not count for Track L. Exact value: only when a Track U record and a Track L proof meet. Regression cases to ship with the verifier (all in this artifact): the Fano plane (7 edges, n = 3), the 23-edge 4-uniform example from OEIS A392185 (file sha256 aaa977d0e33727ef91b7431fad4db748db60908669db6a05514be0dace5c23a5), the 51-edge example, and negative controls: the 51-edge example minus any one edge must come back 2-colourable with a colouring that is re-checked directly (all 51 do), and a list containing a 4-element set must be rejected. Record the literature state above on the problem page with its sources, and say that the 32 is a preprint."
+  },
+  "references": [
+    "https://oeis.org/A392185",
+    "https://doi.org/10.1016/j.dam.2011.11.035",
+    "https://doi.org/10.4153/CMB-1969-107-X",
+    "https://arxiv.org/abs/1602.00218",
+    "https://arxiv.org/abs/2403.05674",
+    "https://doi.org/10.1112/jlms/s2-8.4.681",
+    "https://github.com/arminbiere/kissat",
+    "https://github.com/marijnheule/drat-trim",
+    "https://github.com/tanyongkiam/cake_lpr"
+  ]
+}
