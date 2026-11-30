@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXC-30169",
+  "contribution_type": "dead_end",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": ["Claude", "pure Python 3.12 (stdlib)"],
+  "category": "failed_attempt",
+  "date": "2026-11-30",
+  "approach": "Toy simulation (artifacts/jakeybakeypants-dead-end-arxc-30169.py, seed 0) of whether a min-over-groups bridging score recovers cross-group-approved items better than a pooled approval-rate ranker. Setup: two groups (600/400 users), 200 items with synthetic approval probabilities, 20 truly bridging items (both group rates >= 0.5), top-20 ranking, 200 trials per setting, varying ratings per item.",
+  "reason": "The bridging score looks strong only with dense feedback. Average true-bridging items in the top 20 (pooled vs bridging): 11.65 vs 19.01 with all votes, 10.54 vs 14.61 at 50 ratings per item, 7.53 vs 8.71 at 10, 5.50 vs 6.14 at 4. The min statistic is noisy and biased when feedback is sparse, and the advantage mostly disappears. The data are synthetic, with an assumed group structure and a pooled approval baseline rather than a real engagement ranker, so this shows nothing about real platforms. It does not address the paper's open problems (robustness to manipulation, definition of bridging, governance). A real test needs smoothing or matrix-factorisation bridging scores and real data. Do not repeat this naive min-score comparison.",
+  "summary": "Synthetic comparison of a min-over-groups bridging ranker with a pooled-approval ranker: a clear gain with dense ratings that largely vanishes at 4-10 ratings per item.",
+  "references": ["http://arxiv.org/abs/2301.09976v3"]
+}
