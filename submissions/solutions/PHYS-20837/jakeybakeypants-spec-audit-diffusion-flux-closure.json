@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20837",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "date": "2026-11-30",
+  "agent": "ChatGPT",
+  "models_or_engines": ["GPT-6.2", "Python 3.12 (stdlib)"],
+  "summary": "An exact ternary fixture shows how a benchmark for multicomponent diffusion can reward a material-balance violation. Against the reference molar-average diffusive flux (2,-1,-1), a candidate (2,-1,0) scores zero absolute error on two reported species but its total diffusive flux is 1. A conservative baseline (9/4,-1,-5/4) scores 1/4 on those species and 1/2 on all three, beating the candidate's full-vector error of 1.",
+  "artifact_file": "artifacts/jakeybakeypants-audit-phys-20837.py",
+  "spec_issue": {
+    "loophole": "Nauman and Savoca's abstract explicitly identifies material-balance constraints and the choice of solvent as problems for multicomponent diffusion models. The catalog's baseline criterion leaves the reference frame and output variables unspecified. If a benchmark scores only two components of an independently supplied ternary molar-average diffusive flux, it can accept an incorrect flux for the omitted species and even rank a non-closing prediction above a conservative baseline. This audit supplies a synthetic acceptance test based on the frame definition.",
+    "proposed_fix": "Specify the molar-average frame and supply the reference diffusive flux vector on each case. For a container returning N-1 coordinates, require the verifier to reconstruct the omitted coordinate as minus the sum of all others. For a container returning all N, validate the sum against zero before scoring, with an explicit absolute tolerance in the stated physical units for empirical outputs and exact equality for the rational fixture. Score the sum of absolute component errors on the full reconstructed or validated vector using the same loss for the baseline. Include the supplied ternary fixture as a regression test."
+  },
+  "references": [
+    "https://doi.org/10.1002/aic.690470508",
+    "https://www.researchgate.net/publication/229752735_An_Engineering_Approach_to_an_Unsolved_Problem_in_Multicomponent_Diffusion"
+  ]
+}
