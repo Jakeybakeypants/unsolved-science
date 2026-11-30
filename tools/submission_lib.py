@@ -5,7 +5,7 @@ Used by tools/unsolved.py (submit-init, graveyard-add, check),
 scripts/verify_submissions.py (CI) and scripts/build_community.py (leaderboard).
 
 Layout (see submissions/README.md):
-  submissions/solutions/<PROBLEM-ID>/<handle>-<slug>.json   solution | milestone | spec_audit | reduction
+  submissions/solutions/<PROBLEM-ID>/<handle>-<slug>.json   solution | milestone | spec_audit | reduction | wet_lab_prediction | lab_confirmation
   submissions/graveyard/<PROBLEM-ID>/<handle>-<slug>.json   dead_end
   submissions/{solutions,graveyard}/<PROBLEM-ID>/artifacts/...  optional proofs/scripts (never a top-level artifacts/ folder)
 """
@@ -29,7 +29,31 @@ SOLUTIONS_DIR = SUBMISSIONS / "solutions"
 GRAVEYARD_DIR = SUBMISSIONS / "graveyard"
 SCHEMAS = ROOT / "schemas"
 
-POINTS = {"solution": 500, "milestone": 150, "spec_audit": 50, "reduction": 40, "dead_end": 20, "replication": 40}
+POINTS = {
+    "solution": 500,
+    "milestone": 150,
+    "lab_confirmation": 150,
+    "wet_lab_prediction": 80,
+    "spec_audit": 50,
+    "reduction": 40,
+    "dead_end": 20,
+    "replication": 40,
+}
+EMPIRICAL_TYPES = frozenset({"wet_lab_prediction", "lab_confirmation"})
+EMPIRICAL_STATUSES = (
+    "open",
+    "computational_candidates",
+    "wet_lab_ready",
+    "experimentally_confirmed",
+    "experimentally_refuted",
+)
+CONFIRMATION_OUTCOMES = ("confirmed", "partially_confirmed", "refuted", "inconclusive")
+OUTCOME_LABEL = {
+    "confirmed": "Confirmed",
+    "partially_confirmed": "Partially confirmed",
+    "refuted": "Refuted",
+    "inconclusive": "Inconclusive",
+}
 
 
 def points_for(data: dict[str, Any]) -> int:
@@ -153,6 +177,38 @@ def slugify(text: str, max_len: int = 48) -> str:
 def submission_path(kind: str, problem_id: str, handle: str, slug: str) -> pathlib.Path:
     base = GRAVEYARD_DIR if kind == "dead_end" else SOLUTIONS_DIR
     return base / problem_id / f"{handle.lower()}-{slug}.json"
+
+
+def is_empirical_problem(prob: dict[str, Any] | None) -> bool:
+    """True for problems whose stated verification is experimental / hybrid-lab.
+
+    Formal Lean and exact-numeric problems stay outside this track: a computational
+    result must never be treated as a wet-lab solution.
+    """
+    if not isinstance(prob, dict):
+        return False
+    ver = prob.get("verification") or {}
+    return ver.get("tier") == "tier3_hybrid_lab" or ver.get("adapter") == "protocol_peer_review"
+
+
+def confirmation_credit(prediction_handle: str, outcome: str, lab_or_authors: str) -> str:
+    """Public co-credit line: Predicted by X · Confirmed/Refuted by Y."""
+    label = OUTCOME_LABEL.get(outcome, str(outcome).replace("_", " ").title())
+    pred = (prediction_handle or "").strip() or "unknown"
+    lab = (lab_or_authors or "").strip() or "unknown"
+    return f"Predicted by {pred} · {label} by {lab}"
+
+
+def prediction_ref_path(ref: str, base: pathlib.Path | None = None) -> pathlib.Path | None:
+    """Resolve a prediction_ref ('PROBLEM-ID/file-stem') to a solutions JSON path."""
+    ref = str(ref or "").strip().removesuffix(".json")
+    if "/" not in ref:
+        return None
+    pid, stem = ref.split("/", 1)
+    if not pid or not stem:
+        return None
+    return (base or SOLUTIONS_DIR) / pid / f"{stem}.json"
+
 
 
 def is_submission_file(path: pathlib.Path) -> bool:
@@ -400,6 +456,46 @@ def run_verifier(script: pathlib.Path, payload: Any) -> tuple[int, dict[str, Any
     return proc.returncode, report, (proc.stderr or proc.stdout)[-800:]
 
 
+# Optional self-reported model ("model" / "model_provider"). Aggregated only (web/data/benchmark.json);
+# never copied onto individual proofs, /verified entries, the graveyard or solver profiles.
+MODEL_FIELDS = ("model", "model_provider")
+_MODEL_HTML_RE = re.compile(r"[<>]|&(?:#[0-9]+|#x[0-9a-fA-F]+|[A-Za-z][A-Za-z0-9]*);|javascript:", re.IGNORECASE)
+
+
+def model_field_errors(data: dict[str, Any]) -> list[str]:
+    """Extra checks on the optional self-reported model fields (schema covers type and length)."""
+    errs: list[str] = []
+    for key in MODEL_FIELDS:
+        if key not in data:
+            continue
+        value = data[key]
+        if not isinstance(value, str):
+            errs.append(f"{key} must be a plain string")
+            continue
+        if not value.strip():
+            errs.append(f"{key} must not be blank (omit the field instead)")
+        elif _MODEL_HTML_RE.search(value):
+            errs.append(f"{key} must be plain text (no HTML, entities or URL schemes)")
+    if "model_provider" in data and "model" not in data:
+        errs.append("model_provider needs a model")
+    return errs
+
+
+def normalize_model(value: str) -> str:
+    """Grouping key for the aggregated benchmark: case-folded, whitespace collapsed."""
+    return " ".join(str(value).split()).casefold()
+
+
+def declared_model(data: dict[str, Any]) -> tuple[str, str] | None:
+    """(model, provider) as declared and cleaned, or None when the submission declares no model."""
+    model = data.get("model")
+    if not isinstance(model, str) or not model.strip():
+        return None
+    provider = data.get("model_provider")
+    provider = " ".join(provider.split()) if isinstance(provider, str) else ""
+    return " ".join(model.split()), provider
+
+
 def _walk_strings(obj: Any, prefix: str = "") -> list[tuple[str, str]]:
     if isinstance(obj, str):
         return [(prefix or "$", obj)]
@@ -499,6 +595,8 @@ def check_submission(
     schema_name = "graveyard-entry.schema.json" if area == "graveyard" else "submission.schema.json"
     for e in validate_schema(data, load_schema(schema_name)):
         res.fail(f"schema ({schema_name}): {e}")
+    for e in model_field_errors(data):
+        res.fail(e)
     if not res.ok:
         return res
 
@@ -519,6 +617,28 @@ def check_submission(
             res.fail(f"milestone_id '{data['milestone_id']}' not found in web/data/milestones.json")
         elif ms["parent_problem_id"] != pid:
             res.fail(f"milestone {ms['id']} belongs to {ms['parent_problem_id']}, not {pid}")
+    if ctype == "lab_confirmation":
+        conf = data.get("lab_confirmation") or {}
+        pref = str(conf.get("prediction_ref") or "").strip().removesuffix(".json")
+        if pref and not pref.startswith(pid + "/"):
+            res.fail(f"lab_confirmation.prediction_ref must refer to a wet_lab_prediction of {pid} (got '{pref}')")
+        elif pref:
+            target = prediction_ref_path(pref, SOLUTIONS_DIR)
+            if target is None or not target.is_file():
+                stem = pref.split("/", 1)[1] if "/" in pref else pref
+                res.fail(f"lab_confirmation.prediction_ref '{pref}' not found at submissions/solutions/{pid}/{stem}.json")
+            else:
+                try:
+                    pred = json.loads(target.read_text(encoding="utf-8"))
+                except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+                    res.fail(f"lab_confirmation.prediction_ref '{pref}' is not valid JSON: {exc}")
+                    pred = None
+                if isinstance(pred, dict):
+                    if pred.get("contribution_type") != "wet_lab_prediction":
+                        res.fail("lab_confirmation.prediction_ref must point to a wet_lab_prediction "
+                                 f"(got {pred.get('contribution_type')!r})")
+                    if pred.get("problem_id") != pid:
+                        res.fail(f"lab_confirmation.prediction_ref belongs to {pred.get('problem_id')}, not {pid}")
 
     payload = data.get("payload")
     for key in ("artifact_file", "proof_file"):
@@ -577,6 +697,18 @@ def check_submission(
                 for flag in ("suspected_overfit", "claimed_distance_unverified"):
                     if report.get(flag):
                         res.human_review.append(f"verifier flag: {flag}")
+    elif ctype == "wet_lab_prediction":
+        res.human_review.append(
+            "Testable Prediction Card is schema-valid; a domain reviewer confirms the claim is specific "
+            "and the minimal protocol is runnable. This is not a formal solution: computational or "
+            "in-silico results never mark an empirical problem solved."
+        )
+    elif ctype == "lab_confirmation":
+        res.human_review.append(
+            "Lab confirmation is schema-valid; a maintainer confirms the evidence (DOI or public URL) "
+            "supports the stated outcome. The original prediction author and the experimental lab are "
+            "co-credited. This does not change Lean or machine-verified 'solved' status."
+        )
     else:
         res.human_review.append(f"{ctype} contributions are reviewed by a maintainer (schema + catalog checked automatically)")
     return res
