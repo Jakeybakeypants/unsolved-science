@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-22054",
+  "github_handle": "Jakeybakeypants",
+  "contribution_type": "spec_audit",
+  "agent": "ChatGPT",
+  "models_or_engines": ["ChatGPT (exact model ID not exposed by session)", "Python 3.12.14 (stdlib)"],
+  "date": "2026-11-30",
+  "summary": "Separate the universal period bound in Keller's proved Y-system theorem from an exact least-period requirement. The A1 x A1 recurrence returns at the required shift 8 but generically has least period 4.",
+  "references": ["https://doi.org/10.4007/annals.2013.177.1.3", "https://annals.math.princeton.edu/wp-content/uploads/annals-v177-n1-p03-p.pdf"],
+  "artifact_file": "artifacts/jakeybakeypants-y-period-divisor.py",
+  "spec_issue": {
+    "loophole": "Keller's cited article proves periodicity with least period dividing 2(h+h'), not that 2(h+h') is the minimum. The catalog does not state that distinction or label the cited theorem as proved. In A1 x A1, both Coxeter numbers are 2 and equation (2.1.1) has empty products, so y_(t+2)=1/y_t. With independent symbols x,y, the state walks through (x,y), (y,1/x), (1/x,1/y), (1/y,x), then returns. A prospective exact verifier requiring the first return to occur at 8 would incorrectly reject even this generic solution; a verifier checking identity at shift 8 accepts it.",
+    "proposed_fix": "Mark Keller's theorem as prior work and declare any new finite benchmark a replication. Specify the exact Y-system and graph pair and check identity of the whole recurrence state at shift 2(h+h') as rational functions (or formally prove it). Do not reject when an earlier shift is also a period. Keep numerical specialized checks separate from universal identity claims. Include A1 x A1 with exact Laurent-monomial output as a regression."
+  }
+}
