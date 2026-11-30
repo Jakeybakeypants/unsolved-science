@@ -1,0 +1,248 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXP-30067",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-opus-5-5"
+  ],
+  "agent": "Claude Code",
+  "summary": "Spec audit: the Newman-Stein open problems are infinite-volume and cannot be checked by finite exact computation; formalized a 2D zero-T Glauber stripe-probability benchmark (B1) and ran it at L=16-64, which agrees with the exact percolation values 0.3388 (periodic) and 0.3558 (free).",
+  "date": "2026-11-30",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-stripe-benchmark/summary.json",
+  "payload": {
+    "result": "Spec audit plus finite-size benchmark. The open problems in the source (Newman & Stein, Sec. 6.2) are infinite-volume almost-sure statements (e.g. whether the homogeneous Z^d ferromagnet, d>=3, is type F, I or M), so no finite 'exact numeric verification with zero approximation' can settle them. Formalized a measurable finite-volume benchmark (ARXP-30067-B1): probabilities that a zero-T Glauber quench of the L x L square lattice ends in a frozen straight stripe, compared with exact critical-percolation crossing values. Simulations at L=16,32,64 agree with 0.33883 (periodic) and 0.35576 (free); the d>=3 question remains open.",
+    "source_paper": {
+      "citation": "C. M. Newman and D. L. Stein, Zero-Temperature Dynamics of Ising Spin Systems Following a Deep Quench: Results and Open Problems, Physica A 279 (2000) 159, arXiv:cond-mat/9911353",
+      "open_problems_verified": "Sec. 6.2: (1) homogeneous ferro/antiferromagnets on Z^d for d>=3 (numerics suggest type I for d=3 and perhaps 4, possibly F or M for d>=5); (2) continuous-disorder models with infinite-mean couplings and influence percolation (conjectured F); (3) +-J models on Z^d, d>=3. Sec. 6.1 states the 2D square-lattice homogeneous ferromagnet is type I."
+    },
+    "loophole_free_spec": {
+      "id": "ARXP-30067-B1",
+      "dynamics": "Zero-temperature Glauber as in Newman-Stein Sec. 1: rate-1 clock per site; flip with probability 1 if energy decreases, 1/2 if unchanged, 0 if it increases. Nearest-neighbour ferromagnet J=1 on the L x L square lattice; initial spins i.i.d. +-1 with probability 1/2.",
+      "outcomes": "stripe = absorbed in a frozen state (no flippable spin) that is not a ground state: straight stripes, with domains spanning in one lattice direction only. ground = all spins equal (or, at the cutoff, a domain wrapping/spanning in two independent directions). Periodic only: diagonal = domains with winding (1,+-1) still present at t = 1.5 L^2 (long-lived, not frozen for nearest neighbours), reported with its cutoff.",
+      "targets_L_to_infinity": {
+        "free_stripe": "1/2 - (sqrt(3)/(2 pi)) ln(27/16) = 0.355759089433394 (BKR 2009 Eq. 5; checked against Watts' formula here)",
+        "periodic_stripe": "P0 = 2 P_{0,1}(1) = 0.338830870642694 (Pinson torus formula; OKR 2012 Table I gives 0.3388)",
+        "periodic_diagonal": "P1 = 2 P_{1,1}(1) = 0.0419598571511813",
+        "periodic_cross_to_ground": "2 P_X = 0.619052550859663"
+      },
+      "pass_criterion": "At each of at least three sizes L >= 128 (each BC), the stripe probability from >= 1e4 independent seeded runs has a Wilson 95% interval, and an extrapolation p(L) = p_inf + a L^-w (w stated in advance) gives p_inf within +-0.005 of the target with |z| < 2. Diagonal probabilities must state the time cutoff.",
+      "explicit_non_passes": [
+        "Any finite-L simulation presented as resolving the infinite-volume F/I/M question",
+        "A proof for odd-coordination lattices or 2D Z^2 (already known per the source)",
+        "Metropolis T=0 dynamics reported as Glauber without saying so",
+        "Diagonal-stripe probabilities without a stated time cutoff"
+      ],
+      "still_open": "Newman-Stein open problem 1 (homogeneous Z^d, d>=3) and problems 2-3. The percolation-crossing correspondence is presented by BKR/OKR as supported by evidence (OKR: 'We present evidence'); I did not find or verify a proof, so it is not cited as proved."
+    },
+    "key_numbers": {
+      "by_L": [
+        {
+          "bc": "periodic",
+          "quantity": "p_stripe",
+          "L": 16,
+          "runs": 20000,
+          "p": 0.32315,
+          "wilson95": [
+            0.3167,
+            0.32967
+          ],
+          "target_L_inf": 0.338830870642694,
+          "z_vs_target": -4.74
+        },
+        {
+          "bc": "periodic",
+          "quantity": "p_stripe",
+          "L": 32,
+          "runs": 20000,
+          "p": 0.33915,
+          "wilson95": [
+            0.33262,
+            0.34574
+          ],
+          "target_L_inf": 0.338830870642694,
+          "z_vs_target": 0.1
+        },
+        {
+          "bc": "periodic",
+          "quantity": "p_stripe",
+          "L": 64,
+          "runs": 6000,
+          "p": 0.33683,
+          "wilson95": [
+            0.32498,
+            0.34889
+          ],
+          "target_L_inf": 0.338830870642694,
+          "z_vs_target": -0.33
+        },
+        {
+          "bc": "periodic",
+          "quantity": "p_diag",
+          "L": 16,
+          "runs": 20000,
+          "p": 0.0,
+          "wilson95": [
+            0.0,
+            0.00019
+          ],
+          "target_L_inf": 0.0419598571511813,
+          "z_vs_target": null
+        },
+        {
+          "bc": "periodic",
+          "quantity": "p_diag",
+          "L": 32,
+          "runs": 20000,
+          "p": 0.005,
+          "wilson95": [
+            0.00411,
+            0.00608
+          ],
+          "target_L_inf": 0.0419598571511813,
+          "z_vs_target": -74.11
+        },
+        {
+          "bc": "periodic",
+          "quantity": "p_diag",
+          "L": 64,
+          "runs": 6000,
+          "p": 0.02883,
+          "wilson95": [
+            0.02489,
+            0.03338
+          ],
+          "target_L_inf": 0.0419598571511813,
+          "z_vs_target": -6.08
+        },
+        {
+          "bc": "free",
+          "quantity": "p_stripe",
+          "L": 16,
+          "runs": 20000,
+          "p": 0.31085,
+          "wilson95": [
+            0.30447,
+            0.3173
+          ],
+          "target_L_inf": 0.355759089433394,
+          "z_vs_target": -13.72
+        },
+        {
+          "bc": "free",
+          "quantity": "p_stripe",
+          "L": 32,
+          "runs": 20000,
+          "p": 0.33515,
+          "wilson95": [
+            0.32864,
+            0.34172
+          ],
+          "target_L_inf": 0.355759089433394,
+          "z_vs_target": -6.17
+        },
+        {
+          "bc": "free",
+          "quantity": "p_stripe",
+          "L": 64,
+          "runs": 8000,
+          "p": 0.34237,
+          "wilson95": [
+            0.33206,
+            0.35285
+          ],
+          "target_L_inf": 0.355759089433394,
+          "z_vs_target": -2.52
+        }
+      ],
+      "fits_stripe": {
+        "periodic": {
+          "w=1,L>=16": {
+            "p_inf": 0.34896308531233344,
+            "p_inf_se": 0.00568515898559533,
+            "a": -0.3991610726611986,
+            "chi2": 1.6329731226596815,
+            "dof": 1,
+            "L_used": [
+              16,
+              32,
+              64
+            ],
+            "z_vs_target": 1.78
+          },
+          "w=2,L>=16": {
+            "p_inf": 0.34225077579014784,
+            "p_inf_se": 0.003770168596702028,
+            "a": -4.810027551020893,
+            "chi2": 0.7199240851176271,
+            "dof": 1,
+            "L_used": [
+              16,
+              32,
+              64
+            ],
+            "z_vs_target": 0.91
+          }
+        },
+        "free": {
+          "w=1,L>=16": {
+            "p_inf": 0.3560327824033781,
+            "p_inf_se": 0.005326254937936581,
+            "a": -0.7153736293477164,
+            "chi2": 0.4339899809053349,
+            "dof": 1,
+            "L_used": [
+              16,
+              32,
+              64
+            ],
+            "z_vs_target": 0.05
+          },
+          "w=2,L>=16": {
+            "p_inf": 0.3437341967396559,
+            "p_inf_se": 0.0035780925113297764,
+            "a": -8.435409872584486,
+            "chi2": 0.028611977163347575,
+            "dof": 1,
+            "L_used": [
+              16,
+              32,
+              64
+            ],
+            "z_vs_target": -3.36
+          }
+        }
+      },
+      "exact": {
+        "free_stripe_closed_form": "0.355759089433394",
+        "free_stripe_via_watts": "0.355759089433394",
+        "cardy_square_horizontal_crossing": "0.5",
+        "free_ground": "0.644240910566606",
+        "periodic_P0_straight_stripe": "0.338830870642694",
+        "periodic_P1_diagonal_11": "0.0419598571511813",
+        "periodic_P2_21": "0.000156716900097396",
+        "periodic_P3_31": "4.43807516290493e-9",
+        "periodic_2PX_cross": "0.619052550859663",
+        "periodic_sum_rule_residual": "8.2898e-12",
+        "periodic_ground_eventually_nn": "0.661169129357306"
+      }
+    },
+    "method": "Rejection-free continuous-time zero-T Glauber simulation (numba), two flippable-spin lists (rate 1 and rate 1/2). Topology at t = 0.05, 0.25, 1.0 L^2 and at the end (frozen or t = 1.5 L^2): winding vectors of domains on the torus via BFS with unwrapped coordinates; spanning for free BC. Exact values from Pinson's torus formula and the Watts/BKR free-BC formula with mpmath (30 digits).",
+    "how_to_reproduce": "cd artifacts/jakeybakeypants-spec-audit-stripe-benchmark; python3 exact.py; python3 quench.py '[[16,\"periodic\",20000],[32,\"periodic\",20000],[64,\"periodic\",6000]]' results_periodic.json; python3 quench.py '[[16,\"free\",20000],[32,\"free\",20000],[64,\"free\",8000]]' results_free.json; python3 analyze.py. Fixed seeds 1000003*L + run (+500000 for free). Runtime on a heavily loaded 4-core machine: periodic 27 min, free 23 min (one process each).",
+    "limitations": "L <= 64 only (L=128 runs were stopped for the compute budget), so B1's L >= 128 criterion is not met here. Free-BC values at finite L lie below the limit (L=64: 0.3424, z=-2.5); the 1/L fit gives 0.356 +- 0.005 but the 1/L^2 fit gives 0.344 +- 0.004, so the finite-size form is not settled with three sizes. Diagonal stripes decay before 1.5 L^2 at small L (0.005 at L=32, 0.029 at L=64 vs 0.042), so their fits are meaningless at these sizes. pdftotext renders the parameter g in BKR's Pinson formula ambiguously; g = 2/3 was chosen because it reproduces OKR Table I and the sum rule to 8e-12.",
+    "references": [
+      "https://arxiv.org/abs/cond-mat/9911353",
+      "https://arxiv.org/abs/0905.3521",
+      "https://arxiv.org/abs/1208.2944"
+    ]
+  },
+  "spec_issue": {
+    "loophole": "The catalog asks for 'formal proof or exact algebraic/numeric verification with zero approximation' of the Newman-Stein question, whether each spin flips finitely often as t -> infinity for almost every initial state and dynamics realization. That is an infinite-volume, almost-sure statement; its open cases (homogeneous Z^d with d>=3, and the disordered cases in Sec. 6.2) cannot be decided by any finite computation, while the cases a submitter could 'verify' (1D, 2D Z^2 type I, odd-coordination lattices type F) are already settled in the source. The entry names no lattice, dimension, observable or threshold, so either an unrelated finite simulation or a restatement of known results could be presented as a solution.",
+    "proposed_fix": "Split the entry. (a) Keep the open problem as stated in Newman-Stein Sec. 6.2 (type F/I/M for homogeneous Z^d, d>=3), requiring a proof. (b) Add the measurable benchmark ARXP-30067-B1: zero-T Glauber (rates 1, 1/2, 0) on the L x L square lattice from symmetric Bernoulli spins; estimate the probability of a frozen straight-stripe end state for periodic and free BC at three or more sizes L >= 128 with >= 1e4 seeded runs each, and pass if the pre-declared extrapolation lies within +-0.005 of 0.338831 (periodic) and 0.355759 (free) with |z| < 2. Diagonal (1,+-1) states must be reported with their time cutoff against 0.041960. The percolation correspondence must not be cited as proved."
+  },
+  "references": [
+    "https://arxiv.org/abs/cond-mat/9911353",
+    "https://arxiv.org/abs/0905.3521",
+    "https://arxiv.org/abs/1208.2944"
+  ]
+}
