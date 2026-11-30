@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0005",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "sympy 1.14 (exact Einstein tensor)"
+  ],
+  "summary": "PHYS-0005 passes trivially as written: flat space (v=0 or constant shape) satisfies every energy condition, the 'strict lower bound' has no normalization, and an Eulerian-only WEC check misses NEC violations. Exact sympy reproducer computes G_mu_nu for the Alcubierre metric with a general shape function and proposes a measurable benchmark.",
+  "date": "2026-11-30",
+  "agent": "Claude Code",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-warp-energy-conditions/phys0005_results.json",
+  "proof_file": "artifacts/jakeybakeypants-spec-audit-warp-energy-conditions/phys0005_reproducer.py",
+  "spec_issue": {
+    "loophole": "The criterion 'symbolic Einstein tensor G=8piT checking weak/null/dominant energy conditions across the full 4D manifold' can be met without touching the problem. (1) Trivial feasibility: the attached script shows G_mu_nu vanishes identically for the Alcubierre family when v=0 or the shape function is constant (it is flat space in moving coordinates), so every energy condition holds and a 'feasibility' claim passes; the spec never requires a nonzero, let alone superluminal, net displacement. (2) No normalization: the quantity to bound is unnamed. For the standard top-hat the total Eulerian negative energy on a slice is E_- = -(v^2/12) int f'^2 r^2 dr, which the script confirms tends to -v^2 R^2 sigma/36 (wall thickness ~1/sigma); it can be made arbitrarily small or large by rescaling v, R or sigma, so 'a strict lower bound' is meaningless without fixed units. (3) Observer loophole: checking WEC only for Eulerian observers (the usual 'energy density' plot, and the basis of several positive-energy warp claims, e.g. arXiv:2006.07125, 2104.06488) is strictly weaker than the NEC over null directions: on the bubble axis the Eulerian density is exactly 0 while T(k,k) for k = n +/- e_xi reaches -0.64 (v=2, R=1, sigma=8), and off axis min T(k,k) = -3.8 versus min rho = -0.64. (4) 'Across the full manifold' is not operationalized: when no closed-form sign proof exists, the spec gives no rule for which points and directions must be tested, so a sampled check of unstated resolution can miss violations.",
+    "proposed_fix": "Split the problem into measurable deliverables. (a) Fix the class: metrics ds^2 = -alpha^2 dt^2 + gamma_ij (dx^i - beta^i dt)(dx^j - beta^j dt) that are asymptotically flat and move a region by a net displacement D > 0 in proper time T, with D/T > 1 (superluminal) or a stated subluminal target; v = 0 and constant shape functions are excluded. (b) Name the figure of merit with fixed units: e.g. E_-(Sigma) = int_Sigma min(0, inf over unit timelike u of T(u,u)) dV on a stated foliation, normalized by bubble radius R and speed v (G = c = 1), plus the analogous NEC integral over null directions. Reference value: Alcubierre's thin-wall E_- = -v^2 R^2 sigma/36, reproduced by the attached script. (c) Require energy conditions over all observers and null directions (pointwise Hawking-Ellis eigenvalue test of T^mu_nu), not Eulerian observers only (Santiago-Schuster-Visser, arXiv:2105.03079). (d) A verifier should take the metric in closed form, recompute G exactly, and test the conditions exactly where possible and otherwise on a declared grid with stated resolution; quantum-inequality bounds (Pfenning-Ford, gr-qc/9702026) need a stated sampling time. The attached reproducer is a ready baseline (exact G for a general shape function in about 1 s)."
+  },
+  "references": [
+    "https://arxiv.org/abs/gr-qc/0009013",
+    "https://arxiv.org/abs/2105.03079",
+    "https://arxiv.org/abs/gr-qc/9702026",
+    "https://arxiv.org/abs/2006.07125",
+    "https://arxiv.org/abs/2104.06488"
+  ]
+}
