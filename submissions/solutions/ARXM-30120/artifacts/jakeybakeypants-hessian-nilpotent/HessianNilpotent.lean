@@ -201,12 +201,14 @@ theorem polynomial_selfInverting_isHN {R : Type*} [CommRing R] [IsDomain R] [Cha
     suffices h0 : diff = 0 by exact sub_eq_zero.mp h0
     apply MvPolynomial.ext
     intro d
+    change coeffAddMonoidHom d diff = coeffAddMonoidHom d 0
+    rw [(coeffAddMonoidHom d).map_zero]
     apply Polynomial.eq_zero_of_infinite_isRoot
     have hinf : Set.Infinite (Set.range (Nat.cast : ℕ → R)) :=
       Set.infinite_range_of_injective Nat.cast_injective
     refine hinf.mono ?_
     rintro r ⟨k, rfl⟩
-    change Polynomial.eval (k : R) (coeff d diff) = 0
+    change Polynomial.eval (k : R) (coeffAddMonoidHom d diff) = 0
     have heval_diff : map (Polynomial.evalRingHom (k : R)) diff = 0 := by
       dsimp [diff]
       rw [map_sub]
@@ -246,8 +248,11 @@ theorem polynomial_selfInverting_isHN {R : Type*} [CommRing R] [IsDomain R] [Cha
         | zero => rfl
         | succ k ihk => rw [Function.iterate_succ_apply', ihk, hSI i]
       rw [h1, h2, h3, sub_self]
-    have hc_eval := congr_arg (coeff d) heval_diff
-    simpa [coeff_map] using hc_eval
+    have hc_eval := congr_arg (coeffAddMonoidHom d) heval_diff
+    rw [(coeffAddMonoidHom d).map_zero] at hc_eval
+    dsimp [coeffAddMonoidHom] at hc_eval
+    rw [coeff_map] at hc_eval
+    exact hc_eval
   let A : Matrix (Fin n) (Fin n) (MvPolynomial (Fin n) (Polynomial R)) :=
     (polyHessian P).map (map Polynomial.C)
   let B : Matrix (Fin n) (Fin n) (MvPolynomial (Fin n) (Polynomial R)) :=
@@ -300,7 +305,7 @@ theorem polynomial_selfInverting_isHN {R : Type*} [CommRing R] [IsDomain R] [Cha
     rw [hmat0, Matrix.det_one] at h0
     have h0' : (1 : MvPolynomial (Fin n) R) = C r := by
       simpa [map_C, Polynomial.coe_evalRingHom] using h0
-    simpa using congr_arg (coeff 0) h0'.symm
+    simpa using congr_arg MvPolynomial.constantCoeff h0'.symm
   have hdet1 : (1 + cX • A).det = 1 := by
     rw [hdet_C, hr1, map_one, map_one]
   let φ : Polynomial R →+* Polynomial (MvPolynomial (Fin n) R) :=
@@ -352,21 +357,21 @@ open MvPowerSeries
 /-- Hessian matrix `(∂ᵢ ∂ⱼ P)` of a multivariate formal power series over `ℂ`. -/
 def fpsHessian {n : ℕ} (P : MvPowerSeries (Fin n) ℂ) :
     Matrix (Fin n) (Fin n) (MvPowerSeries (Fin n) ℂ) :=
-  fun i j => pderiv ℂ i (pderiv ℂ j P)
+  fun i j => pderiv (R := ℂ) i (pderiv (R := ℂ) j P)
 
 /-- Sum of squares of partial derivatives `⟨∇P, ∇P⟩ = ∑ i, (∂ᵢ P)²`. -/
 def fpsGradSq {n : ℕ} (P : MvPowerSeries (Fin n) ℂ) : MvPowerSeries (Fin n) ℂ :=
-  ∑ i : Fin n, (pderiv ℂ i P) ^ 2
+  ∑ i : Fin n, (pderiv (R := ℂ) i P) ^ 2
 
 /-- Formal compositional self-inversion of `F(z) = z - ∇P(z)` and `G(z) = z + ∇P(z)`. -/
 def FpsIsSelfInverting {n : ℕ} (P : MvPowerSeries (Fin n) ℂ) : Prop :=
-  HasSubst (fun j : Fin n => X j - pderiv ℂ j P) ∧
-  HasSubst (fun j : Fin n => X j + pderiv ℂ j P) ∧
-  (∀ i : Fin n, subst (fun j : Fin n => X j + pderiv ℂ j P) (X i - pderiv ℂ i P) = X i) ∧
-  (∀ i : Fin n, subst (fun j : Fin n => X j - pderiv ℂ j P) (X i + pderiv ℂ i P) = X i)
+  HasSubst (fun j : Fin n => X j - pderiv (R := ℂ) j P) ∧
+  HasSubst (fun j : Fin n => X j + pderiv (R := ℂ) j P) ∧
+  (∀ i : Fin n, subst (fun j : Fin n => X j + pderiv (R := ℂ) j P) (X i - pderiv (R := ℂ) i P) = X i) ∧
+  (∀ i : Fin n, subst (fun j : Fin n => X j - pderiv (R := ℂ) j P) (X i + pderiv (R := ℂ) i P) = X i)
 
 lemma mvps_pderiv_comm {R : Type*} [CommRing R] {σ : Type*} (i j : σ)
-    (f : MvPowerSeries σ R) : pderiv R i (pderiv R j f) = pderiv R j (pderiv R i f) := by
+    (f : MvPowerSeries σ R) : pderiv (R := R) i (pderiv (R := R) j f) = pderiv (R := R) j (pderiv (R := R) i f) := by
   classical
   ext d
   by_cases hij : i = j
@@ -376,12 +381,12 @@ lemma mvps_pderiv_comm {R : Type*} [CommRing R] {σ : Type*} (i j : σ)
     ring
 
 private lemma mvps_pderiv_C_mul {R : Type*} [CommRing R] {σ : Type*} (i : σ) (c : R)
-    (f : MvPowerSeries σ R) : pderiv R i (C c * f) = C c * pderiv R i f := by
+    (f : MvPowerSeries σ R) : pderiv (R := R) i (C c * f) = C c * pderiv (R := R) i f := by
   rw [← smul_eq_C_mul, Derivation.map_smul, smul_eq_C_mul]
 
 private lemma mvps_pderiv_mul {R : Type*} [CommRing R] {σ : Type*} (i : σ)
     (f g : MvPowerSeries σ R) :
-    pderiv R i (f * g) = f * pderiv R i g + g * pderiv R i f := by
+    pderiv (R := R) i (f * g) = f * pderiv (R := R) i g + g * pderiv (R := R) i f := by
   rw [Derivation.leibniz, smul_eq_mul, smul_eq_mul]
 
 private lemma mvps_coeff_X_mul_eq_zero {R : Type*} [CommRing R] {σ : Type*} [DecidableEq σ]
@@ -421,45 +426,45 @@ private lemma const_one_add_x3 : constantCoeff (1 + x3) ≠ 0 := by
 private lemma const_u3 : constantCoeff u3 = 0 := by
   simp [u3, const_y3, const_w3, map_pow, map_add, map_mul]
 
-private lemma pderiv_x3_0 : pderiv ℂ 0 x3 = 1 := by
+private lemma pderiv_x3_0 : pderiv (R := ℂ) 0 x3 = 1 := by
   simp [x3, pderiv_X_self, pderiv_X_of_ne]
 
-private lemma pderiv_x3_1 : pderiv ℂ 1 x3 = C Complex.I := by
+private lemma pderiv_x3_1 : pderiv (R := ℂ) 1 x3 = C Complex.I := by
   simp [x3, pderiv_X_self, pderiv_X_of_ne]
 
-private lemma pderiv_x3_2 : pderiv ℂ 2 x3 = 0 := by
+private lemma pderiv_x3_2 : pderiv (R := ℂ) 2 x3 = 0 := by
   simp [x3, pderiv_X_of_ne]
 
-private lemma pderiv_y3_0 : pderiv ℂ 0 y3 = 1 := by
+private lemma pderiv_y3_0 : pderiv (R := ℂ) 0 y3 = 1 := by
   simp [y3, pderiv_X_self, pderiv_X_of_ne]
 
-private lemma pderiv_y3_1 : pderiv ℂ 1 y3 = -C Complex.I := by
+private lemma pderiv_y3_1 : pderiv (R := ℂ) 1 y3 = -C Complex.I := by
   simp [y3, pderiv_X_self, pderiv_X_of_ne]
 
-private lemma pderiv_y3_2 : pderiv ℂ 2 y3 = 0 := by
+private lemma pderiv_y3_2 : pderiv (R := ℂ) 2 y3 = 0 := by
   simp [y3, pderiv_X_of_ne]
 
-private lemma pderiv_inv1x_0 : pderiv ℂ 0 (1 + x3)⁻¹ = -(1 + x3)⁻¹ ^ 2 := by
+private lemma pderiv_inv1x_0 : pderiv (R := ℂ) 0 (1 + x3)⁻¹ = -(1 + x3)⁻¹ ^ 2 := by
   rw [pderiv_inv', map_add, pderiv_one, zero_add, pderiv_x3_0, mul_one]
 
-private lemma pderiv_inv1x_1 : pderiv ℂ 1 (1 + x3)⁻¹ = -C Complex.I * (1 + x3)⁻¹ ^ 2 := by
+private lemma pderiv_inv1x_1 : pderiv (R := ℂ) 1 (1 + x3)⁻¹ = -C Complex.I * (1 + x3)⁻¹ ^ 2 := by
   rw [pderiv_inv', map_add, pderiv_one, zero_add, pderiv_x3_1]
   ring
 
-private lemma pderiv_inv1x_2 : pderiv ℂ 2 (1 + x3)⁻¹ = 0 := by
+private lemma pderiv_inv1x_2 : pderiv (R := ℂ) 2 (1 + x3)⁻¹ = 0 := by
   rw [pderiv_inv', map_add, pderiv_one, zero_add, pderiv_x3_2, mul_zero]
 
-private lemma pderiv_u3_0 : pderiv ℂ 0 u3 = 1 - (w3 * (1 + x3)⁻¹) ^ 2 := by
+private lemma pderiv_u3_0 : pderiv (R := ℂ) 0 u3 = 1 - (w3 * (1 + x3)⁻¹) ^ 2 := by
   dsimp [u3]
   rw [map_add, pderiv_y3_0, mvps_pderiv_mul, pderiv_pow,
-    show pderiv ℂ 0 w3 = 0 by simp [w3, pderiv_X_of_ne], mul_zero, mul_zero,
+    show pderiv (R := ℂ) 0 w3 = 0 by simp [w3, pderiv_X_of_ne], mul_zero, mul_zero,
     add_zero, pderiv_inv1x_0]
   ring
 
-private lemma pderiv_u3_1 : pderiv ℂ 1 u3 = -C Complex.I * (1 + (w3 * (1 + x3)⁻¹) ^ 2) := by
+private lemma pderiv_u3_1 : pderiv (R := ℂ) 1 u3 = -C Complex.I * (1 + (w3 * (1 + x3)⁻¹) ^ 2) := by
   dsimp [u3]
   rw [map_add, pderiv_y3_1, mvps_pderiv_mul, pderiv_pow,
-    show pderiv ℂ 1 w3 = 0 by simp [w3, pderiv_X_of_ne], mul_zero, mul_zero,
+    show pderiv (R := ℂ) 1 w3 = 0 by simp [w3, pderiv_X_of_ne], mul_zero, mul_zero,
     add_zero, pderiv_inv1x_1]
   have hI : C Complex.I * C Complex.I = (-1 : MvPowerSeries (Fin 3) ℂ) := by
     rw [← map_mul, Complex.I_mul_I, map_neg, map_one]
@@ -467,22 +472,22 @@ private lemma pderiv_u3_1 : pderiv ℂ 1 u3 = -C Complex.I * (1 + (w3 * (1 + x3)
     -C Complex.I + w3 ^ 2 * (-C Complex.I * (1 + x3)⁻¹ ^ 2)
         = -C Complex.I * (1 + (w3 * (1 + x3)⁻¹) ^ 2) := by ring
 
-private lemma pderiv_u3_2 : pderiv ℂ 2 u3 = 2 * (w3 * (1 + x3)⁻¹) := by
+private lemma pderiv_u3_2 : pderiv (R := ℂ) 2 u3 = 2 * (w3 * (1 + x3)⁻¹) := by
   dsimp [u3]
   rw [map_add, pderiv_y3_2, zero_add, mvps_pderiv_mul, pderiv_inv1x_2, mul_zero, zero_add,
-    pderiv_pow, show pderiv ℂ 2 w3 = 1 by simp [w3, pderiv_X_self]]
+    pderiv_pow, show pderiv (R := ℂ) 2 w3 = 1 by simp [w3, pderiv_X_self]]
   ring
 
 private lemma ce48_subst_aux (s : ℂ) :
-    let g : Fin 3 → MvPowerSeries (Fin 3) ℂ := fun j => X j + C s * pderiv ℂ j ce48
+    let g : Fin 3 → MvPowerSeries (Fin 3) ℂ := fun j => X j + C s * pderiv (R := ℂ) j ce48
     HasSubst g ∧
       subst g (w3 * (1 + x3)⁻¹) = w3 * (1 + x3)⁻¹ ∧
       subst g u3 = u3 ∧
-      ∀ i : Fin 3, subst g (pderiv ℂ i ce48) = pderiv ℂ i ce48 := by
+      ∀ i : Fin 3, subst g (pderiv (R := ℂ) i ce48) = pderiv (R := ℂ) i ce48 := by
   intro g
   have hconst : ∀ j : Fin 3, constantCoeff (g j) = 0 := by
     intro j
-    have hpj : constantCoeff (pderiv ℂ j ce48) = 0 := by
+    have hpj : constantCoeff (pderiv (R := ℂ) j ce48) = 0 := by
       dsimp [ce48]
       rw [pderiv_pow]
       simp [const_u3]
@@ -490,7 +495,7 @@ private lemma ce48_subst_aux (s : ℂ) :
   have hg : HasSubst g := hasSubst_of_constantCoeff_zero hconst
   let R3 : MvPowerSeries (Fin 3) ℂ := w3 * (1 + x3)⁻¹
   let f : MvPowerSeries (Fin 3) ℂ := C s * (3 * u3 ^ 2)
-  have hderiv : ∀ j : Fin 3, C s * pderiv ℂ j ce48 = f * pderiv ℂ j u3 := by
+  have hderiv : ∀ j : Fin 3, C s * pderiv (R := ℂ) j ce48 = f * pderiv (R := ℂ) j u3 := by
     intro j
     dsimp [ce48, f]
     rw [pderiv_pow]
@@ -547,19 +552,19 @@ private lemma ce48_subst_aux (s : ℂ) :
       dsimp [u3, R3]; ring
     rw [hu_eq, subst_add hg, subst_mul hg, hsy, hsw, hsR]
     ring
-  have hsp : ∀ i : Fin 3, subst g (pderiv ℂ i ce48) = pderiv ℂ i ce48 := by
+  have hsp : ∀ i : Fin 3, subst g (pderiv (R := ℂ) i ce48) = pderiv (R := ℂ) i ce48 := by
     intro i
     fin_cases i <;> dsimp
-    · have hp0 : pderiv ℂ 0 ce48 = 3 * u3 ^ 2 * (1 - R3 ^ 2) := by
+    · have hp0 : pderiv (R := ℂ) 0 ce48 = 3 * u3 ^ 2 * (1 - R3 ^ 2) := by
         dsimp [ce48]; rw [pderiv_pow, pderiv_u3_0]; ring
       rw [hp0, ← substAlgHom_apply hg, map_mul, map_mul, map_ofNat, map_pow, map_sub,
         map_one, map_pow, substAlgHom_apply hg, substAlgHom_apply hg, hsu, hsR]
-    · have hp1 : pderiv ℂ 1 ce48 = 3 * u3 ^ 2 * (-C Complex.I * (1 + R3 ^ 2)) := by
+    · have hp1 : pderiv (R := ℂ) 1 ce48 = 3 * u3 ^ 2 * (-C Complex.I * (1 + R3 ^ 2)) := by
         dsimp [ce48]; rw [pderiv_pow, pderiv_u3_1]; ring
       rw [hp1, ← substAlgHom_apply hg, map_mul, map_mul, map_ofNat, map_pow, map_mul,
         map_neg, substAlgHom_apply hg (C Complex.I), subst_C, map_add, map_one, map_pow,
         substAlgHom_apply hg, substAlgHom_apply hg, hsu, hsR]
-    · have hp2 : pderiv ℂ 2 ce48 = 3 * u3 ^ 2 * (2 * R3) := by
+    · have hp2 : pderiv (R := ℂ) 2 ce48 = 3 * u3 ^ 2 * (2 * R3) := by
         dsimp [ce48]; rw [pderiv_pow, pderiv_u3_2]; ring
       rw [hp2, ← substAlgHom_apply hg, map_mul, map_mul, map_ofNat, map_pow, map_mul,
         map_ofNat, substAlgHom_apply hg, substAlgHom_apply hg, hsu, hsR]
@@ -582,7 +587,7 @@ theorem powerSeries_selfInverting_not_isHN :
     exact le_order_pow_of_constantCoeff_eq_zero 3 const_u3
   have hhes0 : ∀ i j : Fin 3, constantCoeff (fpsHessian ce48 i j) = 0 := by
     intro i j
-    have hcoeff : ∀ d : Fin 3 →₀ ℕ, coeff d (pderiv ℂ i (pderiv ℂ j ce48)) =
+    have hcoeff : ∀ d : Fin 3 →₀ ℕ, coeff d (pderiv (R := ℂ) i (pderiv (R := ℂ) j ce48)) =
         coeff (d + Finsupp.single i 1 + Finsupp.single j 1) ce48 *
           (((d + Finsupp.single i 1 : Fin 3 →₀ ℕ) j : ℂ) + 1) * ((d i : ℂ) + 1) := by
       intro d
@@ -604,11 +609,11 @@ theorem powerSeries_selfInverting_not_isHN :
   have hgradSq : fpsGradSq ce48 = 0 := by
     dsimp [fpsGradSq]
     rw [Fin.sum_univ_three]
-    have hp0 : pderiv ℂ 0 ce48 = 3 * u3 ^ 2 * (1 - (w3 * (1 + x3)⁻¹) ^ 2) := by
+    have hp0 : pderiv (R := ℂ) 0 ce48 = 3 * u3 ^ 2 * (1 - (w3 * (1 + x3)⁻¹) ^ 2) := by
       dsimp [ce48]; rw [pderiv_pow, pderiv_u3_0]; ring
-    have hp1 : pderiv ℂ 1 ce48 = 3 * u3 ^ 2 * (-C Complex.I * (1 + (w3 * (1 + x3)⁻¹) ^ 2)) := by
+    have hp1 : pderiv (R := ℂ) 1 ce48 = 3 * u3 ^ 2 * (-C Complex.I * (1 + (w3 * (1 + x3)⁻¹) ^ 2)) := by
       dsimp [ce48]; rw [pderiv_pow, pderiv_u3_1]; ring
-    have hp2 : pderiv ℂ 2 ce48 = 3 * u3 ^ 2 * (2 * (w3 * (1 + x3)⁻¹)) := by
+    have hp2 : pderiv (R := ℂ) 2 ce48 = 3 * u3 ^ 2 * (2 * (w3 * (1 + x3)⁻¹)) := by
       dsimp [ce48]; rw [pderiv_pow, pderiv_u3_2]; ring
     rw [hp0, hp1, hp2]
     ring_nf
@@ -617,62 +622,62 @@ theorem powerSeries_selfInverting_not_isHN :
   have hpos := ce48_subst_aux 1
   have hneg := ce48_subst_aux (-1)
   have hSI : FpsIsSelfInverting ce48 := by
-    have hF_eq : (fun j : Fin 3 => X j - pderiv ℂ j ce48) =
-        (fun j : Fin 3 => X j + C (-1 : ℂ) * pderiv ℂ j ce48) := by
+    have hF_eq : (fun j : Fin 3 => X j - pderiv (R := ℂ) j ce48) =
+        (fun j : Fin 3 => X j + C (-1 : ℂ) * pderiv (R := ℂ) j ce48) := by
       funext j; simp [sub_eq_add_neg]
-    have hG_eq : (fun j : Fin 3 => X j + pderiv ℂ j ce48) =
-        (fun j : Fin 3 => X j + C (1 : ℂ) * pderiv ℂ j ce48) := by
+    have hG_eq : (fun j : Fin 3 => X j + pderiv (R := ℂ) j ce48) =
+        (fun j : Fin 3 => X j + C (1 : ℂ) * pderiv (R := ℂ) j ce48) := by
       funext j; simp
     refine ⟨hF_eq ▸ hneg.1, hG_eq ▸ hpos.1, ?_, ?_⟩
     · intro i
       rw [hG_eq, subst_sub (hG_eq ▸ hpos.1), subst_X (hG_eq ▸ hpos.1)]
       have hsp := hpos.2.2.2 i
-      rw [show (fun j : Fin 3 => X j + C (1 : ℂ) * pderiv ℂ j ce48) =
-        (fun j : Fin 3 => X j + pderiv ℂ j ce48) by funext j; simp] at hsp
+      rw [show (fun j : Fin 3 => X j + C (1 : ℂ) * pderiv (R := ℂ) j ce48) =
+        (fun j : Fin 3 => X j + pderiv (R := ℂ) j ce48) by funext j; simp] at hsp
       rw [← hG_eq, hsp, map_one, one_mul, add_sub_cancel_right]
     · intro i
       rw [hF_eq, subst_add (hF_eq ▸ hneg.1), subst_X (hF_eq ▸ hneg.1)]
       have hsp := hneg.2.2.2 i
-      rw [show (fun j : Fin 3 => X j + C (-1 : ℂ) * pderiv ℂ j ce48) =
-        (fun j : Fin 3 => X j - pderiv ℂ j ce48) by funext j; simp [sub_eq_add_neg]] at hsp
+      rw [show (fun j : Fin 3 => X j + C (-1 : ℂ) * pderiv (R := ℂ) j ce48) =
+        (fun j : Fin 3 => X j - pderiv (R := ℂ) j ce48) by funext j; simp [sub_eq_add_neg]] at hsp
       rw [← hF_eq, hsp, map_neg, map_one]
       ring
   have htrace : (fpsHessian ce48).trace = 6 * u3 ^ 2 * (1 + x3)⁻¹ := by
     dsimp [Matrix.trace, fpsHessian]
     rw [Fin.sum_univ_three]
-    have hp0 : pderiv ℂ 0 ce48 = 3 * u3 ^ 2 * (1 - (w3 * (1 + x3)⁻¹) ^ 2) := by
+    have hp0 : pderiv (R := ℂ) 0 ce48 = 3 * u3 ^ 2 * (1 - (w3 * (1 + x3)⁻¹) ^ 2) := by
       dsimp [ce48]; rw [pderiv_pow, pderiv_u3_0]; ring
-    have hp1 : pderiv ℂ 1 ce48 = 3 * u3 ^ 2 * (-C Complex.I * (1 + (w3 * (1 + x3)⁻¹) ^ 2)) := by
+    have hp1 : pderiv (R := ℂ) 1 ce48 = 3 * u3 ^ 2 * (-C Complex.I * (1 + (w3 * (1 + x3)⁻¹) ^ 2)) := by
       dsimp [ce48]; rw [pderiv_pow, pderiv_u3_1]; ring
-    have hp2 : pderiv ℂ 2 ce48 = 3 * u3 ^ 2 * (2 * (w3 * (1 + x3)⁻¹)) := by
+    have hp2 : pderiv (R := ℂ) 2 ce48 = 3 * u3 ^ 2 * (2 * (w3 * (1 + x3)⁻¹)) := by
       dsimp [ce48]; rw [pderiv_pow, pderiv_u3_2]; ring
-    have hp3u2 : ∀ j : Fin 3, pderiv ℂ j (3 * u3 ^ 2) = 6 * u3 * pderiv ℂ j u3 := by
+    have hp3u2 : ∀ j : Fin 3, pderiv (R := ℂ) j (3 * u3 ^ 2) = 6 * u3 * pderiv (R := ℂ) j u3 := by
       intro j
-      rw [mvps_pderiv_mul, show pderiv ℂ j (3 : MvPowerSeries (Fin 3) ℂ) = 0 by
+      rw [mvps_pderiv_mul, show pderiv (R := ℂ) j (3 : MvPowerSeries (Fin 3) ℂ) = 0 by
         rw [← map_ofNat C 3, pderiv_C], pderiv_pow]
       ring
-    have d00 : pderiv ℂ 0 (pderiv ℂ 0 ce48) =
+    have d00 : pderiv (R := ℂ) 0 (pderiv (R := ℂ) 0 ce48) =
         6 * u3 * (1 - (w3 * (1 + x3)⁻¹) ^ 2) ^ 2 +
           6 * u3 ^ 2 * w3 ^ 2 * (1 + x3)⁻¹ ^ 3 := by
       rw [hp0, mvps_pderiv_mul, hp3u2 0, pderiv_u3_0, map_sub, pderiv_one, zero_sub,
-        pderiv_pow, mvps_pderiv_mul, show pderiv ℂ 0 w3 = 0 by simp [w3, pderiv_X_of_ne],
+        pderiv_pow, mvps_pderiv_mul, show pderiv (R := ℂ) 0 w3 = 0 by simp [w3, pderiv_X_of_ne],
         mul_zero, add_zero, pderiv_inv1x_0]
       ring
-    have d11 : pderiv ℂ 1 (pderiv ℂ 1 ce48) =
+    have d11 : pderiv (R := ℂ) 1 (pderiv (R := ℂ) 1 ce48) =
         -6 * u3 * (1 + (w3 * (1 + x3)⁻¹) ^ 2) ^ 2 -
           6 * u3 ^ 2 * w3 ^ 2 * (1 + x3)⁻¹ ^ 3 := by
       rw [hp1, mvps_pderiv_mul, hp3u2 1, pderiv_u3_1, mvps_pderiv_mul, map_neg, pderiv_C, neg_zero,
         map_add, pderiv_one, pderiv_pow, mvps_pderiv_mul,
-        show pderiv ℂ 1 w3 = 0 by simp [w3, pderiv_X_of_ne], pderiv_inv1x_1]
+        show pderiv (R := ℂ) 1 w3 = 0 by simp [w3, pderiv_X_of_ne], pderiv_inv1x_1]
       ring_nf
       rw [hI_sq]
       ring
-    have d22 : pderiv ℂ 2 (pderiv ℂ 2 ce48) =
+    have d22 : pderiv (R := ℂ) 2 (pderiv (R := ℂ) 2 ce48) =
         24 * u3 * (w3 * (1 + x3)⁻¹) ^ 2 + 6 * u3 ^ 2 * (1 + x3)⁻¹ := by
       rw [hp2, mvps_pderiv_mul, hp3u2 2, pderiv_u3_2, mvps_pderiv_mul,
-        show pderiv ℂ 2 (2 : MvPowerSeries (Fin 3) ℂ) = 0 by rw [← map_ofNat C 2, pderiv_C],
+        show pderiv (R := ℂ) 2 (2 : MvPowerSeries (Fin 3) ℂ) = 0 by rw [← map_ofNat C 2, pderiv_C],
         mvps_pderiv_mul, pderiv_inv1x_2,
-        show pderiv ℂ 2 w3 = 1 by simp [w3, pderiv_X_self]]
+        show pderiv (R := ℂ) 2 w3 = 1 by simp [w3, pderiv_X_self]]
       ring
     rw [d00, d11, d22]
     ring
@@ -735,27 +740,27 @@ open MvPowerSeries
 
 /-- Formal Laplace operator `Δ = ∑ i, ∂ᵢ²` on `ℂ[[z₀, z₁, z₂, z₃]]`. -/
 def fpsLaplacian : MvPowerSeries (Fin 4) ℂ →ₗ[ℂ] MvPowerSeries (Fin 4) ℂ :=
-  ∑ i : Fin 4, (pderiv ℂ i).toLinearMap ∘ₗ (pderiv ℂ i).toLinearMap
+  ∑ i : Fin 4, (pderiv (R := ℂ) i).toLinearMap ∘ₗ (pderiv (R := ℂ) i).toLinearMap
 
 /-- Sub-Laplacian on coordinates `(0, 1)`. -/
 def fpsLap01 : MvPowerSeries (Fin 4) ℂ →ₗ[ℂ] MvPowerSeries (Fin 4) ℂ :=
-  (pderiv ℂ 0).toLinearMap ∘ₗ (pderiv ℂ 0).toLinearMap +
-  (pderiv ℂ 1).toLinearMap ∘ₗ (pderiv ℂ 1).toLinearMap
+  (pderiv (R := ℂ) 0).toLinearMap ∘ₗ (pderiv (R := ℂ) 0).toLinearMap +
+  (pderiv (R := ℂ) 1).toLinearMap ∘ₗ (pderiv (R := ℂ) 1).toLinearMap
 
 /-- Sub-Laplacian on coordinates `(2, 3)`. -/
 def fpsLap23 : MvPowerSeries (Fin 4) ℂ →ₗ[ℂ] MvPowerSeries (Fin 4) ℂ :=
-  (pderiv ℂ 2).toLinearMap ∘ₗ (pderiv ℂ 2).toLinearMap +
-  (pderiv ℂ 3).toLinearMap ∘ₗ (pderiv ℂ 3).toLinearMap
+  (pderiv (R := ℂ) 2).toLinearMap ∘ₗ (pderiv (R := ℂ) 2).toLinearMap +
+  (pderiv (R := ℂ) 3).toLinearMap ∘ₗ (pderiv (R := ℂ) 3).toLinearMap
 
 lemma fpsLaplacian_eq_add (f : MvPowerSeries (Fin 4) ℂ) :
     fpsLaplacian f = fpsLap01 f + fpsLap23 f := by
   dsimp [fpsLaplacian, fpsLap01, fpsLap23]
   simp only [LinearMap.add_apply, LinearMap.coe_comp, Function.comp_apply,
     Fin.sum_univ_four]
-  change (pderiv ℂ 0 (pderiv ℂ 0 f) + pderiv ℂ 1 (pderiv ℂ 1 f) +
-      pderiv ℂ 2 (pderiv ℂ 2 f) + pderiv ℂ 3 (pderiv ℂ 3 f)) =
-    (pderiv ℂ 0 (pderiv ℂ 0 f) + pderiv ℂ 1 (pderiv ℂ 1 f)) +
-      (pderiv ℂ 2 (pderiv ℂ 2 f) + pderiv ℂ 3 (pderiv ℂ 3 f))
+  change (pderiv (R := ℂ) 0 (pderiv (R := ℂ) 0 f) + pderiv (R := ℂ) 1 (pderiv (R := ℂ) 1 f) +
+      pderiv (R := ℂ) 2 (pderiv (R := ℂ) 2 f) + pderiv (R := ℂ) 3 (pderiv (R := ℂ) 3 f)) =
+    (pderiv (R := ℂ) 0 (pderiv (R := ℂ) 0 f) + pderiv (R := ℂ) 1 (pderiv (R := ℂ) 1 f)) +
+      (pderiv (R := ℂ) 2 (pderiv (R := ℂ) 2 f) + pderiv (R := ℂ) 3 (pderiv (R := ℂ) 3 f))
   ring
 
 /-- Null coordinates `x = z₀ + i z₁` and `w = z₂ + i z₃` in `ℂ[[z₀, z₁, z₂, z₃]]`. -/
@@ -778,41 +783,41 @@ private lemma const_one_sub_w4 : constantCoeff (1 - w4) = 1 := by
 private lemma const_one_sub_w4_ne : constantCoeff (1 - w4) ≠ 0 := by
   rw [const_one_sub_w4]; exact one_ne_zero
 
-private lemma pderiv_x4_0 : pderiv ℂ 0 x4 = 1 := by
+private lemma pderiv_x4_0 : pderiv (R := ℂ) 0 x4 = 1 := by
   simp [x4, pderiv_X_self, pderiv_X_of_ne]
 
-private lemma pderiv_x4_1 : pderiv ℂ 1 x4 = C Complex.I := by
+private lemma pderiv_x4_1 : pderiv (R := ℂ) 1 x4 = C Complex.I := by
   simp [x4, pderiv_X_self, pderiv_X_of_ne]
 
-private lemma pderiv_x4_2 : pderiv ℂ 2 x4 = 0 := by
+private lemma pderiv_x4_2 : pderiv (R := ℂ) 2 x4 = 0 := by
   simp [x4, pderiv_X_of_ne]
 
-private lemma pderiv_x4_3 : pderiv ℂ 3 x4 = 0 := by
+private lemma pderiv_x4_3 : pderiv (R := ℂ) 3 x4 = 0 := by
   simp [x4, pderiv_X_of_ne]
 
-private lemma pderiv_w4_0 : pderiv ℂ 0 w4 = 0 := by
+private lemma pderiv_w4_0 : pderiv (R := ℂ) 0 w4 = 0 := by
   simp [w4, pderiv_X_of_ne]
 
-private lemma pderiv_w4_1 : pderiv ℂ 1 w4 = 0 := by
+private lemma pderiv_w4_1 : pderiv (R := ℂ) 1 w4 = 0 := by
   simp [w4, pderiv_X_of_ne]
 
-private lemma pderiv_w4_2 : pderiv ℂ 2 w4 = 1 := by
+private lemma pderiv_w4_2 : pderiv (R := ℂ) 2 w4 = 1 := by
   simp [w4, pderiv_X_self, pderiv_X_of_ne]
 
-private lemma pderiv_w4_3 : pderiv ℂ 3 w4 = C Complex.I := by
+private lemma pderiv_w4_3 : pderiv (R := ℂ) 3 w4 = C Complex.I := by
   simp [w4, pderiv_X_self, pderiv_X_of_ne]
 
-private lemma pderiv_psi52_0 : pderiv ℂ 0 psi52 = 0 := by
+private lemma pderiv_psi52_0 : pderiv (R := ℂ) 0 psi52 = 0 := by
   dsimp [psi52]
   rw [mvps_pderiv_mul, pderiv_pow, pderiv_w4_0, mul_zero, mul_zero, add_zero,
     pderiv_inv', map_sub, pderiv_one, zero_sub, pderiv_w4_0, neg_zero, mul_zero, mul_zero]
 
-private lemma pderiv_psi52_1 : pderiv ℂ 1 psi52 = 0 := by
+private lemma pderiv_psi52_1 : pderiv (R := ℂ) 1 psi52 = 0 := by
   dsimp [psi52]
   rw [mvps_pderiv_mul, pderiv_pow, pderiv_w4_1, mul_zero, mul_zero, add_zero,
     pderiv_inv', map_sub, pderiv_one, zero_sub, pderiv_w4_1, neg_zero, mul_zero, mul_zero]
 
-private lemma pderiv_psi52_3 : pderiv ℂ 3 psi52 = C Complex.I * pderiv ℂ 2 psi52 := by
+private lemma pderiv_psi52_3 : pderiv (R := ℂ) 3 psi52 = C Complex.I * pderiv (R := ℂ) 2 psi52 := by
   dsimp [psi52]
   rw [mvps_pderiv_mul, pderiv_pow, pderiv_w4_3, pderiv_inv', map_sub, pderiv_one, zero_sub,
     pderiv_w4_3]
@@ -905,33 +910,33 @@ theorem ce52_order_ge_three : 3 ≤ ce52.order := by
 
 /-- `(Hes ce52) ^ 4 = 0` identically in `M₄(ℂ[[z₀, z₁, z₂, z₃]])`. -/
 theorem ce52_hessian_pow_four : (fpsHessian ce52) ^ 4 = 0 := by
-  let ψ₂ := pderiv ℂ 2 (pderiv ℂ 2 psi52)
-  have hzero2' : ∀ i : Fin 4, pderiv ℂ i (2 : MvPowerSeries (Fin 4) ℂ) = 0 := fun i => by
+  let ψ₂ := pderiv (R := ℂ) 2 (pderiv (R := ℂ) 2 psi52)
+  have hzero2' : ∀ i : Fin 4, pderiv (R := ℂ) i (2 : MvPowerSeries (Fin 4) ℂ) = 0 := fun i => by
     rw [← map_ofNat C 2, pderiv_C]
-  have hp0 : pderiv ℂ 0 ce52 = 2 * X 2 * x4 := by
+  have hp0 : pderiv (R := ℂ) 0 ce52 = 2 * X 2 * x4 := by
     dsimp [ce52]
     rw [map_add, pderiv_psi52_0, add_zero, mvps_pderiv_mul, pderiv_X_of_ne (by decide),
       pderiv_pow, pderiv_x4_0]
     ring
-  have hp1 : pderiv ℂ 1 ce52 = 2 * C Complex.I * X 2 * x4 := by
+  have hp1 : pderiv (R := ℂ) 1 ce52 = 2 * C Complex.I * X 2 * x4 := by
     dsimp [ce52]
     rw [map_add, pderiv_psi52_1, add_zero, mvps_pderiv_mul, pderiv_X_of_ne (by decide),
       pderiv_pow, pderiv_x4_1]
     ring
-  have hp2 : pderiv ℂ 2 ce52 = x4 ^ 2 + pderiv ℂ 2 psi52 := by
+  have hp2 : pderiv (R := ℂ) 2 ce52 = x4 ^ 2 + pderiv (R := ℂ) 2 psi52 := by
     dsimp [ce52]
     rw [map_add, mvps_pderiv_mul, pderiv_X_self, pderiv_pow, pderiv_x4_2]
     ring
-  have hp3 : pderiv ℂ 3 ce52 = C Complex.I * pderiv ℂ 2 psi52 := by
+  have hp3 : pderiv (R := ℂ) 3 ce52 = C Complex.I * pderiv (R := ℂ) 2 psi52 := by
     dsimp [ce52]
     rw [map_add, pderiv_psi52_3, mvps_pderiv_mul, pderiv_X_of_ne (by decide),
       pderiv_pow, pderiv_x4_3]
     ring
-  have d0_p2 : pderiv ℂ 0 (pderiv ℂ 2 psi52) = 0 := by
+  have d0_p2 : pderiv (R := ℂ) 0 (pderiv (R := ℂ) 2 psi52) = 0 := by
     rw [mvps_pderiv_comm, pderiv_psi52_0, map_zero]
-  have d1_p2 : pderiv ℂ 1 (pderiv ℂ 2 psi52) = 0 := by
+  have d1_p2 : pderiv (R := ℂ) 1 (pderiv (R := ℂ) 2 psi52) = 0 := by
     rw [mvps_pderiv_comm, pderiv_psi52_1, map_zero]
-  have d3_p2 : pderiv ℂ 3 (pderiv ℂ 2 psi52) = C Complex.I * ψ₂ := by
+  have d3_p2 : pderiv (R := ℂ) 3 (pderiv (R := ℂ) 2 psi52) = C Complex.I * ψ₂ := by
     rw [mvps_pderiv_comm, pderiv_psi52_3, mvps_pderiv_C_mul]
   let H := fpsHessian ce52
   have hI2 : C Complex.I * C Complex.I = (-1 : MvPowerSeries (Fin 4) ℂ) := by
@@ -1004,10 +1009,10 @@ theorem ce52_hessian_pow_four : (fpsHessian ce52) ^ 4 = 0 := by
 
 /-- Isotropic Cauchy-Riemann-type conditions for coordinates `(0, 1)` and `(2, 3)`. -/
 def IsIso01 (f : MvPowerSeries (Fin 4) ℂ) : Prop :=
-  pderiv ℂ 1 f = C Complex.I * pderiv ℂ 0 f
+  pderiv (R := ℂ) 1 f = C Complex.I * pderiv (R := ℂ) 0 f
 
 def IsIso23 (f : MvPowerSeries (Fin 4) ℂ) : Prop :=
-  pderiv ℂ 3 f = C Complex.I * pderiv ℂ 2 f
+  pderiv (R := ℂ) 3 f = C Complex.I * pderiv (R := ℂ) 2 f
 
 private lemma isIso01_zero : IsIso01 0 := by simp [IsIso01]
 private lemma isIso01_one : IsIso01 1 := by simp [IsIso01]
@@ -1049,12 +1054,12 @@ private lemma isIso23_pow {f : MvPowerSeries (Fin 4) ℂ} (hf : IsIso23 f) (k : 
   | succ k ih => rw [pow_succ]; exact isIso23_mul ih hf
 
 private lemma isIso01_pderiv2 {f : MvPowerSeries (Fin 4) ℂ} (hf : IsIso01 f) :
-    IsIso01 (pderiv ℂ 2 f) := by
+    IsIso01 (pderiv (R := ℂ) 2 f) := by
   dsimp [IsIso01] at *
   rw [mvps_pderiv_comm 1 2 f, mvps_pderiv_comm 0 2 f, hf, mvps_pderiv_C_mul]
 
 private lemma isIso23_pderiv2 {f : MvPowerSeries (Fin 4) ℂ} (hf : IsIso23 f) :
-    IsIso23 (pderiv ℂ 2 f) := by
+    IsIso23 (pderiv (R := ℂ) 2 f) := by
   dsimp [IsIso23] at *
   rw [mvps_pderiv_comm 3 2 f, hf, mvps_pderiv_C_mul]
 
@@ -1083,19 +1088,19 @@ private lemma fpsLaplacian_X2_pow_mul_zero (F : MvPowerSeries (Fin 4) ℂ)
 
 private lemma fpsLaplacian_X2_mul (F : MvPowerSeries (Fin 4) ℂ)
     (h01 : IsIso01 F) (h23 : IsIso23 F) :
-    fpsLaplacian (X 2 * F) = (2 : ℂ) • pderiv ℂ 2 F := by
+    fpsLaplacian (X 2 * F) = (2 : ℂ) • pderiv (R := ℂ) 2 F := by
   have h01' : IsIso01 (X 2 * F) := isIso01_mul isIso01_X2 h01
   rw [fpsLaplacian_eq_add, fpsLap01_eq_zero h01', zero_add]
   dsimp [fpsLap23]
-  have d2 : pderiv ℂ 2 (pderiv ℂ 2 (X 2 * F)) =
-      (2 : ℂ) • pderiv ℂ 2 F + X 2 * pderiv ℂ 2 (pderiv ℂ 2 F) := by
+  have d2 : pderiv (R := ℂ) 2 (pderiv (R := ℂ) 2 (X 2 * F)) =
+      (2 : ℂ) • pderiv (R := ℂ) 2 F + X 2 * pderiv (R := ℂ) 2 (pderiv (R := ℂ) 2 F) := by
     rw [mvps_pderiv_mul, pderiv_X_self, mul_one, map_add, mvps_pderiv_mul, pderiv_X_self, mul_one,
       smul_eq_C_mul, map_ofNat C 2]
     ring
-  have d3 : pderiv ℂ 3 (pderiv ℂ 3 (X 2 * F)) = -(X 2 * pderiv ℂ 2 (pderiv ℂ 2 F)) := by
+  have d3 : pderiv (R := ℂ) 3 (pderiv (R := ℂ) 3 (X 2 * F)) = -(X 2 * pderiv (R := ℂ) 2 (pderiv (R := ℂ) 2 F)) := by
     rw [mvps_pderiv_mul, pderiv_X_of_ne (by decide), mul_zero, add_zero]
     rw [mvps_pderiv_mul, pderiv_X_of_ne (by decide), mul_zero, add_zero]
-    have h23' : pderiv ℂ 3 (pderiv ℂ 3 F) = -pderiv ℂ 2 (pderiv ℂ 2 F) := by
+    have h23' : pderiv (R := ℂ) 3 (pderiv (R := ℂ) 3 F) = -pderiv (R := ℂ) 2 (pderiv (R := ℂ) 2 F) := by
       rw [h23, mvps_pderiv_C_mul, mvps_pderiv_comm 3 2 F, h23, mvps_pderiv_C_mul, ← mul_assoc]
       have hI2 : C Complex.I * C Complex.I = (-1 : MvPowerSeries (Fin 4) ℂ) := by
         rw [← map_mul, Complex.I_mul_I, map_neg, map_one]
@@ -1107,43 +1112,43 @@ private lemma fpsLaplacian_X2_succ_succ_mul (b : ℕ) (F : MvPowerSeries (Fin 4)
     (h01 : IsIso01 F) (h23 : IsIso23 F) :
     fpsLaplacian (X 2 ^ (b + 2) * F) =
       (((b + 2 : ℕ) : ℂ) * ((b + 1 : ℕ) : ℂ)) • (X 2 ^ b * F) +
-      (2 * ((b + 2 : ℕ) : ℂ)) • (X 2 ^ (b + 1) * pderiv ℂ 2 F) := by
+      (2 * ((b + 2 : ℕ) : ℂ)) • (X 2 ^ (b + 1) * pderiv (R := ℂ) 2 F) := by
   have h01' : IsIso01 (X 2 ^ (b + 2) * F) := isIso01_mul (isIso01_pow isIso01_X2 _) h01
   rw [fpsLaplacian_eq_add, fpsLap01_eq_zero h01', zero_add]
   dsimp [fpsLap23]
-  have d3 : pderiv ℂ 3 (pderiv ℂ 3 (X 2 ^ (b + 2) * F)) =
-      -(X 2 ^ (b + 2) * pderiv ℂ 2 (pderiv ℂ 2 F)) := by
-    have p3x : pderiv ℂ 3 (X 2 ^ (b + 2) : MvPowerSeries (Fin 4) ℂ) = 0 := by
+  have d3 : pderiv (R := ℂ) 3 (pderiv (R := ℂ) 3 (X 2 ^ (b + 2) * F)) =
+      -(X 2 ^ (b + 2) * pderiv (R := ℂ) 2 (pderiv (R := ℂ) 2 F)) := by
+    have p3x : pderiv (R := ℂ) 3 (X 2 ^ (b + 2) : MvPowerSeries (Fin 4) ℂ) = 0 := by
       rw [pderiv_pow, pderiv_X_of_ne (by decide), mul_zero]
     rw [mvps_pderiv_mul, p3x, mul_zero, add_zero, mvps_pderiv_mul, p3x, mul_zero, add_zero]
-    have h23' : pderiv ℂ 3 (pderiv ℂ 3 F) = -pderiv ℂ 2 (pderiv ℂ 2 F) := by
+    have h23' : pderiv (R := ℂ) 3 (pderiv (R := ℂ) 3 F) = -pderiv (R := ℂ) 2 (pderiv (R := ℂ) 2 F) := by
       rw [h23, mvps_pderiv_C_mul, mvps_pderiv_comm 3 2 F, h23, mvps_pderiv_C_mul, ← mul_assoc]
       have hI2 : C Complex.I * C Complex.I = (-1 : MvPowerSeries (Fin 4) ℂ) := by
         rw [← map_mul, Complex.I_mul_I, map_neg, map_one]
       rw [hI2]; ring
     rw [h23']; ring
-  have d2 : pderiv ℂ 2 (pderiv ℂ 2 (X 2 ^ (b + 2) * F)) =
+  have d2 : pderiv (R := ℂ) 2 (pderiv (R := ℂ) 2 (X 2 ^ (b + 2) * F)) =
       (((b + 2 : ℕ) : ℂ) * ((b + 1 : ℕ) : ℂ)) • (X 2 ^ b * F) +
-      (2 * ((b + 2 : ℕ) : ℂ)) • (X 2 ^ (b + 1) * pderiv ℂ 2 F) +
-      X 2 ^ (b + 2) * pderiv ℂ 2 (pderiv ℂ 2 F) := by
-    have h1 : pderiv ℂ 2 (X 2 ^ (b + 2) * F) =
+      (2 * ((b + 2 : ℕ) : ℂ)) • (X 2 ^ (b + 1) * pderiv (R := ℂ) 2 F) +
+      X 2 ^ (b + 2) * pderiv (R := ℂ) 2 (pderiv (R := ℂ) 2 F) := by
+    have h1 : pderiv (R := ℂ) 2 (X 2 ^ (b + 2) * F) =
         ((b + 2 : ℕ) : MvPowerSeries (Fin 4) ℂ) * X 2 ^ (b + 1) * F +
-          X 2 ^ (b + 2) * pderiv ℂ 2 F := by
+          X 2 ^ (b + 2) * pderiv (R := ℂ) 2 F := by
       rw [mvps_pderiv_mul, pderiv_pow, pderiv_X_self, mul_one,
         show b + 2 - 1 = b + 1 by omega]
       ring
-    have p2_nat : pderiv ℂ 2 ((b + 2 : ℕ) : MvPowerSeries (Fin 4) ℂ) = 0 := by
+    have p2_nat : pderiv (R := ℂ) 2 ((b + 2 : ℕ) : MvPowerSeries (Fin 4) ℂ) = 0 := by
       rw [← map_natCast C (b + 2), pderiv_C]
-    have h1a : pderiv ℂ 2 (((b + 2 : ℕ) : MvPowerSeries (Fin 4) ℂ) * X 2 ^ (b + 1) * F) =
+    have h1a : pderiv (R := ℂ) 2 (((b + 2 : ℕ) : MvPowerSeries (Fin 4) ℂ) * X 2 ^ (b + 1) * F) =
         ((b + 2 : ℕ) : MvPowerSeries (Fin 4) ℂ) * ((b + 1 : ℕ) : MvPowerSeries (Fin 4) ℂ) *
           X 2 ^ b * F +
-        ((b + 2 : ℕ) : MvPowerSeries (Fin 4) ℂ) * X 2 ^ (b + 1) * pderiv ℂ 2 F := by
+        ((b + 2 : ℕ) : MvPowerSeries (Fin 4) ℂ) * X 2 ^ (b + 1) * pderiv (R := ℂ) 2 F := by
       rw [mvps_pderiv_mul, mvps_pderiv_mul, p2_nat, mul_zero, add_zero, pderiv_pow, pderiv_X_self,
         mul_one, show b + 1 - 1 = b by omega]
       ring
-    have h1b : pderiv ℂ 2 (X 2 ^ (b + 2) * pderiv ℂ 2 F) =
-        ((b + 2 : ℕ) : MvPowerSeries (Fin 4) ℂ) * X 2 ^ (b + 1) * pderiv ℂ 2 F +
-          X 2 ^ (b + 2) * pderiv ℂ 2 (pderiv ℂ 2 F) := by
+    have h1b : pderiv (R := ℂ) 2 (X 2 ^ (b + 2) * pderiv (R := ℂ) 2 F) =
+        ((b + 2 : ℕ) : MvPowerSeries (Fin 4) ℂ) * X 2 ^ (b + 1) * pderiv (R := ℂ) 2 F +
+          X 2 ^ (b + 2) * pderiv (R := ℂ) 2 (pderiv (R := ℂ) 2 F) := by
       rw [mvps_pderiv_mul, pderiv_pow, pderiv_X_self, mul_one, show b + 2 - 1 = b + 1 by omega]
       ring
     rw [h1, map_add, h1a, h1b]
@@ -1195,19 +1200,19 @@ private lemma lap_pow_X2_mul_eq_zero_of_lt :
     · rw [Function.iterate_succ_apply, fpsLaplacian_X2_pow_mul_zero F h01 h23,
         linearMap_iterate_zero]
     · rw [Function.iterate_succ_apply, pow_one, fpsLaplacian_X2_mul F h01 h23,
-        linearMap_iterate_smul, ← one_mul (pderiv ℂ 2 F), ← pow_zero (X 2)]
-      rw [ih 0 (pderiv ℂ 2 F) (by omega) (isIso01_pderiv2 h01) (isIso23_pderiv2 h23), smul_zero]
+        linearMap_iterate_smul, ← one_mul (pderiv (R := ℂ) 2 F), ← pow_zero (X 2)]
+      rw [ih 0 (pderiv (R := ℂ) 2 F) (by omega) (isIso01_pderiv2 h01) (isIso23_pderiv2 h23), smul_zero]
     · rw [Function.iterate_succ_apply, fpsLaplacian_X2_succ_succ_mul b F h01 h23,
         linearMap_iterate_add, linearMap_iterate_smul, linearMap_iterate_smul]
       rw [ih b F (by omega) h01 h23,
-        ih (b + 1) (pderiv ℂ 2 F) (by omega) (isIso01_pderiv2 h01) (isIso23_pderiv2 h23),
+        ih (b + 1) (pderiv (R := ℂ) 2 F) (by omega) (isIso01_pderiv2 h01) (isIso23_pderiv2 h23),
         smul_zero, smul_zero, add_zero]
 
 private lemma lap_pow_X2_mul_eq :
     ∀ a : ℕ, ∀ F : MvPowerSeries (Fin 4) ℂ,
       IsIso01 F → IsIso23 F →
       (fpsLaplacian^[a]) (X 2 ^ a * F) =
-        ((2 ^ a * a.factorial : ℕ) : ℂ) • (((pderiv ℂ 2)^[a]) F) := by
+        ((2 ^ a * a.factorial : ℕ) : ℂ) • (((pderiv (R := ℂ) 2)^[a]) F) := by
   intro a
   induction a using Nat.strong_induction_on with
   | h a ih =>
@@ -1221,7 +1226,7 @@ private lemma lap_pow_X2_mul_eq :
         linearMap_iterate_add, linearMap_iterate_smul, linearMap_iterate_smul]
       have hzero : (fpsLaplacian^[b + 1]) (X 2 ^ b * F) = 0 :=
         lap_pow_X2_mul_eq_zero_of_lt (b + 1) b F (Nat.lt_succ_self b) h01 h23
-      have hrec := ih (b + 1) (Nat.lt_succ_self (b + 1)) (pderiv ℂ 2 F)
+      have hrec := ih (b + 1) (Nat.lt_succ_self (b + 1)) (pderiv (R := ℂ) 2 F)
         (isIso01_pderiv2 h01) (isIso23_pderiv2 h23)
       rw [hzero, smul_zero, zero_add, hrec, ← Function.iterate_succ_apply, smul_smul]
       congr 1
@@ -1236,7 +1241,7 @@ private lemma lap_pow_X2_mul_eq :
 
 private lemma lap_pow_X2_mul_of_D2_zero :
     ∀ m a : ℕ, ∀ F : MvPowerSeries (Fin 4) ℂ,
-      a < 2 * m → IsIso01 F → IsIso23 F → pderiv ℂ 2 F = 0 →
+      a < 2 * m → IsIso01 F → IsIso23 F → pderiv (R := ℂ) 2 F = 0 →
       (fpsLaplacian^[m]) (X 2 ^ a * F) = 0 := by
   intro m
   induction m with
@@ -1266,7 +1271,7 @@ private lemma ce52_pow_expand (N : ℕ) :
   ring
 
 private lemma pderiv2_iter_x4_pow_mul (k : ℕ) (f : MvPowerSeries (Fin 4) ℂ) :
-    ∀ m : ℕ, ((pderiv ℂ 2)^[m]) (x4 ^ k * f) = x4 ^ k * ((pderiv ℂ 2)^[m]) f
+    ∀ m : ℕ, ((pderiv (R := ℂ) 2)^[m]) (x4 ^ k * f) = x4 ^ k * ((pderiv (R := ℂ) 2)^[m]) f
   | 0 => rfl
   | m + 1 => by
     rw [Function.iterate_succ_apply', Function.iterate_succ_apply',
@@ -1286,7 +1291,7 @@ theorem ce52_laplacian_pow_self_eq_zero :
   have hF23 : IsIso23 (x4 ^ (2 * a) * psi52 ^ (m - a)) :=
     isIso23_mul (isIso23_pow isIso23_x4 _) (isIso23_pow isIso23_psi52 _)
   rcases eq_or_lt_of_le ha with rfl | hlt
-  · have hD2 : pderiv ℂ 2 (x4 ^ (2 * a) * psi52 ^ (a - a)) = 0 := by
+  · have hD2 : pderiv (R := ℂ) 2 (x4 ^ (2 * a) * psi52 ^ (a - a)) = 0 := by
       simp only [Nat.sub_self, pow_zero, mul_one]
       rw [pderiv_pow, pderiv_x4_2, mul_zero]
     rw [lap_pow_X2_mul_of_D2_zero a a _ (by omega) hF01 hF23 hD2, smul_zero]
@@ -1295,7 +1300,7 @@ theorem ce52_laplacian_pow_self_eq_zero :
 /-- Exact closed formula for `Δ^m(ce52^(m+1))` for all `m ≥ 2`. -/
 theorem ce52_laplacian_pow_succ_formula {m : ℕ} (hm : 2 ≤ m) :
     (fpsLaplacian^[m]) (ce52 ^ (m + 1)) =
-      ((2 ^ m * (m + 1).factorial : ℕ) : ℂ) • (x4 ^ (2 * m) * ((pderiv ℂ 2)^[m]) psi52) := by
+      ((2 ^ m * (m + 1).factorial : ℕ) : ℂ) • (x4 ^ (2 * m) * ((pderiv (R := ℂ) 2)^[m]) psi52) := by
   rw [ce52_pow_expand (m + 1), linearMap_iterate_sum]
   rw [Finset.sum_eq_single m]
   · rw [linearMap_iterate_smul]
@@ -1319,7 +1324,7 @@ theorem ce52_laplacian_pow_succ_formula {m : ℕ} (hm : 2 ≤ m) :
     have hcases : a < m ∨ a = m + 1 := by omega
     rcases hcases with hlt | rfl
     · rw [lap_pow_X2_mul_eq_zero_of_lt m a _ hlt hF01 hF23, smul_zero]
-    · have hD2 : pderiv ℂ 2 (x4 ^ (2 * (m + 1)) * psi52 ^ (m + 1 - (m + 1))) = 0 := by
+    · have hD2 : pderiv (R := ℂ) 2 (x4 ^ (2 * (m + 1)) * psi52 ^ (m + 1 - (m + 1))) = 0 := by
         simp only [Nat.sub_self, pow_zero, mul_one]
         rw [pderiv_pow, pderiv_x4_2, mul_zero]
       rw [lap_pow_X2_mul_of_D2_zero m (m + 1) _ (by omega) hF01 hF23 hD2, smul_zero]
@@ -1327,7 +1332,7 @@ theorem ce52_laplacian_pow_succ_formula {m : ℕ} (hm : 2 ≤ m) :
     exact absurd (Finset.mem_range.mpr (by omega)) hm_not
 
 private lemma coeff_pderiv2_iter_single2 (m k : ℕ) (f : MvPowerSeries (Fin 4) ℂ) :
-    coeff (Finsupp.single 2 k) (((pderiv ℂ 2)^[m]) f) =
+    coeff (Finsupp.single 2 k) (((pderiv (R := ℂ) 2)^[m]) f) =
       coeff (Finsupp.single 2 (k + m)) f *
         ∏ j ∈ Finset.range m, ((k + j + 1 : ℕ) : ℂ) := by
   induction m generalizing k with
@@ -1345,7 +1350,7 @@ private lemma coeff_pderiv2_iter_single2 (m k : ℕ) (f : MvPowerSeries (Fin 4) 
     · push_cast; ring
 
 private lemma pderiv2_iter_psi52_ne_zero (m : ℕ) :
-    ((pderiv ℂ 2)^[m]) psi52 ≠ 0 := by
+    ((pderiv (R := ℂ) 2)^[m]) psi52 ≠ 0 := by
   intro h0
   have hc := congr_arg (coeff (Finsupp.single 2 3)) h0
   rw [coeff_pderiv2_iter_single2 m 3 psi52, show 3 + m = m + 3 by omega,
@@ -1389,8 +1394,8 @@ theorem powerSeries_hn_vanishing_counterexample :
         X 2 ^ 0 * psi52 ^ 2 := by
       dsimp [ce52]; rw [smul_eq_C_mul, map_ofNat C 2]; ring
     have hlap1 : fpsLaplacian (ce52 ^ 2) =
-        (2 : ℂ) • x4 ^ 4 + (4 : ℂ) • (x4 ^ 2 * pderiv ℂ 2 psi52) := by
-      have hp2_term : pderiv ℂ 2 (x4 ^ 2 * psi52) = x4 ^ 2 * pderiv ℂ 2 psi52 := by
+        (2 : ℂ) • x4 ^ 4 + (4 : ℂ) • (x4 ^ 2 * pderiv (R := ℂ) 2 psi52) := by
+      have hp2_term : pderiv (R := ℂ) 2 (x4 ^ 2 * psi52) = x4 ^ 2 * pderiv (R := ℂ) 2 psi52 := by
         rw [mvps_pderiv_mul, pderiv_pow, pderiv_x4_2, mul_zero, mul_zero, add_zero]
       have hlap_x2_2 := fpsLaplacian_X2_succ_succ_mul 0 (x4 ^ 4) hF01_2 hF23_2
       rw [hexp, fpsLaplacian.map_add, fpsLaplacian.map_add, fpsLaplacian.map_smul,
@@ -1410,8 +1415,8 @@ theorem powerSeries_hn_vanishing_counterexample :
         dsimp [x4]; simp only [map_pow]; ring
       rw [hx4_pow, map_add, mvps_coeff_X_mul_eq_zero (i := 1) (by simp), add_zero,
         coeff_X_pow, if_pos rfl]
-    have hc2 : coeff (Finsupp.single 0 4) (x4 ^ 2 * pderiv ℂ 2 psi52) = 0 := by
-      have hp2_w : ∃ g : MvPowerSeries (Fin 4) ℂ, pderiv ℂ 2 psi52 = w4 * g := by
+    have hc2 : coeff (Finsupp.single 0 4) (x4 ^ 2 * pderiv (R := ℂ) 2 psi52) = 0 := by
+      have hp2_w : ∃ g : MvPowerSeries (Fin 4) ℂ, pderiv (R := ℂ) 2 psi52 = w4 * g := by
         refine ⟨3 * w4 * (1 - w4)⁻¹ + w4 ^ 2 * (1 - w4)⁻¹ ^ 2, ?_⟩
         dsimp [psi52]
         rw [mvps_pderiv_mul, pderiv_pow, pderiv_w4_2, pderiv_inv', map_sub, pderiv_one,
