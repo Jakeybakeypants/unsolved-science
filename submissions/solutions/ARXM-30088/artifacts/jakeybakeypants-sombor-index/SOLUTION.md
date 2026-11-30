@@ -59,7 +59,7 @@ The mathematical theorems and counterexample formalized here are established pri
 
 ## Reproduction and Verification
 
-Compiled and audited locally against Lean `4.33.1` + Mathlib (`formal-conjectures` environment) with exit code `0` and standard axioms only (`UNSOLVED_AXIOMS_OK decls=459`, `#print axioms` on every main theorem shows exclusively `[propext, Classical.choice, Quot.sound]`):
+Compiled and audited locally against Lean `4.33.1` + Mathlib (`formal-conjectures` environment) with exit code `0`, zero warnings, and standard axioms only (`UNSOLVED_AXIOMS_OK decls=502`, `#print axioms` on every main theorem shows exclusively `[propext, Classical.choice, Quot.sound]`):
 
 ```bash
 python tools/lean_check.py --static-only submissions/solutions/ARXM-30088/artifacts/jakeybakeypants-sombor-index/SomborIndex.lean

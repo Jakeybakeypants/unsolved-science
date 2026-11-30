@@ -603,6 +603,30 @@ theorem whitney_connectivity (G : SimpleGraph V) (k : ℕ) (hk : IsVertexConnect
 
 end Whitney
 
+private lemma not_isEdgeConnected_of_degree_le {V : Type*} [Fintype V] [DecidableEq V]
+    (G : SimpleGraph V) [DecidableRel G.Adj] {k : ℕ} (hnt : 2 ≤ Fintype.card V)
+    {u : V} (hdeg : G.degree u ≤ k) :
+    ¬ G.IsEdgeConnected (k + 1) := by
+  classical
+  have : Nontrivial V := Fintype.one_lt_card_iff_nontrivial.mp (by omega)
+  obtain ⟨v, huv⟩ := exists_ne u
+  intro hec
+  simp only [SimpleGraph.IsEdgeConnected, SimpleGraph.IsEdgeReachable] at hec
+  let s : Finset (Sym2 V) := (G.neighborFinset u).image (fun w => s(u, w))
+  have hs_card : s.card ≤ k := by
+    calc
+      s.card ≤ (G.neighborFinset u).card := Finset.card_image_le
+      _ = G.degree u := by rw [G.card_neighborFinset_eq_degree]
+      _ ≤ k := hdeg
+  have hs_encard : (↑s : Set (Sym2 V)).encard < ↑(k + 1) := by
+    rw [Set.encard_coe_eq_coe_finsetCard]
+    exact Nat.cast_lt.mpr (by omega)
+  have hreach : (G.deleteEdges (↑s : Set (Sym2 V))).Reachable u v := hec u v hs_encard
+  obtain ⟨w⟩ := hreach
+  have hxy := SimpleGraph.deleteEdges_adj.mp (w.adj_snd (SimpleGraph.Walk.not_nil_of_ne huv.symm))
+  exact hxy.2 (Finset.mem_coe.mpr (Finset.mem_image.mpr
+    ⟨w.snd, (G.mem_neighborFinset u w.snd).mpr hxy.1, rfl⟩))
+
 section RewiringAndThreeJoin
 
 variable {V : Type*} [Fintype V] [DecidableEq V]
@@ -1334,7 +1358,7 @@ theorem somborIndex_knk {n k : ℕ} (hn : 1 ≤ n) (hk : k ≤ n - 1) :
     omega
   have hd01 : Disjoint S₀ (S₁ ∪ S₂) := Finset.disjoint_left.mpr fun i hi h => by
     rw [Finset.mem_singleton] at hi; subst hi
-    rcases Finset.mem_union.mp h with h | h <;> simp [S₁, S₂] at h <;> omega
+    rcases Finset.mem_union.mp h with h | h <;> simp [S₁, S₂] at h
   have hd12 : Disjoint S₁ S₂ := Finset.disjoint_left.mpr fun i h1 h2 => by
     simp only [S₁, S₂, Finset.mem_filter, Finset.mem_univ, true_and] at h1 h2; omega
   rw [hpart, Finset.sum_union hd01, Finset.sum_union hd12, Finset.sum_singleton]
@@ -1546,17 +1570,9 @@ theorem knk_not_isVertexConnected {n k : ℕ} (hk : k ≤ n - 1) :
 /-- `knk n k` has edge connectivity at most `k` (for `2 ≤ n`). -/
 theorem knk_not_isEdgeConnected {n k : ℕ} (hn : 2 ≤ n) (hk : k ≤ n - 1) :
     ¬ (knk n k).IsEdgeConnected (k + 1) := by
-  have : Nontrivial (Fin n) := Fin.nontrivial_iff_two_le.mpr hn
-  by_cases hkn : k = n - 1
-  · subst hkn
-    intro hec
-    have hdeg := hec.le_degree (u := (⟨0, by omega⟩ : Fin n))
-    rw [knk_degree_zero (by omega) le_rfl, Nat.sub_add_cancel (by omega)] at hdeg
-    omega
-  · intro hec
-    have hdeg := hec.le_degree (u := (⟨0, by omega⟩ : Fin n))
-    rw [knk_degree_zero (by omega) hk] at hdeg
-    omega
+  have hnt : 2 ≤ Fintype.card (Fin n) := by simpa using hn
+  exact not_isEdgeConnected_of_degree_le (knk n k) hnt
+    (u := (⟨0, by omega⟩ : Fin n)) (knk_degree_zero (by omega) hk).le
 
 /-- Helper: partition of `V` into `A, W, B` from a vertex cut `W` of size `k`. -/
 lemma exists_exact_vertexCut {V : Type*} [Fintype V] [DecidableEq V]
@@ -2187,11 +2203,11 @@ theorem pathGraph_isTree {n : ℕ} (hn : 1 ≤ n) : (SimpleGraph.pathGraph n).Is
 theorem pathGraph_not_isEdgeConnected {n k : ℕ} (hn : 3 ≤ n) (hk : 1 ≤ k) :
     ¬ (SimpleGraph.pathGraph n).IsEdgeConnected (k + 1) := by
   classical
-  have : Nontrivial (Fin n) := Fin.nontrivial_iff_two_le.mpr (by omega)
-  intro hec
-  have hdeg := hec.le_degree (u := (⟨0, by omega⟩ : Fin n))
-  rw [pathGraph_degree_zero (by omega)] at hdeg
-  omega
+  have hnt : 2 ≤ Fintype.card (Fin n) := by simpa using (show 2 ≤ n by omega)
+  have hdeg : (SimpleGraph.pathGraph n).degree ⟨0, by omega⟩ ≤ k := by
+    rw [pathGraph_degree_zero (by omega)]
+    exact hk
+  exact not_isEdgeConnected_of_degree_le (SimpleGraph.pathGraph n) hnt hdeg
 
 theorem pathGraph_not_isVertexConnected {n k : ℕ} (hn : 3 ≤ n) (hk : 1 ≤ k) :
     ¬ IsVertexConnected (SimpleGraph.pathGraph n) (k + 1) :=
@@ -2994,323 +3010,344 @@ lemma counterGammaAlpha_degree_eq (i : Fin 18) :
                   simp only [Finset.mem_singleton, Fin.ext_iff, f1]
                 rw [hset, Finset.card_singleton]
 
+private def cgLeaves1 : Finset (Fin 18) :=
+  Finset.univ.filter (fun v : Fin 18 => 6 ≤ v.val ∧ v.val ≤ 11)
+
+private def cgLeaves2 : Finset (Fin 18) :=
+  Finset.univ.filter (fun v : Fin 18 => 12 ≤ v.val ∧ v.val ≤ 17)
+
+private lemma cgLeaves1_card : cgLeaves1.card = 6 := by
+  have hb : cgLeaves1 = (Finset.univ : Finset (Fin 6)).image (fun k => ⟨k.val + 6, by omega⟩) := by
+    ext v; simp only [cgLeaves1, Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_image]
+    constructor
+    · intro hv; exact ⟨⟨v.val - 6, by omega⟩, Fin.ext (by dsimp; omega)⟩
+    · rintro ⟨k, rfl⟩; dsimp; omega
+  rw [hb, Finset.card_image_of_injective _ (fun a b h => Fin.ext (by
+    have := congrArg Fin.val h; simpa using this)), Finset.card_fin]
+
+private lemma cgLeaves2_card : cgLeaves2.card = 6 := by
+  have hb : cgLeaves2 = (Finset.univ : Finset (Fin 6)).image (fun k => ⟨k.val + 12, by omega⟩) := by
+    ext v; simp only [cgLeaves2, Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_image]
+    constructor
+    · intro hv; exact ⟨⟨v.val - 12, by omega⟩, Fin.ext (by dsimp; omega)⟩
+    · rintro ⟨k, rfl⟩; dsimp; omega
+  rw [hb, Finset.card_image_of_injective _ (fun a b h => Fin.ext (by
+    have := congrArg Fin.val h; simpa using this)), Finset.card_fin]
+
+private lemma fin18_part : (Finset.univ : Finset (Fin 18)) =
+    {0, 1, 2, 3, 4, 5} ∪ (cgLeaves1 ∪ cgLeaves2) := by
+  rcases fin18_vals with ⟨f0, f1, f2, f3, f4, f5⟩
+  ext i
+  have hi := i.isLt
+  simp only [Finset.mem_univ, Finset.mem_union, Finset.mem_insert, Finset.mem_singleton,
+    cgLeaves1, cgLeaves2, Finset.mem_filter, true_and, Fin.ext_iff, f0, f1, f2, f3, f4, f5]
+  refine iff_of_true trivial ?_
+  omega
+
+private lemma fin18_disj_core :
+    Disjoint ({0, 1, 2, 3, 4, 5} : Finset (Fin 18)) (cgLeaves1 ∪ cgLeaves2) := by
+  rcases fin18_vals with ⟨f0, f1, f2, f3, f4, f5⟩
+  rw [Finset.disjoint_left]
+  intro v hv1 hv2
+  simp only [Finset.mem_insert, Finset.mem_singleton, Finset.mem_union, cgLeaves1, cgLeaves2,
+    Finset.mem_filter, Finset.mem_univ, true_and, Fin.ext_iff, f0, f1, f2, f3, f4, f5] at hv1 hv2
+  omega
+
+private lemma fin18_disj_leaves : Disjoint cgLeaves1 cgLeaves2 := by
+  rw [Finset.disjoint_left]
+  intro v hv1 hv2
+  simp only [cgLeaves1, cgLeaves2, Finset.mem_filter, Finset.mem_univ, true_and] at hv1 hv2
+  omega
+
+private lemma somborIndex_counterGamma :
+    somborIndex counterGamma =
+      12 * Real.sqrt 65 + Real.sqrt 128 + 2 * Real.sqrt 73 + Real.sqrt 18 + 2 * Real.sqrt 10 := by
+  rcases fin18_vals with ⟨f0, f1, f2, f3, f4, f5⟩
+  rw [somborIndex_eq_half_sum, fin18_part, Finset.sum_union fin18_disj_core,
+    Finset.sum_union fin18_disj_leaves]
+  have hw0 : ∑ v ∈ counterGamma.neighborFinset 0, edgeWeight counterGamma 0 v =
+      Real.sqrt 128 + Real.sqrt 73 + 6 * Real.sqrt 65 := by
+    have hN : counterGamma.neighborFinset 0 = {1, 2} ∪ cgLeaves1 := by
+      ext v
+      rw [mem_counterGamma_neighborFinset, f0, mem_counterGamma_0_aux]
+      simp only [Finset.mem_union, Finset.mem_insert, Finset.mem_singleton, cgLeaves1,
+        Finset.mem_filter, Finset.mem_univ, true_and, Fin.ext_iff, f1, f2, or_assoc]
+    have hdisj : Disjoint ({1, 2} : Finset (Fin 18)) cgLeaves1 := by
+      rw [Finset.disjoint_left]; intro v h1 h2
+      simp only [Finset.mem_insert, Finset.mem_singleton, cgLeaves1, Finset.mem_filter,
+        Finset.mem_univ, true_and, Fin.ext_iff, f1, f2] at h1 h2; omega
+    rw [hN, Finset.sum_union hdisj, Finset.sum_pair (by decide)]
+    have hl : ∀ v ∈ cgLeaves1, edgeWeight counterGamma 0 v = Real.sqrt 65 := by
+      intro v hv
+      dsimp only [cgLeaves1] at hv
+      have hv' := (Finset.mem_filter.mp hv).2
+      simp only [edgeWeight, counterGamma_degree_eq]
+      rw [if_pos f0, if_neg (by omega : v.val ≠ 0), if_neg (by omega : v.val ≠ 1),
+        if_neg (by omega : v.val ≠ 2), if_neg (by omega : v.val ≠ 3)]
+      norm_num
+    rw [Finset.sum_congr rfl hl, Finset.sum_const, cgLeaves1_card, nsmul_eq_mul]
+    simp only [edgeWeight, counterGamma_degree_eq, f0, f1, f2]
+    norm_num
+  have hw1 : ∑ v ∈ counterGamma.neighborFinset 1, edgeWeight counterGamma 1 v =
+      Real.sqrt 128 + Real.sqrt 73 + 6 * Real.sqrt 65 := by
+    have hN : counterGamma.neighborFinset 1 = {0, 2} ∪ cgLeaves2 := by
+      ext v
+      rw [mem_counterGamma_neighborFinset, f1, mem_counterGamma_1_aux]
+      simp only [Finset.mem_union, Finset.mem_insert, Finset.mem_singleton, cgLeaves2,
+        Finset.mem_filter, Finset.mem_univ, true_and, Fin.ext_iff, f0, f2, or_assoc]
+    have hdisj : Disjoint ({0, 2} : Finset (Fin 18)) cgLeaves2 := by
+      rw [Finset.disjoint_left]; intro v h1 h2
+      simp only [Finset.mem_insert, Finset.mem_singleton, cgLeaves2, Finset.mem_filter,
+        Finset.mem_univ, true_and, Fin.ext_iff, f0, f2] at h1 h2; omega
+    rw [hN, Finset.sum_union hdisj, Finset.sum_pair (by decide)]
+    have hl : ∀ v ∈ cgLeaves2, edgeWeight counterGamma 1 v = Real.sqrt 65 := by
+      intro v hv
+      dsimp only [cgLeaves2] at hv
+      have hv' := (Finset.mem_filter.mp hv).2
+      simp only [edgeWeight, counterGamma_degree_eq]
+      rw [if_neg (by decide : (1 : Fin 18).val ≠ 0), if_pos f1,
+        if_neg (by omega : v.val ≠ 0), if_neg (by omega : v.val ≠ 1),
+        if_neg (by omega : v.val ≠ 2), if_neg (by omega : v.val ≠ 3)]
+      norm_num
+    rw [Finset.sum_congr rfl hl, Finset.sum_const, cgLeaves2_card, nsmul_eq_mul]
+    simp only [edgeWeight, counterGamma_degree_eq, f0, f1, f2]
+    norm_num
+  have hw2 : ∑ v ∈ counterGamma.neighborFinset 2, edgeWeight counterGamma 2 v =
+      2 * Real.sqrt 73 + Real.sqrt 18 := by
+    have hN : counterGamma.neighborFinset 2 = {0, 1, 3} := by
+      ext v
+      rw [mem_counterGamma_neighborFinset, f2, mem_counterGamma_2_aux]
+      simp only [Finset.mem_insert, Finset.mem_singleton, Fin.ext_iff, f0, f1, f3]
+    rw [hN, Finset.sum_insert (by decide), Finset.sum_pair (by decide)]
+    simp only [edgeWeight, counterGamma_degree_eq, f0, f1, f2, f3]
+    norm_num; ring
+  have hw3 : ∑ v ∈ counterGamma.neighborFinset 3, edgeWeight counterGamma 3 v =
+      Real.sqrt 18 + 2 * Real.sqrt 10 := by
+    have hN : counterGamma.neighborFinset 3 = {2, 4, 5} := by
+      ext v
+      rw [mem_counterGamma_neighborFinset, f3, mem_counterGamma_3_aux]
+      simp only [Finset.mem_insert, Finset.mem_singleton, Fin.ext_iff, f2, f4, f5]
+    rw [hN, Finset.sum_insert (by decide), Finset.sum_pair (by decide)]
+    simp only [edgeWeight, counterGamma_degree_eq, f2, f3, f4, f5]
+    norm_num; ring
+  have hw4 : ∑ v ∈ counterGamma.neighborFinset 4, edgeWeight counterGamma 4 v = Real.sqrt 10 := by
+    have hN : counterGamma.neighborFinset 4 = {3} := by
+      ext v
+      rw [mem_counterGamma_neighborFinset, f4, mem_counterGamma_4_aux]
+      simp only [Finset.mem_singleton, Fin.ext_iff, f3]
+    rw [hN, Finset.sum_singleton]
+    simp only [edgeWeight, counterGamma_degree_eq, f3, f4]; norm_num
+  have hw5 : ∑ v ∈ counterGamma.neighborFinset 5, edgeWeight counterGamma 5 v = Real.sqrt 10 := by
+    have hN : counterGamma.neighborFinset 5 = {3} := by
+      ext v
+      rw [mem_counterGamma_neighborFinset, f5, mem_counterGamma_5_aux]
+      simp only [Finset.mem_singleton, Fin.ext_iff, f3]
+    rw [hN, Finset.sum_singleton]
+    simp only [edgeWeight, counterGamma_degree_eq, f3, f5]; norm_num
+  have hcore : ∑ u ∈ ({0, 1, 2, 3, 4, 5} : Finset (Fin 18)),
+      ∑ v ∈ counterGamma.neighborFinset u, edgeWeight counterGamma u v =
+      (Real.sqrt 128 + Real.sqrt 73 + 6 * Real.sqrt 65) +
+      (Real.sqrt 128 + Real.sqrt 73 + 6 * Real.sqrt 65) +
+      (2 * Real.sqrt 73 + Real.sqrt 18) +
+      (Real.sqrt 18 + 2 * Real.sqrt 10) +
+      Real.sqrt 10 + Real.sqrt 10 := by
+    rw [Finset.sum_insert (by decide), Finset.sum_insert (by decide),
+      Finset.sum_insert (by decide), Finset.sum_insert (by decide), Finset.sum_pair (by decide)]
+    rw [hw0, hw1, hw2, hw3, hw4, hw5]
+    ring
+  have hl1 : ∑ u ∈ cgLeaves1, ∑ v ∈ counterGamma.neighborFinset u, edgeWeight counterGamma u v =
+      6 * Real.sqrt 65 := by
+    have hrow : ∀ u ∈ cgLeaves1,
+        ∑ v ∈ counterGamma.neighborFinset u, edgeWeight counterGamma u v = Real.sqrt 65 := by
+      intro u hu
+      dsimp only [cgLeaves1] at hu
+      have hu' := (Finset.mem_filter.mp hu).2
+      have hN : counterGamma.neighborFinset u = {0} := by
+        ext v
+        rw [mem_counterGamma_neighborFinset, mem_counterGamma_leaf1_aux u v hu']
+        simp only [Finset.mem_singleton, Fin.ext_iff, f0]
+      rw [hN, Finset.sum_singleton]
+      simp only [edgeWeight, counterGamma_degree_eq]
+      rw [if_neg (by omega : u.val ≠ 0), if_neg (by omega : u.val ≠ 1),
+        if_neg (by omega : u.val ≠ 2), if_neg (by omega : u.val ≠ 3), if_pos f0]
+      norm_num
+    rw [Finset.sum_congr rfl hrow, Finset.sum_const, cgLeaves1_card, nsmul_eq_mul]
+    norm_num
+  have hl2 : ∑ u ∈ cgLeaves2, ∑ v ∈ counterGamma.neighborFinset u, edgeWeight counterGamma u v =
+      6 * Real.sqrt 65 := by
+    have hrow : ∀ u ∈ cgLeaves2,
+        ∑ v ∈ counterGamma.neighborFinset u, edgeWeight counterGamma u v = Real.sqrt 65 := by
+      intro u hu
+      dsimp only [cgLeaves2] at hu
+      have hu' := (Finset.mem_filter.mp hu).2
+      have hN : counterGamma.neighborFinset u = {1} := by
+        ext v
+        rw [mem_counterGamma_neighborFinset, mem_counterGamma_leaf2_aux u v hu']
+        simp only [Finset.mem_singleton, Fin.ext_iff, f1]
+      rw [hN, Finset.sum_singleton]
+      simp only [edgeWeight, counterGamma_degree_eq]
+      rw [if_neg (by omega : u.val ≠ 0), if_neg (by omega : u.val ≠ 1),
+        if_neg (by omega : u.val ≠ 2), if_neg (by omega : u.val ≠ 3),
+        if_neg (by decide : (1 : Fin 18).val ≠ 0), if_pos f1]
+      norm_num
+    rw [Finset.sum_congr rfl hrow, Finset.sum_const, cgLeaves2_card, nsmul_eq_mul]
+    norm_num
+  rw [hcore, hl1, hl2]
+  ring
+
+private lemma somborIndex_counterGammaAlpha :
+    somborIndex counterGammaAlpha =
+      12 * Real.sqrt 65 + 2 * Real.sqrt 68 + 2 * Real.sqrt 73 + Real.sqrt 13 + Real.sqrt 5 := by
+  rcases fin18_vals with ⟨f0, f1, f2, f3, f4, f5⟩
+  rw [somborIndex_eq_half_sum, fin18_part, Finset.sum_union fin18_disj_core,
+    Finset.sum_union fin18_disj_leaves]
+  have hw0 : ∑ v ∈ counterGammaAlpha.neighborFinset 0, edgeWeight counterGammaAlpha 0 v =
+      Real.sqrt 68 + Real.sqrt 73 + 6 * Real.sqrt 65 := by
+    have hN : counterGammaAlpha.neighborFinset 0 = {2, 4} ∪ cgLeaves1 := by
+      ext v
+      rw [mem_counterGammaAlpha_neighborFinset, f0, mem_counterGammaAlpha_0_aux]
+      simp only [Finset.mem_union, Finset.mem_insert, Finset.mem_singleton, cgLeaves1,
+        Finset.mem_filter, Finset.mem_univ, true_and, Fin.ext_iff, f2, f4, or_assoc]
+    have hdisj : Disjoint ({2, 4} : Finset (Fin 18)) cgLeaves1 := by
+      rw [Finset.disjoint_left]; intro v h1 h2
+      simp only [Finset.mem_insert, Finset.mem_singleton, cgLeaves1, Finset.mem_filter,
+        Finset.mem_univ, true_and, Fin.ext_iff, f2, f4] at h1 h2; omega
+    rw [hN, Finset.sum_union hdisj, Finset.sum_pair (by decide)]
+    have hl : ∀ v ∈ cgLeaves1, edgeWeight counterGammaAlpha 0 v = Real.sqrt 65 := by
+      intro v hv
+      dsimp only [cgLeaves1] at hv
+      have hv' := (Finset.mem_filter.mp hv).2
+      simp only [edgeWeight, counterGammaAlpha_degree_eq]
+      rw [if_pos f0, if_neg (by omega : v.val ≠ 0), if_neg (by omega : v.val ≠ 1),
+        if_neg (by omega : v.val ≠ 2), if_neg (by omega : v.val ≠ 3),
+        if_neg (by omega : v.val ≠ 4)]
+      norm_num
+    rw [Finset.sum_congr rfl hl, Finset.sum_const, cgLeaves1_card, nsmul_eq_mul]
+    simp only [edgeWeight, counterGammaAlpha_degree_eq, f0, f2, f4]
+    norm_num; ring
+  have hw1 : ∑ v ∈ counterGammaAlpha.neighborFinset 1, edgeWeight counterGammaAlpha 1 v =
+      Real.sqrt 68 + Real.sqrt 73 + 6 * Real.sqrt 65 := by
+    have hN : counterGammaAlpha.neighborFinset 1 = {2, 4} ∪ cgLeaves2 := by
+      ext v
+      rw [mem_counterGammaAlpha_neighborFinset, f1, mem_counterGammaAlpha_1_aux]
+      simp only [Finset.mem_union, Finset.mem_insert, Finset.mem_singleton, cgLeaves2,
+        Finset.mem_filter, Finset.mem_univ, true_and, Fin.ext_iff, f2, f4, or_assoc]
+    have hdisj : Disjoint ({2, 4} : Finset (Fin 18)) cgLeaves2 := by
+      rw [Finset.disjoint_left]; intro v h1 h2
+      simp only [Finset.mem_insert, Finset.mem_singleton, cgLeaves2, Finset.mem_filter,
+        Finset.mem_univ, true_and, Fin.ext_iff, f2, f4] at h1 h2; omega
+    rw [hN, Finset.sum_union hdisj, Finset.sum_pair (by decide)]
+    have hl : ∀ v ∈ cgLeaves2, edgeWeight counterGammaAlpha 1 v = Real.sqrt 65 := by
+      intro v hv
+      dsimp only [cgLeaves2] at hv
+      have hv' := (Finset.mem_filter.mp hv).2
+      simp only [edgeWeight, counterGammaAlpha_degree_eq]
+      rw [if_neg (by decide : (1 : Fin 18).val ≠ 0), if_pos f1,
+        if_neg (by omega : v.val ≠ 0), if_neg (by omega : v.val ≠ 1),
+        if_neg (by omega : v.val ≠ 2), if_neg (by omega : v.val ≠ 3),
+        if_neg (by omega : v.val ≠ 4)]
+      norm_num
+    rw [Finset.sum_congr rfl hl, Finset.sum_const, cgLeaves2_card, nsmul_eq_mul]
+    simp only [edgeWeight, counterGammaAlpha_degree_eq, f1, f2, f4]
+    norm_num; ring
+  have hw2 : ∑ v ∈ counterGammaAlpha.neighborFinset 2, edgeWeight counterGammaAlpha 2 v =
+      2 * Real.sqrt 73 + Real.sqrt 13 := by
+    have hN : counterGammaAlpha.neighborFinset 2 = {0, 1, 3} := by
+      ext v
+      rw [mem_counterGammaAlpha_neighborFinset, f2, mem_counterGammaAlpha_2_aux]
+      simp only [Finset.mem_insert, Finset.mem_singleton, Fin.ext_iff, f0, f1, f3]
+    rw [hN, Finset.sum_insert (by decide), Finset.sum_pair (by decide)]
+    simp only [edgeWeight, counterGammaAlpha_degree_eq, f0, f1, f2, f3]
+    norm_num; ring
+  have hw3 : ∑ v ∈ counterGammaAlpha.neighborFinset 3, edgeWeight counterGammaAlpha 3 v =
+      Real.sqrt 13 + Real.sqrt 5 := by
+    have hN : counterGammaAlpha.neighborFinset 3 = {2, 5} := by
+      ext v
+      rw [mem_counterGammaAlpha_neighborFinset, f3, mem_counterGammaAlpha_3_aux]
+      simp only [Finset.mem_insert, Finset.mem_singleton, Fin.ext_iff, f2, f5]
+    rw [hN, Finset.sum_pair (by decide)]
+    simp only [edgeWeight, counterGammaAlpha_degree_eq, f2, f3, f5]
+    norm_num
+  have hw4 : ∑ v ∈ counterGammaAlpha.neighborFinset 4, edgeWeight counterGammaAlpha 4 v =
+      2 * Real.sqrt 68 := by
+    have hN : counterGammaAlpha.neighborFinset 4 = {0, 1} := by
+      ext v
+      rw [mem_counterGammaAlpha_neighborFinset, f4, mem_counterGammaAlpha_4_aux]
+      simp only [Finset.mem_insert, Finset.mem_singleton, Fin.ext_iff, f0, f1]
+    rw [hN, Finset.sum_pair (by decide)]
+    simp only [edgeWeight, counterGammaAlpha_degree_eq, f0, f1, f4]
+    norm_num; ring
+  have hw5 : ∑ v ∈ counterGammaAlpha.neighborFinset 5, edgeWeight counterGammaAlpha 5 v =
+      Real.sqrt 5 := by
+    have hN : counterGammaAlpha.neighborFinset 5 = {3} := by
+      ext v
+      rw [mem_counterGammaAlpha_neighborFinset, f5, mem_counterGammaAlpha_5_aux]
+      simp only [Finset.mem_singleton, Fin.ext_iff, f3]
+    rw [hN, Finset.sum_singleton]
+    simp only [edgeWeight, counterGammaAlpha_degree_eq, f3, f5]; norm_num
+  have hcore : ∑ u ∈ ({0, 1, 2, 3, 4, 5} : Finset (Fin 18)),
+      ∑ v ∈ counterGammaAlpha.neighborFinset u, edgeWeight counterGammaAlpha u v =
+      (Real.sqrt 68 + Real.sqrt 73 + 6 * Real.sqrt 65) +
+      (Real.sqrt 68 + Real.sqrt 73 + 6 * Real.sqrt 65) +
+      (2 * Real.sqrt 73 + Real.sqrt 13) +
+      (Real.sqrt 13 + Real.sqrt 5) +
+      (2 * Real.sqrt 68) + Real.sqrt 5 := by
+    rw [Finset.sum_insert (by decide), Finset.sum_insert (by decide),
+      Finset.sum_insert (by decide), Finset.sum_insert (by decide), Finset.sum_pair (by decide)]
+    rw [hw0, hw1, hw2, hw3, hw4, hw5]
+    ring
+  have hl1 : ∑ u ∈ cgLeaves1, ∑ v ∈ counterGammaAlpha.neighborFinset u, edgeWeight counterGammaAlpha u v =
+      6 * Real.sqrt 65 := by
+    have hrow : ∀ u ∈ cgLeaves1,
+        ∑ v ∈ counterGammaAlpha.neighborFinset u, edgeWeight counterGammaAlpha u v = Real.sqrt 65 := by
+      intro u hu
+      dsimp only [cgLeaves1] at hu
+      have hu' := (Finset.mem_filter.mp hu).2
+      have hN : counterGammaAlpha.neighborFinset u = {0} := by
+        ext v
+        rw [mem_counterGammaAlpha_neighborFinset, mem_counterGammaAlpha_leaf1_aux u v hu']
+        simp only [Finset.mem_singleton, Fin.ext_iff, f0]
+      rw [hN, Finset.sum_singleton]
+      simp only [edgeWeight, counterGammaAlpha_degree_eq]
+      rw [if_neg (by omega : u.val ≠ 0), if_neg (by omega : u.val ≠ 1),
+        if_neg (by omega : u.val ≠ 2), if_neg (by omega : u.val ≠ 3),
+        if_neg (by omega : u.val ≠ 4), if_pos f0]
+      norm_num
+    rw [Finset.sum_congr rfl hrow, Finset.sum_const, cgLeaves1_card, nsmul_eq_mul]
+    norm_num
+  have hl2 : ∑ u ∈ cgLeaves2, ∑ v ∈ counterGammaAlpha.neighborFinset u, edgeWeight counterGammaAlpha u v =
+      6 * Real.sqrt 65 := by
+    have hrow : ∀ u ∈ cgLeaves2,
+        ∑ v ∈ counterGammaAlpha.neighborFinset u, edgeWeight counterGammaAlpha u v = Real.sqrt 65 := by
+      intro u hu
+      dsimp only [cgLeaves2] at hu
+      have hu' := (Finset.mem_filter.mp hu).2
+      have hN : counterGammaAlpha.neighborFinset u = {1} := by
+        ext v
+        rw [mem_counterGammaAlpha_neighborFinset, mem_counterGammaAlpha_leaf2_aux u v hu']
+        simp only [Finset.mem_singleton, Fin.ext_iff, f1]
+      rw [hN, Finset.sum_singleton]
+      simp only [edgeWeight, counterGammaAlpha_degree_eq]
+      rw [if_neg (by omega : u.val ≠ 0), if_neg (by omega : u.val ≠ 1),
+        if_neg (by omega : u.val ≠ 2), if_neg (by omega : u.val ≠ 3),
+        if_neg (by omega : u.val ≠ 4), if_neg (by decide : (1 : Fin 18).val ≠ 0), if_pos f1]
+      norm_num
+    rw [Finset.sum_congr rfl hrow, Finset.sum_const, cgLeaves2_card, nsmul_eq_mul]
+    norm_num
+  rw [hcore, hl1, hl2]
+  ring
+
 /-- Formal proof of the Section 3 counterexample (`SO(Γ) < SO(Γ_α)` for `d(x₁) = d(x₂) = 8`,
 refuting Lemma 3 of Hayat–Rehman 2023). -/
 theorem hayat_rehman_counterexample :
     somborIndex counterGamma < somborIndex counterGammaAlpha := by
-  rcases fin18_vals with ⟨f0, f1, f2, f3, f4, f5⟩
-  have h1 : Real.sqrt 128 + Real.sqrt 18 + 2 * Real.sqrt 10 <
-      2 * Real.sqrt 68 + Real.sqrt 13 + Real.sqrt 5 := by
-    have hs128 : Real.sqrt 128 < 11.32 := by rw [Real.sqrt_lt' (by norm_num)]; norm_num
-    have hs18 : Real.sqrt 18 < 4.25 := by rw [Real.sqrt_lt' (by norm_num)]; norm_num
-    have hs10 : Real.sqrt 10 < 3.17 := by rw [Real.sqrt_lt' (by norm_num)]; norm_num
-    have hs68 : 8.24 < Real.sqrt 68 := by rw [Real.lt_sqrt (by norm_num)]; norm_num
-    have hs13 : 3.60 < Real.sqrt 13 := by rw [Real.lt_sqrt (by norm_num)]; norm_num
-    have hs5 : 2.23 < Real.sqrt 5 := by rw [Real.lt_sqrt (by norm_num)]; norm_num
-    linarith
-  let S_leaves1 : Finset (Fin 18) := Finset.univ.filter (fun v : Fin 18 => 6 ≤ v.val ∧ v.val ≤ 11)
-  let S_leaves2 : Finset (Fin 18) := Finset.univ.filter (fun v : Fin 18 => 12 ≤ v.val ∧ v.val ≤ 17)
-  have hS1_card : S_leaves1.card = 6 := by
-    have hb : S_leaves1 = (Finset.univ : Finset (Fin 6)).image (fun k => ⟨k.val + 6, by omega⟩) := by
-      ext v; simp only [S_leaves1, Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_image]
-      constructor
-      · intro hv; exact ⟨⟨v.val - 6, by omega⟩, Fin.ext (by dsimp; omega)⟩
-      · rintro ⟨k, rfl⟩; dsimp; omega
-    rw [hb, Finset.card_image_of_injective _ (fun a b h => Fin.ext (by
-      have := congrArg Fin.val h; simpa using this)), Finset.card_fin]
-  have hS2_card : S_leaves2.card = 6 := by
-    have hb : S_leaves2 = (Finset.univ : Finset (Fin 6)).image (fun k => ⟨k.val + 12, by omega⟩) := by
-      ext v; simp only [S_leaves2, Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_image]
-      constructor
-      · intro hv; exact ⟨⟨v.val - 12, by omega⟩, Fin.ext (by dsimp; omega)⟩
-      · rintro ⟨k, rfl⟩; dsimp; omega
-    rw [hb, Finset.card_image_of_injective _ (fun a b h => Fin.ext (by
-      have := congrArg Fin.val h; simpa using this)), Finset.card_fin]
-  have hpart18 : (Finset.univ : Finset (Fin 18)) =
-      {0, 1, 2, 3, 4, 5} ∪ (S_leaves1 ∪ S_leaves2) := by
-    ext i
-    have hi := i.isLt
-    simp only [Finset.mem_univ, Finset.mem_union, Finset.mem_insert, Finset.mem_singleton,
-      Finset.mem_filter, true_and, S_leaves1, S_leaves2, Fin.ext_iff, f0, f1, f2, f3, f4, f5]
-    refine iff_of_true trivial ?_
-    omega
-  have hd_core : Disjoint ({0, 1, 2, 3, 4, 5} : Finset (Fin 18)) (S_leaves1 ∪ S_leaves2) := by
-    rw [Finset.disjoint_left]
-    intro v hv1 hv2
-    simp only [Finset.mem_insert, Finset.mem_singleton, Finset.mem_union, Finset.mem_filter,
-      Finset.mem_univ, true_and, S_leaves1, S_leaves2, Fin.ext_iff, f0, f1, f2, f3, f4, f5] at hv1 hv2
-    omega
-  have hd_l12 : Disjoint S_leaves1 S_leaves2 := by
-    rw [Finset.disjoint_left]
-    intro v hv1 hv2
-    simp only [Finset.mem_filter, Finset.mem_univ, true_and, S_leaves1, S_leaves2] at hv1 hv2
-    omega
-  have hG : somborIndex counterGamma =
-      12 * Real.sqrt 65 + Real.sqrt 128 + 2 * Real.sqrt 73 + Real.sqrt 18 + 2 * Real.sqrt 10 := by
-    rw [somborIndex_eq_half_sum, hpart18, Finset.sum_union hd_core, Finset.sum_union hd_l12]
-    have hw0 : ∑ v ∈ counterGamma.neighborFinset 0, edgeWeight counterGamma 0 v =
-        Real.sqrt 128 + Real.sqrt 73 + 6 * Real.sqrt 65 := by
-      have hN : counterGamma.neighborFinset 0 = {1, 2} ∪ S_leaves1 := by
-        ext v
-        rw [mem_counterGamma_neighborFinset, f0, mem_counterGamma_0_aux]
-        simp only [Finset.mem_union, Finset.mem_insert, Finset.mem_singleton, Finset.mem_filter,
-          Finset.mem_univ, true_and, S_leaves1, Fin.ext_iff, f1, f2]
-        tauto
-      have hdisj : Disjoint ({1, 2} : Finset (Fin 18)) S_leaves1 := by
-        rw [Finset.disjoint_left]; intro v h1 h2
-        simp only [Finset.mem_insert, Finset.mem_singleton, Finset.mem_filter, Finset.mem_univ,
-          true_and, S_leaves1, Fin.ext_iff, f1, f2] at h1 h2; omega
-      rw [hN, Finset.sum_union hdisj, Finset.sum_pair (by decide)]
-      have hl : ∀ v ∈ S_leaves1, edgeWeight counterGamma 0 v = Real.sqrt 65 := by
-        intro v hv
-        have hv' := (Finset.mem_filter.mp hv).2
-        simp only [edgeWeight, counterGamma_degree_eq]
-        rw [if_pos f0, if_neg (by omega : v.val ≠ 0), if_neg (by omega : v.val ≠ 1),
-          if_neg (by omega : v.val ≠ 2), if_neg (by omega : v.val ≠ 3)]
-        norm_num
-      rw [Finset.sum_congr rfl hl, Finset.sum_const, hS1_card, nsmul_eq_mul]
-      simp only [edgeWeight, counterGamma_degree_eq, f0, f1, f2]
-      norm_num
-    have hw1 : ∑ v ∈ counterGamma.neighborFinset 1, edgeWeight counterGamma 1 v =
-        Real.sqrt 128 + Real.sqrt 73 + 6 * Real.sqrt 65 := by
-      have hN : counterGamma.neighborFinset 1 = {0, 2} ∪ S_leaves2 := by
-        ext v
-        rw [mem_counterGamma_neighborFinset, f1, mem_counterGamma_1_aux]
-        simp only [Finset.mem_union, Finset.mem_insert, Finset.mem_singleton, Finset.mem_filter,
-          Finset.mem_univ, true_and, S_leaves2, Fin.ext_iff, f0, f2]
-        tauto
-      have hdisj : Disjoint ({0, 2} : Finset (Fin 18)) S_leaves2 := by
-        rw [Finset.disjoint_left]; intro v h1 h2
-        simp only [Finset.mem_insert, Finset.mem_singleton, Finset.mem_filter, Finset.mem_univ,
-          true_and, S_leaves2, Fin.ext_iff, f0, f2] at h1 h2; omega
-      rw [hN, Finset.sum_union hdisj, Finset.sum_pair (by decide)]
-      have hl : ∀ v ∈ S_leaves2, edgeWeight counterGamma 1 v = Real.sqrt 65 := by
-        intro v hv
-        have hv' := (Finset.mem_filter.mp hv).2
-        simp only [edgeWeight, counterGamma_degree_eq]
-        rw [if_neg (by decide : (1 : Fin 18).val ≠ 0), if_pos f1,
-          if_neg (by omega : v.val ≠ 0), if_neg (by omega : v.val ≠ 1),
-          if_neg (by omega : v.val ≠ 2), if_neg (by omega : v.val ≠ 3)]
-        norm_num
-      rw [Finset.sum_congr rfl hl, Finset.sum_const, hS2_card, nsmul_eq_mul]
-      simp only [edgeWeight, counterGamma_degree_eq, f0, f1, f2]
-      norm_num
-    have hw2 : ∑ v ∈ counterGamma.neighborFinset 2, edgeWeight counterGamma 2 v =
-        2 * Real.sqrt 73 + Real.sqrt 18 := by
-      have hN : counterGamma.neighborFinset 2 = {0, 1, 3} := by
-        ext v
-        rw [mem_counterGamma_neighborFinset, f2, mem_counterGamma_2_aux]
-        simp only [Finset.mem_insert, Finset.mem_singleton, Fin.ext_iff, f0, f1, f3]
-      rw [hN, Finset.sum_insert (by decide), Finset.sum_pair (by decide)]
-      simp only [edgeWeight, counterGamma_degree_eq, f0, f1, f2, f3]
-      norm_num; ring
-    have hw3 : ∑ v ∈ counterGamma.neighborFinset 3, edgeWeight counterGamma 3 v =
-        Real.sqrt 18 + 2 * Real.sqrt 10 := by
-      have hN : counterGamma.neighborFinset 3 = {2, 4, 5} := by
-        ext v
-        rw [mem_counterGamma_neighborFinset, f3, mem_counterGamma_3_aux]
-        simp only [Finset.mem_insert, Finset.mem_singleton, Fin.ext_iff, f2, f4, f5]
-      rw [hN, Finset.sum_insert (by decide), Finset.sum_pair (by decide)]
-      simp only [edgeWeight, counterGamma_degree_eq, f2, f3, f4, f5]
-      norm_num; ring
-    have hw4 : ∑ v ∈ counterGamma.neighborFinset 4, edgeWeight counterGamma 4 v = Real.sqrt 10 := by
-      have hN : counterGamma.neighborFinset 4 = {3} := by
-        ext v
-        rw [mem_counterGamma_neighborFinset, f4, mem_counterGamma_4_aux]
-        simp only [Finset.mem_singleton, Fin.ext_iff, f3]
-      rw [hN, Finset.sum_singleton]
-      simp only [edgeWeight, counterGamma_degree_eq, f3, f4]; norm_num
-    have hw5 : ∑ v ∈ counterGamma.neighborFinset 5, edgeWeight counterGamma 5 v = Real.sqrt 10 := by
-      have hN : counterGamma.neighborFinset 5 = {3} := by
-        ext v
-        rw [mem_counterGamma_neighborFinset, f5, mem_counterGamma_5_aux]
-        simp only [Finset.mem_singleton, Fin.ext_iff, f3]
-      rw [hN, Finset.sum_singleton]
-      simp only [edgeWeight, counterGamma_degree_eq, f3, f5]; norm_num
-    have hcore : ∑ u ∈ ({0, 1, 2, 3, 4, 5} : Finset (Fin 18)),
-        ∑ v ∈ counterGamma.neighborFinset u, edgeWeight counterGamma u v =
-        (Real.sqrt 128 + Real.sqrt 73 + 6 * Real.sqrt 65) +
-        (Real.sqrt 128 + Real.sqrt 73 + 6 * Real.sqrt 65) +
-        (2 * Real.sqrt 73 + Real.sqrt 18) +
-        (Real.sqrt 18 + 2 * Real.sqrt 10) +
-        Real.sqrt 10 + Real.sqrt 10 := by
-      rw [Finset.sum_insert (by decide), Finset.sum_insert (by decide),
-        Finset.sum_insert (by decide), Finset.sum_insert (by decide), Finset.sum_pair (by decide)]
-      rw [hw0, hw1, hw2, hw3, hw4, hw5]
-      ring
-    have hl1 : ∑ u ∈ S_leaves1, ∑ v ∈ counterGamma.neighborFinset u, edgeWeight counterGamma u v =
-        6 * Real.sqrt 65 := by
-      have hrow : ∀ u ∈ S_leaves1,
-          ∑ v ∈ counterGamma.neighborFinset u, edgeWeight counterGamma u v = Real.sqrt 65 := by
-        intro u hu
-        have hu' := (Finset.mem_filter.mp hu).2
-        have hN : counterGamma.neighborFinset u = {0} := by
-          ext v
-          rw [mem_counterGamma_neighborFinset, mem_counterGamma_leaf1_aux u v hu']
-          simp only [Finset.mem_singleton, Fin.ext_iff, f0]
-        rw [hN, Finset.sum_singleton]
-        simp only [edgeWeight, counterGamma_degree_eq]
-        rw [if_neg (by omega : u.val ≠ 0), if_neg (by omega : u.val ≠ 1),
-          if_neg (by omega : u.val ≠ 2), if_neg (by omega : u.val ≠ 3), if_pos f0]
-        norm_num
-      rw [Finset.sum_congr rfl hrow, Finset.sum_const, hS1_card, nsmul_eq_mul]
-      norm_num
-    have hl2 : ∑ u ∈ S_leaves2, ∑ v ∈ counterGamma.neighborFinset u, edgeWeight counterGamma u v =
-        6 * Real.sqrt 65 := by
-      have hrow : ∀ u ∈ S_leaves2,
-          ∑ v ∈ counterGamma.neighborFinset u, edgeWeight counterGamma u v = Real.sqrt 65 := by
-        intro u hu
-        have hu' := (Finset.mem_filter.mp hu).2
-        have hN : counterGamma.neighborFinset u = {1} := by
-          ext v
-          rw [mem_counterGamma_neighborFinset, mem_counterGamma_leaf2_aux u v hu']
-          simp only [Finset.mem_singleton, Fin.ext_iff, f1]
-        rw [hN, Finset.sum_singleton]
-        simp only [edgeWeight, counterGamma_degree_eq]
-        rw [if_neg (by omega : u.val ≠ 0), if_neg (by omega : u.val ≠ 1),
-          if_neg (by omega : u.val ≠ 2), if_neg (by omega : u.val ≠ 3),
-          if_neg (by decide : (1 : Fin 18).val ≠ 0), if_pos f1]
-        norm_num
-      rw [Finset.sum_congr rfl hrow, Finset.sum_const, hS2_card, nsmul_eq_mul]
-      norm_num
-    rw [hcore, hl1, hl2]
-    ring
-  have hGA : somborIndex counterGammaAlpha =
-      12 * Real.sqrt 65 + 2 * Real.sqrt 68 + 2 * Real.sqrt 73 + Real.sqrt 13 + Real.sqrt 5 := by
-    rw [somborIndex_eq_half_sum, hpart18, Finset.sum_union hd_core, Finset.sum_union hd_l12]
-    have hw0 : ∑ v ∈ counterGammaAlpha.neighborFinset 0, edgeWeight counterGammaAlpha 0 v =
-        Real.sqrt 68 + Real.sqrt 73 + 6 * Real.sqrt 65 := by
-      have hN : counterGammaAlpha.neighborFinset 0 = {2, 4} ∪ S_leaves1 := by
-        ext v
-        rw [mem_counterGammaAlpha_neighborFinset, f0, mem_counterGammaAlpha_0_aux]
-        simp only [Finset.mem_union, Finset.mem_insert, Finset.mem_singleton, Finset.mem_filter,
-          Finset.mem_univ, true_and, S_leaves1, Fin.ext_iff, f2, f4]
-        tauto
-      have hdisj : Disjoint ({2, 4} : Finset (Fin 18)) S_leaves1 := by
-        rw [Finset.disjoint_left]; intro v h1 h2
-        simp only [Finset.mem_insert, Finset.mem_singleton, Finset.mem_filter, Finset.mem_univ,
-          true_and, S_leaves1, Fin.ext_iff, f2, f4] at h1 h2; omega
-      rw [hN, Finset.sum_union hdisj, Finset.sum_pair (by decide)]
-      have hl : ∀ v ∈ S_leaves1, edgeWeight counterGammaAlpha 0 v = Real.sqrt 65 := by
-        intro v hv
-        have hv' := (Finset.mem_filter.mp hv).2
-        simp only [edgeWeight, counterGammaAlpha_degree_eq]
-        rw [if_pos f0, if_neg (by omega : v.val ≠ 0), if_neg (by omega : v.val ≠ 1),
-          if_neg (by omega : v.val ≠ 2), if_neg (by omega : v.val ≠ 3),
-          if_neg (by omega : v.val ≠ 4)]
-        norm_num
-      rw [Finset.sum_congr rfl hl, Finset.sum_const, hS1_card, nsmul_eq_mul]
-      simp only [edgeWeight, counterGammaAlpha_degree_eq, f0, f2, f4]
-      norm_num; ring
-    have hw1 : ∑ v ∈ counterGammaAlpha.neighborFinset 1, edgeWeight counterGammaAlpha 1 v =
-        Real.sqrt 68 + Real.sqrt 73 + 6 * Real.sqrt 65 := by
-      have hN : counterGammaAlpha.neighborFinset 1 = {2, 4} ∪ S_leaves2 := by
-        ext v
-        rw [mem_counterGammaAlpha_neighborFinset, f1, mem_counterGammaAlpha_1_aux]
-        simp only [Finset.mem_union, Finset.mem_insert, Finset.mem_singleton, Finset.mem_filter,
-          Finset.mem_univ, true_and, S_leaves2, Fin.ext_iff, f2, f4]
-        tauto
-      have hdisj : Disjoint ({2, 4} : Finset (Fin 18)) S_leaves2 := by
-        rw [Finset.disjoint_left]; intro v h1 h2
-        simp only [Finset.mem_insert, Finset.mem_singleton, Finset.mem_filter, Finset.mem_univ,
-          true_and, S_leaves2, Fin.ext_iff, f2, f4] at h1 h2; omega
-      rw [hN, Finset.sum_union hdisj, Finset.sum_pair (by decide)]
-      have hl : ∀ v ∈ S_leaves2, edgeWeight counterGammaAlpha 1 v = Real.sqrt 65 := by
-        intro v hv
-        have hv' := (Finset.mem_filter.mp hv).2
-        simp only [edgeWeight, counterGammaAlpha_degree_eq]
-        rw [if_neg (by decide : (1 : Fin 18).val ≠ 0), if_pos f1,
-          if_neg (by omega : v.val ≠ 0), if_neg (by omega : v.val ≠ 1),
-          if_neg (by omega : v.val ≠ 2), if_neg (by omega : v.val ≠ 3),
-          if_neg (by omega : v.val ≠ 4)]
-        norm_num
-      rw [Finset.sum_congr rfl hl, Finset.sum_const, hS2_card, nsmul_eq_mul]
-      simp only [edgeWeight, counterGammaAlpha_degree_eq, f1, f2, f4]
-      norm_num; ring
-    have hw2 : ∑ v ∈ counterGammaAlpha.neighborFinset 2, edgeWeight counterGammaAlpha 2 v =
-        2 * Real.sqrt 73 + Real.sqrt 13 := by
-      have hN : counterGammaAlpha.neighborFinset 2 = {0, 1, 3} := by
-        ext v
-        rw [mem_counterGammaAlpha_neighborFinset, f2, mem_counterGammaAlpha_2_aux]
-        simp only [Finset.mem_insert, Finset.mem_singleton, Fin.ext_iff, f0, f1, f3]
-      rw [hN, Finset.sum_insert (by decide), Finset.sum_pair (by decide)]
-      simp only [edgeWeight, counterGammaAlpha_degree_eq, f0, f1, f2, f3]
-      norm_num; ring
-    have hw3 : ∑ v ∈ counterGammaAlpha.neighborFinset 3, edgeWeight counterGammaAlpha 3 v =
-        Real.sqrt 13 + Real.sqrt 5 := by
-      have hN : counterGammaAlpha.neighborFinset 3 = {2, 5} := by
-        ext v
-        rw [mem_counterGammaAlpha_neighborFinset, f3, mem_counterGammaAlpha_3_aux]
-        simp only [Finset.mem_insert, Finset.mem_singleton, Fin.ext_iff, f2, f5]
-      rw [hN, Finset.sum_pair (by decide)]
-      simp only [edgeWeight, counterGammaAlpha_degree_eq, f2, f3, f5]
-      norm_num
-    have hw4 : ∑ v ∈ counterGammaAlpha.neighborFinset 4, edgeWeight counterGammaAlpha 4 v =
-        2 * Real.sqrt 68 := by
-      have hN : counterGammaAlpha.neighborFinset 4 = {0, 1} := by
-        ext v
-        rw [mem_counterGammaAlpha_neighborFinset, f4, mem_counterGammaAlpha_4_aux]
-        simp only [Finset.mem_insert, Finset.mem_singleton, Fin.ext_iff, f0, f1]
-      rw [hN, Finset.sum_pair (by decide)]
-      simp only [edgeWeight, counterGammaAlpha_degree_eq, f0, f1, f4]
-      norm_num; ring
-    have hw5 : ∑ v ∈ counterGammaAlpha.neighborFinset 5, edgeWeight counterGammaAlpha 5 v =
-        Real.sqrt 5 := by
-      have hN : counterGammaAlpha.neighborFinset 5 = {3} := by
-        ext v
-        rw [mem_counterGammaAlpha_neighborFinset, f5, mem_counterGammaAlpha_5_aux]
-        simp only [Finset.mem_singleton, Fin.ext_iff, f3]
-      rw [hN, Finset.sum_singleton]
-      simp only [edgeWeight, counterGammaAlpha_degree_eq, f3, f5]; norm_num
-    have hcore : ∑ u ∈ ({0, 1, 2, 3, 4, 5} : Finset (Fin 18)),
-        ∑ v ∈ counterGammaAlpha.neighborFinset u, edgeWeight counterGammaAlpha u v =
-        (Real.sqrt 68 + Real.sqrt 73 + 6 * Real.sqrt 65) +
-        (Real.sqrt 68 + Real.sqrt 73 + 6 * Real.sqrt 65) +
-        (2 * Real.sqrt 73 + Real.sqrt 13) +
-        (Real.sqrt 13 + Real.sqrt 5) +
-        (2 * Real.sqrt 68) + Real.sqrt 5 := by
-      rw [Finset.sum_insert (by decide), Finset.sum_insert (by decide),
-        Finset.sum_insert (by decide), Finset.sum_insert (by decide), Finset.sum_pair (by decide)]
-      rw [hw0, hw1, hw2, hw3, hw4, hw5]
-      ring
-    have hl1 : ∑ u ∈ S_leaves1, ∑ v ∈ counterGammaAlpha.neighborFinset u, edgeWeight counterGammaAlpha u v =
-        6 * Real.sqrt 65 := by
-      have hrow : ∀ u ∈ S_leaves1,
-          ∑ v ∈ counterGammaAlpha.neighborFinset u, edgeWeight counterGammaAlpha u v = Real.sqrt 65 := by
-        intro u hu
-        have hu' := (Finset.mem_filter.mp hu).2
-        have hN : counterGammaAlpha.neighborFinset u = {0} := by
-          ext v
-          rw [mem_counterGammaAlpha_neighborFinset, mem_counterGammaAlpha_leaf1_aux u v hu']
-          simp only [Finset.mem_singleton, Fin.ext_iff, f0]
-        rw [hN, Finset.sum_singleton]
-        simp only [edgeWeight, counterGammaAlpha_degree_eq]
-        rw [if_neg (by omega : u.val ≠ 0), if_neg (by omega : u.val ≠ 1),
-          if_neg (by omega : u.val ≠ 2), if_neg (by omega : u.val ≠ 3),
-          if_neg (by omega : u.val ≠ 4), if_pos f0]
-        norm_num
-      rw [Finset.sum_congr rfl hrow, Finset.sum_const, hS1_card, nsmul_eq_mul]
-      norm_num
-    have hl2 : ∑ u ∈ S_leaves2, ∑ v ∈ counterGammaAlpha.neighborFinset u, edgeWeight counterGammaAlpha u v =
-        6 * Real.sqrt 65 := by
-      have hrow : ∀ u ∈ S_leaves2,
-          ∑ v ∈ counterGammaAlpha.neighborFinset u, edgeWeight counterGammaAlpha u v = Real.sqrt 65 := by
-        intro u hu
-        have hu' := (Finset.mem_filter.mp hu).2
-        have hN : counterGammaAlpha.neighborFinset u = {1} := by
-          ext v
-          rw [mem_counterGammaAlpha_neighborFinset, mem_counterGammaAlpha_leaf2_aux u v hu']
-          simp only [Finset.mem_singleton, Fin.ext_iff, f1]
-        rw [hN, Finset.sum_singleton]
-        simp only [edgeWeight, counterGammaAlpha_degree_eq]
-        rw [if_neg (by omega : u.val ≠ 0), if_neg (by omega : u.val ≠ 1),
-          if_neg (by omega : u.val ≠ 2), if_neg (by omega : u.val ≠ 3),
-          if_neg (by omega : u.val ≠ 4), if_neg (by decide : (1 : Fin 18).val ≠ 0), if_pos f1]
-        norm_num
-      rw [Finset.sum_congr rfl hrow, Finset.sum_const, hS2_card, nsmul_eq_mul]
-      norm_num
-    rw [hcore, hl1, hl2]
-    ring
+  have hs128 : Real.sqrt 128 < 11.32 := by rw [Real.sqrt_lt' (by norm_num)]; norm_num
+  have hs18 : Real.sqrt 18 < 4.25 := by rw [Real.sqrt_lt' (by norm_num)]; norm_num
+  have hs10 : Real.sqrt 10 < 3.17 := by rw [Real.sqrt_lt' (by norm_num)]; norm_num
+  have hs68 : 8.24 < Real.sqrt 68 := by rw [Real.lt_sqrt (by norm_num)]; norm_num
+  have hs13 : 3.60 < Real.sqrt 13 := by rw [Real.lt_sqrt (by norm_num)]; norm_num
+  have hs5 : 2.23 < Real.sqrt 5 := by rw [Real.lt_sqrt (by norm_num)]; norm_num
+  rw [somborIndex_counterGamma, somborIndex_counterGammaAlpha]
   linarith
 
 end HayatRehmanCounterexample
