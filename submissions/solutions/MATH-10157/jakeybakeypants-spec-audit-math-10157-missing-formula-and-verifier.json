@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10157",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "summary": "Spec audit of MATH-10157 (Dirac-Motzkin conjecture): the catalog entry omits the formal mathematical bound, non-collinearity hypothesis, and quantifier on n (including the known n=7, 13 counterexamples and Green-Tao 2013 asymptotic resolution), specifies a pending/mismatched exact_numeric_verifier for a universal plane geometry theorem, and misclassifies discrete geometry under Numerical Analysis & Scientific Computing.",
+  "date": "2026-04-17",
+  "spec_issue": {
+    "loophole": "MATH-10157 has four concrete specification defects verified via exact rational geometric checks. (1) Missing mathematical formulation and hypotheses: the statement only names 'The Dirac-Motzkin conjecture on the minimum number of ordinary lines for n points in the Euclidean plane' without stating a bound, defining 'ordinary line' (incident to exactly 2 points), or requiring the n points not to be all collinear (without non-collinearity, n collinear points yield 0 ordinary lines for all n >= 3). (2) Ambiguous bound and resolved status: the specification does not distinguish between the strong bound (>= n/2, which fails for n=7 via the Kelly-Moser configuration with 3 ordinary lines < 3.5 and n=13 via McKee with 6 < 6.5) and the weak/asymptotic bound (>= floor(n/2) or >= n/2 for sufficiently large n, which Green and Tao proved in 2013 for all sufficiently large n), nor does it specify whether the open target is computing the exact threshold n_0 or verifying small n cases. (3) Unimplemented and mismatched verifier: verifier_repo is 'verifiers/pending/math-10157' with adapter 'exact_numeric_verifier', which cannot verify a universal statement over all finite configurations in R^2 without a formal theorem prover (Lean 4 / Coq). (4) Misclassification: the problem is filed under 'Numerical Analysis & Scientific Computing' despite being a discrete geometry / combinatorics theorem.",
+    "proposed_fix": "Rewrite the statement with an exact formal definition of ordinary lines, the non-collinearity hypothesis, and a precise target (either formalizing Green-Tao's bound for sufficiently large n or determining the exact minimum m(n) for all small/remaining n not covered by Green-Tao's threshold, explicitly noting n=7 and n=13 exceptions to n/2). Replace 'exact_numeric_verifier' with a formal proof checker (Lean 4 / Coq) or a concrete counterexample/certificate verifier for a specific open n, and reclassify the subfield to Discrete Geometry / Combinatorics."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/Sylvester%E2%80%93Gallai_theorem#The_number_of_ordinary_lines",
+    "https://arxiv.org/abs/1208.4714"
+  ]
+}
