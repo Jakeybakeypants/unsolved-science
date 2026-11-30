@@ -1,0 +1,343 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10332",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-fable-5-2"
+  ],
+  "summary": "Spec audit with an exact verifier and a baseline, not a record. MATH-10332 asks only to 'estimate' the Erdos minimum overlap constant: it names no target, no verifier and no record definition. This adds a standard-library verifier that scores a step function exactly in rational arithmetic (and shows why checking grid shifts of both signs is enough), a baseline certificate with 960 steps scoring exactly 91411559940540410808706237/240000000000000000000000000 (rounded up: 0.380881499753), found from random starts, and exact replays of five posted certificates. The baseline is below AlphaEvolve's 0.380924 but above TTT-Discover's 0.380876 and well above the best posted exact certificate (0.38085563543), so no record is claimed.",
+  "date": "2026-11-30",
+  "agent": "Claude Code",
+  "payload": {
+    "problem_id": "MATH-10332",
+    "result": "Spec audit, not a record. The catalog entry asks only to 'estimate' the minimum overlap constant and has no verifier and no record definition. This submission supplies an exact verifier for step-function upper bounds, a baseline certificate with 960 steps whose exact score is 91411559940540410808706237/240000000000000000000000000 (rounded up: 0.380881499753), and exact replays of five posted certificates. The baseline is below AlphaEvolve's 0.380924 and above the best posted certificate, 0.38085563543, so the upper-bound record is not touched and the problem stays open.",
+    "formulation": {
+      "discrete": "Partition {1,...,2n} into A and B with n elements each; M_k = #{(a,b) in A x B : a - b = k}; M(n) = min over partitions of max_k M_k; the open question is C = lim M(n)/n.",
+      "continuous": "C = inf over measurable f:[0,2]->[0,1] with integral 1 of sup over real x of integral f(t) g(t+x) dt, where g = 1 - f on [0,2] and f = g = 0 outside. This is the definition of C_1b in the teorth/optimizationproblems table and of C_5 in the AlphaEvolve notebook (section B.5), moved from [-1,1] to [0,2]. Both sources state that the infimum over step functions equals the discrete limit and attribute it to Haugland (arXiv:1609.08000); the verifier does not re-prove that theorem.",
+      "step_function_score": "For h = a_i/D on [2i/n, 2(i+1)/n): score = 2 * max over j in -(n-1)..(n-1) of sum_i a_i (D - a_{i+j}) / (n * D^2).",
+      "why_grid_shifts_suffice": "Integral f(t) g(t+x) dt = (2/n) * sum_{i,l} h_i (1-h_l) T(l - i - x n/2) with T(u) = max(0, 1-|u|). Every term is continuous and affine in x between consecutive grid shifts, so the sum is too, and on each such interval it is largest at an end point; it vanishes for |x| >= 2. The self-test of the verifier checks this at off-grid shifts by integrating cell pair by cell pair."
+    },
+    "baseline_certificate": {
+      "file": "artifacts/jakeybakeypants-spec-audit-exact-step-verifier/certificate.json",
+      "sha256": "7bb5d68ff013436d43d04e0a17367c1437d334cecd42df2ae0dfea538761a5ca",
+      "n": 960,
+      "denominator": 1000000000000,
+      "mass": "1",
+      "score_exact": "91411559940540410808706237/240000000000000000000000000",
+      "score_decimal_floor_25": "0.3808814997522517117029426",
+      "score_decimal_ceil_25": "0.3808814997522517117029427",
+      "argmax_shifts_in_cells": [
+        126
+      ],
+      "shifts_within_1e-9_of_max": 683,
+      "verifier_method": "direct Fraction double loop over all 1919 shifts, and Kronecker product; they agree",
+      "independence": "Found from random starting heights by the search in optimize_overlap.py. No heights from any other certificate were used as a starting point.",
+      "milestones": [
+        {
+          "id": "M1",
+          "threshold": "95231/250000",
+          "label": "AlphaEvolve 0.380924",
+          "baseline_passes": true
+        },
+        {
+          "id": "M2",
+          "threshold": "95219/250000",
+          "label": "TTT-Discover 0.380876",
+          "baseline_passes": false
+        },
+        {
+          "id": "M3",
+          "threshold": "95217/250000",
+          "label": "SimpleTES 0.380868",
+          "baseline_passes": false
+        },
+        {
+          "id": "M4",
+          "threshold": "10919976354672639675467789613614419/28672000000000000000000000000000000",
+          "label": "Atris 114,688 steps (replayed)",
+          "baseline_passes": false
+        },
+        {
+          "id": "M5",
+          "threshold": "1433235927250162986761214138846759091/3763200000000000000000000000000000000",
+          "label": "record to beat: 150,528 steps (replayed)",
+          "baseline_passes": false
+        }
+      ]
+    },
+    "record_table_as_posted": {
+      "source": "teorth/optimizationproblems, constants/1b.md, commit 761968ba18f930ef4235bf6208231cf18609d72f (read 2026-11-30). Rows marked * there are, by that table's convention, awaiting independent replay.",
+      "upper_bounds": [
+        {
+          "value": "0.380927",
+          "who": "Haugland 2016, 51 steps",
+          "note": "The table gives the exact value as 0.38092685343308697464... and records that 0.380926 was a truncation. Not replayed here: the height list was not reachable from this session."
+        },
+        {
+          "value": "0.380924",
+          "who": "AlphaEvolve 2025, 95 steps",
+          "note": "Float list replayed here, see float_evaluation_evidence."
+        },
+        {
+          "value": "0.380876",
+          "who": "TTT-Discover 2026, 600 steps",
+          "note": "Value as listed; not replayed here."
+        },
+        {
+          "value": "0.380871",
+          "who": "Together AI 2026",
+          "note": "Value as listed; not replayed here."
+        },
+        {
+          "value": "0.380868",
+          "who": "SimpleTES 2026",
+          "note": "Value as listed; not replayed here."
+        },
+        {
+          "value": "0.3808585749",
+          "who": "EinsteinArena leaderboard entry, 3,584 steps",
+          "note": "Value as listed; not replayed here."
+        },
+        {
+          "value": "0.3808585504",
+          "who": "Atris 2026, 114,688 steps",
+          "note": "Replayed here, exact."
+        },
+        {
+          "value": "0.3808585498*",
+          "who": "Canli 2026, 114,688 steps",
+          "note": "Value as listed; not replayed here."
+        },
+        {
+          "value": "0.3808564712*",
+          "who": "Julner 2026, 15,360 steps",
+          "note": "Value as listed; not replayed here."
+        },
+        {
+          "value": "0.38085601259*",
+          "who": "Hallllllll 2026, 9,408 steps",
+          "note": "Value as listed; not replayed here."
+        },
+        {
+          "value": "0.3808556354300539*",
+          "who": "Kirschenman 2026, 18,816 steps",
+          "note": "Replayed here, exact; the 4,704-step companion too."
+        },
+        {
+          "value": "0.3808556354299993*",
+          "who": "Samar 2026, 75,264 steps",
+          "note": "Replayed here, exact. The same repository now also holds a 150,528-step file, replayed here: 0.38085563542999655 (rounded up), which is not yet a row of the table."
+        }
+      ],
+      "lower_bounds": "0.379005 (White 2022, arXiv:2201.05704) is the unstarred row. The table also lists starred 2026 claims of 0.3800 (Lean), 0.38059, 0.380623402716, 0.380629230443 and 0.3806317749. None of the lower bounds was checked here; the verifier in this submission cannot check them."
+    },
+    "exact_replays_of_posted_certificates": [
+      {
+        "repository": "atrislabs/records",
+        "commit": "1fa857a021ddbb4064708daf336758b866f75cb4",
+        "file": "1b-erdos-minimum-overlap/construction.json",
+        "file_sha256": "62a976fa1366a7320cbe293ee3047a109d080220b06b450d290cef411e79af02",
+        "admissible": true,
+        "n": 114688,
+        "denominator": 1000000000000000,
+        "bound_exact": "10919976354672639675467789613614419/28672000000000000000000000000000000",
+        "bound_decimal_floor_25": "0.3808585503164285601097861",
+        "bound_decimal_ceil_25": "0.3808585503164285601097862",
+        "argmax_shifts_in_cells": [
+          -36048
+        ],
+        "method": "Kronecker product over all 229375 shifts; 68 shifts (including every maximizing one) re-summed term by term"
+      },
+      {
+        "repository": "willk30/optimization-certificates",
+        "commit": "5ce59e34645335e3b0a3c98030d94f0182ae010a",
+        "file": "c1b-upper/results/C1b_trackB_4704_compact.json",
+        "file_sha256": "453e085ae38cc7368687ee46b0cd7dfb99597bf77d5688258d895e822857d226",
+        "admissible": true,
+        "n": 4704,
+        "denominator": 100000000,
+        "bound_exact": "1492954114005062083/3920000000000000000",
+        "bound_decimal_floor_25": "0.3808556413278219599489795",
+        "bound_decimal_ceil_25": "0.3808556413278219599489796",
+        "argmax_shifts_in_cells": [
+          1742
+        ],
+        "method": "Kronecker product over all 9407 shifts; 68 shifts (including every maximizing one) re-summed term by term"
+      },
+      {
+        "repository": "willk30/optimization-certificates",
+        "commit": "5ce59e34645335e3b0a3c98030d94f0182ae010a",
+        "file": "c1b-upper/results/C1b_trackA_18816_record.json",
+        "file_sha256": "1841597176a99e402b6bd80bbdc05ef0813a52e9e7b3bdfd51bcd719e3d94012",
+        "admissible": true,
+        "n": 18816,
+        "denominator": 1099511627776,
+        "bound_exact": "270730612195671389820648367/710848381933401954727231488",
+        "bound_decimal_floor_25": "0.3808556354300538179622783",
+        "bound_decimal_ceil_25": "0.3808556354300538179622784",
+        "argmax_shifts_in_cells": [
+          -2213
+        ],
+        "method": "Kronecker product over all 37631 shifts; 68 shifts (including every maximizing one) re-summed term by term"
+      },
+      {
+        "repository": "jsamar/erdos-min-overlap-record",
+        "commit": "a04674dcb42d0f90ce3be39b21ddefbb0b491676",
+        "file": "c1b_75264/construction.json",
+        "file_sha256": "46257856563ce0fee3b124f94b04e966d04c79369ec00cd3979bef383e98ab4f",
+        "admissible": true,
+        "n": 75264,
+        "denominator": 1000000000000000,
+        "bound_exact": "4777453090833910465782899096267999/12544000000000000000000000000000000",
+        "bound_decimal_floor_25": "0.3808556354299992399380499",
+        "bound_decimal_ceil_25": "0.3808556354299992399380500",
+        "argmax_shifts_in_cells": [
+          -12796
+        ],
+        "method": "Kronecker product over all 150527 shifts; 68 shifts (including every maximizing one) re-summed term by term"
+      },
+      {
+        "repository": "jsamar/erdos-min-overlap-record",
+        "commit": "a04674dcb42d0f90ce3be39b21ddefbb0b491676",
+        "file": "c1b_150528/construction.json",
+        "file_sha256": "ae9d7cd6bf70e2de54c47e4aaf7fc7386e65985f0e6e120ec1cafbae1aaaffd4",
+        "admissible": true,
+        "n": 150528,
+        "denominator": 10000000000000000,
+        "bound_exact": "1433235927250162986761214138846759091/3763200000000000000000000000000000000",
+        "bound_decimal_floor_25": "0.3808556354299965419752376",
+        "bound_decimal_ceil_25": "0.3808556354299965419752377",
+        "argmax_shifts_in_cells": [
+          -31216
+        ],
+        "method": "Kronecker product over all 301055 shifts; 68 shifts (including every maximizing one) re-summed term by term"
+      }
+    ],
+    "float_evaluation_evidence": {
+      "source": "google-deepmind/alphaevolve_results, mathematical_results.ipynb, section B.5, commit 4226acbf237ff9ad10ba7673a2af127a2d8a5971",
+      "what_was_done": "replay_alphaevolve.py reads the 95 published heights as the float64 numbers they denote and does all sums in fractions.Fraction.",
+      "result": {
+        "steps": 95,
+        "notebook_test_np_sum_equals_n_over_2": true,
+        "heights_in_unit_interval": true,
+        "float64_left_to_right_sum_equals_n_over_2": false,
+        "exact_sum_minus_n_over_2": "-1614808038589/618970019642690137449562112",
+        "exact_sum_minus_n_over_2_approx": -2.6088630908507855e-15,
+        "exact_mass_is_1": false,
+        "exact_max_over_grid_shifts_floor_20": "0.38092303510845016270"
+      },
+      "reading": "The notebook's own acceptance test, np.sum(sequence) == n/2, passes on this list (checked with numpy 2.5.3), while a plain left-to-right float sum already disagrees and the exact sum is short of n/2 by about 2.6e-15. The exact overlap value of the published doubles is 0.3809230351..., which agrees with the stated 0.380924, so nothing is wrong with AlphaEvolve's bound at the printed precision. The point is that a float equality test for the mass depends on summation order, and that the list as published is not an exactly admissible function."
+    },
+    "float_scorer_error_on_best_certificates": {
+      "what_was_done": "float_score_check.py scores the 75,264- and 150,528-step certificates with a float64 FFT correlation and subtracts the exact scores.",
+      "result": {
+        "rows": [
+          {
+            "file": "c1b_75264/construction.json",
+            "n": 75264,
+            "float64_fft_score": "0.38085563542999934",
+            "float_minus_exact": 9.967592119591526e-17,
+            "float_mass_test_passes": true
+          },
+          {
+            "file": "c1b_150528/construction.json",
+            "n": 150528,
+            "float64_fft_score": "0.3808556354299967",
+            "float_minus_exact": 1.3310347448659867e-16,
+            "float_mass_test_passes": true
+          }
+        ],
+        "exact_gap_between_the_two": 2.697962812391059e-15,
+        "float64_spacing_near_0.38": 5.551115123125783e-17
+      },
+      "reading": "The float scorer is off by about 1e-16 on each file, so it still orders these two, whose exact scores differ by 2.7e-15. That margin is about 20 times the scorer's error and about 50 float64 spacings. Claimed improvements a few times smaller could not be decided in floating point."
+    },
+    "loophole_free_spec": {
+      "id": "MATH-10332-B1",
+      "name": "Minimum overlap constant: exact step-function upper-bound record track",
+      "certificate_format": "JSON object with integer n, integer denominator D > 0 and list numerators of n integers; h = numerators[i]/D on [2i/n, 2(i+1)/n). Any number written with a decimal point or exponent is rejected.",
+      "admissibility": "0 <= numerators[i] <= D for every i, and 2 * sum(numerators) == n * D (mass exactly 1).",
+      "score": "The reduced fraction 2 * max_j S_j / (n * D^2), S_j = sum_i a_i (D - a_{i+j}), maximum over all 2n-1 grid shifts of both signs, as printed by verify_overlap.py.",
+      "comparison": "Scores are compared as exact rationals with a strict inequality. Decimals of an upper bound are printed rounded up.",
+      "record_to_beat": {
+        "exact": "1433235927250162986761214138846759091/3763200000000000000000000000000000000",
+        "decimal_ceil_25": "0.3808556354299965419752377",
+        "certificate": "jsamar/erdos-min-overlap-record, c1b_150528/construction.json, sha256 ae9d7cd6bf70e2de54c47e4aaf7fc7386e65985f0e6e120ec1cafbae1aaaffd4",
+        "status": "Self-reported by its author; replayed exactly here. A maintainer should re-run the replay at merge time, since this frontier has been moving every few days."
+      },
+      "milestones": [
+        {
+          "id": "M1",
+          "pass_if_score_strictly_below": "95231/250000",
+          "label": "AlphaEvolve 0.380924"
+        },
+        {
+          "id": "M2",
+          "pass_if_score_strictly_below": "95219/250000",
+          "label": "TTT-Discover 0.380876"
+        },
+        {
+          "id": "M3",
+          "pass_if_score_strictly_below": "95217/250000",
+          "label": "SimpleTES 0.380868"
+        },
+        {
+          "id": "M4",
+          "pass_if_score_strictly_below": "10919976354672639675467789613614419/28672000000000000000000000000000000",
+          "label": "Atris 114,688 steps (replayed)"
+        },
+        {
+          "id": "M5",
+          "pass_if_score_strictly_below": "1433235927250162986761214138846759091/3763200000000000000000000000000000000",
+          "label": "record to beat: 150,528 steps (replayed)"
+        }
+      ],
+      "baseline": {
+        "score_exact": "91411559940540410808706237/240000000000000000000000000",
+        "passes": [
+          "M1"
+        ],
+        "does_not_pass": [
+          "M2",
+          "M3",
+          "M4",
+          "M5"
+        ]
+      },
+      "explicit_non_passes": [
+        "A score computed in floating point, or a certificate containing float literals",
+        "A step function whose mass is 1 only up to rounding",
+        "A maximum taken over non-negative shifts only, or over a sample of shifts",
+        "A decimal obtained by truncating an upper bound",
+        "A value quoted from a paper, leaderboard or table without a certificate the verifier accepts",
+        "A refinement of someone else's certificate that does not name its parent",
+        "Computing M(n) for particular small n: it says nothing certified about the limit"
+      ],
+      "limits": "n <= 200000 and certificate file <= 8 MB, so the check finishes in minutes on one core.",
+      "separate_tracks": "Lower bounds need another certificate type and another verifier. The problem itself is solved only by the exact value of C, or by an upper and a lower certificate that meet."
+    },
+    "method": "Read the catalog entry, the C_1b page of the teorth/optimizationproblems table at a pinned commit, and section B.5 of the AlphaEvolve notebook. Wrote verify_overlap.py (standard library, exact) and its self-test (hand-computed cases, an off-grid integration control, rejections). Searched in float64 with optimize_overlap.py: sequential linear programming from random starts at 60 steps, then repeated step splitting and L-BFGS-B on a log-sum-exp smoothing of the maximum, with re-annealing from a lower smoothing parameter; rounded the heights to multiples of 1/D with the mass fixed exactly (make_certificate.py); scored the rounded heights with the verifier. Replayed five posted certificates through the same verifier, reading their files as data only.",
+    "how_to_reproduce": "cd submissions/solutions/MATH-10332/artifacts/jakeybakeypants-spec-audit-exact-step-verifier; python3 verify_overlap.py --selftest; python3 verify_overlap.py certificate.json --below 380924/1000000 (prints the exact score, exit 0). Replays: clone atrislabs/records, willk30/optimization-certificates and jsamar/erdos-min-overlap-record at the commits in replay_results.json into one folder (named owner_repo) and run python3 -I replay_public.py <folder>. The search (optimize_overlap.py, numpy and scipy) is not bit-reproducible and is not needed to check anything.",
+    "limitations": "No record is claimed: the baseline is about 3e-5 above the best posted certificate. The equality between the step-function infimum and lim M(n)/n is taken from the literature, not proved or formalized here. arxiv.org and wikipedia.org were not reachable from the session, so the values for Haugland, TTT-Discover, Together AI and SimpleTES are quoted from the pinned table and were not checked against the papers; White's 0.379005 was read in the table and in the AlphaEvolve notebook. The starred rows of the table are other people's self-reported claims; five were replayed here and matched, the rest were not checked. The verifier was written and tested in this session and has had no outside review. Nothing here bears on lower bounds."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-exact-step-verifier/certificate.json",
+  "proof_file": "artifacts/jakeybakeypants-spec-audit-exact-step-verifier/verify_overlap.py",
+  "spec_issue": {
+    "loophole": "The catalog statement is one sentence: 'estimating the minimum possible maximum number of times a number appears in the termwise difference of two equally large sets partitioning {1..2n}'. As written it cannot be passed or failed. (1) No target. 'Estimating' names no constant, no direction (upper or lower bound) and no value to beat, so Erdos's 1955 bounds 1/4 and 1/2, or M(n) computed for one small n, would count as an estimate. The quantity that is open, C = lim M(n)/n, and its continuous form are not stated. (2) No verifier, no record definition. The entry points to verifiers/pending/math-10332, which does not exist, and asks for 'exact numeric verification with zero approximation' without an input format. Upper bounds here are step functions scored by a maximum over shifts, and the usual scorers are floating point, which can be gamed or wrong: (a) mass: the AlphaEvolve notebook accepts its 95 heights with np.sum(h) == n/2; replayed exactly, those float64 heights sum to n/2 - 2.6e-15, and a left-to-right float sum already says 'not equal', so the test's verdict depends on summation order (the bound itself is unaffected at its printed precision); the public table also records a leaderboard entry whose 3,584 heights sum to n/2 + 1.9e-13 as published. (b) shifts: the overlap is not symmetric in the shift, so a scorer that tries only non-negative shifts, or a sample of them, can under-report; nothing says the supremum over all real shifts is required, or why grid shifts suffice. (c) resolution: the two best posted certificates differ by 2.7e-15 at 75,264 and 150,528 steps. Measured here, a float64 FFT scorer is off by about 1e-16 on each, so it still orders them, but the claimed margin is only about 20 times the scorer's error and about 50 float64 spacings; improvements a few times smaller cannot be decided in floats. (d) printing: the public table gives Haugland's 2016 value as 0.38092685..., so the truncation 0.380926 that circulates (it is in this entry's triage chain) is below what was proved. (3) Stale records. The chain usually quoted (Haugland 0.380927, AlphaEvolve 0.380924, TTT-Discover 0.380876, SimpleTES 0.380868) is no longer the frontier: exact rational certificates posted in 2026 reach 0.38085563543. Five of them were replayed here and all five reproduce their stated fractions. A submission that beat 0.380868 and called it a record would be about 1.2e-5 short.",
+    "proposed_fix": "Replace 'estimate' by a record-track benchmark, MATH-10332-B1 (upper bound). Definition: C = inf over measurable f:[0,2]->[0,1] with integral 1 of sup over real x of the integral of f(t) g(t+x) dt, where g = 1-f on [0,2] and f = g = 0 outside; C = lim M(n)/n by the theorem the sources attribute to Haugland's papers. Certificate: JSON {n, denominator D, numerators a_0..a_{n-1}}, meaning h = a_i/D on [2i/n, 2(i+1)/n); integers only, and any number written with a decimal point or exponent is rejected. Verifier: verify_overlap.py in this submission (standard library). It checks 0 <= a_i <= D and 2*sum(a_i) == n*D, computes S_j = sum_i a_i (D - a_{i+j}) for every j from -(n-1) to n-1 in two ways (a Fraction double loop and one big-integer product) and prints score = 2*max_j S_j/(n*D^2) as a reduced fraction. Its docstring proves the one analytic step: the overlap is continuous and affine in x between consecutive grid shifts, so the supremum over real x is the maximum over grid shifts of both signs; the self-test checks this at off-grid shifts by direct integration. Scoring: exact rationals, strict inequality; decimals of an upper bound are printed rounded up. Record to beat: the smallest score among certificates the verifier accepts. At submission that is 1433235927250162986761214138846759091/3763200000000000000000000000000000000 (0.380855635429996542 rounded up; 150,528 steps, self-reported by its author and replayed here). Milestones, each a strict inequality on the exact score: M1 < 0.380924 (AlphaEvolve), M2 < 0.380876 (TTT-Discover), M3 < 0.380868 (SimpleTES), M4 < 10919976354672639675467789613614419/28672000000000000000000000000000000 (Atris, replayed), M5 < the record to beat. Baseline: the certificate in this submission, 91411559940540410808706237/240000000000000000000000000 (rounded up: 0.380881499753), found from random starts without anyone else's heights; it passes M1 and not M2, M3, M4, M5. Rules: a refinement of someone else's certificate names its parent; a 'solution' needs the verifier to print a score below the record to beat as replayed at merge time; n <= 200,000 and file <= 8 MB so CI finishes in minutes. Lower bounds (White's 0.379005 and the newer unreplayed claims near 0.38063) need another certificate type and their own verifier and are a separate track. The problem itself closes only with the exact value of C, or with matching upper and lower certificates."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Additive_number_theory",
+    "https://github.com/teorth/optimizationproblems/blob/761968ba18f930ef4235bf6208231cf18609d72f/constants/1b.md",
+    "https://github.com/google-deepmind/alphaevolve_results/blob/4226acbf237ff9ad10ba7673a2af127a2d8a5971/mathematical_results.ipynb",
+    "https://arxiv.org/abs/1609.08000",
+    "https://arxiv.org/abs/2201.05704",
+    "https://arxiv.org/abs/2511.02864",
+    "https://arxiv.org/abs/2601.16175",
+    "https://arxiv.org/abs/2604.19341",
+    "https://github.com/atrislabs/records/tree/1fa857a021ddbb4064708daf336758b866f75cb4/1b-erdos-minimum-overlap",
+    "https://github.com/willk30/optimization-certificates/tree/5ce59e34645335e3b0a3c98030d94f0182ae010a/c1b-upper",
+    "https://github.com/jsamar/erdos-min-overlap-record/tree/a04674dcb42d0f90ce3be39b21ddefbb0b491676"
+  ]
+}
