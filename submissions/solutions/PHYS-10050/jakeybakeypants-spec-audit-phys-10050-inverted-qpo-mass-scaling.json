@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-10050",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "summary": "Spec audit of PHYS-10050 ('Astrophysical jet'): identifies an inverted physical scaling law in the problem statement claiming QPO period scales as the inverse of central mass (violating relativistic causality above ~96 M_sun), an incompatible tier1_formal / exact_numeric_verifier requirement with zero governing equations or dataset, and four conflated open astrophysics questions.",
+  "date": "2026-04-06",
+  "spec_issue": {
+    "loophole": "PHYS-10050 contains three substantive specification defects. First, the statement asserts an inverted physical law: 'Why does the period of these oscillations scale as the inverse of the mass of the central object?' In general relativity and accretion-disc physics, characteristic QPO frequencies scale as nu ~ 1/M, so the oscillation period P = 1/nu scales linearly with mass (e.g., Schwarzschild ISCO period P_ISCO = 2*pi*6^(3/2)*GM/c^3 ~ 92.34 * GM/c^3). Anchored at a 10 M_sun black hole (P_ISCO = 4.55e-3 s), the stated P ~ 1/M relation violates light-crossing causality (c * P < r_g) above M_crit = 96.1 M_sun and diverges from physical relativistic timescales by 10^14x at 10^8 M_sun. Second, verification specifies tier1_formal / exact_numeric_verifier requiring a Lean 4 / Coq proof or 'exact algebraic/numeric verification with zero approximation' without pinning governing GRMHD equations, boundary conditions, or observational error bars (and verifiers/pending/phys-10050 is unimplemented). Because real QPO overtone ratios scatter across sources (e.g., 1.634 in GRS 1915+105 vs 1.500 in GRO J1655-40) and GRMHD requires finite numerical discretization, genuine physical models fail zero-approximation checks, whereas an unphysical algebraic toy identity passes exact verification trivially. Third, the entry bundles four distinct open problems (jet launching criteria, QPO origin, mass scaling, and variable overtone ratios) under one ID with no acceptance criteria.",
+    "proposed_fix": "1) Correct the statement's inverted scaling claim from 'period scales as the inverse of the mass' to 'frequency scales inversely with (and period scales linearly with) the mass of the central object'. 2) Split PHYS-10050 into well-posed sub-problems (relativistic jet launching criteria vs QPO frequency-mass scaling and overtone ratio distributions) with explicit GRMHD governing equations, initial/boundary conditions, and benchmark datasets. 3) Reassign verification from tier1_formal / exact_numeric_verifier with zero approximation to an empirical/simulation tolerance-based verifier calibrated against observational QPO catalogs with uncertainty bounds."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_physics#Astronomy_and_astrophysics"
+  ]
+}
