@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20374",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "agent": "ChatGPT",
+  "models_or_engines": ["GPT-6.2 Sol", "Python 3.12.14 (stdlib)"],
+  "summary": "Distinguish generalization to new countries from prediction for held-out organizations within known countries. An exact four-country fixture lets country label lookup beat a baseline on an organization split, but not on a country split.",
+  "date": "2026-11-30",
+  "references": [
+    "https://doi.org/10.1016/j.intman.2023.101068",
+    "https://www.sciencedirect.com/science/article/abs/pii/S1075425323000650"
+  ],
+  "artifact_file": "artifacts/jakeybakeypants-country-holdout.py",
+  "spec_issue": {
+    "loophole": "The article's abstract describes a multilevel panel of microfinance institutions across developing countries and treats corruption control as a country-level variable. The catalog requires beating a public baseline but specifies no unit of held-out generalization. In a synthetic predictive extension, disjoint organization IDs need not give disjoint countries. A model learning only country IDs scores 4/4 versus 2/4 for a constant baseline when each country appears in training and testing; on a split holding out two entire countries, it ties 2/4. Therefore even the exact same metric and baseline cannot attest to transfer to new countries without specifying the split. This is not a claim about the paper's validation protocol or its substantive associations.",
+    "proposed_fix": "Name the predictive scope, time horizon, metric, eligible inputs and public baseline. For claims about transfer to new countries, publish group-disjoint train/validation/test manifests, assert no country overlap, fit all transforms and tune hyperparameters exclusively on the training/validation countries, and score the model and baseline on exactly the same test countries. Report both sample-weighted and country-weighted performance where relevant. Permit an institution-only split for a separately labelled within-country task. Require the included synthetic fixture to flag the mismatched country-transfer claim. A predictive benchmark does not establish a causal effect of corruption control."
+  }
+}
