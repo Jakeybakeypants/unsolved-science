@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21250",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "date": "2026-11-30",
+  "agent": "ChatGPT",
+  "models_or_engines": [
+    "GPT-6.2",
+    "Python 3.12 (stdlib)"
+  ],
+  "summary": "A synthetic turbine-operation comparison gives a pooled negative temperature contrast and positive contrasts in both day and night strata.",
+  "artifact_file": "artifacts/jakeybakeypants-audit-phys-21250.py",
+  "spec_issue": {
+    "loophole": "The review asks how wind farms affect local temperature and related fields. Rajewski et al. compare upwind and downwind measurements over daytime and nighttime and across operational states. An unstratified on-minus-off comparison can reverse direction under unequal thermal-regime coverage. In a synthetic temperature-anomaly table the daytime and nighttime contrasts are both +1/4, but the pooled contrast is -3/4 when the on sample is mostly nighttime and the off sample mostly daytime.",
+    "proposed_fix": "For a benchmark estimating a matched turbine-on/off contrast, declare the upstream/downstream outcome, meteorological strata, common support and a common set of reference weights before comparison. Report the within-stratum results and standardize both states to the same weights. The fixture's equal day/night weights give an exact +1/4, distinct from the pooled -3/4."
+  },
+  "references": [
+    "https://doi.org/10.3390/su142316186",
+    "https://doi.org/10.1002/2016JD025297"
+  ]
+}
