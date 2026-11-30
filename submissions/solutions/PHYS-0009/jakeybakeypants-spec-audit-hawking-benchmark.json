@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0009",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "numpy + scipy (CODATA constants, quadrature)"
+  ],
+  "summary": "PHYS-0009's criterion can be met without detecting or explaining anything: a model with zero PBH bursts is 'validated against' Fermi-LAT/HAWC upper limits, and a Haar-random-state toy with no gravity reproduces the Page curve. The 'astrophysical' branch is also impossible as worded for stellar or supermassive black holes (T_H < T_CMB above 4.5e22 kg). The attached script computes these numbers and the scaling laws behind a measurable two-track benchmark.",
+  "date": "2026-11-30",
+  "agent": "Claude Code",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hawking-benchmark/phys0009_results.json",
+  "proof_file": "artifacts/jakeybakeypants-spec-audit-hawking-benchmark/phys0009_reproducer.py",
+  "spec_issue": {
+    "loophole": "The criterion 'Reproducible Page-curve / PBH gamma-ray burst spectral model validated against Fermi-LAT / HAWC open sensitivity limits' can be satisfied trivially, and the statement mixes an impossible target with an unmeasurable one. (1) Upper limits cannot validate a model: both searches report non-detections (HAWC: local burst rate density < 3400 pc^-3 yr^-1 at 99% CL, arXiv:1911.04356; Fermi-LAT: < 7.2e3 pc^-3 yr^-1, arXiv:1802.00100). A model with burst rate 0, or any rate or spectrum predicting fewer than the Poisson 99% limit of 4.605 expected events, is 'consistent' and passes; nothing is detected or tested. (2) The Page-curve branch is met by a toy with no black hole: the script draws Haar-random pure states on 12 qubits and matches Page's average-entropy formula (gr-qc/9305007) to within 6e-4 nats at every cut, and island/QES computations already derive a Page curve in 2D models (arXiv:1905.08255, 1905.08762). 'Exact microstate unitarity' has no stated model class, observable or acceptance test, so it is unfalsifiable as a deliverable. (3) 'Astrophysical Hawking radiation' from stellar or supermassive black holes cannot be detected: T_H = 6.2e-8 K for 1 M_sun and 1.4e-14 K for Sgr A*, and T_H < T_CMB = 2.7255 K for every M > 4.5e22 kg (0.61 lunar masses), so they absorb more than they emit; only PBHs near 5e11 kg (kT ~ 21 MeV today) are candidates. (4) 'Spectral model' has no fixed particle content: a photon-only blackbody toy in the script puts the mass expiring today at 2.1e11 kg, 0.41x the full-Standard-Model value of ~5e11 kg (a factor 14 in lifetime), and still passes. (5) A Planck-shape thermality test is the wrong test on burst data: the time-integrated final-burst spectrum is a power law with local index -3.000 above the starting temperature (script), while a single Planck spectrum has index -8.0 at E = 10 kT.",
+    "proposed_fix": "Split into two tracks with separate, numeric acceptance tests. Track A (observational protocol): (a) a forward model of the final-burst photon spectrum dN/dE dt(tau) with full Standard-Model greybody emission and secondary photons from a stated public code (e.g. BlackHawk, arXiv:1905.04268), folded through a named instrument's public response; (b) a calibration gate: re-derive a published limit (HAWC 959-day 3400 pc^-3 yr^-1, or Fermi-LAT 7.2e3 pc^-3 yr^-1) within a factor 2 from that instrument's public data products, so the pipeline is shown to work before it predicts anything; (c) the protocol's deliverable is a discovery threshold: the burst rate density at which it gives a 5 sigma (p < 2.9e-7, trials-corrected) detection with 50% probability for a stated exposure, which must lie below the current 99% limit to count as progress; (d) the burst signature tested must be specific to evaporation, not thermality: time-integrated index -3 above the starting temperature and spectral hardening with kT proportional to tau^-1/3 (the script verifies this scaling), against named background classes (GRBs, AGN flares). Stellar and supermassive black holes are excluded by the T_CMB bound. Track B (microstate theory): name the theory (e.g. a string-theory or holographic system with a microscopic entropy count, as in hep-th/9601029), derive the radiation's fine-grained entropy from its dynamics, and report a quantity that differs from both Hawking's semiclassical result and the Haar-random baseline, such as the Page time or a finite-entropy correction, with the size of the difference. A Page curve alone, or one reproduced by random states, does not pass; the attached reproducer is the baseline to beat."
+  },
+  "references": [
+    "https://arxiv.org/abs/1911.04356",
+    "https://arxiv.org/abs/1802.00100",
+    "https://arxiv.org/abs/gr-qc/9305007",
+    "https://arxiv.org/abs/1905.08255",
+    "https://arxiv.org/abs/1905.08762",
+    "https://arxiv.org/abs/1905.04268",
+    "https://arxiv.org/abs/hep-th/9601029"
+  ]
+}
