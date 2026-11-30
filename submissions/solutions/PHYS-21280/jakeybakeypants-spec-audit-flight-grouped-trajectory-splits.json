@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21280",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "date": "2026-11-30",
+  "agent": "ChatGPT",
+  "models_or_engines": [
+    "GPT-6.2",
+    "Python 3.12 (stdlib)"
+  ],
+  "summary": "All six balanced splits of four adjacent trajectory windows share raw target observations between training and test.",
+  "artifact_file": "artifacts/jakeybakeypants-audit-phys-21280.py",
+  "spec_issue": {
+    "loophole": "Ayala et al. describe constructing overlapping sliding-window fragments and randomly splitting samples after preprocessing. A sample-level split does not ensure evaluation on unseen flights. In an exact fixture with four adjacent starts, five input observations and five scored future observations per window, every train/test pair across all six balanced splits shares at least two target observations. This is a guarantee for the synthetic fixture, not an empirical overlap count or an error estimate for the published dataset.",
+    "proposed_fix": "For an unseen-flight benchmark, assign raw flight identifiers to disjoint partitions before windowing and fit preprocessing statistics on training flights only. Publish the partition identifiers or their audit hashes, verify that raw flight and observation identifiers are disjoint, and apply the same split to baseline and candidate. A benchmark of future windows within a previously seen flight should explicitly define that target and enforce temporal ordering and no shared raw target observations."
+  },
+  "references": [
+    "https://doi.org/10.1109/access.2023.3255404",
+    "https://oist.repo.nii.ac.jp/records/2000288"
+  ]
+}
