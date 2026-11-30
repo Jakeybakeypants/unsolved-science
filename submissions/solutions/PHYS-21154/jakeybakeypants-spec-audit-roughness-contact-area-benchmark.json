@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21154",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "date": "2026-11-30",
+  "agent": "ChatGPT",
+  "models_or_engines": [
+    "GPT-6.2",
+    "Python 3.12 (stdlib)"
+  ],
+  "summary": "Two periodic height maps have identical power spectra but different load-matched contact area in an exact unilateral spring fixture.",
+  "artifact_file": "artifacts/jakeybakeypants-audit-phys-21154.py",
+  "spec_issue": {
+    "loophole": "For a rough-contact instantiation of the catalog's simulation benchmark, the catalog leaves the input surface and contact observables unstated. The review discusses roughness representations and prediction of real contact area. Yastrebov et al. study how real contact area depends on load in elastic rough contact. In a synthetic equal-area independent-spring fixture, a height map and its negative have identical cyclic autocorrelations and hence identical power spectra. At total normal load 2, the positive-force contact fractions are 1/4 and 3/4. The fixture isolates input ambiguity without treating the independent springs as a substitute for the published elastic half-space calculations.",
+    "proposed_fix": "For a paired deterministic contact-area benchmark, publish exact height arrays or a reproducible generator and enumerate held-out arrays, loads, constitutive laws and boundary conditions. Score strictly positive contact area at matched total normal load, declaring the discretization and contact threshold. If benchmarking a spectrum-conditioned ensemble predictor instead, define the phase distribution and score ensemble statistics. Include the two independent-spring maps as a unit test."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.triboint.2025.111326",
+    "https://doi.org/10.1103/PhysRevE.86.035601"
+  ]
+}
