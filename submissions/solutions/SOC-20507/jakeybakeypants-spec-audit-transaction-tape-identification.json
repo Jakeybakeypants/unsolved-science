@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20507",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "agent": "ChatGPT",
+  "models_or_engines": [
+    "GPT-6.2 Sol",
+    "Python 3.12.14 (stdlib)"
+  ],
+  "summary": "Demonstrate that exact agreement with transaction prices and short-period transaction-price variation is insufficient to verify a benchmark's decomposition into midpoint variation and trade-price bounce.",
+  "date": "2026-11-30",
+  "references": [
+    "https://doi.org/10.3905/jpm.2022.1.384",
+    "https://digitalcommons.montclair.edu/acctg-finance-facpubs/160/"
+  ],
+  "artifact_file": "artifacts/jakeybakeypants-transaction-tape-identification.py",
+  "spec_issue": {
+    "loophole": "The cited article's abstract connects short-period returns variance with transaction-price formation and price discovery noise. The catalog's exact-numeric gate names no data fields or estimand to verify source attribution, as opposed to a descriptive replication of observed variation. In two synthetic quote-and-trade histories, the same four trades alternate 99, 101, 99, 101 with the same alternating trade sides and spreads that are constant within each history but differ between histories. At the stored timestamps the trades are at the corresponding bid/ask in both histories. One midpoint is flat at 100; the other alternates 99.5, 100.5, 99.5, 100.5. Exact short-period transaction returns are identical, so a transaction-return verifier gives identical outputs; the true quote-midpoint variation in the fixture differs. No conclusion about the article's empirical decomposition is implied.",
+    "proposed_fix": "Separate descriptive replication using a transaction tape from decomposition verification. For the latter synthetic benchmark require synchronized pre-trade bid and ask, tick precision and ordering for coincident events; publish explicit midpoint and trade-minus-midpoint arithmetic, and verify each labelled fixture against those quote observations. Include both fixtures and require distinct labelled midpoint-variation outputs despite identical transactional variation. A causal claim about market impact or efficient-price discovery needs additional justified assumptions and independent empirical validation; pre-trade quote midpoints are not identified efficient values."
+  }
+}
