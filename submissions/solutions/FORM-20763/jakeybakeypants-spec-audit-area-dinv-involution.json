@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20763",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "GPT-6.2",
+    "Python 3.12 (stdlib)"
+  ],
+  "agent": "ChatGPT",
+  "date": "2026-11-30",
+  "summary": "An exact semilength-three witness exposes the gap between a bijection realizing one-way area/dinv equidistribution and the explicit statistic-exchanging involution discussed by McCammond, Thomas and Williams, who cite the catalog's Carleton work on this question.",
+  "spec_issue": {
+    "loophole": "The catalog gives no predicate to distinguish one-way equidistribution from an involution exchanging area and dinv. The artifact enumerates all five Dyck paths of semilength three exactly. Its permutation has dinv(F(D))=area(D) for every path, yet fails area(F(D))=dinv(D) on two paths and fails F(F(D))=D on three. Thus even a correct exact bijection and one-way statistic check can certify the wrong target. The artifact also checks the published Armstrong-Loehr-Warrington Dyck sweep on all fourteen semilength-four paths. It is bijective and satisfies area(sweep(D))=dinv(D) on all fourteen, while four fail the reverse equality.",
+    "proposed_fix": "Use the explicit alternating-subspace target discussed by McCammond, Thomas and Williams. For every n>=1 take integer area words a_1=0 with 0<=a_(i+1)<=a_i+1. Set area=sum_i a_i and dinv=#{i<j: a_i-a_j in {0,1}}. Require a uniform explicitly described combinatorial rule on these words, together with a proof of closure, F(F(a))=a and dinv(F(a))=area(a) for all n and a. These conditions imply the reverse statistic identity by applying the last identity to F(a). Treat finite calculations as regression checks and require the rule and proof for acceptance. The current Carleton archive identifies the imported source as a restricted 2011 undergraduate Comps paper."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-audit-form-20763.py",
+  "references": [
+    "https://digitalcommons.carleton.edu/comps/2290/",
+    "https://doi.org/10.1090/tran/8994",
+    "https://web.math.ucsb.edu/~mccammon/papers/fixed-points.pdf",
+    "https://openalex.org/W2578503805",
+    "https://arxiv.org/abs/1406.1196"
+  ]
+}
