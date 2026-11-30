@@ -885,9 +885,8 @@ theorem pascal_linear_injective {e : ℕ} (a b : Fin e → ℕ)
       _ = 0 := sub_eq_zero.mpr hd_int
   have hdown : ∀ j : ℕ, ∀ hj : j < e, z ⟨e - 1 - j, by omega⟩ = 0 := by
     intro j
-    induction j using Nat.strong_induction_on with
-    | h j ih =>
-      intro hj
+    refine Nat.strong_induction_on
+      (p := fun j => ∀ hj : j < e, z ⟨e - 1 - j, by omega⟩ = 0) j fun j ih hj => by
       let k : ℕ := e - 1 - j
       have hk_lt : k < e := by omega
       have hfd := fwdDiff_zero_of_eq_zero hf k 1 (by omega) (by omega)
@@ -1112,66 +1111,350 @@ theorem pureOSeq_order_of_magnitude {e : ℕ} (he : 1 ≤ e) :
 
 /-! ### Sharp Nonunimodal Socle Degree 4 Counterexample in Codimension 19 (Open Problem 4) -/
 
-def core5List : List (Monom 5) :=
-  [ ![0, 0, 0, 0, 0], ![0, 0, 0, 0, 1], ![0, 0, 0, 0, 2], ![0, 0, 0, 1, 0], ![0, 0, 0, 1, 1],
-    ![0, 0, 0, 2, 0], ![0, 0, 0, 2, 1], ![0, 0, 0, 3, 0], ![0, 0, 0, 3, 1], ![0, 0, 0, 4, 0],
-    ![0, 0, 1, 0, 0], ![0, 0, 1, 0, 1], ![0, 0, 1, 0, 2], ![0, 0, 2, 0, 0], ![0, 0, 2, 0, 1],
-    ![0, 0, 2, 0, 2], ![0, 1, 0, 0, 0], ![0, 1, 0, 0, 1], ![0, 1, 0, 1, 0], ![0, 1, 0, 1, 1],
-    ![0, 1, 0, 2, 0], ![0, 1, 0, 2, 1], ![0, 1, 0, 3, 0], ![0, 2, 0, 0, 0], ![0, 2, 0, 0, 1],
-    ![0, 2, 0, 1, 0], ![0, 2, 0, 1, 1], ![0, 2, 0, 2, 0], ![0, 3, 0, 0, 0], ![0, 3, 0, 0, 1],
-    ![0, 3, 0, 1, 0], ![0, 4, 0, 0, 0], ![1, 0, 0, 0, 0], ![1, 0, 0, 0, 1], ![1, 0, 0, 1, 0],
-    ![1, 0, 0, 1, 1], ![1, 0, 0, 2, 0], ![1, 0, 0, 2, 1], ![1, 0, 0, 3, 0], ![1, 1, 0, 0, 0],
-    ![1, 1, 0, 0, 1], ![1, 1, 0, 1, 0], ![1, 1, 0, 1, 1], ![1, 1, 0, 2, 0], ![1, 2, 0, 0, 0],
-    ![1, 2, 0, 0, 1], ![1, 2, 0, 1, 0], ![1, 3, 0, 0, 0], ![2, 0, 0, 0, 0], ![2, 0, 0, 0, 1],
-    ![2, 0, 0, 1, 0], ![2, 0, 0, 1, 1], ![2, 0, 0, 2, 0], ![2, 1, 0, 0, 0], ![2, 1, 0, 0, 1],
-    ![2, 1, 0, 1, 0], ![2, 2, 0, 0, 0], ![3, 0, 0, 0, 0], ![3, 0, 0, 0, 1], ![3, 0, 0, 1, 0],
-    ![3, 1, 0, 0, 0], ![4, 0, 0, 0, 0] ]
+lemma eq_of_fin2 {a b : Monom 2} (h0 : a 0 = b 0) (h1 : a 1 = b 1) : a = b := by
+  ext i
+  exact Fin.cases h0 (Fin.cases h1 (fun j => j.elim0)) i
 
-def core5 : Finset (Monom 5) := core5List.toFinset
+lemma eq_of_fin3 {a b : Monom 3} (h0 : a 0 = b 0) (h1 : a 1 = b 1) (h2 : a 2 = b 2) : a = b := by
+  ext i
+  exact Fin.cases h0 (Fin.cases h1 (Fin.cases h2 (fun j => j.elim0))) i
 
-def sqPairList : List (Monom 2) :=
-  [ ![0, 0], ![0, 1], ![0, 2], ![1, 0], ![1, 1], ![1, 2], ![2, 0], ![2, 1], ![2, 2] ]
+lemma eq_of_fin5 {a b : Monom 5}
+    (h0 : a 0 = b 0) (h1 : a 1 = b 1) (h2 : a 2 = b 2) (h3 : a 3 = b 3) (h4 : a 4 = b 4) :
+    a = b := by
+  ext i
+  exact Fin.cases h0 (Fin.cases h1 (Fin.cases h2 (Fin.cases h3
+    (Fin.cases h4 (fun j => j.elim0))))) i
 
-def sqPair : Finset (Monom 2) := sqPairList.toFinset
+lemma mem_completeIdeal {m e : ℕ} {α : Monom m} :
+    α ∈ completeIdeal m e ↔ deg α ≤ e := by
+  simp only [completeIdeal, Finset.mem_filter, Fintype.mem_piFinset, Finset.mem_range]
+  refine ⟨fun h => h.2, fun hdeg => ⟨fun i => ?_, hdeg⟩⟩
+  have hle : α i ≤ deg α := Finset.single_le_sum (fun _ _ => Nat.zero_le _) (Finset.mem_univ i)
+  omega
 
-def liftCore5 (x : Monom 5) : Monom 5 :=
-  if 0 < x 2 ∨ 1 < x 4 then ![0, 0, 2, 0, 2] else Function.update x 0 (x 0 + (4 - deg x))
+def sqPair : Finset (Monom 2) :=
+  Fintype.piFinset fun _ : Fin 2 => Finset.range 3
 
-lemma isPureOrderIdeal_core5 : IsPureOrderIdeal 5 4 26 core5 := by
-  refine
-    { nonempty := ⟨0, by decide⟩
-      deg_le := by decide
-      down_closed := step_down_closed core5 (by decide)
-      pure := ?_
-      full_codim := by decide
-      type_eq := by decide }
-  intro m hm
-  have hdec : ∀ x ∈ core5, liftCore5 x ∈ core5 ∧ deg (liftCore5 x) = 4 ∧
-      ∀ i : Fin 5, x i ≤ liftCore5 x i := by decide
-  obtain ⟨hmem, hdeg, hle⟩ := hdec m hm
-  exact ⟨liftCore5 m, hmem, hdeg, hle⟩
+lemma mem_sqPair {x : Monom 2} : x ∈ sqPair ↔ x 0 ≤ 2 ∧ x 1 ≤ 2 := by
+  simp only [sqPair, Fintype.mem_piFinset, Finset.mem_range]
+  refine ⟨fun h => ⟨Nat.lt_succ_iff.mp (h 0), Nat.lt_succ_iff.mp (h 1)⟩, fun ⟨h0, h1⟩ i => ?_⟩
+  refine Fin.cases ?_ (Fin.cases ?_ (fun j => j.elim0)) i
+  · omega
+  · change x 1 < 3; omega
 
-lemma core5_hVector :
-    hVector core5 1 = 5 ∧ hVector core5 2 = 12 ∧ hVector core5 3 = 18 ∧ hVector core5 4 = 26 := by
-  decide
-
-lemma isPureOrderIdeal_sqPair : IsPureOrderIdeal 2 4 1 sqPair := by
-  refine
-    { nonempty := ⟨0, by decide⟩
-      deg_le := by decide
-      down_closed := step_down_closed sqPair (by decide)
-      pure := ?_
-      full_codim := by decide
-      type_eq := by decide }
-  intro m hm
-  have hdec : ∀ x ∈ sqPair, (![2, 2] : Monom 2) ∈ sqPair ∧ deg (![2, 2] : Monom 2) = 4 ∧
-      ∀ i : Fin 2, x i ≤ (![2, 2] : Monom 2) i := by decide
-  obtain ⟨hmem, hdeg, hle⟩ := hdec m hm
-  exact ⟨![2, 2], hmem, hdeg, hle⟩
+lemma hVector_sqPair (d : ℕ) : hVector sqPair d = min d 2 + 1 - (d - 2) := by
+  have hcard : (degLayer sqPair d).card = (Finset.Icc (d - 2) (min d 2)).card := by
+    refine Finset.card_bij (fun x _ => x 0) ?_ ?_ ?_
+    · intro x hx
+      simp only [degLayer, Finset.mem_filter, mem_sqPair, deg, Fin.sum_univ_two] at hx
+      simp only [Finset.mem_Icc]
+      omega
+    · intro x₁ hx₁ x₂ hx₂ heq
+      simp only [degLayer, Finset.mem_filter, mem_sqPair, deg, Fin.sum_univ_two] at hx₁ hx₂
+      exact eq_of_fin2 heq (by omega)
+    · intro a ha
+      simp only [Finset.mem_Icc] at ha
+      refine ⟨![a, d - a], ?_, rfl⟩
+      simp only [degLayer, Finset.mem_filter, mem_sqPair, deg, Fin.sum_univ_two]
+      have h0 : (![a, d - a] : Monom 2) 0 = a := rfl
+      have h1 : (![a, d - a] : Monom 2) 1 = d - a := rfl
+      rw [h0, h1]
+      omega
+  rw [hVector, hcard, Nat.card_Icc]
 
 lemma sqPair_hVector :
     hVector sqPair 1 = 2 ∧ hVector sqPair 2 = 3 ∧ hVector sqPair 3 = 2 ∧ hVector sqPair 4 = 1 := by
-  decide
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp only [hVector_sqPair] <;> omega
+
+lemma isPureOrderIdeal_sqPair : IsPureOrderIdeal 2 4 1 sqPair := by
+  refine
+    { nonempty := ⟨0, mem_sqPair.mpr ⟨Nat.zero_le _, Nat.zero_le _⟩⟩
+      deg_le := ?_
+      down_closed := ?_
+      pure := ?_
+      full_codim := ?_
+      type_eq := sqPair_hVector.2.2.2 }
+  · intro m hm
+    rw [mem_sqPair] at hm
+    rw [deg, Fin.sum_univ_two]
+    omega
+  · intro m hm n hnm
+    rw [mem_sqPair] at hm ⊢
+    exact ⟨(hnm 0).trans hm.1, (hnm 1).trans hm.2⟩
+  · intro m hm
+    rw [mem_sqPair] at hm
+    refine ⟨![2, 2], mem_sqPair.mpr ⟨le_rfl, le_rfl⟩, ?_, ?_⟩
+    · simp [deg, Fin.sum_univ_two]
+    · intro i
+      refine Fin.cases ?_ (Fin.cases ?_ (fun j => j.elim0)) i <;> [exact hm.1; exact hm.2]
+  · intro i
+    refine ⟨![2, 2], mem_sqPair.mpr ⟨le_rfl, le_rfl⟩, ?_⟩
+    refine Fin.cases ?_ (Fin.cases ?_ (fun j => j.elim0)) i <;> simp
+
+def embA (m : Monom 3) : Monom 5 := ![m 0, m 1, 0, m 2, 0]
+def embB (m : Monom 3) : Monom 5 := ![m 0, m 1, 0, m 2, 1]
+def embC (m : Monom 2) : Monom 5 := ![0, 0, m 0, 0, m 1]
+
+lemma embA_injective : Function.Injective embA := fun _ _ h =>
+  eq_of_fin3 (congrFun h 0) (congrFun h 1) (congrFun h 3)
+
+lemma embB_injective : Function.Injective embB := fun _ _ h =>
+  eq_of_fin3 (congrFun h 0) (congrFun h 1) (congrFun h 3)
+
+lemma embC_injective : Function.Injective embC := fun _ _ h =>
+  eq_of_fin2 (congrFun h 2) (congrFun h 4)
+
+@[simp]
+lemma deg_embA (m : Monom 3) : deg (embA m) = deg m := by
+  simp [deg, embA, Fin.sum_univ_five, Fin.sum_univ_three]
+
+@[simp]
+lemma deg_embB (m : Monom 3) : deg (embB m) = deg m + 1 := by
+  simp [deg, embB, Fin.sum_univ_five, Fin.sum_univ_three]
+
+@[simp]
+lemma deg_embC (m : Monom 2) : deg (embC m) = deg m := by
+  simp [deg, embC, Fin.sum_univ_five, Fin.sum_univ_two]
+
+def core5 : Finset (Monom 5) :=
+  (completeIdeal 3 4).image embA ∪ (completeIdeal 3 3).image embB ∪ sqPair.image embC
+
+lemma mem_core5 {x : Monom 5} :
+    x ∈ core5 ↔
+      (x 2 = 0 ∧ x 4 ≤ 1 ∧ deg x ≤ 4) ∨
+      (x 0 = 0 ∧ x 1 = 0 ∧ x 3 = 0 ∧ x 2 ≤ 2 ∧ x 4 ≤ 2) := by
+  simp only [core5, Finset.mem_union, Finset.mem_image, mem_completeIdeal, mem_sqPair]
+  constructor
+  · rintro ((⟨m, hm, rfl⟩ | ⟨m, hm, rfl⟩) | ⟨m, hm, rfl⟩)
+    · left
+      refine ⟨rfl, Nat.zero_le _, ?_⟩
+      simpa [deg_embA] using hm
+    · left
+      refine ⟨rfl, le_rfl, ?_⟩
+      rw [deg_embB]
+      omega
+    · right
+      exact ⟨rfl, rfl, rfl, hm.1, hm.2⟩
+  · rintro (⟨hx2, hx4, hdeg⟩ | ⟨hx0, hx1, hx3, hx2, hx4⟩)
+    · have hxsum : x 0 + x 1 + x 3 + x 4 = deg x := by
+        rw [deg, Fin.sum_univ_five, hx2]
+        omega
+      by_cases hx40 : x 4 = 0
+      · left; left
+        refine ⟨![x 0, x 1, x 3], ?_, eq_of_fin5 rfl rfl hx2.symm rfl hx40.symm⟩
+        rw [deg, Fin.sum_univ_three]
+        change x 0 + x 1 + x 3 ≤ 4
+        omega
+      · have hx41 : x 4 = 1 := by omega
+        left; right
+        refine ⟨![x 0, x 1, x 3], ?_, eq_of_fin5 rfl rfl hx2.symm rfl hx41.symm⟩
+        rw [deg, Fin.sum_univ_three]
+        change x 0 + x 1 + x 3 ≤ 3
+        omega
+    · right
+      exact ⟨![x 2, x 4], ⟨hx2, hx4⟩, eq_of_fin5 hx0.symm hx1.symm rfl hx3.symm rfl⟩
+
+lemma hVector_core5_one : hVector core5 1 = 5 := by
+  have huniv : degLayer core5 1 =
+      (Finset.univ : Finset (Fin 5)).image (fun i => (Pi.single i 1 : Monom 5)) := by
+    ext x
+    simp only [degLayer, Finset.mem_filter, Finset.mem_image, Finset.mem_univ, true_and]
+    constructor
+    · intro ⟨_, hdeg⟩
+      have hne : deg x ≠ 0 := by omega
+      obtain ⟨i, -, hi⟩ := Finset.exists_ne_zero_of_sum_ne_zero hne
+      have hx1 : x i = 1 := by
+        have hle : x i ≤ deg x :=
+          Finset.single_le_sum (fun _ _ => Nat.zero_le _) (Finset.mem_univ i)
+        omega
+      refine ⟨i, ?_⟩
+      ext j
+      by_cases hj : j = i
+      · subst hj; simp [hx1]
+      · have hsplit := Finset.add_sum_erase Finset.univ x (Finset.mem_univ i)
+        have hj_mem : j ∈ Finset.univ.erase i := Finset.mem_erase.mpr ⟨hj, Finset.mem_univ j⟩
+        have hle : x j ≤ ∑ k ∈ Finset.univ.erase i, x k :=
+          Finset.single_le_sum (fun _ _ => Nat.zero_le _) hj_mem
+        have hdeg' : x i + ∑ k ∈ Finset.univ.erase i, x k = 1 := by
+          rw [hsplit]
+          exact hdeg
+        have hxj : x j = 0 := by omega
+        simp [Pi.single_eq_of_ne hj, hxj]
+    · rintro ⟨i, rfl⟩
+      refine ⟨mem_core5.mpr ?_, by simp [deg]⟩
+      by_cases hi2 : i = 2
+      · subst hi2
+        right
+        simp [Fin.ext_iff]
+      · left
+        refine ⟨by simp [Pi.single_eq_of_ne (Ne.symm hi2)], ?_, by simp [deg]⟩
+        by_cases hi4 : (4 : Fin 5) = i <;> simp [hi4]
+  have hinj : Function.Injective (fun i : Fin 5 => (Pi.single i 1 : Monom 5)) := by
+    intro i j hij
+    by_contra hne
+    have hval := congrFun hij i
+    simp [Pi.single_eq_same, Pi.single_eq_of_ne hne] at hval
+  rw [hVector, huniv, Finset.card_image_of_injective _ hinj, Finset.card_univ, Fintype.card_fin]
+
+lemma hVector_core5_of_ge_two {d : ℕ} (hd : 2 ≤ d) :
+    hVector core5 d =
+      hVector (completeIdeal 3 4) d + hVector (completeIdeal 3 3) (d - 1) + hVector sqPair d := by
+  let A := (degLayer (completeIdeal 3 4) d).image embA
+  let B := (degLayer (completeIdeal 3 3) (d - 1)).image embB
+  let C := (degLayer sqPair d).image embC
+  have hlayer : degLayer core5 d = A ∪ B ∪ C := by
+    ext x
+    simp only [A, B, C, degLayer, Finset.mem_filter, Finset.mem_union, Finset.mem_image]
+    constructor
+    · rintro ⟨hx, hdeg⟩
+      rcases mem_core5.mp hx with ⟨hx2, hx4, hxle4⟩ | ⟨hx0, hx1, hx3, hx2, hx4⟩
+      · have hxsum : x 0 + x 1 + x 3 + x 4 = d := by
+          change deg x = d at hdeg
+          rw [deg, Fin.sum_univ_five, hx2] at hdeg
+          omega
+        by_cases hx40 : x 4 = 0
+        · left; left
+          have hmdeg : deg ![x 0, x 1, x 3] = d := by
+            rw [deg, Fin.sum_univ_three]; change x 0 + x 1 + x 3 = d; omega
+          refine ⟨![x 0, x 1, x 3], ⟨mem_completeIdeal.mpr (by omega), hmdeg⟩,
+            eq_of_fin5 rfl rfl hx2.symm rfl hx40.symm⟩
+        · have hx41 : x 4 = 1 := by omega
+          left; right
+          have hmdeg : deg ![x 0, x 1, x 3] = d - 1 := by
+            rw [deg, Fin.sum_univ_three]; change x 0 + x 1 + x 3 = d - 1; omega
+          refine ⟨![x 0, x 1, x 3], ⟨mem_completeIdeal.mpr (by omega), hmdeg⟩,
+            eq_of_fin5 rfl rfl hx2.symm rfl hx41.symm⟩
+      · right
+        have hmdeg : deg ![x 2, x 4] = d := by
+          change deg x = d at hdeg
+          rw [deg, Fin.sum_univ_five] at hdeg
+          rw [deg, Fin.sum_univ_two]
+          change x 2 + x 4 = d
+          omega
+        refine ⟨![x 2, x 4], ⟨mem_sqPair.mpr ⟨hx2, hx4⟩, hmdeg⟩,
+          eq_of_fin5 hx0.symm hx1.symm rfl hx3.symm rfl⟩
+    · rintro ((⟨m, ⟨hm, hmdeg⟩, rfl⟩ | ⟨m, ⟨hm, hmdeg⟩, rfl⟩) | ⟨m, ⟨hm, hmdeg⟩, rfl⟩)
+      · exact ⟨mem_core5.mpr (Or.inl ⟨rfl, Nat.zero_le _, by
+          rw [deg_embA]; exact mem_completeIdeal.mp hm⟩), by rw [deg_embA, hmdeg]⟩
+      · exact ⟨mem_core5.mpr (Or.inl ⟨rfl, le_rfl, by
+          rw [deg_embB]; have := mem_completeIdeal.mp hm; omega⟩), by rw [deg_embB, hmdeg]; omega⟩
+      · exact ⟨mem_core5.mpr (Or.inr ⟨rfl, rfl, rfl, (mem_sqPair.mp hm).1, (mem_sqPair.mp hm).2⟩),
+          by rw [deg_embC, hmdeg]⟩
+  have hAB : Disjoint A B := by
+    rw [Finset.disjoint_left]
+    intro x hxA hxB
+    rcases Finset.mem_image.mp hxA with ⟨a, _, rfl⟩
+    rcases Finset.mem_image.mp hxB with ⟨b, _, h⟩
+    have h4 := congrFun h 4
+    simp [embA, embB] at h4
+  have hAC : Disjoint A C := by
+    rw [Finset.disjoint_left]
+    intro x hxA hxC
+    rcases Finset.mem_image.mp hxA with ⟨a, ha, rfl⟩
+    rcases Finset.mem_image.mp hxC with ⟨c, _, h⟩
+    have hdeg : deg a = d := (Finset.mem_filter.mp ha).2
+    have h0 : a 0 = 0 := by simpa [embA, embC] using (congrFun h 0).symm
+    have h1 : a 1 = 0 := by simpa [embA, embC] using (congrFun h 1).symm
+    have h2 : a 2 = 0 := by simpa [embA, embC] using (congrFun h 3).symm
+    rw [deg, Fin.sum_univ_three, h0, h1, h2] at hdeg
+    omega
+  have hBC : Disjoint B C := by
+    rw [Finset.disjoint_left]
+    intro x hxB hxC
+    rcases Finset.mem_image.mp hxB with ⟨b, hb, rfl⟩
+    rcases Finset.mem_image.mp hxC with ⟨c, _, h⟩
+    have hdeg : deg b = d - 1 := (Finset.mem_filter.mp hb).2
+    have h0 : b 0 = 0 := by simpa [embB, embC] using (congrFun h 0).symm
+    have h1 : b 1 = 0 := by simpa [embB, embC] using (congrFun h 1).symm
+    have h2 : b 2 = 0 := by simpa [embB, embC] using (congrFun h 3).symm
+    rw [deg, Fin.sum_univ_three, h0, h1, h2] at hdeg
+    omega
+  have hABC : Disjoint (A ∪ B) C := Finset.disjoint_union_left.mpr ⟨hAC, hBC⟩
+  rw [hVector, hlayer, Finset.card_union_of_disjoint hABC, Finset.card_union_of_disjoint hAB]
+  rw [Finset.card_image_of_injective _ embA_injective,
+    Finset.card_image_of_injective _ embB_injective,
+    Finset.card_image_of_injective _ embC_injective]
+  rfl
+
+lemma core5_hVector :
+    hVector core5 1 = 5 ∧ hVector core5 2 = 12 ∧ hVector core5 3 = 18 ∧ hVector core5 4 = 26 := by
+  refine ⟨hVector_core5_one, ?_, ?_, ?_⟩
+  · rw [hVector_core5_of_ge_two (by omega),
+      hVector_completeIdeal (by omega) (by omega),
+      hVector_completeIdeal (by omega) (by omega),
+      hVector_sqPair]
+    decide
+  · rw [hVector_core5_of_ge_two (by omega),
+      hVector_completeIdeal (by omega) (by omega),
+      hVector_completeIdeal (by omega) (by omega),
+      hVector_sqPair]
+    decide
+  · rw [hVector_core5_of_ge_two (by omega),
+      hVector_completeIdeal (by omega) (by omega),
+      hVector_completeIdeal (by omega) (by omega),
+      hVector_sqPair]
+    decide
+
+lemma isPureOrderIdeal_core5 : IsPureOrderIdeal 5 4 26 core5 := by
+  refine
+    { nonempty := ⟨0, mem_core5.mpr (Or.inl ⟨rfl, Nat.zero_le _, by simp [deg_zero]⟩)⟩
+      deg_le := ?_
+      down_closed := ?_
+      pure := ?_
+      full_codim := ?_
+      type_eq := core5_hVector.2.2.2 }
+  · intro m hm
+    rcases mem_core5.mp hm with ⟨_, _, hdeg⟩ | ⟨hm0, hm1, hm3, hm2, hm4⟩
+    · exact hdeg
+    · rw [deg, Fin.sum_univ_five]
+      omega
+  · intro m hm n hnm
+    rw [mem_core5] at hm ⊢
+    rcases hm with ⟨hm2, hm4, hmdeg⟩ | ⟨hm0, hm1, hm3, hm2, hm4⟩
+    · left
+      exact ⟨Nat.eq_zero_of_le_zero (hm2 ▸ hnm 2), (hnm 4).trans hm4, (deg_le_of_le hnm).trans hmdeg⟩
+    · right
+      exact ⟨Nat.eq_zero_of_le_zero (hm0 ▸ hnm 0), Nat.eq_zero_of_le_zero (hm1 ▸ hnm 1),
+        Nat.eq_zero_of_le_zero (hm3 ▸ hnm 3), (hnm 2).trans hm2, (hnm 4).trans hm4⟩
+  · intro m hm
+    rcases mem_core5.mp hm with ⟨hm2, hm4, hmdeg⟩ | ⟨hm0, hm1, hm3, hm2, hm4⟩
+    · let g : Monom 5 := Function.update m 0 (m 0 + (4 - deg m))
+      have hg2 : g 2 = 0 := by simp [g, hm2]
+      have hg4 : g 4 ≤ 1 := by simp [g, hm4]
+      have hgdeg : deg g = 4 := by
+        rw [deg, Fin.sum_univ_five]
+        have hmdeg' : m 0 + m 1 + m 2 + m 3 + m 4 = deg m := (Fin.sum_univ_five m).symm
+        simp only [g, Function.update_self, Function.update_of_ne (by decide : (1 : Fin 5) ≠ 0),
+          Function.update_of_ne (by decide : (2 : Fin 5) ≠ 0),
+          Function.update_of_ne (by decide : (3 : Fin 5) ≠ 0),
+          Function.update_of_ne (by decide : (4 : Fin 5) ≠ 0)]
+        omega
+      refine ⟨g, mem_core5.mpr (Or.inl ⟨hg2, hg4, le_of_eq hgdeg⟩), hgdeg, fun i => ?_⟩
+      by_cases hi : i = 0
+      · subst hi; simp [g]
+      · simp [g, Function.update_of_ne hi]
+    · refine ⟨![0, 0, 2, 0, 2], mem_core5.mpr (Or.inr ⟨rfl, rfl, rfl, le_rfl, le_rfl⟩), ?_, ?_⟩
+      · simp [deg, Fin.sum_univ_five]
+      · intro i
+        refine Fin.cases ?_ (Fin.cases ?_ (Fin.cases ?_ (Fin.cases ?_
+          (Fin.cases ?_ (fun j => j.elim0))))) i
+        · change m 0 ≤ 0; omega
+        · change m 1 ≤ 0; omega
+        · exact hm2
+        · change m 3 ≤ 0; omega
+        · exact hm4
+  · intro i
+    refine Fin.cases ?_ (Fin.cases ?_ (Fin.cases ?_ (Fin.cases ?_
+      (Fin.cases ?_ (fun j => j.elim0))))) i
+    · refine ⟨![1, 1, 0, 1, 0], mem_core5.mpr (Or.inl ⟨rfl, Nat.zero_le _, ?_⟩), by decide⟩
+      simp [deg, Fin.sum_univ_five]
+    · refine ⟨![1, 1, 0, 1, 0], mem_core5.mpr (Or.inl ⟨rfl, Nat.zero_le _, ?_⟩), by decide⟩
+      simp [deg, Fin.sum_univ_five]
+    · exact ⟨![0, 0, 2, 0, 2], mem_core5.mpr (Or.inr ⟨rfl, rfl, rfl, le_rfl, le_rfl⟩), by decide⟩
+    · refine ⟨![1, 1, 0, 1, 0], mem_core5.mpr (Or.inl ⟨rfl, Nat.zero_le _, ?_⟩), by decide⟩
+      simp [deg, Fin.sum_univ_five]
+    · exact ⟨![0, 0, 2, 0, 2], mem_core5.mpr (Or.inr ⟨rfl, rfl, rfl, le_rfl, le_rfl⟩), by decide⟩
 
 def sq2Pair := disjointUnion sqPair sqPair
 def sq4Pair := disjointUnion sq2Pair sq2Pair
