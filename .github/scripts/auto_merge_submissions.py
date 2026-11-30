@@ -1,0 +1,1059 @@
+#!/usr/bin/env python3
+"""Auto-merge eligible Unsolved Science submission pull requests.
+
+This script is intended to run from a trusted workflow on the default branch.
+It never checks out or executes pull-request code. All inspection uses the
+GitHub REST API (PR metadata, file lists, blobs, and check runs).
+
+Unsafe, incomplete, or out-of-scope PRs are skipped for human review; the
+script exits 0 in those cases so CI is not marked as failed.
+"""
+from __future__ import annotations
+
+import argparse
+import base64
+import json
+import os
+import re
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from dataclasses import dataclass
+from typing import Any, Iterable
+
+API_ROOT = "https://api.github.com"
+DEFAULT_REPO = os.environ.get("GITHUB_REPOSITORY", "Okidoki9903/unsolved-science")
+MARKER = "<!-- unsolved-auto-merge -->"
+BOT_LOGINS = frozenset({"github-actions[bot]", "github-actions"})
+REQUIRED_CHECK = "validate-and-verify"
+CHEM_BIO_CHECK = "chem-bio-verify"
+LEAN_CHECK = "lean-verify"
+ALLOWED_CHECK_CONCLUSIONS = frozenset({"success", "skipped", "neutral"})
+BLOCKING_CHECK_STATUSES = frozenset({
+    "queued", "in_progress", "pending", "waiting", "requested", "waiting_for_deployment",
+})
+BLOCKING_CHECK_CONCLUSIONS = frozenset({
+    "failure", "cancelled", "canceled", "timed_out", "stale", "action_required",
+    "startup_failure",
+})
+SUBMISSION_KIND = frozenset({"solutions", "graveyard"})
+PROBLEM_ID_RE = re.compile(r"^[A-Z]+-[0-9]+$")
+SECRET_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
+    ("github token", re.compile(r"ghp_[A-Za-z0-9]{20,}")),
+    ("github token", re.compile(r"github_pat_[A-Za-z0-9_]{20,}")),
+    ("openai-like token", re.compile(r"(?<![A-Za-z0-9_])sk-[A-Za-z0-9]{10,}")),
+    ("aws access key", re.compile(r"(?<![A-Za-z0-9])AKIA[0-9A-Z]{16}(?![A-Za-z0-9])")),
+    ("private key", re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----")),
+]
+SHELL_SUFFIXES = frozenset({".sh", ".bash", ".zsh", ".ksh", ".bat", ".cmd", ".ps1", ".exe"})
+SHELL_SHEBANG_RE = re.compile(
+    r"^#!\s*(?:/usr/bin/env\s+)?(?:ba)?sh(?:\s|$)|#!\s*/bin/(?:ba)?sh(?:\s|$)",
+    re.IGNORECASE,
+)
+PYTHON_SUFFIXES = frozenset({".py", ".pyw"})
+LEAN_SUFFIXES = frozenset({".lean"})
+TEXT_SCAN_SUFFIXES = PYTHON_SUFFIXES | LEAN_SUFFIXES | frozenset({
+    ".json", ".md", ".txt", ".yml", ".yaml", ".toml", ".ini", ".cfg",
+    ".sh", ".bash", ".zsh",
+})
+CHEM_BIO_SUFFIXES = frozenset({
+    ".smi", ".smiles", ".sdf", ".mol", ".fasta", ".fa", ".faa", ".fna",
+    ".pdb", ".ent", ".cif", ".mmcif",
+})
+CHEM_BIO_NAMES = frozenset({"repro.json"})
+MAX_BLOB_BYTES = 2 * 1024 * 1024
+TRANSIENT_MERGE_RETRIES = 3
+RETRY_SLEEP_SECONDS = 3
+MERGEABILITY_RETRY_SECONDS = 2
+DEFAULT_MAX_MERGES_PER_RUN = 80
+DEFAULT_MAX_INSPECT_PER_RUN = 200
+# Stop a sweep while we still have headroom; never ride the limiter down to a 403.
+RATE_LIMIT_STOP_REMAINING = 100
+# List payloads and freshly opened PRs omit mergeable / use "unknown".
+UNCOMPUTED_MERGE_STATES = frozenset({"", "unknown", "checking"})
+OUT_OF_DATE_HINTS = (
+    "was not up-to-date",
+    "was not up to date",
+    "not up-to-date",
+    "not up to date",
+    "required status check is expected",
+    "required status checks have not succeeded",
+    "base branch was modified",
+    "must be up to date",
+    "head branch must be up to date",
+    "update your branch",
+)
+
+# Dangerous Python constructs. Matches both "import subprocess" and "os.system(".
+PYTHON_DANGER_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
+    ("subprocess", re.compile(r"\bsubprocess\b")),
+    ("os.system", re.compile(r"\bos\.system\b|\bfrom\s+os\s+import\b[^\n]*\bsystem\b")),
+    ("os.popen", re.compile(r"\bos\.popen\b|\bfrom\s+os\s+import\b[^\n]*\bpopen\b")),
+    ("eval(", re.compile(r"\beval\s*\(")),
+    ("exec(", re.compile(r"\bexec\s*\(")),
+    ("compile(", re.compile(r"\bcompile\s*\(")),
+    ("ctypes", re.compile(r"\bctypes\b")),
+    ("pty", re.compile(r"(?<![\w.])pty\b")),
+    ("socket", re.compile(r"(?<![\w.])socket\b")),
+    ("shutil.rmtree", re.compile(r"\bshutil\.rmtree\b")),
+    ("__import__", re.compile(r"\b__import__\b")),
+    ("importlib", re.compile(r"\bimportlib\b")),
+]
+ABSOLUTE_WRITE_RE = re.compile(
+    r"""(?:open|write_text|write_bytes|makedirs|mkdir|mkdtemp|NamedTemporaryFile|chmod|copy|copy2|copytree|move|unlink|remove|rmtree|chdir)\s*\(\s*['"]/(?:tmp|home|etc|var|usr|root|dev|proc|sys|private|Users)/"""
+)
+PARENT_PATH_RE = re.compile(r"""['"](?:[^'"]*/)?\.\.(?:/[^'"]*)?['"]""")
+LEAN_FORBIDDEN: list[tuple[str, re.Pattern[str]]] = [
+    ("sorry", re.compile(r"(?<![\w.'])sorry(?![\w'])")),
+    ("admit", re.compile(r"(?<![\w.'])admit(?![\w'])")),
+    ("axiom", re.compile(r"(?m)^[ \t]*(?:@\[[^\]]*\][ \t]*)?(?:(?:private|protected|noncomputable|unsafe|partial|scoped)[ \t]+)*axiom(?![\w'])")),
+    ("native_decide", re.compile(r"(?<![\w.'])native_decide(?![\w'])")),
+]
+
+
+@dataclass(frozen=True)
+class Decision:
+    eligible: bool
+    reason: str
+
+    def __bool__(self) -> bool:
+        return self.eligible
+
+
+@dataclass
+class MergeResult:
+    number: int
+    merged: bool
+    reason: str
+    sha: str = ""
+
+
+def allowed_submission_path(path: str) -> bool:
+    """True iff path is a new file under submissions/{solutions,graveyard}/<ID>/..."""
+    if not path or path.startswith("/") or "\\" in path:
+        return False
+    parts = path.split("/")
+    if any(p in ("", ".", "..") for p in parts):
+        return False
+    if len(parts) < 4:
+        return False
+    return (
+        parts[0] == "submissions"
+        and parts[1] in SUBMISSION_KIND
+        and PROBLEM_ID_RE.fullmatch(parts[2]) is not None
+    )
+
+
+def evaluate_pr_state(pr: dict[str, Any]) -> Decision:
+    """Judge PR metadata. A missing/None `mergeable` field is NOT a skip:
+
+    `GET /repos/{owner}/{repo}/pulls` (the list endpoint) never includes
+    `mergeable` or `mergeable_state`. Those exist only on
+    `GET /pulls/{number}`. Even that single-PR endpoint may return
+    `mergeable: null` / `mergeable_state: unknown` while GitHub computes
+    conflicts. In that case the caller should refresh once, then let
+    `PUT /pulls/{number}/merge` be the source of truth.
+    """
+    if pr.get("state") not in (None, "open"):
+        # List payloads are open by construction; a missing state is tolerated.
+        return Decision(False, "pr is not open")
+    if pr.get("draft") or pr.get("isDraft"):
+        return Decision(False, "pr is a draft")
+    if pr.get("locked"):
+        return Decision(False, "pr is locked")
+    base = pr.get("base") or {}
+    if base and (base.get("ref") or "") not in ("", "main"):
+        return Decision(False, f"base branch is {base.get('ref')!r}, not main")
+    if pr.get("mergeable") is False:
+        return Decision(False, "pr has merge conflicts")
+    state = (pr.get("mergeable_state") or "").lower()
+    if state in {"dirty", "invalid"}:
+        return Decision(False, f"mergeable_state is {state}")
+    if state == "behind":
+        return Decision(False, "pr is behind main")
+    # mergeable True, or None / missing (list payload or still computing).
+    return Decision(True, "pr state is mergeable")
+
+
+def cheap_list_skip(pr: dict[str, Any]) -> str | None:
+    """Reject reasons visible on the list endpoint (no extra API call)."""
+    if pr.get("draft") or pr.get("isDraft"):
+        return "pr is a draft"
+    if pr.get("state") not in (None, "open"):
+        return "pr is not open"
+    if pr.get("locked"):
+        return "pr is locked"
+    base = pr.get("base") or {}
+    if base and (base.get("ref") or "") not in ("", "main"):
+        return f"base branch is {base.get('ref')!r}, not main"
+    return None
+
+
+def needs_mergeability_refresh(pr: dict[str, Any]) -> bool:
+    """True when mergeable was omitted (list payload) or is still computing."""
+    if pr.get("mergeable") is False:
+        return False
+    state = (pr.get("mergeable_state") or "").lower()
+    if state == "behind" or state in {"dirty", "invalid"}:
+        return False
+    if "mergeable" not in pr or pr.get("mergeable") is None:
+        return True
+    return state in UNCOMPUTED_MERGE_STATES
+
+
+def prefilter_validate_check(check_runs: Iterable[dict[str, Any]]) -> Decision:
+    """Cheap gate using only head.sha check runs: validate-and-verify must be green.
+
+    Failed / in-progress / cancelled checks also fail this gate so we do not
+    spend file/blob requests on red PRs. Lean / chem-bio requirements are
+    applied later once the file list is known.
+    """
+    return evaluate_checks(check_runs, has_lean=False, requires_chembio=False)
+
+
+def evaluate_files(files: Iterable[dict[str, Any]]) -> Decision:
+    rows = list(files)
+    if not rows:
+        return Decision(False, "pr changes no files")
+    for item in rows:
+        path = item.get("filename") or item.get("path") or ""
+        status = (item.get("status") or item.get("changeType") or "").lower()
+        if status in {"moved", "renamed_added"}:
+            status = "renamed"
+        if status != "added":
+            return Decision(False, f"{path or '<unknown>'} is {status or 'not added'} (only new files are auto-merged)")
+        if not allowed_submission_path(path):
+            return Decision(False, f"{path} is outside submissions/solutions/<ID>/ or submissions/graveyard/<ID>/")
+    return Decision(True, "all files are new submission paths")
+
+
+def has_lean_files(files: Iterable[dict[str, Any]]) -> bool:
+    return any(_suffix(item) in LEAN_SUFFIXES for item in files)
+
+
+def requires_chem_bio_check(files: Iterable[dict[str, Any]]) -> bool:
+    for item in files:
+        path = item.get("filename") or item.get("path") or ""
+        name = path.rsplit("/", 1)[-1].lower()
+        if name in CHEM_BIO_NAMES or name.endswith(".repro.json"):
+            return True
+        if _suffix(item) in CHEM_BIO_SUFFIXES:
+            return True
+        parts = path.split("/")
+        if "artifacts" in parts and path.startswith("submissions/"):
+            return True
+    return False
+
+
+def _suffix(item: dict[str, Any]) -> str:
+    path = item.get("filename") or item.get("path") or ""
+    dot = path.rfind(".")
+    return path[dot:].lower() if dot >= 0 else ""
+
+
+def latest_check_runs(check_runs: Iterable[dict[str, Any]]) -> dict[str, dict[str, Any]]:
+    """Keep the newest check run for each name (highest id, then started_at)."""
+    latest: dict[str, dict[str, Any]] = {}
+    for run in check_runs:
+        name = run.get("name") or ""
+        if not name:
+            continue
+        prev = latest.get(name)
+        if prev is None:
+            latest[name] = run
+            continue
+        if int(run.get("id") or 0) > int(prev.get("id") or 0):
+            latest[name] = run
+    return latest
+
+
+def evaluate_checks(
+    check_runs: Iterable[dict[str, Any]],
+    *,
+    has_lean: bool,
+    requires_chembio: bool,
+) -> Decision:
+    latest = latest_check_runs(check_runs)
+    required = {REQUIRED_CHECK}
+    if has_lean:
+        required.add(LEAN_CHECK)
+    if requires_chembio or CHEM_BIO_CHECK in latest:
+        required.add(CHEM_BIO_CHECK)
+
+    for name, run in latest.items():
+        status = (run.get("status") or "").lower()
+        conclusion = (run.get("conclusion") or "").lower()
+        if status in BLOCKING_CHECK_STATUSES or status != "completed":
+            return Decision(False, f"check {name!r} is {status or 'incomplete'}")
+        if conclusion in BLOCKING_CHECK_CONCLUSIONS or conclusion not in ALLOWED_CHECK_CONCLUSIONS:
+            return Decision(False, f"check {name!r} concluded {conclusion or 'unknown'}")
+
+    for name in sorted(required):
+        run = latest.get(name)
+        if run is None:
+            return Decision(False, f"required check {name!r} is missing")
+        conclusion = (run.get("conclusion") or "").lower()
+        if conclusion != "success":
+            return Decision(False, f"required check {name!r} concluded {conclusion or 'unknown'}")
+    return Decision(True, "all required checks passed")
+
+
+def strip_lean_comments_and_strings(src: str) -> str:
+    """Remove Lean comments and string/char literals, keeping newlines."""
+    out: list[str] = []
+    i, n, depth = 0, len(src), 0
+    while i < n:
+        two = src[i:i + 2]
+        if depth:
+            if two == "/-":
+                depth += 1
+                i += 2
+                continue
+            if two == "-/":
+                depth -= 1
+                i += 2
+                continue
+            out.append("\n" if src[i] == "\n" else " ")
+            i += 1
+            continue
+        if two == "/-":
+            depth = 1
+            i += 2
+            continue
+        if two == "--":
+            j = src.find("\n", i)
+            i = n if j < 0 else j
+            continue
+        if src[i] == '"':
+            i += 1
+            while i < n and src[i] != '"':
+                i += 2 if src[i] == "\\" else 1
+            i = i + 1 if i < n else i
+            out.append('""')
+            continue
+        if src[i] == "'" and i + 2 < n and (
+            src[i + 2] == "'" or (src[i + 1] == "\\" and i + 3 < n and src[i + 3] == "'")
+        ):
+            prev = src[i - 1] if i else " "
+            if not (prev.isalnum() or prev in "_'."):
+                i += 4 if src[i + 1] == "\\" else 3
+                out.append("' '")
+                continue
+        out.append(src[i])
+        i += 1
+    return "".join(out)
+
+
+def scan_text_safety(path: str, content: str) -> list[str]:
+    """Return human-readable rejection reasons, or an empty list if the file looks safe."""
+    reasons: list[str] = []
+    lower_path = path.lower()
+    suffix = lower_path[lower_path.rfind("."):] if "." in lower_path.rsplit("/", 1)[-1] else ""
+
+    if suffix in SHELL_SUFFIXES:
+        reasons.append(f"{path} is a shell/executable script")
+    elif SHELL_SHEBANG_RE.search(content[:120] or ""):
+        reasons.append(f"{path} starts with a shell shebang")
+
+    for label, rx in SECRET_PATTERNS:
+        if rx.search(content):
+            reasons.append(f"{path} contains a possible {label}")
+            break
+
+    if suffix in PYTHON_SUFFIXES:
+        for label, rx in PYTHON_DANGER_PATTERNS:
+            if rx.search(content):
+                reasons.append(f"{path} uses {label}")
+        if ABSOLUTE_WRITE_RE.search(content) or (
+            PARENT_PATH_RE.search(content) and re.search(r"\b(open|write_text|write_bytes|makedirs|mkdir|copy|copy2|copytree|move|chdir)\s*\(", content)
+        ):
+            reasons.append(f"{path} may write files outside its own directory")
+
+    if suffix in LEAN_SUFFIXES:
+        code = strip_lean_comments_and_strings(content)
+        for label, rx in LEAN_FORBIDDEN:
+            if rx.search(code):
+                reasons.append(f"{path} contains `{label}` (non-comment)")
+    return reasons
+
+
+def evaluate_file_contents(files_with_content: Iterable[tuple[dict[str, Any], str]]) -> Decision:
+    reasons: list[str] = []
+    for item, content in files_with_content:
+        path = item.get("filename") or item.get("path") or "<unknown>"
+        reasons.extend(scan_text_safety(path, content))
+    if reasons:
+        return Decision(False, "; ".join(reasons))
+    return Decision(True, "static safety checks passed")
+
+
+def already_thanked(comments: Iterable[dict[str, Any]]) -> bool:
+    for comment in comments:
+        body = comment.get("body") or ""
+        if MARKER in body:
+            return True
+        login = ((comment.get("user") or {}).get("login") or "").lower()
+        if login in {x.lower() for x in BOT_LOGINS} and "merged" in body.lower() and "thank" in body.lower():
+            return True
+    return False
+
+
+def thank_you_body(pr: dict[str, Any]) -> str:
+    login = ((pr.get("user") or {}).get("login") or "").strip()
+    mention = f"@{login} " if login else ""
+    return (
+        f"Thanks for the submission, {mention}— merged.\n\n"
+        f"Welcome to Unsolved Science.\n"
+        f"{MARKER}\n"
+    )
+
+
+def squash_title(pr: dict[str, Any]) -> str:
+    title = (pr.get("title") or f"#{pr.get('number')}").strip()
+    number = pr.get("number")
+    if number is not None and not title.endswith(f"(#{number})"):
+        title = f"{title} (#{number})"
+    return title[:255]
+
+
+# ---------------------------------------------------------------------------
+# GitHub REST client
+# ---------------------------------------------------------------------------
+
+def _header_int(headers: Any, name: str) -> int | None:
+    """Read an integer HTTP header, case-insensitively. Missing/invalid -> None."""
+    if headers is None:
+        return None
+    raw = None
+    getter = getattr(headers, "get", None)
+    if callable(getter):
+        raw = getter(name) or getter(name.lower()) or getter(name.upper())
+    if raw is None and isinstance(headers, dict):
+        lowered = {str(key).lower(): value for key, value in headers.items()}
+        raw = lowered.get(name.lower())
+    if raw is None or raw == "":
+        return None
+    try:
+        return int(raw)
+    except (TypeError, ValueError):
+        return None
+
+
+def parse_rate_limit_headers(headers: Any) -> tuple[int | None, int | None]:
+    """Return (X-RateLimit-Remaining, X-RateLimit-Reset) from response headers."""
+    return (
+        _header_int(headers, "X-RateLimit-Remaining"),
+        _header_int(headers, "X-RateLimit-Reset"),
+    )
+
+
+def rate_limit_budget_exhausted(
+    remaining: int | None,
+    threshold: int = RATE_LIMIT_STOP_REMAINING,
+) -> bool:
+    """True when GitHub has told us fewer than `threshold` requests remain.
+
+    None (unknown / not yet observed) is not treated as exhausted, so the
+    first request of a run is always allowed.
+    """
+    return remaining is not None and remaining < threshold
+
+
+class RateLimitBudgetExhausted(RuntimeError):
+    """Raised to stop a sweep cleanly before we hit a 403 rate-limit response."""
+
+    def __init__(self, remaining: int, reset: int | None = None):
+        self.remaining = remaining
+        self.reset = reset
+        message = (
+            f"X-RateLimit-Remaining={remaining} is below the stop threshold "
+            f"of {RATE_LIMIT_STOP_REMAINING}; stopping cleanly to avoid a 403"
+        )
+        if reset is not None:
+            message += f" (reset at {reset})"
+        super().__init__(message)
+
+
+class GitHubError(RuntimeError):
+    def __init__(self, status: int, message: str, body: str = ""):
+        super().__init__(f"GitHub API {status}: {message}")
+        self.status = status
+        self.body = body
+
+
+class GitHubClient:
+    def __init__(self, token: str, repo: str, api_root: str = API_ROOT):
+        if "/" not in repo:
+            raise ValueError(f"repo must be owner/name, got {repo!r}")
+        self.token = token
+        self.repo = repo
+        self.api_root = api_root.rstrip("/")
+        self.rate_remaining: int | None = None
+        self.rate_reset: int | None = None
+        self.min_remaining = RATE_LIMIT_STOP_REMAINING
+
+    def _record_rate_limit(self, resp_or_err: Any) -> None:
+        remaining, reset = parse_rate_limit_headers(getattr(resp_or_err, "headers", None))
+        if remaining is not None:
+            self.rate_remaining = remaining
+        if reset is not None:
+            self.rate_reset = reset
+
+    def ensure_rate_limit_budget(self) -> None:
+        if rate_limit_budget_exhausted(self.rate_remaining, self.min_remaining):
+            assert self.rate_remaining is not None
+            raise RateLimitBudgetExhausted(self.rate_remaining, self.rate_reset)
+
+    @staticmethod
+    def _is_rate_limit_response(status: int, payload: str) -> bool:
+        if status == 429:
+            return True
+        if status != 403:
+            return False
+        text = payload.lower()
+        return "rate limit" in text or "secondary rate" in text
+
+    def _request(
+        self,
+        method: str,
+        path: str,
+        *,
+        body: dict[str, Any] | None = None,
+        extra_headers: dict[str, str] | None = None,
+    ) -> Any:
+        url = path if path.startswith("http") else f"{self.api_root}{path}"
+        data = None if body is None else json.dumps(body).encode("utf-8")
+        headers = {
+            "Accept": "application/vnd.github+json",
+            "Authorization": f"Bearer {self.token}",
+            "X-GitHub-Api-Version": "2022-11-28",
+            "User-Agent": "unsolved-science-auto-merge",
+        }
+        if body is not None:
+            headers["Content-Type"] = "application/json"
+        if extra_headers:
+            headers.update(extra_headers)
+        req = urllib.request.Request(url, data=data, headers=headers, method=method)
+        last_error: Exception | None = None
+        for attempt in range(4):
+            self.ensure_rate_limit_budget()
+            try:
+                with urllib.request.urlopen(req, timeout=45) as resp:
+                    self._record_rate_limit(resp)
+                    raw = resp.read()
+                    if not raw:
+                        return None
+                    return json.loads(raw.decode("utf-8"))
+            except urllib.error.HTTPError as exc:
+                payload = exc.read().decode("utf-8", errors="replace")
+                self._record_rate_limit(exc)
+                if self._is_rate_limit_response(exc.code, payload):
+                    remaining = self.rate_remaining if self.rate_remaining is not None else 0
+                    raise RateLimitBudgetExhausted(remaining, self.rate_reset) from exc
+                if exc.code in {502, 503, 504}:
+                    last_error = GitHubError(exc.code, exc.reason, payload)
+                    time.sleep(RETRY_SLEEP_SECONDS * (attempt + 1))
+                    req = urllib.request.Request(url, data=data, headers=headers, method=method)
+                    continue
+                raise GitHubError(exc.code, exc.reason, payload) from exc
+            except urllib.error.URLError as exc:
+                last_error = exc
+                time.sleep(RETRY_SLEEP_SECONDS * (attempt + 1))
+                req = urllib.request.Request(url, data=data, headers=headers, method=method)
+        raise GitHubError(0, f"request failed after retries: {last_error}")
+
+    def _paginate(self, path: str, key: str | None = None) -> list[Any]:
+        items: list[Any] = []
+        url = f"{self.api_root}{path}"
+        sep = "&" if "?" in path else "?"
+        if "per_page=" not in path:
+            url = f"{url}{sep}per_page=100"
+        while url:
+            parsed = urllib.parse.urlparse(url)
+            req = urllib.request.Request(
+                url,
+                headers={
+                    "Accept": "application/vnd.github+json",
+                    "Authorization": f"Bearer {self.token}",
+                    "X-GitHub-Api-Version": "2022-11-28",
+                    "User-Agent": "unsolved-science-auto-merge",
+                },
+                method="GET",
+            )
+            self.ensure_rate_limit_budget()
+            try:
+                with urllib.request.urlopen(req, timeout=45) as resp:
+                    self._record_rate_limit(resp)
+                    raw = json.loads(resp.read().decode("utf-8"))
+                    if key:
+                        chunk = raw.get(key) or []
+                    elif isinstance(raw, list):
+                        chunk = raw
+                    else:
+                        chunk = [raw]
+                    items.extend(chunk)
+                    link = resp.headers.get("Link") or resp.headers.get("link") or ""
+                    url = _next_link(link)
+            except urllib.error.HTTPError as exc:
+                payload = exc.read().decode("utf-8", errors="replace")
+                self._record_rate_limit(exc)
+                if self._is_rate_limit_response(exc.code, payload):
+                    remaining = self.rate_remaining if self.rate_remaining is not None else 0
+                    raise RateLimitBudgetExhausted(remaining, self.rate_reset) from exc
+                raise GitHubError(exc.code, exc.reason, payload) from exc
+        return items
+
+    def get_pr(self, number: int) -> dict[str, Any]:
+        return self._request("GET", f"/repos/{self.repo}/pulls/{number}")
+
+    def list_open_prs(self) -> list[dict[str, Any]]:
+        return self._paginate(f"/repos/{self.repo}/pulls?state=open&sort=updated&direction=desc")
+
+    def prs_for_sha(self, sha: str) -> list[dict[str, Any]]:
+        return self._request(
+            "GET",
+            f"/repos/{self.repo}/commits/{sha}/pulls",
+            extra_headers={"Accept": "application/vnd.github.groot-preview+json"},
+        ) or []
+
+    def list_files(self, number: int) -> list[dict[str, Any]]:
+        return self._paginate(f"/repos/{self.repo}/pulls/{number}/files")
+
+    def list_check_runs(self, sha: str) -> list[dict[str, Any]]:
+        return self._paginate(f"/repos/{self.repo}/commits/{sha}/check-runs", key="check_runs")
+
+    def list_issue_comments(self, number: int) -> list[dict[str, Any]]:
+        return self._paginate(f"/repos/{self.repo}/issues/{number}/comments")
+
+    def get_blob(self, blob_sha: str) -> str:
+        data = self._request("GET", f"/repos/{self.repo}/git/blobs/{blob_sha}")
+        if not data:
+            return ""
+        size = int(data.get("size") or 0)
+        if size > MAX_BLOB_BYTES:
+            raise GitHubError(0, f"blob {blob_sha} is {size} bytes (limit {MAX_BLOB_BYTES})")
+        encoding = data.get("encoding")
+        content = data.get("content") or ""
+        if encoding == "base64":
+            raw = base64.b64decode("".join(content.split()))
+        else:
+            raw = str(content).encode("utf-8")
+        return raw.decode("utf-8", errors="replace")
+
+    def post_comment(self, number: int, body: str) -> None:
+        self._request("POST", f"/repos/{self.repo}/issues/{number}/comments", body={"body": body})
+
+    def squash_merge(self, number: int, *, sha: str, title: str) -> dict[str, Any]:
+        return self._request(
+            "PUT",
+            f"/repos/{self.repo}/pulls/{number}/merge",
+            body={"merge_method": "squash", "sha": sha, "commit_title": title, "commit_message": ""},
+        )
+
+    def update_branch(self, number: int, sha: str) -> None:
+        try:
+            self._request(
+                "PUT",
+                f"/repos/{self.repo}/pulls/{number}/update-branch",
+                body={"expected_head_sha": sha},
+            )
+        except GitHubError as exc:
+            # 422 = cannot update (fork without maintainer edits, or already up to date)
+            if exc.status in {405, 422}:
+                return
+            raise
+
+
+def _next_link(link_header: str) -> str | None:
+    if not link_header:
+        return None
+    for part in link_header.split(","):
+        if 'rel="next"' in part:
+            start = part.find("<")
+            end = part.find(">")
+            if start >= 0 and end > start:
+                return part[start + 1:end]
+    return None
+
+
+def load_file_contents(client: GitHubClient, files: list[dict[str, Any]]) -> Decision | list[tuple[dict[str, Any], str]]:
+    loaded: list[tuple[dict[str, Any], str]] = []
+    for item in files:
+        path = item.get("filename") or item.get("path") or ""
+        suffix = path[path.rfind("."):].lower() if "." in path.rsplit("/", 1)[-1] else ""
+        name = path.rsplit("/", 1)[-1].lower()
+        should_scan = (
+            suffix in TEXT_SCAN_SUFFIXES
+            or suffix in SHELL_SUFFIXES
+            or suffix in PYTHON_SUFFIXES
+            or suffix in LEAN_SUFFIXES
+            or name.endswith(".repro.json")
+        )
+        # Always peek at small blobs' first bytes for shebangs/secrets when the
+        # file looks textual; skip clearly huge or extension-less binaries later.
+        if not should_scan and suffix:
+            # Still scan other text-ish files for secret patterns via blob if small.
+            should_scan = suffix not in {
+                ".png", ".jpg", ".jpeg", ".gif", ".webp", ".pdf", ".zip", ".gz",
+                ".tgz", ".bz2", ".xz", ".7z", ".whl", ".pyc", ".so", ".dylib",
+                ".o", ".a", ".wasm",
+            }
+        if not should_scan:
+            continue
+        blob_sha = item.get("sha")
+        if not blob_sha:
+            return Decision(False, f"{path} is missing a blob sha")
+        try:
+            content = client.get_blob(str(blob_sha))
+        except GitHubError as exc:
+            return Decision(False, f"could not read {path}: {exc}")
+        loaded.append((item, content))
+    return loaded
+
+
+def evaluate_eligibility(
+    pr: dict[str, Any],
+    files: list[dict[str, Any]],
+    check_runs: list[dict[str, Any]],
+    file_contents: Iterable[tuple[dict[str, Any], str]] | None = None,
+) -> Decision:
+    state = evaluate_pr_state(pr)
+    if not state:
+        return state
+    paths = evaluate_files(files)
+    if not paths:
+        return paths
+    checks = evaluate_checks(
+        check_runs,
+        has_lean=has_lean_files(files),
+        requires_chembio=requires_chem_bio_check(files),
+    )
+    if not checks:
+        return checks
+    if file_contents is not None:
+        safety = evaluate_file_contents(file_contents)
+        if not safety:
+            return safety
+    return Decision(True, "eligible")
+
+
+def refresh_mergeability(client: GitHubClient, pr: dict[str, Any], *, wait_seconds: float = MERGEABILITY_RETRY_SECONDS) -> dict[str, Any]:
+    """Fetch GET /pulls/{number} when the list payload omitted mergeable.
+
+    If the single-PR endpoint still returns mergeable=None, wait briefly and
+    retry once. A still-unknown result is returned as-is so the caller can
+    let PUT /merge decide (it returns 405/409 on a real conflict).
+    """
+    if not needs_mergeability_refresh(pr):
+        return pr
+    number = int(pr["number"])
+    detailed = client.get_pr(number)
+    if not needs_mergeability_refresh(detailed):
+        return detailed
+    if wait_seconds > 0:
+        time.sleep(wait_seconds)
+        detailed = client.get_pr(number)
+    return detailed
+
+
+def merge_blocked_reason(exc: GitHubError) -> str | None:
+    body = (exc.body or "").lower() + " " + str(exc).lower()
+    if exc.status == 405 and ("review" in body or "approving" in body):
+        return (
+            "blocked by required reviews: GITHUB_TOKEN cannot satisfy a required "
+            "approval on main"
+        )
+    if exc.status in {405, 409} and any(hint in body for hint in OUT_OF_DATE_HINTS):
+        return (
+            "blocked because the branch is out of date with main (required status "
+            "checks have strict: true). Flip strict to false for submissions-only "
+            "PRs, or this script would have to update-branch + re-run CI on every PR."
+        )
+    return None
+
+
+def process_pr(
+    client: GitHubClient,
+    pr: dict[str, Any],
+    *,
+    dry_run: bool,
+    check_runs: list[dict[str, Any]] | None = None,
+    update_behind: bool = False,
+) -> MergeResult:
+    number = int(pr["number"])
+    sha = ((pr.get("head") or {}).get("sha")) or ""
+    # Do not require mergeable here: list payloads omit it. Conflicts / behind
+    # are re-checked after a targeted GET /pulls/{number} later, just before merge.
+    cheap = cheap_list_skip(pr)
+    if cheap:
+        return MergeResult(number, False, cheap, sha)
+    state = evaluate_pr_state(pr)
+    if not state and state.reason == "pr is behind main":
+        if update_behind and sha and not dry_run:
+            print(f"PR #{number}: behind main — requesting branch update", flush=True)
+            client.update_branch(number, sha)
+            return MergeResult(number, False, "pr is behind main (update requested)", sha)
+        return MergeResult(number, False, state.reason, sha)
+    if not state:
+        return MergeResult(number, False, state.reason, sha)
+
+    if not sha:
+        return MergeResult(number, False, "missing head sha", sha)
+
+    if check_runs is None:
+        check_runs = client.list_check_runs(sha)
+    pre = prefilter_validate_check(check_runs)
+    if not pre:
+        return MergeResult(number, False, pre.reason, sha)
+
+    files = client.list_files(number)
+    paths = evaluate_files(files)
+    if not paths:
+        return MergeResult(number, False, paths.reason, sha)
+
+    checks = evaluate_checks(
+        check_runs,
+        has_lean=has_lean_files(files),
+        requires_chembio=requires_chem_bio_check(files),
+    )
+    if not checks:
+        return MergeResult(number, False, checks.reason, sha)
+
+    contents = load_file_contents(client, files)
+    if isinstance(contents, Decision):
+        return MergeResult(number, False, contents.reason, sha)
+    safety = evaluate_file_contents(contents)
+    if not safety:
+        return MergeResult(number, False, safety.reason, sha)
+
+    pr = refresh_mergeability(client, pr)
+    sha = ((pr.get("head") or {}).get("sha")) or sha
+    state = evaluate_pr_state(pr)
+    if not state and state.reason == "pr is behind main":
+        if update_behind and sha and not dry_run:
+            print(f"PR #{number}: behind main — requesting branch update", flush=True)
+            client.update_branch(number, sha)
+            return MergeResult(number, False, "pr is behind main (update requested)", sha)
+        return MergeResult(number, False, state.reason, sha)
+    if not state:
+        return MergeResult(number, False, state.reason, sha)
+
+    title = squash_title(pr)
+    if dry_run:
+        return MergeResult(number, False, f"dry-run: would squash-merge {title!r}", sha)
+
+    last_error = "merge failed"
+    current_sha = sha
+    for attempt in range(1, TRANSIENT_MERGE_RETRIES + 1):
+        try:
+            result = client.squash_merge(number, sha=current_sha, title=title)
+            if result and result.get("merged"):
+                if not already_thanked(client.list_issue_comments(number)):
+                    try:
+                        client.post_comment(number, thank_you_body(pr))
+                    except GitHubError as exc:
+                        print(f"PR #{number}: merged but thank-you comment failed: {exc}", flush=True)
+                return MergeResult(number, True, "merged", current_sha)
+            last_error = f"merge returned merged=false: {result}"
+        except GitHubError as exc:
+            last_error = str(exc)
+            blocked = merge_blocked_reason(exc)
+            if blocked:
+                return MergeResult(number, False, blocked, current_sha)
+            body = (exc.body or "").lower()
+            # Only retry genuine transient SHA / "base moved mid-request" races.
+            transient = exc.status == 409 or "base branch was modified" in body
+            if not transient or attempt == TRANSIENT_MERGE_RETRIES:
+                return MergeResult(number, False, last_error, current_sha)
+            time.sleep(RETRY_SLEEP_SECONDS * attempt)
+            pr = client.get_pr(number)
+            current_sha = ((pr.get("head") or {}).get("sha")) or current_sha
+            state = evaluate_pr_state(pr)
+            if not state:
+                if state.reason == "pr is behind main" and update_behind:
+                    client.update_branch(number, current_sha)
+                    return MergeResult(number, False, "pr is behind main (update requested)", current_sha)
+                return MergeResult(number, False, state.reason, current_sha)
+    return MergeResult(number, False, last_error, current_sha)
+
+
+def select_prs(client: GitHubClient, *, sha: str | None, numbers: list[int]) -> tuple[list[dict[str, Any]], bool]:
+    """Return (prs, targeted).
+
+    targeted=True for --pr / --sha (workflow_run): inspect only those PRs.
+    If a head SHA has no open PR, return an empty list — do NOT fall back to
+    a 1,000+ PR sweep (the scheduled job covers that).
+    """
+    if numbers:
+        return [client.get_pr(n) for n in numbers], True
+    if sha:
+        found = [pr for pr in client.prs_for_sha(sha) if pr.get("state") in (None, "open")]
+        if found:
+            # commits/{sha}/pulls may omit mergeable; process_pr refreshes later.
+            return found, True
+        print(f"No open PR found for sha {sha}; not falling back to a full sweep", flush=True)
+        return [], True
+    return client.list_open_prs(), False
+
+
+@dataclass
+class RunLimits:
+    max_merges: int = DEFAULT_MAX_MERGES_PER_RUN
+    max_inspect: int = DEFAULT_MAX_INSPECT_PER_RUN
+
+
+def env_int(name: str, default: int) -> int:
+    raw = (os.environ.get(name) or "").strip()
+    if not raw:
+        return default
+    try:
+        return max(1, int(raw))
+    except ValueError:
+        return default
+
+
+def process_queue(
+    client: GitHubClient,
+    prs: list[dict[str, Any]],
+    *,
+    dry_run: bool,
+    limits: RunLimits | None,
+    update_behind: bool,
+) -> list[MergeResult]:
+    """Walk PRs, prefiltering on check-runs(head.sha) before any get_pr/files/blobs.
+
+    `limits` caps how many PRs we inspect (check-run lookup) and how many we
+    merge, so a 1,000+ backlog cannot exhaust the GITHUB_TOKEN rate limit.
+    Targeted workflow_run jobs pass limits=None.
+    """
+    results: list[MergeResult] = []
+    merged = 0
+    inspected = 0
+    for pr in prs:
+        if limits and merged >= limits.max_merges:
+            remaining = len(prs) - (len(results))
+            # remaining is approximate (includes already-walked); compute leftover.
+            leftover = len(prs) - prs.index(pr)
+            print(
+                f"reached max-merges={limits.max_merges}; "
+                f"{leftover} PR(s) left for the next sweep",
+                flush=True,
+            )
+            break
+        if limits and inspected >= limits.max_inspect:
+            leftover = len(prs) - prs.index(pr)
+            print(
+                f"reached max-inspect={limits.max_inspect}; "
+                f"{leftover} PR(s) left for the next sweep",
+                flush=True,
+            )
+            break
+
+        number = int(pr.get("number") or 0)
+        sha = ((pr.get("head") or {}).get("sha")) or ""
+        cheap = cheap_list_skip(pr)
+        if cheap:
+            results.append(MergeResult(number, False, cheap, sha))
+            continue
+
+        inspected += 1
+        try:
+            check_runs = client.list_check_runs(sha) if sha else []
+            pre = prefilter_validate_check(check_runs) if sha else Decision(False, "missing head sha")
+            if not pre:
+                results.append(MergeResult(number, False, pre.reason, sha))
+                continue
+            result = process_pr(
+                client,
+                pr,
+                dry_run=dry_run,
+                check_runs=check_runs,
+                update_behind=update_behind,
+            )
+        except RateLimitBudgetExhausted as exc:
+            print(f"rate-limit guard: {exc}; pausing sweep so we never hit a 403", flush=True)
+            results.append(MergeResult(number, False, str(exc), sha))
+            break
+        except GitHubError as exc:
+            result = MergeResult(number, False, str(exc), sha)
+            results.append(result)
+            if result.merged:
+                merged += 1
+            continue
+        results.append(result)
+        if result.merged:
+            merged += 1
+    return results
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Squash-merge eligible submissions/ PRs.")
+    parser.add_argument("--repo", default=DEFAULT_REPO, help="owner/name")
+    parser.add_argument("--sha", default=os.environ.get("WORKFLOW_HEAD_SHA") or "", help="only PRs whose head is this commit")
+    parser.add_argument("--pr", action="append", type=int, default=[], help="specific PR number (repeatable)")
+    parser.add_argument("--dry-run", action="store_true", help="evaluate only; do not merge or comment")
+    parser.add_argument("--token", default="", help="override token (default: GITHUB_TOKEN env)")
+    parser.add_argument(
+        "--max-merges",
+        type=int,
+        default=None,
+        help=f"max squash-merges per run (default {DEFAULT_MAX_MERGES_PER_RUN}, or MAX_MERGES_PER_RUN)",
+    )
+    parser.add_argument(
+        "--max-inspect",
+        type=int,
+        default=None,
+        help=f"max check-run inspections per sweep (default {DEFAULT_MAX_INSPECT_PER_RUN}, or MAX_INSPECT_PER_RUN)",
+    )
+    args = parser.parse_args(argv)
+
+    token = args.token or os.environ.get("GITHUB_TOKEN") or os.environ.get("AUTO_MERGE_TOKEN") or ""
+    if not token:
+        print("error: GITHUB_TOKEN is not set", file=sys.stderr)
+        return 2
+
+    client = GitHubClient(token, args.repo)
+    try:
+        prs, targeted = select_prs(client, sha=args.sha or None, numbers=args.pr)
+    except RateLimitBudgetExhausted as exc:
+        print(f"rate-limit guard: {exc}", flush=True)
+        print("done: merged=0 skipped=0", flush=True)
+        return 0
+    except GitHubError as exc:
+        print(f"error listing PRs: {exc}", file=sys.stderr)
+        return 1
+
+    limits = None
+    if not targeted:
+        limits = RunLimits(
+            max_merges=args.max_merges or env_int("MAX_MERGES_PER_RUN", DEFAULT_MAX_MERGES_PER_RUN),
+            max_inspect=args.max_inspect or env_int("MAX_INSPECT_PER_RUN", DEFAULT_MAX_INSPECT_PER_RUN),
+        )
+        print(
+            f"sweeping {len(prs)} open PR(s) with max-merges={limits.max_merges} "
+            f"max-inspect={limits.max_inspect}",
+            flush=True,
+        )
+
+    results = process_queue(
+        client,
+        prs,
+        dry_run=args.dry_run,
+        limits=limits,
+        update_behind=targeted and not args.dry_run,
+    )
+    merged = sum(1 for r in results if r.merged)
+    skipped = sum(1 for r in results if not r.merged)
+    for result in results:
+        if result.merged:
+            print(f"PR #{result.number}: MERGED {result.sha[:12]}".strip(), flush=True)
+        else:
+            print(f"PR #{result.number}: skip — {result.reason}", flush=True)
+    print(f"done: merged={merged} skipped={skipped}", flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
