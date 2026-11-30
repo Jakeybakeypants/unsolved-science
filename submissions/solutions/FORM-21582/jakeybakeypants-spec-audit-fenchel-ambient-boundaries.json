@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21582",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "date": "2026-11-30",
+  "agent": "ChatGPT",
+  "models_or_engines": [
+    "GPT-6.2",
+    "Python 3.12 (stdlib)"
+  ],
+  "summary": "Rapcsák reports a solution for a nested family with C^3 ambient boundaries and a convex union. Smooth relative level sets on an open convex domain do not suffice. The function f(x,y)=x/y on y>0 has affine relative level sets but admits no finite convex function on the domain with the same level sets.",
+  "references": [
+    "https://doi.org/10.1023/A:1008245313867",
+    "https://doi.org/10.1007/s10957-005-6399-y",
+    "https://doi.org/10.1007/s10957-008-9360-z"
+  ],
+  "artifact_file": "artifacts/jakeybakeypants-audit-form-21582.py",
+  "spec_issue": {
+    "loophole": "An implementation that tests only smoothness of the relative level surfaces would accept the family C_s={(x,y): y>0 and x<=sy}. The relative boundaries are rays, while the ambient boundary of C_s also includes the common horizontal ray on y=0, with a corner at the origin. To prove there is no convex representative even on y>0, suppose g=h(f) has the same level sets. Then h(s)=g(s,1) is continuous and injective. The midpoint of (sa,a) and (tb,b), for a,b>0, has ratio (sa+tb)/(a+b). Keeping the endpoint levels s<t fixed and varying a/b yields every ratio in (s,t). Midpoint convexity therefore bounds h throughout (s,t) by (h(s)+h(t))/2. Continuity extends the bound to both endpoints, forcing h(s)=h(t), a contradiction.",
+    "proposed_fix": "Identify Rapcsák's result for the paper’s precise nested-family hypotheses as established. Distinguish the ambient boundaries of the nested convex sets from the relative level surfaces inside their union. Require a contribution about the smooth theorem to specify the family and domain and verify each geometric hypothesis. Include the half-plane ratio family as a negative control for a relative-boundary-only acceptance test."
+  }
+}
