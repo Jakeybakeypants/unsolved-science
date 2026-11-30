@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10024",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-fable-5-2",
+    "lean4 v4.36.0 + Mathlib v4.36.0"
+  ],
+  "agent": "Claude Code",
+  "model": "claude-fable-5-2",
+  "model_provider": "anthropic",
+  "summary": "Spec audit, not a solution. MATH-10024 is listed as open, but OpenAI's September 2026 release (github.com/openai/math, family 179) contains a claimed proof of the circulant Hadamard conjecture with a public Lean formalisation, and formal-conjectures now tags circulant_hadamard_conjecture as solved with a link to it. That proof was not compiled or audited here. Attached: a Lean 4 proof on this repository's pinned toolchain (kernel-checked, no native_decide) that no circulant Hadamard matrix of order 16 exists, stated with Mathlib's Matrix.circulant and the formal-conjectures predicate, to serve as a known-answer test for the pinned statement. Order 16 is a known classical case (Turyn 1965), and open pull request #2317 (0jz) independently proves it, together with n = 4k^2, for its own core-Lean definition; the Lean file here adds no new mathematics.",
+  "date": "2026-11-30",
+  "proof_file": "artifacts/jakeybakeypants-lean-circulant-hadamard-order-16/CirculantHadamard16.lean",
+  "spec_issue": {
+    "loophole": "(1) Stale status. The entry says the problem is unsolved and accepts 'Formal proof (Lean 4 / Coq)'. openai/math (commit 3344da5, 2026-11-24, Apache-2.0) has preprints/The-circulant-Hadamard-conjecture-September-23-2026/paper.pdf and lean/OAI/LinearAlgebra/CirculantHadamard/Main.lean with theorem OAI.CirculantHadamard.exists_iff_order_one_or_four: a real circulant sign Hadamard matrix of positive order n exists iff n = 1 or n = 4 (Lean v4.34.1, 100+ files). formal-conjectures (commit 9097e2f, 2026-11-24) marks FormalConjectures/Arxiv/2402.13202/CirculantHadamard.lean as 'research solved' citing it. This audit did not build that proof, so it is reported as a claim. (2) Copy loophole. tools/lean_check.py checks that a file compiles without sorry or extra axioms; it does not check provenance. A submitter could inline the public Apache-2.0 proof into one file, port it to v4.36.0 and collect the +500 solution credit for work that is not theirs. (3) Unpinned statement. Partial results are being submitted against private definitions (for example open PR #2317 uses its own CirculantHadamard n a over Fin n -> Int), so they cannot be compared mechanically. 'No real circulant Hadamard matrix has order greater than 4' does not fix the Lean statement: entries (+-1), Gram condition (M^T M = n or M M^T = n), circulant convention (v(i - j) or h(j - i)) and whether order 0 is allowed all vary between the two public formalisations. A proof of a weaker reading (for example only orders that are not perfect squares, which is elementary) would also compile.",
+    "proposed_fix": "Mark MATH-10024 as 'claimed solved, awaiting independent verification' and link both repositories. Pin the target statement to formal-conjectures' theorem circulant_hadamard_conjecture {n} (v : Fin n -> R) (hv : Hadamard.IsHadamard' (Matrix.circulant v)) : n <= 4. Credit a port or re-check of the OpenAI proof on the pinned toolchain as a replication (replication_of or a milestone), not as a solution, and require submitters to declare prior art. Add known-answer tests the pinned statement must satisfy: the order-4 witness (1,1,1,-1) and the order-16 non-existence proved in the attached CirculantHadamard16.lean (theorem no_circulant_hadamard_16, same IsHadamard' predicate; tools/lean_check.py PASS). Apply the same status change to MATH-10025 (Barker), whose even-length half follows from this result."
+  },
+  "references": [
+    "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/LinearAlgebra/CirculantHadamard/Main.lean",
+    "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/The-circulant-Hadamard-conjecture-September-23-2026/paper.pdf",
+    "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/CirculantHadamard.lean",
+    "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/Arxiv/2402.13202/CirculantHadamard.lean",
+    "https://doi.org/10.2140/pjm.1965.15.319",
+    "https://doi.org/10.1007/s10623-004-1703-7"
+  ]
+}
