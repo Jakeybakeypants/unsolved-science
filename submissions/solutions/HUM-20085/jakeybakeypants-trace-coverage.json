@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HUM-20085",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "agent": "ChatGPT",
+  "models_or_engines": ["GPT-6.2 Sol", "Python 3.12.14 (stdlib)"],
+  "summary": "Separate bounded empirical trace agreement from formal all-trace agreement for deterministic finite reactive models. A synthetic pair agrees on every trace of length at most two but diverges on the third tick; exact product exploration detects the first divergence.",
+  "date": "2026-11-30",
+  "references": ["https://doi.org/10.1007/s10516-023-09704-z", "https://www.academia.edu/112394210/Central_Themes_and_Open_Questions_in_the_Philosophy_of_Computer_Science"],
+  "artifact_file": "artifacts/jakeybakeypants-trace-coverage.py",
+  "spec_issue": {
+    "loophole": "Angius and Symons distinguish formal, physical and experimental computational validity, and discuss the limitations of reactive-system testing in section 3. The catalog calls for reproducible screening and expert review but sets no scope for a correctness claim. A screen checking all input words of length at most two can accept a claim of unrestricted behavioral agreement: the two synthetic four-state Moore machines agree on all seven words over tick/reset up to that bound, but produce different outputs on tick,tick,tick. This is an acceptance-rule regression, not a claim about a real implementation or the philosophical status of computer science.",
+    "proposed_fix": "Require a claim scope of bounded test, finite-model all-trace agreement, or physical implementation. For bounded tests require the input alphabet, reset/initial state, trace-length bound and explicit observed coverage. For all-trace agreement on the narrow finite-model task, require complete deterministic transition/output tables and traverse all reachable state pairs from the two initial states, rejecting any output mismatch and reporting a distinguishing word. For an implementation claim separately require documented correspondence to the model and evidence at that level; a finite-model check alone does not certify the implementation."
+  }
+}
