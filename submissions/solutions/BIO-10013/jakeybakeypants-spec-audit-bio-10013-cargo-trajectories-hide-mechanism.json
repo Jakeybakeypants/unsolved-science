@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10013",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "summary": "BIO-10013 asks for an exact Golgi transport mechanism but does not require evidence that distinguishes competing mechanisms. An inline Python reproducer compares two toy mechanisms with identical cargo-stage trajectories. Adding initial-cisterna membership to the observation gives a total variation distance of 0.864665 at t=2.",
+  "date": "2026-11-30",
+  "payload": {
+    "repro_filename": "verify_bio_10013.py",
+    "repro_code": "from math import exp, isclose\n\n\ndef distributions(t, maturation):\n    p0 = exp(-t)\n    p1 = t * p0\n    cargo = (p0, p1, 1 - p0 - p1)\n    # Joint outcomes: (cargo stage, cargo still in initial cisterna).\n    joint = {(stage, maturation or stage == 0): p for stage, p in enumerate(cargo)}\n    return dict(enumerate(cargo)), joint\n\n\ndef tv(a, b):\n    return sum(abs(a.get(k, 0.0) - b.get(k, 0.0)) for k in a.keys() | b.keys()) / 2\n\n\ndef main():\n    times = [i / 100 for i in range(401)]\n    cargo_tv = max(tv(distributions(t, True)[0], distributions(t, False)[0]) for t in times)\n    _, maturation = distributions(2, True)\n    _, transfer = distributions(2, False)\n    joint_tv = tv(maturation, transfer)\n    assert cargo_tv == 0\n    assert isclose(joint_tv, 1 - exp(-2), abs_tol=1e-14)\n    print(f'Maximum cargo-stage TV over {len(times)} time points: {cargo_tv:.6f}')\n    print('The full observed paths also coincide when the two models share both waiting times.')\n    print(f'Joint cargo-stage and initial-cisterna membership TV at t=2: {joint_tv:.6f}')\n\n\nif __name__ == '__main__':\n    main()\n"
+  },
+  "spec_issue": {
+    "loophole": "The stated two-stage validation criteria do not require either stage to test a prediction that separates the proposed mechanism from an alternative. In the counterexample, two shared waiting times determine the entire observed cis-to-medial-to-trans cargo-stage trajectory. Under maturation, the cargo stays in its original cisterna while that cisterna changes stage identity. Under transfer between stable cisternae, the cargo moves to a different cisterna at each transition. Even continuous, noiseless observation of cargo stage cannot distinguish the models. Matching that trajectory in both simulation and experiment therefore confirms the kinetics, not the proposed mechanism. This is a gap in the written acceptance criteria, not a claim that a reviewer has accepted such evidence.",
+    "proposed_fix": "Require a mechanism claim to specify its organism, cell state, cargo class, and transport interval, then identify competing explanations and predefine a quantitative decision rule for an observable that distinguishes them. In this example, observe cargo stage jointly with the lineage of the initial cisterna, or use another validated observable that separates maturation from transfer. Account for measurement error and lineage-label exchange, and evaluate mixed mechanisms when relevant. If the evidence cannot distinguish the alternatives, report the result as a kinetic characterization rather than confirmation of an exact mechanism."
+  }
+}
