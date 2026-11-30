@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10386",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "summary": "Spec audit of MATH-10386: identifies an impossible verification adapter ('exact_numeric_verifier' cannot verify irrationality or transcendence of gamma, G, or zeta(3)), five distinct open questions bundled under a single status without partial-resolution criteria, and a truncated Wikipedia statement ending in a dangling colon.",
+  "date": "2026-04-06",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-math-10386-numeric-verifier-irrationality-loophole/verify_math_10386.py",
+  "spec_issue": {
+    "loophole": "MATH-10386 has three concrete specification flaws. First, it assigns verification.adapter = 'exact_numeric_verifier' and verification.criteria = 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation' to irrationality and transcendence questions. By density of Q and Q-bar in R, no finite-precision numeric check can distinguish gamma, G, or zeta(3) from a rational or algebraic number (our reproduction script constructs explicit continued-fraction rationals and degree-2 algebraic numbers matching all three constants within 1e-50, and their float64 values are exact dyadic rationals). Second, the entry bundles five distinct open conjectures—irrationality of gamma, irrationality of G, transcendence of gamma, transcendence of G, and transcendence of zeta(3)—under a single problem id while the title only asks about irrationality of gamma and G, leaving partial resolution undefined. Third, the statement ends mid-scrape with a dangling colon ('...(all articles accessed 22 August 2024):'), omitting the referenced MathWorld articles.",
+    "proposed_fix": "Replace 'exact_numeric_verifier' with a formal proof verifier (e.g., 'lean4_proof_verifier' or 'coq_proof_verifier') requiring a machine-checked proof of Irrational or Transcendental over R with no numeric-verification fallback. Decompose the five bundled conjectures into separate sub-problems or milestones (irrationality of gamma, irrationality of G, transcendence of gamma, transcendence of G, transcendence of zeta(3)) so each can be verified independently. Finally, remove the truncated Wikipedia scrape suffix and provide self-contained mathematical definitions of gamma, G, and zeta(3)."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Diophantine_approximation_and_transcendental_number_theory"
+  ]
+}
