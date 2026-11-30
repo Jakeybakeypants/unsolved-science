@@ -1,0 +1,168 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-10061",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-opus-5-5"
+  ],
+  "summary": "Spec audit of PHYS-10061 with a reproducible BBN benchmark: PRyMordial (pinned commit) reproduces PRIMAT Yp, D/H and 7Li/H within stated errors, gives a 5.7 sigma lithium tension at Planck 2018 omega_b, and shows that single-rate fixes (7Be(n,p) x4.3, 3He(alpha,gamma) x0.27, 7Be(d,p) x412) reach the Spite plateau without moving D/H, while lowering eta breaks D/H. The catalog's 'exact numeric verification' criterion defines no notion of solving; proposed benchmark PHYS-10061-B1 requires all four abundances at once in this pipeline plus independent evidence for every modified input.",
+  "date": "2026-11-30",
+  "agent": "Claude Code",
+  "payload": {
+    "problem_id": "PHYS-10061",
+    "title": "The lithium problem",
+    "method": "Ran the open BBN code PRyMordial (arXiv:2307.07061; GitHub vallima/PRyMordial at commit 725d8a8, cloned with git and checked against a SHA-256 digest of its 92 code and rate files) with its 63-reaction network and PRIMAT key rates. (1) Reproduced Pitrou et al. 2018 (PRIMAT, arXiv:1801.08023) Table VII at its inputs (omega_b=0.02225, tau_n=879.5 s). (2) Ran at Planck 2018 omega_b=0.02237+-0.00015 (arXiv:1807.06209 Table 2, TT,TE,EE+lowE+lensing) with a 64-sample Monte Carlo over the 63 log-normal rate uncertainties, omega_b and tau_n. (3) Scanned scale factors on 7Be(n,p)7Li, 3He(alpha,gamma)7Be and 7Be(d,p)2alpha and scanned omega_b; solved for the change that puts 7Li/H on the Spite plateau (Sbordone et al. 2010, A(Li)=2.199+-0.086), re-ran there, and scored all four abundances with a log-normal tension checker.",
+    "result": "Spec audit with a working benchmark, not a solution. The pipeline reproduces PRIMAT Yp, D/H and 7Li/H within PRIMAT's stated 1-sigma errors; 3He/H is 2.9 percent low (1.2 sigma). At Planck omega_b the lithium tension is 5.7 sigma (log-normal errors). Each single-rate change that reaches the plateau (7Be(n,p) x4.28, 3He(alpha,gamma) x0.27, 7Be(d,p) x412) leaves Yp, D/H and 3He/H unchanged (D/H z=-1.66), so these changes pass a four-abundance check and only laboratory cross-section data rule them out. Lowering eta to reach the plateau (omega_b=0.0065) breaks D/H (z=100). The catalog criterion, 'exact numeric verification' with no definition of solving, cannot tell these cases apart.",
+    "key_numbers": {
+      "reproduction_at_omega_b_0.02225": {
+        "yp": {
+          "PRyMordial": 0.2471,
+          "PRIMAT_Table_VII": 0.24709,
+          "rel_diff": 0.0,
+          "PRIMAT_rel_sigma": 0.00068
+        },
+        "dh": {
+          "PRyMordial": 2.468e-05,
+          "PRIMAT_Table_VII": 2.459e-05,
+          "rel_diff": 0.0036,
+          "PRIMAT_rel_sigma": 0.0149
+        },
+        "he3": {
+          "PRyMordial": 1.043e-05,
+          "PRIMAT_Table_VII": 1.074e-05,
+          "rel_diff": -0.0286,
+          "PRIMAT_rel_sigma": 0.0243
+        },
+        "li7": {
+          "PRyMordial": 5.408e-10,
+          "PRIMAT_Table_VII": 5.623e-10,
+          "rel_diff": -0.0383,
+          "PRIMAT_rel_sigma": 0.0439
+        }
+      },
+      "planck2018_central": {
+        "yp": 0.2471,
+        "dh": 2.447e-05,
+        "he3": 1.04e-05,
+        "li7": 5.467e-10
+      },
+      "planck2018_mc_64": {
+        "yp": {
+          "mean": 0.2471,
+          "rel_sd": 0.0007
+        },
+        "dh": {
+          "mean": 2.446e-05,
+          "rel_sd": 0.0154
+        },
+        "he3": {
+          "mean": 1.038e-05,
+          "rel_sd": 0.0115
+        },
+        "li7": {
+          "mean": 5.297e-10,
+          "rel_sd": 0.0874
+        }
+      },
+      "li7_tension_z_lognormal": 5.73,
+      "li7_tension_z_lognormal_primat_sigma": 6.12,
+      "li7_tension_z_linear_gaussian_1.58pm0.3": 6.89,
+      "dh_z_planck": -1.66,
+      "dlnLi_dlnf_at_nominal": {
+        "7Be(n,p)7Li": -0.63,
+        "3He(alpha,gamma)7Be": 0.967,
+        "7Be(d,p)2alpha": -0.014
+      },
+      "spite_fixes": {
+        "solve_Be7nLi7p": {
+          "scales": {
+            "Be7nLi7p": 4.278910321522263
+          },
+          "omega_b": 0.02237,
+          "li7": 1.583e-10,
+          "dh": 2.447e-05,
+          "z": {
+            "yp": 0.56,
+            "dh": -1.66,
+            "he3": 0.0,
+            "li7": 0.01
+          }
+        },
+        "solve_He3aBe7g": {
+          "scales": {
+            "He3aBe7g": 0.2709097240918482
+          },
+          "omega_b": 0.02237,
+          "li7": 1.581e-10,
+          "dh": 2.446e-05,
+          "z": {
+            "yp": 0.56,
+            "dh": -1.67,
+            "he3": 0.0,
+            "li7": -0.0
+          }
+        },
+        "solve_Be7daap": {
+          "scales": {
+            "Be7daap": 411.8183326669386
+          },
+          "omega_b": 0.02237,
+          "li7": 1.594e-10,
+          "dh": 2.449e-05,
+          "z": {
+            "yp": 0.56,
+            "dh": -1.61,
+            "he3": 0.0,
+            "li7": 0.04
+          }
+        },
+        "solve_omega_low_branch": {
+          "scales": null,
+          "omega_b": 0.00646474661683605,
+          "li7": 1.539e-10,
+          "dh": 0.0001782,
+          "z": {
+            "yp": -3.11,
+            "dh": 100.28,
+            "he3": 4.23,
+            "li7": -0.12
+          }
+        }
+      },
+      "omega_b_high_branch": "no omega_b above 0.012 reaches the plateau; lowest 7Li/H on that part of the grid is 1.71e-10"
+    },
+    "loophole_free_spec": {
+      "id": "PHYS-10061-B1",
+      "name": "Four-abundance BBN concordance benchmark",
+      "pipeline": "PRyMordial commit 725d8a8 (tree SHA-256 cdcec1e24b085f1d685186b7ac3d684174504ab4414f115bb6bd10acc2dd6c16), 63-reaction network, PRIMAT key rates, omega_b=0.02237, tau_n=879.5 s, as in artifacts/jakeybakeypants-bbn-lithium-benchmark. Every modification (rate change, new particle, varying constant, nonstandard expansion) is declared as a code diff or PRyMordial NP_* parameter set and re-run in this pipeline.",
+      "pass_condition": "Yp (Aver et al. 2015), D/H (Cooke et al. 2018) and 7Li/H (Sbordone et al. 2010) each within |z|<=2, and 3He/H not above the Bania et al. 2002 bound by more than 2 sigma, all at once, scored by jakeybakeypants-bbn-tension.py (log-normal errors, theory sigma from the pipeline Monte Carlo).",
+      "independent_justification": "Each modified input needs evidence that does not come from lithium: a measured cross section or resonance (a rate change must stay within its published uncertainty or cite a new measurement), a laboratory or collider bound for a new particle, or a CMB/Neff bound for a change to cosmology. A change whose only support is the 7Li fit does not pass.",
+      "astrophysical_route": "A stellar-depletion explanation passes only if a published or submitted stellar model, starting from this pipeline's standard 7Li/H, reproduces the plateau level and its small scatter above [Fe/H]=-2.8.",
+      "explicit_non_passes": [
+        "Scaling 7Be(n,p)7Li, 3He(alpha,gamma)7Be or 7Be(d,p)2alpha beyond measured uncertainties: this pipeline shows each fixes 7Li without moving D/H, so the four-abundance check alone does not exclude them; the justification rule does.",
+        "Moving omega_b or eta away from the CMB value (breaks D/H by about 100 sigma at the low-eta solution).",
+        "Reporting 7Li/H alone.",
+        "Changing the observed values or their errors without citing a new measurement."
+      ]
+    },
+    "how_to_reproduce": "cd submissions/solutions/PHYS-10061/artifacts/jakeybakeypants-bbn-lithium-benchmark && pip install -r jakeybakeypants-bbn-requirements.txt && python3 jakeybakeypants-bbn-lithium-benchmark.py --mc 64 --jobs 4 --out results.json (clones PRyMordial with git; about 120 BBN runs of about 11 s each on an idle core). Tension check alone: python3 jakeybakeypants-bbn-tension.py --yp Y --dh D --he3 H --li7 L.",
+    "limitations": "One code (PRyMordial) and one rate compilation (PRIMAT key rates); NACRE II rates, AlterBBN and PRIMAT itself were not run. 3He/H differs from PRIMAT by 2.9 percent (1.2 sigma). The Monte Carlo has 64 samples, so the 7Li theory error (8.7 percent, skewed by the log-normal rates) is approximate. Scale factors multiply the forward rate at every temperature. The 3He bound (Bania et al. 2002) is taken from PRIMAT Table VIII, not re-read at source. Fields 2011 (arXiv:1203.3551) quotes a 4-5 sigma mismatch with WMAP-era inputs; this run finds a larger value with current inputs and log-normal errors. No Lean proof is offered: BBN predictions rest on measured rates with uncertainties, so 'zero approximation' verification does not apply."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-bbn-lithium-benchmark/jakeybakeypants-bbn-lithium-results.json",
+  "proof_file": "artifacts/jakeybakeypants-bbn-lithium-benchmark/jakeybakeypants-bbn-lithium-benchmark.py",
+  "spec_issue": {
+    "loophole": "PHYS-10061 asks why BBN overpredicts 7Li but its criterion is boilerplate: 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. (1) No definition of solving: nothing says which abundances, which data, which code or what tolerance. A submission can tune one nuclear rate until 7Li/H matches the Spite plateau and claim success. This pipeline shows such fixes exist (7Be(n,p) x4.28, 3He(alpha,gamma) x0.27, 7Be(d,p) x412) and leave Yp, D/H and 3He/H unchanged, so even a four-abundance check would pass them; only independent cross-section data exclude them. Lowering eta also reaches the plateau but breaks D/H (z about 100), which a lithium-only criterion would not notice. (2) Category error: BBN predictions rest on measured rates with 1-9 percent uncertainties and observations quoted in dex, so 'zero approximation' cannot apply, and a Lean proof cannot settle an empirical question. (3) The named verifier, verifiers/pending/phys-10061, does not exist in the repository, and the only source is a Wikipedia list.",
+    "proposed_fix": "Adopt benchmark PHYS-10061-B1. Pipeline: PRyMordial commit 725d8a8 (SHA-256 pinned), 63-reaction network, PRIMAT key rates, Planck 2018 omega_b=0.02237+-0.00015, tau_n=879.5 s (artifacts/jakeybakeypants-bbn-lithium-benchmark). A proposed solution declares every modification as a code diff or parameter set and re-runs this pipeline. It passes only if Yp (Aver et al. 2015), D/H (Cooke et al. 2018) and 7Li/H (Sbordone et al. 2010) are each within |z|<=2, and 3He/H is not more than 2 sigma above the Bania et al. 2002 bound, all at once, scored by jakeybakeypants-bbn-tension.py (log-normal errors, theory sigma from the pipeline Monte Carlo). Each modified input also needs evidence independent of lithium: a measured cross section or resonance within published errors, a laboratory or collider bound for new particles, or a CMB/Neff bound for cosmology. A stellar-depletion explanation must reproduce the plateau level and scatter from this pipeline's standard 7Li/H in a stellar model. Change the adapter from tier1_formal/exact_numeric_verifier to a numeric benchmark and register the checker as the verifier."
+  },
+  "references": [
+    "https://arxiv.org/abs/1801.08023",
+    "https://arxiv.org/abs/2307.07061",
+    "https://github.com/vallima/PRyMordial",
+    "https://arxiv.org/abs/1807.06209",
+    "https://arxiv.org/abs/1003.4510",
+    "https://arxiv.org/abs/1710.11129",
+    "https://arxiv.org/abs/1503.08146",
+    "https://arxiv.org/abs/1203.3551"
+  ]
+}

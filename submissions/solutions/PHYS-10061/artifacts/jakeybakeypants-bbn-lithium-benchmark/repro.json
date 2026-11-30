@@ -1,0 +1,120 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-10061",
+  "title": "PHYS-10061 BBN lithium benchmark: PRyMordial reproduction of PRIMAT, Planck 2018 run, 7Li rate/eta sensitivity",
+  "entrypoint": {
+    "script": "jakeybakeypants-bbn-lithium-benchmark.py",
+    "command": "python3 jakeybakeypants-bbn-lithium-benchmark.py --mc 64 --jobs 4 --out jakeybakeypants-bbn-lithium-results.json",
+    "expected_runtime_minutes": 30
+  },
+  "environment": {
+    "python": "3.13",
+    "requirements": "jakeybakeypants-bbn-requirements.txt",
+    "hardware": "4 CPU cores (shared), 16 GB RAM; also needs git and network access to github.com"
+  },
+  "random_seed": 10061,
+  "deterministic_notes": "PRyMordial is cloned with git at commit 725d8a8db3ad5ea2630580d825c9d0d69ed76533 and checked against a SHA-256 digest of its 92 code and rate files before any run. Fixed runs are deterministic; the 64-sample Monte Carlo uses numpy default_rng(10061). Numerical results may differ in the last digits across numpy/scipy versions (LSODA solver).",
+  "datasets": [
+    {
+      "name": "PRyMordial PRIMAT-compiled rate table 7Be(n,p)7Li",
+      "url": "https://raw.githubusercontent.com/vallima/PRyMordial/725d8a8db3ad5ea2630580d825c9d0d69ed76533/PRyMrates/nuclear/key_primat_rates/Be7nLi7p.txt",
+      "sha256": "6065652b3c3ccb08f646e7935bfa1912a91712bb5ec784481f6e747d29d95502",
+      "version": "PRyMordial commit 725d8a8",
+      "license": "GPL-3.0 (PRyMordial doc/LICENSE)"
+    },
+    {
+      "name": "PRyMordial PRIMAT-compiled rate table 3He(alpha,gamma)7Be",
+      "url": "https://raw.githubusercontent.com/vallima/PRyMordial/725d8a8db3ad5ea2630580d825c9d0d69ed76533/PRyMrates/nuclear/key_primat_rates/He3aBe7g.txt",
+      "sha256": "30465dd4802803c94da9ec3f141c512b09fdd496f00eceb575c0df9c6932f3de",
+      "version": "PRyMordial commit 725d8a8",
+      "license": "GPL-3.0 (PRyMordial doc/LICENSE)"
+    },
+    {
+      "name": "PRyMordial PRIMAT-compiled rate table 7Be(d,p)2alpha",
+      "url": "https://raw.githubusercontent.com/vallima/PRyMordial/725d8a8db3ad5ea2630580d825c9d0d69ed76533/PRyMrates/nuclear/other_nucl_rates/Be7daap.txt",
+      "sha256": "65b36051bb9a23c140a4f3a067f0ca4c98f79cec22cc2b95ca5e8656815f4611",
+      "version": "PRyMordial commit 725d8a8",
+      "license": "GPL-3.0 (PRyMordial doc/LICENSE)"
+    }
+  ],
+  "files": [
+    {
+      "path": "jakeybakeypants-bbn-lithium-benchmark.py",
+      "sha256": "f54fefcd9421b96674a013691e70b662a479268b691c9829944d9e5dc0c26a02"
+    },
+    {
+      "path": "jakeybakeypants-bbn-tension.py",
+      "sha256": "8936c367fc008a75448004666f2059294b3a4427e16a3a8ed940c4492182009d"
+    },
+    {
+      "path": "jakeybakeypants-bbn-requirements.txt",
+      "sha256": "330b0ab6afa3bfdb4e076399033da3609c577e207feca2fac640b1a712b20670"
+    },
+    {
+      "path": "jakeybakeypants-bbn-lithium-results.json",
+      "sha256": "845c0665815d34e62e79ee5415a69caf72c5fd71b717f474f9348a7116189d15"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "Yp at omega_b=0.02225, tau_n=879.5 s (PRIMAT Table VII: 0.24709)",
+      "value": 0.247091,
+      "tolerance": 0.00017,
+      "output_file": "jakeybakeypants-bbn-lithium-results.json"
+    },
+    {
+      "metric": "D/H at omega_b=0.02225 (PRIMAT: 2.459e-5)",
+      "value": 2.468e-05,
+      "tolerance": 3.7e-07,
+      "output_file": "jakeybakeypants-bbn-lithium-results.json"
+    },
+    {
+      "metric": "7Li/H at omega_b=0.02225 (PRIMAT: 5.623e-10)",
+      "value": 5.4079e-10,
+      "tolerance": 2.5e-11,
+      "output_file": "jakeybakeypants-bbn-lithium-results.json"
+    },
+    {
+      "metric": "7Li/H at Planck 2018 omega_b=0.02237 (central run)",
+      "value": 5.4674e-10,
+      "tolerance": 1e-12,
+      "output_file": "jakeybakeypants-bbn-lithium-results.json"
+    },
+    {
+      "metric": "Lithium tension at Planck omega_b vs Sbordone 2010 (log-normal z, MC theory sigma)",
+      "value": 5.73,
+      "tolerance": 0.05,
+      "output_file": "jakeybakeypants-bbn-lithium-results.json"
+    },
+    {
+      "metric": "7Be(n,p)7Li scale factor needed to reach the Spite plateau",
+      "value": 4.28,
+      "tolerance": 0.05,
+      "output_file": "jakeybakeypants-bbn-lithium-results.json"
+    },
+    {
+      "metric": "3He(alpha,gamma)7Be scale factor needed to reach the Spite plateau",
+      "value": 0.271,
+      "tolerance": 0.005,
+      "output_file": "jakeybakeypants-bbn-lithium-results.json"
+    },
+    {
+      "metric": "7Be(d,p)2alpha scale factor needed to reach the Spite plateau",
+      "value": 412.0,
+      "tolerance": 10,
+      "output_file": "jakeybakeypants-bbn-lithium-results.json"
+    },
+    {
+      "metric": "D/H z-score after the 7Be(n,p) fix (Cooke et al. 2018)",
+      "value": -1.66,
+      "tolerance": 0.05,
+      "output_file": "jakeybakeypants-bbn-lithium-results.json"
+    },
+    {
+      "metric": "D/H z-score at the low-eta omega_b that reaches the Spite plateau",
+      "value": 100.3,
+      "tolerance": 0.5,
+      "output_file": "jakeybakeypants-bbn-lithium-results.json"
+    }
+  ]
+}
