@@ -5,6 +5,7 @@ from __future__ import annotations
 import sys
 import unittest
 from pathlib import Path
+from unittest.mock import Mock, patch
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / ".github" / "scripts"))
@@ -46,6 +47,7 @@ def _green_checks(*extra: dict) -> list[dict]:
 SAFE_PY = '''\
 """A tiny helper used by the verifier."""
 from pathlib import Path
+from unittest.mock import Mock, patch
 
 ROOT = Path(__file__).resolve().parent
 
@@ -341,6 +343,83 @@ class PrStateAndEligibilityTests(unittest.TestCase):
         )
         self.assertFalse(decision)
         self.assertIn("in_progress", decision.reason)
+
+
+class SweepTests(unittest.TestCase):
+    def test_sweep_loads_pr_details_before_evaluating(self) -> None:
+        client = Mock()
+        summary = _pr(head={"sha": "old-head"})
+        del summary["mergeable"]
+        del summary["mergeable_state"]
+        client.list_open_prs.return_value = [summary]
+        client.get_pr.return_value = _pr(head={"sha": "latest-head"})
+        client.list_files.return_value = [
+            _file("submissions/solutions/MATH-10170/alice-solution.json")
+        ]
+        client.list_check_runs.return_value = _green_checks()
+        client.get_blob.return_value = SAFE_JSON
+
+        [candidate] = am.select_prs(client, sha=None, numbers=[])
+        result = am.process_pr(client, candidate, dry_run=True)
+
+        client.get_pr.assert_called_once_with(42)
+        client.list_check_runs.assert_called_once_with("latest-head")
+        self.assertIn("dry-run: would squash-merge", result.reason)
+        client.squash_merge.assert_not_called()
+
+    def test_sweep_still_waits_for_unknown_mergeability(self) -> None:
+        client = Mock()
+        client.get_pr.return_value = _pr(mergeable=None)
+
+        result = am.process_pr(client, _pr(mergeable=None), dry_run=False)
+
+        self.assertEqual(result.reason, "mergeability is not yet computed")
+        client.list_files.assert_not_called()
+        client.squash_merge.assert_not_called()
+
+    def test_sweep_does_not_update_an_unrelated_behind_pr(self) -> None:
+        client = Mock()
+        client.get_pr.return_value = _pr(mergeable_state="behind")
+        client.list_files.return_value = [_file("README.md", status="modified")]
+
+        result = am.process_pr(client, _pr(mergeable=None), dry_run=False)
+
+        self.assertIn("README.md", result.reason)
+        client.update_branch.assert_not_called()
+        client.squash_merge.assert_not_called()
+
+    def test_sweep_updates_a_behind_pr_that_passes_the_guards(self) -> None:
+        client = Mock()
+        client.get_pr.return_value = _pr(mergeable_state="behind")
+        client.list_files.return_value = [
+            _file("submissions/solutions/MATH-10170/alice-solution.json")
+        ]
+        client.list_check_runs.return_value = _green_checks()
+        client.get_blob.return_value = SAFE_JSON
+
+        result = am.process_pr(client, _pr(mergeable=None), dry_run=False)
+
+        self.assertEqual(result.reason, "pr is behind main (update requested)")
+        client.update_branch.assert_called_once_with(42, "deadbeef")
+        client.squash_merge.assert_not_called()
+
+
+    def test_merge_retry_leaves_a_changed_head_for_the_next_evaluation(self) -> None:
+        client = Mock()
+        client.list_files.return_value = [
+            _file("submissions/solutions/MATH-10170/alice-solution.json")
+        ]
+        client.list_check_runs.return_value = _green_checks()
+        client.get_blob.return_value = SAFE_JSON
+        client.squash_merge.side_effect = am.GitHubError(409, "base changed")
+        client.get_pr.return_value = _pr(head={"sha": "new-head"})
+
+        with patch.object(am.time, "sleep"):
+            result = am.process_pr(client, _pr(), dry_run=False)
+
+        self.assertIn("head changed", result.reason)
+        client.squash_merge.assert_called_once()
+        client.list_check_runs.assert_called_once_with("deadbeef")
 
 
 class ThankYouAndTitleTests(unittest.TestCase):

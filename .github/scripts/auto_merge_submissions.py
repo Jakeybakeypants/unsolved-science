@@ -583,13 +583,14 @@ def evaluate_eligibility(
 
 def process_pr(client: GitHubClient, pr: dict[str, Any], *, dry_run: bool) -> MergeResult:
     number = int(pr["number"])
+    # The open-PR list omits mergeability. Resolve each candidate independently
+    # so a failed detail request does not stop the sweep.
+    if pr.get("mergeable") is None or "mergeable_state" not in pr:
+        pr = client.get_pr(number)
     sha = ((pr.get("head") or {}).get("sha")) or ""
     state = evaluate_pr_state(pr)
-    if not state and state.reason == "pr is behind main" and sha and not dry_run:
-        print(f"PR #{number}: behind main — requesting branch update", flush=True)
-        client.update_branch(number, sha)
-        return MergeResult(number, False, "pr is behind main (update requested)", sha)
-    if not state:
+    behind = not state and state.reason == "pr is behind main"
+    if not state and not behind:
         return MergeResult(number, False, state.reason, sha)
 
     files = client.list_files(number)
@@ -614,22 +615,30 @@ def process_pr(client: GitHubClient, pr: dict[str, Any], *, dry_run: bool) -> Me
     if not safety:
         return MergeResult(number, False, safety.reason, sha)
 
+    # A sweep may encounter unrelated PRs that are behind main. Request
+    # branch updates only after the same submission guards have passed.
+    if behind:
+        if dry_run:
+            return MergeResult(number, False, state.reason, sha)
+        print(f"PR #{number}: behind main — requesting branch update", flush=True)
+        client.update_branch(number, sha)
+        return MergeResult(number, False, "pr is behind main (update requested)", sha)
+
     title = squash_title(pr)
     if dry_run:
         return MergeResult(number, False, f"dry-run: would squash-merge {title!r}", sha)
 
     last_error = "merge failed"
-    current_sha = sha
     for attempt in range(1, TRANSIENT_MERGE_RETRIES + 1):
         try:
-            result = client.squash_merge(number, sha=current_sha, title=title)
+            result = client.squash_merge(number, sha=sha, title=title)
             if result and result.get("merged"):
                 if not already_thanked(client.list_issue_comments(number)):
                     try:
                         client.post_comment(number, thank_you_body(pr))
                     except GitHubError as exc:
                         print(f"PR #{number}: merged but thank-you comment failed: {exc}", flush=True)
-                return MergeResult(number, True, "merged", current_sha)
+                return MergeResult(number, True, "merged", sha)
             last_error = f"merge returned merged=false: {result}"
         except GitHubError as exc:
             last_error = str(exc)
@@ -641,29 +650,31 @@ def process_pr(client: GitHubClient, pr: dict[str, Any], *, dry_run: bool) -> Me
                     "blocked by required reviews: GITHUB_TOKEN cannot satisfy the 1-approval "
                     "branch protection rule. Add a repository ruleset bypass for the GitHub "
                     "Actions app (id 15368) and drop the classic required-review rule.",
-                    current_sha,
+                    sha,
                 )
             if exc.status not in {409, 405} and "base branch was modified" not in body:
-                return MergeResult(number, False, last_error, current_sha)
-            # Transient: base moved or SHA changed. Refetch and retry only if still eligible.
+                return MergeResult(number, False, last_error, sha)
+            # Retry a transient failure only for the head whose files were scanned.
             if attempt == TRANSIENT_MERGE_RETRIES:
                 break
             time.sleep(RETRY_SLEEP_SECONDS * attempt)
             pr = client.get_pr(number)
-            current_sha = ((pr.get("head") or {}).get("sha")) or current_sha
+            refreshed_sha = (pr.get("head") or {}).get("sha")
+            if refreshed_sha != sha:
+                return MergeResult(number, False, "PR head changed; wait for a new eligibility check", sha)
             state = evaluate_pr_state(pr)
             if not state:
                 if state.reason == "pr is behind main":
-                    client.update_branch(number, current_sha)
-                return MergeResult(number, False, state.reason, current_sha)
+                    client.update_branch(number, sha)
+                return MergeResult(number, False, state.reason, sha)
             retry_checks = evaluate_checks(
-                client.list_check_runs(current_sha),
+                client.list_check_runs(sha),
                 has_lean=has_lean_files(files),
                 requires_chembio=requires_chem_bio_check(files),
             )
             if not retry_checks:
-                return MergeResult(number, False, retry_checks.reason, current_sha)
-    return MergeResult(number, False, last_error, current_sha)
+                return MergeResult(number, False, retry_checks.reason, sha)
+    return MergeResult(number, False, last_error, sha)
 
 
 def select_prs(client: GitHubClient, *, sha: str | None, numbers: list[int]) -> list[dict[str, Any]]:
