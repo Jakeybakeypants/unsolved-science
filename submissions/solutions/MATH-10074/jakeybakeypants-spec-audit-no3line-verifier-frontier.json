@@ -1,0 +1,367 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10074",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-fable-5-2",
+    "C backtracking search (search_bt.c)",
+    "CaDiCaL 1.9.5 via python-sat"
+  ],
+  "agent": "Claude Code",
+  "summary": "Spec audit with an exact verifier and a benchmark. The entry names no n, no target and no certificate, and its verifier path does not exist. Public sources disagree on the frontier: OEIS A272651 says all n <= 66 plus 68 and 70, Wikipedia says n <= 70, Flammenkamp's table of 2026-10-28 says all n <= 74 plus 76 and 78. I re-checked all 431,017 configurations of Flammenkamp's database with exact integer arithmetic: all valid, so 2n points are verified for every n from 2 to 74 and for 76 and 78; the first open size is n = 75 (then 77). My own search reproduced configurations for 30 sizes up to n = 36 and its class counts match Flammenkamp's table for n = 2..23. An attempt at n = 75 (at least 127 million search nodes, at least 33 CPU-minutes) found no configuration; its best partial placement has 120 of 150 points, and the measured scaling puts a first configuration near 10^14 nodes for this search. No record is claimed.",
+  "date": "2026-11-30",
+  "payload": {
+    "problem_id": "MATH-10074",
+    "result": "Spec audit, not a solution: no configuration for an open size was found. The audit supplies an exact verifier, one verified 2n-point configuration for each of the 75 known sizes (n = 2..74, 76, 78), an independent re-check of Flammenkamp's whole database, and a measured search baseline. The first size without a known configuration is n = 75.",
+    "verifier": {
+      "file": "verify_no3.py",
+      "claim_checked": "exactly 2n distinct points of {0..n-1}^2, no three on a common line of any slope",
+      "method": "for each point, gcd-reduced sign-normalised integer directions to all later points; a repeated direction is a collinear triple; O(N^2 log N) for N = 2n points; --brute re-checks all C(N,3) cross products",
+      "exit_status": "0 valid, 1 invalid, 2 unreadable input",
+      "tests": {
+        "random_sets": 4000,
+        "random_sets_valid": 10,
+        "disagreements": 0,
+        "damaged_known_solutions": {
+          "moved_point_tests": 380,
+          "moved_point_rejected": 380,
+          "moved_point_still_valid": 0,
+          "dropped_point_rejected": 75,
+          "repeated_point_rejected": 75,
+          "outside_grid_rejected": 75,
+          "non_integer_rejected": 75,
+          "tests_each": 75
+        },
+        "pass": true
+      }
+    },
+    "frontier": {
+      "checked_utc": "2026-11-30",
+      "n_with_verified_2n_configuration": "2..74, 76, 78",
+      "first_open_n": 75,
+      "other_open_n_below_79": [
+        77
+      ],
+      "source_disagreement": {
+        "OEIS A272651 (2026-06-20 comment)": "all n <= 66, plus 68 and 70",
+        "Wikipedia (fetched 2026-11-30)": "every n up to 70",
+        "Epoch AI FrontierMath page (fetched 2026-11-30)": "n <= 70",
+        "Flammenkamp table (2026-10-28)": "all n <= 74, plus 76 and 78",
+        "MathWorld (as of 2026-10-29)": "2 <= n <= 78 except 75 and 77"
+      },
+      "database_recheck": {
+        "configurations": 431017,
+        "invalid": 0,
+        "sha256": "2aa1d0565e6792177c4dbb7a145257739d2008f7b9c126be7ea6be076f16eed5",
+        "grid_sizes_absent_below_largest": [
+          75,
+          77
+        ]
+      }
+    },
+    "own_search": {
+      "program": "search_bt.c: randomised backtracking in the classes rot4 (even n) and rct4 (odd n), restarts, fixed seeds and node budgets",
+      "completeness_check": "number of configurations enumerated for n = 2..23 equals the count implied by Flammenkamp's table in every case (benchmark_results.json, step 3)",
+      "sizes_reproduced_and_verified": [
+        2,
+        3,
+        4,
+        6,
+        8,
+        9,
+        10,
+        12,
+        14,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36
+      ],
+      "sizes_with_empty_class": [
+        5,
+        7,
+        11,
+        13,
+        15
+      ],
+      "scaling_scan": {
+        "node_budget_per_run": 3000000,
+        "seeds_per_n": 3,
+        "all_seeds_succeeded_for_n": [
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30
+        ],
+        "some_seed_succeeded_for_n": [
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36
+        ],
+        "median_nodes_by_n": {
+          "22": 12724,
+          "23": 78538,
+          "24": 17605,
+          "25": 385582,
+          "26": 7751,
+          "27": 137660,
+          "28": 94630,
+          "29": 293024,
+          "30": 147091
+        }
+      },
+      "sat_cross_check": "search_sat.py (CaDiCaL 1.9.5 through python-sat, same classes) agrees on the sizes tried, including 'no configuration in class' for n = 11 and 13; it was about ten times slower than the backtracking at n = 28 and 29 (sat_results.json)"
+    },
+    "attempt_n75": {
+      "n": 75,
+      "class": "rct4",
+      "runs": [
+        {
+          "seed": 20261130,
+          "nodes": 52058518,
+          "cpu_s": 815.6,
+          "result": "interrupted",
+          "complete": false,
+          "note": "killed by a container restart; nodes and CPU are those of the last progress line, so they are lower limits",
+          "best_partial_points": 120,
+          "best_partial_at_node": 52058518
+        },
+        {
+          "seed": 20261131,
+          "nodes": 4403541,
+          "cpu_s": 68.0,
+          "result": "interrupted",
+          "complete": false,
+          "note": "killed by a container restart; nodes and CPU are those of the last progress line, so they are lower limits",
+          "best_partial_points": 116,
+          "best_partial_at_node": 4403541
+        },
+        {
+          "seed": 20261201,
+          "restarts": 28,
+          "nodes": 35588628,
+          "cpu_s": 556.86,
+          "result": "timeout",
+          "complete": true,
+          "best_partial_points": 116,
+          "best_partial_at_node": 961900
+        },
+        {
+          "seed": 20261202,
+          "restarts": 28,
+          "nodes": 35660308,
+          "cpu_s": 556.62,
+          "result": "timeout",
+          "complete": true,
+          "best_partial_points": 116,
+          "best_partial_at_node": 420773
+        }
+      ],
+      "runs_complete": 2,
+      "runs_interrupted": 2,
+      "nodes_total": 127710995,
+      "cpu_s_total": 1997.1,
+      "nodes_per_cpu_second": 63948,
+      "result": "no configuration found",
+      "best_partial_points": 120,
+      "best_partial_verified": true,
+      "extrapolation": {
+        "rule": "nodes to a first configuration ~ enumeration nodes of the class / configurations in the class",
+        "enumeration_nodes_fit": "log10(nodes) = -0.983 + 0.2660 n, from odd n = 9..23 (factor 3.40 per step of 2)",
+        "configurations_fit": "log10(4 x rct4 classes) = -1.007 + 0.0792 n, from Flammenkamp's table for n = 43..57 (factor 1.44 per step of 2)",
+        "log10_enumeration_nodes_n75": 19.0,
+        "log10_configurations_n75": 4.9,
+        "log10_nodes_to_first_n75": 14.0,
+        "log10_nodes_spent": 8.1,
+        "cpu_years_at_measured_rate": 53.0,
+        "shortfall_orders_of_magnitude": 5.9,
+        "check_against_scan": [
+          {
+            "n": 30,
+            "predicted_nodes_to_first": 114980,
+            "observed_nodes": [
+              147091,
+              154878,
+              97668
+            ],
+            "observed_results": [
+              "found",
+              "found",
+              "found"
+            ]
+          },
+          {
+            "n": 31,
+            "predicted_nodes_to_first": 913070,
+            "observed_nodes": [
+              3000001,
+              3000001,
+              1337305
+            ],
+            "observed_results": [
+              "timeout",
+              "timeout",
+              "found"
+            ]
+          },
+          {
+            "n": 32,
+            "predicted_nodes_to_first": 366802,
+            "observed_nodes": [
+              1084818,
+              3000001,
+              332285
+            ],
+            "observed_results": [
+              "found",
+              "timeout",
+              "found"
+            ]
+          },
+          {
+            "n": 33,
+            "predicted_nodes_to_first": 1109852,
+            "observed_nodes": [
+              758598,
+              1046728,
+              3000001
+            ],
+            "observed_results": [
+              "found",
+              "found",
+              "timeout"
+            ]
+          },
+          {
+            "n": 34,
+            "predicted_nodes_to_first": 754342,
+            "observed_nodes": [
+              1158391,
+              3000001,
+              1075503
+            ],
+            "observed_results": [
+              "found",
+              "timeout",
+              "found"
+            ]
+          },
+          {
+            "n": 35,
+            "predicted_nodes_to_first": 2299239,
+            "observed_nodes": [
+              3000001,
+              858264,
+              3000001
+            ],
+            "observed_results": [
+              "timeout",
+              "found",
+              "timeout"
+            ]
+          },
+          {
+            "n": 36,
+            "predicted_nodes_to_first": 1617087,
+            "observed_nodes": [
+              3000001,
+              3000001,
+              738242
+            ],
+            "observed_results": [
+              "timeout",
+              "timeout",
+              "found"
+            ]
+          }
+        ],
+        "caveat": "Both fits are extrapolated far outside their range (enumeration from n <= 23 to 75); treat the result as good to a few orders of magnitude at best."
+      }
+    },
+    "lower_bounds_for_open_sizes": {
+      "75": {
+        "points": 148,
+        "short_of_2n_by": 2,
+        "how": "known configuration for n = 76 (known_solutions.json), row 0 and column 0 removed",
+        "empty_cells_free_to_add": 0,
+        "points_to_remove_before_a_cell_becomes_free": {
+          "3": 28,
+          "4": 94,
+          "more than 4": 5355
+        }
+      },
+      "77": {
+        "points": 152,
+        "short_of_2n_by": 2,
+        "how": "known configuration for n = 78 (known_solutions.json), row 0 and column 0 removed",
+        "empty_cells_free_to_add": 0,
+        "points_to_remove_before_a_cell_becomes_free": {
+          "3": 27,
+          "4": 130,
+          "more than 4": 5620
+        }
+      }
+    },
+    "related_submissions": "MATH-10074/davegoldblatt-two-permutation-grid (a reduction, merged upstream on 2026-11-30 while this audit was in progress): it restates a 2n-point configuration as two disjoint permutations and checks n = 2..8 by search. It does not audit the specification, register a verifier or address the frontier, so the two do not overlap.",
+    "how_to_reproduce": "In artifacts/jakeybakeypants-spec-audit-no3line-verifier-frontier/: python3 run_benchmark.py (about 1 CPU-minute; needs cc; no network) rebuilds benchmark_results.json and found_solutions.json and exits 0 only if every check passes. python3 check_database.py downloads Flammenkamp's database (24 MB) and re-verifies it. python3 truncation_bounds.py rebuilds the lower bounds. python3 scan_scaling.py 22 44 3 3000000 scaling_results.json repeats the scaling scan (deterministic, about 7.5 CPU-minutes, after cc -O2 -o search_bt search_bt.c). python3 summarize_attempt.py attempt_logs/*.log rebuilds attempt_n75.json from the four run logs. A single configuration: python3 verify_no3.py file.json, or python3 verify_no3.py --code '<coded configuration>'.",
+    "limitations": "No new size was solved, so nothing here changes what is known about the problem. The search covers only two symmetry classes; its failure at n = 75 says nothing about whether a configuration exists. The attempt used a small CPU budget on a heavily shared machine, and two of its four runs were cut off by container restarts, so their node and CPU figures are lower limits taken from their last progress line. The extrapolated cost for n = 75 is a straight-line fit over a short range and is good to a few orders of magnitude at best. The frontier is taken from Flammenkamp's site and MathWorld as fetched on 2026-11-30; a newer result announced elsewhere would not be seen. Credits for individual sizes are quoted from Flammenkamp's page, not checked. The (3/2 - o(1))n bound is quoted from secondary sources; the 1975 paper was not read. The 148- and 152-point sets are trivial truncations, not claimed as best known lower bounds."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-no3line-verifier-frontier/benchmark_results.json",
+  "proof_file": "artifacts/jakeybakeypants-spec-audit-no3line-verifier-frontier/verify_no3.py",
+  "spec_issue": {
+    "loophole": "The statement is only 'how many points can be placed in the n x n grid so that no three of them lie on a line?', with the criterion 'formal proof or exact numeric verification'. It fixes no n, no target count, no certificate format and no baseline, and the registered verifier path verifiers/pending/math-10074 does not exist in the repository. As written, four different things could be passed off as an answer. (1) Any published configuration: the chessboard case n = 8 with 16 points goes back to Dudeney, is 'exactly verified', and answers the question for one n. (2) A 'new n' measured against a stale source. Today the sources disagree: OEIS A272651 (comment of 20 June 2026) says a(n) = 2n for all n <= 66 plus n = 68 and 70; Wikipedia says every n up to 70; Flammenkamp's table (28 October 2026) and MathWorld (29 October 2026) list configurations for every n <= 74 and for n = 76 and 78. A configuration for n = 67, 69 or 71 to 74 would look new against the first two and is not. (3) A weak check. The condition is 'no three on any line of any slope'; a check of rows, columns and the two diagonal directions only, or one using floating-point slopes, accepts invalid sets. A count of points is also needed: fewer than 2n points with no three in line exist trivially (cut a row and a column off a larger configuration). (4) The asymptotic question answered by citation. Nothing is proved beyond the trivial upper bound 2n and the lower bound (3/2 - o(1))n of Hall, Jackson, Sudbery and Wild (1975). The Guy-Kelly constant is a heuristic conjecture, and its published value (2 pi^2/3)^(1/3) ~ 1.874 was later corrected to pi/sqrt(3) ~ 1.814; quoting either as 'the answer' is not a result. The two halves are also different kinds of problem: 'is 2n reached for this n' is settled by a finite certificate, 'is 2n reached for all n' and the growth rate are not.",
+    "proposed_fix": "Split the entry into machine-checkable tracks and register the verifier in this audit (verify_no3.py: exact integers, standard library only, exit 0 iff valid). Track A, next size: payload {n, points}, points as 0-based [column, row] pairs; valid iff there are exactly 2n distinct points in {0..n-1}^2 and no three are collinear (direction hashing with gcd-reduced integer directions; --brute re-checks all triples by cross products). record_status is new_record only if n has no verified configuration in the registered list: known_solutions.json here holds one verified configuration for each of the 75 sizes n = 2..74, 76, 78, so today a new record is n = 75, n = 77 or any n >= 79. Before merging, the maintainer re-reads Flammenkamp's table and database (check_database.py re-verifies the whole file in about 5 CPU-seconds) because ten new sizes were added between June and October 2026; a size already listed there counts as a replication, not a solution. Track B, lower bounds for open sizes: verify_no3.py --points K accepts K < 2n points and reports the claim as 'fewer than 2n'. The baselines to beat are the trivial ones from this audit (148 points for n = 75, 152 for n = 77, truncation_bounds.json); such a result is a milestone, never a solution. Track C, impossibility: a claim that some n admits fewer than 2n points needs a formal proof or a checkable exhaustive-search certificate; this verifier cannot confirm it, and a failed search (including the one reported here) is not evidence. Track D, asymptotics: either an explicit infinite family with more than (3/2 + eps)n points for all large n, or an upper bound (2 - eps)n, each with a proof. Checking sampled n is necessary but not sufficient (a family can beat 1.5n + c on the sampled sizes and still be 1.5n asymptotically). The Guy-Kelly constant may only be cited as a conjecture, with the corrected value pi/sqrt(3). Fix the statement to say which track a submission addresses."
+  },
+  "references": [
+    "https://wwwhomes.uni-bielefeld.de/achim/no3in/readme.html",
+    "https://wwwhomes.uni-bielefeld.de/achim/no3in/table.html",
+    "https://wwwhomes.uni-bielefeld.de/achim/no3in/download/all_known_solutions",
+    "https://oeis.org/A272651",
+    "https://oeis.org/A000769",
+    "https://en.wikipedia.org/wiki/No-three-in-line_problem",
+    "https://mathworld.wolfram.com/No-Three-in-a-LineProblem.html",
+    "https://epoch.ai/frontiermath/open-problems/no-three-in-line",
+    "https://doi.org/10.1016/0097-3165(92)90012-J",
+    "https://doi.org/10.1006/jcta.1997.2829",
+    "https://doi.org/10.1016/0097-3165(75)90043-6",
+    "https://doi.org/10.4153/CMB-1968-062-3",
+    "https://arxiv.org/abs/2602.07751",
+    "https://arxiv.org/abs/2603.00215",
+    "https://arxiv.org/abs/2607.05255"
+  ]
+}
