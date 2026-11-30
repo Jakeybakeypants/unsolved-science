@@ -862,6 +862,20 @@ lemma fwdDiff_choose :
     · have hk1m : ¬ (k + 1 ≤ m) := by omega
       simp [hkm, hk1m]
 
+private lemma nat_strong_ind (P : ℕ → Prop)
+    (step : ∀ n, (∀ m < n, P m) → P n) : ∀ n, P n := by
+  have h : ∀ M n, n ≤ M → P n := by
+    intro M
+    induction M with
+    | zero =>
+      intro n hn
+      obtain rfl : n = 0 := Nat.eq_zero_of_le_zero hn
+      exact step 0 fun _ hm => by omega
+    | succ M ih =>
+      intro n hn
+      exact step n fun m hm => ih m (by omega)
+  exact fun n => h n n le_rfl
+
 theorem pascal_linear_injective {e : ℕ} (a b : Fin e → ℕ)
     (h : ∀ d : ℕ, 1 ≤ d → d ≤ e →
       (∑ m : Fin e, a m * Nat.choose (m.1 + d) m.1) =
@@ -883,10 +897,8 @@ theorem pascal_linear_injective {e : ℕ} (a b : Fin e → ℕ)
         refine Finset.sum_congr rfl fun m _ => ?_
         simp only [z, g]; ring
       _ = 0 := sub_eq_zero.mpr hd_int
-  have hdown : ∀ j : ℕ, ∀ hj : j < e, z ⟨e - 1 - j, by omega⟩ = 0 := by
-    intro j
-    refine Nat.strong_induction_on
-      (p := fun j => ∀ hj : j < e, z ⟨e - 1 - j, by omega⟩ = 0) j fun j ih hj => by
+  have hdown : ∀ j : ℕ, ∀ hj : j < e, z ⟨e - 1 - j, by omega⟩ = 0 :=
+    nat_strong_ind (fun j => ∀ hj : j < e, z ⟨e - 1 - j, by omega⟩ = 0) fun j ih hj => by
       let k : ℕ := e - 1 - j
       have hk_lt : k < e := by omega
       have hfd := fwdDiff_zero_of_eq_zero hf k 1 (by omega) (by omega)
