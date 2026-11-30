@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "NEURO-10021",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "summary": "A reproducible baseline win need not test whether computation is modular. In an exhaustive toy benchmark, two circuits make identical predictions and beat the constant baseline by 75 percentage points, but differ in whether hidden-unit ablation affects one task or both.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "NEURO-10021 asks whether the mind contains distinct evolved modules, but the written criterion requires only a reproducible simulation or fixed-seed benchmark that beats a public baseline. It does not require a metric that distinguishes task-selective mechanisms from shared computation. In the reproduction, one circuit routes each task through its own hidden unit, while the other mixes both tasks in each unit and then inverts the mixing. Both score 100% against a 25% constant baseline and agree on every possible unablated input. Yet ablating either hidden unit affects exactly one task in the first circuit and both tasks in the second. No metric based solely on their unablated predictions can distinguish these implementations. The example demonstrates a gap in the written criterion; it does not claim to pass the pending verifier or establish anything about evolutionary origin.",
+    "proposed_fix": "Define a module at an empirically grounded level of description and specify a quantitative test of task selectivity. Compare modular and capacity-matched shared alternatives on held-out intervention outcomes, with interventions targeting independently justified components rather than arbitrary coordinates of a fitted representation. Treat predictive baseline improvement as a separate metric. Require independent evidence for evolutionary origin or explicitly limit the benchmark to functional organization."
+  }
+}
