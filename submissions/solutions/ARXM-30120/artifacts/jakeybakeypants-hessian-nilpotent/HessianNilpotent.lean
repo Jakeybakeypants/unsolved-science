@@ -1214,30 +1214,29 @@ private lemma lap_pow_X2_mul_eq :
       (fpsLaplacian^[a]) (X 2 ^ a * F) =
         ((2 ^ a * a.factorial : ℕ) : ℂ) • (((pderiv (R := ℂ) 2)^[a]) F) := by
   intro a
-  induction a using Nat.strong_induction_on with
-  | h a ih =>
-    intro F h01 h23
-    rcases a with _ | _ | b
-    · simp
-    · simp only [Nat.zero_add, pow_one, Nat.factorial_one, mul_one, Function.iterate_one,
-        Nat.cast_ofNat]
-      exact fpsLaplacian_X2_mul F h01 h23
-    · rw [Function.iterate_succ_apply, fpsLaplacian_X2_succ_succ_mul b F h01 h23,
-        linearMap_iterate_add, linearMap_iterate_smul, linearMap_iterate_smul]
-      have hzero : (fpsLaplacian^[b + 1]) (X 2 ^ b * F) = 0 :=
-        lap_pow_X2_mul_eq_zero_of_lt (b + 1) b F (Nat.lt_succ_self b) h01 h23
-      have hrec := ih (b + 1) (Nat.lt_succ_self (b + 1)) (pderiv (R := ℂ) 2 F)
-        (isIso01_pderiv2 h01) (isIso23_pderiv2 h23)
-      rw [hzero, smul_zero, zero_add, hrec, ← Function.iterate_succ_apply, smul_smul]
+  refine Nat.strong_induction_on a (fun a ih => ?_)
+  intro F h01 h23
+  rcases a with _ | _ | b
+  · simp
+  · simp only [Nat.zero_add, pow_one, Nat.factorial_one, mul_one, Function.iterate_one,
+      Nat.cast_ofNat]
+    exact fpsLaplacian_X2_mul F h01 h23
+  · rw [Function.iterate_succ_apply, fpsLaplacian_X2_succ_succ_mul b F h01 h23,
+      linearMap_iterate_add, linearMap_iterate_smul, linearMap_iterate_smul]
+    have hzero : (fpsLaplacian^[b + 1]) (X 2 ^ b * F) = 0 :=
+      lap_pow_X2_mul_eq_zero_of_lt (b + 1) b F (Nat.lt_succ_self b) h01 h23
+    have hrec := ih (b + 1) (Nat.lt_succ_self (b + 1)) (pderiv (R := ℂ) 2 F)
+      (isIso01_pderiv2 h01) (isIso23_pderiv2 h23)
+    rw [hzero, smul_zero, zero_add, hrec, ← Function.iterate_succ_apply, smul_smul]
+    congr 1
+    have hnat : (2 * ((b + 2 : ℕ) : ℂ)) * ((2 ^ (b + 1) * (b + 1).factorial : ℕ) : ℂ) =
+        ((2 ^ (b + 2) * (b + 2).factorial : ℕ) : ℂ) := by
+      rw [show (2 * ((b + 2 : ℕ) : ℂ)) = ((2 * (b + 2) : ℕ) : ℂ) by push_cast; ring,
+        ← Nat.cast_mul]
       congr 1
-      have hnat : (2 * ((b + 2 : ℕ) : ℂ)) * ((2 ^ (b + 1) * (b + 1).factorial : ℕ) : ℂ) =
-          ((2 ^ (b + 2) * (b + 2).factorial : ℕ) : ℂ) := by
-        rw [show (2 * ((b + 2 : ℕ) : ℂ)) = ((2 * (b + 2) : ℕ) : ℂ) by push_cast; ring,
-          ← Nat.cast_mul]
-        congr 1
-        rw [pow_succ _ (b + 1), Nat.factorial_succ (b + 1)]
-        ring
-      exact hnat
+      rw [pow_succ _ (b + 1), Nat.factorial_succ (b + 1)]
+      ring
+    exact hnat
 
 private lemma lap_pow_X2_mul_of_D2_zero :
     ∀ m a : ℕ, ∀ F : MvPowerSeries (Fin 4) ℂ,
