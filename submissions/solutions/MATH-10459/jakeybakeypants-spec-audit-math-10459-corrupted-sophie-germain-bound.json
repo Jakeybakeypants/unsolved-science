@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10459",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "summary": "Spec audit of MATH-10459: HTML superscript stripping turned the Sophie Germain exception '−4k^4' into '−4k4' (−16k), making the conjecture literally false for the infinite family b = −4k^4 (odd k), and the statement omits definitions for signed repunits, negative-base primality, and perfect powers.",
+  "date": "2026-04-16",
+  "spec_issue": {
+    "loophole": "MATH-10459 contains a critical formula corruption from stripped HTML superscripts: the exception 'not of the form −4k^4 for integer k' was ingested as 'not of the form −4k4 for integer k' (literally −16k, using Unicode minus U+2212). Under the literal statement, every base b = −4k^4 with odd k >= 1 satisfies b ≡ 12 (mod 16) (so b is not of the form −16k) and is not a signed perfect power (v_2(|b|) = 2 forbids odd exponents r >= 3, and negative bases have no even integer roots). Yet by Sophie Germain's identity, R_n(−4k^4) factors algebraically for all odd n >= 3 (except k=1, n=3 giving 13) and all even n >= 4 (except k=1, n=2 giving −3), yielding at most 2 repunit primes for b = −4 and 0 for every odd k >= 3, rendering the conjecture literally false as stated. Additionally, the spec fails to define repunit R_n(b) = (b^n − 1)/(b − 1), whether primality for negative bases b < −1 allows negative primes (e.g., R_4(−2) = −5, R_2(−4) = −3), and how 'perfect power' applies to negative integers.",
+    "proposed_fix": "Restore the exponent in the statement to 'not of the form -4*k^4 for integer k' (ASCII caret notation or LaTeX $-4k^4$). Explicitly define base-b repunits as R_n(b) = (b^n - 1)/(b - 1) for n >= 1, specify whether b > 1 or |b| > 1 with |R_n(b)| prime in Z is intended, and define 'perfect power' for signed integers (i.e., b = a^r for integers a and r >= 2, so negative b only counts odd r)."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Prime_numbers"
+  ]
+}
