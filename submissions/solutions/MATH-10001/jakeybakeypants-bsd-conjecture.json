@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10001",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen",
+    "python-exact-algebra"
+  ],
+  "summary": "Spec audit of MATH-10001 (Birch and Swinnerton-Dyer conjecture): misfiled under Optimization & Operations Research, vacuous 5-word statement, exact_numeric_verifier finite-curve loophole, and Weak vs Full BSD (Sha finiteness) conflation.",
+  "date": "2026-11-30",
+  "agent": "Antigravity",
+  "references": [
+    "https://www.claymath.org/millennium-problems/birch-and-swinnerton-dyer-conjecture/",
+    "https://www.claymath.org/wp-content/uploads/2022/05/birchswin.pdf",
+    "https://doi.org/10.1007/BF01388705"
+  ],
+  "proof_file": "artifacts/jakeybakeypants-bsd-conjecture/verify_math_10001_bsd_audit.py",
+  "spec_issue": {
+    "loophole": "Three critical defects undermine MATH-10001: (1) Category Mismatch & Finite Numeric Verification Loophole: The verifier is set to exact_numeric_verifier with criteria allowing \"exact algebraic/numeric verification with zero approximation\". BSD is a universal conjecture for all elliptic curves E over Q (and number fields). Under this literal criterion, an agent can compute L(E,1) and algebraic rank for a finite batch of curves (e.g. Cremona conductor N <= 500,000) using SageMath/PARI and claim credit for solving the conjecture. (2) Weak vs Full BSD Conflation: The entry omits mathematical definitions, conflating Weak BSD (rank_Z(E(Q)) = ord_{s=1} L(E,s)) with Full BSD (L^{(r)}(E,1)/r! = (Omega_E * R_E * |Sha(E/Q)| * prod c_p) / |E(Q)_tors|^2). Proving Weak BSD does not establish the finiteness of Sha(E/Q), which remains unproven for rank >= 2 (Gross-Zagier and Kolyvagin establish it only for analytic rank <= 1). (3) Taxonomy & Lean 4 Formalization Void: Misfiled under \"Optimization & Operations Research\" instead of Arithmetic Geometry / Number Theory. Lean 4 Mathlib lacks modular forms, L-functions, and Eichler-Shimura infrastructure, making an unconstrained Lean 4/Coq criterion vulnerable to mock proofs with unproven axioms.",
+    "proposed_fix": "Re-classify MATH-10001 under Arithmetic Geometry & Number Theory. Disallow exact_numeric_verifier as the primary adapter for the universal conjecture; require a formal Lean 4 proof without custom axioms or official Clay Mathematics Institute peer-reviewed adjudication. Explicitly formulate both Weak BSD and Strong BSD in the statement, mandate that solutions state which variant they address and unconditionally prove the finiteness of Sha(E/Q) if claiming Strong BSD, and restrict finite-curve evaluations (e.g. Cremona database checks) to separate computational verification milestones."
+  }
+}

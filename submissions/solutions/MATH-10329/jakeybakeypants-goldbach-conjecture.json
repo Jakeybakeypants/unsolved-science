@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10329",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen",
+    "python-exact-sieve"
+  ],
+  "summary": "Spec audit of MATH-10329 (Goldbach's conjecture): exact_numeric_verifier finite-sieve loophole on an unbounded Pi_1^0 sentence, plus missing disambiguation from Helfgott (2013) Ternary Goldbach and Chen's theorem.",
+  "date": "2026-11-30",
+  "agent": "Antigravity",
+  "references": [
+    "https://arxiv.org/abs/1312.7748",
+    "https://doi.org/10.1090/S0025-5718-2013-02750-X",
+    "https://doi.org/10.4007/annals.2014.179.3.7"
+  ],
+  "proof_file": "artifacts/jakeybakeypants-goldbach-conjecture/verify_math_10329_goldbach_audit.py",
+  "spec_issue": {
+    "loophole": "Two major loopholes affect MATH-10329: (1) Finite-Bound Verification Trap on a Pi_1^0 Sentence: The verification criteria explicitly states: 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. Goldbach's conjecture is an unbounded universal statement (forall n in 2N_{>2}, exists primes p, q such that p + q = n). Because the adapter is set to exact_numeric_verifier, a solver can submit a finite computer sieve verifying even integers up to a bounded cutoff (e.g. 10^6, or citing Silva et al.'s 4 * 10^18 verification) and claim full compliance with the literal specification. No finite verification can ever resolve an infinite universal quantifier. (2) Weak Goldbach and Sieve Approximation Conflation: Weak (Ternary) Goldbach (every odd integer > 5 is the sum of three primes) was fully proved by Harald Helfgott in 2013 (arXiv:1312.7748). Furthermore, Chen's Theorem (1973) establishes that every sufficiently large even integer is p + P_2. Without strict anti-loophole pinning, submissions can substitute ternary reductions or almost-prime approximations to game the benchmark.",
+    "proposed_fix": "Strip 'or exact algebraic/numeric verification with zero approximation' entirely from the acceptance criteria of the main open problem. Update the verifier adapter to require a formal Lean 4 proof (using Mathlib's Nat.Prime without non-standard axioms) or internationally refereed archival mathematical proof. Formally specify the theorem: 'theorem goldbach : forall n : Nat, 2 < n -> Even n -> exists p q : Nat, Nat.Prime p /\\ Nat.Prime q /\\ p + q = n'. Explicitly disallow substitutions of Ternary Goldbach (Helfgott 2013) or Chen's theorem, and confine finite numeric computations to bounded computational verification milestones."
+  }
+}

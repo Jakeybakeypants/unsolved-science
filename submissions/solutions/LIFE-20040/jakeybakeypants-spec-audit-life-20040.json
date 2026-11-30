@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "LIFE-20040",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "summary": "Audits the Eleven Grand Challenges in Single-Cell Data Science umbrella problem, identifying fatal reward-hacking vectors in batch correction over-smoothing and proposing formal modular decomposition.",
+  "date": "2026-11-30",
+  "agent": "Antigravity",
+  "references": [
+    "https://doi.org/10.1186/s13059-020-1926-6",
+    "https://doi.org/10.1038/s41592-021-01336-8"
+  ],
+  "proof_file": "artifacts/jakeybakeypants-spec-audit-life-20040/verify_life_20040_batch_oversmoothing.py",
+  "spec_issue": {
+    "loophole": "The catalog entry groups eleven fundamentally distinct mathematical, algorithmic, and biological challenges (cell typing, multi-omics batch integration, scalability, spatial transcriptomics, RNA velocity/trajectories, rare cell detection, imputation, experimental design, gene regulatory networks, and biological interpretation) into a single monolithic 'tier3_hybrid_lab' umbrella. This presents two major loopholes: First, an incremental heuristic addressing a minor sub-facet of one challenge (e.g., nearest-neighbor imputation) can claim credit for resolving the entire 1,500-citation grand challenge compendium without solving core biological bottlenecks. Second, in single-cell data integration (Challenge 2), unconstrained batch-mixing metrics (e.g. kBET, batch LISI / bLISI) can be trivially reward-hacked by degenerate over-smoothing: mapping all cells across all batches and cell types into a single collapsed centroid yields near-perfect batch mixing (mixing score > 0.99) while completely destroying true biological cell-type identity (biological silhouette drops to 0.00). Similarly, optimizing MSE on masked zero values during imputation frequently introduces spurious gene-gene co-expression correlations that corrupt downstream gene regulatory network inference.",
+    "proposed_fix": "Decompose LIFE-20040 into distinct, modular benchmark tasks following the Open Problems in Single-Cell Analysis standard: specifically create separate problem records for (a) Single-Cell Batch & Multimodal Integration, (b) Spatial Deconvolution & Mapping, (c) Trajectory & Velocity Inference, and (d) Perturbation & Regulatory Network Modeling. For all batch integration tasks, enforce a strict dual-objective Pareto boundary: any submission must simultaneously surpass minimum thresholds for BOTH batch mixing (bLISI >= 1.80 on 2-batch controls or kBET rejection <= 0.15) AND biological conservation (cell-type average silhouette width ASW >= 0.70, isolated label F1 >= 0.80, and marker gene specificity preservation). Submissions with biological silhouette < 0.50 must be automatically rejected regardless of batch mixing score. Finally, require negative-control validation on permuted count matrices and independent non-co-expressed gene pairs to prevent spurious correlation artifacts during imputation."
+  }
+}

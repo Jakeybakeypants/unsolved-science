@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20766",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "summary": "Audits the Grand Challenge of Carbon Capture and Sequestration specification, identifying a tier1_formal category mismatch, Second-Law thermodynamic omissions, and the EOR net-carbon accounting loophole.",
+  "date": "2026-11-30",
+  "agent": "Antigravity",
+  "references": [
+    "https://doi.org/10.2118/0117-0039-jpt",
+    "https://doi.org/10.1016/j.ijggc.2019.06.009"
+  ],
+  "proof_file": "artifacts/jakeybakeypants-spec-audit-phys-20766/verify_phys_20766_thermodynamics.py",
+  "spec_issue": {
+    "loophole": "The catalog entry specifies 'tier1_formal' with exact_numeric_verifier ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation') for Carbon Capture and Sequestration. This is an egregious category mismatch: CCS is an applied multiphase chemical engineering and subsurface geological problem governed by empirical equations of state (e.g. Peng-Robinson for supercritical CO2), non-ideal fluid-rock geochemical mineralization, and Darcy flow in heterogeneous porous media, none of which can be resolved by a zero-approximation Lean 4 proof. Furthermore, the specification ignores fundamental physical and thermodynamic constraints: (1) Second-Law reversible separation work (W_min = -RT sum y ln y), which requires at least 163 kJ/kg CO2 for flue gas and 494 kJ/kg CO2 for DAC, plus substantial parasitic thermal regeneration heat (3.2-4.0 MJ/kg) and multi-stage compression work (100-150 bar). (2) Life-cycle system boundaries: in the petroleum engineering context of this paper, captured CO2 is routinely injected for Enhanced Oil Recovery (CO2-EOR). Omitting downstream combustion of the recovered crude oil (2.5 bbl/t CO2 = 1.075 t CO2 emitted) and parasitic energy emissions (0.05-0.40 t CO2) allows a net carbon-emitting fossil extraction project (net balance -0.13 to -0.47 t CO2 sequestered per tonne injected) to falsely satisfy a carbon sequestration challenge.",
+    "proposed_fix": "Reclassify PHYS-20766 from tier1_formal to tier2_simulation / tier3_hybrid_lab, replacing Lean 4 requirements with calibrated coupled subsurface reservoir and surface facility benchmarks. Mandate a full cradle-to-grave Life Cycle Assessment (LCA) adhering to ISO 14040/14044 and US DOE/NETL guidelines, requiring verifiable net carbon sequestration: C_net = C_injected - C_parasitic - C_leakage - C_derived_combustion > 0. Explicitly disqualify any EOR project where downstream emissions from incremental hydrocarbon production are not deducted from the sequestration ledger. Enforce thermodynamic consistency checks: parasitic regeneration heat must be physically modeled against the Second Law lower bound, and compression energy to supercritical pressure (>= 110 bar) must be fully accounted for. Finally, enforce geomechanical safety bounds: maximum injection pressure must remain below 80% of caprock fracture pressure (P_inj < 0.8 * P_frac) with multi-decade simulation demonstrating >= 99% containment retention over 1,000 years."
+  }
+}

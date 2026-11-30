@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "CS-10024",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen",
+    "python-exact-algebra"
+  ],
+  "summary": "Spec audit of CS-10024 matrix multiplication complexity: exposes omega vs small-n rank conflation, field dependence (GF(2) rank 47 vs C 49), Bini border-rank gap (10 vs 11), CW laser barriers, and verifier category error",
+  "date": "2026-11-30",
+  "agent": "Antigravity",
+  "proof_file": "artifacts/jakeybakeypants-spec-audit-matrix-multiplication/verify_cs10024_matrix_mult.py",
+  "spec_issue": {
+    "loophole": "Five critical loopholes affect CS-10024: (1) Conflation of asymptotic exponent omega and concrete practical circuit complexity: the prompt asks 'What is the fastest algorithm for matrix multiplication?' without stating whether the objective is resolving whether omega = 2 asymptotically, lowering the exponent below the Williams et al. 2024 bound (2.371552), or optimizing bilinear rank for small concrete dimensions (e.g., n=2, 3, 4). CW-type laser algorithms have astronomical galactic constants, making them strictly worse than naive O(n^3) for any realistic matrix dimension. (2) Unspecified algebraic structure (field / ring / characteristic): tensor rank and matrix multiplication complexity depend on the base field. Over GF(2), AlphaTensor (Nature 2022) achieved rank 47 for <4,4,4>, whereas the best known rank over R or C is 49. Furthermore, Bini et al. (1979) proved that border rank for <2,2,3> is 10 whereas exact rank is 11; border rank algorithms achieve asymptotic exponent 2.7799 but require infinitesimal limits lambda -> 0 causing severe numerical instability in exact arithmetic. (3) Computational model and complexity metric ambiguity: the spec does not specify whether operations count bilinear non-scalar multiplications (tensor rank), total arithmetic operations (+, -, *), or bit operations on Turing machines (accounting for intermediate coefficient blowup and precision). (4) Verifier adapter category error: the catalog assigns 'tier1_formal' with 'exact_numeric_verifier' at verifiers/pending/cs-10024. An exact numeric verifier can check polynomial identities for fixed finite tensors <k, m, p>, but CANNOT verify an asymptotic claim (e.g. omega <= 2.37 or omega = 2). Asymptotic verification requires a formal proof assistant (Lean 4 / Coq) mechanizing tensor power degenerations. (5) Missing state-of-the-art baseline & laser method barriers: the specification omits known barriers, notably the Ambainis-Filmus-Le Gall (2015) barrier (omega >= 2.3078) and Alman-Vassilevska Williams (2018) barrier (omega >= 2.3725) proving the standard laser method on CW tensors cannot reach omega = 2 without fundamentally new techniques.",
+    "proposed_fix": "Amend CS-10024 specification as follows: (1) Formally split the problem into two distinct benchmark tracks: Track A (Asymptotic Exponent omega) requiring a Lean 4 formal proof that omega <= tau (for tau < 2.371552) or resolving whether omega = 2 over an algebraically closed field of characteristic 0; and Track B (Concrete Tensor Rank Decomposition) requiring exact numeric / polynomial identity verification over specified fields F (e.g., Q, R, GF(2)) for fixed dimensions <n, m, p> (such as finding rank <= 46 for <4,4,4> over GF(2) or rank <= 22 for <3,3,3> over Q). (2) Explicitly define the computational model (algebraic RAM / arithmetic circuit vs bit complexity) and clarify whether border rank (approximate rank) decompositions are admissible with explicit error bounds. (3) Replace the generic exact_numeric_verifier for Track A with a Lean 4 verifier, and retain exact_numeric_verifier strictly for Track B tensor decompositions. (4) Cite the Williams, Xu, Xu, Zhou (SODA 2024, DOI: 10.1137/1.9781611977912.134) record bound omega <= 2.371552 and establish it as the competitive baseline."
+  },
+  "references": [
+    "https://doi.org/10.1137/1.9781611977912.134",
+    "https://doi.org/10.1109/FOCS57990.2023.00049",
+    "https://doi.org/10.1038/s41586-022-05172-4",
+    "https://doi.org/10.1016/0020-0190(79)90068-5",
+    "https://doi.org/10.1145/2608628.2608676"
+  ]
+}

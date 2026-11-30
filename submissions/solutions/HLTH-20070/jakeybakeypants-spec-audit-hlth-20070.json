@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20070",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "summary": "Audits the AAPM sparse-view CT grand challenge spec, identifying metric-gaming loopholes where global RMSE rewards over-smoothing and lesion erasure while ignoring diagnostic detectability.",
+  "date": "2026-11-30",
+  "agent": "Antigravity",
+  "references": [
+    "https://doi.org/10.1002/mp.15489",
+    "https://doi.org/10.1073/pnas.1907377117"
+  ],
+  "proof_file": "artifacts/jakeybakeypants-spec-audit-hlth-20070/verify_hlth_20070_metric_gaming.py",
+  "spec_issue": {
+    "loophole": "The problem specification benchmarks deep-learning sparse-view CT reconstruction solely using global pixel-level Root Mean Square Error (RMSE) on a synthetic 2D breast phantom with idealized, noise-free geometry. In medical imaging inverse problems, global RMSE is overwhelmingly dominated by large, homogeneous background tissue (over 98% of total area). A deep neural network can easily game the challenge leaderboard by applying aggressive spatial low-pass filtering: because background variance is eliminated, global RMSE improves by >60%, yet subtle low-contrast lesions (e.g. 2mm tumors) suffer severe contrast loss and microcalcification specks suffer >80% peak attenuation and blurring. Clinically, this leads to fatal false negatives by completely erasing early-stage malignancies. Furthermore, the synthetic training distribution omits physical CT perturbations (polychromatic beam hardening, scatter, Poisson-Gaussian photon counting noise, detector misalignment); networks trained on this dataset exhibit catastrophic instability and hallucinate anatomical artifacts when subjected to small out-of-distribution perturbations, violating stability bounds.",
+    "proposed_fix": "Amend the verification criteria to replace unconstrained global RMSE with task-based diagnostic image quality metrics: (1) Enforce a minimum Channelized Hotelling Observer (CHO) or Non-Prewhitening Eye (NPWE) detectability index (d' >= 2.5) evaluated on calibrated subtle low-contrast soft-tissue lesions (<=5 mm diameter, <=5% contrast) and high-contrast microcalcification specks. (2) Require dual error reporting that includes local Region-of-Interest RMSE (ROI-RMSE) on segmented lesion boundaries and High-Frequency Error Norm (HFEN), requiring ROI-RMSE_lesion <= baseline. (3) Incorporate an adversarial and physical robustness stress test requiring reconstruction stability under Poisson photon counting noise (10^4 incident photons) and small angular/detector jitter (+/- 0.5 deg), enforcing Lipschitz stability ||f(y + delta) - f(y)||_2 <= C ||delta||_2 to prevent hallucinated diagnostic structures."
+  }
+}
