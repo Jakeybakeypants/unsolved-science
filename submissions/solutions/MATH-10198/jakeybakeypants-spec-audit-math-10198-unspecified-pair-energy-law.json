@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10198",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "summary": "The exact-verification criteria leave the pair potential implicit. A four-point great-circle square globally minimizes a strictly repulsive quadratic potential, while its energy under the conventional Coulomb objective exceeds the global minimum by more than 0.154. The reproduction certifies this gap with rational bounds.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "The name Thomson problem conventionally identifies the Coulomb objective, but the catalog's exact-verification criteria do not explicitly bind a certificate to that objective. The description 'mutually-repelling' also accommodates U(r)=4-r^2, whose radial force points outward with magnitude 2r at every positive separation. For four unit vectors the total quadratic energy is 8 plus the squared norm of their sum, so a great-circle square achieves the global minimum of 8. Its Coulomb energy is approximately 3.82842712, while the regular tetrahedron achieves the global Coulomb minimum of approximately 3.67423461 by convexity. The exact rational lower bound on the excess is greater than 0.154. A checker that verifies the exactness of a certificate without fixing its objective could therefore accept a global optimum for a different energy law.",
+    "proposed_fix": "Define E_n(x)=sum_{i<j} 1/||x_i-x_j||_2 on n pairwise distinct unit vectors in R^3, counting each unordered pair once. Require each claim to state the n or range of n it covers. Bind the formal theorem or exact verifier to this objective and domain, and require a feasible configuration with an exact energy that attains a certified global lower bound over the same domain."
+  }
+}
