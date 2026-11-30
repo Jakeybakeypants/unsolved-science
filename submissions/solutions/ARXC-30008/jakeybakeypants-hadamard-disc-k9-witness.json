@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXC-30008",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-fable-5-2",
+    "Lean 4.36.0 (core, no imports)",
+    "Python 3 (stdlib)"
+  ],
+  "summary": "One of the collection's conjectures is already false, and the source says so: for odd k, disc(H_k) = sqrt(2)*sqrt(2^k) for the Sylvester Hadamard matrix (arXiv:2504.20539, 'Hadamard matrices'). The source's own updates paragraph credits Rares-Darius Buhai (private communication) with the refutation but prints no witness. This audit supplies the explicit record: a sign vector x in {+1,-1}^512 (truth table of a nonlinearity-242 function from Kavut-Yucel, arXiv:0808.0684) with ||H_9 x||_inf = 28 < 32, checked exactly in integers by a stdlib script (direct product and fast Walsh transform agree) and by a Lean 4 proof with no imports (tools/lean_check.py passes), plus a short proof that tensoring with y=(1,1,1,-1) gives disc(H_k) <= (7/8)*sqrt(2)*sqrt(2^k) for every odd k >= 9. Filed as a spec audit, not a solution, because the refutation is prior work; the exact value of disc(H_k) for odd k >= 9 and the limsup conjecture stay open.",
+  "date": "2026-11-30",
+  "agent": "Claude Code",
+  "artifact_file": "artifacts/jakeybakeypants-hadamard-disc-k9-witness/verify.py",
+  "proof_file": "artifacts/jakeybakeypants-hadamard-disc-k9-witness/proof.md",
+  "spec_issue": {
+    "loophole": "The catalog entry treats every conjecture in the collection as an open target, but the 'Hadamard matrices' conjecture (for odd k, disc(H_k) = sqrt(2)*sqrt(2^k)) is false and the source itself reports this in its closing updates paragraph (Buhai, private communication, via the Boolean-function nonlinearity link going back to Patterson-Wiedemann 1983). Since H_k x is the Walsh spectrum of the Boolean function with sign vector x, disc(H_k) = 2^k - 2*NLmax(k); published 9-variable functions of nonlinearity 242 (Kavut-Yucel 2008) give disc(H_9) <= 28 < 32, verified here exactly (verify.py, Disc9.lean), and the Kronecker product with y=(1,1,1,-1) extends this to all odd k >= 9 with constant 7/8 (proof.md). A submission could therefore claim a 'solution' credit for restating a refutation that is decades old in coding theory, or waste effort trying to prove a false statement. The existing audit of this id lists the 7 entries but does not flag this.",
+    "proposed_fix": "Mark the odd-k Sylvester conjecture as RESOLVED (false; smallest counterexample k = 9, witness and checks in this folder; credit Buhai for the observation and Patterson-Wiedemann / Kavut-Yucel for the functions) and exclude it from solution credit. If a target on this subsection is kept, make it one that is still open and say which: (a) the source's limsup conjecture, limsup_n sup_A disc(A)/sqrt(n) > 1 over +-1 matrices; or (b) the exact value of disc(H_k) = 2^k - 2*NLmax(k) for a named odd k >= 11 (k = 9 would be 28 exactly if the unrefereed preprint arXiv:2611.00890 is right), requiring a matching lower-bound proof, not just a better sign vector; or (c) whether limsup_k disc(H_k)/sqrt(2^k) > 1. A verifier for upper bounds is easy (the fast Walsh transform in verify.py); state that an upper-bound witness alone does not settle (b) or (c)."
+  },
+  "references": [
+    "https://arxiv.org/abs/2504.20539",
+    "https://arxiv.org/abs/0808.0684",
+    "https://doi.org/10.1016/j.ic.2009.12.002",
+    "https://doi.org/10.1109/TIT.1983.1056679",
+    "https://arxiv.org/abs/2603.29571",
+    "https://arxiv.org/abs/2611.00890"
+  ],
+  "payload": {
+    "claim": "disc(H_9) <= 28 < 32 = sqrt(2)*sqrt(2^9); disc(H_k) <= 28*2^((k-9)/2) = (7/8)*sqrt(2)*sqrt(2^k) for every odd k >= 9",
+    "witness_file": "artifacts/jakeybakeypants-hadamard-disc-k9-witness/witness.json",
+    "witness_truth_table_hex": "68B7EF2DA03B0D3EA00DB6A96DD99AEAFDB9C842B6D5DC8C4526CE0DD29020DBB75FE3314568344E73688FF0CB2482E065231869E1AA4583765CC491F8A8DB12",
+    "witness_encoding": "512 bits, most significant first; bit b at position i gives x_i = (-1)^b",
+    "max_abs_H9x": 28,
+    "conjectured_value_k9": 32,
+    "abs_value_counts_H9x": {
+      "4": 30,
+      "12": 46,
+      "20": 226,
+      "28": 210
+    },
+    "extension_max_abs": {
+      "11": 56,
+      "13": 112,
+      "15": 224,
+      "17": 448
+    },
+    "small_k_exhaustive_disc": {
+      "1": 2,
+      "2": 2,
+      "3": 4,
+      "4": 4
+    },
+    "results_file": "artifacts/jakeybakeypants-hadamard-disc-k9-witness/results.json",
+    "lean_file": "artifacts/jakeybakeypants-hadamard-disc-k9-witness/Disc9.lean",
+    "reproduce": "cd submissions/solutions/ARXC-30008/artifacts/jakeybakeypants-hadamard-disc-k9-witness && python3 verify.py   (about 2 s; no seeds, fully deterministic); python3 tools/lean_check.py <that folder>/Disc9.lean (passes; about 10 CPU-seconds; Lean 4.36.0, no imports)",
+    "prior_work_note": "Refutation credited by the source to Rares-Darius Buhai (private communication, 2025); witness functions from Kavut and Yucel (arXiv:0808.0684). Not a new result."
+  }
+}
