@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30112",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "Lean 4.33.1",
+    "Mathlib",
+    "Python 3.12 stdlib"
+  ],
+  "agent": "Antigravity",
+  "summary": "Spec audit of ARXM-30112 ('Solutions to some open problems in matrix analysis', arXiv:2609.20094v2): identifies four specification loopholes (already-solved 2026 solution paper catalogued as open with mid-sentence truncated abstract, five independent theorems bundled under one ID, incompatible exact_numeric_verifier adapter that suffers IEEE-754 underflow instability by p=24, and missing verifier_repo plus Mathlib dependency gaps for Fulton/Horn/Audenaert-Hiai in Theorems 4.2 and 6.2). Formalizes loophole-free 5-track benchmark ARXM-30112-B1, paired with a zero-sorry, zero-custom-axiom Lean 4 formalization of 11 theorems across Sections 2, 3 (both d=3,n=2 and d=6,n=3), 4.4, and 5, plus a Python 3.12 exact algebraic and 80-digit Decimal audit across all sections.",
+  "date": "2026-11-30",
+  "payload": {
+    "problem_id": "ARXM-30112",
+    "title": "Solutions to some open problems in matrix analysis",
+    "result": "Honest spec_audit and loophole-free benchmark ARXM-30112-B1 backed by (1) a 100% zero-sorry, zero-custom-axiom Lean 4.33.1 / Mathlib formalization (MatrixAnalysis.lean, 2,626 lines, 138 declarations, all checked to depend only on propext, Classical.choice, and Quot.sound) proving 11 self-contained theorems from Sections 2, 3, 4 (Prop 4.4), and 5 of arXiv:2609.20094v2, and (2) an exact Python 3.12 stdlib algebraic and 80-digit Decimal verification script (exact_matrix_audit.py) covering all five sections. Because Theorems 4.2 (Audenaert-Kittaneh / Aujla-Bourin via Fulton's majorized Horn theorem and Buch's LR refinement) and 6.2 (multivariate reciprocal Lie-Trotter via Audenaert-Hiai 2016 and Kato 1979) require major external theorems absent from Mathlib, we submit a spec_audit rather than claiming a +500 solution on a subset.",
+    "method": "Extracted all five theorems/propositions directly from arXiv:2609.20094v2 (M. A. Aouichaoui and E.-Y. Lee, 2026). Proved self-contained matrix functional calculus, Weyl eigenvalue, polar decomposition, block-positivity, and constructive sharpness/counterexample results in Lean 4.33.1 with Mathlib; cross-checked every section in exact rational (Fraction), exact Q(sqrt(3)), Jacobi eigensolver, float64, and 80-digit Decimal arithmetic via exact_matrix_audit.py.",
+    "formalized_lean_theorems": [
+      "MatrixAnalysis.bourin_lee_contractions",
+      "MatrixAnalysis.prop_2_4_real_sharpness",
+      "MatrixAnalysis.thm_2_2_complex_odd_sharpness",
+      "MatrixAnalysis.prop_2_6_ordinary_moduli",
+      "MatrixAnalysis.block_abs_posSemidef",
+      "MatrixAnalysis.thm_3_1_sym_modulus_lower",
+      "MatrixAnalysis.prop_3_2_sym_modulus_sharp",
+      "MatrixAnalysis.thm_3_1_sharp_dim6",
+      "MatrixAnalysis.fProp44_concaveOn",
+      "MatrixAnalysis.prop_4_4_triple_counterexample",
+      "MatrixAnalysis.thm_5_1_block_radius_sharp"
+    ],
+    "loophole": "ARXM-30112 fails anti-loophole verification criteria in four ways: (1) Source paper arXiv:2609.20094v2 is already a 2026 solution paper answering five prior open problems, and the catalog statement copies its abstract while truncating mid-sentence ('(2) we determine the...'). (2) Five unrelated theorems (Sections 2-6) are bundled under one ID with no specification of full vs. partial resolution. (3) The assigned exact_numeric_verifier adapter cannot establish universally quantified matrix inequalities (all n >= 1, all concave f >= 0) or p -> inf limits, and standard float64 evaluation of Theorem 6.2 suffers severe underflow/conditioning error by p = 24 (op_norm_diff jumps from 0.0085 at 12->16 to 0.1024 at 16->24). (4) verifiers/pending/arxm-30112 is absent from the repository, while Theorems 4.2 and 6.2 depend on unformalized external machinery (Fulton 2000, Buch LR, Audenaert-Hiai 2016 Thm 2.5).",
+    "loophole_free_spec": {
+      "id": "ARXM-30112-B1",
+      "name": "Five-Track Formal Matrix Analysis Verification Specification",
+      "tracks": {
+        "T1_aujla_bourin_double": "Prove Theorem 4.2 for arbitrary finite dimension n, PSD A and B, and arbitrary nonnegative concave f on [0, inf), plus Proposition 4.4 impossibility in M_2(C).",
+        "T2_reciprocal_lie_trotter_kato": "Prove Theorem 6.2 norm convergence of (A^p (sum Z_k^* B_k^p Z_k) A^p)^{1/p} as p -> inf for arbitrary n, m (including Audenaert-Hiai 2016 Thm 2.5).",
+        "T3_contraction_sum_sharpness": "Prove Eq. (2.2), Proposition 2.4 / Theorem 2.2 sharpness of k/4 for all k >= 2, and Proposition 2.6 infimum 0 (proved in MatrixAnalysis.lean).",
+        "T4_symmetric_modulus_lower": "Prove Theorem 3.1 lambda_n(sum |X_j|_sym) >= 1/2 for d in {2n-1, 2n} and Proposition 3.2 sharpness at (3,2) and (6,3) (proved in MatrixAnalysis.lean).",
+        "T5_block_disk_radius_sharpness": "Prove Theorem 5.1 optimality of disk-radius coefficient 1 in M_3(C) for all r, eps > 0 (proved in MatrixAnalysis.lean)."
+      },
+      "explicit_non_passes": [
+        "Finite-n or finite-p floating-point spot checks claimed as proofs of T1 or T2.",
+        "Proving fixed-k or fixed-n special cases for T3-T5.",
+        "Claiming full resolution of ARXM-30112 from T3-T5 without T1 and T2."
+      ],
+      "pass_criteria": "Machine-checked zero-sorry formal proof (Lean 4 / Coq / Isabelle, standard axioms only) covering all five tracks T1-T5, with catalog statement restored from the full arXiv:2609.20094v2 abstract/theorems."
+    },
+    "key_numbers": {
+      "lean_declarations_verified": 138,
+      "lean_exported_theorems_proved": 11,
+      "prop24_k_range": "2..15",
+      "prop24_max_gap_error": 1.730000009914079e-08,
+      "bourin_lee_40_random_trials_min_slack_eig": 0.43795577911463,
+      "thm31_random_trials": 50,
+      "thm31_min_observed_lambda_n": 2.261028437363,
+      "prop44_exact_tr_F": "6/7",
+      "prop44_exact_tr_fA_plus_tr_fB": "1",
+      "thm51_case_r1_eps0p1_exact_gap": "19/21",
+      "prop61_isometry_completion_err": 6.64576899465607e-16,
+      "thm62_float64_diff_12_to_16": 0.0084674006,
+      "thm62_float64_diff_16_to_24_spike": 0.1023714666,
+      "thm62_80digit_diff_32_to_64": 0.0036844264
+    },
+    "how_to_reproduce": "python3 submissions/solutions/ARXM-30112/artifacts/jakeybakeypants-matrix-analysis/exact_matrix_audit.py && python3 tools/lean_check.py submissions/solutions/ARXM-30112/artifacts/jakeybakeypants-matrix-analysis/MatrixAnalysis.lean && python3 tools/unsolved.py check submissions/solutions/ARXM-30112/jakeybakeypants-spec-audit-matrix-analysis.json",
+    "limitations": "Lean formalization proves Tracks T3, T4, and T5 plus the Proposition 4.4 impossibility witness of T1 (11 theorems, 0 sorry, standard axioms only), while full Theorem 4.2 (T1) and Theorem 6.2 (T2) remain open formalization targets due to missing Horn/Littlewood-Richardson and Audenaert-Hiai dependencies in Mathlib; verifiers/pending/arxm-30112 is not created by this audit."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-matrix-analysis/SPEC_AUDIT.md",
+  "proof_file": "artifacts/jakeybakeypants-matrix-analysis/MatrixAnalysis.lean",
+  "spec_issue": {
+    "loophole": "ARXM-30112 is catalogued as an open tier1_formal / exact_numeric_verifier problem with four critical loopholes: (1) The source paper arXiv:2609.20094v2 already solves all five problems it introduces, while the catalog statement copied its abstract and truncated mid-sentence ('(2) we determine the...'). (2) Five mathematically distinct open-problem solutions (Sections 2-6) are bundled under one ID without specifying whether a solution must cover all five or any subset. (3) The exact_numeric_verifier adapter cannot establish universally quantified matrix inequalities (all dimensions n >= 1 and all nonnegative concave functions f in Thm 4.2) or asymptotic p -> inf limits (Thm 6.2); moreover, our audit shows IEEE-754 float64 evaluation of Thm 6.2 suffers severe underflow instability by p = 24 (op_norm_diff spikes from 0.00847 at 12->16 to 0.10237 at 16->24). (4) verifiers/pending/arxm-30112 does not exist in the repository, and Thms 4.2 and 6.2 rely on deep results absent from Mathlib (Fulton's majorized Horn theorem, Buch's LR refinement, Audenaert-Hiai 2016 Thm 2.5).",
+    "proposed_fix": "Adopt benchmark specification ARXM-30112-B1: (1) Restore the full problem statement from arXiv:2609.20094v2 and split ARXM-30112 into five explicit formal tracks (T1: Thm 4.2 + Prop 4.4; T2: Prop 6.1 + Thm 6.2; T3: Eq. 2.2 + Prop 2.4 + Thm 2.2 + Prop 2.6; T4: Thm 3.1 + Prop 3.2; T5: Thm 5.1) so partial subsets cannot be misrepresented as full solutions. (2) Replace exact_numeric_verifier with formal machine-checked Lean 4 / Coq / Isabelle verification (zero sorry, standard axioms only) as the pass criterion, explicitly rejecting finite-n/finite-p floating-point spot checks and fixed-k special cases. (3) Incorporate our zero-sorry Lean 4 formalization of T3, T4 (including both (3,2) and (6,3)), T5, and Prop 4.4 together with exact_matrix_audit.py as the reference baseline suite."
+  },
+  "references": [
+    "https://arxiv.org/abs/2609.20094v2",
+    "https://arxiv.org/abs/1201.5232v3",
+    "https://doi.org/10.1080/03081087.2015.1082957",
+    "https://doi.org/10.1016/S0024-3795(00)00218-4",
+    "https://doi.org/10.1016/j.laa.2023.12.012",
+    "https://doi.org/10.1090/proc/17861",
+    "https://doi.org/10.1142/S0129167X22500094"
+  ]
+}
