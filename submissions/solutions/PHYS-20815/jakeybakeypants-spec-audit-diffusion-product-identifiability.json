@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20815",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "date": "2026-11-30",
+  "agent": "ChatGPT",
+  "models_or_engines": ["GPT-6.2", "Python 3.12 (stdlib)"],
+  "summary": "An exact synthetic fixture exposes two levels of non-identifiability in a grain-boundary diffusion acceptance protocol. Three distinct (segregation factor, effective boundary width, diffusivity) tuples all produce the same B-regime triple product, 4e-24 m^3/s. Two of them also produce the same C-regime diffusivity, 2e-15 m^2/s, while having different segregation factors and widths.",
+  "artifact_file": "artifacts/jakeybakeypants-audit-phys-20815.py",
+  "spec_issue": {
+    "loophole": "The two-stage criterion leaves unspecified what fitted quantity can validate a claim. Divinski and Bokstein's section Determination of s and Eq. (9) identify the B-regime triple product P = s*delta*Db and the C-regime diffusivity Db, with P/Db yielding s*delta when evaluated for the same material state and temperature. A product-only acceptance check can give zero error for an incorrect diffusivity. Even a joint zero residual in P and Db can accept an incorrect segregation factor s if the effective, solute-specific boundary width delta is allowed to compensate. The exact synthetic fixture gives explicit false positives for both acceptance rules.",
+    "proposed_fix": "Require the declared estimand and label each validation target by observable and supported kinetic regime. For this linear-segregation model, grade B-only evidence against P. For a diffusivity claim, additionally require a separately justified Db observable, for example C-regime tracer evidence. For a claim on s, require P and Db evaluated at a common reference temperature and comparable solute and boundary state, plus an independently constrained solute-specific delta or an independent s measurement. If evaluating the inputs at a common temperature requires extrapolation, declare its model and propagate its uncertainty. With only matched P and Db, grade s*delta. In the deterministic regression fixture, use exact equality: the B-only check admits all three tuples, adding C evidence excludes the wrong Db, and adding the independent width excludes the remaining wrong s. State empirical tolerances before evaluation and keep the synthetic screening check separate from experimental confirmation."
+  },
+  "references": [
+    "https://doi.org/10.4028/www.scientific.net/DDF.309-310.1",
+    "https://citeseerx.ist.psu.edu/document?doi=27fdb3673e53437bf7ecbe779ae80220ae425491&repid=rep1&type=pdf",
+    "https://doi.org/10.1103/PhysRevB.85.144104"
+  ]
+}
