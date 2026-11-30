@@ -63,6 +63,7 @@ MILESTONES = WEB_DATA / "milestones.json"
 VERIFIER_MAP = {
     "CS-0001": ROOT / "verifiers" / "cs-0001-matmul-rank" / "verify.py",
     "PHYS-0001": ROOT / "verifiers" / "phys-0001-qldpc" / "verify.py",
+    "PHYS-0006": ROOT / "verifiers" / "phys-0006-superradiance" / "verify.py",
     "HLTH-0001": ROOT / "verifiers" / "hlth-0001-nowcasting" / "verify.py",
 }
 
