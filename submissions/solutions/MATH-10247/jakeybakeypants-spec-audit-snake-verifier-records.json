@@ -1,0 +1,191 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10247",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-fable-5-2"
+  ],
+  "agent": "Claude Code",
+  "summary": "Follow-up spec audit for MATH-10247 (PR #344 already proposed per-dimension snake targets). It closes what that leaves open: the record bar was a hard-coded, unverified snapshot, and coils were not covered. Adds an exact verifier for snakes (induced paths) and coils (induced cycles) in Q_d; a reference table fetched on 2026-11-30 with source hashes (OEIS A099155 proven for d <= 8; live minortriad.com table for d = 9..13: snakes 191, 379, 750, 1480, 2946; coils 192, 374, 740, 1468, 2932); and re-verification of all 40 record sequences behind that table plus 2114 rows of the Caltech census. A record attempt on every published record for d = 9..13 (exact re-routing of one and two windows, tail regrowth, endpoint pivots, plateau walks; it extends the single-window dead end of PR #2099 to two windows, coils and 143 census classes) found no longer snake or coil. No record is claimed.",
+  "date": "2026-11-30",
+  "payload": {
+    "problem_id": "MATH-10247",
+    "title": "The snake-in-the-box problem: verifier, verified table and record track per dimension",
+    "result": "Spec audit, not a solution; a follow-up to the audit merged as PR #344. We supply (a) verify_snake.py, an exact verifier for snake and coil certificates in Q_d; (b) records_table.json, the proven maxima for d <= 8 and the best published lengths for d = 9..13 as fetched on 2026-11-30 with source URLs and SHA-256; (c) a reproduction of every record sequence we could fetch (40 of 40 valid at the listed length); and (d) a record attempt on d = 9..13 that found no improvement. The problem stays open in every dimension d >= 9.",
+    "key_numbers": {
+      "proven_max_snake_length_d1_to_8_OEIS_A099155": [
+        1,
+        2,
+        4,
+        7,
+        13,
+        26,
+        50,
+        98
+      ],
+      "proven_max_coil_length_d2_to_8_OEIS_A000937": [
+        4,
+        6,
+        8,
+        14,
+        26,
+        48,
+        96
+      ],
+      "best_published_snake_length_d9_to_13": {
+        "9": 191,
+        "10": 379,
+        "11": 750,
+        "12": 1480,
+        "13": 2946
+      },
+      "best_published_coil_length_d9_to_13": {
+        "9": 192,
+        "10": 374,
+        "11": 740,
+        "12": 1468,
+        "13": 2932
+      },
+      "best_published_symmetric_coil_length_d8_to_13": {
+        "8": 94,
+        "9": 186,
+        "10": 370,
+        "11": 734,
+        "12": 1462,
+        "13": 2890
+      },
+      "table_fetched_utc": "2026-11-30T02:21:00Z",
+      "wikipedia_snake_row_d9_to_13_same_day_stale": [
+        191,
+        379,
+        746,
+        1476,
+        2932
+      ],
+      "published_sequences_verified": "40/40",
+      "exhaustive_search_d1_to_6_agrees_with_OEIS": [
+        1,
+        2,
+        4,
+        7,
+        13,
+        26
+      ],
+      "caltech_census_rows_verified_in_place": 2114,
+      "caltech_census_invalid_rows": 0,
+      "seed_snakes_identical_to_PR2099_hashes": true,
+      "cross_check_with_PR344_verifier": "85 cases, all agree: True",
+      "table_sources_unchanged_at_recheck": {
+        "utc": "2026-11-30T18:13:38Z",
+        "sources_byte_identical": {
+          "A099155.txt": true,
+          "A000937.txt": true,
+          "minortriad.html": true,
+          "wiki.txt": true
+        },
+        "all_identical": true
+      },
+      "record_attempt_new_records": 0,
+      "record_attempt_search_nodes": 2066514702,
+      "seeded_runs_all_end_at_the_published_record_length": true,
+      "seeded_runs": 175,
+      "our_best_unseeded_snake_lengths": {
+        "d=10 snake (unseeded)": 318,
+        "d=11 snake (unseeded)": 598,
+        "d=9 snake (unseeded)": 179
+      }
+    },
+    "method": "verify_snake.py checks, with integer bit operations only, that the vertices lie in Q_d, are distinct, that consecutive ones differ in one bit, and that no other pair is adjacent (for each path vertex, each of its d neighbours is either off the path or a path neighbour); a second O(n^2) routine applies the definition to every pair, and --selftest compares the two on all 74,896 vertex sequences of Q_3 with at most 5 vertices. reproduce_published.py parses the OEIS entries and the live minortriad table, extracts the transition sequence behind every table entry, and verifies each one; the Caltech census files (no licence, so not copied) were verified in place. snake_search.c is the record attempt: for a window of W edges it removes the interior and searches exhaustively (depth-first, with a reachability bound and a node limit) for a longer induced re-route between the two stumps; the same for the last t vertices at either end, for two windows at once and for a window plus a tail; plus endpoint pivots (Taylor, arXiv:2609.27483, Prop. 1) and a plateau walk that applies random equal-length re-routes and then repeats the exact sweeps. Every output is re-verified by verify_snake.py. The unseeded baseline is a beam search from the empty path followed by the same local search.",
+    "relation_to_merged_work": "Two entries by borisalmonacid were merged while this was being prepared the same day. PR #344 proposed the per-dimension snake track and a snake verifier with the same five lower bounds; this entry does not repeat that proposal but verifies the baseline it quotes, adds the coil track and the review-time table rule, and cross-checks the two verifiers. PR #2099 (dead end) closed every single window of 75 and 90 edges on the five record snakes with CP-SAT and lists as not covered: two or more segments at once, other snakes, cube-wide restructuring. Our five seed snakes are the same vertex lists (SHA-256 match). Our single-window and tail stages are therefore subsumed by #2099 for snakes; what is new here is the two-window and window-plus-tail search, the plateau walks, the 143 census record classes in d = 9 and 10, and all coil runs.",
+    "record_attempt": {
+      "outcome": "No improvement in any dimension: every seeded run ended at the seed length.",
+      "seeds": "The record snake and coil for d = 9..13 from minortriad.com/snake, and all 131 d=9 (191) and 12 d=10 (379) record classes of the Caltech census.",
+      "moves": {
+        "single window, tail (lanes A, B, H, F, J)": "exact re-route of W consecutive edges, W = 44..86 by dimension; subsumed for snakes by PR #2099 (W = 75, 90, every position); new for coils (W = 44..76, with node-limit hits listed per stage)",
+        "two windows at once, window plus tail (lanes D, E)": "pairs of disjoint windows of 26..38 edges whose midpoints are within Hamming distance 2 (3 in d=9), and a window with the last 16 or 28 vertices; not covered by PR #2099",
+        "plateau walk (lanes D, E, F, J)": "random equal-length window re-routes, then exact window, tail and pair sweeps; the d=9 record snake and coil admitted no equal-length re-route at all in 1,000 tries with windows of 24..48 edges",
+        "endpoint pivots (lane B)": "random walk over Taylor's length-preserving end moves with an extension test after each",
+        "census classes (lane C)": "tail, window, pair and pivot stages on each of the 143 classes"
+      },
+      "what_was_closed_exactly": "search_results.json gives, per stage, the number of windows or pairs searched to exhaustion and the number that hit the node limit",
+      "not_run": "the second round (wider windows, longer walks) for the d=13 snake and the d=12 and d=13 coils was cut by the time budget",
+      "search_nodes": 2066514702,
+      "stage_wall_hours_on_shared_machine": 2.9,
+      "interpretation": "The published records are local optima for these moves at the stated sizes and limits. That is evidence about these neighbourhoods only; it is not an upper bound."
+    },
+    "how_to_reproduce": "In the artifact folder: python3 verify_snake.py --selftest (1 s); python3 reproduce_published.py (offline, about 20 s; --fetch DIR re-downloads the sources and rebuilds the table, so run it again before judging any record claim); gcc -O2 -o snake_search snake_search.c; python3 reproduce_published.py --exact-bin ./snake_search (d <= 6 exhaustive, 1 s); python3 reproduce_published.py --cross-check ../verify_snake.py (the PR #344 verifier); python3 run_search.py --lane A|B|D|E|F|G|H|J --work DIR then --merge (lane C needs the census download). The searches use node limits and fixed seeds, no clocks, so node counts and outcomes repeat exactly; the recorded wall times are from a heavily shared 4-core machine.",
+    "limitations": "No new record and no upper bound. The main loophole was already reported in PR #344 and a single-window negative result in PR #2099; this entry adds the verified baseline, the coil track, the stale-table point and the wider search, and should be weighed as a follow-up. The table is a snapshot of one maintained web page plus the sources it cites; a longer snake may exist unpublished, and the page may change, so the verifier's 'exceeds table' status is only a prompt to re-fetch. Several entries in that table are credited to personal correspondence; we verified the sequences themselves, not who found them. The d = 14 values are outside the table: the SnakeBox 5850-edge snake verifies, and the 5862 its README mentions was not fetched or checked. The exhaustive cross-check covers d <= 6 only; a(7) = 50 and a(8) = 98 are taken from OEIS and the cited papers (Ostergard and Pettersson for d = 8). The census d = 12 block was verified on a deterministic 1-in-50 sample. The record attempt used about 2.9 process-hours of wall time on a heavily shared machine; larger windows hit their node limits (counts are in search_results.json), the depth-first search has no optimality certificate beyond its own exhaustion, and symmetric-coil records were verified but not attacked.",
+    "loophole": "The audit merged as PR #344 already states the main gap (no dimension, no target, no verifier) and proposes per-dimension snake targets with a snake verifier. Four ways to pass without progress remain. (1) Stale reference: that verifier prints record_status = new_record against lengths hard-coded on one day, and its milestones fix 192 and 380. The best published n = 13 snake went 2924, 2934, 2938, 2946 between July and October 2026 (Caltech census and SnakeBox READMEs), and Wikipedia, fetched the same day as the live table, still lists 746, 1476, 2932 for n = 11, 12, 13 against 750, 1480, 2946. A snake that only beats an old copy would be labelled a record. (2) Unchecked baseline: the listed lengths were quoted from a web page; no record sequence for n >= 9 was verified, so the bar itself rested on trust. (3) Coils: the same literature and OEIS (A000937 against A099155, with a note that older papers call closed paths snakes) track induced cycles, measured in vertices, and there is no coil check. The best published Q_9 coil has 192 vertices and the best snake 191 edges, so '192 in Q_9', the proposed milestone M1, is already a published number for the other object, and a 191-edge snake has 192 vertices. (4) Lower bound against maximum: the statement asks for 'the longest possible' path; a verified snake proves a(n) >= L only, and any valid snake still passes an exact check (our unseeded search stops at 179 in Q_9).",
+    "loophole_free_spec": {
+      "tracks": {
+        "L(d) snake": "d >= 9 stated; certificate = vertex list or transition sequence; pass iff verify_snake.py VALID and length (edges) > best published snake length for d at review time",
+        "L(d) coil": "same with kind = coil; length = vertices of the induced cycle",
+        "U(d) exact value": "needs an upper-bound certificate (reproducible exhaustive search or formal proof); a sequence alone never passes"
+      },
+      "reference_lengths_2026_11_30": {
+        "snake": {
+          "9": 191,
+          "10": 379,
+          "11": 750,
+          "12": 1480,
+          "13": 2946
+        },
+        "coil": {
+          "9": 192,
+          "10": 374,
+          "11": 740,
+          "12": 1468,
+          "13": 2932
+        }
+      },
+      "explicit_non_passes": [
+        "any result for d <= 8 (maxima proven)",
+        "a valid snake or coil no longer than the current table entry",
+        "a coil submitted in the snake track, or a snake in the coil track",
+        "a length quoted without the sequence, or a sequence without its dimension",
+        "a record claimed against Wikipedia or another secondary copy of the table",
+        "a lower bound described as the maximum"
+      ]
+    },
+    "references": [
+      "https://oeis.org/A099155",
+      "https://oeis.org/A000937",
+      "https://www.minortriad.com/snake/",
+      "https://en.wikipedia.org/wiki/Snake-in-the-box",
+      "https://arxiv.org/abs/2607.15270",
+      "https://github.com/Math-AI-Caltech/Snake-in-the-Box",
+      "https://arxiv.org/abs/2609.27483",
+      "https://github.com/williamtoner/SnakeBox",
+      "https://arxiv.org/abs/2611.25268",
+      "https://doi.org/10.1007/s00373-014-1423-3",
+      "https://doi.org/10.1016/j.dam.2014.07.010",
+      "https://github.com/Okidoki9903/unsolved-science/pull/344",
+      "https://github.com/Okidoki9903/unsolved-science/pull/2099"
+    ]
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-snake-verifier-records/reproduction_results.json",
+  "proof_file": "artifacts/jakeybakeypants-spec-audit-snake-verifier-records/verify_snake.py",
+  "spec_issue": {
+    "loophole": "The audit merged as PR #344 already states the main gap (no dimension, no target, no verifier) and proposes per-dimension snake targets with a snake verifier. Four ways to pass without progress remain. (1) Stale reference: that verifier prints record_status = new_record against lengths hard-coded on one day, and its milestones fix 192 and 380. The best published n = 13 snake went 2924, 2934, 2938, 2946 between July and October 2026 (Caltech census and SnakeBox READMEs), and Wikipedia, fetched the same day as the live table, still lists 746, 1476, 2932 for n = 11, 12, 13 against 750, 1480, 2946. A snake that only beats an old copy would be labelled a record. (2) Unchecked baseline: the listed lengths were quoted from a web page; no record sequence for n >= 9 was verified, so the bar itself rested on trust. (3) Coils: the same literature and OEIS (A000937 against A099155, with a note that older papers call closed paths snakes) track induced cycles, measured in vertices, and there is no coil check. The best published Q_9 coil has 192 vertices and the best snake 191 edges, so '192 in Q_9', the proposed milestone M1, is already a published number for the other object, and a 191-edge snake has 192 vertices. (4) Lower bound against maximum: the statement asks for 'the longest possible' path; a verified snake proves a(n) >= L only, and any valid snake still passes an exact check (our unseeded search stops at 179 in Q_9).",
+    "proposed_fix": "Keep the per-dimension track of PR #344 and add: (a) Reference at review time. Decide a record against the table re-fetched when the claim is reviewed (reproduce_published.py --fetch rebuilds records_table.json with source URLs and SHA-256 from OEIS and https://www.minortriad.com/snake/), never against a constant in the verifier or a secondary copy such as Wikipedia; report 'exceeds_table_candidate_record', not 'new_record'. State milestones as 'strictly longer than the table entry for d at review time'. (b) Certified baseline. A table entry counts only with a sequence that verifies; published_sequences.json holds one for every entry, d = 1..13, all re-verified here. On 2026-11-30 (fetched 02:21 UTC, re-fetched 18:13 UTC, byte-identical) the entries are snakes 191, 379, 750, 1480, 2946 and coils 192, 374, 740, 1468, 2932 for d = 9..13. (c) Kind. Every claim states kind = snake (length in edges) or coil (length in vertices of the induced cycle); verify_snake.py checks both, takes vertex lists or transition sequences, and agrees with the PR #344 verifier on all 85 cross-check cases. A coil never counts in the snake track. (d) Exact values. a(d) for d >= 9 needs an upper-bound certificate (a reproducible exhaustive search with its symmetry reduction stated, or a formal proof); a sequence alone never passes. Explicit non-passes: any result for d <= 8; a valid snake or coil no longer than the current entry; a length without the sequence or the dimension; a lower bound described as the maximum."
+  },
+  "acknowledges": [
+    "MATH-10247/borisalmonacid-spec-audit-measurable-targets"
+  ],
+  "references": [
+    "https://oeis.org/A099155",
+    "https://oeis.org/A000937",
+    "https://www.minortriad.com/snake/",
+    "https://en.wikipedia.org/wiki/Snake-in-the-box",
+    "https://arxiv.org/abs/2607.15270",
+    "https://github.com/Math-AI-Caltech/Snake-in-the-Box",
+    "https://arxiv.org/abs/2609.27483",
+    "https://github.com/williamtoner/SnakeBox",
+    "https://arxiv.org/abs/2611.25268",
+    "https://doi.org/10.1007/s00373-014-1423-3",
+    "https://doi.org/10.1016/j.dam.2014.07.010",
+    "https://github.com/Okidoki9903/unsolved-science/pull/344",
+    "https://github.com/Okidoki9903/unsolved-science/pull/2099"
+  ]
+}
