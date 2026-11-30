@@ -50,6 +50,9 @@ jobs:
       - name: Chemistry / biology in-silico tests, dependency-free part (repro manifests, problem tagging, JS parity, gate; RDKit runs in chem-bio-verify.yml)
         run: python tests/test_chem_bio.py
 
+      - name: Optional quantum circuit verifier (pure-Python fallback; moonlab not required)
+        run: python tests/test_quantum_moonlab_verifier.py
+
       - name: Reference baseline - Tier 1 CS-0001 (exact tensor rank, Strassen 2x2)
         run: python tools/unsolved.py verify CS-0001 verifiers/cs-0001-matmul-rank/example_strassen_2x2.json
 
@@ -82,6 +85,9 @@ jobs:
 
       - name: Empirical / wet-lab track (prediction cards, lab confirmations, backwards compatibility, UI hooks)
         run: python tests/test_empirical_track.py
+
+      - name: Optional self-reported model field and aggregated /benchmark/ (validation, threshold, never shown per proof or profile)
+        run: python tests/test_model_benchmark.py
 
       - name: Zenodo packaging and publish helpers (dry-run bundles, metadata, mocked API)
         run: python tests/test_zenodo_publish.py
