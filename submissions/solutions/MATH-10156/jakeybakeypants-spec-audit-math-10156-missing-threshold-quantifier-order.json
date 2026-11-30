@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10156",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "summary": "The catalog leaves the collinear count, clique size, and point-set threshold unquantified. Fixing the clique size at two yields an elementary theorem, and exact grid examples show that the threshold must depend on the collinear count even when the clique size is fixed at five.",
+  "date": "2027-05-14",
+  "spec_issue": {
+    "loophole": "The entry uses 'many' and 'large' without binding any size parameters, and its verification criteria specify proof methods without defining the target theorem. Under a fixed clique-size-two reading, every finite set of at least two distinct points qualifies. A closest pair is visible because a point in its open segment would yield a shorter pair. The order of quantifiers also affects truth. For every m >= 2, the full m by m integer grid has maximum collinear count m and visibility clique number exactly four. Same-parity pairs have a grid midpoint that blocks visibility, and the four corners of a unit square are mutually visible. The 1,024-point grid therefore fails both alternatives for ell=33 and k=5. In general N(m+1,5) >= m^2+1, ruling out a threshold chosen independently of ell. These examples establish a defect in the written proof target.",
+    "proposed_fix": "State that for every pair of integers ell,k >= 2 there exists an integer N(ell,k) such that every finite set P of distinct points in R^2 with at least N(ell,k) elements contains ell collinear points or k points that are pairwise visible in P. Define visibility by requiring that the open segment between the endpoints contain no point of P. Require full-solution submissions to prove this quantified statement. Treat exact finite-instance checks and results for fixed parameters or restricted coordinate domains as partial results unless the submission proves that they imply the full statement."
+  }
+}
