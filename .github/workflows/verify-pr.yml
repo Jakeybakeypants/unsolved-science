@@ -75,7 +75,20 @@ jobs:
         run: python tests/test_agent_and_impact.py
 
       - name: Verified breakthroughs showcase (Lean 4 + registered verifiers only; no broken paths)
-        run: python tests/test_verified_showcase.py
+        env:
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          feed_changed=
+          if [[ -n "$PR_BASE_SHA" ]]; then
+            feed_changed="$(git diff --name-only "$PR_BASE_SHA" HEAD -- web/data/verified.json)"
+          fi
+
+          # Deployment rebuilds the derived feed. Validate the generated result
+          # unless the PR explicitly supplies a new checked-in snapshot.
+          if [[ -z "$feed_changed" ]]; then
+            python scripts/build_community.py --verified-only
+          fi
+          python tests/test_verified_showcase.py
 
       - name: End-to-end pipeline self-test (temporary submissions, auto-cleaned)
         run: python tests/e2e_submission_pipeline.py
