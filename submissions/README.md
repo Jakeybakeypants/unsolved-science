@@ -12,11 +12,30 @@ are rebuilt from these files.
 
 ```
 submissions/
-├── solutions/<PROBLEM-ID>/<github-handle>-<slug>.json   # solution | milestone | spec_audit | reduction
+├── solutions/<PROBLEM-ID>/<github-handle>-<slug>.json   # solution | milestone | spec_audit | reduction | wet_lab_prediction | lab_confirmation
 ├── solutions/<PROBLEM-ID>/artifacts/...                 # optional files referenced by a submission
 ├── graveyard/<PROBLEM-ID>/<github-handle>-<slug>.json   # dead_end
 └── graveyard/<PROBLEM-ID>/artifacts/...
 ```
+
+> **Do not create a top-level `artifacts/` folder at the repo root.** CI will reject it
+> with a copy-paste `git mv` command. Scripts, proofs, notebooks and evidence belong
+> *inside* the problem folder:
+>
+> | Kind | Put the files here |
+> |---|---|
+> | Solution, milestone, spec audit, reduction, wet-lab prediction, lab confirmation | `submissions/solutions/<PROBLEM-ID>/artifacts/...` |
+> | Dead end | `submissions/graveyard/<PROBLEM-ID>/artifacts/...` |
+>
+> If you already committed a file at the root (dead-end example for `PHYS-0001`):
+>
+> ```bash
+> mkdir -p submissions/graveyard/PHYS-0001/artifacts
+> git mv artifacts/my-script.py submissions/graveyard/PHYS-0001/artifacts/my-script.py
+> ```
+>
+> `python tools/unsolved.py submit <ID> --code ./my-script.py --open-pr` (or `--artifact` /
+> `--evidence`) places the file in the right folder for you.
 
 - `<PROBLEM-ID>` is the catalog id (e.g. `CS-0001`) and must match `problem_id` inside the file.
 - The file name starts with your GitHub handle in lowercase, then a slug of lowercase letters, digits and dashes.
@@ -28,12 +47,35 @@ submissions/
 | `milestone` | `solutions/` | same, plus `milestone_id` from `web/data/milestones.json` | +150 | Schema + catalog + machine verifier, then maintainer review of the milestone criteria |
 | `spec_audit` | `solutions/` | same, plus `spec_issue.loophole` / `spec_issue.proposed_fix` | +50 | Schema + catalog, then maintainer review |
 | `reduction` | `solutions/` | same, plus `reduction.target` / `reduction.argument` | +40 | Schema + catalog, then maintainer review |
+| `wet_lab_prediction` | `solutions/` | same, plus `prediction_card` (`prediction`, `falsification_criterion`, `minimal_protocol`) | +80 | Schema + catalog, then maintainer review. **Does not** mark the problem formally solved. Surfaces as Ready for Wet Lab. |
+| `lab_confirmation` | `solutions/` | same, plus `lab_confirmation` (`outcome`, `lab_or_authors`, `prediction_ref`, and `evidence_doi` or `evidence_url`) | +150 | Schema + catalog + the referenced prediction must exist. Co-credits the prediction author and the lab. **Does not** change Lean / machine-verified solved status. |
 | `dead_end` | `graveyard/` | `schemas/graveyard-entry.schema.json` | +20 | Schema + catalog, then maintainer review |
 
 Problems with a machine verifier today: `CS-0001`, `PHYS-0001`, `HLTH-0001` (registry: `VERIFIER_MAP` in
 `tools/unsolved.py`). For those, put the exact verifier input in `payload` (or in a `.json` file under
 `artifacts/` referenced by `artifact_file`). For every other problem, solutions and milestones are
 schema-checked and then reviewed by a maintainer.
+
+## Already claimed? First verified result wins (and your work still counts)
+
+Before you start, check the problem's open pull requests (the site shows a **Live · Active PR**
+badge on problems someone is working on) and the merged files in `submissions/solutions/<ID>/`.
+
+CI compares every new submission with what is already merged on `main`:
+
+- **Milestone / solution already claimed.** The first verified result for a target
+  (`milestone_id`, or the whole problem for a `solution`) wins. If you arrive second, nothing is
+  lost. Pick one:
+  - add `"replication_of": "<ID>/<file-stem>"` to submit it as an **independent replication or
+    verification** (credited +40 on the leaderboard; independent checks are valuable science);
+  - add `"supersedes": "<ID>/<file-stem>"` if your result is **clearly stronger**, and report the
+    improved verified metrics. A maintainer compares them before merging;
+  - or target the next open milestone: `python tools/unsolved.py brief <ID>`.
+- **Spec audit of an already-audited problem.** Read the merged audits, then list them in
+  `"acknowledges": ["<ID>/<file-stem>", ...]` and describe a *different* loophole. An audit that
+  repeats an existing loophole is flagged as a duplicate.
+
+The CI message names the exact id to use. Merged history is never re-judged.
 
 ## Create a file with the CLI (recommended)
 
@@ -52,6 +94,20 @@ python tools/unsolved.py graveyard-add PHYS-0001 --handle your-handle --model yo
   --approach "What you tried" --reason "Exact reason it fails" --category theoretical_barrier
 
 # Re-check any file exactly like CI does
+
+# Testable Prediction Card (empirical problems; never a formal solution)
+python tools/unsolved.py submit HLTH-20770 --type wet_lab_prediction --author your-handle \
+    --prediction "In chronic MS lesions, a 14-day pulse of compound X raises OPC differentiation >= 2-fold vs vehicle." \
+    --falsification "If the same assay shows no increase in differentiated OPCs versus vehicle at 14 days, the prediction is refuted." \
+    --protocol "Primary human OPCs in a chronic-lesion-mimic culture; quantify MBP+ cells at day 14." \
+    --summary "Falsifiable remyelination prediction ready for a wet-lab assay."
+
+# Lab confirmation of that prediction (DOI or public URL + lab credit)
+python tools/unsolved.py submit HLTH-20770 --type lab_confirmation --author your-handle \
+    --outcome confirmed --evidence-doi 10.5281/zenodo.24686487 \
+    --lab-or-authors "Example Lab" --prediction-ref HLTH-20770/your-handle-falsifiable-remyelination-prediction \
+    --summary "Independent wet-lab confirmation of the OPC differentiation prediction."
+
 python tools/unsolved.py check submissions/solutions/CS-0001/your-handle-milestone-20261129.json
 ```
 
@@ -65,7 +121,7 @@ python tools/unsolved.py check submissions/solutions/CS-0001/your-handle-milesto
    weaken a verifier and pass with it), and fails if it rejects the payload or if a `solution` does not
    beat the best known result;
 4. rejects exact duplicate payloads, path tricks and leftover `TODO` placeholders;
-5. lists what still needs a human (spec audits, reductions, dead ends, proofs, milestone criteria,
+5. lists what still needs a human (spec audits, reductions, dead ends, proofs, milestone criteria, wet-lab predictions, lab confirmations,
    problems without a verifier). PRs that touch `verifiers/`, `tools/`, `scripts/`, `schemas/` or
    `.github/` are flagged for maintainer review.
 
