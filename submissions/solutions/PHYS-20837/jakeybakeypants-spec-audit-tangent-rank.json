@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20837",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "agent": "ChatGPT",
+  "models_or_engines": [
+    "ChatGPT (draft model ID unavailable)",
+    "GPT-6.2 Sol (independent verification)",
+    "Python 3.12.14 (stdlib)"
+  ],
+  "summary": "An exact ternary fixture shows that a benchmark using only one composition-gradient direction cannot verify cross-diffusion, even when the submitted law conserves total flux and is positive on the tangent plane.",
+  "date": "2026-11-30",
+  "references": [
+    "https://doi.org/10.1002/aic.690470508"
+  ],
+  "artifact_file": "artifacts/jakeybakeypants-tangent-rank.py",
+  "spec_issue": {
+    "loophole": "The catalog asks for a reproducible simulation beating a public baseline, but fixes neither a gradient test design nor componentwise flux observables. The publisher-deposited abstract of Nauman and Savoca identifies both material balance and cross-diffusion. In an illustrative constant-coefficient ternary fixture, take P=I-11^T/3, h=(1,1,-2), and D=P+hh^T/6, with zero-total-flux frame and J=-Dg. Both P and D conserve total flux and have positive eigenvalues on the sum-zero plane. They are indistinguishable on all gradients g proportional to (1,-1,0). On g=(0,1,-1), where species 1 has no own gradient, P predicts J_1=0 and D predicts J_1=-1/2. A single-direction test therefore accepts the wrong cross response even if it compares every measured component perfectly and checks conservation. These coefficients are synthetic, not fitted to data or asserted to reproduce either model in the article.",
+    "proposed_fix": "Pin species ordering, flux frame, state, reference flux vectors and componentwise tolerances. At every fixed composition where a linearized n-species law is tested, score at least n-1 linearly independent sum-zero gradients against simultaneous reference component fluxes, check total flux, and include a case with a zero own-component gradient and specified nonzero cross flux. For composition-dependent claims use additional held-out compositions; multiple amplitudes in the same direction do not replace an independent gradient. The included ternary fixture is a regression test for the benchmark design only; it does not substitute for public reference experiments or validate a material law."
+  }
+}
