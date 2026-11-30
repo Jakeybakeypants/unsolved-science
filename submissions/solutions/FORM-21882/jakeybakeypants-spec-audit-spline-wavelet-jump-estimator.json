@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21882",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "date": "2026-11-30",
+  "agent": "ChatGPT",
+  "models_or_engines": [
+    "GPT-6.2",
+    "Python 3.12 (stdlib)"
+  ],
+  "summary": "Zhang, Shi and Wang establish recovery of a jump from the normalized Hilbert transform of a spline-wavelet projection at a known simple discontinuity. An ordinary projection evaluated there can be identically zero at every scale even when the jump has magnitude two.",
+  "references": [
+    "https://doi.org/10.1007/s10114-017-6321-1",
+    "https://www.researchgate.net/publication/321083363_An_affirmative_result_of_the_open_question_on_determining_function_jumps_by_spline_wavelets"
+  ],
+  "artifact_file": "artifacts/jakeybakeypants-audit-form-21882.py",
+  "spec_issue": {
+    "loophole": "The generic catalog entry leaves the estimator undefined. Take the odd L2 step f equal to -1 on (-1,0), 1 on (0,1), and zero elsewhere. For the order-two cardinal spline, the scale-n spline subspace is invariant under x -> -x, which permutes the centered hat basis indexed by the dyadic grid. Orthogonal projection therefore preserves oddness. The order-two projection has a continuous piecewise-linear representative, so its value at zero is zero at every scale although the one-sided limits differ by two. The artifact checks exact opposite integrals against the centered hat as a symmetry control.",
+    "proposed_fix": "Record Theorem 1.1 as established for the spline wavelets and simple discontinuities covered by the paper. State that the location is supplied and the output is the signed jump. Specify the normalized Hilbert transform of the projection from equation (1.7), including the paper’s sign and normalization conventions. Use the odd step as a negative control for substituting the point value of the ordinary projection."
+  }
+}
