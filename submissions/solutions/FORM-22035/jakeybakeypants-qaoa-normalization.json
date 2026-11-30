@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-22035",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "agent": "ChatGPT",
+  "models_or_engines": ["GPT-6.2 Sol", "Python 3.12.14 (stdlib)"],
+  "summary": "An exact triangle regression detects a denominator mismatch in a prospective fixed-angle QAOA checker. The audit also separates already settled depth/degree cases from the remaining frontier.",
+  "date": "2026-11-30",
+  "references": [
+    "https://doi.org/10.1103/PhysRevA.104.052419",
+    "https://arxiv.org/pdf/1706.02998",
+    "https://arxiv.org/html/2609.27703v2"
+  ],
+  "artifact_file": "artifacts/jakeybakeypants-qaoa-normalization.py",
+  "spec_issue": {
+    "loophole": "FORM-22035 asks for exact verification but specifies neither the score normalization nor a depth/degree range. The fixed-angle ratio assertion compares F_G / MaxCut(G) with the optimized tree-edge expectation, not F_G / |E|. At depth 1, degree 2, tree-optimal beta=pi/8 and gamma=pi/4 give E[cut]=15/8 on the triangle by Wang et al. Eq. (14). An exact checker dividing by the edge count reports 5/8<3/4, falsely refuting the ratio assertion; dividing by the certified optimum 2 gives 15/16>=3/4. The square control attains 3/4 under both denominators, so a bipartite-only normalizer test would miss the defect.",
+    "proposed_fix": "Name the exact degree/depth and graph class. Require a certified MaxCut(G) denominator for any approximation-ratio counterexample, with F_G / |E| labeled only as edge density or an auxiliary lower bound. Require the C3 and C4 regressions, an explicit tree optimum or enclosure, and rigorous separating inequalities. Record the cited September 2026 preprint's results separately: all degrees at p=1 and all depths at d=2 are proved there; the unrestricted degree assertion is refuted there by K_{9,9} at p=2. Do not count this fixture as a new refutation or as reproduction of that interval proof."
+  }
+}
