@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10072",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-opus-5-5"
+  ],
+  "summary": "MATH-10072 names no n and no success test: 'smallest' is proven only for n <= 5 (1, 3, 9, 33, 153), while for n = 6 the best known length is 872 against a proven lower bound of 867. Attached: a stdlib verifier (fixed rules, n <= 9) that checks coverage of all n! permutations and reports length against the known minimum, record and lower bound, plus a reproducer that builds the sum k! construction for n = 1..7, proves the n <= 4 minima exhaustively, and verifies Houston's 872-symbol n = 6 string from arXiv (SHA-256 pinned).",
+  "date": "2026-11-30",
+  "agent": "Claude Code",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-minimality-vs-record/results.json",
+  "proof_file": "artifacts/jakeybakeypants-spec-audit-minimality-vs-record/verify_superperm.py",
+  "spec_issue": {
+    "loophole": "The statement ('smallest possible string of n digits that contains all possible permutations of n') fixes no n, so quoting a known case (n <= 5, minima 1, 3, 9, 33, 153 per OEIS A180632) or exhibiting the classic recursive string of length sum k! would read as a solution; for n >= 6 that string is not minimal (Houston 2014 found 872 < 873 for n = 6). 'Smallest' needs a matching lower-bound proof, but a valid string only gives an upper bound, so a new record construction (e.g. beating 872 for n = 6 or 5906 for n = 7) could be passed off as the minimum; the proven bound n! + (n-1)! + (n-2)! + n - 3 gives only 867 for n = 6. The verification criteria also allow 'exact numeric verification' with no verifier (verifiers/pending), and do not say whether 'contains' means at least once or exactly once (OEIS A180632's name says exactly once).",
+    "proposed_fix": "Split the problem into two scored targets with a hard-coded checker: (a) record track: a string for a stated n in 6..9 whose validity is checked by verify_superperm.py (alphabet 1..n, every permutation as a contiguous substring, n and rules fixed by the verifier, never by the payload) and that is shorter than the current record (872, 5906, 46205, 408966); classify it as an upper bound only; (b) minimality track: a machine-checked proof (Lean 4, or a certified exhaustive search with a checkable certificate) that no shorter string exists for a stated n >= 6, e.g. closing 867..872 for n = 6. Define 'contains' as at least once, report exactly-once separately, and reject n <= 5 as already solved."
+  },
+  "references": [
+    "https://oeis.org/A180632",
+    "https://arxiv.org/abs/1408.5108",
+    "https://oeis.org/A180632/a180632.pdf",
+    "https://arxiv.org/abs/1810.08252",
+    "https://arxiv.org/src/1408.5108v1/anc/superperm-6-866.txt"
+  ]
+}
