@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FAIR-10007",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "agent": "ChatGPT",
+  "models_or_engines": [
+    "GPT-6.2",
+    "Python 3.12 (stdlib)"
+  ],
+  "date": "2026-11-30",
+  "summary": "Aziz and Mackenzie already give the 1/(3n) guarantee for connected envy-free partial allocations in Algorithm 8 of their extended paper. The catalog copies this known lower bound without specifying what the fraction measures. In a new exact verifier regression case with three uniform agents, three disjoint intervals of length 1/12 are envy-free and each agent gets 1/3 of the assigned value, but each gets only 1/12 of the original cake, below the published 1/9 floor.",
+  "spec_issue": {
+    "loophole": "Because residue is allowed, normalizing by the assigned cake instead of the original cake changes acceptance. The witness passes connectedness, disjointness and envy-freeness under either interpretation. Normalizing by assigned value accepts it, while normalizing by whole-cake value rejects it. Shrinking the equal pieces can make the whole-cake guarantee arbitrarily small without changing the assigned-value fraction.",
+    "proposed_fix": "For normalized nonatomic additive valuations V_i on [0,1], require each A_i to be one interval and the A_i to have pairwise disjoint interiors. Unallocated residue is permitted. For all i and j require V_i(A_i) >= V_i(A_j), and for each i require 3*n*V_i(A_i) >= V_i([0,1]). Count finite Cut/Eval queries under the Robertson-Webb model and state any worst-case bound explicitly. Use the witness as a rejection case. Record 1/(3n) as the published baseline, and if retaining an open target, state a specific improvement over it or ask for the optimal attainable guaranteed fraction."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-audit-fair-10007.py",
+  "references": [
+    "https://arxiv.org/abs/1604.03655",
+    "https://cgi.cse.unsw.edu.au/~haziz/efcakegeneral.pdf",
+    "https://doi.org/10.1109/FOCS.2016.52"
+  ]
+}
