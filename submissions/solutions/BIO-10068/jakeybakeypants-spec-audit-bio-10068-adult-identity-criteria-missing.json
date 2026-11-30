@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10068",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "agent": "Jakeybakeypants",
+  "summary": "Spec audit of BIO-10068 (adult form of Planctosphaera pelagica). The catalog entry has no objective success predicate for what counts as the adult, its verification criteria are generic boilerplate pointing at a pending placeholder verifier, the title is truncated, and a metazoan hemichordate problem is filed under Microbiology. Reproduction script (stdlib only): submissions/solutions/BIO-10068/artifacts/jakeybakeypants-spec-audit-bio-10068-adult-identity-criteria-missing/verify_bio_10068.py",
+  "date": "2026-01-15",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-bio-10068-adult-identity-criteria-missing/verify_bio_10068.py",
+  "spec_issue": {
+    "loophole": "(1) No objective success predicate: the statement only says the adult is unknown. It does not define what evidence identifies an adult as P. pelagica (matching molecular marker such as COI/18S/genome, rearing or observed metamorphosis, morphology, voucher and accession requirements), nor what happens if the larva matches an already-described enteropneust or pterobranch (a 'solution' that merely relabels a known species). The verification block is boilerplate ('reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review'), the adapter is protocol_peer_review, and verifier_repo is the placeholder verifiers/pending/bio-10068. Acceptance is therefore unfalsifiable and reviewer-dependent. The attached script shows that a threshold-free nearest-neighbour barcode rule assigns an 'adult' to 100% of random junk queries, while an explicit identity threshold rejects all of them, so the missing threshold and negative control matter. (2) The title is truncated with an ellipsis ('...only by its tornaria...'). (3) The subfield is Microbiology (scinet_subfield_id biology__microbiology), although Planctosphaera is a metazoan hemichordate, so the problem is mis-routed away from marine zoology and invertebrate phylogenetics reviewers. (4) The 'as of 2023' temporal qualifier has no re-check date and no required literature search, so an already-resolved or later-resolved status cannot be determined. The class-level taxonomy remark ('sometimes given its own class') is a distractor and not part of the success condition.",
+    "proposed_fix": "Rewrite the success condition: a candidate adult must (a) be a specimen with a deposited voucher and public accession(s) for at least two markers (e.g. COI and 18S/28S, or a genome) matching P. pelagica tornaria sequences at a pre-declared identity threshold (e.g. >=98% COI) and clearly separated from all described enteropneust/pterobranch sequences, with a negative-control panel; (b) preferably be supported by rearing or observed metamorphosis, or by morphology consistent with that sequence; and (c) pass independent expert review. State what counts if the sequences fall inside a described species. Restore the full title, reclassify the subfield to zoology/marine invertebrate biology, replace the pending verifier with a checklist-based verifier, and add a literature re-check date for the 'as of 2023' claim."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_biology#Ecology%2C_evolution%2C_and_paleontology"
+  ]
+}
