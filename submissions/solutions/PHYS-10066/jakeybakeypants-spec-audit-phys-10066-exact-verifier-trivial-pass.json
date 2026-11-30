@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-10066",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "summary": "Spec audit of PHYS-10066: the exact_numeric_verifier / 'zero approximation' criterion is mismatched to an empirical, multi-part QCD question, so any trivially true exact identity (e.g. BFKL chi(1/2)=4 ln 2) or toy saturating ODE can pass. The title, statement and subfield are also inconsistent. A stdlib-only repro script is included.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-10066-exact-verifier-trivial-pass/verify_phys_10066.py",
+  "spec_issue": {
+    "loophole": "PHYS-10066 asks three unranked, partly empirical questions: do gluons saturate, do they form a colour glass condensate, and what are the signatures and evidence for BFKL, BK and CCFM. Its verification block demands 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation' via the pending exact_numeric_verifier. (1) The statement has no formal target: no equation, kernel, coupling prescription, observable, dataset or tolerance. A submitter can therefore satisfy the criterion with a true but irrelevant exact identity, such as the LO BFKL eigenvalue chi(1/2)=2psi(1)-2psi(1/2)=4 ln 2. The repro shows this holds to about 1e-15 in floats, and 'zero approximation' is not well-defined for floating point. (2) Unrelated nonlinear toy ODEs (dN/dY=N-N^2, N-N^3, 0.37N(1-N)) all flow to N=1, so a 'saturation demonstrated' check cannot separate them from real BK/CCFM dynamics, while linear BFKL growth gives N>>1 with no saturation. (3) The title ('Specific models of quark-gluon plasma formation') does not match the statement, which never mentions plasma or formation and instead concerns CGC and small-x evolution. The subfield is 'Astrophysics & Cosmology' although the source anchor is Nuclear_physics and the topic is QCD / heavy-ion physics. (4) The yes/no and 'signatures and evidences' parts are empirical (HERA/RHIC/LHC data) and cannot be settled by a tier1_formal exact-numeric verifier.",
+    "proposed_fix": "Split the entry into concrete sub-problems, each with a machine-checkable target. Examples: a rigorous statement that the BK solution unitarizes with a specified initial condition and kernel, or a quantitative fit criterion against named HERA data with a stated chi2/dof threshold. Align title and statement, reclassify the subfield to Nuclear & Particle Physics (QCD), and change the tier from tier1_formal to an empirical/data-comparison tier for the signature-and-evidence part. Specify the verifier's payload schema and an explicit numeric tolerance in place of 'zero approximation'."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_physics#Nuclear_physics"
+  ]
+}
