@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "CHEM-0001",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "summary": "Structural and FASTA validation bypasses in tools/sci_check.py: HETATM clash skip, CA renaming, index adjacency, and empty '*' protein.",
+  "date": "2026-11-30",
+  "proof_file": "artifacts/jakeybakeypants-spec-audit-sci-check-bypasses/exploit.pdb",
+  "spec_issue": {
+    "loophole": "tools/sci_check.py has multiple reproducible validation bypasses: (1) Severe steric clash checks (< 1.5 A) are guarded by 'if poly', so changing ATOM to HETATM downgrades a 0.6 A atomic clash to a non-fatal warning and returns [PASS]. (2) CA-CA checks hardcode atom name 'CA' (bypassed by 'CX'), and adjacency uses parsing loop index abs(ia - ib) <= 1 instead of PDB residue sequence numbers. (3) In check_fasta(), stripping trailing '*' from a '*' string leaves empty core '', and set() <= PROT evaluates True (0 residues pass as a valid protein); DNA with '*' is also accepted.",
+    "proposed_fix": "In tools/sci_check.py: enforce severe (< 1.5 A) clash checks regardless of HETATM/ATOM record type, validate backbone atoms (N, CA, C), compute adjacency via PDB residue sequence IDs on the same chain, and reject empty FASTA cores after stripping '*' or '*' in nucleotide sequences."
+  }
+}
