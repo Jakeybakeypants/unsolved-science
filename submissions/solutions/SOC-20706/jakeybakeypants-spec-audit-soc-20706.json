@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20706",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "GPT-6.2",
+    "Python 3.12 (stdlib)"
+  ],
+  "agent": "ChatGPT",
+  "date": "2026-11-30",
+  "summary": "Tolochek uses ratios of assigned numerical position and education levels and interprets both the unit threshold and differences across occupational samples. This audit shows exactly how rank-preserving changes of coding origin can reverse those comparisons when the levels are only ordinal.",
+  "spec_issue": {
+    "loophole": "With synthetic numerator-denominator pairs (4,2) and (7,4), ratios are 2 and 7/4. Adding ten to both category scales preserves all within-scale rankings but gives 7/6 and 17/14, reversing the cross-sample ratio ordering. Independent origins can also change classification relative to one: adding three only to the education scale moves 4/2 to 4/5. These examples concern permissible recodings under an ordinal-only interpretation and do not assert that the observed samples reverse.",
+    "proposed_fix": "Require explicit codebooks and substantive evidence for comparable ratio-scale units and origins before interpreting ratios or the threshold one as invariant. Otherwise specify an ordinal estimand that uses valid within-variable order comparisons, or label ratio findings as conditional on the coding and test sensitivity to justified alternative codebooks."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-audit-soc-20706.py",
+  "references": [
+    "https://doi.org/10.18500/2304-9790-2025-14-2-127-141"
+  ]
+}
