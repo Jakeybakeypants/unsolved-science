@@ -1,0 +1,110 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXP-30036",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-opus-5-5"
+  ],
+  "summary": "Spec audit: ARXP-30036 (Lieb's 1993 Hubbard-model survey) has only boilerplate criteria. Proposes one measurable benchmark, ARXP-30036-B1 (two holes at U=+inf on square tori: exact ground-state spin on pinned clusters, then a proof without side-length assumptions), with an exact-diagonalization baseline that reproduces Lieb's theorem (34 cases), Nagaoka's theorem and the Lieb-Wu energy (E/N(U=4) = -0.5737293679 confirmed), and shows the survey's Theorem 1 wording fails for site-dependent U_x.",
+  "date": "2026-11-30",
+  "agent": "Claude Code",
+  "payload": {
+    "problem_id": "ARXP-30036",
+    "title": "The Hubbard Model: Some Rigorous Results and Open Problems",
+    "result": "Spec audit, not a solution. ARXP-30036 is a 1993 mini-review (E.H. Lieb, arXiv:cond-mat/9311033, single author) that lists six open problems; the catalog entry states only the abstract and boilerplate criteria, so nothing is measurable. This submission pins ONE benchmark from the survey (ARXP-30036-B1, the two-hole U=+inf ferromagnetism question of Sect. 3) and supplies an exact-diagonalization baseline verifier that first reproduces the survey's rigorous results (Theorem 1 of Lieb, Theorem 2 of Nagaoka/Thouless/Tasaki) and the Lieb-Wu Bethe-ansatz energy. It also found that the survey's wording of Theorem 1 ('U_x > 0 for all x') is false if read with site-dependent U_x: explicit 4-site counterexample, checked by two independent codes.",
+    "method": "numpy/scipy exact diagonalization in fixed (N_up, N_dn) sectors (hubbard_ed.py): the many-body vector is a matrix V[i_up, i_dn], H acts as K_up V + V K_dn^T + U*diag, U=+inf by restriction to the no-double-occupancy subspace; ARPACK (eigsh) or dense eigh. Ground-state spin from <S^2> = ||S+ psi||^2 + Sz^2 + Sz in the minimal-Sz sector, and independently from the lowest energy in every Sz sector; uniqueness from the gap in the minimal-Sz sector. Self-tests: S^2 spectrum quantised, [H,S^2]=0 with random hoppings and site-dependent U, U=0 energy equals filled one-particle levels; the site-U counterexample is re-derived with an independent Jordan-Wigner Fock-space code. Lieb-Wu integral evaluated with mpmath quad (lieb_wu.py), checked against its U->0 (-4/pi) and U->inf (-4 ln2/U) limits.",
+    "source_paper": {
+      "citation": "E.H. Lieb, 'The Hubbard Model: Some Rigorous Results and Open Problems', arXiv:cond-mat/9311033 (1993), single author (arXiv metadata checked 2026-11-30; the brief's 'Lieb/Tasaki-style' label is loose: Tasaki is thanked for reading it, not an author)",
+      "open_problems_listed": [
+        "Problem 1: antiferromagnetic long-range order, half-filled repulsive model on the hypercubic lattice (ground state D=2, T>0 for D>=3); LRO of the attractive model",
+        "Problem 2: U=+inf, for which densities rho=N/|Lambda| does some ground state have S/|Lambda|>0 in the thermodynamic limit",
+        "Problem 3: U=+inf, t_xy>=0: prove or disprove lim_{rho->0} lim_{Lambda->inf} S/S_max = 0",
+        "Problem 4: U=+inf, t_xy>=0: is there rho_c>0 with lim S/S_max = 0 for all rho<rho_c",
+        "Problem 5: flux phase problem for U != 0 (or U=0), half-filled square lattice",
+        "Problem 6: any residue of the uniform-density theorem (5.1) away from half filling",
+        "Unnumbered (Sect. 3): with more than one hole at U=+inf, is the ground state S=N/2? (partial results (i)-(iv) cited there)"
+      ],
+      "what_it_does_not_contain": "No d-wave superconductivity or pairing problem is posed; high-Tc is mentioned only as motivation. No numerical targets."
+    },
+    "spec_findings": {
+      "boilerplate_criteria": "Verification criteria 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation' with no target statement: any re-check of a theorem already proved in 1989 (e.g. the Lieb-theorem tables in this submission) would formally satisfy it.",
+      "taxonomy": "Entry is filed under Particle & High-Energy Physics; the paper is condensed-matter / mathematical physics.",
+      "theorem_1_wording": "The survey states Theorem 1 for 'U_x > 0 for all x'. With site-dependent U_x this is false: on the star K_{1,3} (hopping 1 on its 3 bonds, |A|=1, |B|=3, literal prediction S=1) with U_centre=1, U_leaves=(0.5, 8, 8), the unique ground state is a singlet, E0 = -2.5671964179, singlet-triplet splitting -0.0684361643. The uniform case U_x=U (as Tasaki states it, arXiv:cond-mat/9712219, 'Lieb's theorem, special case') passes on all 34 test cases. Lieb's 1989 PRL (doi:10.1103/PhysRevLett.62.1201) was not read here (paywalled), so whether the original hypothesis is uniform U is not confirmed by this audit.",
+      "triage_number": "Triage value E/N(U=4) = -0.5737293679 confirmed: mpmath gives -0.57372936789844927035 (40 digits working precision)."
+    },
+    "baseline_verifier": {
+      "artifact_dir": "artifacts/jakeybakeypants-hubbard-ed-benchmark/",
+      "results_file": "artifacts/jakeybakeypants-hubbard-ed-benchmark/results.json",
+      "lieb_theorem_1": "34/34 pass: 12 bipartite graphs (dimer, rings 4/6, open chain 6, stars K13 and K15, K24, spider tree 8, Lieb-lattice plaquette with 2 and 4 pendant sites (10 and 12 sites, S=1 and 2), decorated K4, random bipartite 8 sites with random-sign hoppings), U in {0.5, 4, 20} (U=4 for 12 sites); S from <S^2> and from sector energies both equal ||A|-|B||/2 and the ground multiplet is unique.",
+      "nagaoka_theorem_2": "8/8 cases where the hypotheses hold pass (S=N/2, E0 = sum of the lowest N one-particle levels, eq. 3.10): plaquette, 3x3 and 3x4 square tori, 3x3 triangular torus, random 7-site graph with positive h (survey t<=0), and the 6-ring (S=N/2 attained but degenerate with lower spins, as expected where the connectivity condition fails). Controls with the opposite sign on non-bipartite graphs give S<N/2 (e.g. 3x3 square torus S=0).",
+      "lieb_wu_1d": {
+        "2.0": {
+          "lieb_wu": "-0.844374341125649",
+          "ED_L_max": -0.863841574,
+          "extrapolated": -0.843561861,
+          "diff": 0.0008125
+        },
+        "4.0": {
+          "lieb_wu": "-0.5737293678984493",
+          "ED_L_max": -0.5797039193,
+          "extrapolated": -0.5719284531,
+          "diff": 0.001801
+        },
+        "8.0": {
+          "lieb_wu": "-0.3275305343795557",
+          "ED_L_max": -0.3314996729,
+          "extrapolated": -0.3281239991,
+          "diff": -0.0005935
+        }
+      },
+      "lieb_wu_note": "Closed-shell rings (periodic for L=4n+2, antiperiodic for L=4n), fit e_inf + a/L^2 + b/L^4. With L<=12 the extrapolation is good to about 2e-3 only (log corrections of the spin sector); the exact integral is the real check, ED the sanity check. L=14 at U=4 (opt-in --big) gave E/L = -0.5777392217."
+    },
+    "key_numbers": {
+      "lieb_wu_E_per_site_U4": "-0.57372936789844927035",
+      "lieb_wu_E_per_site_U2": "-0.844374341125649",
+      "lieb_wu_E_per_site_U8": "-0.3275305343795557",
+      "ED_ring12_U4_E_per_site": -0.5797039193,
+      "site_U_counterexample_E0": -2.5671964179,
+      "site_U_counterexample_singlet_minus_triplet": -0.0684361643,
+      "B1_3x3_torus_S": 0.5,
+      "B1_3x3_torus_E0": -5.9510515822,
+      "B1_3x4_torus_S": 0.0,
+      "B1_3x4_torus_E0": -6.6164301281,
+      "B1_3x4_torus_E_Smax": -6.0,
+      "B1_4x2_ladder_S": 0.0,
+      "B1_4x2_ladder_E0": -4.7883403419,
+      "runtime_seconds_default_run": 615.2,
+      "benchmark_pass": "NOT MET (spec audit; B1 Tier B is open as far as the 1993 survey says)"
+    },
+    "loophole_free_spec": {
+      "id": "ARXP-30036-B1",
+      "name": "Two holes at U=+inf: instability of saturated ferromagnetism on square tori",
+      "model": "Survey eq. (1.1): K = -sum t_xy c+_{x s} c_{y s}, nearest-neighbour t_xy = -1 (the sign of Theorem 2), U_x = +inf, on the L1 x L2 square torus, N = |Lambda| - 2. S is the largest total spin among ground states.",
+      "tier_A_exact_numeric": "Report S and E0 for the pinned clusters 3x3 and 3x4 tori and the 4x2 periodic ladder; pass if S matches and |E0 - reference| <= 1e-8. Reference (this ED): 3x3 S=1/2 E0=-5.9510515822; 3x4 S=0 E0=-6.6164301281 (E(S=N/2)=-6); 4x2 ladder S=0 E0=-4.7883403419. New clusters (4x4 and up) count only with a reproducible exact computation and sector-resolved energies.",
+      "tier_B_solution": "A rigorous proof (Lean 4, or a complete written proof a maintainer can check) that E(S=N/2-1; Lambda) < E(S=N/2; Lambda) for every L1 x L2 torus with L1, L2 >= 3, with no assumption on the ratio of side lengths (the survey's item (iii) says the known proofs need such assumptions), or an explicit torus where it fails, certified by Tier A-grade exact data. It must agree with every Tier A value.",
+      "explicit_non_passes": [
+        "Finite-cluster numerics offered as Tier B",
+        "Changing the sign of t on non-bipartite tori, finite U, or longer-range hopping without saying so",
+        "Proofs that keep a side-length-ratio assumption (already in the survey's refs [DW, FRDS, SA1, TB])",
+        "Re-verifying Lieb's theorem, Nagaoka's theorem or the Lieb-Wu energy (these are the verifier's regression gates, not results)"
+      ],
+      "verifier_gates": "Any verifier for B1 must first reproduce results.json: Lieb Theorem 1 on the 34 pinned cases, Theorem 2 on the pinned graphs, and Lieb-Wu E/N(U=4) = -0.5737293678984 to 1e-12.",
+      "status_caveat": "Post-1993 literature was not audited. A maintainer should check whether Tier B has since been proved or refuted before ranking it as open."
+    },
+    "how_to_reproduce": "cd submissions/solutions/ARXP-30036/artifacts/jakeybakeypants-hubbard-ed-benchmark && python3 reproduce.py  (numpy, scipy, mpmath; about 10 min wall on a shared 4-core container, peak RAM under 1 GB; --quick about 5 min; --big adds L=14, about 10 more min and 3 GB). Exit 0 only if the rigorous checks pass; writes results.json."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-hubbard-ed-benchmark/results.json",
+  "proof_file": "artifacts/jakeybakeypants-hubbard-ed-benchmark/reproduce.py",
+  "spec_issue": {
+    "loophole": "The entry's statement is the survey abstract and its criteria are boilerplate ('formal proof or exact numeric verification with zero approximation') with no target: the survey poses six numbered open problems plus the unnumbered two-hole question, and none is selected, so re-checking a 1989 theorem on small clusters would formally qualify. It is also filed under particle physics instead of condensed matter. The survey's own wording of Lieb's Theorem 1 ('U_x > 0 for all x') is false for site-dependent U_x: on the star K_{1,3} with U = (1; 0.5, 8, 8) the unique ground state is a singlet, not S=1 (two independent exact codes).",
+    "proposed_fix": "Replace the criteria with ARXP-30036-B1: U=+inf, N=|Lambda|-2, nearest-neighbour t=-1 (survey sign of Theorem 2) on L1xL2 square tori. Tier A: exact ground-state spin and energy (1e-8) on pinned clusters (3x3: S=1/2, E0=-5.9510515822; 3x4: S=0, E0=-6.6164301281; 4x2 periodic ladder: S=0, E0=-4.7883403419). Tier B (solution): proof that E(S=N/2-1) < E(S=N/2) for all tori with L1,L2>=3 and no side-ratio assumption, or a certified counterexample. Verifier gates: reproduce Lieb's theorem (uniform U), Nagaoka's theorem and Lieb-Wu E/N(U=4) = -0.5737293678984."
+  },
+  "references": [
+    "https://arxiv.org/abs/cond-mat/9311033",
+    "https://doi.org/10.1103/PhysRevLett.20.1445",
+    "https://arxiv.org/abs/cond-mat/0207529",
+    "https://arxiv.org/abs/cond-mat/9712219",
+    "https://doi.org/10.1103/PhysRevLett.62.1201"
+  ]
+}
