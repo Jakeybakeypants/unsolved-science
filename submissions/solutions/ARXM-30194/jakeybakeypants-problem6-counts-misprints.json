@@ -1,0 +1,107 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30194",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-opus-5-5",
+    "exact transfer-matrix DP (C++ and Python)"
+  ],
+  "agent": "Claude Code",
+  "summary": "Spec audit with reference data for Propp's open Problem 6. Exact transfer-matrix counts of T_103(n,2n-3) for n=5..18 all equal the conjectured (3n+3)(3n-7)!/((n-5)!(2n-1)!), extending the paper's n<=16 with T(17,31)=34512026094 and T(18,33)=229102296039. Also flags two misprinted restatements of Problem 10 (arXiv:2403.07663 Conj. 5.3; arXiv:2406.18419 Remark 2), and notes that one catalog id bundles 20 separate problems.",
+  "date": "2026-11-30",
+  "artifact_file": "artifacts/jakeybakeypants-problem6-counts-misprints/problem6_results.json",
+  "proof_file": "artifacts/jakeybakeypants-problem6-counts-misprints/benzel_dp.cpp",
+  "payload": {
+    "result": "Spec audit with reference data, not a solution. Open Problem 6: T_103(n,2n-3) counted exactly for n=5..18. All 14 values equal the conjectured formula, with no disagreement. n=17 and 18 are beyond the paper's verified range (5..16). This is evidence, not a proof; Problem 6 stays open. Two later restatements of Problem 10 are wrong as printed (see literature_findings), although the published solution of Problem 10 is unaffected.",
+    "related_work": [
+      "Upstream PR #619 (unbowedgod) already files the status audit of the solved Problems 2, 3, 5, 8-14 for ARXM-30194. This submission does not repeat that claim.",
+      "Problem 19 was answered in the negative by the merged solution submissions/solutions/ARXM-30194/aghilliotti-trihex-counterexample.json (PR #724), building on the reduction aghilliotti-trihex-flips.json (PR #550). Its 36-cell witness was re-checked independently here: 2 tilings and no two-tile move from either."
+    ],
+    "status_table": "artifacts/jakeybakeypants-problem6-counts-misprints/status_table.json",
+    "key_numbers": {
+      "T103(5,7)": 2,
+      "T103(6,9)": 21,
+      "T103(7,11)": 168,
+      "T103(8,13)": 1224,
+      "T103(9,15)": 8550,
+      "T103(10,17)": 58443,
+      "T103(11,19)": 394680,
+      "T103(12,21)": 2646540,
+      "T103(13,23)": 17670744,
+      "T103(14,25)": 117679100,
+      "T103(15,27)": 782455872,
+      "T103(16,29)": 5197824528,
+      "T103(17,31)": 34512026094,
+      "T103(18,33)": 229102296039,
+      "problem6_n_range_checked": [
+        5,
+        18
+      ],
+      "problem6_all_agree_with_conjecture": true,
+      "problems_solved_incl_19": [
+        2,
+        3,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        19
+      ],
+      "problems_open": [
+        1,
+        4,
+        6,
+        7,
+        15,
+        16,
+        17,
+        18,
+        20
+      ],
+      "paper_table_entries_reproduced": 246,
+      "brute_force_table_entries_reproduced": 149
+    },
+    "method": "Region: the (a,b)-benzel from the barycentric description in arXiv:2206.06472 Sec. 1; right stone fixed as the shape that tiles the (4,6)-benzel (a+b=1 mod 3 forces all right stones). Method A (benzel_dp.cpp): frontier transfer-matrix DP over cells in row order. The state is the 128-bit mask of already covered cells ahead of the scan point. States with no completion are pruned by a local coverability test and a depth-16 lookahead, which removes only dead states. Counts are kept mod 2^128 and mod 8 primes near 2^62 and rebuilt by CRT. This is exact because a tiling is fixed by at most 4 placement choices per tile, so T <= 4^(cells/3), and the product of the moduli exceeds that bound (asserted in run_dp.py). Method B (benzel_tm.py): the same DP in pure Python with big integers and no pruning (n<=12). Method C (brute_verify.py): independent code. It builds the region from the geometric definition (cells whose six corners lie in the hexagon), takes the right stone from the (2,2)-benzel, and counts by exhaustive exact-cover enumeration (n<=10, and all table entries with a,b<=8).",
+    "checks": [
+      "check_tables.py: Method B reproduces all 246 in-range entries (a,b<=10) of Propp's six tables T_012, T_013, T_102, T_103, T_112, T_113 (table_check.json).",
+      "brute_verify.py: Method C reproduces 149 table entries with a,b<=8 (T_113 to a+b<=15) and T_103(n,2n-3) for n=5..10 (brute_verify_results.json).",
+      "problem6_counts.py: Method A equals Method B for n=5..12 and equals the conjectured formula for every n=5..18 (problem6_results.json).",
+      "literature_checks.py: Method A recomputes the factored values of Propp's Tables 7-10 (P8-P11 families) for n=1..5. Using the printed values, it tests each restated recurrence and the explicit formulas of arXiv:2406.18419 Thm 3.2 (literature_checks.json)."
+    ],
+    "literature_findings": [
+      "Problem 10 as Propp states it (T(n)T(n+3)/(T(n+1)T(n+2)), exponents 3 on (3n+4) and (3n+8)) agrees with his data for n=1..5, and with the explicit formula (ecd) of arXiv:2406.18419 for n=1..50.",
+      "arXiv:2403.07663v1 Conjecture 5.3 restates Problem 10 as T_nT_{n+2}/T_{n+1}^2 = (same right side). This is false for every n tested (n=1..6 from the data, n=1..50 from formula (ecd)). It is a misprint of the two-step ratio.",
+      "arXiv:2406.18419v3 Remark 2 eq. (eco) prints exponents 2 on (3n+4) and (3n+8). This is false for every n tested; Propp's exponents are 3. Their Theorem 3.2 formulas (eca)-(ecd) match all of Propp's printed data, so the solution of Problems 8-11 is unaffected.",
+      "arXiv:2403.07663 Conjecture 5.2 and Question 5.4 (ratio formulas for Problems 9 and 11) agree with Propp's data."
+    ],
+    "loophole": "One catalog id (ARXM-30194) stands for Propp's list of twenty separate problems, and its statement is only the abstract. It names no target problem, instance or pass criterion, and its verifier is pending. Eleven items are now settled: 2, 3, 5, 8-14 in the literature (PR #619 audits these), and 19 by the merged counterexample. A further solution of any one item therefore cannot tell what 'solving ARXM-30194' means. For the open enumerative items, more numerical agreement could be passed off as a solution. Problem 6 already agrees for n=5..18. The literature also contains two misprinted restatements of Problem 10 (arXiv:2403.07663 Conj. 5.3; arXiv:2406.18419 Remark 2 eq. (eco)), both false on the data. Testing a claim against either would 'disprove' a true, already-solved statement.",
+    "proposed_fix": "Split ARXM-30194 into one entry or milestone per problem. Close 2, 3, 5, 8-14 and 19 as solved with citations (status_table.json). Keep 1, 4, 6, 7, 15-18 and 20 open, each with its own criterion: a proof (Lean or refereed) for all n. Computed values count as data only. For Problem 6, register T_103(n,2n-3), n=5..18 (problem6_results.json, independently re-countable with the included code), as the reference table a future verifier checks claimed formulas against. Record that Problem 10 means Propp's four-term ratio T(n)T(n+3)/(T(n+1)T(n+2)) with exponents 3 on (3n+4) and (3n+8), not the two misprinted restatements.",
+    "how_to_reproduce": "cd artifacts/jakeybakeypants-problem6-counts-misprints/ ; python3 check_tables.py (3 s) ; python3 brute_verify.py (about 2.5 min CPU) ; python3 literature_checks.py (about 30 s CPU) ; python3 problem6_counts.py 5 18 (compiles benzel_dp.cpp with g++ -O2; on one core n=16 took about 2 min, n=17 about 12 min and n=18 about 30 min of wall time on a heavily shared machine). Needs Python 3 with sympy and g++. Deterministic: no randomness.",
+    "limitations": "Agreement for n<=18 is evidence, not a proof of Problem 6. Status is from arXiv full texts and searches on 2026-11-30. jamespropp.org/benzels.html (the source's update page) was unreachable from this environment. The 2-adic, existence and flip problems were not computed. BCL's (eca)-(ecd) were checked only against the printed data, not re-proved.",
+    "references": [
+      "https://arxiv.org/abs/2206.06472v4",
+      "https://arxiv.org/abs/2209.05717",
+      "https://doi.org/10.5070/C63261995",
+      "https://arxiv.org/abs/2403.07663",
+      "https://doi.org/10.1137/24M1648247",
+      "https://arxiv.org/abs/2406.18419",
+      "https://arxiv.org/abs/2206.04223",
+      "https://oeis.org/A364134"
+    ]
+  },
+  "references": [
+    "https://arxiv.org/abs/2206.06472v4",
+    "https://arxiv.org/abs/2209.05717",
+    "https://arxiv.org/abs/2403.07663",
+    "https://arxiv.org/abs/2406.18419"
+  ],
+  "spec_issue": {
+    "loophole": "One catalog id (ARXM-30194) stands for Propp's list of twenty separate problems, and its statement is only the abstract. It names no target problem, instance or pass criterion, and its verifier is pending. Eleven items are now settled: 2, 3, 5, 8-14 in the literature (PR #619 audits these), and 19 by the merged counterexample. A further solution of any one item therefore cannot tell what 'solving ARXM-30194' means. For the open enumerative items, more numerical agreement could be passed off as a solution. Problem 6 already agrees for n=5..18. The literature also contains two misprinted restatements of Problem 10 (arXiv:2403.07663 Conj. 5.3; arXiv:2406.18419 Remark 2 eq. (eco)), both false on the data. Testing a claim against either would 'disprove' a true, already-solved statement.",
+    "proposed_fix": "Split ARXM-30194 into one entry or milestone per problem. Close 2, 3, 5, 8-14 and 19 as solved with citations (status_table.json). Keep 1, 4, 6, 7, 15-18 and 20 open, each with its own criterion: a proof (Lean or refereed) for all n. Computed values count as data only. For Problem 6, register T_103(n,2n-3), n=5..18 (problem6_results.json, independently re-countable with the included code), as the reference table a future verifier checks claimed formulas against. Record that Problem 10 means Propp's four-term ratio T(n)T(n+3)/(T(n+1)T(n+2)) with exponents 3 on (3n+4) and (3n+8), not the two misprinted restatements."
+  }
+}

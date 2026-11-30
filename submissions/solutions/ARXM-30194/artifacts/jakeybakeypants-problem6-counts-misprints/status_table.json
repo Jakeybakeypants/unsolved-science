@@ -1,0 +1,162 @@
+{
+ "source": "J. Propp, Trimer covers in the triangular grid: twenty mostly open problems, arXiv:2206.06472v4 (17 Jan 2024)",
+ "follow_up_papers_checked": {
+  "DLPY": "C. Defant, R. Li, J. Propp, B. Young, Tilings of benzels via the abacus bijection, arXiv:2209.05717v2; Combinatorial Theory 3(2) (2023), doi:10.5070/C63261995",
+  "DFLPY": "C. Defant, L. Foster, R. Li, J. Propp, B. Young, Tilings of benzels via generalized compression, arXiv:2403.07663v1; SIAM J. Discrete Math. 39(1):146-162 (2025), doi:10.1137/24M1648247",
+  "BCL": "S. H. Byun, M. Ciucu, Y.-L. Lee, Propp's benzels and Lai's nearly symmetric hexagons with holes, arXiv:2406.18419v3 (Sep 2025); no journal reference on arXiv",
+  "KP": "J. Kim, J. Propp, A pentagonal number theorem for tribone tilings, arXiv:2206.04223; Electron. J. Combin. 30(3) (2023) #P3.26 (cited by the source; settles only existence for Problem 1)",
+  "US-19": "aghilliotti, merged Unsolved Science solution submissions/solutions/ARXM-30194/aghilliotti-trihex-counterexample.json (PR #724; Lean-checked witness), and reduction aghilliotti-trihex-flips.json (PR #550)"
+ },
+ "notation": "T_ijk(a,b): tilings of the (a,b)-benzel with right stones iff i=1, left stones iff j=1, and k of the three bone orientations.",
+ "problems": [
+  {
+   "no": 1,
+   "question": "Exact formula for T_003(k(3k-1)/2, k(3k+1)/2) (bones only)",
+   "status": "open",
+   "notes": "Which benzels are bone-tileable is settled (necessity by Propp, sufficiency by J. Kim; see KP). OEIS A364134 lists counts only for k=1..4 (1, 2, 42705, 7501790059160666750). No formula or recurrence found in the papers checked."
+  },
+  {
+   "no": 2,
+   "question": "T_012(3n,3n) = 2^n n!",
+   "status": "solved (true)",
+   "by": "DLPY Theorem 1.2",
+   "notes": "DLPY also show T_012(a,b)=0 for every other (a,b) with a<=b<=2a."
+  },
+  {
+   "no": 3,
+   "question": "T_012(3n+1,3n+2) = 2^n n!",
+   "status": "solved (true)",
+   "by": "DLPY Theorem 1.2"
+  },
+  {
+   "no": 4,
+   "question": "Type-013 tilings exist whenever the Conway-Lagarias invariant is <= 0?",
+   "status": "open",
+   "notes": "Not addressed in DLPY, DFLPY or BCL."
+  },
+  {
+   "no": 5,
+   "question": "T_102(n+3k,2n+3k-1) = prod_{i=1}^k (2i)!(2i+2n-2)!/((i+n-1)!(i+n+k-1)!)",
+   "status": "solved (true)",
+   "by": "DFLPY Theorem 1.1",
+   "notes": "Stated open as Conjecture 1.4 in DLPY; with DLPY Theorem 1.3 this completes the type-102 enumeration."
+  },
+  {
+   "no": 6,
+   "question": "T_103(n,2n-3) = (3n+3)(3n-7)!/((n-5)!(2n-1)!) for n>=5",
+   "status": "open",
+   "notes": "Not addressed in DLPY, DFLPY or BCL (DFLPY compression needs a forbidden bone; type 103 allows all three). This submission recomputes n=5..18 exactly; all agree with the formula (problem6_results.json)."
+  },
+  {
+   "no": 7,
+   "question": "Type-103 tilings exist whenever the Conway-Lagarias invariant is >= 0?",
+   "status": "open"
+  },
+  {
+   "no": 8,
+   "question": "T_112(3n,3n): second-quotient recurrence",
+   "status": "solved (true)",
+   "by": "BCL Theorem 3.2 (eca) + Corollary 3.3(a), via DFLPY compression",
+   "notes": "DFLPY restated it as Conjecture 5.1."
+  },
+  {
+   "no": 9,
+   "question": "Formula for T_112(3n+1,3n+1)",
+   "status": "solved",
+   "by": "BCL Theorem 3.2 (ecb) + Corollary 3.3(b)",
+   "notes": "DFLPY Conjecture 5.2 had sharpened it to a ratio formula; BCL's product formula matches Propp's data and DFLPY's ratio (literature_checks.json)."
+  },
+  {
+   "no": 10,
+   "question": "T_112(3n+1,3n+2): T(n)T(n+3)/(T(n+1)T(n+2)) recurrence",
+   "status": "solved (true)",
+   "by": "BCL Theorem 3.2 (ecd) + Corollary 3.3(d)",
+   "notes": "Two later restatements are misprinted: DFLPY Conjecture 5.3 writes T_nT_{n+2}/T_{n+1}^2 (false for every n tested), and BCL Remark 2 eq. (eco) writes exponents 2 on (3n+4) and (3n+8) where Propp has 3 (false for every n tested). Propp's own statement and BCL's explicit formula (ecd) agree with the data, so the result stands; see literature_checks.json."
+  },
+  {
+   "no": 11,
+   "question": "Formula for T_112(3n-1,3n)",
+   "status": "solved",
+   "by": "BCL Theorem 3.2 (ecc) + Corollary 3.3(c)",
+   "notes": "DFLPY Question 5.4 gave a conjectured ratio formula, consistent with the data."
+  },
+  {
+   "no": 12,
+   "question": "T_112(n+2,2n+1) = large Schroeder numbers",
+   "status": "solved (true)",
+   "by": "DFLPY Proposition 3.3, via Ciucu's Aztec triangle count"
+  },
+  {
+   "no": 13,
+   "question": "T_112(n+2,2n) = A006319 (royal paths)",
+   "status": "solved (true)",
+   "by": "DFLPY Proposition 3.4"
+  },
+  {
+   "no": 14,
+   "question": "T_113 = 1 when a+b = 1 (mod 3)",
+   "status": "solved (true)",
+   "by": "DLPY Theorem 1.1 (already noted in the source v4)"
+  },
+  {
+   "no": 15,
+   "question": "2-adic continuity of T_113(n,2n-4)",
+   "status": "open"
+  },
+  {
+   "no": 16,
+   "question": "2-adic continuity of T_113(n,2n-3)",
+   "status": "open"
+  },
+  {
+   "no": 17,
+   "question": "2-adic continuity of T_113(n,2n-4;3) (stones weight 3)",
+   "status": "open"
+  },
+  {
+   "no": 18,
+   "question": "2-adic continuity of T_113(n,2n-3;3)",
+   "status": "open"
+  },
+  {
+   "no": 19,
+   "question": "Flip-connectivity of stones-and-bones tilings of simply connected regions by 2-flips",
+   "status": "solved (false)",
+   "notes": "A simply connected 36-cell region has exactly two stones-and-bones tilings, and neither has any two-tile move, so the answer is no. Re-checked independently for this audit: 36 cells, 112 allowed placements, exactly 2 tilings (the witness's A and B), complement connected, 0 two-tile replacements from either tiling. The type-112 case remains true (Sheffield). aghilliotti-trihex-flips.json shows that no counterexample has 15 or fewer cells.",
+   "by": "US-19 (aghilliotti-trihex-counterexample.json)"
+  },
+  {
+   "no": 20,
+   "question": "Do stone-only tilings of T_n converge 2-adically to 0?",
+   "status": "open"
+  }
+ ],
+ "summary": {
+  "solved": [
+   2,
+   3,
+   5,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   19
+  ],
+  "open": [
+   1,
+   4,
+   6,
+   7,
+   15,
+   16,
+   17,
+   18,
+   20
+  ]
+ },
+ "limitations": "Status is from the arXiv full texts listed above, an arXiv search for 'benzel(s)' and a web search on 2026-11-30. The source's update page (jamespropp.org/benzels.html) could not be reached from this environment, so a newer solution posted only there would be missed.",
+ "related_audit": "Upstream PR #619 (unbowedgod, open at the time of writing) files the status audit for Problems 2, 3, 5, 8-14. This table is kept as supporting data, not as a separate claim."
+}
