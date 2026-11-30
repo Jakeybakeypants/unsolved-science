@@ -5,9 +5,9 @@ Used by tools/unsolved.py (submit-init, graveyard-add, check),
 scripts/verify_submissions.py (CI) and scripts/build_community.py (leaderboard).
 
 Layout (see submissions/README.md):
-  submissions/solutions/<PROBLEM-ID>/<handle>-<slug>.json   solution | milestone | spec_audit | reduction
+  submissions/solutions/<PROBLEM-ID>/<handle>-<slug>.json   solution | milestone | spec_audit | reduction | wet_lab_prediction | lab_confirmation
   submissions/graveyard/<PROBLEM-ID>/<handle>-<slug>.json   dead_end
-  .../<PROBLEM-ID>/artifacts/...                             optional referenced files
+  submissions/{solutions,graveyard}/<PROBLEM-ID>/artifacts/...  optional proofs/scripts (never a top-level artifacts/ folder)
 """
 from __future__ import annotations
 
@@ -29,7 +29,39 @@ SOLUTIONS_DIR = SUBMISSIONS / "solutions"
 GRAVEYARD_DIR = SUBMISSIONS / "graveyard"
 SCHEMAS = ROOT / "schemas"
 
-POINTS = {"solution": 500, "milestone": 150, "spec_audit": 50, "reduction": 40, "dead_end": 20}
+POINTS = {
+    "solution": 500,
+    "milestone": 150,
+    "lab_confirmation": 150,
+    "wet_lab_prediction": 80,
+    "spec_audit": 50,
+    "reduction": 40,
+    "dead_end": 20,
+    "replication": 40,
+}
+EMPIRICAL_TYPES = frozenset({"wet_lab_prediction", "lab_confirmation"})
+EMPIRICAL_STATUSES = (
+    "open",
+    "computational_candidates",
+    "wet_lab_ready",
+    "experimentally_confirmed",
+    "experimentally_refuted",
+)
+CONFIRMATION_OUTCOMES = ("confirmed", "partially_confirmed", "refuted", "inconclusive")
+OUTCOME_LABEL = {
+    "confirmed": "Confirmed",
+    "partially_confirmed": "Partially confirmed",
+    "refuted": "Refuted",
+    "inconclusive": "Inconclusive",
+}
+
+
+def points_for(data: dict[str, Any]) -> int:
+    """Points for one merged contribution. Independent replications of an existing claim
+    ("replication_of") are credited as replications, not as a second claim."""
+    if data.get("replication_of") and data.get("contribution_type") in ("milestone", "solution"):
+        return POINTS["replication"]
+    return POINTS[data["contribution_type"]]
 MACHINE_CHECKED_TYPES = {"solution", "milestone"}
 RESERVED_HANDLES = {"unsolved-ci-reference", "reference-audit", "anonymous", "unknown"}
 SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9-]{1,60}$")
@@ -147,6 +179,38 @@ def submission_path(kind: str, problem_id: str, handle: str, slug: str) -> pathl
     return base / problem_id / f"{handle.lower()}-{slug}.json"
 
 
+def is_empirical_problem(prob: dict[str, Any] | None) -> bool:
+    """True for problems whose stated verification is experimental / hybrid-lab.
+
+    Formal Lean and exact-numeric problems stay outside this track: a computational
+    result must never be treated as a wet-lab solution.
+    """
+    if not isinstance(prob, dict):
+        return False
+    ver = prob.get("verification") or {}
+    return ver.get("tier") == "tier3_hybrid_lab" or ver.get("adapter") == "protocol_peer_review"
+
+
+def confirmation_credit(prediction_handle: str, outcome: str, lab_or_authors: str) -> str:
+    """Public co-credit line: Predicted by X · Confirmed/Refuted by Y."""
+    label = OUTCOME_LABEL.get(outcome, str(outcome).replace("_", " ").title())
+    pred = (prediction_handle or "").strip() or "unknown"
+    lab = (lab_or_authors or "").strip() or "unknown"
+    return f"Predicted by {pred} · {label} by {lab}"
+
+
+def prediction_ref_path(ref: str, base: pathlib.Path | None = None) -> pathlib.Path | None:
+    """Resolve a prediction_ref ('PROBLEM-ID/file-stem') to a solutions JSON path."""
+    ref = str(ref or "").strip().removesuffix(".json")
+    if "/" not in ref:
+        return None
+    pid, stem = ref.split("/", 1)
+    if not pid or not stem:
+        return None
+    return (base or SOLUTIONS_DIR) / pid / f"{stem}.json"
+
+
+
 def is_submission_file(path: pathlib.Path) -> bool:
     """True for submissions/{solutions,graveyard}/<ID>/<file>.json (artifacts/ excluded)."""
     try:
@@ -170,6 +234,167 @@ def rel(path: pathlib.Path) -> str:
         return path.resolve().relative_to(ROOT).as_posix()
     except ValueError:
         return str(path)
+
+
+# Repo-root `artifacts/` (and a few nearby mistakes) is the #1 Day-1 CI/review loop:
+# contributors and agents drop scripts there instead of inside the submission folder.
+# Paths are posix and relative to the repository root.
+_STRAY_ARTIFACT_PREFIXES = (
+    "artifacts/",
+    "artifact/",
+    "submissions/artifacts/",
+    "submissions/solutions/artifacts/",
+    "submissions/graveyard/artifacts/",
+)
+_STRAY_ARTIFACT_EXACT = frozenset(p.rstrip("/") for p in _STRAY_ARTIFACT_PREFIXES)
+_PROBLEM_FOLDER_RE = re.compile(r"^submissions/(solutions|graveyard)/([^/]+)/")
+_KEEP_BESIDE_JSON = frozenset({".gitkeep", "README.md"})
+
+
+def _posix(path: str) -> str:
+    relpath = pathlib.PurePath(path).as_posix()
+    while relpath.startswith("./"):
+        relpath = relpath[2:]
+    return relpath
+
+
+def is_disallowed_artifact_path(path: str) -> bool:
+    """True if this repo-relative path is an artifact sitting outside the submission folder."""
+    relpath = _posix(path)
+    if relpath in _STRAY_ARTIFACT_EXACT or any(relpath.startswith(p) for p in _STRAY_ARTIFACT_PREFIXES):
+        return True
+    parts = relpath.split("/")
+    if (
+        len(parts) == 4
+        and parts[0] == "submissions"
+        and parts[1] in ("solutions", "graveyard")
+        and parts[3] not in _KEEP_BESIDE_JSON
+        and not parts[3].endswith(".json")
+    ):
+        return True
+    return False
+
+
+def submission_homes(paths: list[str]) -> list[tuple[str, str]]:
+    """Unique (kind, problem_id) folders touched by a file list, in first-seen order."""
+    homes: list[tuple[str, str]] = []
+    for path in paths:
+        m = _PROBLEM_FOLDER_RE.match(_posix(path))
+        if m:
+            home = (m.group(1), m.group(2))
+            if home not in homes:
+                homes.append(home)
+    return homes
+
+
+def _artifact_suffix(relpath: str) -> str:
+    """The portion of a misplaced path that should be kept under .../artifacts/."""
+    for prefix in _STRAY_ARTIFACT_PREFIXES:
+        if relpath == prefix.rstrip("/"):
+            return ""
+        if relpath.startswith(prefix):
+            return relpath[len(prefix):]
+    parts = relpath.split("/")
+    if len(parts) == 4 and parts[0] == "submissions" and parts[1] in ("solutions", "graveyard"):
+        return parts[3]
+    return pathlib.PurePosixPath(relpath).name
+
+
+def expected_artifact_path(misplaced: str, homes: list[tuple[str, str]]) -> str | None:
+    """Best-effort destination when the PR also touches a submission folder (or the filename contains an id)."""
+    relpath = _posix(misplaced)
+    suffix = _artifact_suffix(relpath) or pathlib.PurePosixPath(relpath).name or "<file>"
+    if len(homes) == 1:
+        kind, pid = homes[0]
+        return f"submissions/{kind}/{pid}/artifacts/{suffix}"
+    upper = relpath.upper()
+    matches = [h for h in homes if h[1].upper() in upper]
+    if len(matches) == 1:
+        kind, pid = matches[0]
+        return f"submissions/{kind}/{pid}/artifacts/{suffix}"
+    ids = list(dict.fromkeys(m.upper() for m in re.findall(r"[A-Za-z]{2,6}-\d{4,}", relpath)))
+    if len(ids) == 1:
+        pid = ids[0]
+        for kind, hpid in homes:
+            if hpid.upper() == pid:
+                return f"submissions/{kind}/{pid}/artifacts/{suffix}"
+    return None
+
+
+def artifact_layout_error(misplaced: str, expected: str | None) -> str:
+    """Unambiguous, copy-pasteable rejection for a file in a disallowed artifacts/ location."""
+    relpath = _posix(misplaced)
+    name = pathlib.PurePosixPath(relpath).name or "<file>"
+    if expected:
+        dest_dir = expected.rsplit("/", 1)[0]
+        return (
+            f"artifact files must live inside the submission folder, not at '{relpath}'. "
+            "A top-level artifacts/ directory is not allowed.\n"
+            "Put it here:\n"
+            f"  {expected}\n"
+            "Fix (copy-paste):\n"
+            f"  mkdir -p {dest_dir} && git mv {relpath} {expected}"
+        )
+    return (
+        f"artifact files must live inside the submission folder, not at '{relpath}'. "
+        "A top-level artifacts/ directory is not allowed.\n"
+        "Solutions, milestones, spec audits and reductions:\n"
+        f"  mkdir -p submissions/solutions/<PROBLEM-ID>/artifacts && git mv {relpath} submissions/solutions/<PROBLEM-ID>/artifacts/{name}\n"
+        "Dead ends:\n"
+        f"  mkdir -p submissions/graveyard/<PROBLEM-ID>/artifacts && git mv {relpath} submissions/graveyard/<PROBLEM-ID>/artifacts/{name}\n"
+        f"Or let the CLI place the file: python tools/unsolved.py submit <ID> --code ./{name} --open-pr"
+    )
+
+
+def check_artifact_layout(paths: list[str]) -> list["Result"]:
+    """Build a failing Result for every disallowed artifact path in `paths` (PR diff or working tree)."""
+    homes = submission_homes(paths)
+    results: list[Result] = []
+    for path in paths:
+        relpath = _posix(path)
+        if not is_disallowed_artifact_path(relpath):
+            continue
+        res = Result(path=relpath)
+        res.data = {"contribution_type": "misplaced_artifact"}
+        res.fail(artifact_layout_error(relpath, expected_artifact_path(relpath, homes)))
+        results.append(res)
+    return results
+
+
+def stray_artifact_paths(root: pathlib.Path | None = None) -> list[str]:
+    """Working-tree scan used in full-repo mode (push to main / local verify)."""
+    root = (root or ROOT).resolve()
+    submissions = root / "submissions"
+    solutions, graveyard = submissions / "solutions", submissions / "graveyard"
+    found: list[str] = []
+
+    def rel_to(p: pathlib.Path) -> str:
+        try:
+            return p.resolve().relative_to(root).as_posix()
+        except ValueError:
+            return str(p)
+
+    def add(p: pathlib.Path) -> None:
+        if p.is_file():
+            found.append(rel_to(p))
+        elif p.is_dir():
+            found.extend(rel_to(q) for q in p.rglob("*") if q.is_file())
+
+    for name in ("artifacts", "artifact"):
+        add(root / name)
+    add(submissions / "artifacts")
+    add(solutions / "artifacts")
+    add(graveyard / "artifacts")
+    for base in (solutions, graveyard):
+        if not base.is_dir():
+            continue
+        for pid_dir in base.iterdir():
+            if not pid_dir.is_dir() or pid_dir.name == "artifacts":
+                continue
+            for child in pid_dir.iterdir():
+                if child.is_file() and child.name not in _KEEP_BESIDE_JSON and not child.name.endswith(".json"):
+                    found.append(rel_to(child))
+    return list(dict.fromkeys(found))
 
 
 # --------------------------------------------------------------------------- result
@@ -350,13 +575,35 @@ def check_submission(
             res.fail(f"milestone_id '{data['milestone_id']}' not found in web/data/milestones.json")
         elif ms["parent_problem_id"] != pid:
             res.fail(f"milestone {ms['id']} belongs to {ms['parent_problem_id']}, not {pid}")
+    if ctype == "lab_confirmation":
+        conf = data.get("lab_confirmation") or {}
+        pref = str(conf.get("prediction_ref") or "").strip().removesuffix(".json")
+        if pref and not pref.startswith(pid + "/"):
+            res.fail(f"lab_confirmation.prediction_ref must refer to a wet_lab_prediction of {pid} (got '{pref}')")
+        elif pref:
+            target = prediction_ref_path(pref, SOLUTIONS_DIR)
+            if target is None or not target.is_file():
+                stem = pref.split("/", 1)[1] if "/" in pref else pref
+                res.fail(f"lab_confirmation.prediction_ref '{pref}' not found at submissions/solutions/{pid}/{stem}.json")
+            else:
+                try:
+                    pred = json.loads(target.read_text(encoding="utf-8"))
+                except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+                    res.fail(f"lab_confirmation.prediction_ref '{pref}' is not valid JSON: {exc}")
+                    pred = None
+                if isinstance(pred, dict):
+                    if pred.get("contribution_type") != "wet_lab_prediction":
+                        res.fail("lab_confirmation.prediction_ref must point to a wet_lab_prediction "
+                                 f"(got {pred.get('contribution_type')!r})")
+                    if pred.get("problem_id") != pid:
+                        res.fail(f"lab_confirmation.prediction_ref belongs to {pred.get('problem_id')}, not {pid}")
 
     payload = data.get("payload")
     for key in ("artifact_file", "proof_file"):
         if key in data:
             target = _resolve_inside(path.parent, data[key])
             if target is None:
-                res.fail(f"{key} must stay inside {pid}/artifacts/")
+                res.fail(f"{key} must stay inside submissions/{area}/{pid}/artifacts/ (use a path relative to the problem folder, e.g. artifacts/my-proof/Proof.lean)")
             elif not target.is_file():
                 res.fail(f"{key} not found: {rel(target)}")
             elif target.stat().st_size > MAX_FILE_BYTES:
@@ -408,6 +655,18 @@ def check_submission(
                 for flag in ("suspected_overfit", "claimed_distance_unverified"):
                     if report.get(flag):
                         res.human_review.append(f"verifier flag: {flag}")
+    elif ctype == "wet_lab_prediction":
+        res.human_review.append(
+            "Testable Prediction Card is schema-valid; a domain reviewer confirms the claim is specific "
+            "and the minimal protocol is runnable. This is not a formal solution: computational or "
+            "in-silico results never mark an empirical problem solved."
+        )
+    elif ctype == "lab_confirmation":
+        res.human_review.append(
+            "Lab confirmation is schema-valid; a maintainer confirms the evidence (DOI or public URL) "
+            "supports the stated outcome. The original prediction author and the experimental lab are "
+            "co-credited. This does not change Lean or machine-verified 'solved' status."
+        )
     else:
         res.human_review.append(f"{ctype} contributions are reviewed by a maintainer (schema + catalog checked automatically)")
     return res
