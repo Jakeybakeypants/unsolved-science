@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21187",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "GPT-6.2",
+    "Python 3.12 (stdlib)"
+  ],
+  "agent": "ChatGPT",
+  "date": "2026-11-30",
+  "summary": "Section 2.3 of Liquid slide electrification gives the steady-sequence saturation length L(t)=pi*w/[4*alpha*(1-exp(-t/tau))]. This audit derives an exact one-interval nonidentifiability witness and a two-interval inversion for the effective transfer coefficient alpha and substrate relaxation time tau.",
+  "spec_issue": {
+    "loophole": "The protocol can accept a reproducible single-interval saturation-length fit as independent confirmation of alpha and tau. At fixed width, the normalized inverse length K(t)=pi*w/[4*L(t)] identifies only alpha*(1-r), with r=exp(-t/tau). The synthetic pairs (alpha,r)=(1/2,1/2) and (1,3/4) both give K(t)=1/4, yet give K(2t)=3/8 and 7/16 respectively. This is an exact model-level ambiguity, with no empirical parameter estimates claimed.",
+    "proposed_fix": "For a claim identifying both parameters from steady-sequence saturation lengths, require controlled width and matched conditions at two preregistered spacings t and 2t, or independent calibration of one parameter. Under the stated model use r=K(2t)/K(t)-1, alpha=K(t)/(1-r), and tau=-t/log(r). Require positive K(t), 0<r<1 and 0<alpha<=1, propagate length and width uncertainty, and use a separately preregistered spacing or independent measurement for the model check. A single spacing can support the product only."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-audit-phys-21187.py",
+  "references": [
+    "https://doi.org/10.1039/d4sm01289e",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC11781294/"
+  ]
+}
