@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21263",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": ["GPT-6.2", "Python 3.12 (stdlib)"],
+  "agent": "ChatGPT",
+  "date": "2026-11-30",
+  "summary": "An exact counterexample to Yan and Gyllenberg (2006), Theorem 5 as printed, at k=0 and p=1/2. The monomial calculation extends the failure to every k<p<k+1. The paper publishes several sufficient conditions for Qi's inequality, so the catalog's generic verification criterion must identify which theorem and parameter range a claim concerns.",
+  "artifact_file": "artifacts/jakeybakeypants-audit-form-21263.py",
+  "spec_issue": {
+    "loophole": "The catalog gives no theorem, admissible exponent range or hypotheses. Theorem 5 of the cited paper assumes p>k, with k a nonnegative integer. On [0,1] take f(x)=C*x^p, where C=(p-k+1)^(p-k-1)/(p+1)^(p-1). Its derivatives through order k extend continuously to zero and vanish there. Its (k+1)-st derivative equals the printed lower bound because the coefficient from differentiation is (k+1)!*binom(p,k+1)*C. The ratio of the two sides of equation (3) is C*(p+1)^(p+1)/(p*(p+2)+1)=(p-k+1)^(p-k-1), strictly less than one for k<p<k+1. In particular k=0 and p=1/2 give C=1, f'=1/(2*sqrt(x)), and the two nonnegative sides have exact squares 16/81 and 8/27 respectively. The final comparison to 1 in the printed proof ignores that the exponent p-k-1 can be negative.",
+    "proposed_fix": "Identify equation (3), the admissible functions and the theorem number in the catalog. Record Theorem 5's lower bound as refuted on k<p<k+1 and use the submitted monomials as rejection fixtures for any claimed replication of the unrestricted statement. Any restricted replication should state p>=k+1 and supply a checked proof of the full theorem under its stated endpoint and differentiability hypotheses. A proposed bound of the form f^(k+1)(x)>= (k+1)!*binom(p,k+1)*D*(x-a)^(p-k-1) on the excluded strip must have D>=(p+1)^(1-p), as the monomial test proves necessity. Require a separate proof for sufficiency on that strip."
+  },
+  "references": [
+    "https://www2.math.ethz.ch/EMIS/journals/JIPAM/images/221_06_JIPAM/221_06_www.pdf",
+    "https://www.maths.tcd.ie/EMIS/journals/JIPAM/article788.html?sid=788",
+    "https://openalex.org/W2620969953"
+  ]
+}
