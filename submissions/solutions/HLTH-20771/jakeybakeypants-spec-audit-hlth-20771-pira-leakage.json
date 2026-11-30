@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20771",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "summary": "Spec audit of HLTH-20771 (MS PIRA/PIRMA prediction): exposes EDSS label leakage from missing landmark t0, submitter-chosen baseline/metric/margin gaming, PIRA vs PIRMA MRI-activity contradiction, circular synthetic-cohort loophole, unprotected held-out split, and unverified driver attribution.",
+  "date": "2026-11-30",
+  "agent": "Antigravity",
+  "references": [
+    "https://doi.org/10.1001/jamaneurol.2020.1568"
+  ],
+  "proof_file": "artifacts/jakeybakeypants-spec-audit-hlth-20771-pira-leakage/verify_hlth_20771_pira_leakage.py",
+  "spec_issue": {
+    "loophole": "1) No landmark t0 or prediction horizon separates inputs from PIRA EDSS outcomes, letting longitudinal EDSS visits at/after worsening leak the label (AUC=1.0000 in repro script). 2) Submitter chooses baseline, metric, and label windows with no minimum delta-C margin or CI check. 3) Statement forbids new T2/Gd lesions in PIRA labels while criterion (1) only excludes them for PIRMA, and RAW is not modeled as a competing risk. 4) Criterion (4) permits synthetic cohorts generated from published aggregates, making held-out C-index circular. 5) Held-out split is unprotected from test-set tuning, recalibration, or site/visit leakage. 6) Driver attribution has no ablation, bootstrap stability, or negative-control check.",
+    "proposed_fix": "1) Enforce explicit patient landmark t0 with feature_timestamp <= t0 < event_time - delta, requiring >=1 non-clinical modality (MRI/fluid) and identical clinical history in baseline. 2) Fix canonical OPERA PIRA/PIRMA label, reference Cox/logistic baseline, primary time-dependent AUROC + calibration slope in [0.8, 1.2], and paired bootstrap delta-C >= 0.03 with 95% CI > 0. 3) Reconcile PIRA/PIRMA MRI exclusions and mandate Fine-Gray competing-risk analysis for RAW/dropout. 4) Restrict criterion (3) primary evidence to real patient-level cohorts with accessions, capping synthetic/aggregate runs to partial credit. 5) Hash-lock patient/site-grouped splits before modeling with nested tuning. 6) Mandate leave-one-modality-out ablation, >=100-bootstrap attribution stability, and shuffled negative-control features."
+  }
+}
