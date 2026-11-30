@@ -159,7 +159,7 @@ one-dimensional spaces. Thus Tr_5 is an isomorphism in bidegree
 (5,13·2^t) for every t≥2. The transfer and Ext inputs appear in v16,
 printed pp. 6–7. See also the primary sources below.
 
-[Chơn and Hà](https://doi.org/10.1016/j.topol.2007.11.003) · [Boardman](https://doi.org/10.1007/BF01221587) · [Hưng and Quỳnh](https://www.numdam.org/item/10.1016/j.crma.2009.10.018.pdf)
+Lin and Chen compute the relevant Ext groups. Nam proves that the fourth transfer detects the family containing the second factor. [Lin](https://doi.org/10.1016/j.topol.2007.11.003) · [Chen](https://doi.org/10.1016/j.topol.2011.01.002) · [Nam, p. 1828](https://www.numdam.org/item/10.5802/aif.2399.pdf)
 
 ## Reproduction on the Mac
 
