@@ -1,0 +1,377 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21515",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-opus-5-5"
+  ],
+  "summary": "Spec audit: PHYS-21515 has boilerplate text and an unmeetable 'zero approximation' criterion. Replaced by benchmark PHYS-21515-B1: an own Leaver continued-fraction solver for s=-2 Kerr QNMs (220, 221, 330) that matches Berti's published tables to 3.7e-10 and the qnm package to 5.3e-13 in M*omega, a remnant (M_f, chi_f) -> (f, tau) map, and a chi-squared no-hair consistency checker with fixed tolerances, null calibration and a verifier.",
+  "date": "2026-11-30",
+  "agent": "Claude Code",
+  "payload": {
+    "benchmark_id": "PHYS-21515-B1",
+    "name": "Kerr ringdown no-hair benchmark (spectrum, remnant-to-ringdown map, consistency statistic)",
+    "source_paper": {
+      "citation": "Carullo et al., Empirical tests of the black hole no-hair conjecture using gravitational-wave observations, Phys. Rev. D 98, 104020 (2018), doi:10.1103/PhysRevD.98.104020, arXiv:1805.04760",
+      "abstract_claim": "By combining information from O(5) binary black hole mergers with realistic signal-to-noise ratios achievable with the current generation of detectors, the validity of the no-hair conjecture can be verified with an accuracy of ~1.5% at 90% confidence (abstract, verified on arXiv).",
+      "read": "title, authors and abstract only (Crossref and arXiv); the paper body was not used"
+    },
+    "loophole_free_spec": {
+      "S1_spectrum": "Gravitational (s = -2) Kerr QNM frequencies M*omega_lmn for (l,m,n) = (2,2,0), (2,2,1), (3,3,0) on 0 <= chi <= 0.99, convention exp(-i omega t), Im omega < 0, n = 0 fundamental, M = 1. A claimed value passes if |Re - Re_ref| <= 1e-6 and |Im - Im_ref| <= 1e-6, where ref is recomputed by Leaver continued fractions from chi = 0 by spin continuation (so a claim cannot select another root). Pinned reference values: Berti's published tables (SHA-256 recorded) at chi = 0, 0.7, 0.9, 0.99.",
+      "S2_map": "Detector-frame remnant (M_f / M_sun, chi_f) -> f = Re(M omega)/(2 pi M_f T_sun), tau = M_f T_sun / |Im(M omega)|, T_sun = GM_sun/c^3 with the IAU 2015 nominal GM_sun = 1.3271244e20 m^3 s^-2. Relative tolerance 1e-6 on f and tau.",
+      "S3_statistic": "Given N >= 3 independent Gaussian ringdown observables (f_220, tau_220 and at least one of f_221, tau_221, f_330, tau_330), chi2_min = min over (M, chi in [0, 0.99]) of sum ((obs - Kerr model)/sigma)^2 with dof = N - 2. Kerr (no hair) is rejected at a pre-registered alpha when the chi2(dof) p-value < alpha. Pair inferences (M, chi) from (f_220, tau_220), (f_220, f_221), (f_220, f_330), (f_lmn, tau_lmn) are reported as diagnostics with their monotonic domains.",
+      "S4_calibration": "On synthetic Kerr data the rejection rate at alpha = 0.05 must lie within 3 binomial sigma of 0.05 (fixed seed).",
+      "what_counts_as_a_no_hair_test": "Only a measurement with dof >= 1 and at least one observable from a second mode. A single damped sinusoid (f_220, tau_220) maps to some (M, chi) for any values in range and tests nothing.",
+      "explicit_non_passes": [
+        "a 220-only ringdown fit (2 observables, 2 parameters, dof = 0)",
+        "QNM values quoted without convention (2M = 1 vs M = 1, sign of Im omega, n = 0 vs Berti's file index n1 for the fundamental) or with a mislabelled overtone",
+        "a consistency claim mixing detector-frame and source-frame masses",
+        "a 'formal proof' of the no-hair theorem offered as a test of it; the uniqueness theorems are mathematical results, the conjecture tested here is that astrophysical remnants are Kerr",
+        "a deviation claim whose p-value is not computed with dof = N - 2 or whose alpha was chosen after seeing the data"
+      ],
+      "frontier_target": "The open problem in the sense of the source paper: a joint constraint on a fractional deviation of a subdominant-mode frequency at the ~1.5% level (90% confidence) from real detector data. Not attempted here."
+    },
+    "validation": {
+      "spectrum_table": [
+        {
+          "mode": "220",
+          "chi": 0.0,
+          "leaver": [
+            0.3736716844,
+            -0.0889623157
+          ],
+          "berti_table": [
+            0.3736716844,
+            -0.08896231569
+          ],
+          "qnm_0.4.4": [
+            0.3736716844,
+            -0.0889623157
+          ],
+          "abs_diff_vs_berti": 1.8e-11,
+          "abs_diff_vs_qnm": 2.4e-16
+        },
+        {
+          "mode": "220",
+          "chi": 0.7,
+          "leaver": [
+            0.5326002436,
+            -0.0807928732
+          ],
+          "berti_table": [
+            0.5326002436,
+            -0.08079287314
+          ],
+          "qnm_0.4.4": [
+            0.5326002436,
+            -0.0807928732
+          ],
+          "abs_diff_vs_berti": 5.1e-11,
+          "abs_diff_vs_qnm": 6.9e-16
+        },
+        {
+          "mode": "220",
+          "chi": 0.9,
+          "leaver": [
+            0.6716142721,
+            -0.0648692359
+          ],
+          "berti_table": [
+            0.6716142721,
+            -0.06486923589
+          ],
+          "qnm_0.4.4": [
+            0.6716142721,
+            -0.0648692359
+          ],
+          "abs_diff_vs_berti": 3.5e-11,
+          "abs_diff_vs_qnm": 7.4e-16
+        },
+        {
+          "mode": "220",
+          "chi": 0.99,
+          "leaver": [
+            0.8708926587,
+            -0.0293904242
+          ],
+          "berti_table": [
+            0.8708926587,
+            -0.02939042421
+          ],
+          "qnm_0.4.4": [
+            0.8708926587,
+            -0.0293904242
+          ],
+          "abs_diff_vs_berti": 3.7e-11,
+          "abs_diff_vs_qnm": 1.5e-14
+        },
+        {
+          "mode": "221",
+          "chi": 0.0,
+          "leaver": [
+            0.3467109969,
+            -0.2739148753
+          ],
+          "berti_table": [
+            0.3467109969,
+            -0.2739148753
+          ],
+          "qnm_0.4.4": [
+            0.3467109969,
+            -0.2739148753
+          ],
+          "abs_diff_vs_berti": 2.3e-11,
+          "abs_diff_vs_qnm": 6.5e-16
+        },
+        {
+          "mode": "221",
+          "chi": 0.7,
+          "leaver": [
+            0.5211607653,
+            -0.2442383158
+          ],
+          "berti_table": [
+            0.5211607653,
+            -0.2442383158
+          ],
+          "qnm_0.4.4": [
+            0.5211607653,
+            -0.2442383158
+          ],
+          "abs_diff_vs_berti": 3.4e-11,
+          "abs_diff_vs_qnm": 1.2e-15
+        },
+        {
+          "mode": "221",
+          "chi": 0.9,
+          "leaver": [
+            0.6676575508,
+            -0.1952520671
+          ],
+          "berti_table": [
+            0.6676575508,
+            -0.195252067
+          ],
+          "qnm_0.4.4": [
+            0.6676575508,
+            -0.1952520671
+          ],
+          "abs_diff_vs_berti": 5.9e-11,
+          "abs_diff_vs_qnm": 3.5e-15
+        },
+        {
+          "mode": "221",
+          "chi": 0.99,
+          "leaver": [
+            0.8706451641,
+            -0.0881753833
+          ],
+          "berti_table": [
+            0.8706451642,
+            -0.08817538327
+          ],
+          "qnm_0.4.4": [
+            0.8706451641,
+            -0.0881753833
+          ],
+          "abs_diff_vs_berti": 5.4e-11,
+          "abs_diff_vs_qnm": 9.5e-14
+        },
+        {
+          "mode": "330",
+          "chi": 0.0,
+          "leaver": [
+            0.5994432884,
+            -0.0927030479
+          ],
+          "berti_table": [
+            0.5994432884,
+            -0.09270304794
+          ],
+          "qnm_0.4.4": [
+            0.5994432884,
+            -0.0927030479
+          ],
+          "abs_diff_vs_berti": 3.8e-11,
+          "abs_diff_vs_qnm": 1.5e-16
+        },
+        {
+          "mode": "330",
+          "chi": 0.7,
+          "leaver": [
+            0.8436868622,
+            -0.082855682
+          ],
+          "berti_table": [
+            0.8436868622,
+            -0.08285568204
+          ],
+          "qnm_0.4.4": [
+            0.8436868622,
+            -0.082855682
+          ],
+          "abs_diff_vs_berti": 1.4e-11,
+          "abs_diff_vs_qnm": 1.1e-15
+        },
+        {
+          "mode": "330",
+          "chi": 0.9,
+          "leaver": [
+            1.0446370928,
+            -0.0654629044
+          ],
+          "berti_table": [
+            1.044637093,
+            -0.06546290444
+          ],
+          "qnm_0.4.4": [
+            1.0446370928,
+            -0.0654629044
+          ],
+          "abs_diff_vs_berti": 2.4e-10,
+          "abs_diff_vs_qnm": 6.9e-16
+        },
+        {
+          "mode": "330",
+          "chi": 0.99,
+          "leaver": [
+            1.3230831156,
+            -0.029402668
+          ],
+          "berti_table": [
+            1.323083116,
+            -0.02940266803
+          ],
+          "qnm_0.4.4": [
+            1.3230831156,
+            -0.029402668
+          ],
+          "abs_diff_vs_berti": 3.7e-10,
+          "abs_diff_vs_qnm": 5.3e-13
+        }
+      ],
+      "spectrum_worst_abs_diff": {
+        "vs_berti": 3.7114348817240473e-10,
+        "vs_qnm": 5.3022515128964e-13,
+        "berti_vs_qnm": 3.716735219430409e-10
+      },
+      "schwarzschild_220": {
+        "leaver": [
+          0.3736716844180418,
+          -0.0889623156889357
+        ],
+        "rounded_5dp": [
+          0.37367,
+          -0.08896
+        ],
+        "abs_diff_vs_berti_s2l2": 5.551115123125783e-17
+      },
+      "spline_max_abs_err_Momega": {
+        "220": 6.8918315615053e-08,
+        "221": 8.271269516315825e-08,
+        "330": 9.276736149242352e-08
+      },
+      "gw150914": {
+        "source": "arXiv:1602.03841 (LIGO/Virgo, Tests of GR with GW150914) states M_f = 68 +-4 M_sun (detector frame), a_f = 0.67 +0.05 -0.07, f_220 = 251 +-8 Hz, tau_220 = 4.0 +-0.3 ms (90%)",
+        "forward_from_medians": {
+          "f_220_hz": 247.027,
+          "tau_220_ms": 4.0923,
+          "inside_stated_90pct": true
+        },
+        "inverse_from_medians": {
+          "M_f": 66.619,
+          "chi_f": 0.6641,
+          "inside_stated_90pct": true
+        },
+        "caveat": "medians of non-Gaussian posteriors, mapped one point at a time; a sanity check of units and conventions, not a reanalysis of GW150914"
+      },
+      "chi2_calibration": {
+        "remnant": "M = 68 M_sun, chi = 0.67 (fiducial)",
+        "trials_per_case": 500,
+        "seed": 20261130,
+        "cases": {
+          "220+330f shift(f_330)=+0%": {
+            "dof": 1,
+            "mean_chi2": 1.042,
+            "reject_fraction_alpha_0.05": 0.054
+          },
+          "220+330f shift(f_330)=+5%": {
+            "dof": 1,
+            "mean_chi2": 6.059,
+            "reject_fraction_alpha_0.05": 0.6
+          },
+          "220+221f shift(f_221)=+0%": {
+            "dof": 1,
+            "mean_chi2": 1.103,
+            "reject_fraction_alpha_0.05": 0.062
+          },
+          "220+221f shift(f_221)=+5%": {
+            "dof": 1,
+            "mean_chi2": 3.691,
+            "reject_fraction_alpha_0.05": 0.378
+          },
+          "220+330f,tau shift(f_330)=+0%": {
+            "dof": 2,
+            "mean_chi2": 1.912,
+            "reject_fraction_alpha_0.05": 0.052
+          },
+          "220+330f,tau shift(f_330)=+5%": {
+            "dof": 2,
+            "mean_chi2": 7.284,
+            "reject_fraction_alpha_0.05": 0.538
+          }
+        },
+        "null_size_tolerance_3sigma": 0.0292,
+        "null_size_ok": true
+      },
+      "verifier": {
+        "example_payload_verified": true,
+        "tamper_tests_rejected": {
+          "omega_re off by 2e-6": true,
+          "220 value labelled 221": true,
+          "f off by 5e-6 relative": true,
+          "flipped verdict": true
+        }
+      },
+      "all_pass": true
+    },
+    "how_to_reproduce": "cd submissions/solutions/PHYS-21515/artifacts/jakeybakeypants-kerr-qnm-nohair-benchmark/ && pip install numpy scipy qnm==0.4.4 && python3 reproduce.py (add --fetch to re-download Berti's tables and check SHA-256). Writes results.json; exit 0 only if all checks pass. python3 verify.py example_payload.json checks a payload against the fixed tolerances. Runtime a few minutes on one core (about 11 minutes on a heavily loaded 4-core container).",
+    "software": {
+      "python": "3.13",
+      "numpy": "2.5.3",
+      "scipy": "1.18.1",
+      "qnm": "0.4.4 (comparison only)",
+      "solver": "kerr_qnm.py, standard library only"
+    },
+    "result": "Spec audit, not a test of the conjecture on data. The entry's statement is boilerplate and its verification criterion (formal proof or exact numeric verification with zero approximation) cannot be met by any ringdown test: Kerr QNM frequencies are roots of continued fractions with no closed form, and the test is statistical. This submission replaces it with benchmark PHYS-21515-B1 and a verifier with fixed tolerances. The Leaver solver reproduces Berti's tables to 3.7e-10 and the qnm package to 5.3e-13 in M*omega for 220, 221, 330 at chi = 0, 0.7, 0.9, 0.99; Schwarzschild 220 is 0.37367 - 0.08896i.",
+    "limitations": [
+      "Gaussian, independent errors on (f, tau); real ringdown posteriors are non-Gaussian and correlated, so applying S3 to real data needs posterior samples (or a covariance) and is not done here.",
+      "No real-data analysis, no start-time systematics, no overtone-amplitude or mode-mixing modelling; the GW150914 check maps quoted medians only.",
+      "Domain 0 <= chi <= 0.99 and three modes; f_330/f_220 is non-monotonic below chi ~ 0.019, where the 220f+330f pair inference is restricted.",
+      "Leaver 1985 was not read (paywalled); the recurrence coefficients are validated empirically against two independent sources.",
+      "Detector-frame mass only; redshift is not modelled."
+    ],
+    "references": [
+      "https://doi.org/10.1103/PhysRevD.98.104020",
+      "https://doi.org/10.1098/rspa.1985.0119",
+      "https://arxiv.org/abs/1908.10377",
+      "https://arxiv.org/abs/0905.2975",
+      "https://arxiv.org/abs/1602.03841",
+      "https://centra.tecnico.ulisboa.pt/network/grit/files/ringdown/"
+    ]
+  },
+  "proof_file": "artifacts/jakeybakeypants-kerr-qnm-nohair-benchmark/verify.py",
+  "spec_issue": {
+    "loophole": "The statement is only 'Peer-reviewed open frontier (2018, 115 citations) ... Ready for anti-loophole formalization, benchmarking, or verifiable breakthroughs': no observable, data, mode set, statistic or threshold. The criterion ('formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation', tier1_formal) cannot be met by any ringdown test: Kerr QNM frequencies are roots of Leaver continued fractions with no closed form, and a no-hair test is statistical. As written, a 220-only fit (two numbers, two parameters, zero degrees of freedom, so it always 'agrees' with Kerr), QNM numbers with unstated conventions (2M=1 vs M=1, sign of Im omega, n=0 vs Berti's n1 file index) or a mislabelled overtone, or a formal proof of the uniqueness theorems could each be presented as a pass.",
+    "proposed_fix": "Adopt benchmark PHYS-21515-B1 (payload.loophole_free_spec): S1 s=-2 Kerr QNMs for (2,2,0), (2,2,1), (3,3,0), 0<=chi<=0.99, |dRe|,|dIm| <= 1e-6 in M*omega against a Leaver recomputation from chi=0 (pinned to Berti's tables, SHA-256 recorded); S2 detector-frame (M_f, chi_f) -> (f, tau) with T_sun = GM_sun/c^3 (IAU 2015), relative tolerance 1e-6; S3 chi2_min over (M, chi) for N >= 3 Gaussian observables including a second mode, dof = N-2, Kerr rejected iff p < pre-registered alpha; S4 null size within 3 binomial sigma of alpha on synthetic Kerr data. A no-hair test needs dof >= 1. verify.py enforces S1-S3; reproduce.py checks all four. Retier the entry as a numeric benchmark with stated tolerances, not tier1_formal."
+  },
+  "references": [
+    "https://doi.org/10.1103/PhysRevD.98.104020",
+    "https://doi.org/10.1098/rspa.1985.0119",
+    "https://arxiv.org/abs/1908.10377",
+    "https://arxiv.org/abs/0905.2975",
+    "https://arxiv.org/abs/1602.03841",
+    "https://centra.tecnico.ulisboa.pt/network/grit/files/ringdown/"
+  ]
+}
