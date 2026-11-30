@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-10055",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-opus-5-5"
+  ],
+  "summary": "Spec audit + baseline: PHYS-10055's 'formal proof / exact numeric' criterion cannot apply to an empirical question; proposes held-out SPARC RAR benchmark PHYS-10055-B1 and reconstructs the RAR (2696 pts, g_dagger=1.10-1.16e-10 vs published 1.20).",
+  "date": "2026-11-30",
+  "agent": "Claude Code",
+  "artifact_file": "artifacts/jakeybakeypants-rar-sparc-baseline/rar_results_phys10055.json",
+  "spec_issue": {
+    "loophole": "The statement asks an empirical question (is dark matter, or something else, responsible for flat rotation curves?) but the criterion is tier1_formal / exact_numeric_verifier: 'formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. No observation can be verified with zero approximation, and no pending verifier exists, so as written either nothing can ever pass or something irrelevant passes: a Lean proof of v = sqrt(GM/r) for a point mass, a proof that MOND's interpolating function is monotone, or an exact re-computation of a published table would all satisfy the wording without touching the question. The criterion also names no data set, no target quantity and no tolerance, and does not forbid the main empirical loophole: dark-matter halo fits with two or three free parameters per galaxy (plus a free mass-to-light ratio) can fit almost any single rotation curve, so 'my model fits the curves' discriminates nothing. Reproducing the radial acceleration relation (done here as a baseline) does not resolve the problem either: both MOND-type laws and LambdaCDM-with-feedback claim to produce it.",
+    "proposed_fix": "Re-tier the problem as an empirical benchmark and register PHYS-10055-B1 (held-out SPARC RAR): data SPARC Table1 + Table2 (Lelli+2016c) pinned by SHA-256; cuts Q<3, inc>=30 deg, e_V/V<0.10; Upsilon_disk=0.5, Upsilon_bulge=0.7 at 3.6 um (or a stated population prior, never fitted per test galaxy); 5-fold split by galaxy with seed 10055 plus a maintainer-held hidden split. A model predicts g_obs(R) for each held-out galaxy from its baryons alone, with every free parameter fixed on training galaxies. Pass: pooled held-out rms <= 0.15 dex, |mean bias| <= 0.03 dex overall and in each log g_bar bin with n>=100, rms <= 0.16 dex for g_bar < 10^-10.5, estimated intrinsic scatter <= 0.06 dex, and per-galaxy mean residuals uncorrelated with surface brightness, disk scale length, gas fraction and luminosity (|Spearman rho| < 0.25). The attached pipeline is the baseline and passes (0.133 dex, max bin bias 0.020, 0.139 dex low-g_bar, 0.027 dex, max |rho| 0.13); Newtonian baryons alone fail (rms 0.51 dex, bias +0.43). Discrimination test B1-D: a dark-matter halo model must pass the same thresholds when halos are assigned by stated population relations (stellar-to-halo mass, concentration-mass) including their scatter, forward-modelled with fixed seeds; a MOND-type model must pass with one universal g_dagger stable across folds within 10%. Passing B1 is necessary, not sufficient: discriminating between explanations needs data beyond SPARC rotation curves (external-field effect, weak-lensing RAR, clusters, CMB), so the problem page should say that B1 cannot by itself 'solve' PHYS-10055."
+  },
+  "payload": {
+    "result": "Spec audit with a reproducible baseline, not a solution. The RAR is reconstructed from public SPARC data following McGaugh, Lelli & Schombert 2016: 153 galaxies pass the galaxy cuts (as in the paper), and 2696 points in 147 of them pass the 10% velocity cut (paper: 2693 points, '153 galaxies'). 2669 of the team's 2693 published RAR points (RAR.mrt) are reproduced exactly to the 0.01 dex printed precision; 21 of the remaining differences are in one galaxy (UGC07524). Fitting eq. 4 gives g_dagger = 1.105 +- 0.013 (formal) +- 0.094 (galaxy bootstrap) x 1e-10 m/s^2 (errors on both axes); scipy ODR 1.099, unweighted least squares 1.161. The published 1.20 +- 0.02 (random) +- 0.24 (systematic) is within the systematic band but not within the stated random error; the same estimators applied to the team's own published table give 1.114-1.162, so the gap comes from the fit convention and error model (not stated in enough detail in the paper to replicate), not from the data selection. The galaxy-bootstrap spread (~0.09) suggests the quoted 0.02 understates the galaxy-to-galaxy uncertainty. Residual rms 0.133 dex, Gaussian-equivalent width (1.4826 MAD) 0.116 dex (paper: 0.13 and 0.11).",
+    "method": "Downloaded SPARC Table1 (SPARC_Lelli2016c.mrt) and Table2 (MassModels_Lelli2016c.mrt) over HTTPS from the official host and recorded SHA-256. Cuts from the paper (verified in the arXiv PDF): drop the 12 Q=3 galaxies and the 12 with inc<30 deg (2 overlap; 153 remain); keep points with e_Vobs/Vobs<0.10. g_obs=Vobs^2/R; g_bar=(Vgas|Vgas|+0.5 Vdisk|Vdisk|+0.7 Vbul|Vbul|)/R (Vgas already includes the 1.33 helium factor). Errors: log g_obs from velocity, inclination and distance errors; log g_bar from a 0.11 dex mass-to-light scatter on the stellar share (floor 0.01). Fit eq. 4 in log space by effective-variance chi^2, cross-checked with scipy.odr and unweighted least squares; 200-galaxy bootstrap (seed 10055); systematic scan with both Upsilon scaled by 0.8 and 1.2. Benchmark baseline: 5 folds by galaxy (seed 10055), g_dagger fitted on training galaxies only, residuals on held-out galaxies; Spearman tests of per-galaxy mean residual against galaxy properties.",
+    "key_numbers": {
+      "galaxies_after_cuts": 153,
+      "galaxies_with_points": 147,
+      "points": 2696,
+      "points_in_kept_galaxies_before_velocity_cut": 3168,
+      "published_points": 2693,
+      "published_points_reproduced_exactly_0p01dex": 2669,
+      "g_dagger_1e10_effective_variance": 1.105,
+      "g_dagger_err_formal": 0.013,
+      "g_dagger_err_galaxy_bootstrap": 0.094,
+      "g_dagger_1e10_scipy_odr": 1.099,
+      "g_dagger_1e10_unweighted_ls": 1.161,
+      "g_dagger_1e10_Upsilon_x0p8": 1.378,
+      "g_dagger_1e10_Upsilon_x1p2": 0.913,
+      "g_dagger_published_1e10": "1.20 +- 0.02 (stat) +- 0.24 (sys)",
+      "residual_rms_dex": 0.133,
+      "residual_sigma_mad_dex": 0.116,
+      "heldout_rms_dex": 0.133,
+      "heldout_rms_low_gbar_dex": 0.139,
+      "heldout_max_abs_bin_bias_dex": 0.02,
+      "intrinsic_scatter_estimate_dex": 0.027,
+      "max_abs_spearman_rho_residual_vs_property": 0.132,
+      "newtonian_baryons_only_rms_dex": 0.514,
+      "runtime_s": 3.2
+    },
+    "how_to_reproduce": "cd artifacts/jakeybakeypants-rar-sparc-baseline && python3 rar_sparc.py (numpy, scipy). It downloads the three SPARC tables into ./data if absent, refuses to run if any SHA-256 differs, and writes rar_results_phys10055.json; fixed seed 10055; about 2-4 s. A fresh download on 2026-11-30 reproduced the committed JSON exactly (apart from runtime). scipy.odr is deprecated and removed in SciPy 1.19; the script then skips that cross-check.",
+    "data_provenance": {
+      "SPARC_Lelli2016c.mrt": {
+        "url": "https://astroweb.cwru.edu/SPARC/SPARC_Lelli2016c.mrt",
+        "sha256": "5aa0501f6b0d881fa579030e315e7b5b6ef561a5bd3a07472f9929c7e5728243",
+        "bytes": 28259
+      },
+      "MassModels_Lelli2016c.mrt": {
+        "url": "https://astroweb.cwru.edu/SPARC/MassModels_Lelli2016c.mrt",
+        "sha256": "9108994b12cc401b94a1768beca61c53ec354779385c9c9cc571049f3043244c",
+        "bytes": 269518
+      },
+      "RAR.mrt": {
+        "url": "https://astroweb.cwru.edu/SPARC/RAR.mrt",
+        "sha256": "24aa7059dab7fa44787f7c11191052489899819370f6508621674769f3b72833",
+        "bytes": 68136
+      }
+    },
+    "data_terms": "The SPARC page (https://astroweb.cwru.edu/SPARC/, last updated 29 May 2020 per the page) states no licence; it asks users to cite the SPARC master paper (Lelli, McGaugh & Schombert 2016, AJ 152, 157) and, where relevant, the original rotation-curve sources listed in Table1.mrt. The data files are therefore not redistributed here; the script fetches them and checks hashes. The http:// address in the brief did not resolve from this container; the https:// address on the same host did, so no mirror was needed. RAR.mrt (Lelli+2017 'All Data') is used only as a cross-check.",
+    "limitations": "Reproducing the RAR does not resolve the galaxy rotation problem: the relation is a regularity both dark-matter and modified-gravity explanations must produce, and this work tests neither. g_dagger here is 8% below the published value; the exact published error model and ODR set-up were not recoverable from the paper. Error bars are my own propagation, not the team's (median 0.10 dex on log g_bar vs their 0.08). The 'intrinsic scatter' figure is total^2 minus mean error^2 under my error model and is model-dependent. The B1 thresholds are proposals set just above the baseline; they are not community-agreed. No halo model or MOND variant was run through B1-D.",
+    "references": [
+      "https://arxiv.org/abs/1609.05917",
+      "https://doi.org/10.1103/PhysRevLett.117.201101",
+      "https://arxiv.org/abs/1606.09251",
+      "https://arxiv.org/abs/1610.08981",
+      "https://arxiv.org/abs/2009.11525",
+      "https://arxiv.org/abs/2106.11677",
+      "https://astroweb.cwru.edu/SPARC/"
+    ]
+  },
+  "references": [
+    "https://arxiv.org/abs/1609.05917",
+    "https://doi.org/10.1103/PhysRevLett.117.201101",
+    "https://arxiv.org/abs/1606.09251",
+    "https://arxiv.org/abs/1610.08981",
+    "https://arxiv.org/abs/2009.11525",
+    "https://arxiv.org/abs/2106.11677",
+    "https://astroweb.cwru.edu/SPARC/"
+  ]
+}
