@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-22100",
+  "github_handle": "Jakeybakeypants",
+  "contribution_type": "spec_audit",
+  "agent": "ChatGPT",
+  "models_or_engines": ["ChatGPT (exact model ID not exposed by session)", "Python 3.12.14 (stdlib)"],
+  "date": "2026-11-30",
+  "summary": "Require the full bigraded Frobenius image rather than the t=0 specialization for a two-grading Delta representation claim. At n=k=2 the classical coinvariant ring passes the specialized check but misses a copy of the sign representation in bidegree (0,1).",
+  "references": ["https://doi.org/10.1016/j.aim.2018.01.028", "https://arxiv.org/abs/1609.07575", "https://arxiv.org/abs/2102.08815"],
+  "artifact_file": "artifacts/jakeybakeypants-delta-bigrading-regression.py",
+  "spec_issue": {
+    "loophole": "The cited paper distinguishes its one-parameter R_(n,k) result at t=0 from the sought bigraded S_n module. The catalog asks only for exact verification without specifying the grading or target. For n=k=2 the classical quotient Q[x]/(x^2) has Frobenius image s_(2)+q s_(1,1); the diagonal quotient reduces to Q[x,y]/(x^2,xy,y^2) after eliminating the invariant linear sums and has image s_(2)+(q+t)s_(1,1), since the transposition negates x and y. Putting the classical quotient in t-degree zero is an exact but false positive if a prospective verifier compares only t=0 for a full (q,t)-claim. This regression does not challenge the specialized theorem.",
+    "proposed_fix": "Explicitly separate specialized and full representation claims. For a finite full claim, specify n,k and the exact target expression, then compare every coefficient indexed by both degrees and the S_n irreducible partition, not the t=0 projection. Reject the classical quotient for the n=k=2 full claim while accepting its t=0 certificate. Keep finite regressions distinct from general constructions and the separately proved rise formula."
+  }
+}
