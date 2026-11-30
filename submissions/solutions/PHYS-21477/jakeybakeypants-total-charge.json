@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21477",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "agent": "ChatGPT",
+  "models_or_engines": ["GPT-6.2 Sol", "Python 3.12.14 (stdlib)"],
+  "summary": "Separate total U(1) charge from the residue labeling a discrete sector in the three-dimensional weak gravity threshold. Exact synthetic spinless records reproduce both a false acceptance and a false rejection when a checker reuses the residue in the full-charge threshold.",
+  "date": "2026-11-30",
+  "references": ["https://doi.org/10.1007/JHEP10(2016)159", "https://arxiv.org/abs/1606.08438"],
+  "artifact_file": "artifacts/jakeybakeypants-total-charge.py",
+  "spec_issue": {
+    "loophole": "The catalog's exact-verification criterion does not distinguish numerical extremality data from charge-sector labels. In the parity-symmetric spinless specialization of Montero, Shiu and Soler §4.2, Eq. (4.12), compare the unshifted weight sum against c/12+Q²/N at M=0. The authors distinguish full Q from Q modulo N; substituting the canonical residue for Q while leaving the weights unchanged changes the threshold. At c=24, N=4, Q=-1, and weight sum 3, a residue-only check accepts (3<17/4) although the full-charge threshold is 9/4. At Q=5 and weight sum 8 it rejects (8>9/4) although the full-charge threshold is 33/4. The fixtures are exact numerical comparator tests, not claims of a consistent CFT spectrum or justified semiclassical interpretation at these inputs.",
+    "proposed_fix": "Define the parity-symmetric spinless subtask and use unshifted h and hbar, equal central charges, exact Q, and positive level N. Retain signed total Q in Q²/N; use Q modulo N solely to group records. If a quotient or spectral-flow reduction is used, verify the accompanying weight transformation rather than swapping charge labels in the formula. Run both directional regression tests and label equality separately. Explicitly separate the numerical comparator from any claim of super-extremal states in a consistent spectrum."
+  }
+}
