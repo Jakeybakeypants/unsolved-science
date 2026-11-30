@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21261",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "date": "2026-11-30",
+  "agent": "ChatGPT",
+  "models_or_engines": [
+    "GPT-6.2",
+    "Python 3.12 (stdlib)"
+  ],
+  "summary": "The journal text gives a squared numerator in its first displayed inequality, while the series summand, equations (4) and (7), and the coefficient calculation use a single factor exp(-x). Exact rational bounds at x=1/2 reject c=1/12 for the squared-numerator reading and certify both inequalities at that point for the single-factor reading. The attached derivation records the precise valid set c>=1/12 for the single-factor formula, as established by the source, and shows that the squared-numerator reading admits no finite c. The exact witness is a regression test for the corrected specification.",
+  "references": [
+    "https://openalex.org/W2378988246",
+    "https://journal-n.scnu.edu.cn/cn/article/pdf/preview/hnsfdxxbzrkxb-687.pdf"
+  ],
+  "artifact_file": "artifacts/jakeybakeypants-audit-form-21261.py",
+  "spec_issue": {
+    "loophole": "A verifier transcribing equation (1) literally from the accessible journal text would evaluate exp(-2x)/(1-exp(-x))^2, while a verifier treating equation (7) as authoritative would evaluate exp(-x)/(1-exp(-x))^2. These give opposite verdicts at x=1/2 and c=1/12. The existing catalog also fails to say whether it seeks any admissible constant or the smallest one.",
+    "proposed_fix": "Record the resolved Kuang problem 69 inequality with F(x)=exp(-x)/(1-exp(-x))^2=1/(exp(x)+exp(-x)-2). Ask for the least real c such that 1/x^2-c<F(x)<1/x^2 for every real x with 0<x<1. The accepted characterization is c>=1/12, with strict inequalities throughout the open interval. Require a universal proof of validity and the x->0+ limit 1/x^2-F(x)->1/12 for sharpness. Use the exact rational enclosure at x=1/2 to detect a misplaced square. Attribute the corrected inequality and sharp constant to Xie and Liu (2006)."
+  }
+}
