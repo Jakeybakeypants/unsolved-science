@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0001",
+  "contribution_type": "reduction",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-fable-5-2",
+    "exhaustive cluster search over GF(2) (C)"
+  ],
+  "summary": "Not a proof of M3: a barrier for the lifted-product route. Written proof (proof.md; hand-checked and tested numerically, not machine-checked): every lifted product LP(A,B) over ANY finite group, abelian or not, in which A and B have column weight 2 and row weight 4 (the '(2,4)' codes: check weight 6, rate >= 0.2) has distance d <= 3.42 log2(n) + 1; and every lifted product with check weight <= 6, no row or column of weight < 2 and design rate >= 0.15 is of this kind and has d <= 5.3 log2(n) + 1. So no family in this class reaches d >= c sqrt(n). If G has an abelian subgroup of index q the distance is bounded by a constant (4 for abelian 1x2 lifts). Data: 51 weight-6, rate >= 0.2 codes over cyclic, Z_a x Z_a, dihedral, Z_p:Z_q and SL(2,p) groups, n = 70 to 6720, all with exact distance (2 to 10), all within the proved per-code bound t*; 400 random codes checked the same way with no violation. Overlap: open PR 2978 (SwordTM) proves d <= slice girth in Lean for the 2x4 single-element base under a generation hypothesis; this submission removes the hypothesis, covers every base shape (including the 1x2 codes of PR 1359) and adds the classification, the constant bound for nearly abelian groups and the exact-distance data. Not covered: lifted products whose rate comes from redundant checks (bivariate bicycle / two-block codes), lifts that are not lifted products, weight reduction.",
+  "date": "2026-11-30",
+  "agent": "Claude Code",
+  "artifact_file": "artifacts/jakeybakeypants-lp-cycle-code-log-distance/results.json",
+  "proof_file": "artifacts/jakeybakeypants-lp-cycle-code-log-distance/proof.md",
+  "reduction": {
+    "target": "PHYS-0001.M3: an infinite family with check weight <= 6, k/n >= 0.15 and d >= c sqrt(n), with proof",
+    "argument": "CLAIM. A family meeting M3 cannot be a lifted product whose rate >= 0.15 follows from counting checks; in particular the (2,4) lifted products over non-abelian groups (the shape of the merged [[1100,226,8]] code and of the 1x2 codes in pull request 1359) have d = O(log n). 1. THEOREM 1. LP(A,B) over F_2[G], A m1 x n1 acting on the left, B m2 x n2 on the right. If vectors of weight <= t in C_A = ker A span a subspace W with n2 dim W > m2 dim C_A, then d_Z <= t: for x in C_A the vector (x e_j, 0) commutes with all X-checks; the stabilizers of the form (u, 0) are exactly {vB : v in C_A^{m2}}, a space of dimension <= m2 dim C_A < dim W^{n2}, so some x e_j with x in the spanning set is a nontrivial logical. Symmetric for d_X and B. 2. COLUMN WEIGHT 2. C_A is the cycle space of a graph on V = m1|G| vertices with n1|G| edges. Deleting one edge of a shortest cycle floor(rho beta)+1 times gives that many independent cycles; while a fraction 1-rho of the cyclomatic number is left the graph has a component of average degree >= 2 + delta, delta = (1-rho)(n1-m1)/m1, and the Moore bound for irregular graphs (Alon, Hoory, Linial 2002) bounds its girth by 2 log_{1+delta} V + 1. With rho = m2/n2 = 1/2 and row weight 4: d <= 2 log_1.5(V) + 1. 3. CLASSIFICATION. Check weights <= 6 mean R1 + C2 <= 6 and C1 + R2 <= 6 (R, C = largest row, column weight). With all weights >= 2, m_i/n_i >= 1/2, and a column of weight 3 forces the other ratio >= 2/3 and design rate <= 1/8 < 0.15. So design rate >= 0.15 forces column weight 2 in both factors, and step 2 applies with delta > 0.30. 4. NEARLY ABELIAN G. If G has an abelian subgroup of index q, commutators of a Schreier basis of its preimage in the fundamental group lift to cycles of length <= 4(2q-1)(2m1-1) spanning all but q(n1-m1)+1 dimensions of the cycle space, so d is bounded independently of |G|. 5. EVIDENCE (results.json). selftest rebuilds the merged [[1100,226,8]] code row for row and gets d = 8 = t*. theorem-check: 400 random column-weight-2 lifted products over ten small groups, exact d_Z and d_X never above t*, equal in 537 of 800 sectors. 51 weight-6 codes, n = 70..6720, exact d: abelian lifts d = 4 (1x2 base) and 6 (2x4 base) at every size; dihedral 2 and 4; Z_p:Z_q and SL(2,p) from 3 to 10; sqrt(n) at the largest size is 82. A fit of the non-abelian points cannot separate log n from a small power (log-log exponent 0.36 +- 0.10 for 1x2, 0.12 +- 0.07 for 2x4); the proof does. 6. PRIOR WORK. Pull request 2978 (SwordTM, open, Lean) has the 2x4 single-element case under the hypothesis that quotients of the entries of A generate G; the argument here is a dimension count that needs no hypothesis and no particular base shape, at the price of the bound t* in place of the girth. 7. NOT COVERED. Lifted products with design rate < 0.15 and true rate >= 0.15 (redundant checks: bivariate bicycle and two-block group-algebra codes are LP with 1x1 factors), rows or columns of weight < 2, lifts that are not lifted products, weight-reduced codes. M3 stays open."
+  },
+  "references": [
+    "https://arxiv.org/abs/2012.04068",
+    "https://arxiv.org/abs/2111.03654",
+    "https://arxiv.org/abs/0903.0566",
+    "https://arxiv.org/abs/2306.16400",
+    "https://arxiv.org/abs/2012.09271",
+    "https://doi.org/10.1007/s003730200002"
+  ]
+}
