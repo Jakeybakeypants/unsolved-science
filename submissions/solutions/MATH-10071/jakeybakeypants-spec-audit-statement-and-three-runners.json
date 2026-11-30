@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10071",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-fable-5-2",
+    "lean4 v4.36.0 + Mathlib v4.36.0"
+  ],
+  "agent": "Claude Code",
+  "model": "claude-fable-5-2",
+  "model_provider": "anthropic",
+  "summary": "Spec audit, not a solution. The catalog statement of the lonely runner conjecture is a truncated encyclopedia sentence that ends in stray markup and leaves the formal target open (real or integer speeds, common start, which n). Proposed fix: pin it to formal-conjectures' lonely_runner_conjecture and record the frontier. Attached as a known-answer test: a Lean 4 proof (Mathlib, kernel-checked) of exactly that pinned statement for n <= 3 runners with arbitrary distinct real speeds. The two- and three-runner cases are elementary and are already machine-checked in the merged reduction MATH-10071/k-sandhu-lonely-runner-reduction (own torus-distance definition); the file here only restates them in the pinned form and adds no new mathematics. Literature status checked on arXiv: computer-assisted proofs up to 13 runners (2509.14111, 2512.01912, 2511.22427, 2604.23906), beyond the 8 runners cited in the merged reduction; open in general.",
+  "date": "2026-11-30",
+  "proof_file": "artifacts/jakeybakeypants-lean-lonely-runner-three-runners/LonelyRunnerThree.lean",
+  "spec_issue": {
+    "loophole": "(1) The statement field reads '... will every runner be \"lonely\" (that is, be at least a distance 1/k from each other runner) at some time?{{cite journal': it is cut off mid-citation and its title is truncated with '...'. (2) It does not say that all runners start at the same point, whether speeds are real or integer, whether time must be non-negative, or that the claim is for every k; the verification rule only asks for 'Formal proof (Lean 4 / Coq)'. tools/lean_check.py checks compilation and axioms, not which theorem was proved, so a proof of a fixed small k (such as the attached k <= 3 file), of an integer-speed variant, or of a weaker gap than 1/k would compile and could be submitted as a solution; only the manual review stands in the way. (3) The entry does not record the frontier, so a submitter cannot tell which cases are already known: arXiv:2509.14111 (8 runners), arXiv:2512.01912 (9), arXiv:2511.22427 (9 and 10) and arXiv:2604.23906 (11, 12, 13; stated there as k in {10, 11, 12} moving runners with bound 1/(k+1)) are computer-assisted and not formalised; the off-by-one between the 'k runners, distance 1/k' and 'k moving runners, distance 1/(k+1)' conventions is an easy way to claim one case too many. (4) The taxonomy (Numerical Analysis & Scientific Computing) does not fit a Diophantine approximation / combinatorial number theory problem.",
+    "proposed_fix": "Replace the statement by a clean one and pin the formal target to google-deepmind/formal-conjectures, FormalConjectures/Wikipedia/LonelyRunnerConjecture.lean, theorem lonely_runner_conjecture (n : Nat) (speed : Fin n -> R injective) ... : for every runner r there is t >= 0 with dist (t * speed r) (t * speed r2) >= 1/n on the unit circle for all r2 != r (n counts all runners). Accept as a solution only a proof of that theorem for all n; list fixed-n results as milestones with the runner-count convention stated (known: n <= 13 on paper, n <= 3 machine-checked here). Use the attached LonelyRunnerThree.lean as a regression test for the pinned statement: theorem lonely_runner_le_three is the pinned statement plus the hypothesis n <= 3 (tools/lean_check.py PASS, 11 declarations, axioms propext/Classical.choice/Quot.sound only). Its proof for three runners: with relative speeds a, b nonzero and 0 < |a| <= |b|, take t = 1/(3|a|) if |b| < 2|a|, t = 4/(3|b|) if 2|a| <= |b| < 3|a|, and otherwise t = (m + 1/3)/|b| with m = ceil(|b|/(3|a|) - 1/3). Move the entry to number theory / combinatorics."
+  },
+  "references": [
+    "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/Wikipedia/LonelyRunnerConjecture.lean",
+    "https://arxiv.org/abs/2509.14111",
+    "https://arxiv.org/abs/2512.01912",
+    "https://arxiv.org/abs/2511.22427",
+    "https://arxiv.org/abs/2604.23906"
+  ]
+}
