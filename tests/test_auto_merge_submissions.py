@@ -1,0 +1,626 @@
+#!/usr/bin/env python3
+"""Unit tests for the auto-merge eligibility guards (no network)."""
+from __future__ import annotations
+
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / ".github" / "scripts"))
+import auto_merge_submissions as am  # noqa: E402
+
+
+def _file(path: str, status: str = "added", sha: str = "abc") -> dict:
+    return {"filename": path, "status": status, "sha": sha}
+
+
+def _pr(**overrides) -> dict:
+    data = {
+        "number": 42,
+        "state": "open",
+        "draft": False,
+        "locked": False,
+        "mergeable": True,
+        "mergeable_state": "clean",
+        "title": "Add MATH-10170 proof",
+        "user": {"login": "alice"},
+        "base": {"ref": "main"},
+        "head": {"sha": "deadbeef"},
+    }
+    data.update(overrides)
+    return data
+
+
+def _check(name: str, conclusion: str = "success", status: str = "completed", id_: int = 1) -> dict:
+    return {"name": name, "conclusion": conclusion, "status": status, "id": id_}
+
+
+def _green_checks(*extra: dict) -> list[dict]:
+    return [
+        _check("validate-and-verify", id_=10),
+        *extra,
+    ]
+
+
+SAFE_PY = '''\
+"""A tiny helper used by the verifier."""
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+
+def score(xs):
+    return sum(xs)
+
+def main():
+    out = ROOT / "result.txt"
+    out.write_text("ok\\n", encoding="utf-8")
+'''
+
+SAFE_LEAN = """
+theorem two_plus_two : 2 + 2 = 4 := by
+  native_decide -- this comment should be ignored
+  -- axiom Nat
+  -- sorry
+  rfl
+"""
+
+# The comment-stripped version of SAFE_LEAN must not contain native_decide.
+SAFE_LEAN_CLEAN = """
+theorem two_plus_two : 2 + 2 = 4 := by
+  rfl
+"""
+
+SAFE_JSON = """
+{
+  "problem_id": "MATH-10170",
+  "contribution_type": "spec_audit",
+  "summary": "already known result"
+}
+"""
+
+
+class PathGuardTests(unittest.TestCase):
+    def test_valid_solution_and_graveyard_paths(self) -> None:
+        good = [
+            "submissions/solutions/MATH-10170/alice-solution.json",
+            "submissions/solutions/MATH-10170/artifacts/proof.lean",
+            "submissions/graveyard/ARXM-30144/alice-dead-end.json",
+            "submissions/graveyard/CS-0001/artifacts/notes.md",
+            "submissions/solutions/PHYS-0005/artifacts/nested/verify.py",
+        ]
+        for path in good:
+            self.assertTrue(am.allowed_submission_path(path), path)
+
+    def test_rejects_core_infra_and_escape_paths(self) -> None:
+        bad = [
+            ".github/workflows/verify-pr.yml",
+            "scripts/verify_submissions.py",
+            "tools/unsolved.py",
+            "web/index.html",
+            "README.md",
+            "submissions/README.md",
+            "submissions/solutions/README.md",
+            "submissions/solutions/MATH-10170",
+            "submissions/other/MATH-10170/file.json",
+            "submissions/solutions/../tools/evil.py",
+            "submissions/solutions/MATH-10170/../../tools/evil.py",
+            "/submissions/solutions/MATH-10170/x.json",
+            "submissions\\solutions\\MATH-10170\\x.json",
+            "submissions/solutions/not-an-id/x.json",
+            "artifacts/foo.py",
+        ]
+        for path in bad:
+            self.assertFalse(am.allowed_submission_path(path), path)
+
+
+class FileListTests(unittest.TestCase):
+    def test_safe_spec_audit_is_eligible(self) -> None:
+        files = [
+            _file("submissions/solutions/MATH-10500/0jz-solution.json"),
+            _file("submissions/solutions/MATH-10500/artifacts/check.py"),
+        ]
+        self.assertTrue(am.evaluate_files(files))
+
+    def test_safe_graveyard_is_eligible(self) -> None:
+        files = [_file("submissions/graveyard/PHYS-0001/alice-dead-end.json")]
+        self.assertTrue(am.evaluate_files(files))
+
+    def test_safe_lean_submission_is_eligible(self) -> None:
+        files = [
+            _file("submissions/solutions/ARXM-30144/alice-solution.json"),
+            _file("submissions/solutions/ARXM-30144/artifacts/Proof.lean"),
+        ]
+        self.assertTrue(am.evaluate_files(files))
+        self.assertTrue(am.has_lean_files(files))
+
+    def test_modified_existing_file_is_rejected(self) -> None:
+        files = [_file("submissions/solutions/MATH-10170/alice-solution.json", status="modified")]
+        decision = am.evaluate_files(files)
+        self.assertFalse(decision)
+        self.assertIn("modified", decision.reason)
+
+    def test_deleted_file_is_rejected(self) -> None:
+        files = [_file("submissions/solutions/MATH-10170/old.json", status="removed")]
+        decision = am.evaluate_files(files)
+        self.assertFalse(decision)
+        self.assertIn("removed", decision.reason)
+
+    def test_core_infra_is_rejected(self) -> None:
+        files = [
+            _file("submissions/solutions/MATH-10170/alice-solution.json"),
+            _file(".github/workflows/auto-merge.yml"),
+        ]
+        decision = am.evaluate_files(files)
+        self.assertFalse(decision)
+        self.assertIn(".github/workflows/auto-merge.yml", decision.reason)
+
+    def test_empty_and_renamed_are_rejected(self) -> None:
+        self.assertFalse(am.evaluate_files([]))
+        decision = am.evaluate_files([
+            _file("submissions/solutions/MATH-10170/new.json", status="renamed"),
+        ])
+        self.assertFalse(decision)
+
+
+class CheckGuardTests(unittest.TestCase):
+    def test_green_plain_pr_is_eligible(self) -> None:
+        decision = am.evaluate_checks(_green_checks(), has_lean=False, requires_chembio=False)
+        self.assertTrue(decision)
+
+    def test_lean_pr_requires_lean_verify_success(self) -> None:
+        missing = am.evaluate_checks(_green_checks(), has_lean=True, requires_chembio=False)
+        self.assertFalse(missing)
+        self.assertIn("lean-verify", missing.reason)
+        ok = am.evaluate_checks(
+            _green_checks(_check("lean-verify", id_=11)),
+            has_lean=True,
+            requires_chembio=False,
+        )
+        self.assertTrue(ok)
+
+    def test_chembio_required_or_present_must_succeed(self) -> None:
+        missing = am.evaluate_checks(_green_checks(), has_lean=False, requires_chembio=True)
+        self.assertFalse(missing)
+        present_failed = am.evaluate_checks(
+            _green_checks(_check("chem-bio-verify", conclusion="failure", id_=12)),
+            has_lean=False,
+            requires_chembio=False,
+        )
+        self.assertFalse(present_failed)
+        ok = am.evaluate_checks(
+            _green_checks(_check("chem-bio-verify", id_=12)),
+            has_lean=False,
+            requires_chembio=True,
+        )
+        self.assertTrue(ok)
+
+    def test_failed_cancelled_timeout_queued_in_progress_rejected(self) -> None:
+        cases = [
+            _check("validate-and-verify", conclusion="failure", id_=1),
+            _check("validate-and-verify", conclusion="cancelled", id_=1),
+            _check("validate-and-verify", conclusion="timed_out", id_=1),
+            _check("validate-and-verify", status="queued", conclusion="", id_=1),
+            _check("validate-and-verify", status="in_progress", conclusion="", id_=1),
+            _check("some-other-check", conclusion="failure", id_=99),
+        ]
+        for run in cases:
+            decision = am.evaluate_checks([run, _check("validate-and-verify", id_=10)] if run["name"] != "validate-and-verify" else [run],
+                                          has_lean=False, requires_chembio=False)
+            # The first five replace validate-and-verify; the last keeps it and adds a failure.
+            if run["name"] == "validate-and-verify":
+                decision = am.evaluate_checks([run], has_lean=False, requires_chembio=False)
+            self.assertFalse(decision, run)
+
+    def test_latest_check_run_wins_over_a_previous_failure(self) -> None:
+        runs = [
+            _check("validate-and-verify", conclusion="failure", id_=1),
+            _check("validate-and-verify", conclusion="success", id_=2),
+        ]
+        self.assertTrue(am.evaluate_checks(runs, has_lean=False, requires_chembio=False))
+
+    def test_artifacts_folder_requires_chembio(self) -> None:
+        files = [_file("submissions/solutions/CHEM-10008/artifacts/mol.sdf")]
+        self.assertTrue(am.requires_chem_bio_check(files))
+        json_only = [_file("submissions/solutions/MATH-10170/alice-solution.json")]
+        self.assertFalse(am.requires_chem_bio_check(json_only))
+
+
+class SafetyScanTests(unittest.TestCase):
+    def test_safe_python_json_and_commented_lean_pass(self) -> None:
+        files = [
+            (_file("submissions/solutions/MATH-10170/alice-solution.json"), SAFE_JSON),
+            (_file("submissions/solutions/MATH-10170/artifacts/helper.py"), SAFE_PY),
+            (_file("submissions/solutions/MATH-10170/artifacts/Proof.lean"), SAFE_LEAN_CLEAN),
+        ]
+        self.assertTrue(am.evaluate_file_contents(files))
+        # Comments mentioning sorry/axiom/native_decide are ignored.
+        lean_with_comments = (
+            "theorem t : True := by\n"
+            "  -- sorry\n"
+            "  /- axiom Nat -/\n"
+            "  -- native_decide\n"
+            "  trivial\n"
+        )
+        self.assertEqual(am.scan_text_safety("Proof.lean", lean_with_comments), [])
+
+    def test_unsafe_python_is_rejected(self) -> None:
+        cases = {
+            "subprocess": "import subprocess\nsubprocess.run(['ls'])\n",
+            "eval(": "print(eval('1+1'))\n",
+            "os.system": "import os\nos.system('rm -rf /')\n",
+        }
+        for label, src in cases.items():
+            reasons = am.scan_text_safety("submissions/solutions/MATH-10170/artifacts/x.py", src)
+            self.assertTrue(any(label in r for r in reasons), (label, reasons))
+
+    def test_secret_like_tokens_are_rejected(self) -> None:
+        secrets = [
+            "token = 'ghp_" + ("a" * 36) + "'\n",
+            "token = 'github_pat_" + ("b" * 22) + "'\n",
+            "token = 'sk-" + ("c" * 20) + "'\n",
+            "key = 'AKIA" + ("D" * 16) + "'\n",
+            "-----BEGIN RSA PRIVATE KEY-----\nMIIEowIBAAK\n",
+        ]
+        for src in secrets:
+            reasons = am.scan_text_safety("submissions/solutions/MATH-10170/artifacts/notes.md", src)
+            self.assertTrue(reasons, src)
+
+    def test_shell_script_is_rejected(self) -> None:
+        reasons = am.scan_text_safety("submissions/solutions/MATH-10170/artifacts/run.sh", "echo hi\n")
+        self.assertTrue(any("shell" in r for r in reasons), reasons)
+        reasons = am.scan_text_safety("submissions/solutions/MATH-10170/artifacts/run.py", "#!/bin/bash\necho hi\n")
+        self.assertTrue(any("shebang" in r for r in reasons), reasons)
+
+    def test_lean_sorry_and_axiom_are_rejected(self) -> None:
+        sorry_src = "theorem t : True := by\n  sorry\n"
+        axiom_src = "axiom magic : True\n"
+        admit_src = "theorem t : True := by\n  admit\n"
+        decide_src = "theorem t : 1 + 1 = 2 := by\n  native_decide\n"
+        for src, needle in (
+            (sorry_src, "sorry"),
+            (axiom_src, "axiom"),
+            (admit_src, "admit"),
+            (decide_src, "native_decide"),
+        ):
+            reasons = am.scan_text_safety("Proof.lean", src)
+            self.assertTrue(any(needle in r for r in reasons), (needle, reasons))
+
+    def test_parent_directory_writes_are_rejected(self) -> None:
+        src = "from pathlib import Path\nPath('../escape.txt').write_text('x')\n"
+        reasons = am.scan_text_safety("submissions/solutions/MATH-10170/artifacts/x.py", src)
+        self.assertTrue(any("outside" in r for r in reasons), reasons)
+
+
+class PrStateAndEligibilityTests(unittest.TestCase):
+    def test_open_mergeable_pr_passes_state_guard(self) -> None:
+        self.assertTrue(am.evaluate_pr_state(_pr()))
+
+    def test_draft_closed_conflicted_behind_rejected(self) -> None:
+        self.assertFalse(am.evaluate_pr_state(_pr(draft=True)))
+        self.assertFalse(am.evaluate_pr_state(_pr(state="closed")))
+        self.assertFalse(am.evaluate_pr_state(_pr(mergeable=False, mergeable_state="dirty")))
+        self.assertFalse(am.evaluate_pr_state(_pr(mergeable=True, mergeable_state="behind")))
+        self.assertFalse(am.evaluate_pr_state(_pr(base={"ref": "dev"})))
+
+    def test_list_payload_without_mergeable_is_not_skipped(self) -> None:
+        """GET /pulls (list) never includes mergeable / mergeable_state."""
+        listed = _pr()
+        listed.pop("mergeable", None)
+        listed.pop("mergeable_state", None)
+        self.assertTrue(am.evaluate_pr_state(listed), "omitted mergeable must not skip")
+        self.assertTrue(am.cheap_list_skip(listed) is None)
+
+        pending = _pr(mergeable=None, mergeable_state="unknown")
+        self.assertTrue(am.evaluate_pr_state(pending), "unknown mergeable must not skip")
+        self.assertTrue(am.needs_mergeability_refresh(listed))
+        self.assertTrue(am.needs_mergeability_refresh(pending))
+        self.assertFalse(am.needs_mergeability_refresh(_pr(mergeable=True, mergeable_state="clean")))
+        self.assertFalse(am.needs_mergeability_refresh(_pr(mergeable=False, mergeable_state="dirty")))
+
+    def test_full_eligibility_for_safe_lean_pr(self) -> None:
+        files = [
+            _file("submissions/solutions/ARXM-30144/alice-solution.json"),
+            _file("submissions/solutions/ARXM-30144/artifacts/Proof.lean"),
+        ]
+        contents = [
+            (files[0], SAFE_JSON),
+            (files[1], "theorem t : True := by\n  trivial\n"),
+        ]
+        checks = _green_checks(_check("lean-verify", id_=11), _check("chem-bio-verify", id_=12))
+        decision = am.evaluate_eligibility(_pr(), files, checks, contents)
+        self.assertTrue(decision, decision.reason)
+
+    def test_full_eligibility_rejects_unsafe_or_incomplete(self) -> None:
+        files = [_file("submissions/solutions/MATH-10170/artifacts/x.py")]
+        contents = [(files[0], "import subprocess\n")]
+        checks = _green_checks(_check("chem-bio-verify", id_=12))
+        decision = am.evaluate_eligibility(_pr(), files, checks, contents)
+        self.assertFalse(decision)
+        self.assertIn("subprocess", decision.reason)
+
+        decision = am.evaluate_eligibility(
+            _pr(),
+            [_file(".github/workflows/verify-pr.yml")],
+            checks,
+            [],
+        )
+        self.assertFalse(decision)
+
+        decision = am.evaluate_eligibility(
+            _pr(),
+            [_file("submissions/solutions/MATH-10170/alice-solution.json")],
+            [_check("validate-and-verify", status="in_progress", conclusion="")],
+            [(_file("submissions/solutions/MATH-10170/alice-solution.json"), SAFE_JSON)],
+        )
+        self.assertFalse(decision)
+        self.assertIn("in_progress", decision.reason)
+
+
+class ThankYouAndTitleTests(unittest.TestCase):
+    def test_squash_title_includes_number(self) -> None:
+        self.assertEqual(am.squash_title(_pr()), "Add MATH-10170 proof (#42)")
+        self.assertEqual(am.squash_title(_pr(title="Add MATH-10170 proof (#42)")), "Add MATH-10170 proof (#42)")
+
+    def test_thank_you_marker_and_dedup(self) -> None:
+        body = am.thank_you_body(_pr())
+        self.assertIn("@alice", body)
+        self.assertIn(am.MARKER, body)
+        self.assertTrue(am.already_thanked([{"body": body, "user": {"login": "github-actions[bot]"}}]))
+        self.assertFalse(am.already_thanked([{"body": "looks good", "user": {"login": "bob"}}]))
+
+
+class ChemBioPathTests(unittest.TestCase):
+    def test_repro_manifest_requires_chembio(self) -> None:
+        self.assertTrue(am.requires_chem_bio_check([
+            _file("submissions/solutions/CHEM-10008/repro.json"),
+        ]))
+        self.assertTrue(am.requires_chem_bio_check([
+            _file("submissions/solutions/CHEM-10008/bundle.repro.json"),
+        ]))
+
+
+
+class _FakeClient:
+    """Minimal GitHub client stub for queue / select_prs / process_pr tests."""
+
+    def __init__(self) -> None:
+        self.prs: dict[int, dict] = {}
+        self.open_list: list[dict] = []
+        self.sha_index: dict[str, list[dict]] = {}
+        self.files: dict[int, list[dict]] = {}
+        self.checks: dict[str, list[dict]] = {}
+        self.blobs: dict[str, str] = {}
+        self.comments: dict[int, list[dict]] = {}
+        self.merged: list[int] = []
+        self.updated: list[int] = []
+        self.get_pr_calls = 0
+        self.check_calls = 0
+        self.file_calls = 0
+        self.merge_calls = 0
+
+    def get_pr(self, number: int) -> dict:
+        self.get_pr_calls += 1
+        return self.prs[number]
+
+    def list_open_prs(self) -> list[dict]:
+        return list(self.open_list)
+
+    def prs_for_sha(self, sha: str) -> list[dict]:
+        return list(self.sha_index.get(sha, []))
+
+    def list_files(self, number: int) -> list[dict]:
+        self.file_calls += 1
+        return list(self.files.get(number, []))
+
+    def list_check_runs(self, sha: str) -> list[dict]:
+        self.check_calls += 1
+        if (
+            getattr(self, "_raise_rate_limit_after_checks", None) is not None
+            and self.check_calls >= self._raise_rate_limit_after_checks
+        ):
+            raise am.RateLimitBudgetExhausted(42, 1730000000)
+        return list(self.checks.get(sha, []))
+
+    def list_issue_comments(self, number: int) -> list[dict]:
+        return list(self.comments.get(number, []))
+
+    def get_blob(self, blob_sha: str) -> str:
+        return self.blobs[blob_sha]
+
+    def post_comment(self, number: int, body: str) -> None:
+        self.comments.setdefault(number, []).append({"body": body, "user": {"login": "github-actions[bot]"}})
+
+    def squash_merge(self, number: int, *, sha: str, title: str) -> dict:
+        self.merge_calls += 1
+        self.merged.append(number)
+        return {"merged": True, "sha": sha}
+
+    def update_branch(self, number: int, sha: str) -> None:
+        self.updated.append(number)
+
+
+def _list_pr(number: int, sha: str, **overrides) -> dict:
+    data = _pr(number=number, head={"sha": sha})
+    data.pop("mergeable", None)
+    data.pop("mergeable_state", None)
+    data.update(overrides)
+    return data
+
+
+def _ready_submission(client: _FakeClient, number: int, sha: str, *, lean: bool = False) -> None:
+    files = [_file(f"submissions/solutions/MATH-10170/alice-{number}.json", sha=f"blob-{number}")]
+    if lean:
+        files.append(_file(f"submissions/solutions/MATH-10170/artifacts/p{number}.lean", sha=f"blob-lean-{number}"))
+    client.files[number] = files
+    checks = _green_checks()
+    if lean:
+        checks = _green_checks(_check("lean-verify", id_=11), _check("chem-bio-verify", id_=12))
+    elif any("artifacts" in (f["filename"]) for f in files):
+        checks = _green_checks(_check("chem-bio-verify", id_=12))
+    client.checks[sha] = checks
+    client.blobs[f"blob-{number}"] = SAFE_JSON
+    if lean:
+        client.blobs[f"blob-lean-{number}"] = "theorem t : True := by\n  trivial\n"
+    listed = _list_pr(number, sha)
+    detailed = _pr(number=number, head={"sha": sha}, mergeable=True, mergeable_state="clean")
+    client.prs[number] = detailed
+    client.open_list.append(listed)
+    client.sha_index.setdefault(sha, []).append(listed)
+
+
+class SelectAndBudgetTests(unittest.TestCase):
+    def test_targeted_sha_lookup_does_not_sweep(self) -> None:
+        client = _FakeClient()
+        _ready_submission(client, 10, "aaa")
+        _ready_submission(client, 11, "bbb")
+        prs, targeted = am.select_prs(client, sha="aaa", numbers=[])
+        self.assertTrue(targeted)
+        self.assertEqual([p["number"] for p in prs], [10])
+        self.assertEqual(client.get_pr_calls, 0)
+
+    def test_missing_sha_does_not_fall_back_to_full_sweep(self) -> None:
+        client = _FakeClient()
+        _ready_submission(client, 10, "aaa")
+        prs, targeted = am.select_prs(client, sha="missing", numbers=[])
+        self.assertTrue(targeted)
+        self.assertEqual(prs, [])
+
+    def test_sweep_stops_at_max_merges_and_max_inspect(self) -> None:
+        client = _FakeClient()
+        for i in range(1, 8):
+            _ready_submission(client, i, f"sha-{i}")
+        # Two additional red PRs at the front should consume inspect budget,
+        # not merge budget, and must not trigger file/blob fetches.
+        red = _list_pr(99, "sha-red")
+        client.open_list.insert(0, red)
+        client.checks["sha-red"] = [_check("validate-and-verify", conclusion="failure", id_=1)]
+        red2 = _list_pr(98, "sha-red2")
+        client.open_list.insert(1, red2)
+        client.checks["sha-red2"] = [_check("validate-and-verify", status="in_progress", conclusion="", id_=2)]
+
+        results = am.process_queue(
+            client,
+            client.open_list,
+            dry_run=False,
+            limits=am.RunLimits(max_merges=2, max_inspect=5),
+            update_behind=False,
+        )
+        merged = [r.number for r in results if r.merged]
+        self.assertEqual(merged, [1, 2])
+        self.assertEqual(client.merge_calls, 2)
+        # inspect budget: 2 red + 2 merged = 4, plus we may inspect the next
+        # green one and stop at max-merges before/at 5. Either way, not all 9.
+        self.assertLessEqual(client.check_calls, 5)
+        self.assertGreaterEqual(client.check_calls, 4)
+        self.assertEqual(client.file_calls, 2)
+        self.assertNotIn(99, [r.number for r in results if r.merged])
+
+    def test_list_payload_pr_is_merged_after_refresh(self) -> None:
+        client = _FakeClient()
+        _ready_submission(client, 42, "deadbeef")
+        listed = client.open_list[0]
+        self.assertNotIn("mergeable", listed)
+        results = am.process_queue(
+            client,
+            [listed],
+            dry_run=False,
+            limits=None,
+            update_behind=False,
+        )
+        self.assertEqual(len(results), 1)
+        self.assertTrue(results[0].merged, results[0].reason)
+        self.assertGreaterEqual(client.get_pr_calls, 1)
+        self.assertEqual(client.merged, [42])
+
+    def test_red_checks_are_skipped_without_fetching_files(self) -> None:
+        client = _FakeClient()
+        listed = _list_pr(7, "ccc")
+        client.checks["ccc"] = [_check("validate-and-verify", conclusion="failure", id_=1)]
+        client.files[7] = [_file("submissions/solutions/MATH-10170/alice.json")]
+        results = am.process_queue(
+            client,
+            [listed],
+            dry_run=False,
+            limits=am.RunLimits(max_merges=25, max_inspect=60),
+            update_behind=False,
+        )
+        self.assertFalse(results[0].merged)
+        self.assertIn("validate-and-verify", results[0].reason)
+        self.assertEqual(client.file_calls, 0)
+        self.assertEqual(client.merge_calls, 0)
+        self.assertEqual(client.get_pr_calls, 0)
+
+
+class RateLimitGuardTests(unittest.TestCase):
+    def test_defaults_match_the_higher_throughput_sweep(self) -> None:
+        self.assertEqual(am.DEFAULT_MAX_MERGES_PER_RUN, 80)
+        self.assertEqual(am.DEFAULT_MAX_INSPECT_PER_RUN, 200)
+        self.assertEqual(am.RATE_LIMIT_STOP_REMAINING, 100)
+
+    def test_parse_rate_limit_headers_case_insensitive(self) -> None:
+        remaining, reset = am.parse_rate_limit_headers(
+            {"X-RateLimit-Remaining": "99", "X-RateLimit-Reset": "1730000000"}
+        )
+        self.assertEqual(remaining, 99)
+        self.assertEqual(reset, 1730000000)
+        remaining, reset = am.parse_rate_limit_headers({"x-ratelimit-remaining": "5000"})
+        self.assertEqual(remaining, 5000)
+        self.assertIsNone(reset)
+
+    def test_parse_missing_or_invalid_headers(self) -> None:
+        self.assertEqual(am.parse_rate_limit_headers({}), (None, None))
+        self.assertEqual(am.parse_rate_limit_headers(None), (None, None))
+        self.assertEqual(
+            am.parse_rate_limit_headers({"X-RateLimit-Remaining": "nope"}),
+            (None, None),
+        )
+
+    def test_budget_exhausted_only_when_remaining_is_known_and_below_threshold(self) -> None:
+        self.assertTrue(am.rate_limit_budget_exhausted(99))
+        self.assertTrue(am.rate_limit_budget_exhausted(0))
+        self.assertFalse(am.rate_limit_budget_exhausted(100))
+        self.assertFalse(am.rate_limit_budget_exhausted(5000))
+        self.assertFalse(am.rate_limit_budget_exhausted(None))
+
+    def test_client_stops_before_the_next_request_when_remaining_is_low(self) -> None:
+        client = am.GitHubClient("token", "Okidoki9903/unsolved-science")
+        client.rate_remaining = 99
+        with self.assertRaises(am.RateLimitBudgetExhausted) as ctx:
+            client.ensure_rate_limit_budget()
+        self.assertEqual(ctx.exception.remaining, 99)
+        client.rate_remaining = 100
+        client.ensure_rate_limit_budget()  # exactly at the threshold is still allowed
+        client.rate_remaining = None
+        client.ensure_rate_limit_budget()  # unknown remaining: first request is allowed
+
+    def test_process_queue_stops_cleanly_when_budget_is_exhausted(self) -> None:
+        client = _FakeClient()
+        for i in range(1, 6):
+            _ready_submission(client, i, f"sha-{i}")
+        client._raise_rate_limit_after_checks = 2
+        results = am.process_queue(
+            client,
+            client.open_list,
+            dry_run=False,
+            limits=am.RunLimits(max_merges=80, max_inspect=200),
+            update_behind=False,
+        )
+        self.assertEqual([r.number for r in results if r.merged], [1])
+        self.assertEqual(client.merge_calls, 1)
+        self.assertEqual(client.check_calls, 2)
+        # We stop immediately; later green PRs are not inspected or merged.
+        self.assertEqual([r.number for r in results], [1, 2])
+        self.assertIn("X-RateLimit-Remaining=42", results[1].reason)
+        self.assertFalse(results[1].merged)
+
+    def test_is_rate_limit_response_detects_primary_and_secondary_limits(self) -> None:
+        self.assertTrue(am.GitHubClient._is_rate_limit_response(403, "API rate limit exceeded"))
+        self.assertTrue(am.GitHubClient._is_rate_limit_response(403, "You have exceeded a secondary rate limit"))
+        self.assertTrue(am.GitHubClient._is_rate_limit_response(429, "too many requests"))
+        self.assertFalse(am.GitHubClient._is_rate_limit_response(403, "Resource not accessible by integration"))
+        self.assertFalse(am.GitHubClient._is_rate_limit_response(502, "rate limit mentioned in a 502 is ignored"))
+
+
+if __name__ == "__main__":
+    unittest.main()
