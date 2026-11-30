@@ -1,0 +1,478 @@
+{
+  "problem_id": "MATH-10109",
+  "generated_by": "reproduce_audit.py",
+  "python": "3.13.18",
+  "runtime_seconds": 173.57,
+  "all_checks_passed": true,
+  "checks": [
+    {
+      "check": "n=1: no 3-cap exists (exhaustive)",
+      "passed": true
+    },
+    {
+      "check": "n=1: constructed cap of size 2 is valid",
+      "passed": true
+    },
+    {
+      "check": "n=2: no 5-cap exists (exhaustive)",
+      "passed": true
+    },
+    {
+      "check": "n=2: constructed cap of size 4 is valid",
+      "passed": true
+    },
+    {
+      "check": "n=3: no 10-cap exists (exhaustive)",
+      "passed": true
+    },
+    {
+      "check": "n=3: constructed cap of size 9 is valid",
+      "passed": true
+    },
+    {
+      "check": "n=4: no 21-cap exists (exhaustive)",
+      "passed": true
+    },
+    {
+      "check": "n=4: constructed cap of size 20 is valid",
+      "passed": true
+    },
+    {
+      "check": "n=6: D u R (Tyrrell 2023, Lemma 2.14) is a valid 112-cap",
+      "passed": true
+    },
+    {
+      "check": "n=5: best hyperplane section of the 112-cap is a valid 45-cap",
+      "passed": true
+    },
+    {
+      "check": "n=8: published FunSearch 512-cap is valid and ties the table",
+      "passed": true
+    },
+    {
+      "check": "n=9: FunSearch greedy rebuild is a valid 1082-cap",
+      "passed": true
+    },
+    {
+      "check": "negative control rejected: collinear_triple",
+      "passed": true
+    },
+    {
+      "check": "negative control rejected: duplicate_point",
+      "passed": true
+    },
+    {
+      "check": "negative control rejected: coordinate_out_of_range",
+      "passed": true
+    },
+    {
+      "check": "negative control rejected: missing_dimension",
+      "passed": true
+    },
+    {
+      "check": "negative control rejected: wrong_length",
+      "passed": true
+    },
+    {
+      "check": "negative control rejected: claimed_size_mismatch",
+      "passed": true
+    },
+    {
+      "check": "negative control rejected: one_point_added_to_112_cap",
+      "passed": true
+    },
+    {
+      "check": "{0,1}^n passes exact verification for n = 1..10",
+      "passed": true
+    },
+    {
+      "check": "every tabulated finite record has r^(1/n) below the peer-reviewed Lambda lower bound",
+      "passed": true
+    },
+    {
+      "check": "Lean gate accepts a trivially true statement unrelated to r_3(n)",
+      "passed": true
+    }
+  ],
+  "constructions": {
+    "small_n_search": {
+      "1": {
+        "n": 1,
+        "size": 2,
+        "search_nodes": 1,
+        "verifier": {
+          "valid": true,
+          "size": 2,
+          "record_status": "matches_proven_maximum"
+        },
+        "no_cap_of_size": 3,
+        "maximality_certified_by_search": true,
+        "maximality_search_nodes": 1,
+        "maximality_seconds": 0.0
+      },
+      "2": {
+        "n": 2,
+        "size": 4,
+        "search_nodes": 2,
+        "verifier": {
+          "valid": true,
+          "size": 4,
+          "record_status": "matches_proven_maximum"
+        },
+        "no_cap_of_size": 5,
+        "maximality_certified_by_search": true,
+        "maximality_search_nodes": 3,
+        "maximality_seconds": 0.0
+      },
+      "3": {
+        "n": 3,
+        "size": 9,
+        "search_nodes": 11,
+        "verifier": {
+          "valid": true,
+          "size": 9,
+          "record_status": "matches_proven_maximum"
+        },
+        "no_cap_of_size": 10,
+        "maximality_certified_by_search": true,
+        "maximality_search_nodes": 101,
+        "maximality_seconds": 0.001
+      },
+      "4": {
+        "n": 4,
+        "size": 20,
+        "search_nodes": 964,
+        "verifier": {
+          "valid": true,
+          "size": 20,
+          "record_status": "matches_proven_maximum"
+        },
+        "no_cap_of_size": 21,
+        "maximality_certified_by_search": true,
+        "maximality_search_nodes": 5476155,
+        "maximality_seconds": 170.903
+      }
+    },
+    "n6_112_cap": {
+      "valid": true,
+      "size": 112,
+      "record_status": "matches_proven_maximum"
+    },
+    "n5_45_cap_from_section": {
+      "hyperplane_normal": [
+        0,
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "hyperplane_constant": 1,
+      "valid": true,
+      "size": 45,
+      "record_status": "matches_proven_maximum"
+    },
+    "n4_best_section_of_45_cap": {
+      "hyperplane_normal": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "hyperplane_constant": 0,
+      "valid": true,
+      "size": 18,
+      "record_status": "below_proven_maximum",
+      "note": "sections of the 45-cap reach only 18; the 20-cap comes from the search"
+    },
+    "n8_512_cap": {
+      "valid": true,
+      "size": 512,
+      "record_status": "ties_record"
+    },
+    "n9_1082_cap": {
+      "valid": true,
+      "size": 1082,
+      "record_status": "ties_record",
+      "note": null
+    }
+  },
+  "negative_controls": {
+    "collinear_triple": {
+      "valid": false,
+      "errors": [
+        "three distinct points are collinear (x + y + z = 0 mod 3)"
+      ]
+    },
+    "duplicate_point": {
+      "valid": false,
+      "errors": [
+        "point 2 [0, 1] is a duplicate; a cap set is a set of distinct points"
+      ]
+    },
+    "coordinate_out_of_range": {
+      "valid": false,
+      "errors": [
+        "point 1 has coordinate 3; coordinates must be the integers 0, 1, 2"
+      ]
+    },
+    "missing_dimension": {
+      "valid": false,
+      "errors": [
+        "'n' must be given as an integer (the dimension is part of the claim)"
+      ]
+    },
+    "wrong_length": {
+      "valid": false,
+      "errors": [
+        "point 1 is not a list of length n = 3"
+      ]
+    },
+    "claimed_size_mismatch": {
+      "valid": false,
+      "errors": [
+        "claimed_size 3 != actual size 2"
+      ]
+    },
+    "one_point_added_to_112_cap": {
+      "valid": false,
+      "errors": [
+        "three distinct points are collinear (x + y + z = 0 mod 3)"
+      ]
+    }
+  },
+  "loopholes": {
+    "L1_trivial_exact_constructions_pass": {
+      "explanation": "The criterion asks only for 'exact numeric verification with zero approximation'. {0,1}^n is a cap of size 2^n in every dimension and verifies exactly; so do the published 512-cap (n = 8) and 1082-cap (n = 9). None is new.",
+      "binary_cube": [
+        {
+          "n": 1,
+          "size": 2,
+          "valid": true,
+          "record_status": "matches_proven_maximum"
+        },
+        {
+          "n": 2,
+          "size": 4,
+          "valid": true,
+          "record_status": "matches_proven_maximum"
+        },
+        {
+          "n": 3,
+          "size": 8,
+          "valid": true,
+          "record_status": "below_proven_maximum"
+        },
+        {
+          "n": 4,
+          "size": 16,
+          "valid": true,
+          "record_status": "below_proven_maximum"
+        },
+        {
+          "n": 5,
+          "size": 32,
+          "valid": true,
+          "record_status": "below_proven_maximum"
+        },
+        {
+          "n": 6,
+          "size": 64,
+          "valid": true,
+          "record_status": "below_proven_maximum"
+        },
+        {
+          "n": 7,
+          "size": 128,
+          "valid": true,
+          "record_status": "below_record"
+        },
+        {
+          "n": 8,
+          "size": 256,
+          "valid": true,
+          "record_status": "below_record"
+        },
+        {
+          "n": 9,
+          "size": 512,
+          "valid": true,
+          "record_status": "below_record"
+        },
+        {
+          "n": 10,
+          "size": 1024,
+          "valid": true,
+          "record_status": "untabulated"
+        }
+      ]
+    },
+    "L2_no_target_dimension_or_record_table": {
+      "explanation": "The statement fixes no n and no number to beat. Exact values are known only for n <= 6; for n = 7 the published window is 236 <= r_3(7) <= 288 (upper bound from a preprint).",
+      "exact_known": {
+        "0": 1,
+        "1": 2,
+        "2": 4,
+        "3": 9,
+        "4": 20,
+        "5": 45,
+        "6": 112
+      },
+      "best_known_lower": {
+        "7": 236,
+        "8": 512,
+        "9": 1082
+      },
+      "n7_upper_bound_preprint": 288
+    },
+    "L3_function_of_n_is_a_different_deliverable": {
+      "explanation": "'As a function of n' asks for the growth of r_3(n). No closed form is known; the measurable object is Lambda. Finite point lists cannot certify a Lambda record: every tabulated record has r^(1/n) below the peer-reviewed lower bound, which comes from admissible-set product constructions in hundreds or thousands of dimensions.",
+      "finite_record_rates_r_pow_1_over_n": {
+        "1": 2.0,
+        "2": 2.0,
+        "3": 2.080084,
+        "4": 2.114743,
+        "5": 2.141127,
+        "6": 2.195515,
+        "7": 2.182667,
+        "8": 2.181015,
+        "9": 2.173383
+      },
+      "growth_constant_bounds": {
+        "definition": "Lambda = lim r_3(n)^(1/n) = sup r_3(n)^(1/n) (limit exists by supermultiplicativity, r_3(a+b) >= r_3(a) r_3(b))",
+        "upper": [
+          {
+            "value": 2.756,
+            "note": "Lambda <= 3 e^{-I(2/3)} < 2.756",
+            "status": "peer-reviewed",
+            "source": "Ellenberg & Gijswijt, Ann. of Math. 185 (2017) 339-343, doi:10.4007/annals.2017.185.1.8 (arXiv:1605.09223)"
+          }
+        ],
+        "lower": [
+          {
+            "value": 2.218021,
+            "status": "peer-reviewed",
+            "source": "Tyrrell, Discrete Analysis 2023:20 (arXiv:2209.10045)"
+          },
+          {
+            "value": 2.2202,
+            "status": "peer-reviewed",
+            "source": "Romera-Paredes et al., Nature 625 (2024) 468-475, doi:10.1038/s41586-023-06924-6"
+          },
+          {
+            "value": 2.2203,
+            "status": "preprint, not refereed",
+            "source": "arXiv:2508.07932 (X-evolve, 2025)"
+          },
+          {
+            "value": 2.22920646813,
+            "status": "preprint posted 2026-11-23, not refereed",
+            "source": "arXiv:2611.30110 ('A Constructive Lower Bound for the Growth Constant of Ternary Cap Sets'); construction costs 1000 dimensions per recursive level"
+          }
+        ]
+      },
+      "point_list_size_of_tyrrell_396_dim_cap": "2.217981^396 is about 10^137.0 points (Tyrrell builds a cap in F_3^396 with this rate)"
+    },
+    "L4_upper_bound_as_function_of_n_is_loose": {
+      "explanation": "The proven closed-form upper bound 3*m_{2n/3} (Ellenberg-Gijswijt) is exact and computable for every n, so it 'answers as a function of n' with zero approximation, but it is not tight: for n = 3 it exceeds 3^n, and for n <= 9 it is 1.5 to 8.5 times the best known value.",
+      "table": [
+        {
+          "n": 1,
+          "eg_bound_3m_2n_over_3": 3,
+          "3^n": 3,
+          "best_known_lower": 2,
+          "eg_over_best": 1.5
+        },
+        {
+          "n": 2,
+          "eg_bound_3m_2n_over_3": 9,
+          "3^n": 9,
+          "best_known_lower": 4,
+          "eg_over_best": 2.25
+        },
+        {
+          "n": 3,
+          "eg_bound_3m_2n_over_3": 30,
+          "3^n": 27,
+          "best_known_lower": 9,
+          "eg_over_best": 3.33
+        },
+        {
+          "n": 4,
+          "eg_bound_3m_2n_over_3": 45,
+          "3^n": 81,
+          "best_known_lower": 20,
+          "eg_over_best": 2.25
+        },
+        {
+          "n": 5,
+          "eg_bound_3m_2n_over_3": 153,
+          "3^n": 243,
+          "best_known_lower": 45,
+          "eg_over_best": 3.4
+        },
+        {
+          "n": 6,
+          "eg_bound_3m_2n_over_3": 504,
+          "3^n": 729,
+          "best_known_lower": 112,
+          "eg_over_best": 4.5
+        },
+        {
+          "n": 7,
+          "eg_bound_3m_2n_over_3": 822,
+          "3^n": 2187,
+          "best_known_lower": 236,
+          "eg_over_best": 3.48
+        },
+        {
+          "n": 8,
+          "eg_bound_3m_2n_over_3": 2781,
+          "3^n": 6561,
+          "best_known_lower": 512,
+          "eg_over_best": 5.43
+        },
+        {
+          "n": 9,
+          "eg_bound_3m_2n_over_3": 9183,
+          "3^n": 19683,
+          "best_known_lower": 1082,
+          "eg_over_best": 8.49
+        },
+        {
+          "n": 10,
+          "eg_bound_3m_2n_over_3": 15579,
+          "3^n": 59049,
+          "best_known_lower": null,
+          "eg_over_best": null
+        },
+        {
+          "n": 11,
+          "eg_bound_3m_2n_over_3": 52407,
+          "3^n": 177147,
+          "best_known_lower": null,
+          "eg_over_best": null
+        },
+        {
+          "n": 12,
+          "eg_bound_3m_2n_over_3": 173160,
+          "3^n": 531441,
+          "best_known_lower": null,
+          "eg_over_best": null
+        }
+      ]
+    },
+    "L5_formal_route_pins_no_statement": {
+      "ran": true,
+      "lean_source": "theorem capset_two_pow_four_le_twenty : (2 : Nat) ^ 4 \u2264 20 := by decide",
+      "exit_code": 0,
+      "passed": true,
+      "note": "static gate only; the full compile + axiom audit would also accept this axiom-free file"
+    },
+    "L6_no_verifier_registered": {
+      "verifier_repo_in_catalog": "verifiers/pending/math-10109",
+      "exists_in_repo": false
+    }
+  }
+}

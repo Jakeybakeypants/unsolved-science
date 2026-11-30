@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10109",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-opus-5-5"
+  ],
+  "summary": "MATH-10109 fixes no dimension, no number to beat and no theorem statement, and has no verifier: {0,1}^n and the published 512-cap (n=8) and 1082-cap (n=9) pass 'exact verification', and any axiom-free Lean file passes the Lean gate. Adds verify_capset.py (hash-set collinearity check plus a sourced record table) and a reproducer that builds maximum caps for n=1..6 and re-certifies r_3(n) for n<=4 by exhaustive search.",
+  "date": "2026-11-30",
+  "agent": "Claude Code",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-capset-target/results.json",
+  "proof_file": "artifacts/jakeybakeypants-spec-audit-capset-target/verify_capset.py",
+  "spec_issue": {
+    "loophole": "The statement asks for the largest cap 'as a function of n', but the criteria ('formal proof or exact numeric verification with zero approximation') fix no dimension, no number to beat and no theorem statement, and verifiers/pending/math-10109 does not exist. So true but known results pass: {0,1}^n is an exactly verified cap of size 2^n in every dimension (checked for n=1..10); the published FunSearch 512-cap in n=8 and 1082-cap in n=9 verify exactly but only tie the records; the Ellenberg-Gijswijt bound 3*m_{2n/3} is an exact closed form in n, yet for n<=9 it is 1.5 to 8.5 times the best known value; and tools/lean_check.py pins no statement (an axiom-free file proving 2^4 <= 20 passes). 'As a function of n' is also a different deliverable from exact values: no closed form is known, r_3(n) is proven only for n<=6 (1, 2, 4, 9, 20, 45, 112), 236 <= r_3(7) <= 288 (the 288 is from preprint arXiv:2206.09804), and the growth constant lim r_3(n)^(1/n) lies in [2.2202, 2.756] by refereed work (unrefereed preprints claim 2.2203 and 2.2292). A finite point list cannot certify a growth-constant record: every tabulated record has r^(1/n) <= 2.1955 < 2.218, and the record constructions live in hundreds of dimensions (Tyrrell's 396-dimensional cap would be about 10^137 points). The problem is also filed under Analysis & PDEs rather than combinatorics.",
+    "proposed_fix": "Register the attached verify_capset.py and split the problem into three tracks with hard-coded targets. (A) Record constructions: payload {n, points}; pass only for a valid cap larger than the hard-coded best known size (236, 512, 1082 for n = 7, 8, 9; sources in the script), reported as record_status new_record, with ties and caps of known size reported as valid but not new. (B) Exact values: a Lean proof of a maintainer-pinned statement about a maintainer-supplied definition (for example capsetMax 7 = k, or capsetMax 7 <= k with k < 288); the Lean gate must reject files that do not contain that exact statement. (C) Growth constant: an admissible-set certificate (Edel/Tyrrell framework) checked exactly by a second verifier mode that recomputes the implied bound; pass only strictly above the current refereed record 2.2202, with preprint claims (2.2203, 2.2292) logged for checking. Move the problem to Combinatorics and keep spec_audit at community_audit_needed until the verifier is registered in tools/unsolved.py."
+  },
+  "references": [
+    "https://doi.org/10.4007/annals.2017.185.1.8",
+    "https://arxiv.org/abs/1605.09223",
+    "https://doi.org/10.1007/s10623-007-9132-z",
+    "https://doi.org/10.1006/jcta.2002.3261",
+    "https://doi.org/10.1007/BF02984846",
+    "https://doi.org/10.1038/s41586-023-06924-6",
+    "https://github.com/google-deepmind/funsearch/blob/main/cap_set/cap_set.ipynb",
+    "https://discreteanalysisjournal.com/article/91076-new-lower-bounds-for-cap-sets",
+    "https://arxiv.org/abs/2209.10045",
+    "https://arxiv.org/abs/2206.09804",
+    "https://arxiv.org/abs/2508.07932",
+    "https://arxiv.org/abs/2611.30110"
+  ]
+}
