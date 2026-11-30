@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0002",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "summary": "Four verifier bugs in quantum-moonlab: 2^n tolerance scaling, lowercase 'i' phase parsed as Identity, trivial 'II' stabilizer, and dropped target_circuit.",
+  "date": "2026-11-30",
+  "payload": {
+    "verifier": "quantum-moonlab",
+    "num_qubits": 10,
+    "circuit": [
+      {
+        "gate": "h",
+        "qubits": [
+          0
+        ]
+      }
+    ],
+    "tolerance": 0.001,
+    "claims": {
+      "probabilities": {
+        "0000000000": 0.5
+      }
+    }
+  },
+  "spec_issue": {
+    "loophole": "verifiers/quantum-moonlab/verify.py has four reproducible validation bugs: (1) Unlisted outcome probability mass is checked with 'rest <= tol * max(1, len(probs))', which for n >= 10 and tol=1e-3 exceeds 1.024 and tautologically passes any missing probability mass. (2) apply_pauli() calls p.upper(), turning lowercase imaginary phase 'i' (e.g. 'iZ') into Identity 'I'. (3) Trivial all-identity 'II' passes as a stabilizer generator, and empty lists 'stabilizers: []' or 'expectations: []' vacuously pass via all([]). (4) Fidelity checks use if/elif for target_state vs target_circuit, silently dropping target_circuit if both are supplied.",
+    "proposed_fix": "In verifiers/quantum-moonlab/verify.py: (1) Use absolute tolerance 'rest <= max(tol, 1e-7)' without 2^n scaling. (2) Reject lowercase 'i' in Pauli operator strings or parse phase prefixes explicitly. (3) Require non-empty stabilizer/expectation lists and at least one non-I Pauli in stabilizers. (4) Reject payloads specifying both target_state and target_circuit."
+  }
+}
