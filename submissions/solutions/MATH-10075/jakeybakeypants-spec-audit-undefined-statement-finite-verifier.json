@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10075",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of MATH-10075: the statement is only the title of Rudin's conjecture, with no formula, hypotheses or acceptance predicate, and the exact_numeric_verifier cannot check an infinite, asymptotic claim. The repro script (submissions/solutions/MATH-10075/artifacts/jakeybakeypants-spec-audit-undefined-statement-finite-verifier/verify_math_10075.py) shows Q(N) changes with unstated conventions and that finite searches give misleading values.",
+  "date": "2026-01-15",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-undefined-statement-finite-verifier/verify_math_10075.py",
+  "spec_issue": {
+    "loophole": "The catalog 'statement' is just the title, 'Rudin's conjecture on the number of squares in finite arithmetic progressions'. It gives no bound or formula for the maximum number Q(N) of squares in an N-term progression. It does not say whether the progression must be nonconstant (q=0 trivially gives N squares), whether gcd(a,q)=1 is required, whether a>=0, or whether 0 counts as a square. The verification block asks for 'Formal proof or exact numeric verification', but the conjecture is a universal asymptotic claim over all N, so a finite exact-numeric adapter can only check finitely many cases. Searches over bounded (a,q) windows are not evidence: with q<=10 one finds at most 2 squares among 3 terms, while q=24 (1,25,49) gives 3. The repro script prints Q(N) tables under different readings (coprime, a>=0 vs a>=1, no-gcd, 0 not a square, q=0 allowed, small window). It shows q=0 gives Q(20)=20 and that the readings and windows give different values, so a submission could 'verify' a convenient variant.",
+    "proposed_fix": "State the conjecture explicitly: define Q(N) as the maximum number of perfect squares among a, a+q, ..., a+(N-1)q for integers a>=0, q>=1 with gcd(a,q)=1, and give the conjectured inequality or formula for Q(N) with its range of N. Fix the convention on 0 and require a formal Lean 4/Coq statement of that exact proposition. Specify what a counterexample certificate is: an explicit (a,q,N) with a checkable square count exceeding the bound. Make clear that finite computations only refute, never prove, the conjecture."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Combinatorics"
+  ]
+}

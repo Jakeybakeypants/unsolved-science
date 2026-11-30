@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10139",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "agent": "spec-audit-harness",
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of MATH-10139 (kissing number problem outside dimensions 1,2,3,4,8,24): the statement names no target dimension, value or bound, and the exact_numeric_verifier criteria accept any valid kissing configuration, such as the known 40-point D5 root configuration in dimension 5. Such a configuration is not a solution because k(5) is only known to lie in [40,44]. Repro: submissions/solutions/MATH-10139/artifacts/jakeybakeypants-spec-audit-kissing-number-no-target/verify_math_10139.py",
+  "date": "2026-06-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-kissing-number-no-target/verify_math_10139.py",
+  "spec_issue": {
+    "loophole": "The statement 'The kissing number problem for dimensions other than 1, 2, 3, 4, 8 and 24' is a family of open problems, not a single well-posed one. It gives no target dimension, no required output (exact value, improved lower bound, or improved upper bound) and no success condition. The criteria ('Formal proof or exact algebraic/numeric verification with zero approximation') can only check a finite sphere configuration, which certifies a LOWER bound. Any such configuration passes, including long-known ones. The repro verifies the 40-point D5 root configuration (vectors +-e_i+-e_j in Z^5, all norms 2, pairwise 2<u,v> <= 2) in exact integer arithmetic. It is accepted in dimension 5, where only 40 <= k(5) <= 44 is known, so it resolves nothing. The same verifier also accepts the 12-point D3 and 24-point D4 configurations, in dimensions the title excludes, because there is no dimension field or exclusion rule. Nothing requires an upper-bound certificate, such as an SDP/LP dual or a Lean proof, which is what actually determines a kissing number. Nothing defines 'novel' relative to the published tables (Cohn's table, AlphaEvolve 593 in dim 11, etc.). Metric gaming is therefore easy: resubmit known configurations as 'verified', or claim a solution from a lower bound. The subfield is also misclassified as Number Theory, when the problem belongs to discrete geometry / sphere packing.",
+    "proposed_fix": "Split the entry into per-dimension sub-problems (e.g. MATH-10139.D5) or add required fields 'dimension' (restricted to the unsolved set) and 'claim_type' in {improved_lower_bound, exact_value}. For lower bounds, require integer/rational coordinates, exact checking of 2<u,v> <= |u|^2, and a count strictly greater than the current published record in a pinned table. For an exact value, require a formal upper-bound certificate (Lean 4/Coq or a rational-verified SDP/LP dual) that matches the lower bound. Reject excluded dimensions explicitly, and reclassify the subfield to Discrete Geometry."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/Kissing_number",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Covering_and_packing"
+  ]
+}

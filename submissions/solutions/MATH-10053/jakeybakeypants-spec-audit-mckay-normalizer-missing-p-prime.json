@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10053",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of MATH-10053 (McKay conjecture): the catalog statement drops the 'degree not divisible by p' restriction on the normalizer side and omits 'finite', so it is literally false (S4, p=2: 4 vs 5). A faithful verifier would accept a disproof of a false transcription. Repro: submissions/solutions/MATH-10053/artifacts/jakeybakeypants-spec-audit-mckay-normalizer-missing-p-prime/verify_math_10053.py",
+  "date": "2026-01-15",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-mckay-normalizer-missing-p-prime/verify_math_10053.py",
+  "spec_issue": {
+    "loophole": "The statement reads 'the number of irreducible complex characters of degree not divisible by p is equal to the number of irreducible complex characters of the normalizer of any Sylow p-subgroup'. The p'-degree restriction applies only to G, not to N_G(P). The true McKay conjecture is |Irr_{p'}(G)| = |Irr_{p'}(N_G(P))|. As written, the right side counts all of Irr(N_G(P)), which makes the claim false. Counterexample: G=S4, p=2. The degrees of S4 are 1,1,2,3,3, so Irr_{2'}(S4) has 4 characters. The Sylow 2-subgroup P=D8 is self-normalizing and has 5 irreducible characters, so 4 != 5. The attached script confirms this by brute force over S3..S6 for p=2,3,5, and checks that the correct p'-restricted version holds in every case. The statement also never says G is finite; for infinite groups Sylow subgroups and the character count are undefined or infinite. Because the problem is tier1_formal, with criteria 'formal proof or exact numeric verification', a literal formalization is refutable by a trivial finite computation. A submitter could claim a disproof of a famous conjecture, or the verifier could be built to the wrong target. Separately, an 'exact_numeric_verifier' over finite instances can only check finitely many groups and can never establish the universal claim, and the criteria do not say so.",
+    "proposed_fix": "Restate as: for every finite group G and prime p, with P in Syl_p(G), |{chi in Irr(G): p does not divide chi(1)}| = |{psi in Irr(N_G(P)): p does not divide psi(1)}|. Require submissions to be a Lean 4/Coq proof of that universally quantified statement (with 'finite group' explicit). State that finite-instance numeric checks are only sanity tests and do not count as a solution, and that a counterexample must be a concrete finite (G,p) pair with explicit character tables, validated against the corrected statement. Include the S4, p=2 case as a negative test for the faithful-transcription check."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/McKay_conjecture",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Representation_theory"
+  ]
+}

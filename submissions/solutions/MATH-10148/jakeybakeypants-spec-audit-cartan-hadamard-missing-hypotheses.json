@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10148",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of MATH-10148 (Cartan-Hadamard conjecture): the catalog statement is a vague yes/no question about 'spaces of nonpositive curvature' with no dimension, no completeness or simple-connectivity hypothesis, no sharp constant, and no formal target. Flat cylinders and tori are nonpositively curved yet violate the Euclidean isoperimetric inequality. The conjecture is already proved for n=2,3,4. The exact_numeric_verifier criterion cannot certify a universal inequality over all manifolds. Reproduced in verify_math_10148.py.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "The statement asks whether the classical isoperimetric inequality 'can be extended to spaces of nonpositive curvature, known as Cartan-Hadamard manifolds', but gives no formal claim. (1) Hypotheses are missing: if 'spaces of nonpositive curvature' is read literally, the extension is false. The flat cylinder S^1 x R (K=0) with domain S^1 x [0,h] has P=2c and A=ch, so P^2 = 4c^2 < 4*pi*c*h once h > c/pi. A flat torus minus a small disk has perimeter tending to 0 with area near the whole torus. The true conjecture needs a complete, simply connected manifold with sectional curvature <= 0, bounded domains with rectifiable boundary, and the sharp Euclidean constant P >= n*omega_n^(1/n)*V^((n-1)/n). (2) Constant and dimension are unspecified: 'extended' is satisfied by non-sharp dimensional constants (Hoffman-Spruck/Michael-Simon type inequalities are known), and the cases n=2 (Weil), n=3 (Kleiner), n=4 (Croke) are already theorems, so the genuinely open case is n>=5 (and in n=2,3,4 the question is already settled). Without a dimension parameter a n=2 proof could be claimed as a solution. (3) The verification block (exact_numeric_verifier, 'exact algebraic/numeric verification with zero approximation') is mismatched to a universally quantified geometric inequality: checking finitely many examples, e.g. hyperbolic disks where L^2 = 4*pi*A + A^2 exactly, passes trivially and proves nothing, while no Lean/Coq statement or Mathlib target is provided to fix what a formal proof must prove. The repro script demonstrates exact rational violations on the flat cylinder, torus violations, and the trivially passing hyperbolic checks.",
+    "proposed_fix": "Replace the statement with a precise formal one: for every n>=5, every complete simply connected Riemannian n-manifold (M,g) with sectional curvature <= 0, and every bounded open Omega in M with smooth boundary, |boundary Omega| >= n*omega_n^(1/n)*vol(Omega)^((n-1)/n), where omega_n is the volume of the unit Euclidean n-ball. State explicitly that n=2,3,4 are known and out of scope or only milestones. Remove the exact_numeric_verifier adapter and require a Lean 4 theorem statement (a fixed formal target file) with the hypotheses above. Only accept a full proof or an explicit counterexample manifold with certified computations, and reject finite example checks as solutions."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-cartan-hadamard-missing-hypotheses/verify_math_10148.py",
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Differential_geometry"
+  ]
+}
