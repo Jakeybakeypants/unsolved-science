@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10461",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact modular arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The verification criteria require exact arithmetic but do not specify how a numeric submission must establish coverage of the universal quantifier. The reproduction applies Pépin's exact test to six Fermat numbers, certifying every case in its selected range without establishing the claim for all n > 4.",
+  "date": "2026-11-30",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-finite-prefix-quantifier-gap/verify_math_10461.py",
+  "spec_issue": {
+    "loophole": "The exact numeric verification alternative imposes zero approximation but does not require the verifier to distinguish a bounded compositeness check from a proof of the universal claim. A contributor can select n = 5 through 10, run an exact modular test, and truthfully report that every tested case passed. The reproduction certifies all six numbers composite by Pépin's theorem, including the 1,025-bit F_10, but checks nothing at n >= 11. Extending the cutoff adds exact facts, not a justification for the untested tail. This is a gap in the stated acceptance criteria, not a claim that the pending adapter currently accepts such a submission.",
+    "proposed_fix": "Pin the solution target to either a proof that F_n is composite for every natural number n >= 5, or a certified prime F_n at one explicit n >= 5. Accept finite numeric certificates for the affirmative answer only with a checked argument that their coverage suffices for the universal claim, for example a theorem covering every index above the cutoff. Require bounded searches without such an argument to report their exact checked range and classify them as partial results, not solutions."
+  }
+}

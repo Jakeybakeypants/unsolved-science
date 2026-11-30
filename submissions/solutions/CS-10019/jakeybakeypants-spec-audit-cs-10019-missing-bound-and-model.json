@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "CS-10019",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of CS-10019: the catalog statement 'Can the fast Fourier transform be computed in time?' strips the critical 'o(n log n)' bound during Wikipedia ingestion, omits the model of computation (conflating Morgenstern's settled Omega(n log n) bounded-coefficient circuit bound with open general algebraic/RAM models), and pairs an asymptotic complexity question with an incompatible 'exact_numeric_verifier' over an unspecified field.",
+  "date": "2026-04-16",
+  "spec_issue": {
+    "loophole": "CS-10019 has three compounding specification and verification flaws. First, both 'title' and 'statement' read 'Can the fast Fourier transform be computed in time?', having stripped the LaTeX complexity bound 'o(n log n)' from the Wikipedia source ('Can the fast Fourier transform be computed in o(n log n) time?'). Without any time bound, the question is vacuously trivial: standard O(n^2) DFT and O(n log n) Cooley-Tukey FFT both compute the transform in finite time. Second, even with 'o(n log n)' restored, the specification omits the computation model and base ring/field. In the bounded-coefficient linear arithmetic circuit model over C, Morgenstern (1973) already proved an Omega(n log n) lower bound (>= (1/2) n log2 n additions/scalar multiplications), whereas the problem remains open in general algebraic circuits (unbounded constants), arithmetic circuits over finite fields, and word-RAM/bit-complexity models (where sublinear-per-element or bit-packing tricks apply depending on input representation). Third, 'verification' specifies adapter 'exact_numeric_verifier' with 'exact algebraic/numeric verification with zero approximation'. Finite numeric test vectors cannot verify an asymptotic o(n log n) algorithm or an impossibility proof, and over C the naive float64 DFT/FFT exhibits nonzero floating-point approximation error (~1e-15 to 1e-13) that fails zero-approximation checks unless an exact algebraic field (e.g. Q(zeta_n) or F_p) is specified.",
+    "proposed_fix": "Restore the missing complexity bound ('o(n log n)') in both 'title' and 'statement', and explicitly fix the computation model, input/output representation, and base ring/field (for example, either general linear arithmetic circuits over C without Morgenstern's constant-magnitude restriction, or word-RAM bit complexity over F_p / Z_M with specified word size w = Theta(log n)). Replace 'exact_numeric_verifier' as the sole verification adapter with a formal proof checker (Lean 4 / Coq) for an asymptotic upper-bound construction or lower-bound impossibility theorem."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_computer_science#Other_algorithmic_problems"
+  ]
+}

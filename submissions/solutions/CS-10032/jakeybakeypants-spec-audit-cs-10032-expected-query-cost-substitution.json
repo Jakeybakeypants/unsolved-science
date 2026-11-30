@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "CS-10032",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "The written verification criteria leave the query cost undefined. For connectivity on four vertices, exact enumeration gives optimal deterministic worst-case depth 6 and a zero-error randomized strategy whose maximum expected cost over inputs is 28/5. Substituting the latter cost produces a spurious counterexample to the six-query bound.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "The catalog names the conjecture and permits exact numeric verification without defining the decision-tree model or the cost to verify. Connectivity on four vertices is nonconstant, relabeling-invariant, and monotone. A strategy that selects a uniformly random edge order and stops as soon as connectivity is determined always gives the correct answer. Exact enumeration of 64 labeled graphs and 720 orders yields a maximum over graphs of 28/5 expected queries, below the six-query threshold. Exact minimax over partial edge assignments gives deterministic worst-case depth 6 for the same property. The specification gap allows the exact randomized cost to be presented as evidence against the deterministic bound. The concrete verifier is listed as pending.",
+    "proposed_fix": "State that for every n and every nonconstant Boolean property of simple undirected graphs on n labeled vertices that is invariant under vertex relabeling and monotone under edge addition, the minimum deterministic worst-case decision-tree depth is n(n-1)/2. Define a query as revealing whether one unordered edge is present. A finite refutation must certify the property conditions and exhibit a deterministic adaptive tree or equivalent algorithm that computes the property on every input and uses strictly fewer than n(n-1)/2 queries on every input. Confirmation requires a proof covering all n."
+  }
+}

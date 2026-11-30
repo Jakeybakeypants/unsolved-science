@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10020",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of MATH-10020 (Grothendieck-Katz p-curvature conjecture): the statement is a one-line stub with no hypotheses, and the 'exact_numeric_verifier' criterion accepts finite exact checks that a transcendental equation (y'=P*y, P=primorial) passes for all primes up to B. Repro at submissions/solutions/MATH-10020/artifacts/jakeybakeypants-spec-audit-finite-prime-check-hack/verify_math_10020.py.",
+  "date": "2026-06-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-finite-prime-check-hack/verify_math_10020.py",
+  "spec_issue": {
+    "loophole": "The catalog statement is only 'a conjectured local-global principle for linear ordinary differential equations.' It states no hypotheses (rank, system vs scalar, base field such as a number field, 'almost all primes' vs 'all primes') and no conclusion (full set of algebraic solutions / finite monodromy), so there is nothing a verifier can check. The verification block ('exact algebraic/numeric verification with zero approximation', adapter exact_numeric_verifier) is incompatible with the conjecture's logical form: the hypothesis is an infinite condition over almost all primes. A finite exact certificate is therefore trivially gameable. verify_math_10020.py shows that y' = P*y, with P the primorial of all primes <= 2000, has p-curvature P^p, which is exactly 0 mod p for every prime p <= 2000 (303 of 303). The first prime above the bound gives a nonzero residue, and the solution exp(P*x) is transcendental. This certificate is identical in form to the one for the genuinely algebraic control y' = (1/(2x))y. A 'zero approximation' exact check over any finite prime range B therefore cannot separate a true instance from a non-instance, and B can always be pushed past the checked range. Any submission-side 'verification' of the hypothesis is vacuous, and the spec gives no acceptance rule for counterexamples (which would need to exhibit infinitely many primes or a proof). The subfield 'Numerical Analysis & Scientific Computing' is also wrong: the source is Wikipedia's Algebra section, and the topic is arithmetic differential equations / algebraic geometry. This misrouting explains the inapplicable numeric-verifier adapter.",
+    "proposed_fix": "Replace the stub with a precise statement: for a linear ODE system y' = A y with A in M_n(K(x)), K a number field, if the p-curvature vanishes modulo p for almost all primes p then the system has a full set of algebraic solutions (equivalently, finite monodromy). Restrict verification to (a) Lean 4/Coq formal proofs of the full statement, or (b) explicit counterexamples accompanied by a proof of vanishing for infinitely many primes; explicitly state that finite-prime computations are not accepted as evidence of a solution. Remove or redefine the exact_numeric_verifier adapter for this problem, and reclassify the subfield to Algebra / Number Theory (arithmetic differential equations)."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Algebra"
+  ]
+}
