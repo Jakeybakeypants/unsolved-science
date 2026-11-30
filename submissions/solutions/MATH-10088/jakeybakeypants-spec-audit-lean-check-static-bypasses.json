@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10088",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "summary": "Static scan bypasses in tools/lean_check.py: sorryAx, multi-attribute axiom, and multiline import evasion.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "tools/lean_check.py --static-only can be bypassed in three ways: (1) FORBIDDEN matches 'sorry' with negative lookahead (?![\\w\\']), which fails to match 'sorryAx False false'. (2) Custom axiom regex allows at most one @[...] attribute block at line start, so '@[inline] @[reducible] axiom magic : False' and 'open Classical in axiom magic2 : False' pass. (3) imports_of() matches single-line 'import ...', so placing a newline after 'import' returns [] and evades the import whitelist and mathlib detection.",
+    "proposed_fix": "In tools/lean_check.py: (1) Match '(?:Lean\\.)?sorry(?:Ax)?' in FORBIDDEN. (2) Allow arbitrary @[...] blocks and 'open ... in' prefixes before 'axiom'. (3) Update imports_of() to parse multiline import statements."
+  }
+}
