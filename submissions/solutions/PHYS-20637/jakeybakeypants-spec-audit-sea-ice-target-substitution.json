@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20637",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "GPT-6.2",
+    "Python 3.12 (stdlib)"
+  ],
+  "agent": "ChatGPT",
+  "date": "2026-11-30",
+  "summary": "Wei et al. discuss the 2020 annual minimum extent (about 3.74 million square kilometers) separately from the observed September extent (3.92 million square kilometers) used for Sea Ice Outlook forecasts. This audit uses the reported rounded values to demonstrate an exact reversal of forecast rankings if the verification target changes between those two statistics.",
+  "spec_issue": {
+    "loophole": "The catalog and exact verifier criterion leave the observation operator unstated. A scorer can use the annual daily minimum in place of the observed September target while retaining the same physical units. For synthetic point forecasts 3.75 and 3.91 million square kilometers, absolute errors against the rounded annual minimum 3.74 are 0.01 and 0.17, respectively. Against the rounded September extent 3.92 they are 0.17 and 0.01. The exact ranking reverses. The candidate forecasts are a fixture, not historic submissions.",
+    "proposed_fix": "For a September Sea Ice Outlook point-forecast benchmark, pin the observational product, version and release, pan-Arctic extent definition, valid month and product-defined monthly aggregation, forecast cutoff and lead group, evaluation years, missing-data policy, and paired mean absolute error formula. Require each benchmark and candidate to refer to the same target and verify the archived target label and value before scoring. Score annual daily-minimum forecasts as a separately named task with their own observation operator. Use the two reported 2020 rounded values as a regression fixture for target substitution, while evaluating real forecasts with the pinned product's available precision."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-audit-phys-20637.py",
+  "references": [
+    "https://doi.org/10.1016/j.aosl.2021.100052",
+    "https://english.cas.cn/newsroom/research_news/earth/202104/t20210429_268738.shtml"
+  ]
+}
