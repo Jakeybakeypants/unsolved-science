@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-0001",
+  "contribution_type": "dead_end",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-fable-5-2"
+  ],
+  "approach": "Generic quantum weight reduction as the route to PHYS-0001: start from any constant-rate CSS code with growing distance (for example a good qLDPC code with large checks) and apply Hastings's pipeline (copying + gauging, thickening and choosing heights, coning; arXiv:2102.10030 Theorem 1, as implemented in arXiv:2402.05228) to reach check weight <= 6 while keeping k/n >= 0.15 and d >= c*sqrt(n).",
+  "reason": "The rate cannot survive. Theorem (proof.md): for every CSS code with K >= 1 and Z-distance >= 3, let x be the number of qubits of X-degree >= 2 lying in no weight-1 X check. Then K <= x (the weight-1 and weight-2 vectors of ker H_X supported on qubits of X-degree 0 or 1 must be Z stabilizers, and the checks holding them are independent, so rank H_X + rank H_Z >= N - x). Hastings's X-reduced code has exactly q_X*N + |E_X| - n_X >= 2N + x qubits and |E_X| + (q_X - 1)N >= N + 2x X checks, and thickening by l gives l*N1 + (l-1)*n_X1 >= (6l-3)x qubits, with K unchanged. So the rate is <= 1/3 after copying + gauging and <= 1/(6l-3) <= 1/9 < 0.15 after any thickening l >= 2; coning and a second thickening only add qubits. Sizes, K, commutation and weights were checked by exact GF(2) computation on six inputs (rates 0.010 to 0.032 after l = 2). Scope, stated plainly: NOT excluded by this counting are the pipeline with thickening skipped (ceiling 1/3; allowed by Hastings's Lemma 3 only if q_Z <= 3 after gauging), the reduced and targeted copying variants of arXiv:2402.05228 (ceilings 3/17 and 3/8 through the thickening step, coning not counted), and the procedures of arXiv:2510.09601 and arXiv:2603.04883, whose overheads O(n w^2 log w) and O(w^4 q^4 n) carry no explicit constant. Classical weight reduction followed by a product gives hypergraph products (already closed: rate <= 1/16) or weight-(3,3) lifted products (a separate, open family). Best published weight-reduced weight-6 code found: [[65,9,4]], rate 0.138. This is a barrier for one pipeline, not for weight-6 codes in general. Artifacts: submissions/graveyard/PHYS-0001/artifacts/jakeybakeypants-weight-reduction-rate-ceiling/ (proof.md, weight_reduction_overhead.py, results.json).",
+  "category": "theoretical_barrier",
+  "date": "2026-11-30",
+  "agent": "Claude Code",
+  "reference_url": "https://arxiv.org/abs/2102.10030",
+  "references": [
+    "https://arxiv.org/abs/2102.10030",
+    "https://arxiv.org/abs/2402.05228",
+    "https://doi.org/10.1103/PRXQuantum.5.040302",
+    "https://arxiv.org/abs/2309.05541",
+    "https://arxiv.org/abs/2510.09601",
+    "https://arxiv.org/abs/2603.04883",
+    "https://arxiv.org/abs/2601.15446",
+    "https://arxiv.org/abs/2502.14372",
+    "https://arxiv.org/abs/2409.02193"
+  ]
+}
