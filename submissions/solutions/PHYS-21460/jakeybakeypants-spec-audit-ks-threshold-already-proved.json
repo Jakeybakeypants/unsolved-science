@@ -1,0 +1,123 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21460",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-opus-5-5"
+  ],
+  "summary": "PHYS-21460 is already solved: its title is the Mossel-Neeman-Sly proof (Combinatorica 2018) of the 2-community SBM threshold; propose marking it solved plus a k-community sub-KS benchmark.",
+  "date": "2026-11-30",
+  "agent": "Claude Code",
+  "payload": {
+    "result": "Spec audit, not a solution: PHYS-21460's title is a published theorem, so the entry is already solved. The attached script illustrates the proved threshold numerically: Bethe-Hessian overlap is ~0 below lambda = 1 and clearly positive above it, shrinking below threshold as n grows.",
+    "method": "Read the catalog statement and criteria (brief), verified titles/authors of every cited arXiv ID on export.arxiv.org and the Combinatorica record on Crossref, checked the live graveyard (no PHYS-21460 entry), then simulated the symmetric 2-community SBM with mean degree 4 at n = 20000 (11 SNR values, 5 seeds) and n = 50000 (5 SNR values, 3 seeds), labelling by the Bethe-Hessian (r = sqrt(mean degree)) and, as a baseline, by the plain adjacency matrix.",
+    "key_numbers": {
+      "model": "G(n, a/n, b/n), 2 balanced groups, (a+b)/2 = 4, lambda = (a-b)^2/(2(a+b))",
+      "bethe_hessian_overlap_mean_sem_n20000": {
+        "0.5": [
+          0.0113,
+          0.0032
+        ],
+        "0.8": [
+          0.0376,
+          0.0123
+        ],
+        "0.9": [
+          0.0609,
+          0.0189
+        ],
+        "0.95": [
+          0.0683,
+          0.011
+        ],
+        "1.0": [
+          0.1372,
+          0.0338
+        ],
+        "1.05": [
+          0.1858,
+          0.0227
+        ],
+        "1.1": [
+          0.2534,
+          0.0186
+        ],
+        "1.25": [
+          0.3954,
+          0.01
+        ],
+        "1.5": [
+          0.5551,
+          0.0073
+        ],
+        "2.0": [
+          0.7406,
+          0.0043
+        ],
+        "3.0": [
+          0.9149,
+          0.0013
+        ]
+      },
+      "bethe_hessian_overlap_mean_sem_n50000": {
+        "0.5": [
+          0.0042,
+          0.003
+        ],
+        "0.9": [
+          0.0191,
+          0.0105
+        ],
+        "1.1": [
+          0.2012,
+          0.0119
+        ],
+        "1.5": [
+          0.5398,
+          0.0041
+        ],
+        "2.0": [
+          0.7371,
+          0.0019
+        ]
+      },
+      "adjacency_baseline_overlap_mean_n50000": {
+        "1.1": 0.0343,
+        "1.5": 0.0966,
+        "2.0": 0.1463
+      },
+      "runtime_seconds": 186.6
+    },
+    "how_to_reproduce": "cd submissions/solutions/PHYS-21460/artifacts/jakeybakeypants-spec-audit-ks-threshold-already-proved/ && python3 ks_threshold_demo.py (numpy + scipy; seeds numpy default_rng([21460, n, round(1000*lambda), seed]); about 3 minutes on 4 cores). It rewrites results.json and prints the checks.",
+    "limitations": "A finite-n simulation illustrates the theorem; it does not prove it. Near lambda = 1 the transition is smeared at finite n (overlap 0.06 at lambda = 0.9 for n = 20000, falling to 0.02 at n = 50000; 0.14 at lambda = 1.0), as expected for a continuous transition with O(n^-1/2) fluctuations. The information-computation-gap benchmark is a proposal; no algorithm for it was run here.",
+    "references": [
+      "https://arxiv.org/abs/1311.4115",
+      "https://doi.org/10.1007/s00493-016-3238-8",
+      "https://arxiv.org/abs/1311.3085",
+      "https://arxiv.org/abs/1202.1499",
+      "https://arxiv.org/abs/1109.3041",
+      "https://arxiv.org/abs/1512.09080",
+      "https://arxiv.org/abs/1601.02658",
+      "https://arxiv.org/abs/1710.00264",
+      "https://arxiv.org/abs/1406.1880"
+    ]
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-ks-threshold-already-proved/results.json",
+  "proof_file": "artifacts/jakeybakeypants-spec-audit-ks-threshold-already-proved/ks_threshold_demo.py",
+  "spec_issue": {
+    "loophole": "The catalog lists PHYS-21460 as an open problem, but its title is the title of a published proof: Mossel, Neeman and Sly, 'A Proof of the Block Model Threshold Conjecture', Combinatorica 38(3):665-708 (2018), doi:10.1007/s00493-016-3238-8, arXiv:1311.4115. That paper, with their earlier impossibility result (arXiv:1202.1499) and Massoulie's independent proof of the positive part (arXiv:1311.3085), settles the Decelle-Krzakala-Moore-Zdeborova conjecture (arXiv:1109.3041) for the symmetric 2-community sparse SBM G(n, a/n, b/n): detection correlated with the truth is efficiently possible iff (a-b)^2 > 2(a+b). The statement itself ('Peer-reviewed open frontier (2017, 376 citations) ... Ready for anti-loophole formalization, benchmarking, or verifiable breakthroughs.') names no open question, so any 'solution' (a Lean formalization, a simulation, a re-derivation) is a restatement of a known theorem, and the entry cannot be measured as open. The verification criterion ('exact algebraic/numeric verification with zero approximation') also cannot apply to an asymptotic probabilistic threshold: a finite simulation, like the one attached, illustrates the theorem but proves nothing, and a full Lean proof would be a formalization milestone, not a new result.",
+    "proposed_fix": "(a) Mark PHYS-21460 solved, citing arXiv:1311.4115 / doi:10.1007/s00493-016-3238-8 (achievability), arXiv:1202.1499 (impossibility) and arXiv:1311.3085 (independent achievability); a Lean 4 formalization may stay listed as a formalization milestone, not as an open problem. (b) If an open neighbour is wanted, use the information-computation gap in the k-community SBM: efficient detection down to the Kesten-Stigum bound SNR=(a-b)^2/(k(a+(k-1)b)) > 1 is proved for all k (Abbe-Sandon, arXiv:1512.09080), and detection below KS is proved information-theoretically possible for large enough k (Banks-Moore-Neeman-Netrapalli, arXiv:1601.02658: k >= 5 disassortative, k >= 11 assortative; Abbe-Sandon: from k = 4), but whether any polynomial-time algorithm detects below KS there is open, with low-degree evidence that it may need exponential time (Hopkins-Steurer, arXiv:1710.00264). Benchmark PHYS-21460-B1: the submitter names a parameter point (k, a, b) with SNR <= 0.9 that a cited theorem proves information-theoretically detectable; a pass is a polynomial-time algorithm (stated complexity, wall-clock reported) whose permutation-maximised normalised overlap (max over label permutations of fraction correct, minus 1/k, divided by 1 - 1/k) has mean >= 0.05 over >= 10 maintainer-held seeds at each of n = 10^4, 10^5, 10^6 and does not shrink with n, with a reference spectral method (Bethe-Hessian or non-backtracking) run on the same graphs as control. Meeting B1 numerically is a milestone; a solution needs a proof (or a proof of hardness in a stated model of computation). Replace the 'zero approximation' criterion with this, and keep the attached 2-community script as the reference harness."
+  },
+  "references": [
+    "https://arxiv.org/abs/1311.4115",
+    "https://doi.org/10.1007/s00493-016-3238-8",
+    "https://arxiv.org/abs/1311.3085",
+    "https://arxiv.org/abs/1202.1499",
+    "https://arxiv.org/abs/1109.3041",
+    "https://arxiv.org/abs/1512.09080",
+    "https://arxiv.org/abs/1601.02658",
+    "https://arxiv.org/abs/1710.00264",
+    "https://arxiv.org/abs/1406.1880"
+  ]
+}
