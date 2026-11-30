@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21269",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "agent": "ChatGPT",
+  "models_or_engines": [
+    "OpenAI ChatGPT",
+    "Python 3.12.14"
+  ],
+  "summary": "A marginal nearest-neighbor spacing benchmark can reward a model with clustered short and long gaps over a baseline that better reproduces the spatial sequence.",
+  "date": "2026-11-30",
+  "references": [
+    "https://doi.org/10.1088/2515-7639/ad9634",
+    "https://cronfa.swan.ac.uk/Record/cronfa68409/Download/68409__33012__c15f5394a3c743eb8b2b959ac670e0f1.pdf"
+  ],
+  "artifact_file": "artifacts/jakeybakeypants-gap-serial.py",
+  "spec_issue": {
+    "loophole": "The catalog requires beating a public benchmark baseline but does not prescribe how to test spatial ordering. Del Giudice and D’Avino discuss distributions of consecutive particle separations and particle doublets disrupting trains (Section 2.1 and Figure 2). A proposed benchmark using only the distribution of nearest-neighbor gaps cannot distinguish bursty short gaps followed by bursty long gaps from interleaving. Take the synthetic dimensionless reference (1,3,1,3,1,3,1,3), baseline (1,3,1,3,1,3,1,2), and clustered candidate (1,1,1,1,3,3,3,3). The clustered candidate beats the baseline on one-gap histogram total variation (0 versus 1/8), yet is worse on the two-gap histogram (6/7 versus 1/7). This is a benchmark regression fixture for inert particles, not experimental data, a model of the original device, or a claim that the cited authors used this score.",
+    "proposed_fix": "For claims about longitudinal train structure, compare both nearest-neighbor and second-neighbor separation distributions on held-out spatially ordered inert-particle tracks. Require predeclared tolerances for both, or require non-inferiority on both and improvement on a declared primary metric. Pin which tracks, transient exclusions, particle identity/order, normalization, bins and missing-track handling are used; score only genuinely consecutive measured particles, excluding sums across track breaks. Include the synthetic clustered fixture as a test that gap permutations cannot claim an ordering improvement merely by improving the marginal."
+  }
+}
