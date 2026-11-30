@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ASTR-10080",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "summary": "Spec audit of ASTR-10080 (inflation vs variable speed of light). The catalog item is a comparative 'more appropriate' question but is assigned tier1_formal / exact_numeric_verifier with zero-approximation criteria. No c(t) law, dimensionless observable, or acceptance test is given. The stdlib-only repro script (submissions/solutions/ASTR-10080/artifacts/jakeybakeypants-spec-audit-astr-10080-vsl-unconstrained-horizon-fit/verify_astr_10080.py) shows that the horizon criterion is passed by a whole family c(t) = c0*t^-beta (beta >= 1/2), that any target horizon history is matched exactly by choosing c = a*dchi/dt, and that VSL is a clock redefinition of constant-c dynamics.",
+  "date": "2026-01-15",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-astr-10080-vsl-unconstrained-horizon-fit/verify_astr_10080.py",
+  "spec_issue": {
+    "loophole": "The statement asks whether a variable speed of light is 'more appropriate' than inflation. That is a subjective model-comparison question, yet the entry is assigned tier1_formal with an exact_numeric_verifier requiring 'zero approximation'. The spec fixes no c(t) law, no dimensionless quantity that must vary (c is dimensionful and can be removed by redefining units or clocks, so only quantities like alpha are meaningful), no observables (n_s, r, flatness, horizon, BBN, CMB), no data, and no metric for 'more appropriate'. Any exact numeric check a contributor builds, such as the horizon-problem integral chi = int c/a dt diverging, is gamed trivially. The repro shows (1) in radiation domination every c = c0*t^-beta with beta >= 1/2 passes, so the test accepts an unbounded family; (2) any desired horizon history chi(t) is reproduced to numerical precision by setting c(t) = a(t)*dchi/dt, so the criterion has no discriminating power; and (3) the VSL horizon equals the constant-c horizon in a redefined clock dtau = (c/c0)dt, so the 'alternative' is indistinguishable under unit choice. A submission could therefore claim a 'verified' VSL solution while saying nothing about whether it is more appropriate than inflation.",
+    "proposed_fix": "Either reclassify the entry as non-formalizable (an open question or consensus-dependent item with no machine-verified 'solved' state), or replace it with a concrete problem. For example: specify a covariant VSL action, a dimensionless varying quantity (alpha or c/c_ref in fixed units), and required outputs, namely the Planck-2018 n_s = 0.965 +/- 0.004 and r < 0.036, flatness and horizon constraints, BBN and CMB bounds on d(alpha)/alpha, and a falsifiable rule for comparing with inflation (e.g. Bayes factor or chi^2 on named datasets). Also forbid free-function c(t) fits unless the number of free parameters is penalized."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_astronomy#Cosmology"
+  ]
+}
