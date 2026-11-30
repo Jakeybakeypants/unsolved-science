@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10069",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "summary": "The unspecified summation condition leaves room to substitute the doubly stochastic domain, where the objective reduces to the permanent bound already proved by the van der Waerden theorem. Exact rational witnesses quantify why that proof does not extend to the intended total-sum domain. The reproduction is supplied inline for placement at submissions/solutions/MATH-10069/artifacts/jakeybakeypants-spec-audit-math-10069-doubly-stochastic-domain-substitution/verify_math_10069.py.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "The catalog allows exact verification but leaves the summation constraint and objective implicit. If a submission imposes unit row and column sums, both products of sums are one, and the van der Waerden theorem proves the restricted maximum in every dimension. The doubly stochastic domain has dimension (n-1)^2, whereas the intended total-sum domain has dimension n^2-1. The reproduction constructs strictly positive matrices of total sum n with row sums (3/2, 1/2, 1, ..., 1) and unit column sums. Their permanents are exactly 3/4 of n!/n^n, so they violate the permanent lower bound used on the restricted domain. Their full Dittert objectives still lie below the conjectured maximum by (1-n!/n^n)/4. The pending verifier provides no operational evidence of acceptance. The defect is that the published criteria do not explicitly require the intended domain.",
+    "proposed_fix": "For every integer n >= 1 and every real n-by-n matrix A with nonnegative entries and total entry sum n, define r_i and c_j as its row and column sums. Require proof that prod_i r_i + prod_j c_j - per(A) <= 2 - n!/n^n, with equality if and only if every entry is 1/n. Grant solution credit for a formal proof of this quantified theorem or a checkable exact certificate with a proved reduction covering the full domain and equality condition. Treat results for fixed dimensions or the doubly stochastic domain as separately specified milestones."
+  }
+}
