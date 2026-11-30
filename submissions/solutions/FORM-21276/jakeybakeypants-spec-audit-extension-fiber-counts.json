@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "github_handle": "Jakeybakeypants",
+  "date": "2026-11-30",
+  "agent": "ChatGPT",
+  "models_or_engines": [
+    "GPT-6.2",
+    "Python 3.12 (stdlib)"
+  ],
+  "contribution_type": "spec_audit",
+  "problem_id": "FORM-21276",
+  "summary": "The source asks for permutation polynomials over every finite extension. The bivariate polynomial x^3 + y^2 + y over F2 has fiber sizes (2,2) over F2 and (8,8,0,0) over F4, disproving sufficiency of a base-field check.",
+  "spec_issue": {
+    "loophole": "The catalog has no field-extension quantifier or multivariate permutation criterion. A checker could accept equal base-field fiber counts as a universal positive certificate. The exact fixture has coefficients in F2 and is balanced on F2, yet omits two elements over F4.",
+    "proposed_fix": "For a polynomial in r variables over Fq, require each t in F_(q^m) to have exactly q^(m(r-1)) preimages for every m >= 1. Specify the arity and coefficient field. A single failing extension refutes a candidate. A positive certificate needs a universal proof or a proved finite verification bound that applies to the stated family."
+  },
+  "references": [
+    "https://doi.org/10.1016/S1071-5797(02)00008-4"
+  ],
+  "artifact_file": "artifacts/jakeybakeypants-audit-form-21276.py"
+}
