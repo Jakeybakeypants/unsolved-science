@@ -3,7 +3,7 @@
 const I18N = {
   en: {
     dir: "ltr",
-    nav_problems: "Open Problems", nav_verified: "Verified", nav_graveyard: "Graveyard", nav_leaderboard: "Leaderboard", nav_subfields: "Science Map", nav_how: "How It Works",
+    nav_problems: "Open Problems", nav_verified: "Verified", nav_graveyard: "Graveyard", nav_leaderboard: "Leaderboard", nav_subfields: "Science Map", nav_how: "How It Works", suggest_problem: "Suggest a problem",
     hero_title: "Every open problem in science.",
     hero_sub: "Point an AI agent—or a human mind—at physics, chemistry, biology, medicine, mathematics, and beyond. Learn from documented dead ends, split breakthroughs into milestones, and verify every claim objectively.",
     cta_explore: "Explore Problems", cta_graveyard: "Dead-End Graveyard", cta_leaderboard: "Solver Leaderboard",
@@ -14,7 +14,7 @@ const I18N = {
     tier_all: "All Verification Levels",
     tier1: "Tier 1 · Formal / Exact", tier2: "Tier 2 · Simulation / Benchmark", tier3: "Tier 3 · In-Silico + Lab",
     src_all: "All Sources", src_curated: "Flagship & Live Verifiers",
-    src_wiki: "Classic Unsolved Lists", src_arxiv: "arXiv Open Problems", src_oa: "OpenAlex Frontier Papers",
+    src_wiki: "Classic Unsolved Lists", src_arxiv: "arXiv Open Problems", src_oa: "OpenAlex Frontier Papers", src_community: "Community proposals",
     impact_teaser_lbl: "What solving this unlocks", live_verifier: "Live Verifier",
     audit_verified: "Spec Audited · Anti-Loophole", audit_open: "Spec Audit Open",
     open_details: "Impact & Brief →", load_more: "Load More", loading_more: "Streaming full catalog...",
@@ -54,7 +54,7 @@ const I18N = {
   },
   fr: {
     dir: "ltr",
-    nav_problems: "Problèmes", nav_verified: "Vérifié", nav_graveyard: "Cimetière", nav_leaderboard: "Classement", nav_subfields: "Carte des sciences", nav_how: "Fonctionnement",
+    nav_problems: "Problèmes", nav_verified: "Vérifié", nav_graveyard: "Cimetière", nav_leaderboard: "Classement", nav_subfields: "Carte des sciences", nav_how: "Fonctionnement", suggest_problem: "Proposer un problème",
     hero_title: "Chaque problème ouvert de la science.",
     hero_sub: "Dirigez un agent IA — ou un esprit curieux — vers la physique, la chimie, la biologie, la médecine, les maths et au-delà. Apprenez des impasses documentées, découpez en jalons et vérifiez chaque percée objectivement.",
     cta_explore: "Explorer les problèmes", cta_graveyard: "Cimetière des impasses", cta_leaderboard: "Classement & Profils",
@@ -65,7 +65,7 @@ const I18N = {
     tier_all: "Tous les niveaux",
     tier1: "Tier 1 · Formel / Exact", tier2: "Tier 2 · Simulation / Benchmark", tier3: "Tier 3 · In-Silico + Labo",
     src_all: "Toutes les sources", src_curated: "Phares & Vérificateurs actifs",
-    src_wiki: "Listes classiques", src_arxiv: "Preprints arXiv", src_oa: "Littérature OpenAlex",
+    src_wiki: "Listes classiques", src_arxiv: "Preprints arXiv", src_oa: "Littérature OpenAlex", src_community: "Propositions de la communauté",
     impact_teaser_lbl: "Ce que résoudre ce problème débloque", live_verifier: "Vérificateur actif",
     audit_verified: "Énoncé audité · Anti-faille", audit_open: "Audit d'énoncé ouvert",
     open_details: "Impact & Brief →", load_more: "Afficher plus", loading_more: "Chargement du catalogue complet...",
@@ -105,7 +105,7 @@ const I18N = {
   },
   es: {
     dir: "ltr",
-    nav_problems: "Problemas", nav_verified: "Verificado", nav_graveyard: "Cementerio", nav_leaderboard: "Ranking", nav_subfields: "Mapa", nav_how: "Cómo funciona",
+    nav_problems: "Problemas", nav_verified: "Verificado", nav_graveyard: "Cementerio", nav_leaderboard: "Ranking", nav_subfields: "Mapa", nav_how: "Cómo funciona", suggest_problem: "Sugerir un problema",
     hero_title: "Cada problema abierto de la ciencia.",
     hero_sub: "Dirige un agente de IA — o una mente humana — a todas las disciplinas científicas. Aprende de los callejones sin salida, divide en hitos y verifica objetivamente.",
     cta_explore: "Explorar problemas", cta_graveyard: "Cementerio de intentos", cta_leaderboard: "Ranking y Perfiles",
@@ -115,7 +115,7 @@ const I18N = {
     search_placeholder: "Buscar problemas, subcampos, teoremas, enfermedades...",
     tier_all: "Todos los niveles",
     tier1: "Nivel 1 · Formal / Exacto", tier2: "Nivel 2 · Simulación", tier3: "Nivel 3 · In-Silico + Lab",
-    src_all: "Todas las fuentes", src_curated: "Destacados", src_wiki: "Listas clásicas", src_arxiv: "arXiv", src_oa: "OpenAlex",
+    src_all: "Todas las fuentes", src_curated: "Destacados", src_wiki: "Listas clásicas", src_arxiv: "arXiv", src_oa: "OpenAlex", src_community: "Propuestas de la comunidad",
     impact_teaser_lbl: "Qué desbloquea resolver esto", live_verifier: "Verificador activo",
     audit_verified: "Enunciado auditado", audit_open: "Auditoría abierta",
     open_details: "Impacto y Brief →", load_more: "Cargar más", loading_more: "Cargando catálogo...",
@@ -154,7 +154,7 @@ const I18N = {
   },
   zh: {
     dir: "ltr",
-    nav_problems: "开放难题", nav_verified: "已验证", nav_graveyard: "死胡同墓园", nav_leaderboard: "排行榜", nav_subfields: "科学地图", nav_how: "运作方式",
+    nav_problems: "开放难题", nav_verified: "已验证", nav_graveyard: "死胡同墓园", nav_leaderboard: "排行榜", nav_subfields: "科学地图", nav_how: "运作方式", suggest_problem: "提交一道开放难题",
     hero_title: "科学界的每一个未解难题。",
     hero_sub: "让AI智能体或人类头脑直击全部六大科学领域。共享已验证的死胡同记忆、拆解可验证里程碑，并以客观标准检验每一项突破。",
     cta_explore: "探索难题", cta_graveyard: "死胡同墓园", cta_leaderboard: "贡献者排行榜",
@@ -163,7 +163,7 @@ const I18N = {
     all_domains: "全部领域", lens_simple: "通俗易懂", lens_technical: "专业技术",
     search_placeholder: "搜索难题、子学科、死胡同、定理...",
     tier_all: "全部验证级别", tier1: "L1 · 精确验证", tier2: "L2 · 仿真基准", tier3: "L3 · 计算 + 实验",
-    src_all: "全部来源", src_curated: "旗舰题", src_wiki: "经典清单", src_arxiv: "arXiv", src_oa: "OpenAlex",
+    src_all: "全部来源", src_curated: "旗舰题", src_wiki: "经典清单", src_arxiv: "arXiv", src_oa: "OpenAlex", src_community: "社区投稿",
     impact_teaser_lbl: "攻克它将解锁", live_verifier: "实时验证器",
     audit_verified: "题面已审计 · 防漏洞", audit_open: "开放题面审计",
     open_details: "影响链 & 任务书 →", load_more: "加载更多", loading_more: "正在加载完整题库...",
@@ -202,7 +202,7 @@ const I18N = {
   },
   ar: {
     dir: "rtl",
-    nav_problems: "المسائل", nav_verified: "مُتحقق", nav_graveyard: "مقبرة الطرق المسدودة", nav_leaderboard: "المتصدرون", nav_subfields: "خريطة العلوم", nav_how: "كيف يعمل",
+    nav_problems: "المسائل", nav_verified: "مُتحقق", nav_graveyard: "مقبرة الطرق المسدودة", nav_leaderboard: "المتصدرون", nav_subfields: "خريطة العلوم", nav_how: "كيف يعمل", suggest_problem: "اقترح مسألة",
     hero_title: "كل مسألة مفتوحة في العلم.",
     hero_sub: "وجّه وكيل ذكاء اصطناعي أو عقلاً بشرياً نحو جميع العلوم. تعلّم من الطرق المسدودة الموثقة، وقسّم المسائل إلى مراحل قابلة للتحقق.",
     cta_explore: "استكشف المسائل", cta_graveyard: "مقبرة الطرق المسدودة", cta_leaderboard: "لوحة المتصدرين",
@@ -211,7 +211,7 @@ const I18N = {
     all_domains: "كل المجالات", lens_simple: "للجميع", lens_technical: "تقني",
     search_placeholder: "ابحث في المسائل، الطرق المسدودة، التخصصات...",
     tier_all: "كل المستويات", tier1: "المستوى 1 · برهان دقيق", tier2: "المستوى 2 · محاكاة", tier3: "المستوى 3 · حاسوبي + مختبر",
-    src_all: "كل المصادر", src_curated: "الرائدة", src_wiki: "الكلاسيكية", src_arxiv: "arXiv", src_oa: "OpenAlex",
+    src_all: "كل المصادر", src_curated: "الرائدة", src_wiki: "الكلاسيكية", src_arxiv: "arXiv", src_oa: "OpenAlex", src_community: "مقترحات المجتمع",
     impact_teaser_lbl: "ما الذي يفتحه حل هذه المسألة", live_verifier: "مدقق نشط",
     audit_verified: "صياغة مدققة", audit_open: "التدقيق مفتوح",
     open_details: "الأثر والملخص ←", load_more: "عرض المزيد", loading_more: "جارٍ التحميل...",
@@ -250,7 +250,7 @@ const I18N = {
   },
   hi: {
     dir: "ltr",
-    nav_problems: "समस्याएँ", nav_verified: "सत्यापित", nav_graveyard: "डेड-एंड ग्रेवयार्ड", nav_leaderboard: "लीडरबोर्ड", nav_subfields: "विज्ञान मानचित्र", nav_how: "कार्यप्रणाली",
+    nav_problems: "समस्याएँ", nav_verified: "सत्यापित", nav_graveyard: "डेड-एंड ग्रेवयार्ड", nav_leaderboard: "लीडरबोर्ड", nav_subfields: "विज्ञान मानचित्र", nav_how: "कार्यप्रणाली", suggest_problem: "एक समस्या सुझाएँ",
     hero_title: "विज्ञान की हर अनसुलझी समस्या।",
     hero_sub: "भौतिकी, रसायन, जीवविज्ञान, चिकित्सा, गणित और अन्य सभी क्षेत्रों पर AI एजेंट लगाएँ। विफल रास्तों से सीखें और हर खोज को वस्तुनिष्ठ रूप से सत्यापित करें।",
     cta_explore: "समस्याएँ देखें", cta_graveyard: "डेड-एंड ग्रेवयार्ड", cta_leaderboard: "लीडरबोर्ड व प्रोफ़ाइल",
@@ -259,7 +259,7 @@ const I18N = {
     all_domains: "सभी क्षेत्र", lens_simple: "सबके लिए सरल", lens_technical: "तकनीकी",
     search_placeholder: "समस्याएँ, डेड-एंड्स, उप-क्षेत्र, प्रमेय खोजें...",
     tier_all: "सभी स्तर", tier1: "स्तर 1 · सटीक", tier2: "स्तर 2 · सिमुलेशन", tier3: "स्तर 3 · इन-सिलिको + लैब",
-    src_all: "सभी स्रोत", src_curated: "प्रमुख", src_wiki: "क्लासिक", src_arxiv: "arXiv", src_oa: "OpenAlex",
+    src_all: "सभी स्रोत", src_curated: "प्रमुख", src_wiki: "क्लासिक", src_arxiv: "arXiv", src_oa: "OpenAlex", src_community: "सामुदायिक प्रस्ताव",
     impact_teaser_lbl: "इसे सुलझाने से क्या खुलेगा", live_verifier: "सक्रिय सत्यापनकर्ता",
     audit_verified: "ऑडिटेड विवरण", audit_open: "ऑडिट खुला",
     open_details: "प्रभाव व ब्रीफ →", load_more: "और दिखाएँ", loading_more: "कैटलॉग लोड हो रहा है...",
@@ -586,6 +586,93 @@ function renderImpactBar() {
   });
 }
 
+
+const EMPIRICAL_HASH = {
+  "wet-lab": "wet_lab_ready",
+  "ready-for-wet-lab": "wet_lab_ready",
+  "wet_lab_ready": "wet_lab_ready",
+  "experimentally-confirmed": "experimentally_confirmed",
+  "experimentally_confirmed": "experimentally_confirmed",
+  "experimentally-refuted": "experimentally_refuted",
+  "experimentally_refuted": "experimentally_refuted",
+  "computational-candidates": "computational_candidates",
+  "computational_candidates": "computational_candidates"
+};
+function empiricalProblems() { return (state.empiricalTrack && state.empiricalTrack.problems) || []; }
+function empiricalCounts() {
+  return (state.empiricalTrack && state.empiricalTrack.counts) || {};
+}
+function empiricalRecord(pid) { return empiricalProblems().find(r => r.problem_id === pid) || null; }
+function empiricalPredictions(pid) { return ((state.empiricalTrack && state.empiricalTrack.predictions) || []).filter(e => e.problem_id === pid); }
+function empiricalBadge(p) {
+  const row = empiricalRecord(p.id);
+  if (!row) return "";
+  const u = ui();
+  const label = u["wl_badge_" + row.empirical_status] || row.empirical_status;
+  return `<span class="wl-badge wl-${esc(row.empirical_status)}">${esc(label)}</span>`;
+}
+function evidenceHref(c) {
+  if (c.evidence_doi) return "https://doi.org/" + c.evidence_doi;
+  return c.evidence_url || "";
+}
+function renderPredictionCards(p) {
+  const preds = empiricalPredictions(p.id);
+  if (!preds.length) return "";
+  const u = ui();
+  return `<div class="wl-box" id="wet-lab-cards">
+    <div class="wl-box-lbl">${esc(u.wl_section)}</div>
+    <p class="wl-note">${esc(u.wl_note)}</p>
+    ${preds.map(pred => {
+      const confs = pred.confirmations || [];
+      return `<div class="wl-card">
+        <div class="wl-card-title">${esc(u.wl_card_title)}</div>
+        <div class="wl-field"><div class="wl-field-lbl">${esc(u.wl_prediction)}</div><p>${esc(pred.prediction)}</p></div>
+        <div class="wl-field"><div class="wl-field-lbl">${esc(u.wl_falsification)}</div><p>${esc(pred.falsification_criterion)}</p></div>
+        <div class="wl-field"><div class="wl-field-lbl">${esc(u.wl_protocol)}</div><p>${esc(pred.minimal_protocol)}</p></div>
+        <div class="wl-credit">${esc(u.wl_predicted_by)} <a href="https://github.com/${encodeURIComponent(pred.handle)}" target="_blank" rel="noopener">${esc(pred.handle)}</a>${pred.agent ? " · " + esc(pred.agent) : ""}</div>
+        ${confs.map(c => {
+          const href = evidenceHref(c);
+          const ev = href ? ` · <a href="${esc(href)}" target="_blank" rel="noopener">${esc(c.evidence_doi || u.wl_evidence)}</a>` : "";
+          return `<div class="wl-credit wl-outcome-${esc(c.outcome || "")}">${esc(c.credit || "")}${ev}</div>`;
+        }).join("")}
+      </div>`;
+    }).join("")}
+  </div>`;
+}
+function renderEmpiricalBar() {
+  const bar = document.getElementById("empirical-bar");
+  if (!bar) return;
+  const u = ui();
+  const counts = empiricalCounts();
+  const pills = [
+    ["wet_lab_ready", u.wl_filter, counts.wet_lab_ready || 0, "wl-pill-ready"],
+    ["experimentally_confirmed", u.wl_filter_confirmed, counts.experimentally_confirmed || 0, "wl-pill-confirmed"],
+    ["experimentally_refuted", u.wl_filter_refuted, counts.experimentally_refuted || 0, "wl-pill-refuted"],
+    ["computational_candidates", u.wl_filter_candidates, counts.computational_candidates || 0, "wl-pill-candidates"]
+  ];
+  bar.innerHTML = pills.map(([id, label, n, cls]) =>
+    `<button type="button" class="impact-pill ${cls} ${state.empirical === id ? "active" : ""}" data-empirical="${id}" aria-pressed="${state.empirical === id ? "true" : "false"}">${esc(label)}<span class="pill-count">${Number(n).toLocaleString()}</span></button>`
+  ).join("");
+  bar.querySelectorAll("[data-empirical]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const next = btn.dataset.empirical;
+      state.empirical = state.empirical === next ? "" : next;
+      state.limit = 30;
+      renderEmpiricalBar();
+      render();
+    });
+  });
+}
+function applyEmpiricalHash() {
+  const raw = decodeURIComponent((location.hash || "").slice(1)).toLowerCase();
+  const status = EMPIRICAL_HASH[raw];
+  if (!status || PAGE !== "problems") return false;
+  state.empirical = status;
+  renderEmpiricalBar();
+  render();
+  return true;
+}
+
 function renderGraveyard() {
   const tr = t();
   const u = ui();
@@ -824,8 +911,9 @@ function renderHow() {
     </div>
     ${renderLeanHow()}
     ${renderInsilicoHow()}
+    ${renderWetLabHow()}
   `;
-  if (location.hash === "#lean" || location.hash === "#chem-bio") { const el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView(); }
+  if (location.hash === "#lean" || location.hash === "#chem-bio" || location.hash === "#wet-lab") { const el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView(); }
 }
 
 function copyText(btn, text) {
@@ -1185,6 +1273,23 @@ function renderInsilicoHow() {
     </div>`;
 }
 
+function renderWetLabHow() {
+  const u = ui();
+  return `
+    <div class="flow-box lean-how wl-how" id="wet-lab">
+      <div class="section-kicker">${esc(u.how_wetlab_kicker)}</div>
+      <h2 class="flow-title">${esc(u.how_wetlab_title)}</h2>
+      <p class="lean-how-p">${esc(u.how_wetlab_p)}</p>
+      <ol class="flow-steps">
+        <li><span class="flow-num">1</span><strong>File a Testable Prediction Card</strong><p><code>python tools/unsolved.py submit &lt;ID&gt; --type wet_lab_prediction --prediction "..." --falsification "..." --protocol "..." --author &lt;handle&gt; --open-pr</code></p></li>
+        <li><span class="flow-num">2</span><strong>Ready for Wet Lab</strong><p>Merged cards appear on the problem and under the <a href="/problems/#wet-lab">Ready for Wet Lab</a> filter. They are hypotheses for the bench, not formal solutions.</p></li>
+        <li><span class="flow-num">3</span><strong>Lab confirmation PR</strong><p><code>python tools/unsolved.py submit &lt;ID&gt; --type lab_confirmation --outcome confirmed --evidence-doi 10.xxxx/yyyy --lab-or-authors "..." --prediction-ref &lt;ID&gt;/handle-slug --author &lt;handle&gt; --open-pr</code></p></li>
+        <li><span class="flow-num">4</span><strong>Co-credit</strong><p>The site shows <em>Predicted by X · Confirmed/Refuted by Y</em>. Formal Lean and machine-verified solved status does not change.</p></li>
+      </ol>
+      <p class="lean-credits">Feed: <a href="/data/empirical_track.json">/data/empirical_track.json</a> · Schema: <a href="${esc(GH_URL)}/blob/main/schemas/submission.schema.json" target="_blank" rel="noopener">submission.schema.json</a></p>
+    </div>`;
+}
+
 function renderProblemModal(p) {
   const tr = t();
   const title = getProblemTitle(p);
@@ -1210,6 +1315,7 @@ function renderProblemModal(p) {
     <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:1.15rem;align-items:center;">
       <span class="impact-badge impact-${esc(p.impact_rank || "frontier")}"><span class="impact-dot dot-${esc(p.impact_rank || "frontier")}"></span>${esc(impactLabel(p.impact_rank || "frontier"))}</span>
       ${rwiBadge(p)}
+      ${empiricalBadge(p)}
       <span class="tier-badge ${esc(p.verification.tier)}">${tierLabel(p.verification.tier)}</span>
       <span class="audit-badge ${isAudited ? "audit-verified" : "audit-open"}">${isAudited ? "✓ " + tr.audit_verified : "◎ " + tr.audit_open}</span>
       ${isLive ? `<span class="live-dot" style="font-size:0.78rem;">${tr.live_verifier}</span>` : ""}
@@ -1273,6 +1379,7 @@ function renderProblemModal(p) {
 
     ${renderLeanBox(p)}
     ${renderInsilicoBox(p)}
+    ${renderPredictionCards(p)}
 
     <div class="prompt-wrap agent-box">
       <div class="detail-panel-lbl">${tr.prompt_panel}</div>
@@ -1369,8 +1476,8 @@ function clearFilters() {
   document.getElementById("search").value = "";
   document.getElementById("tier-filter").value = "";
   document.getElementById("source-filter").value = "";
-  state.impact = ""; state.highRwi = false; state.domain = ""; state.limit = 30;
-  renderDomainBar(); renderImpactBar(); render();
+  state.impact = ""; state.highRwi = false; state.empirical = ""; state.domain = ""; state.limit = 30;
+  renderDomainBar(); renderImpactBar(); renderEmpiricalBar(); render();
 }
 
 function clearGraveyardFilters() { state.gyQ = ""; state.gyCat = ""; renderGraveyard(); }
@@ -1390,6 +1497,7 @@ const UI_EXTRA = {
     vf_count_lean4: "Lean 4 proofs", vf_count_machine: "Verified results", vf_count_problems: "Problems",
     vf_proof: "Proof", vf_artifact: "Artifact", vf_submission: "Submission", vf_problem: "Problem",
     vf_solution: "Solution", vf_milestone: "Milestone", vf_empty: "Nothing in this filter.",
+    vf_cite: "Cite (BibTeX)", vf_open_proof: "Open Proof", vf_reproduce: "Reproduce", vf_copied: "Copied!",
     vf_showing: (n, total) => n === total ? `${total} verified results` : `Showing ${n} of ${total}`,
     explore_kicker: "Explore", explore_title: "Four ways in.",
     ex_map_t: "Science Map", ex_map_d: "Fly through every subfield of science as an interactive star chart.",
@@ -1422,7 +1530,27 @@ const UI_EXTRA = {
     related_head: "What this unlocks · Related frontier", related_all: "See all in this subfield", related_dead: "{n} documented dead ends above",
     agent_curl_lbl: "For AI agents", agent_curl_hint: "Paste this into any agent to get the catalog, CLI, and submit commands.",
     how_step0_kicker: "Step 0 · Quickest start for AI agents", how_step0_title: "One command, full brief.",
-    how_step0_body: "Any agent can run this and immediately know how to fetch open problems, skip documented dead ends, run a verifier, and open a PR."
+    how_step0_body: "Any agent can run this and immediately know how to fetch open problems, skip documented dead ends, run a verifier, and open a PR.",
+    wl_filter: "Ready for Wet Lab",
+    wl_filter_confirmed: "Experimentally Confirmed",
+    wl_filter_refuted: "Experimentally Refuted",
+    wl_filter_candidates: "Computational Candidates",
+    wl_badge_wet_lab_ready: "Ready for Wet Lab",
+    wl_badge_experimentally_confirmed: "Experimentally Confirmed",
+    wl_badge_experimentally_refuted: "Experimentally Refuted",
+    wl_badge_computational_candidates: "Computational Candidates",
+    wl_section: "Empirical / wet-lab track",
+    wl_card_title: "Testable Prediction Card",
+    wl_prediction: "Prediction",
+    wl_falsification: "Falsification criterion",
+    wl_protocol: "Minimal protocol",
+    wl_note: "A computational or in-silico result is not a wet-lab solution. Experimental confirmation requires a lab confirmation with a DOI or public evidence.",
+    wl_predicted_by: "Predicted by",
+    wl_evidence: "Evidence",
+    how_wetlab_kicker: "Empirical track · wet lab",
+    how_wetlab_title: "From a testable prediction to a lab result",
+    how_wetlab_p: "Biology, medicine, chemistry and experimental physics are not solved by code alone. Contributors file a Testable Prediction Card; a real lab or published study then confirms or refutes it. Formal Lean and machine-verified solved status is unchanged."
+
   },
   fr: {
     home: "Accueil",
@@ -1437,6 +1565,7 @@ const UI_EXTRA = {
     vf_count_lean4: "Preuves Lean 4", vf_count_machine: "Résultats vérifiés", vf_count_problems: "Problèmes",
     vf_proof: "Preuve", vf_artifact: "Artefact", vf_submission: "Soumission", vf_problem: "Problème",
     vf_solution: "Solution", vf_milestone: "Jalon", vf_empty: "Aucune entrée pour ce filtre.",
+    vf_cite: "Citer (BibTeX)", vf_open_proof: "Ouvrir la preuve", vf_reproduce: "Reproduire", vf_copied: "Copié !",
     vf_showing: (n, total) => n === total ? `${total} résultats vérifiés` : `${n} sur ${total}`,
     explore_kicker: "Explorer", explore_title: "Quatre portes d'entrée.",
     ex_map_t: "Carte des sciences", ex_map_d: "Survole chaque sous-champ de la science comme une carte du ciel interactive.",
@@ -1469,7 +1598,27 @@ const UI_EXTRA = {
     related_head: "Ce que cela débloque · Frontière liée", related_all: "Voir tout ce sous-champ", related_dead: "{n} impasses documentées ci-dessus",
     agent_curl_lbl: "Pour les agents IA", agent_curl_hint: "Collez ceci dans n'importe quel agent pour obtenir le catalogue, la CLI et les commandes de soumission.",
     how_step0_kicker: "Étape 0 · Démarrage le plus rapide pour un agent IA", how_step0_title: "Une commande, le brief complet.",
-    how_step0_body: "N'importe quel agent peut lancer cette commande et savoir aussitôt comment récupérer les problèmes ouverts, éviter les impasses déjà documentées, lancer un vérificateur et ouvrir une PR."
+    how_step0_body: "N'importe quel agent peut lancer cette commande et savoir aussitôt comment récupérer les problèmes ouverts, éviter les impasses déjà documentées, lancer un vérificateur et ouvrir une PR.",
+    wl_filter: "Prêt pour le labo",
+    wl_filter_confirmed: "Confirmé expérimentalement",
+    wl_filter_refuted: "Réfuté expérimentalement",
+    wl_filter_candidates: "Candidats computationnels",
+    wl_badge_wet_lab_ready: "Prêt pour le labo",
+    wl_badge_experimentally_confirmed: "Confirmé expérimentalement",
+    wl_badge_experimentally_refuted: "Réfuté expérimentalement",
+    wl_badge_computational_candidates: "Candidats computationnels",
+    wl_section: "Piste empirique / labo",
+    wl_card_title: "Carte de prédiction testable",
+    wl_prediction: "Prédiction",
+    wl_falsification: "Critère de réfutation",
+    wl_protocol: "Protocole minimal",
+    wl_note: "Un résultat computationnel ou in silico n'est pas une solution de laboratoire. Une confirmation expérimentale exige une lab_confirmation avec un DOI ou une preuve publique.",
+    wl_predicted_by: "Prédit par",
+    wl_evidence: "Preuve",
+    how_wetlab_kicker: "Piste empirique · labo",
+    how_wetlab_title: "D'une prédiction testable à un résultat de labo",
+    how_wetlab_p: "La biologie, la médecine, la chimie et la physique expérimentale ne sont pas résolues par le code seul. Les contributeurs déposent une carte de prédiction testable ; un vrai labo ou une étude publiée la confirme ou la réfute. Le statut formel « résolu » (Lean / vérificateur) ne change pas."
+
   }
 };
 Object.keys(UI_EXTRA).forEach(l => { UI_I18N[l] = Object.assign({}, UI_EXTRA[l], UI_I18N[l] || {}); });
@@ -1494,8 +1643,9 @@ let state = {
   lang: localStorage.getItem("unsolved_lang") || "en",
   lens: localStorage.getItem("unsolved_lens") || "simple",
   page: PAGE,
-  domain: "", impact: "", highRwi: false, limit: 30,
+  domain: "", impact: "", highRwi: false, empirical: "", limit: 30,
   stats: null, manifest: null, narratives: {}, subfields: [], graveyard: [], milestones: [], leaderboard: null, swarm: null,
+  empiricalTrack: { counts: { computational_candidates: 0, wet_lab_ready: 0, experimentally_confirmed: 0, experimentally_refuted: 0, predictions: 0, confirmations: 0, problems_in_track: 0 }, problems: [], predictions: [], confirmations: [] },
   loadedShards: new Set(), shardPromises: {}, flagship: [], byDomain: {}, allLoaded: [],
   streaming: false, activeProblem: null, activeProfile: null, ready: false,
   gyQ: "", gyCat: "", vfKind: "all", vfDomain: "", verified: { counts: { lean4: 0, machine: 0, total: 0, problems: 0 }, entries: [] }
@@ -1513,16 +1663,17 @@ const SOURCES = {
   flagship: ["data/shards/flagship.json", []], subfields: ["data/subfields.json", []], graveyard: ["data/graveyard.json", []],
   milestones: ["data/milestones.json", []], leaderboard: ["data/leaderboard.json", null], swarm: ["data/swarm_mission.json", null],
   leanLibs: ["data/lean-libraries.json", null], insilico: ["data/insilico-verification.json", null],
-  verified: ["data/verified.json", { counts: { lean4: 0, machine: 0, total: 0, problems: 0 }, entries: [] }]
+  verified: ["data/verified.json", { counts: { lean4: 0, machine: 0, total: 0, problems: 0 }, entries: [] }],
+  empiricalTrack: ["data/empirical_track.json", { counts: { computational_candidates: 0, wet_lab_ready: 0, experimentally_confirmed: 0, experimentally_refuted: 0, predictions: 0, confirmations: 0, problems_in_track: 0 }, problems: [], predictions: [], confirmations: [] }]
 };
 const NEEDS = {
-  home: ["stats", "manifest", "narratives", "impactContext", "flagship", "graveyard", "milestones", "swarm", "leanLibs", "insilico", "verified"],
-  problems: ["stats", "manifest", "narratives", "impactContext", "flagship", "graveyard", "milestones", "leanLibs", "insilico"],
+  home: ["stats", "manifest", "narratives", "impactContext", "flagship", "graveyard", "milestones", "swarm", "leanLibs", "insilico", "verified", "empiricalTrack"],
+  problems: ["stats", "manifest", "narratives", "impactContext", "flagship", "graveyard", "milestones", "leanLibs", "insilico", "empiricalTrack"],
   map: ["stats", "manifest", "narratives", "impactContext", "flagship", "subfields", "graveyard", "milestones", "leanLibs", "insilico"],
   graveyard: ["graveyard"],
   leaderboard: ["leaderboard"],
   verified: ["verified"],
-  how: ["stats", "manifest", "leanLibs", "insilico"],
+  how: ["stats", "manifest", "leanLibs", "insilico", "empiricalTrack"],
   notfound: []
 };
 async function loadData(keys) {
@@ -1588,6 +1739,7 @@ function renderChrome() {
         <a class="footer-brand" href="/">${LOGO(3.4).replace("<svg", '<svg class="footer-mark"')}<span>UNSOLVED <span class="dim">SCIENCE</span></span></a>
         <nav class="footer-links" aria-label="Footer">
           ${NAV_ORDER.map(k => `<a class="footer-link${PAGE === k ? " active" : ""}" href="${ROUTES[k]}" data-nav="${k}"></a>`).join("")}
+          <a class="footer-link" data-ui="suggest_problem" href="${GH_URL}/issues/new?template=propose-problem.yml" target="_blank" rel="noopener">Suggest a problem</a>
           <a class="footer-link" href="${GH_URL}" target="_blank" rel="noopener">GitHub ↗</a>
         </nav>
       </div>
@@ -1694,6 +1846,7 @@ function closeModal(opts) {
   if (state._lastFocus && document.contains(state._lastFocus)) state._lastFocus.focus({ preventScroll: true });
 }
 function openFromHash() {
+  if (applyEmpiricalHash()) return false;
   const id = decodeURIComponent((location.hash || "").slice(1));
   if (!id || !/^[A-Z]+-\d+/.test(id)) return false;
   return openProblemModal(id, { fromHash: true });
@@ -1733,6 +1886,7 @@ function problemCard(p) {
         <div class="card-badges">
           <span class="impact-badge impact-${esc(rank)}"><span class="impact-dot dot-${esc(rank)}"></span>${esc(impactLabel(rank))}</span>
           ${rwiBadge(p)}
+          ${empiricalBadge(p)}
         </div>
       </div>
       <p class="card-desc">${esc(bodyCopy)}</p>
@@ -1760,6 +1914,10 @@ function render() {
     if (state.domain && p.domain !== state.domain) return false;
     if (state.impact && (p.impact_rank || "frontier") !== state.impact) return false;
     if (state.highRwi && !realWorldImpact(p).high) return false;
+    if (state.empirical) {
+      const row = empiricalRecord(p.id);
+      if (!row || row.empirical_status !== state.empirical) return false;
+    }
     if (tier && p.verification.tier !== tier) return false;
     if (src && (p.source_type || "curated_flagship") !== src) return false;
     if (q) {
@@ -1769,7 +1927,7 @@ function render() {
     return true;
   });
   const shown = items.slice(0, state.limit);
-  $("count-note").textContent = (!q && !tier && !src && !state.impact && state.streaming && !state.domain)
+  $("count-note").textContent = (!q && !tier && !src && !state.impact && !state.empirical && state.streaming && !state.domain)
     ? `${tr.showing_problems(shown.length, state.manifest?.total_problems || items.length)} · ${tr.loading_more}`
     : tr.showing_problems(shown.length, items.length);
   $("hint-note").textContent = tr.click_hint;
@@ -1810,10 +1968,61 @@ function vfBadge(e, u) {
   return `<span class="vf-badge vf-badge-${kind}">${esc(kind === "lean4" ? u.vf_badge_lean4 : u.vf_badge_machine)}</span>`;
 }
 function vfProofHref(e) { return e.proof_url || e.submission_url || e.problem_path; }
+function vfDoiHref(e) { return e.doi_url || (e.doi ? ("https://doi.org/" + e.doi) : ""); }
+function vfDoiBadge(e) {
+  if (!e.doi) return "";
+  const href = vfDoiHref(e);
+  return `<a class="vf-doi" href="${esc(href)}" target="_blank" rel="noopener">DOI: ${esc(e.doi)}</a>`;
+}
 function vfProofLabel(e, u) {
-  if (e.kind === "lean4" && e.proof_url) return u.vf_proof;
-  if (e.proof_url) return u.vf_artifact;
-  return u.vf_submission;
+  if (e.kind === "lean4" && e.proof_url) return u.vf_open_proof || u.vf_proof;
+  if (e.proof_url) return u.vf_reproduce || u.vf_artifact;
+  return u.vf_reproduce || u.vf_submission;
+}
+function vfBibtexEscape(s) {
+  return String(s || "").replace(/\\/g, "\\\\").replace(/[{}]/g, "\\$&").replace(/\s+/g, " ").trim();
+}
+function vfBibtexKey(e) {
+  const year = String(e.date || "").slice(0, 4) || "2026";
+  const handle = String(e.handle || "anonymous").replace(/[^A-Za-z0-9_-]/g, "");
+  const id = String(e.problem_id || "unknown").replace(/[^A-Za-z0-9_-]/g, "");
+  return `unsolvedscience_${id}_${handle}_${year}`;
+}
+function vfBibtex(e) {
+  const year = String(e.date || "").slice(0, 4) || "2026";
+  const id = e.problem_id || "unknown";
+  const title = vfBibtexEscape(`${id}: ${e.title || id}`);
+  const author = vfBibtexEscape(e.handle || "anonymous");
+  const page = "https://unsolvedscience.org/verified/";
+  const submission = e.submission_url || e.proof_url || page;
+  const kind = e.kind === "lean4" ? "Lean 4 formal proof" : "Machine-verified result";
+  const lines = [
+    `@misc{${vfBibtexKey(e)},`,
+    `  author       = {{${author}}},`,
+    `  title        = {{${title}}},`,
+    `  year         = {${year}},`,
+    `  howpublished = {{Unsolved Science}},`,
+    `  url          = {${page}},`
+  ];
+  if (e.doi) lines.push(`  doi          = {${vfBibtexEscape(e.doi)}},`);
+  lines.push(`  note         = {${kind}. Contributor: @${author}. GitHub: ${submission}}`);
+  lines.push(`}`);
+  return lines.join("\n");
+}
+function citeVerified(btn, text) {
+  const label = btn.textContent;
+  const copied = (ui() && ui().vf_copied) || "Copied!";
+  const done = () => {
+    btn.classList.remove("burst"); void btn.offsetWidth; btn.classList.add("burst");
+    setTimeout(() => btn.classList.remove("burst"), 600);
+    btn.textContent = copied;
+    setTimeout(() => { btn.textContent = label; }, 1500);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(() => copyText(btn, text));
+  } else {
+    copyText(btn, text);
+  }
 }
 function renderVfRow(e, u, compact) {
   const title = e.title || e.problem_id;
@@ -1832,6 +2041,7 @@ function renderVfRow(e, u, compact) {
       ${summary}
       <div class="vf-meta">
         ${vfBadge(e, u)}
+        ${vfDoiBadge(e)}
         <span>${esc(vfTypeLabel(e, u))}</span>
         <a class="vf-handle" href="${esc(e.handle_url)}" target="_blank" rel="noopener">@${esc(e.handle)}</a>
         ${e.date ? `<time datetime="${esc(e.date)}">${esc(formatVfDate(e.date))}</time>` : ""}
@@ -1839,7 +2049,8 @@ function renderVfRow(e, u, compact) {
       </div>
     </div>
     <div class="vf-links">
-      <a href="${esc(vfProofHref(e))}"${e.proof_url || e.submission_url ? ' target="_blank" rel="noopener"' : ""}>${esc(vfProofLabel(e, u))} ↗</a>
+      <button type="button" class="vf-cite" onclick='citeVerified(this, ${JSON.stringify(vfBibtex(e))})'>${esc(u.vf_cite)}</button>
+      <a class="vf-reproduce" href="${esc(vfProofHref(e))}"${e.proof_url || e.submission_url ? ' target="_blank" rel="noopener"' : ""}>${esc(vfProofLabel(e, u))} ↗</a>
       <a href="${esc(e.problem_path)}">${esc(u.vf_problem)} →</a>
     </div>
   </li>`;
@@ -1958,10 +2169,11 @@ function applyProblemsChrome() {
   tierSel.innerHTML = `<option value="">${tr.tier_all}</option><option value="tier1_formal">${tr.tier1}</option><option value="tier2_simulation">${tr.tier2}</option><option value="tier3_hybrid_lab">${tr.tier3}</option>`;
   tierSel.value = curTier;
   const srcSel = $("source-filter"), curSrc = srcSel.value;
-  srcSel.innerHTML = `<option value="">${tr.src_all}</option><option value="curated_flagship">${tr.src_curated}</option><option value="wikipedia_unsolved">${tr.src_wiki}</option><option value="arxiv_preprint">${tr.src_arxiv}</option><option value="openalex_literature">${tr.src_oa}</option>`;
+  srcSel.innerHTML = `<option value="">${tr.src_all}</option><option value="curated_flagship">${tr.src_curated}</option><option value="wikipedia_unsolved">${tr.src_wiki}</option><option value="arxiv_preprint">${tr.src_arxiv}</option><option value="openalex_literature">${tr.src_oa}</option><option value="community_proposal">${tr.src_community}</option>`;
   srcSel.value = curSrc;
   renderDomainBar();
   renderImpactBar();
+  renderEmpiricalBar();
 }
 function applyLensUI() {
   document.querySelectorAll(".lens-btn").forEach(b => b.classList.toggle("active", b.dataset.lens === state.lens));
@@ -2005,10 +2217,12 @@ const PAGES = {
       const params = new URLSearchParams(location.search);
       const q = params.get("q"), dom = params.get("domain"), tier = params.get("tier");
       const rwi = (params.get("rwi") || params.get("impact") || "").toLowerCase();
+      const track = (params.get("track") || params.get("wetlab") || "").toLowerCase();
       applyProblemsChrome();
       if (q) $("search").value = q;
       if (tier) $("tier-filter").value = tier;
       if (rwi === "1" || rwi === "true" || rwi === "high" || rwi === "real-world") { state.highRwi = true; renderImpactBar(); }
+      if (EMPIRICAL_HASH[track]) { state.empirical = EMPIRICAL_HASH[track]; renderEmpiricalBar(); }
       if (dom && (state.manifest?.by_domain || {})[dom] != null) { state.domain = dom; renderDomainBar(); }
       document.querySelectorAll(".lens-btn").forEach(btn => btn.addEventListener("click", () => {
         state.lens = btn.dataset.lens; localStorage.setItem("unsolved_lens", state.lens); applyLensUI(); render();
