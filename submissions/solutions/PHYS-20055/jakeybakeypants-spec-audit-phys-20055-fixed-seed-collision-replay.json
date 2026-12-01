@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20055",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-20055 permits a fixed-seed container to beat a baseline without demonstrating predictive accuracy on new inputs. An exact granular-contact example scores 0 versus 0.005 on the fixed suite but 0.08 versus 0.005 on every omitted input from the same grid.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20055-fixed-seed-collision-replay/verify_phys_20055.py",
+  "spec_issue": {
+    "loophole": "The title 'Some open problems in granular matter mechanics' identifies a broad mechanics topic within Physical Sciences / Engineering / Chemical & Process Engineering, but the entry selects no source-paper question, physical regime, or target observable. The tier2_simulation criterion allows a fixed-seed benchmark container that beats a public baseline, with no requirement for unseen evaluation inputs. The docker_benchmark adapter does not by itself distinguish a predictive simulation from a lookup table. The repro instantiates an allowed public fixed-suite design using the exact one-dimensional collision law for equal masses with restitution 0.6. A container that memorizes 16 reference outputs beats the baseline with zero normalized velocity error, yet predicts perfectly elastic collisions on all 1,008 omitted speeds and incurs 16 times the baseline loss there, despite preserving momentum. The collision task and baseline are illustrative, not claims about the source paper or a deployed verifier: the catalog lists the verifier as pending.",
+    "proposed_fix": "Select one open question from the cited paper and state its regime, geometry, boundary and initial conditions, constitutive assumptions, target observables, and parameter ranges. Publish the scoring formula, reference-data provenance, baseline, and minimum improvement threshold. Keep public fixed cases for development, but require the docker_benchmark adapter to score a frozen container on verifier-controlled holdout inputs unavailable before submission. Record the holdout seed for reproducibility and rotate the holdout if it becomes public. Compare candidate and baseline on identical inputs, require accuracy thresholds for the specified observables in each declared regime, and enforce relevant conservation or dissipation checks separately. Until the benchmark is implemented, describe the verification tier as proposed rather than operational."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.pnsc.2008.06.023"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20061",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions.Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "An exact rational counterexample shows that a benchmark based only on extracted H− or D− current can reproduce every drive transient while misidentifying the volume production rate by a factor of two. The catalog's tier1_formal criteria do not distinguish exact agreement on this observable from identification of the source physics.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20061-ion-current-rate-degeneracy/verify_phys_20061.py",
+  "spec_issue": {
+    "loophole": "The title refers broadly to volume H−/D− sources, a plasma and negative-ion-source physics topic with possible engineering applications; neither that title nor the Aerospace Engineering listing selects a species, operating regime, or observable. The tier1_formal entry names an exact_numeric_verifier at a pending path, but its criteria specify neither a theorem to prove nor a physical quantity to verify. Consider a single-species volume-source rate balance with ion inventory n, prescribed drive u, volume production a*u, non-extraction loss b*n, and extracted particle flux J=c*n (current magnitude is elementary charge times J). Starting from an empty inventory, the exact observable equation is J' + (b+c)*J = a*c*u. Positive rate triples (a,b,c)=(2,3,1) and (1,2,2) therefore match every extracted-current trace under drive variation, even with noiseless continuous observations, but disagree by a factor of two on production and give extraction fractions 1/4 and 1/2. They also predict different steady fluxes, 1/2 versus 1/3, in the model-only intervention that fixes c=1 while leaving the other coefficients unchanged. Thus a current-only exact check could reward a fit as a mechanism result; more drive traces or tighter arithmetic do not remove the ambiguity. This is a counterexample to the sufficiency of that observable, not a claim that the pending adapter implements a current-only rule or accepted a submission.",
+    "proposed_fix": "Scope each task to a stated H− or D− source regime and say whether the goal is flux prediction, mechanism identification, or a formal result about a defined model. For the rate-balance example, a current-only task should score only the identifiable combinations a*c and b+c, using a transient that identifies both. To score a, b, and c individually, require an independent extraction-rate calibration or a simultaneous calibrated inventory and flux measurement at nonzero inventory, in addition to an informative transient. If both isotopes are in scope, specify whether extraction is measured separately by species. For a formal tier, publish the precise theorem or exact model certificate and the adapter's input contract. For a physical validation task, specify diagnostics, calibration uncertainty, and acceptance tolerances rather than treating zero arithmetic error as evidence of physical validity."
+  },
+  "references": [
+    "https://doi.org/10.1109/tps.2005.860084"
+  ],
+  "model_provider": "openai"
+}

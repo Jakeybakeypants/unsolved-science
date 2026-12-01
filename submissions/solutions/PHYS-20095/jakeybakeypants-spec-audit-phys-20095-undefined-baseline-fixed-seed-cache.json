@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20095",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-20095 (MLFMA-accelerated locally corrected Nystrom CFIE solver in 3D). The entry is a generic catalog template. It names no concrete instance, baseline, error norm, tolerance or complexity metric, and it is tier2_simulation / docker_benchmark with a pending verifier. A stdlib-only repro on a surrogate second-kind system shows that a memorized-answer solver ties or beats a baseline on a fixed seed, and that a loose-tolerance solver beats the baseline on cost while being over 1e3x worse on accuracy.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "The criteria say only 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline'. (1) No public baseline is defined. The source paper (doi 10.1109/map.2013.6586692) is a conference abstract on MLFMA-accelerated locally corrected Nystrom CFIE solvers, and the statement gives no geometry, frequency, discretization order, or reference solution such as Mie series or a converged solution. (2) 'Beating' is undefined. The title stresses error controllability, but the spec has no error norm (RCS error, current error or residual), no target tolerance, and no cost metric (wall time, iterations, memory or O(N log N) scaling). The repro shows a contender with 1e-2 tolerance beats a 1e-10 baseline on iterations while being over 1e3x less accurate, so the ranking flips with the chosen metric. (3) The benchmark is fixed-seed and runs on contributor_local, with no hidden instances and no requirement that the container actually solve the integral equation. A constant-output solver that returns a memorized solution gets zero cost and zero error on the seed, and weakly dominates the baseline. On 20 held-out seeds its relative error exceeds 0.5. (4) Because verifier_repo is 'pending' and compute is self-reported, runtime and accuracy claims cannot be independently checked. The tier is also a mismatch: the underlying problem is about convergence and error control of a numerical method, which an empirical benchmark container does not verify.",
+    "proposed_fix": "Fix a concrete benchmark suite: specified 3D PEC geometries (sphere with Mie reference, plus a non-analytic object with a high-resolution reference), electrical sizes, and an explicit CFIE formulation and quadrature order. Define the primary metric as relative bistatic RCS and surface-current L2 error against the reference at a stated tolerance, with a second metric of solve time or memory scaling versus N. Define 'beating' as meeting the error bound while having strictly lower cost than the pinned baseline version and hash, across multiple hidden meshes and frequencies drawn by the verifier with a fresh seed. Require that the verifier re-runs the code itself and checks the residual of the integral equation, and ban embedded reference solutions. Alternatively, reclassify the problem so that it does not claim an empirical-benchmark verifier."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20095-undefined-baseline-fixed-seed-cache/verify_phys_20095.py",
+  "references": [
+    "https://doi.org/10.1109/map.2013.6586692"
+  ]
+}

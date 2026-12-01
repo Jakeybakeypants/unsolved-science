@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-10078",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of PHYS-10078 ('Liquid crystals'): identifies a formal-tier/verifier mismatch (tier1_formal and exact_numeric_verifier demanding zero-approximation verification while pointing to a pending verifier), unconstrained model ambiguity where standard formulations yield opposite answers (HLM gauge-coupled RG runaway first-order at n=2 < n_c=365.903 vs. uncoupled O(2) continuous transition), and subfield misclassification under Quantum Physics & Quantum Information.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-10078-formal-tier-model-ambiguity/verify_phys_10078.py",
+  "spec_issue": {
+    "loophole": "PHYS-10078 asks whether the nematic-to-smectic-A phase transition is universal while enforcing tier1_formal and exact_numeric_verifier ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation') with a missing verifier (verifiers/pending/phys-10078). Three defects block valid verification: (1) Unconstrained model specification: the statement omits dimensionality (d=3 vs. d=4-eps), director-fluctuation gauge coupling f, anisotropy (nu_parallel vs. nu_perp), and McMillan ratio regime. As verified numerically, the 1-loop Halperin-Lubensky-Ma RG equations have a critical threshold n_c = 180 + 24*sqrt(60) ~ 365.903, giving no real fixed point at physical n=2 (discriminant = -719, runaway to u<0 weakly first-order transition), whereas setting f=0 yields an exact IR-stable O(2) Wilson-Fisher fixed point u* = 0.6*eps (continuous universal transition). Thus an agent can trivially obtain opposite 'exact' answers by choosing a convenient toy reduction. (2) Zero-approximation tier mismatch: no exact closed-form d=3 solution exists for the interacting de Gennes functional, making 'zero approximation' impossible for genuine d=3 universality without perturbative/numerical approximations. (3) Domain misclassification: a classical soft condensed-matter problem anchored to Wikipedia #Condensed_matter_physics is misfiled under 'Quantum Physics & Quantum Information'.",
+    "proposed_fix": "Reclassify PHYS-10078 from 'Quantum Physics & Quantum Information' to 'Condensed Matter Physics' (or soft condensed matter), downgrade verification.tier from tier1_formal (zero approximation) to an empirical/numerical RG/Monte-Carlo benchmark tier with explicit finite-size scaling tolerances, and specify the exact de Gennes / Halperin-Lubensky-Ma free-energy functional, spatial dimension d=3, director-fluctuation coupling regime, and quantitative universality criteria (e.g., whether nu_parallel == nu_perp and latent heat vanishes across McMillan ratio T_NA/T_NI) in a concrete implemented verifier."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_physics#Condensed_matter_physics",
+    "https://doi.org/10.1103/PhysRevLett.32.292"
+  ]
+}

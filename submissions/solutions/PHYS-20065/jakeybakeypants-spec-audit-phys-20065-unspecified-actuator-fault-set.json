@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20065",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python fractions"
+  ],
+  "model": "codex-cli",
+  "summary": "The PHYS-20065 criteria leave actuator fault coverage unspecified. An exact sliding-mode certificate establishes reaching by time 2 for every constant actuator effectiveness in [3/4, 1]. Adding a single fault with effectiveness 1/4 makes the same objective impossible under the same input bound, since every controller leaves the state at or above 2 at the deadline.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20065-unspecified-actuator-fault-set/verify_phys_20065.py",
+  "spec_issue": {
+    "loophole": "The title identifies fault-tolerant sliding-mode control in the appropriate Engineering / Control Systems & Automation subfield. The statement leaves the plant, fault set, and performance claim unspecified. The tier1_formal criteria prescribe proof or zero-approximation verification, while the exact_numeric_verifier points to a pending path and the supplied entry defines no proposition to verify. A contributor can choose a favorable fault envelope and certify it exactly. For the illustrative plant x_dot = 1 + g*u with x(0) = 1 and |u| <= 2, an ideal relay reaches and holds x = 0 by time 2 for every constant g in [3/4, 1]. If g = 1/4 is included, x_dot >= 1/2 for every admissible controller, so x(2) >= 2. Both fault envelopes are compatible with the supplied wording, yet they give opposite feasibility results. The reproduction demonstrates this specification ambiguity with exact rational arithmetic.",
+    "proposed_fix": "Publish a self-contained benchmark with a catalog-fixed plant, actuator bounds, initial states, sliding solution semantics, and admissible fault magnitudes and time profiles. Define a quantitative reaching and invariance goal with explicit quantifiers over the admissible faults and trajectories. If feasibility is open, state the same fixed instance for both controller certificates and impossibility proofs. Bind the formal checker to that proposition. Use exact numeric verification for a universal claim only when the checked certificate entails the full claim."
+  },
+  "references": [
+    "https://doi.org/10.3390/automation2010001"
+  ],
+  "model_provider": "openai"
+}

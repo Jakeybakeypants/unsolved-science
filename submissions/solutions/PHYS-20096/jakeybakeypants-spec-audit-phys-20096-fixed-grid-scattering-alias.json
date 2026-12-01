@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20096",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "The published Tier 2 criterion permits a deterministic light-scattering benchmark that rewards angular aliasing. A smooth, positive, normalized phase density exactly matches unpolarized Rayleigh scattering on 17 public angles and beats an illustrative isotropic baseline there. On a dense angular grid its RMSE is 0.1800, compared with 0.1118 for the baseline. Its RMSE on the 16 interleaved midpoints is 0.3600.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20096-fixed-grid-scattering-alias/verify_phys_20096.py",
+  "spec_issue": {
+    "loophole": "The title covers a broad range of light-scattering problems, and the Applied Physics & Instrumentation classification supplies no particular scattering regime or observable. The tier2_simulation criterion asks for a reproducible simulation or fixed-seed container that beats a public baseline, with no prescribed angular coverage, observable, error norm, or independent accuracy threshold for docker_benchmark. The repro instantiates a benchmark consistent with that wording using the unpolarized Rayleigh probability density p(mu) = 3(1 + mu^2)/8 in mu = cos(theta). Adding a difference of two cosine harmonics preserves normalization, positivity, and angular symmetry while vanishing on every public node. This gives zero public-grid RMSE but reverses the ranking against the same baseline on a dense angular grid. The counterexample demonstrates an acceptance rule permitted by the catalog text. The repository is listed as pending, so the repro makes no claim about deployed verifier behavior.",
+    "proposed_fix": "Replace the survey-level objective with a specific forward or inverse scattering task. Define the physical regime, tested inputs, observable, normalization, reference solver, angular measure and error norm, and numerical acceptance tolerances. For a forward angular benchmark, have docker_benchmark score predictions against trusted reference values on verifier-controlled angular and physical test cases selected after the submission is frozen. Include off-grid angular cases and enforce an absolute accuracy threshold alongside improvement over the public baseline. Keep a public fixed-seed suite for local reproducibility and publish the held-out seed after scoring if replay is required."
+  },
+  "model_provider": "openai"
+}

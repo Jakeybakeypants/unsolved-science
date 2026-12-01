@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-10084",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-10084 (Topological qubits): an experimental/engineering question is paired with a tier1_formal exact_numeric_verifier demanding zero approximation, with no defined claim or input format. A stdlib exact-rational script shows a fine-tuned Kitaev chain trivially passes, the realistic case fails, and a trivial chain also passes.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "The statement asks empirical/engineering questions ('can they be built?', 'can we demonstrate Majorana zero modes conclusively?'), yet verification is tier1_formal / exact_numeric_verifier with 'zero approximation' and no formal target, input schema, or acceptance predicate (verifier_repo is 'pending'). Any exact-arithmetic check is therefore satisfiable by a toy model. The attached script (pure stdlib, Fractions) shows: (1) a 12-site Kitaev chain at the fine-tuned sweet spot mu=0, t=Delta has exactly two null vectors gamma_A(1) and gamma_B(N), separated by 11 sites, so an exact-zero-mode check 'demonstrates' Majorana zero modes by construction; (2) the same chain at mu=1/10, still deep in the topological phase and physically realistic, has exact nullity 0 (true splitting ~ (mu/2t)^N ~ 1e-13 but never exactly zero), so the 'zero approximation' criterion rejects the physically correct case; (3) a topologically trivial chain (t=Delta=0) with one fine-tuned mu=0 site also has an exact 2-dimensional null space, with both modes on the same site, so a null-vector check cannot distinguish topological from trivial or Andreev-like zero modes. Thus the metric can be gamed by a trivial fine-tuned Hamiltonian, is mis-specified for realistic physics, and does not capture the 'conclusive demonstration' or 'can be built' questions.",
+    "proposed_fix": "Split the problem into concretely formalizable sub-claims with explicit predicates, e.g. a theorem about a specified disordered finite-size model: exponential-in-length bound on the lowest BdG energy, a topological invariant (Z2 Pfaffian or winding number) proven nonzero, and spatial separation of the Majorana modes by at least L. Replace 'zero approximation' with rigorous error bounds (interval arithmetic or Lean-checked inequalities). Require a defined input schema (Hamiltonian, parameter ranges, disorder model) and reject fine-tuned or symmetric-point-only constructions. Move the experimental questions ('can it be built', 'conclusive demonstration') to a wet-lab or prediction-card track with explicit falsification criteria such as the topological gap protocol and non-local braiding or fusion signatures."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-exact-zero-mode-toy-model/verify_phys_10084.py"
+}

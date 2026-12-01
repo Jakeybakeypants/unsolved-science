@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20073",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "summary": "Spec audit of PHYS-20073 (optical tomography in additive manufacturing review). The statement is a generic template with no concrete problem, and the tier2_simulation / docker_benchmark criteria ('fixed-seed benchmark objectively beating the public baseline') define no metric, baseline, seed policy, held-out data or margin. A stdlib-only repro on a synthetic OT defect-detection toy shows a seed-memorizing 'detector' scores F1=1.0 on the fixed seed, versus about 0.35 for a threshold baseline, but about 0.01 on fresh seeds. A detect-nothing classifier also beats the baseline on accuracy.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "PHYS-20073 is verified by tier2_simulation / docker_benchmark with criteria 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline', but the catalog statement is a generic template for a literature review (Optical tomography in additive manufacturing, EPJ Plus 2021) and names no concrete task. Nothing defines the benchmark task, the metric, the 'public baseline', the data generator, held-out seeds or a minimum margin, and verifier_repo is still 'pending'. The accompanying repro (stdlib only) builds a toy layerwise optical-tomography defect-detection benchmark (2000 pixels, 20 defects, contrast 2.5 sigma). (1) Fixed-seed overfitting: a 'detector' that ignores the signal and replays the defect labels for the fixed seed gets F1=1.0 versus about 0.35 for a threshold baseline, so it passes 'objectively beating the baseline'. Averaged over 200 fresh seeds it scores about 0.01 F1, far below the baseline. (2) Metric ambiguity: a classifier that never reports a defect reaches accuracy 0.99 versus about 0.97 for the baseline (F1=0), so it also 'beats' the baseline if accuracy is chosen. (3) Unidentifiable parameters: baseline performance varies from near 0 to near 1 with the unspecified defect contrast and noise, so 'the public baseline' is not a well-defined target. compute_runs_on=contributor_local means the container and seed are fully contributor-controlled, so none of this is detectable by the verifier.",
+    "proposed_fix": "Replace the template statement with one concrete problem from the source paper, for example porosity or lack-of-fusion detection from layerwise OT images with a specified physical forward model. Fix the metric (for example F1 or AUPRC on the defect class, with class prevalence stated), the baseline implementation (pinned commit or hash) and a minimum margin with confidence intervals. Have the verifier draw fresh, secret seeds or hold out a private dataset at verification time, and use a hidden test set rather than a contributor-chosen seed. Ban label or seed lookup by running the container with no access to the generator. Run the verifier on maintainer-controlled compute rather than contributor_local, and publish verifier_repo before the problem is opened."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20073-unbounded-fixed-seed-baseline/verify_phys_20073.py",
+  "model_provider": "anthropic"
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20058",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python-stdlib"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-20058 (RIS channel training and estimation): the tier2_simulation/docker_benchmark criterion 'fixed-seed benchmark objectively beating the public baseline' names no channel model, SNR, pilot length, metric or baseline, and a fixed public seed lets a memorizing 'estimator' reach NMSE ~0 while being far worse than least squares on fresh seeds.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20058-ris-fixed-seed-memorization-hack/verify_phys_20058.py",
+  "spec_issue": {
+    "loophole": "The criterion 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline' defines no channel model (Rayleigh vs. correlated/LoS), RIS size, pilot length, SNR, metric (NMSE vs. rate), or which baseline counts. Because the seed is fixed and public, an entry can replay the RNG and return the true channels. The repro (pure stdlib) shows such a memorizer attains NMSE ~0 on the fixed seed versus about 0.1 for the LS baseline at 10 dB, yet on fresh seeds its NMSE is about 2.0, roughly 20x worse than LS. No estimation occurs, yet it would pass 'beating the baseline'. The title also describes an exposition and survey paper with no single concrete target.",
+    "proposed_fix": "Pin the channel model, N, pilot length T, SNR grid, metric (NMSE) and a named baseline (LS / LMMSE) in the spec. Evaluate on hidden, freshly drawn seeds, with multiple seeds and confidence intervals, and require a statistically significant margin. Keep the verifier from exposing the generator or true channels to the submitted code, and state the pilot budget T explicitly."
+  },
+  "references": [
+    "https://doi.org/10.1109/access.2023.3236909"
+  ]
+}

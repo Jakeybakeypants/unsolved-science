@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-10120",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "summary": "Spec audit of PHYS-10120 (3D self-correcting quantum memory): exposes open-vs-solved contradiction on Balasubramanian et al. (May 2026) without primary DOI/arXiv, undefined Hamiltonian/noise/quantum-fidelity criteria admitting 3D classical Ising models, exact_numeric_verifier finite-L loophole, and pending local verifier.",
+  "date": "2026-11-30",
+  "agent": "Antigravity",
+  "references": [
+    "https://doi.org/10.1063/1.1499754"
+  ],
+  "proof_file": "artifacts/jakeybakeypants-spec-audit-phys-10120-3d-quantum-memory/verify_phys_10120_self_correcting_gaming.py",
+  "spec_issue": {
+    "loophole": "1) Statement claims Balasubramanian et al. resolved the problem in May 2026 (citing only Wikipedia, no arXiv/DOI) yet status remains open with undefined target. 2) \"Self-correcting quantum memory\" never specifies 3D local Hamiltonian range/norm, Davies thermal noise model, T < T_c, decoder bounds, or quantum state fidelity (>2/3), admitting 3D classical Ising ferromagnets (exp(beta*L^2) classical memory time, k=0 quantum qubits) and non-local LDPC codes. 3) exact_numeric_verifier permits finite-lattice (L=4..8) exact diagonalization or Monte Carlo to claim an asymptotic L->infinity thermodynamic-limit theorem. 4) Verifier lives in verifiers/pending/ on contributor_local with no negative controls (2D toric code, 3D Ising). 5) Imprecisely conflates Kitaev surface vs 2D/4D toric code.",
+    "proposed_fix": "1) Either mark resolved with primary arXiv/DOI citations or re-scope to an explicit open sub-problem (geometrically local 3D Pauli stabilizer code, constant rate, or proven-threshold decoder). 2) Formalize H_L on [L]^3 with bounded range r and norm J, encoded dimension >= 2, fidelity > 2/3 under Davies thermal noise for T < T_c, t_mem(L) >= exp(L^c), and bounded/no decoder. 3) Drop finite numeric verification; require a Lean 4 / Coq machine-checked theorem (#print axioms checked) or refereed literature verification. 4) Implement CI reference verifier with 2D toric code and 3D classical Ising negative controls. 5) Replace \"surface code\" with \"2D/4D toric code\" and cite Dennis-Kitaev-Landahl-Preskill (2001) noise/decoder assumptions."
+  }
+}

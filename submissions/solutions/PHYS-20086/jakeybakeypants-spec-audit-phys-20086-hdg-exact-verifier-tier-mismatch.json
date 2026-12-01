@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20086",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python-fractions"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-20086 (HDG methods for second-order elliptic problems, overview/new result/open problems): the entry is a generic template with no concrete theorem. Its tier1_formal / exact_numeric_verifier 'zero approximation' criteria do not match an asymptotic PDE-discretisation topic. A stdlib-only exact-rational 1D P1 solve gives exactly zero nodal error yet nonzero midpoint error, so verdicts depend on an unspecified observable.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "PHYS-20086 wraps a Cockburn-style overview paper on hybridizable discontinuous Galerkin (HDG) methods and lists no concrete statement, yet is assigned tier1_formal with adapter exact_numeric_verifier and criteria 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. (1) Tier/verifier mismatch: the source results are asymptotic (h->0) a-priori error estimates, superconvergence and post-processing claims for d>=2 meshes. Those are not certifiable by a finite exact numeric check, and the verifier_repo is only 'verifiers/pending'. (2) Unspecified observable, norm, dimension, polynomial degree, mesh family and stabilisation: the attached repro runs an exact-rational (fractions.Fraction) 1D P1 solve of -u''=12x^2-6x on nonuniform meshes. The nodal error is EXACTLY 0 on every mesh (n=4,8,16,32), although u=x^3-x^4 is not in the discrete space, while the midpoint error is nonzero (about 2nd order). The same discretisation therefore passes or fails an 'exact zero-approximation' check depending on which observable is tested. Nodal exactness is a 1D artefact and says nothing about HDG in d>=2. (3) Vacuous acceptance: the literal criteria accept any exact rational identity (Fraction(1,3)*3==1), so a trivial submission satisfies 'exact algebraic verification' without touching the paper's content. (4) Domain mislabel: the paper is numerical analysis of PDEs (applied mathematics / computational science), but it is filed under Engineering > Computer & Software Engineering.",
+    "proposed_fix": "Replace the template with one precisely stated, checkable claim from the paper, e.g. a specific HDG variant (fixed stabilisation tau, polynomial degree k, simplex dimension d) with a stated norm and rate (e.g. superconvergent post-processed L2 error O(h^{k+2})). Require either a Lean/Coq formalisation of that lemma, or a tier-2 empirical protocol with fixed manufactured solutions, mesh sequences, norms, tolerances on observed rates and hidden/randomised mesh seeds. Drop 'exact zero approximation' for non-polynomial data, ban trivial identities by requiring the submission to bind to the named theorem, and reclassify the subfield to Numerical Analysis / Computational Mathematics."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20086-hdg-exact-verifier-tier-mismatch/verify_phys_20086.py",
+  "references": [
+    "https://doi.org/10.1007/s13160-023-00603-9"
+  ]
+}

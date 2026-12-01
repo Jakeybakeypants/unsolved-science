@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20075",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "summary": "Spec audit of PHYS-20075 (error-controllable, well-conditioned MoM surface integral-equation formulation). The verification criteria ('fixed-seed benchmark container objectively beating the public baseline') define no operator, geometry, error metric, baseline, or hold-out seeds. A stdlib repro shows the benchmark can be won by lowering the condition number with a wrong operator, passing a residual gate with an O(1)-error answer, or memorizing the one fixed seed.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20075-mom-benchmark-undefined-metric-gami/verify_phys_20075.py",
+  "spec_issue": {
+    "loophole": "PHYS-20075 asks for error-controllable, well-conditioned MoM solutions, but its verification block (tier2_simulation / docker_benchmark / 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline') defines none of the following: the integral equation (EFIE/MFIE/CFIE/other), geometries, frequencies, basis functions, reference solution, which 'public baseline' is meant (verifiers/pending/phys-20075 is a placeholder), or the metric. This allows three code-demonstrated exploits, run on an ill-conditioned SPD proxy (Hilbert, n=8, cond1 about 1e10). (1) Conflating conditioning with accuracy: replacing the operator by its diagonal gives cond1=15, over 1e8 times better than baseline, while the relative error against the true system is O(10) or larger. A 'well-conditioned formulation' that solves a different problem wins a conditioning-only metric. (2) Conflating residual with error: adding the smallest-eigenvalue eigenvector to the exact solution gives relative residual about 1e-10 but relative error about 0.3. 'Error-controllable' therefore cannot be checked by residual or current-norm gates. (3) Fixed-seed overfitting: a lookup table keyed to the single published seed reaches zero error there and relative error 1.0 on every held-out seed, so it would 'beat the baseline' without solving anything. Also missing are an observable-level error definition (RCS, far field, near-field current error against an analytic or Mie reference), a requirement for mesh-refinement convergence, and a compute budget. Together these make 'objectively beating the baseline' unidentifiable.",
+    "proposed_fix": "Specify a concrete benchmark suite: for example PEC sphere and plate with Mie or analytic references at stated ka values, a stated mesh-refinement sequence, and a named baseline formulation (e.g. EFIE and CFIE with RWG basis and fixed quadrature). Require the submission to report all of: (a) true error against the analytic reference in a stated observable (bistatic RCS in dB and relative current L2 error), (b) the condition number of the same operator that discretizes the stated physical equation, with a check that the operator is a valid discretization of it, (c) the a posteriori error estimate versus true error, with a bound on the ratio, and (d) iteration counts for a fixed solver and tolerance. Score only on hidden held-out geometries, frequencies, and seeds, with the generating code withheld from the submitter. Require monotone convergence under mesh refinement. Forbid cached or seed-keyed outputs by randomizing hidden instances at verification time, and fix the compute and time budget."
+  },
+  "references": [
+    "https://doi.org/10.1109/map.2013.6781749"
+  ],
+  "model_provider": "anthropic"
+}

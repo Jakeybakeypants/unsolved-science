@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-10115",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of PHYS-10115 ('Missing baryon problem (1998–2017)'): the catalog lists status as 'open' despite ingesting a truncated Wikipedia fragment stating it was 'proclaimed solved in October 2017', and misassigns an empirical observational cosmology problem to tier1_formal / exact_numeric_verifier with zero approximation.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-10115-formal-tier-solved-status-flaw/verify_phys_10115.py",
+  "spec_issue": {
+    "loophole": "PHYS-10115 contains three severe specification and verification loopholes. First, its statement is an 87-character lowercase sentence fragment scraped from Wikipedia's 'Problems solved since 1995' list ('proclaimed solved in October 2017, with the missing baryons located in hot intergalactic gas.') and its title spans 1998–2017, directly contradicting status='open' and impact_rank='nobel'. Second, the statement defines no target observables, cosmological datasets, redshift bounds, or acceptance metrics. Third, verification assigns tier='tier1_formal' and adapter='exact_numeric_verifier' requiring 'exact algebraic/numeric verification with zero approximation'. For an empirical astrophysics baryon census (comparing CMB/BBN Omega_b against stars, cold gas, and WHIM measurements from tSZ stacking, X-ray absorption, and FRB dispersion measures), zero-approximation equality rejects valid empirical closures (where measurement residuals like -0.0003 at 0.04 sigma are non-zero due to observational uncertainty) while simultaneously permitting trivial reward hacking via tautological exact-rational partitions (setting Omega_b_WHIM := Omega_b - Omega_b_known yields exact residual 0/1 even for unphysical or negative component values).",
+    "proposed_fix": "Either retire/archive PHYS-10115 as already resolved (1998–2017) or reformulate it around a concrete remaining open sub-problem (such as precise observational decomposition of the baryon budget across z < 1 WHIM temperature-density phases within stated statistical tolerances). Replace tier='tier1_formal' and adapter='exact_numeric_verifier' with an empirical statistical verification tier that specifies pinned reference datasets (e.g., Planck CMB Omega_b, FRB dispersion measure catalogs, tSZ/X-ray profiles), propagated uncertainty budgets, and a quantitative statistical agreement criterion (such as chi-squared or sigma-tension threshold) rather than zero-approximation formal equality."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_physics#Astronomy_and_astrophysics"
+  ],
+  "model_provider": "google"
+}

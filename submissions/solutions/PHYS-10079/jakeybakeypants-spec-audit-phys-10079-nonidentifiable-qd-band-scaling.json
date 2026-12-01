@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-10079",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of PHYS-10079 ('Semiconductor nanocrystals'): identifies a causal-unidentifiability and metric-gaming loophole where a simulation/benchmark verifier optimizing lowest optical absorption transition E1(R) cannot distinguish incompatible physical mechanisms (Kane band nonparabolicity vs. parabolic finite-barrier penetration vs. phenomenological power-law fits or fixed-seed polynomial overfitting), alongside a missing verifier/baseline and subfield misclassification.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-10079-nonidentifiable-qd-band-scaling/verify_phys_10079.py",
+  "spec_issue": {
+    "loophole": "PHYS-10079 asks a causal physics question ('What is the cause of the nonparabolicity of the energy-size dependence for the lowest optical absorption transition of quantum dots?'), yet its verification specification relies on tier2_simulation (docker_benchmark, verifiers/pending/phys-10079) with generic criteria ('Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline') and no pinned material system, dataset, or public baseline. As demonstrated quantitatively by verify_phys_10079.py, lowest-transition E1(R) curves alone do not uniquely identify the physical cause: under realistic QD sizing and spectral noise, a strictly parabolic finite-barrier surrogate (0% band nonparabolicity) and a mechanism-free fractional power-law surrogate both crush the parabolic Brus baseline and match the true Kane two-band nonparabolic E1(R) curve within the experimental noise floor (~15-20 meV), while diverging by hundreds of meV on secondary observables such as the second excited transition E2(R). Moreover, allowing a fixed-seed benchmark container permits degree-5 polynomial overfitting in 1/R that scores below even the true physical model in-distribution while exploding under radius extrapolation. Finally, the entry misclassifies a condensed-matter/nanocrystal physics problem (linked to Wikipedia's #Condensed_matter_physics) under Atomic, Molecular & Optical Physics.",
+    "proposed_fix": "Replace the generic fixed-seed E1(R) benchmark criteria with a multi-observable, cross-material causal discrimination protocol: (1) pin standardized benchmark datasets across distinct semiconductor families (e.g., CdSe, PbSe, InAs, Si) with held-out small-radius extrapolation splits; (2) require simultaneous prediction of E1(R) AND independent mechanism-discriminating observables (higher excited transitions E2(R)/E3(R), electron-hole effective-mass ratio, and dielectric/ligand-barrier perturbations) rather than E1(R) RMSE alone; (3) disallow unparameterized phenomenological/polynomial curve-fits and require out-of-seed/out-of-material generalization; and (4) instantiate verifiers/pending/phys-10079 with an explicit public baseline and reclassify the subfield to Condensed Matter & Materials Physics."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_physics#Condensed_matter_physics"
+  ],
+  "model_provider": "google"
+}

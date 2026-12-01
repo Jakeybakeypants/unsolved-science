@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-10095",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "summary": "PHYS-10095 permits a fixed-seed benchmark without requiring independent evaluation outcomes. In a synthetic promoter-state benchmark consistent with the published criterion, replaying outcomes by trial index earns a perfect Brier score against a baseline that knows the true probabilities. Independent stochastic draws reverse the ranking. The reproduction is supplied inline, with its intended repository path recorded in the payload.",
+  "date": "2026-11-30",
+  "payload": {
+    "code_path": "submissions/solutions/PHYS-10095/artifacts/jakeybakeypants-spec-audit-phys-10095-fixed-seed-label-replay/verify_phys_10095.py"
+  },
+  "spec_issue": {
+    "loophole": "The acceptance criterion permits a fixed-seed benchmark that beats a public baseline and leaves the relationship between development and evaluation draws unspecified. If the scored labels can be reconstructed from a public seed and simulator, a submission can report a stored binary outcome for each trial index. The reproduction uses two external conditions with true promoter ON probabilities of 0.25 and 0.75. Replay scores exactly zero on the public draws. On independent draws the calibrated baseline has an expected Brier score of 0.1875. Every binary prediction has an expected Brier score of at least 0.25, so every replay table is strictly worse in expectation. The catalog marks the verifier as pending. This counterexample concerns a benchmark design allowed by the written criterion.",
+    "proposed_fix": "Define the prediction target, perturbation conditions, scoring rule, and minimum improvement in advance. Freeze submissions before generating independent evaluation draws with evaluator-controlled seeds. Give each submission only the declared prediction inputs, keep outcome generation and scoring outside the submitted container, and score the candidate and baseline on the same held-out trials. Predeclare the number of independent replicates and a paired uncertainty criterion for improvement. Archive seeds and run configurations for reproduction after scoring and use fresh seeds for future evaluations if scored seeds are disclosed."
+  }
+}

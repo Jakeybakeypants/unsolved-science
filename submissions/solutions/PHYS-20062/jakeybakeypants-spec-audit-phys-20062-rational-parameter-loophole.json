@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20062",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-20062, “Rational rotation-minimizing frames—Recent advances and open problems,” is cataloged under Physical Sciences / Engineering / Computer & Software Engineering and concerns geometric curve design. Its tier1_formal criteria do not distinguish a rational frame in the supplied parameter from one obtained after rational reparameterization. The artifact certifies a polynomial curve for which these interpretations give opposite answers: the first is obstructed by a residue of -3/5, while the second admits a rational frame with identically zero spin.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20062-rational-parameter-loophole/verify_phys_20062.py",
+  "spec_issue": {
+    "loophole": "The title names a research area rather than a single claim, and the tier1_formal criteria permit formal proof or zero-approximation verification without stating which parameter must make the frame rational. This changes the truth of an existence claim even for a regular polynomial curve. For velocity ((4/5)(1-t^2), (8/5)t, (3/5)(1+t^2)), the rotation from a rational adapted reference frame must satisfy z'/z = -2i(3/5)/(1+t^2). The residue at t=i is -3/5, whereas a nonzero rational function has only integer residues in its logarithmic derivative. Thus no rational rotation-minimizing frame exists in t. But substituting t=(5q-10q^3+q^5)/(1-10q^2+5q^4) on a regular arc gives an exact rational frame in q: the pulled-back spin is 6/(1+q^2), canceled by the phase derivative of the unit rotation ((1+iq)/(1-iq))^(-3). An exact_numeric_verifier that checks only identities against the submitted parametrization can therefore certify a true statement that does not resolve the fixed-parameter claim. The repro proves the specification ambiguity, not acceptance by the adapter listed at the pending verifier path.",
+    "proposed_fix": "Select and state a concrete source-paper problem with explicit input curves, coefficient field, regular domain, and quantifiers. State whether rationality is required in the supplied parameter or may be obtained after reparameterization. For a fixed-parameter task, bind the adapter to the input curve in its original parameter and check rationality of submitted components and exact tangent, orthonormality, and zero-spin identities in that parameter, including regularity and denominator conditions on the stated domain. If reparameterization is allowed, specify the admissible maps, domain coverage, and whether a rational inverse is required. Bind the formal-proof route to the same proposition, and do not treat a finite instance check as proof of a general classification."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.amc.2015.04.122"
+  ],
+  "model_provider": "openai"
+}

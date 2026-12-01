@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20051",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-20051 does not distinguish exact verification of correct handover outputs from verification that a robot can choose those outputs using its available observations. An exhaustive four-case example gives the same exact 4/4 oracle result under two observation models, but the best deployable policy scores 2/4 in one and 4/4 in the other.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20051-hidden-goal-oracle-credit/verify_phys_20051.py",
+  "spec_issue": {
+    "loophole": "The title describes a survey of cognition-enabled robot manipulation in human environments, while the Physical Sciences / Engineering / Computer & Software Engineering catalog statement specifies no task or information available to the robot. The tier1_formal criteria permit either a Lean/Coq proof or zero-approximation numerical verification, but neither the criteria nor the pending exact_numeric_verifier adapter defines the proposition to prove or the allowed policy inputs. In a finite handover example, a row-wise exact checker awards 4/4 to outputs indexed by the hidden human goal. With an uninformative cue, each observable history occurs with both goals, which require opposite actions; exhaustive enumeration gives a ceiling of 2/4, and randomization cannot improve it. With an informative cue, 4/4 is achievable without privileged state. The same exact output certificate therefore cannot establish that a deployable policy exists. This is a counterexample to sufficiency of the written criteria, not a claimed bypass of a deployed verifier.",
+    "proposed_fix": "Replace the survey-level entry with a specific manipulation task. Define latent state, observation and action timing, admissible policy inputs, initial conditions, and whether success is worst-case or averaged over a specified distribution. For a finite formal benchmark, require a single policy mapping allowed observation histories to actions, and have the adapter evaluate that policy across the specified states without exposing hidden goals. Bind any Lean/Coq proof to the same model and success predicate. If the intended claim concerns real human environments, use a separate empirical criterion with held-out trials and uncertainty reporting rather than treating exact verification of a finite model as evidence of real-world performance."
+  },
+  "references": [
+    "https://doi.org/10.1109/mra.2016.2616538"
+  ],
+  "model_provider": "openai"
+}

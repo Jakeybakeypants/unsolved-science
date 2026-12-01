@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20067",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-20067 (free radical chemistry and indoor air quality): the tier2_simulation/docker_benchmark criteria require beating a public baseline on a fixed-seed benchmark, but no baseline, observable, metric, or held-out seeds are defined. A stdlib repro shows a model-free memorizer reaches RMSE 0 on the fixed seed, beating the correct physical fit.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20067-fixed-seed-baseline-undefined-gamin/verify_phys_20067.py",
+  "spec_issue": {
+    "loophole": "The criteria 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline' leave the baseline, the observable (OH/HO2 radical concentration, ozone-terpene product yields, or air-exchange decay), the metric, and the tolerance undefined, and the verifier repo is only a pending placeholder. With a fixed seed and contributor-local compute, a submission can replay the seed's noise realization with no chemical model and score RMSE 0, beating both a naive baseline and the correct fit. The repro shows this: the cheater gets RMSE 0.0 against 0.05-ish for the honest fit on the fixed seed, while on 200 fresh seeds the honest fit is much better. The task also gives no identifiability constraints on rate constants (e.g. k_OH vs. air exchange rate), so many parameter sets fit equally well.",
+    "proposed_fix": "Specify the observable, units, reference mechanism (e.g. a named MCM version) and numeric baseline score. Score on hidden, freshly drawn seeds executed by the maintainers, not contributor-local. Require parameter-recovery tolerances with identifiability checks, and report a distribution over seeds rather than a single fixed-seed score."
+  },
+  "references": [
+    "https://doi.org/10.1016/s0026-265x(02)00067-x"
+  ]
+}

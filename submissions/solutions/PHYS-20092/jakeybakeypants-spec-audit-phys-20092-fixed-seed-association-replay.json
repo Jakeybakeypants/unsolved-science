@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20092",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The fixed-seed acceptance criterion does not distinguish a reusable downlink–uplink association policy from a lookup table. In a two-cell simulation, replay matches every association made by a genuine decoupled policy on 4,096 public drops, raising mean uplink spectral efficiency by more than 15% over coupled access without changing downlink performance. On 4,096 fresh drops from the same distribution, replay gains exactly zero while the decoupled policy still gains more than 15%.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20092-fixed-seed-association-replay/verify_phys_20092.py",
+  "spec_issue": {
+    "loophole": "The title identifies a survey, not a single benchmark task. Its Physical Sciences / Engineering / Telecommunications Engineering classification is consistent with the topic, and tier2_simulation with docker_benchmark is suitable for a scoped association-policy claim. But the criterion, 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline,' does not define that claim, its metric, or an independent evaluation set. In a concrete implementation allowed by this wording, a contributor can precompute downlink–uplink associations for public seeded UE locations, replay them on matching inputs, and otherwise return the coupled baseline. Even a verifier that independently recomputes every rate and inspects every association cannot distinguish replay from the genuine policy on that fixture: their action traces are identical. The artifact demonstrates this against a specified example baseline, not against a deployed verifier; the catalog points to verifiers/pending/phys-20092.",
+    "proposed_fix": "Extract a specific association-policy question from the survey. Publish the scenario distribution, propagation and interference assumptions, policy inputs, coupled baseline, primary metric, minimum improvement, and downlink guardrail. Keep a public fixed-seed run for debugging and replication, but require the submitted image to be frozen before a verifier draws fresh seeds. Have the verifier supply only the allowed per-drop observations and score returned associations in its own simulator. Require a predeclared paired improvement test across independent scenario draws and disclose the evaluation seeds only after scoring the frozen image."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.comnet.2022.109040"
+  ],
+  "model_provider": "openai"
+}

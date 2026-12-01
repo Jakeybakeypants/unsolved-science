@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-10096",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-10096 ('Quantitative study of the immune system'). The statement has no formal target, but the verification block demands zero-approximation exact verification (tier1_formal, exact_numeric_verifier). Contradictory 'answers' both pass an exact checker, real noisy measurements fail it, and the subfield is misclassified as Nuclear Physics. Repro script: submissions/solutions/PHYS-10096/artifacts/jakeybakeypants-spec-audit-exact-verifier-underdetermined-immune/verify_phys_10096.py",
+  "date": "2026-06-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-exact-verifier-underdetermined-immune/verify_phys_10096.py",
+  "spec_issue": {
+    "loophole": "PHYS-10096 pairs two open-ended qualitative questions ('What are the quantitative properties of immune responses? What are the basic building blocks of immune system networks?') with verification criteria requiring a Lean/Coq proof or 'exact algebraic/numeric verification with zero approximation' via exact_numeric_verifier. The statement contains no formal object, observable, constants, data set, model class or acceptance predicate (zero numerals in the text), so an exact verifier has nothing to check except the submitter's self-declared model. The repro script shows two mutually incompatible clonal-expansion laws (tau=6h vs tau=12h) and two incompatible network 'building blocks' (3-node vs 7-node) all pass a zero-tolerance rational checker, so the criterion is underdetermined and gameable by trivially true identities. Conversely, a measurement-like value (2.0000002 vs 2) is rejected under zero approximation, so genuine empirical immune-system quantification can never satisfy the stated tier. The entry is also classified under Nuclear Physics (physics-astronomy__nuclear-physics) although its source section is Biophysics in the Wikipedia list, so it would be routed to the wrong reviewers.",
+    "proposed_fix": "Replace the statement with a concrete, formalizable target: a fixed model class, named observables with units and reference data (e.g. a specific public repertoire/cytokine dataset), and an explicit acceptance predicate such as a statistical fit threshold or a theorem about a defined network model. Move the verification tier from tier1_formal/exact_numeric_verifier to an empirical or tolerance-based adapter with stated error bounds, and reclassify the subfield from Nuclear Physics to Biophysics / Systems Immunology."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_physics#Biophysics"
+  ]
+}

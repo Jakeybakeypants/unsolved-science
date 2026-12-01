@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20068",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-20068 (Brain criticality beyond avalanches): the entry pairs tier1_formal / exact_numeric_verifier (Lean/Coq or zero-approximation exact check) with an empirical review topic that has no formal target statement. The code shows that an exact check can be satisfied by unrelated identities, and that power-law fits cannot separate critical from subcritical processes.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "PHYS-20068 is a 2021 review of open problems in neural criticality (avalanches, scaling, experimental inference). It gives no single formal proposition, but is assigned tier1_formal with adapter exact_numeric_verifier and criteria 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. The verifier_repo (verifiers/pending/phys-20068) is only a placeholder, so nothing defines the object to be verified. (1) Tier/verifier mismatch: the topic is statistical and empirical (exponents estimated from finite noisy recordings), so exact verification has no meaningful target. Any exact identity, such as a Fraction check that binary branching with p=1/2 has mean offspring exactly 1 and a Catalan-based total-progeny law, satisfies the criterion literally without saying anything about brain data or the paper's open questions. (2) Conflated observables and non-identifiability: the repro script computes exact Borel avalanche-size laws. Subcritical branching ratios sigma=0.9 and 0.8 give log-log fits with R^2>0.99 on s=1..20, with exponents close to the critical value of about 1.5. A log-uniform mixture of purely exponential, non-critical laws gives a clean power law with exponent about 1 and R^2>0.99 over more than 2 decades. So a power-law exponent plus goodness-of-fit cannot separate criticality from subcriticality, mixtures or finite windows. The criteria give no model class, estimator, null model, window, data source or acceptance tolerance. The scale-mixture example also shows how a fit-based check would be easy to game.",
+    "proposed_fix": "Replace the review-level entry with one or more concrete, formalizable propositions from the paper, for example an exact theorem about the avalanche-size or duration law and scaling relations of a specified branching or Ising-type model with fixed parameters. Alternatively, reclassify the entry as an empirical or statistical tier with a defined dataset, a likelihood-ratio test against explicit non-critical alternatives (lognormal, exponential mixtures, subcritical branching with cutoff), fixed fit windows and held-out data. Ship a real verifier in verifiers/phys-20068 that parses a precise submission schema, and reject submissions whose exact checks are not tied to the stated proposition."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20068-no-target-exact-verifier-mismatch/verify_phys_20068.py",
+  "references": [
+    "https://doi.org/10.1088/2632-072x/ac2071"
+  ]
+}

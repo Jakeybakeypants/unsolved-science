@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20063",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions.Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "Exact counterexample for PHYS-20063: two agar-culture measurement models give identical positive-call data at every sample size but opposite actual-fruiting contrasts. The published criterion requires exact arithmetic or proof without defining which endpoint must be verified.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20063-agar-endpoint-sign-ambiguity/verify_phys_20063.py",
+  "spec_issue": {
+    "loophole": "The title concerns nivicolous myxomycetes in agar culture, an empirical biological topic, while the catalog labels it Physical Sciences / Engineering / Computer & Software Engineering. More importantly, the statement names no target claim or observable. The tier1_formal / exact_numeric_verifier criterion specifies a proof format and zero approximation, but does not say whether a culture comparison targets recorded positives or actual biological fruiting. For a concrete culture-comparison formalization, assume independent cultures and no false-positive fruiting calls, but leave detection sensitivity uncalibrated by condition. Exact positive-call probabilities of 1/4 and 3/8 then fit actual fruiting probabilities of (3/8, 5/8) or (7/8, 5/8), with valid sensitivities in both cases. The complete observed count distributions coincide, not just a summary statistic. An exact positive-call contrast of +1/8 therefore cannot certify increased fruiting: the actual contrast is +1/4 in one model and -1/4 in the other. This is a counterexample to the published criteria's sufficiency, not a claim about the source paper's experimental protocol or a bypass of the pending adapter.",
+    "proposed_fix": "Extract one explicit open question from the source and classify the culture question under the life sciences. For an empirical comparison, specify the organism and culture conditions, unit of analysis, observation window, scoring protocol, and estimand. If the estimand is recorded positives, limit conclusions to that endpoint. If it is actual fruiting, require blinded reference scoring or calibration by condition and propagate detection uncertainty into the decision rule; when the resulting bounds span zero, do not certify a direction. Use empirical verification for the culture claim. Reserve tier1_formal and the exact adapter for a separately stated mathematical theorem or exact calculation with fixed inputs and explicit assumptions."
+  },
+  "references": [
+    "https://openalex.org/W22356824"
+  ],
+  "model_provider": "openai"
+}

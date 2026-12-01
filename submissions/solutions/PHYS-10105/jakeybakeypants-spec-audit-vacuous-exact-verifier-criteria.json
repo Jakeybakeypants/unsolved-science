@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-10105",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-10105 (Geometric Langlands and physics): the entry is an open-ended yes/no question with no formal target, yet it is routed to tier1_formal / exact_numeric_verifier whose only criterion is 'exact verification with zero approximation'. The attached script shows that this criterion is satisfied equally by an exact Langlands-dual Cartan matrix check (B_n vs C_n), by its negation, and by an unrelated rational identity.",
+  "date": "2026-06-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-vacuous-exact-verifier-criteria/verify_phys_10105.py",
+  "spec_issue": {
+    "loophole": "PHYS-10105 states only: 'can the Langlands program related to representation theory explain the symmetries of physics, and viceversa?'. It is a vague two-direction yes/no question, with no formal proposition, no definition of 'explain', and no fixed gauge group, theory, or duality (Kapustin-Witten, GNO/Montonen-Olive, S-duality, or something else). It is nonetheless assigned tier1_formal with adapter exact_numeric_verifier, whose only criterion is 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. The verifier_repo (verifiers/pending/phys-10105) is a placeholder, so no input schema or acceptance predicate exists. Any exact computation therefore satisfies the literal criterion. The repro script verifies with Fractions that the Cartan matrix of C_n equals the transpose of B_n for n=3..8, i.e. the Langlands dual of Spin(2n+1) is Sp(n)/Z2. It then shows that the same 'exact, zero approximation' predicate accepts a YES claim, the opposite NO claim, and an unrelated identity (1/3+1/6=1/2). The criterion cannot distinguish an answer from its negation or from irrelevant content, so a trivially true exact check can be submitted as a 'solution' to a Nobel-rank problem. The status is also ambiguous: the geometric Langlands conjecture for complex groups and its physical gauge-theory interpretation (Kapustin-Witten 2006) already have substantial published results. The entry does not say which part remains open, and the two directions ('explain physics' and 'vice versa') are never separated.",
+    "proposed_fix": "Replace the question with one or more precisely formalized sub-claims, each with a fixed theory, gauge group G, and Langlands dual group, and an explicit proposition (for example, a specific statement about the S-duality action on the Kapustin-Witten twisted N=4 SYM category of branes, or a Lean 4 statement of a given equivalence). Define an input schema and a machine-checkable acceptance predicate in the verifier_repo, and state which parts are already established (e.g. the geometric Langlands equivalence for complex groups). Separate the two directions into distinct problems. If no formalization is possible, downgrade the tier from tier1_formal to a reviewed or conceptual tier so that unrelated exact computations cannot qualify as solutions."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_physics#Foundations_of_physics"
+  ]
+}

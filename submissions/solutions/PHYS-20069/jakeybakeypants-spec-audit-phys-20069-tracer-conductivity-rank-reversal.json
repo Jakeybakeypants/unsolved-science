@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20069",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-20069 does not specify which electrolyte observable defines a baseline win. An exact two-ion transport model gives a candidate that scores 4 times the illustrative baseline on the Nernst–Einstein proxy but only one fifth on collective ionic conductivity. Two candidates with identical single-ion walk laws also differ 20-fold in collective conductivity.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20069-tracer-conductivity-rank-reversal/verify_phys_20069.py",
+  "spec_issue": {
+    "loophole": "The broad electrolyte-screening title and statement do not select a physical target, and the tier2_simulation criterion only requires reproducibility and a win over a public baseline. The docker_benchmark adapter is listed with a pending verifier path; no observable or score is specified. For a conductivity-screening task, the Nernst–Einstein estimate from tracer diffusion and the collective charge-displacement Einstein estimate are not interchangeable. The repro enumerates an exact, zero-drift correlated random walk: the faster ions almost always move together, so their tracer motion adds to the proxy while their opposite charges nearly cancel in the current. At common prefactors this changes an apparent 8 versus 2 win into a 0.4 versus 2 loss. No seed or sampling uncertainty is involved. This is a rank reversal permitted by the written specification, not a claimed bypass of a deployed verifier or a result on the unspecified public baseline.",
+    "proposed_fix": "Extract and name a concrete screening task before assigning a baseline win. If the target is bulk ionic conductivity, specify the collective charge-displacement observable, including cross-ion terms, units, temperature, composition and evaluation protocol. Freeze the baseline, scoring rule and reference cases, and score both baseline and submissions against the same collective reference values with predefined tolerances. Include a correlated-motion fixture that distinguishes the collective estimator from the tracer-only approximation. Allow tracer features as model inputs, but do not use agreement with tracer-derived conductivity as evidence of agreement with collective conductivity."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.coche.2019.02.008"
+  ],
+  "model_provider": "openai"
+}

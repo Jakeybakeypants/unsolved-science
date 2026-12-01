@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20066",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of PHYS-20066 ('Surface chromium single sites: open problems and recent advances'): the catalog entry provides no concrete catalytic problem statement or site-identifiability constraints, uses a pending unimplemented verifier (verifiers/pending/phys-20066), and permits bypassing lab confirmation via 'or expert review'. Our pure-Python repro shows that without site-resolved constraints, bulk kinetic screening cannot distinguish true single-site Cr catalysts from spectator-dominated or multi-site ensembles.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20066-unidentifiable-cr-site-screening/verify_phys_20066.py",
+  "spec_issue": {
+    "loophole": "PHYS-20066 suffers from three compounding specification loopholes. First, its statement is generic catalog boilerplate ('Peer-reviewed open frontier (2012, 36 citations) in Chemistry > Catalysis...') that specifies no target reaction, Cr/support composition, oxidation-state/nuclearity boundary, or quantitative metric, while verification.verifier_repo points to an unimplemented placeholder ('verifiers/pending/phys-20066'). Second, because neither the statement nor verification.criteria constrains active-site fraction (f_active), nuclearity (mononuclear vs. clustered CrOx), or site-resolved product/spectroscopic observables, stage-1 'in-silico / analytical screening' is structurally unidentifiable: as demonstrated quantitatively in verify_phys_20066.py, any active-site fraction f_active in (0, 1] with rescaled intrinsic prefactor A' = A/f_active yields exact 0.00e+00 bulk-rate error while inflating intrinsic TOF by up to 100x, and a heterogeneous 2-site mixture (E_a1=36 kJ/mol, E_a2=52 kJ/mol; polymer dispersity Mw/Mn > 3.5) fits a single-site Arrhenius curve across 320-380 K with <1% relative RMSE. Third, verification.criteria allows 'experimental lab confirmation or expert review', letting ungrounded stage-1 models bypass empirical falsification entirely.",
+    "proposed_fix": "Replace the generic catalog boilerplate with a self-contained catalytic problem extracted from doi:10.1098/rspa.2012.0101 specifying the exact Cr/support system, reaction, and target observables. Require stage-1 models to enforce explicit single-site identifiability constraints: (1) independent active-site titration / f_active bounds, (2) mononuclearity verification (e.g., EXAFS Cr-Cr coordination number N_Cr-Cr = 0 within uncertainty or site-resolved IR/UV-Vis/XANES deconvolution), and (3) single-site kinetic/product homogeneity bounds (e.g., Flory-Schulz polymer dispersity Mw/Mn near 2.0 rather than bulk rate alone). Finally, remove the 'or expert review' bypass for tier3_hybrid_lab completion so formal resolution requires both reproducible stage-1 screening and experimental lab confirmation, and implement the concrete verifier at verifiers/pending/phys-20066."
+  },
+  "references": [
+    "https://doi.org/10.1098/rspa.2012.0101"
+  ]
+}

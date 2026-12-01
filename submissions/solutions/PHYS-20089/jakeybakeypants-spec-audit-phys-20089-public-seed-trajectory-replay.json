@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20089",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-20089 permits a fixed-seed baseline comparison without requiring generalization beyond the scored cases. A two-mode spring–mass example demonstrates how trajectory replay can win that comparison while violating the equations of motion on unseen inputs from the same regime.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20089-public-seed-trajectory-replay/verify_phys_20089.py",
+  "spec_issue": {
+    "loophole": "The title names multiple open problems in flexible multibody dynamics, and the Physical Sciences / Mechanical Engineering classification fits that scope, but neither the title nor the statement selects a dynamics task. The tier2_simulation criteria allow a fixed-seed container that beats a public baseline, without requiring evaluation cases to be withheld until after submission or requiring independent checks of the governing equations. The docker_benchmark adapter packages a run, but reproducible output does not establish that a simulator produced it. The script instantiates a comparison permitted by the wording: a cached public trajectory table achieves zero displacement RMSE and beats a symplectic Euler baseline, yet on disjoint amplitudes from the same range its error is over three times the baseline's and its second mass violates force balance despite matching the initial displacement and velocity. The example demonstrates a gap in the published criteria, not an acceptance bypass against a deployed verifier; the listed verifier path is pending.",
+    "proposed_fix": "Select one concrete open problem from the cited paper and publish its governing equations, admissible systems and inputs, scored observables, reference accuracy, baseline implementation, metric, and acceptance thresholds. Keep public cases for development, but score a frozen submission on verifier-controlled cases generated after artifact commitment, with disjoint inputs and seeds recorded for independent reproduction. Add explicit physical accuracy gates, such as equation residual and initial or constraint consistency tolerances on verifier-selected cases. Retain tier2_simulation and docker_benchmark for the resulting empirical claim; do not treat a public benchmark win alone as resolution of the paper's broader open problems."
+  },
+  "references": [
+    "https://doi.org/10.1023/a:1011427015995"
+  ],
+  "model_provider": "openai"
+}

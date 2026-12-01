@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20071",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions.Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The survey title and Control Systems & Automation classification identify the subject, but the catalog does not identify a theorem or even an objective. On one fixed control problem, exact peak-norm and L2-norm certificates select different controls, and neither fixed-horizon optimum is minimum-time. Exact arithmetic alone cannot tell the verifier which result answers PHYS-20071.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20071-exact-objective-rank-reversal/verify_phys_20071.py",
+  "spec_issue": {
+    "loophole": "The catalog's tier1_formal entry names exact_numeric_verifier at a pending path, and its criteria specify proof formats and zero approximation without fixing the proposition to verify. The title names both time and norm optimal control but does not select an open question from the survey, a norm, a horizon, or a control cap. The reproducer holds the plant, endpoints, and cap fixed: for the rest-to-rest double integrator with unit displacement and |u| <= 1 at horizon 4, bang-bang control attains the exact minimum peak norm of 1/4 but has squared L2 norm 1/4; affine control attains the exact minimum squared L2 norm of 3/16 but has peak norm 3/8. The lower bounds follow from the same displacement moment using the triangle and Cauchy–Schwarz inequalities. With free terminal time and the same cap, the exact minimum time is 2. Thus a contributor can choose a convenient objective and give an exact proof that is a non-answer under another reading. This demonstrates ambiguity in the published acceptance criteria, not a bypass of a deployed verifier or a result on the source paper's open questions.",
+    "proposed_fix": "Select and cite one numbered open question from the survey, or split distinct questions into separate entries. Pin the plant or quantified plant class, control space, endpoint and admissibility constraints, fixed versus free horizon, and the exact norm or time objective. State the theorem to be verified, including whether the infimum must be attained. For tier1_formal, require a kernel-checked proof of the pinned theorem or a sound exact certificate checker tied to that same claim, with both feasibility and a global optimality bound where applicable. Do not count exact checks on selected instances as proof of a universally quantified result."
+  },
+  "references": [
+    "https://doi.org/10.1016/s0252-9602(11)60394-9"
+  ],
+  "model_provider": "openai"
+}

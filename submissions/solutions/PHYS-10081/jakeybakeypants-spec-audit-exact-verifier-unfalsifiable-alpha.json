@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-10081",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-10081 (superfluid transition in He-4): the statement has lost its exponent symbol ('critical exponent .'), defines no experimental/theoretical dataset or tolerance for the discrepancy, and pairs an open-ended 'explain' task with a tier1 exact_numeric_verifier demanding zero approximation, which is vacuous or trivially gameable.",
+  "date": "2026-06-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-exact-verifier-unfalsifiable-alpha/verify_phys_10081.py",
+  "spec_issue": {
+    "loophole": "Three verified defects. (1) The catalog statement is corrupted: 'heat capacity critical exponent .' has dropped the symbol (alpha), so the target quantity is not formally identified. (2) The 'discrepancy' is never quantified. The spec does not name the experimental value (Lipa et al. 2003, alpha = -0.0127 +/- 0.0003), the theoretical value (e.g. nu = 0.6717(1) giving alpha = 2-3nu = -0.0151(3), or bootstrap nu = 0.67175(10)), or a tolerance. The repro shows the gap is only about 5.7-6 sigma, so whether it exists depends on an unstated threshold. (3) The verification block (tier1_formal, exact_numeric_verifier, 'zero approximation') cannot check an 'explain' task. Exponents are irrational or only known to finite precision, so exact matching is unattainable or vacuous. With Python Fractions, a submitter can pick rational nu = 20127/30000 so that hyperscaling alpha = 2-3nu equals the experimental central value exactly. Equally, nu = 6717/10000 matches the theory value exactly. Both pass an exact-equality check without any physical explanation. No Lean or Coq statement of the problem exists either.",
+    "proposed_fix": "Restore the symbol (alpha, or alpha_lambda for the lambda transition) and fix the reference data: the Lipa 2003 value with its uncertainty and a named theoretical value with uncertainty (e.g. MC/high-temperature series or conformal bootstrap nu). State a quantitative acceptance criterion, such as a prediction of alpha with a stated uncertainty, a different RG or MC estimate that reconciles the two within k sigma, or a specified systematic-error analysis of the experiment, and drop the 'zero approximation' exact-verifier requirement. Reclassify the verification tier to a statistical or expert-review adapter, or reformulate as a precise falsifiable claim, e.g. a re-measurement protocol with a target uncertainty below 1e-4."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_physics#Condensed_matter_physics",
+    "https://arxiv.org/abs/cond-mat/0605083",
+    "https://arxiv.org/abs/1912.03324"
+  ]
+}
