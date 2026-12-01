@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20605",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-20605 ('Grand challenges for aerosol science and technology'): the entry wraps a broad review with no concrete formal target but is assigned tier1_formal + exact_numeric_verifier, so a content-free exact identity passes, and the empirical aerosol physics has no exact statement.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20605-aerosol-trivial-exact-verifier/verify_phys_20605.py",
+  "spec_issue": {
+    "loophole": "PHYS-20605 is a 2019 review-style aerosol science paper (doi 10.1080/02786826.2019.1611333). Its statement is a generic template and names no theorem, equation, or numeric target. It is nevertheless assigned tier1_formal with exact_numeric_verifier and the criterion 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. Nothing binds a submission to the aerosol source, so the verifier is problem-agnostic. The repro shows that a content-free identity such as lhs='1/2 + 1/3', rhs='5/6' is accepted for PHYS-20605 and identically for unrelated problem ids. Any tautology labelled as an 'aerosol grand challenge resolution' also passes. The domain content is empirical: for example, the Cunningham slip correction at Kn=1 differs by more than 1% across the Davies, Kim and Allen-Raabe fits. 'Zero approximation' is therefore undefined, and each mutually inconsistent value can be encoded as an exact rational self-equality and pass. This is a tier/verifier mismatch plus a missing problem-specific constraint. Separately, the payload format (exact string expressions vs. Fraction literals) is unspecified.",
+    "proposed_fix": "Replace the review summary with one concrete, self-contained problem from the paper, for example a specific inequality or bound on a coagulation or condensation kernel that can be formalised, or a benchmark dataset with a stated tolerance. Pin a canonical statement, hash, or schema in the verifier so payloads must reference it. Otherwise reclassify to an empirical or statistical tier with stated uncertainty, a fixed coefficient set, and held-out data, and specify the payload grammar."
+  },
+  "references": [
+    "https://doi.org/10.1080/02786826.2019.1611333"
+  ]
+}

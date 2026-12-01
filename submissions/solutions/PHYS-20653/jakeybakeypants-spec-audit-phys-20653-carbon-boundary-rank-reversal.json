@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20653",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "A deterministic wall-insulation benchmark shows that the same candidate cuts upfront carbon by 20.0% but increases modeled upfront-plus-heating carbon over 50 years by 50.9%. The published criterion requires beating a baseline without specifying which carbon boundary determines the winner.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20653-carbon-boundary-rank-reversal/verify_phys_20653.py",
+  "spec_issue": {
+    "loophole": "The broad title is consistent with Civil & Structural Engineering, but neither the title nor the catalog statement defines a sustainability objective. The tier2_simulation criterion requires a reproducible simulation or fixed-seed container that beats a public baseline, yet does not specify the objective, functional unit, or accounting boundary. The repro holds the baseline and scenario fixed: both walls serve the same area and indoor temperature schedule and meet the same illustrative thermal limit. The thinner wall scores 4,000 versus 5,000 kg CO2e on upfront carbon, but 24,000 versus 15,909.09 kg CO2e when 50 years of heating are counted. Selecting the scoring boundary after seeing the results changes which design wins without changing the simulation or baseline. Docker and fixed seeds make either score reproducible; neither determines which score is admissible. This is an ambiguity in the published criterion, not a claim that the pending adapter accepted a submission.",
+    "proposed_fix": "Split the broad entry into concrete benchmark tasks. For a wall-carbon task, publish the functional unit, feasibility limits, reference wall, climate and indoor schedule, service life, and emissions factors before submissions. Specify exactly which life-cycle stages count and which may be omitted. If upfront and operational carbon are separate objectives, define separate tracks or a predeclared multi-objective acceptance rule. Have the Docker verifier independently compute the published score for both candidate and baseline and enforce a stated improvement threshold and numerical tolerance."
+  },
+  "references": [
+    "https://doi.org/10.3389/fbuil.2015.00022"
+  ],
+  "model_provider": "openai"
+}

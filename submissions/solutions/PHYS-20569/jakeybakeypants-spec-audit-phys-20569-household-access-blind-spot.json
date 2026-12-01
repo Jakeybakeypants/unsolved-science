@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20569",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python standard library"
+  ],
+  "model": "codex-cli",
+  "summary": "The published acceptance criterion permits a standing-biomass benchmark to reward an intervention that deprives one of two households of minimum forage access. A reproducible simulation shows that two interventions can beat the same baseline on biomass and match each other exactly on biomass and aggregate harvest while producing household shortfall rates of 0% and 50%.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20569-household-access-blind-spot/verify_phys_20569.py",
+  "spec_issue": {
+    "loophole": "The title emphasizes human dimensions, while the Physical Sciences classification places the entry in Environmental Science and Soil & Land Use Science. The tier2_simulation criteria for the docker_benchmark adapter leave the scored outcome and the treatment of household impacts unspecified. The artifact instantiates a reproducible benchmark consistent with that wording. Under the same 12 seeded growth draws, the baseline gives each household 6 forage units annually and two candidate policies allocate 8 total units as either (4, 4) or (8, 0). Both candidates have higher standing biomass than the baseline every year. Their entire biomass and aggregate harvest trajectories are identical because the stock equation depends only on total extraction. With a minimum of 4 units per household-year, the baseline and shared-access policy have zero shortfalls, while the concentrated policy falls short in 50% of household-years. A biomass score would reward both policies equally, and adding aggregate harvest or changing the seed cannot distinguish their access outcomes in this model. The artifact demonstrates a defect in the published criterion using a constructed benchmark. The catalog lists the adapter repository as pending.",
+    "proposed_fix": "Define a single rangeland management task and publish the scenario distribution, baseline policy, ecological endpoint, and household access endpoint before accepting submissions. Require the benchmark to compute household-year forage shortfalls from verified allocation records using prespecified needs, track shortfall incidence and magnitude by relevant household group, and enforce explicit bounds on deterioration relative to the baseline in addition to the ecological improvement target. Check that allocations conserve the modeled harvest and use paired scenarios for policy comparisons."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.rala.2021.03.006"
+  ],
+  "model_provider": "openai"
+}

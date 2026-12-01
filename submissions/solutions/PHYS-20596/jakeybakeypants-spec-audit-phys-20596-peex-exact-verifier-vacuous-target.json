@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20596",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-20596 (PEEX Program: Grand Challenges in the Arctic-Boreal Context). The entry is a research-program overview paper, but it is paired with tier1_formal / exact_numeric_verifier (zero approximation, Lean/Coq or exact algebra). The statement is generic template text with no target quantity, formal statement, or reference value, and the verifier lives in verifiers/pending. A repro using only the stdlib shows that a faithful zero-approximation verifier accepts trivial and mutually contradictory claims, while real empirical observables can never satisfy exact equality.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20596-peex-exact-verifier-vacuous-target/verify_phys_20596.py",
+  "spec_issue": {
+    "loophole": "PHYS-20596 wraps a 2016 overview of the Pan-Eurasian Experiment (PEEX) research program, which covers observation networks, modelling and Arctic-boreal grand challenges. It is assigned tier1_formal with the exact_numeric_verifier adapter, whose criteria demand a Lean 4/Coq proof or exact algebraic/numeric verification with zero approximation. Three defects follow. (1) No identifiable target: the statement is a generic template, and the spec has no theorem, observable, reference value, input schema or checker (verifier_repo is verifiers/pending/phys-20596). A submission therefore cannot be checked against the PEEX content. (2) Vacuous and contradictory passes: a verifier implementing the criteria literally (exact Fraction equality) accepts any self-consistent claim, such as 1==1, or both 'Arctic amplification factor = 2' and '= 3', or boreal CO2 sink = 0 and = 1/2 GtC/yr. The repro verifies six mutually inconsistent submissions. (3) Tier/domain mismatch: PEEX quantities such as fluxes, concentrations and warming rates are empirical and uncertain. Zero-approximation equality is unsatisfiable for them (the repro shows 0 of 5 noisy ppm readings equal a reference, and 0.1+0.2 != 0.3 in floats), so a genuine atmospheric result can never pass while a trivial one always does. Only vacuous or self-chosen claims are verifiable, so a 'solved' status would carry no scientific meaning.",
+    "proposed_fix": "Either reclassify PHYS-20596 to an empirical/statistical tier (for example tier2 or 3 with a tolerance-based adapter) or replace it with one concrete, formalizable sub-problem extracted from the PEEX paper. The replacement must include (a) an explicit target quantity or theorem statement, (b) a fixed reference dataset or hash-pinned data with a stated tolerance and uncertainty model, (c) a pinned input schema, and (d) a published verifier in verifiers/ that checks the submission against the reference, not only against itself. Until then, mark the entry as non-verifiable and do not allow a machine-verified 'solved' status."
+  },
+  "references": [
+    "https://doi.org/10.15356/2071-9388_02v09_2016_01"
+  ]
+}

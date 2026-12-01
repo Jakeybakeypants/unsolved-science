@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20649",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-20649 does not distinguish safe completion by a supervised medical robot system from safe completion by the robot alone. An exact 1,000-case reproduction gives two systems identical observed logs despite autonomous failure rates of 0% and 10%.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20649-takeover-masks-autonomous-failure/verify_phys_20649.py",
+  "spec_issue": {
+    "loophole": "The title, 'The grand challenges of learning medical robot autonomy,' names a research area rather than a specific task or endpoint. Its Physical Sciences / Engineering / Computer & Software Engineering classification is compatible with robotics, but does not specify whether success means autonomous or supervisor-assisted completion. The tier1_formal criterion and exact_numeric_verifier adapter demand exactness without specifying a theorem, a scored outcome, or how to handle takeovers. The artifact constructs two finite systems with identical logs, including every scenario ID, takeover flag, and final outcome: both have 100% safe completion and 10% takeover. When evaluated on those same scenarios without takeover, one has 0% failure and the other 10%. Any verifier restricted to those logs must score them identically, although they fall on opposite sides of an illustrative 1% autonomous failure cap. The exact same log permits 101 distinct autonomous failure rates, from 0% to 10%. This is non-identifiability, not numerical error. The reproduction demonstrates a loophole in the published criteria, not acceptance by the pending adapter or a flaw in the source paper.",
+    "proposed_fix": "Pick one task and declare whether the claim concerns autonomous performance or the joint robot-supervisor system. Fix the scenario suite or target distribution, intervention policy, endpoint, and acceptance threshold before submission. Report assisted completion and takeover rates separately. For autonomous performance, use a defined no-takeover evaluation in simulation or on a suitable phantom, or treat intervened outcomes as unknown and require the worst-case bound to meet the threshold. Keep tier1_formal for a named theorem or exact finite-suite claim with a matching verifier. If the intended claim generalizes to real clinical scenarios, specify an empirical protocol, held-out evaluation, and uncertainty requirements instead of treating exact arithmetic on a finite log as clinical evidence."
+  },
+  "references": [
+    "https://doi.org/10.1126/scirobotics.adz8279"
+  ],
+  "model_provider": "openai"
+}

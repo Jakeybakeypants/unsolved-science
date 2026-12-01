@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20573",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-20573: the entry wraps a 2021 review title on homoleptic alkynyl-protected Au nanoclusters, with a boilerplate statement and a generic two-stage criteria string. It defines no observable, threshold or ground truth. The repro shows a literal verifier accepts contradictory seeded random predictions.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20573-vacuous-peer-review-no-observable/verify_phys_20573.py",
+  "spec_issue": {
+    "loophole": "PHYS-20573's title is a review-article title ('recent advances, grand challenges, and great opportunities'), not a concrete open problem. The statement is catalog boilerplate whose only numbers are bibliometric (2021, 27 citations). The criteria ('reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review') contain no numeric tokens and no observable, such as cluster nuclearity, yield, or mass-spectrometry match. They also have no tolerance, dataset, or baseline, and no word of the title's chemistry (Au, alkynyl, homoleptic, nanocluster, synthesis, mechanism) appears in them. 'Reproducible' can be satisfied by a deterministic fixed-seed random number generator. The 'lab confirmation or expert review' disjunction lets an unspecified, rubric-free expert review replace the lab. The repro shows a literal verifier accepting two contradictory seeded random predictions (nuclearity 25 vs 38). The tier is tier3_hybrid_lab, but compute_runs_on is contributor_local, so the lab stage cannot run there. The adapter protocol_peer_review is manual, and verifier_repo is still 'pending'.",
+    "proposed_fix": "Replace the review title with one concrete problem, for example predicting or achieving selective synthesis of a named homoleptic alkynyl-protected Au nanocluster (fixed formula and nuclearity) under stated conditions. Define the observables (ESI-MS formula match within a stated m/z tolerance, UV-vis peaks, single-crystal XRD structure deposited in CCDC). State a quantitative pass rule and a held-out or blinded benchmark instead of a fixed seed. Replace the 'lab OR expert review' disjunction with a mandatory independent lab or deposited-data check and an explicit reviewer rubric. Set compute_runs_on to match the lab stage, and ship the verifier before listing the problem as verifiable."
+  },
+  "references": [
+    "https://doi.org/10.1039/d0nr07499c"
+  ]
+}

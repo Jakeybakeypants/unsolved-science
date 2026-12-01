@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20599",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The title and geophysics classification fit a broad seismology entry, but PHYS-20599 specifies no claim for its tier1_formal / exact_numeric_verifier pairing to decide. The artifact demonstrates why zero approximation is not enough: two distinct layered Earth models give exactly the same surface first arrivals at every offset through 100 km, yet disagree by 8 s at 180 km.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20599-exact-travel-time-aliasing/verify_phys_20599.py",
+  "spec_issue": {
+    "loophole": "The criteria prescribe exact arithmetic or a formal proof, but do not fix a scientific claim, observable, acquisition geometry, model class, or acceptance predicate. A contributor can choose a restricted observable and demonstrate an exact fit without identifying the claimed structure. In the artifact's isotropic two-layer ray model, 30 km and 60 km interface depths yield exactly T(x) = x/3 for every surface offset from 0 to 100 km, not just for a finite set of test points. Nevertheless, their speeds at 45 km depth are 5 and 3 km/s, and their first arrivals at 180 km are 52 and 60 s. This is a non-identifiability counterexample to interpreting exact fit as exact recovery; it does not claim that a deployed adapter accepts either model. The supplied verifier path is marked pending.",
+    "proposed_fix": "Split the broad entry into concrete problems and fix the claim before accepting submissions. For a formal inverse problem, state the forward equations, admissible models, source and receiver geometry, measured phase, and which parameters must be identified. Require a proof of injectivity on that class or a characterization of all data-equivalent models; do not accept zero residual as proof of recovery. For this two-layer example with known speeds and depths between 30 and 60 km, an exact first arrival at an offset strictly beyond 240 km makes the depth identifiable. If the intended task instead uses noisy field data, use empirical verification with a fixed noise model, held-out geometries, and a predefined predictive score."
+  },
+  "references": [
+    "https://doi.org/10.1029/2009eo410001"
+  ],
+  "model_provider": "openai"
+}

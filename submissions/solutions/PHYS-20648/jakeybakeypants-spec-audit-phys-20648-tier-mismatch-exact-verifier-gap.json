@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20648",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of PHYS-20648 ('DARPA Grand Challenge'): exposes a severe verification tier/adapter mismatch (assigning tier1_formal and exact_numeric_verifier with 'zero approximation' to an empirical autonomous-driving engineering benchmark) alongside a completely underspecified catalog placeholder statement and missing verifier repository.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20648-tier-mismatch-exact-verifier-gap/verify_phys_20648.py",
+  "spec_issue": {
+    "loophole": "PHYS-20648 has two compounding specification defects. First, it assigns verification.tier = 'tier1_formal' and verification.adapter = 'exact_numeric_verifier' requiring 'exact algebraic/numeric verification with zero approximation' to 'DARPA Grand Challenge' (Engineering / Transportation Engineering, 2007), which is an empirical autonomous ground-vehicle robotics problem involving stochastic LiDAR/GPS perception, continuous nonlinear Ackermann dynamics, and physical off-road/urban navigation. As demonstrated quantitatively in verify_phys_20648.py, even noise-free Ackermann trajectory integration produces nonzero discretization error (Euler dt=0.05s: ~0.41 m; RK4 dt=0.05s: >0 m) and transcendental irrational states, while realistic 0.15 m sensor noise produces ~0.21 m RMSE—making genuine autonomous-navigation solutions impossible to pass under a literal zero-approximation rule. Second, the statement is a generic OpenAlex ingestion template with no mathematical model, no obstacle/terrain dataset, no objective metric, and a non-existent pending verifier ('verifiers/pending/phys-20648'), allowing trivial 1D rational identities (e.g. unconstrained straight-line motion with Fraction(0) residual) to satisfy 'zero approximation' without solving any autonomous driving task.",
+    "proposed_fix": "Extract a concrete, self-contained open problem from OpenAlex W1568472905 (or reclassify PHYS-20648 as an empirical benchmark tier rather than tier1_formal). Specify exact state-space dynamics (e.g., Ackermann kinematic/dynamic equations), sensor noise distributions, obstacle/corridor constraints, and explicit quantitative tolerances (e.g., bounded cross-track error, collision-free completion rate, and fixed benchmark evaluation seeds) in a materialized verifier repository before accepting submissions."
+  },
+  "references": [
+    "https://openalex.org/W1568472905"
+  ]
+}

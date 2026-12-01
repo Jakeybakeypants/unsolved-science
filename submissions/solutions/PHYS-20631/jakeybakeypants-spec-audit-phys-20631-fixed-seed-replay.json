@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20631",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The tier2_simulation criterion permits a fixed-seed comparison without requiring independent evaluation. The reproduction shows that a container can ignore environmental scenario inputs, replay an optimizer's decisions on known seeds, beat the baseline, and then lose to that baseline on unseen seeds from the same generator. This demonstrates a gap in the written acceptance rule, not a bypass of a deployed verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20631-fixed-seed-replay/verify_phys_20631.py",
+  "spec_issue": {
+    "loophole": "The title covers food, health, and the environment, but the Sustainability Science entry defines no particular intervention, outcome, or scenario distribution. Its tier2_simulation criterion accepts a reproducible simulation or fixed-seed benchmark container that beats the public baseline. It does not require acceptance scenarios to be unpredictable before submission. If the fixed cases can be enumerated in advance and recognized at evaluation, a finite lookup table can reproduce every scored decision of any qualifying solver without implementing its decision rule. Docker packaging makes the replay reproducible, not scientifically informative. The artifact illustrates this with two interventions that yield equal food and health outcomes: the lookup has zero excess environmental cost on 32 known cases and beats the baseline there, but loses to the same baseline on 4,096 unseen cases. The adapter is listed under a pending verifier path; the audit does not claim that a deployed verifier exposes its seeds.",
+    "proposed_fix": "Define a specific sustainability decision problem, including admissible interventions, food and health constraints, the environmental observable and its units, a versioned scenario generator and baseline, and a minimum improvement with a prespecified statistical decision rule. Use public fixed seeds for development only. Freeze the submitted image before drawing evaluator-controlled acceptance cases, run the image and baseline on the same fresh scenarios, and report paired performance and constraint violations. Record the generator version and evaluation seeds for reproducible audits, but use fresh acceptance seeds for later submissions once earlier seeds are disclosed. Limit the verified scientific claim to the specified simulation and its evaluation distribution."
+  },
+  "references": [
+    "https://doi.org/10.1162/daed_a_00352"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20613",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-20613 leaves the baseline metric and system boundary unspecified. A deterministic, charge-balanced fuel-cell accounting example shows a gross-energy score improving by 77.8% while net electricity falls by 75% and copper recovery falls by 50%. This is a counterexample to the written criterion, not a test of a deployed verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20613-gross-power-rank-reversal/verify_phys_20613.py",
+  "spec_issue": {
+    "loophole": "The title calls for fuel-cell technology toward resource recovery, consistent with the Energy Systems & Power Engineering classification. But the tier2_simulation criterion only asks for a reproducible simulation or fixed-seed container that beats a public baseline. It neither specifies a recovered resource nor distinguishes gross stack output from net electricity after auxiliary loads. The docker_benchmark adapter and pending verifier path do not establish those missing rules in the supplied spec. A gross-energy comparison is therefore consistent with the written criterion. In the repro, identical feed inventories and run times yield 0.45 versus 0.80 Wh gross, 0.40 versus 0.10 Wh net, and 14.92% versus 7.46% of feed copper recovered. The operating points satisfy charge and feed-inventory balances: the extra current can go to oxygen reduction rather than copper deposition. Under gross-only scoring the candidate wins despite doing strictly worse on both net electricity and copper recovery. A fixed seed cannot resolve this metric ambiguity.",
+    "proposed_fix": "Define a specific recovery task, feed composition and throughput, operating conditions, recovered-product purity, and a system boundary that includes auxiliary electricity. Pin the public baseline, inputs, and scoring code by version. For a copper-recovery benchmark, have the adapter compute saleable copper recovered per unit of feed and net electricity from the same run, enforce mass and charge balances within declared tolerances, and require a minimum improvement on the declared primary metric with no regression on the other beyond a stated tolerance. Publish the adapter and fixtures before treating the tier2_simulation comparison as operational."
+  },
+  "model_provider": "openai"
+}

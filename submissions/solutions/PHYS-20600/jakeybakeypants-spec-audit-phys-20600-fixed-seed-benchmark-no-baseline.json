@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20600",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-20600 (freshwater biomonitoring grand challenges, a survey-style paper): the tier2_simulation / docker_benchmark criteria demand 'beating the public baseline' on a fixed-seed benchmark, but no baseline, metric, data or task is defined, and a fixed seed can be passed by memorisation. The repro shows a lookup table beating a linear baseline on the fixed seed and losing on fresh seeds.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20600-fixed-seed-benchmark-no-baseline/verify_phys_20600.py",
+  "spec_issue": {
+    "loophole": "PHYS-20600 is tied to a survey/horizon-scanning paper ('grand challenges' for freshwater biomonitoring) that poses no single quantitative simulation task. Yet verification is tier2_simulation via docker_benchmark with criteria 'fixed-seed benchmark container objectively beating the public baseline'. No baseline, metric, dataset, or observable is defined (verifier_repo is 'pending'), so the pass condition is unidentifiable. A fixed-seed benchmark is also overfittable: in the repro, a lookup table that memorises the fixed-seed outputs gets RMSE 0 versus about 0.3 for a linear baseline, yet on 20 fresh seeds it is far worse than the baseline. A submission can therefore 'beat the baseline' with no ecological or biomonitoring content, and the tier does not match a survey-type source.",
+    "proposed_fix": "Either reclassify the entry as non-verifiable survey/literature (no simulation tier), or define one concrete biomonitoring task with a named public dataset, a metric (e.g. an ecological status classification error or diversity-index error), and a numeric baseline. Evaluate on hidden seeds and held-out sites, report mean and confidence interval across many seeds, and forbid seed-keyed or memorised outputs."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.ecolind.2025.113646"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20640",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-20640 (2012 essay 'The Unbalanced Equation' on NAE Grand Challenges): the catalog assigns tier2_simulation/docker_benchmark with a fixed-seed 'beat the public baseline' criterion, but the source is a qualitative essay with no simulable model, metric, baseline or held-out seeds. Repro shows a seed-memorising solver scores 1.000 vs ~0.500 baseline.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20640-no-target-fixed-seed-baseline-gamin/verify_phys_20640.py",
+  "spec_issue": {
+    "loophole": "PHYS-20640 is derived from a 2012 qualitative essay on technical opportunities and social barriers in the NAE Grand Challenges (Industrial & Manufacturing Engineering), yet is assigned tier2_simulation with adapter docker_benchmark and criteria 'reproducible simulation or fixed-seed benchmark container objectively beating the public baseline'. No benchmark, objective metric, public baseline, seed policy, or held-out instances are defined (verifier_repo is pending), and the statement is a generic template with no concrete problem. A fixed seed lets a solver hard-code outputs: the repro shows a memorising solver gets 1.000 accuracy against a 0.5 baseline on the fixed seed but chance-level (about 0.500, zero advantage) on 300 fresh seeds. This is a tier/verifier mismatch and a fixed-seed overfitting vector; the essay's socio-technical claims are not simulation-verifiable.",
+    "proposed_fix": "Either reclassify to a non-simulation tier (literature/analysis) or extract a concrete quantitative problem from the paper, with an explicit metric, a pinned public baseline, a hidden set of fresh seeds or held-out instances evaluated at verification time, and a statistical-significance threshold over many seeds rather than a single fixed seed."
+  },
+  "references": [
+    "https://doi.org/10.24908/ijesjp.v1i2.4314"
+  ]
+}

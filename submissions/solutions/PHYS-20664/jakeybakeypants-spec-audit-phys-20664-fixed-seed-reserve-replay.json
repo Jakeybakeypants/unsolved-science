@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20664",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The tier2_simulation criterion cannot distinguish a better conservation policy from replay of a fixed evaluation deck. In a two-site reserve-selection simulation, replay scores 400/400 versus the optimal survey-only baseline's 300/400, then ties the baseline on 400 fresh cases.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20664-fixed-seed-reserve-replay/verify_phys_20664.py",
+  "spec_issue": {
+    "loophole": "The title 'Grand challenges in conservation research' and the Physical Sciences / Environmental Science / Conservation & Biodiversity classification identify a research area, not a decision problem or what a policy may know. The tier2_simulation criterion asks a docker_benchmark container to reproducibly beat a public baseline but does not separate public development scenarios from scored scenarios or prohibit evaluation inputs that reveal latent simulator state. The repro instantiates a conservation decision permitted by those words: protect one of two sites after a noisy survey of which site is occupied. Exhaustive enumeration gives a ceiling of 300/400 for any fixed survey-only rule; randomization cannot improve it because a randomized rule is a mixture of those rules. When the fixed deck is public and the evaluator exposes its case IDs, a deterministic lookup of latent occupancy scores 400/400, a 25-point gain, without improving the policy. On fresh cases it falls back to the survey and gains zero. This is a counterexample to the published acceptance criterion, not a claim that the pending adapter exposes those IDs or has accepted a submission.",
+    "proposed_fix": "State a specific conservation decision task, including the observation available at decision time, feasible actions and resource constraints, simulator distribution, objective, baseline, and minimum improvement. Keep public fixed seeds for development only. Freeze the submitted container before evaluator-controlled scoring on withheld scenarios, run it with only the permitted observations, and keep scenario IDs, generation seeds, latent state, and outcome files out of the container. Score submitted and baseline policies on the same withheld cases with a predeclared paired uncertainty and pass rule. Publish the evaluator protocol and retain the scored deck for independent reproduction."
+  },
+  "references": [
+    "https://doi.org/10.3389/fevo.2015.00128"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20619",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "Two physically admissible catalyst models agree exactly on the public operating point but rank the catalysts oppositely at a second pressure. A constant lookup beats an illustrative public baseline to numerical precision while selecting a catalyst with 78.2% lower turnover than the best available choice at the second pressure in one model.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20619-single-pressure-rank-reversal/verify_phys_20619.py",
+  "spec_issue": {
+    "loophole": "The title covers three heterogeneous-catalyst design challenges, and the Computational Materials Science classification is appropriate, but the tier2_simulation criteria do not select a challenge, define a design observable, or delimit its operating conditions. The docker_benchmark adapter can make a score reproducible without making it informative about catalyst selection. For example, under a standard single-site Langmuir rate law with fast adsorption equilibrium, one pressure gives only one rate per catalyst and cannot distinguish the adsorption constant from the surface reaction constant. The repro constructs two models with positive parameters that both give rates (0.9, 0.5) at dimensionless pressure 1. At pressure 100, one model gives about (0.999, 4.587), while the other ranks A above B. A reproducible lookup scores essentially zero public RMSE versus 0.2 for an illustrative baseline, yet incurs 78.2% relative decision regret in the first model at pressure 100. The written criterion does not rule out this single-condition benchmark or restrict the resulting claim to that condition. This is a counterexample to the sufficiency of the written criterion, not a claim of acceptance by the pending verifier.",
+    "proposed_fix": "Select one challenge and define the reaction, catalyst set, observable and units, operating envelope, reference data or simulator, baseline, metric, and required improvement. If the claim is only about one operating point, say so explicitly. If the claim is catalyst selection across conditions, freeze the submission before testing on independently specified held-out condition blocks and score condition-wise selection regret against the reference, with a prespecified tolerance. If the claim includes recovery of kinetic parameters, require measurements that identify them separately; for the demonstrated two-parameter law, exact rates at two distinct positive pressures suffice, while noisy data require an uncertainty or conditioning check."
+  },
+  "references": [
+    "https://doi.org/10.1021/acs.jpcc.1c10291"
+  ],
+  "model_provider": "openai"
+}

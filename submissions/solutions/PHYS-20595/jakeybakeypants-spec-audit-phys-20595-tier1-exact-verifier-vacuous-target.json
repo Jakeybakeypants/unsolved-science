@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20595",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-20595 (ISPRS Annals 2014, Earth Observation Data Centre for Water Resources Monitoring): the problem has no concrete mathematical or physical target, yet it is assigned tier1_formal with exact_numeric_verifier and 'zero approximation' criteria. A script shows a literal implementation of those criteria accepts any trivially true exact identity, identically for unrelated problem ids.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20595-tier1-exact-verifier-vacuous-target/verify_phys_20595.py",
+  "spec_issue": {
+    "loophole": "PHYS-20595 wraps an infrastructure and system-description paper (ISPRS Annals II-7, 2014, an Earth Observation data centre for water resources monitoring) with a generic catalog statement and no formal or numeric target. Its verification block is tier1_formal, adapter exact_numeric_verifier, criteria 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. The verifier_repo is 'verifiers/pending/phys-20595', so no verifier exists. The criteria fix no theorem, quantity, reference value or input schema, and do not reference the paper. The repro script implements the criteria literally as exact rational equality. It accepts 1001 of 1001 trivially true identities (a/b + c/d = (ad+bc)/bd, and 0=0), with the same verdict for PHYS-20595 and for unrelated ids, so the verifier is problem-agnostic and a trivial payload would count as a solution. Further defects: (1) tier/adapter mismatch, since a Lean/Coq proof cannot be consumed by a numeric adapter; (2) 'zero approximation' is undefined for the numeric type, because float equality rejects 0.1+0.2==0.3 while an absolute tolerance accepts false claims; (3) a data-centre or system-architecture paper has no exact-answer open problem, so tier1_formal is a category error; (4) the subfield 'Oceanography' (T14427) is questionable for a generic EO water-resources data infrastructure paper.",
+    "proposed_fix": "Do not keep this as an open problem with tier1_formal unless a concrete, self-contained question is extracted from the source paper (for example a specific retrieval or algorithmic claim with explicit inputs, outputs and reference values). Otherwise re-tier it to an empirical or benchmark tier with a defined dataset, metric, held-out evaluation and tolerance, or mark it 'not formalizable'. If a formal tier is kept, fix the theorem statement or numeric target and input schema, require the submission to bind to that target, state the number type (rationals or intervals), and make the adapter match the tier (a Lean checker for proofs, an exact-rational checker for numbers). Publish the verifier in verifiers/ with negative tests showing that trivial identities are rejected, and review the subfield and topic mapping."
+  },
+  "references": [
+    "https://doi.org/10.5194/isprsannals-ii-7-81-2014"
+  ]
+}

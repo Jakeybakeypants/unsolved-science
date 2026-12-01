@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20658",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "Python 3.12 exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The published tier2_simulation criterion does not distinguish predicting observed exclusion from identifying whether a policy widens an exclusion gap. An exact counterexample gives identical observational records and a 12.5% relative Brier improvement over an illustrative baseline in two worlds where the policy widens the gap by 75 percentage points and narrows it by 25 percentage points, respectively.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20658-policy-gap-sign-ambiguity/verify_phys_20658.py",
+  "spec_issue": {
+    "loophole": "The title asks whether digital policy narratives address grand challenges or exacerbate digital inequalities, but the tier2_simulation / docker_benchmark criteria require only a reproducible simulation or a fixed-seed container beating a public baseline. No policy exposure, outcome, target population, inequality estimand, identification design, or scoring rule is specified. If an observational prediction benchmark is accepted as evidence of policy impact, a submission can beat its baseline without identifying even the sign of the effect. The repro enumerates two causal models with identical observed group, policy, and exclusion records and both policy levels represented in both groups. The same predictor scores 7/32 versus an illustrative baseline of 1/4 in both worlds, but the change in the exclusion gap under universal policy versus no policy is +3/4 in one and -1/4 in the other. Any scorer confined to these observational records is unable to distinguish the worlds. This demonstrates a gap in the published criteria, not a bypass of the pending adapter.",
+    "proposed_fix": "State whether the target is descriptive, predictive, or causal. For a causal challenge, define the policy exposure and comparison, population, groups, exclusion endpoint, and assessment horizon. Define the estimand as the difference between the group risk gap under the policy and the same gap under the comparison. For a simulation benchmark, score estimates against evaluator-controlled interventional ground truth and include observationally equivalent cases: either provide randomized or otherwise identifying information to distinguish them, or require valid bounds rather than a signed point estimate. Publish the baseline, loss, and acceptance threshold. Treat simulation performance as evidence about the method, not about actual policy effects; real-world claims require an empirical identification design and uncertainty assessment. Classify the task under digital policy or social science unless the benchmark actually targets a telecommunications engineering outcome."
+  },
+  "references": [
+    "https://doi.org/10.1080/02681102.2025.2525348"
+  ],
+  "model_provider": "openai"
+}

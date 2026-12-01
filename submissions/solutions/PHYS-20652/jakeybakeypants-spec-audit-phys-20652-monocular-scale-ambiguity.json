@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20652",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python stdlib exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "An exact camera-projection counterexample shows that a benchmark permitted by PHYS-20652 can reward a tracker that beats the baseline in both pixel and millimeter error yet misses a structural displacement alarm. Two scenes have identical two-frame observations but true displacements of 2 and 10 mm.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20652-monocular-scale-ambiguity/verify_phys_20652.py",
+  "spec_issue": {
+    "loophole": "The title covers multiple machine-vision tasks in civil structural health monitoring, and the Civil & Structural Engineering classification is appropriate, but the tier2_simulation criterion does not select an observable or define its units, available calibration, baseline, or acceptance threshold. The pending docker_benchmark adapter does not resolve those omissions in the supplied spec. For the physically relevant task of measuring in-plane displacement, the artifact constructs two stationary pinhole-camera scenes with the same known focal length but different target sizes and depths. Their projected features are identical in both frames despite displacements of 2 and 10 mm. A tracker hard-coding the near-scene depth improves pixel error from 1 to 0 px, and even improves millimeter absolute error over a zero-motion baseline in both scenes (2 to 0 mm and 10 to 8 mm), yet misses the 5 mm alarm in the far scene. No estimate using only the supplied observations can guarantee less than 4 mm worst-case absolute error on this pair, and no deterministic alarm rule can classify both correctly. This is a counterexample to the sufficiency of the published criterion, not a claim of acceptance by a live verifier.",
+    "proposed_fix": "Specify a concrete task before activating the adapter. For metric planar displacement, require a fixed calibrated camera and supply a metric reference or plane-to-image calibration for each scene. Give the verifier independent millimeter ground truth, a named baseline and metric, and a predeclared absolute error tolerance in addition to a baseline-improvement requirement. If alarm detection is part of the task, also prescribe the alarm threshold and acceptable false-negative and false-positive rates. Evaluate on verifier-controlled scenes with varied depths and scale references, including pairs with identical pixel trajectories but different metric displacements. If metric calibration is intentionally unavailable, score image-plane tracking in pixels and do not treat that result as verification of metric displacement or physical alarms."
+  },
+  "references": [
+    "https://doi.org/10.37256/aie.112020250"
+  ],
+  "model_provider": "openai"
+}

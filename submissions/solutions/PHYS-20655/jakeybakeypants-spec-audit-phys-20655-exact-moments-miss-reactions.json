@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20655",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-20655 specifies exact arithmetic without specifying which plasma observable must be verified. An exact rational counterexample gives two isotropic electron populations with identical speed moments through order four, including identical mean and variance of energy, but threshold reaction rate coefficients of 0 and 49/128 in normalized units.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20655-exact-moments-miss-reactions/verify_phys_20655.py",
+  "spec_issue": {
+    "loophole": "The title, 'Grand challenges in low-temperature plasma physics,' names a broad Physical Sciences topic; the Engineering and Aerospace Engineering labels do not narrow it to a governing model, operating regime, observable, or proposition. The tier1_formal criteria permit a formal proof or zero-approximation numerical verification, but neither the criteria nor the pending exact_numeric_verifier binding says what must be proved or computed. This permits observable substitution at the specification level: an exact certificate for bulk moments can be offered as evidence for electron-impact kinetics without meeting a separately stated rate requirement. The artifact shows why exactness cannot fix that omission. For a specified idealized threshold cross section, two nonnegative, normalized, isotropic electron speed distributions match moments of orders zero through four exactly, yet one has no above-threshold electrons and the other gives a rate coefficient of 49/128 in the chosen units. Any common prediction based only on those moments must err by at least 49/256 on one case. The construction demonstrates a missing acceptance constraint, not a bypass of a deployed verifier or a claim about a particular experimental discharge.",
+    "proposed_fix": "Split the review-level entry into named challenges with distinct acceptance criteria. For a threshold-kinetics benchmark, specify the admissible electron distributions or governing kinetic problem, operating conditions, normalized units, target species, cross section, and the required rate functional. Require the verifier to check the rate itself and include a pair with identical bulk moments but different rates as a regression test. For tier1_formal, bind a proof checker to the exact theorem and hypotheses, or publish an exact numeric verifier with a fixed input and certificate format for a tractable benchmark. If the target instead uses measured cross sections or discharge data, publish uncertainty-aware tolerances and use an empirical tier. Retain the Aerospace Engineering classification only for a challenge explicitly tied to an aerospace application."
+  },
+  "references": [
+    "https://doi.org/10.3389/fphy.2014.00039"
+  ],
+  "model_provider": "openai"
+}

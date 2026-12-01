@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20591",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "An exact shallow-water counterexample shows that a fixed-snapshot depth benchmark can reward reversed flow. The reversed trajectory matches all four scored depth fields to floating-point precision and beats the example baseline, yet misses the intervening shoreline by 8 m and reports a dry gauge where both the reference and baseline predict 0.36 m of water.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20591-phase-aliased-flood-scoring/verify_phys_20591.py",
+  "spec_issue": {
+    "loophole": "The title concerns coastal and overland flow dynamics, a hydraulic problem within the listed civil engineering domain. The tier2_simulation criterion, however, only requires objectively beating a public baseline and does not bind the metric, observation schedule, or full initial state. In the repro, two exact solutions on the same parabolic bed start with identical depth and opposite velocities. At every sampled half-period their entire depth fields, wet footprints, and speed magnitudes coincide. A reversed-flow submission therefore beats a slightly phase-offset baseline under a depth RMSE rule consistent with the wording, despite a signed discharge error of about 3.54 m^2/s at the first snapshot and an 8 m shoreline error at the omitted quarter period, where the baseline is exact. Even enforcing the governing equations and mass conservation would not distinguish the two trajectories without fixing the initial momentum or measuring a discriminating observable. The pending docker_benchmark adapter does not establish that a live verifier uses this rule; the repro demonstrates that the published criterion permits it.",
+    "proposed_fix": "Publish a versioned benchmark defining the governing model, terrain and forcing, full initial depth and signed momentum, boundary conditions, and wet/dry conventions. Have the verifier supply inputs and score depth, signed discharge, and shoreline position or flood-arrival time against reference trajectories at times that resolve transient inundation. Require separate tolerances per observable so a depth improvement cannot hide a failed shoreline or discharge prediction. Evaluate generalization on verifier-controlled held-out scenarios if the claim extends beyond the public cases, and describe a Tier 2 pass as simulation evidence rather than empirical validation of real-world forecast skill."
+  },
+  "references": [
+    "https://doi.org/10.20965/jdr.2016.p0615"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20654",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The tier2_simulation criterion permits fixed-seed baseline wins without requiring evaluation on unseen ecological outcomes. In a marine-reserve allocation counterexample, a memorized closure plan scores the maximum 1,600 on the public seed but ties the baseline at exactly 800 expected retained recruits across all 65,536 possible outcomes.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20654-fixed-seed-reserve-oracle/verify_phys_20654.py",
+  "spec_issue": {
+    "loophole": "The title names a broad marine conservation topic, and the Physical Sciences / Environmental Science / Ecology & Ecosystem Science labels do not define a specific decision or observable. The tier2_simulation criterion explicitly allows a fixed-seed container that beats a public baseline but does not require an information boundary or unseen evaluation scenarios. The artifact instantiates a reserve allocation task consistent with that wording: close one patch in each of 16 pairs before independent recruitment pulses, and score retained recruits. A submitted constant closure vector can encode the recruitment outcome from the public seed. It respects the closure budget and strictly beats the baseline on that seed without reading the seed at runtime. Exhaustive enumeration shows both plans average exactly 800 retained recruits, the optimum for any plan chosen without recruitment foresight. Thus checking reproducibility and a strict baseline win can reward memorization rather than better conservation decisions. This is a counterexample to the published criteria, not a claim that the pending docker_benchmark adapter was run or accepts a particular payload.",
+    "proposed_fix": "Narrow the entry to a defined ecological decision and specify the intervention budget, observation and action timing, scenario distribution, baseline policy, and scored observable. Use public fixed seeds for development only. Freeze the submitted policy before verifier-controlled evaluation, keep scenario seeds and latent outcomes outside the container, and expose only observations available at each decision point. Evaluate the policy and baseline on paired unseen scenarios with a prespecified improvement threshold and uncertainty rule, or use exact expected scores when tractable. Keep contributor-local runs for development rather than as the sole source of acceptance scores."
+  },
+  "model_provider": "openai"
+}

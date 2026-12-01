@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20642",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-20642 does not distinguish gas-phase CO2 removal from chemical conversion. A carbon-balanced reactor model gives a converter and a finite-capacity physical absorber identical inlet and outlet CO2 traces throughout a 10-minute test. Both remove 90% of inlet CO2 from the gas stream, but their product conversion is 90% and 0%, respectively. Reproducing the gas measurements, even in a lab, cannot resolve that difference.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20642-co2-removal-is-not-conversion/verify_phys_20642.py",
+  "spec_issue": {
+    "loophole": "The Environmental Engineering classification is appropriate, but the title covers two distinct outcomes: capture and conversion. The published tier3_hybrid_lab criteria for protocol_peer_review require reproducible screening followed by lab confirmation or expert review without specifying which observable establishes conversion. For the full 10-minute screening window, the model's two reactors have identical CO2 inlet and outlet fluxes and no net change in gas inventory. The converter sends 9 of 10 mol of inlet carbon to product; the absorber stores 9 mol as unchanged CO2. A submission could report 90% conversion by scoring inlet-minus-outlet CO2 alone. Neither repeated runs nor expert review of those same data identifies product formation. This is an ambiguity in the published acceptance criteria, not a claim about the behavior of an implemented verifier.",
+    "proposed_fix": "Split capture and conversion into separately scored claims. For conversion, prespecify feed conditions, the system boundary, the test interval, target products, and a pass threshold with measurement uncertainty. Score net CO2-derived carbon in the specified products divided by inlet CO2 carbon over the same interval. Require independent product quantification, background-carbon controls or isotope tracing when attribution is ambiguous, and a carbon balance that accounts for stored CO2 separately from products. For capture, specify the measurement window, loading or regeneration state, and whether transient uptake or sustained cyclic performance is being claimed. For an empirical pass under tier3_hybrid_lab, require qualifying experimental evidence; expert review can assess that evidence but should not substitute for missing measurements."
+  },
+  "references": [
+    "https://doi.org/10.52547/jrr.2302-1007"
+  ],
+  "model_provider": "openai"
+}

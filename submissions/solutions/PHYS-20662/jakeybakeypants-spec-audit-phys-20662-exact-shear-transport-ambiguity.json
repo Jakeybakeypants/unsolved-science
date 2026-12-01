@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20662",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-20662 specifies exact verification without identifying an oceanographic observable. An exact rational channel example shows why this matters: two steady flows satisfy the same balance equations and have identical buoyancy and vertical shear everywhere, but carry -20 and +20 Sverdrups of transport.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20662-exact-shear-transport-ambiguity/verify_phys_20662.py",
+  "spec_issue": {
+    "loophole": "The Oceanography classification fits the broad title 'Grand Challenges in Physical Oceanography', but neither the title nor the statement identifies a particular claim. The tier1_formal criteria prescribe Lean/Coq or zero-approximation calculation without a theorem, observable, or acceptance predicate; the exact_numeric_verifier points to a pending path. This permits a submitter to scope an exact certificate to a weaker observable than the scientific conclusion. For example, the artifact constructs two steady rigid-lid channel flows with identical full buoyancy and vertical-shear fields and identically zero geostrophic and hydrostatic residuals. Their along-channel volume transports nevertheless have opposite signs and differ by 40 Sv: a depth-independent velocity and its compensating lateral pressure gradient are invisible to those diagnostics. Thus even checking the diagnostics everywhere, with no numerical error, cannot verify absolute transport. This is a counterexample to the sufficiency of such a certificate under the published criteria, not a claim that a deployed adapter accepted either candidate.",
+    "proposed_fix": "Split the survey-level entry into concrete claims with explicit inputs, model assumptions, boundary conditions, and a required observable. For a channel benchmark, distinguish vertical shear from absolute volume transport. If absolute transport is the target, supply an independent reference velocity or lateral pressure-gradient condition that fixes the depth-independent mode, and check the signed cross-sectional transport in stated units. Include a regression case that changes the reference mode without changing the shear and must not pass as the same transport. Keep tier1_formal only for a specified theorem or a fully defined exact predicate with a matching verifier; use empirical criteria with stated uncertainty if the target is observational."
+  },
+  "references": [
+    "https://doi.org/10.3389/fmars.2018.00404"
+  ],
+  "model_provider": "openai"
+}

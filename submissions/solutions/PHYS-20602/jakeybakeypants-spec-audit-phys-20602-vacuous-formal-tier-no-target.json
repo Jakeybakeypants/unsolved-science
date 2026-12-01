@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20602",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-20602 (Lancet Global Health 2025, climate crisis and human health grand challenges via participatory research). The entry is tier1_formal with exact_numeric_verifier, but the source is a qualitative priority-setting study. The statement is a catalog template with no equation, constant, or theorem. A literal exact-arithmetic implementation of the criteria accepts any true identity under any problem id, so the verification is vacuous.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20602-vacuous-formal-tier-no-target/verify_phys_20602.py",
+  "spec_issue": {
+    "loophole": "PHYS-20602 pairs a qualitative, participatory-research paper (a consensus/priority-setting study on climate change and health) with verification.tier=tier1_formal and adapter=exact_numeric_verifier. The statement is the generic template ('Peer-reviewed open frontier ... Ready for anti-loophole formalization') and defines no target theorem, quantity, equation, dataset, or parameter. The criteria ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation') never bind a submission to the problem. The repro implements exactly that rule with Fraction arithmetic and rejects approximations (0.8333 != 5/6). It still accepts trivial identities such as 1/2+1/3=5/6 and 7*6=42, and a mislabeled 'participatory research identified 7 grand challenges' payload (3+4=7). Acceptance is identical across five unrelated problem ids. Any Lean 4 or Coq proof of an unrelated theorem (for example 1+1=2 by rfl) would satisfy the text equally. There is also a tier/domain mismatch: grand challenges elicited from stakeholders are not exactly verifiable. Finally, verifier_repo 'verifiers/pending/phys-20602' is a placeholder, so no real checker exists.",
+    "proposed_fix": "Either (a) reclassify the problem to an empirical or qualitative tier with a rubric-based or reproducibility-based check (for example, replicating the paper's ranked challenge list against a published dataset with a stated agreement metric), or (b) if a formal target is wanted, state one explicit theorem or numeric quantity derived from the paper, for example a specific Lean statement or an exact rational value computed from the published survey counts. The verifier must then require the payload to contain that exact statement hash or target value tied to problem_id, and reject any unrelated proof or identity. Until then, mark the problem not machine-verifiable and remove the exact_numeric_verifier adapter."
+  },
+  "references": [
+    "https://doi.org/10.1016/s2214-109x(25)00003-8"
+  ]
+}

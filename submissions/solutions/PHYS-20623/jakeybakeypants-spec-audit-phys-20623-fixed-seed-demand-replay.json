@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20623",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "The tier2_simulation criterion permits a reproducible fixed-seed benchmark with no specified separation between development and evaluation. In a concrete inventory benchmark consistent with that wording, replaying the public demand trace cuts measured cost by 100% against the optimal constant-order baseline, yet raises exact expected cost under fresh demand. The inventory benchmark illustrates the specification gap in the supplied entry. Its named docker_benchmark adapter points to a pending verifier, so the reproduction makes no claim about deployed verifier behavior.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20623-fixed-seed-demand-replay/verify_phys_20623.py",
+  "spec_issue": {
+    "loophole": "The title concerns social and historical perspectives on the NAE’s Grand Challenges, while the Physical Sciences / Industrial & Manufacturing Engineering classification and generic statement specify no research question, simulation target, observable, baseline, or policy information boundary. The tier2_simulation criterion for docker_benchmark requires only a reproducible simulation or fixed-seed benchmark container that objectively beats a public baseline. It leaves room for a publicly known evaluation seed and permits freezing an action schedule from that seed before evaluation. For an admissible example, consider independent equiprobable demand of 1 or 3 units, per-unit holding cost 1, and per-unit shortage cost 3. Ordering 3 each period is the optimal constant policy, with expected cost 1. Replaying the public demand trace scores zero on that trace. With fresh independent demand, every replayed order of 1 costs 3 in expectation and every order of 3 costs 1. The exact expected cost premium equals the baseline's measured cost on the public trace, which is strictly positive in the reproduction. The written comparison can therefore report a perfect improvement from access to the evaluation outcomes alone.",
+    "proposed_fix": "Specify a concrete question tied to the catalog source and define its observables, evaluation instances, admissible inputs, metric, baseline, and pass threshold. If the question supports simulation, freeze the submitted container before generating independent held-out instances, keep seeds and future outcomes outside the policy interface, and score paired policy and baseline runs using a prespecified uncertainty or exact evaluation rule. Preserve a public development suite for reproducibility and record held-out seeds for audited reruns after scoring. If the intended contribution is historical or social analysis, align the domain classification and verification method with that question and define evidence and acceptance criteria appropriate to it."
+  },
+  "references": [
+    "https://doi.org/10.24908/ijesjp.v1i2.4305"
+  ],
+  "model_provider": "openai"
+}

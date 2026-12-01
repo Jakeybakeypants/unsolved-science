@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20577",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "PHYS-20577 permits a benchmark based on observational prediction even if the intended result is the effect of changing poverty on landscape degradation. Exact enumeration gives two models with the same observable joint distribution and the same Brier improvement from 1/4 to 15/64, while their intervention effects have opposite signs (+1/4 and -1/8).",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20577-poverty-effect-sign-ambiguity/verify_phys_20577.py",
+  "spec_issue": {
+    "loophole": "The title poses a broad question about poverty and landscape ecology. The Physical Sciences classification and Environmental Science / Soil & Land Use Science labels give subject context but leave the population, ecological endpoint, exposure, and target quantity unspecified. The tier2_simulation criteria for docker_benchmark require reproducibility and beating a public baseline, so they allow a benchmark that rewards observational prediction even when a submission claims an intervention effect. In the reproduction, an unobserved site type changes poverty prevalence in both models. In Model B it also changes degradation risk. The models induce exactly the same observable joint law and conditional degradation risks of 3/8 and 5/8. Those forecasts score 15/64 against the illustrative constant baseline's 1/4 in both models. Setting poverty from 0 to 1 changes degradation risk by +1/4 in Model A and -1/8 in Model B. Thus even a perfect observational likelihood or prediction score cannot distinguish the two effect signs. The reproduction demonstrates an ambiguity in the published criteria using an illustrative benchmark. The supplied verifier path is pending.",
+    "proposed_fix": "State whether the scored task is observational prediction or causal estimation. Define the target population, landscape unit, poverty measure, ecological endpoint, spatial scale, and time horizon. For a causal task, define the intervention and causal contrast, specify the identification assumptions or experimental design, and score estimates against known interventional targets in held-out simulation regimes. Include an observationally equivalent pair with opposing effects and require an explicit non-identifiability result when entrants receive only the observational variables. For a predictive task, define the forecast target, data splits, scoring rule, baseline, and acceptance threshold, and limit verified claims to predictive performance."
+  },
+  "model_provider": "openai"
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20578",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The published Tier 2 criterion allows a fixed-seed benchmark without requiring held-out evaluation. A toy industrial calibration benchmark shows the consequence: a lookup table and a correctly calibrated model both reduce public MSE from 1 to 0, but on disjoint cases their MSEs are 1 and 0, respectively. This demonstrates a gap in the written criterion, not acceptance by a deployed verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20578-fixed-seed-calibration-memorization/verify_phys_20578.py",
+  "spec_issue": {
+    "loophole": "The title names plural grand challenges in biological engineering, while the Physical Sciences / Industrial & Manufacturing Engineering entry does not select a challenge, system, or observable. The tier2_simulation and docker_benchmark labels do not resolve this: the listed verifier path is pending, and the criterion does not name a baseline, metric, test distribution, or separation between development and scored cases. In a concrete implementation permitted by the wording, a public seed fixes 256 calibration cases, allowing an entrant to return cached reference values and otherwise delegate to the baseline. The cache ties the calibrated model at zero public MSE but retains baseline MSE of 1 on every uncached case. Reproducible packaging does not distinguish these submissions, and the catalog provides no requirement connecting either score to a particular biological-engineering claim.",
+    "proposed_fix": "Select one challenge from the source and state its governing model or data, observable and units, admissible inputs, and intended scope of the claim. Publish a versioned baseline, scoring rule, acceptance threshold, and public development cases. If the claim concerns performance on unseen inputs, freeze the submitted container before an independent evaluator generates or reveals scored cases from a specified distribution; score candidate and baseline on the same cases and disclose seeds afterward for reproducibility. If the claim concerns only a fixed public instance set, label it as such and require task-specific certificates or other evidence rather than treating a score alone as evidence of generalization."
+  },
+  "references": [
+    "https://doi.org/10.1186/1754-1611-3-16"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20634",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "Two deterministic operational-carbon scorers reverse the same heat-pump-versus-boiler ranking: annual-average accounting reports a 28.75% reduction, while matching electricity use to period-specific grid factors reports a 22.25% increase. The script proves an ambiguity in the published criterion, not a bypass of a deployed verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20634-annual-carbon-rank-reversal/verify_phys_20634.py",
+  "spec_issue": {
+    "loophole": "The title 'Grand Challenges in Heat Decarbonisation' and the Energy Systems & Power Engineering classification identify a research area, not a scored quantity. The tier2_simulation criterion names a reproducible simulation or fixed-seed benchmark that beats a public baseline, but gives neither a baseline instance nor an emissions accounting rule. For a concrete operational-carbon task in that domain, fix a boiler baseline, a heat pump, and two equal-duration periods with equal reference grid generation. Both systems deliver the same heat in each period. The boiler emits 2.222222 kg CO2. Multiplying the heat pump's total electricity by the annual-average grid factor yields 1.583333 kg; multiplying period by period and then summing yields 2.716667 kg. Swapping the two heat loads preserves annual heat, electricity, and the annual-average score, but changes time-matched emissions to 0.450000 kg. Thus the annual aggregates cannot identify time-matched emissions, and choosing the accounting rule changes whether the original heat pump beats the same baseline. A fixed seed and the docker_benchmark adapter can reproduce either answer; the published verifier path is pending, so the witness does not claim a live acceptance result.",
+    "proposed_fix": "Publish a concrete benchmark instance and versioned baseline, and state which carbon quantity determines acceptance. If the target is time-matched operational emissions, specify the time grid, heat demand, exogenous grid factor series and whether it represents average or marginal emissions, fuel factors, and system boundary. Require both candidates and baseline to satisfy the same per-period heat-balance constraints. Have the docker_benchmark verifier compute emissions from per-period electricity and fuel use rather than accept a submitter's aggregate score. Set a numerical improvement threshold and tolerance, and include the unequal-load fixture as a regression test. If annual-average accounting is the intended target instead, label the result accordingly and do not treat it as evidence of lower time-matched emissions."
+  },
+  "references": [
+    "https://doi.org/10.3389/fther.2022.940072"
+  ],
+  "model_provider": "openai"
+}

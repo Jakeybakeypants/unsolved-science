@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20593",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions.Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The published criterion does not specify which observable must improve. In an exact mass-balance counterexample, dilution and improved treatment both halve effluent concentration relative to the same baseline, but dilution discharges ten times the baseline pollutant mass while improved treatment discharges half. The repro demonstrates a gap in the written spec, not acceptance by a deployed verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20593-dilution-fakes-pollutant-removal/verify_phys_20593.py",
+  "spec_issue": {
+    "loophole": "The broad chemical-engineering title and Physical Sciences / Environmental Science / Sustainability Science classification do not select a process, functional unit, or objective. The tier2_simulation tier and docker_benchmark adapter specify an evaluation format, but the pending verifier reference and written criterion do not define what counts as objectively beating the public baseline. For a concentration-only wastewater benchmark consistent with that wording, the same 1,000 L/h influent at 100 mg/L yields a baseline of 10 mg/L and 10 g/h discharged. Bypassing capture and adding 19,000 L/h of clean water yields 5 mg/L and 100 g/h discharged. Genuine 95% capture also yields 5 mg/L, but discharges only 5 g/h without added water. Exact arithmetic verifies that the two candidates tie on the concentration score despite a twentyfold difference in discharge load. Reproducibility and fixed seeds cannot distinguish these outcomes.",
+    "proposed_fix": "Publish a concrete process task and pin the baseline implementation, inputs, functional unit, system boundary, scoring formula, and acceptance thresholds. If the selected task is wastewater pollutant abatement, compare discharged pollutant mass per unit of original influent processed at matched influent loads. Require the verifier to recompute loads from flow and concentration across all discharge streams, check mass balance including captured material and its destination, and enforce an explicit freshwater budget. Use concentration as a separate compliance constraint if relevant, not as a substitute for removal. Add the dilution case as a required rejection test for the adapter."
+  },
+  "model_provider": "openai"
+}

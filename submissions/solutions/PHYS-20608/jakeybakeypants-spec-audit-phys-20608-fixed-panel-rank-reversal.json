@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20608",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The published fixed-seed criterion does not say whether a method must predict new organisms in known populations or transfer to new populations. In a reproducible organismal response benchmark, a slot lookup beats the baseline on held-out organisms in the fixed panel (MSE 0.0625 versus 1.0625) but loses to the same baseline on independent population panels (2.0625 versus 1.0625).",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20608-fixed-panel-rank-reversal/verify_phys_20608.py",
+  "spec_issue": {
+    "loophole": "The title calls for synthesis in organismal biology, while the Physical Sciences / Environmental Science / Ecology & Ecosystem Science classification does not identify a target observable or the unit over which a result must generalize. The tier2_simulation criterion permits a reproducible fixed-seed container that beats a public baseline. The docker_benchmark adapter specifies how to run the submission, not how to split the data, and the supplied verifier path is marked pending. The repro gives two interpretations of the published rule with opposite acceptance decisions. It fits a slope lookup keyed only by population slot using calibration organisms, with no access to held-out organism outcomes. On distinct test organisms in the same eight populations, MSE is 0.0625 versus 1.0625 for the pooled baseline. On independently drawn populations, the slots carry no information about the new slopes: exact averaging over all 256 equally likely panels gives MSE 2.0625 versus 1.0625. The same frozen predictor, baseline, metric, and response law produce a reversal solely from changing the holdout unit. This demonstrates ambiguity in the published criterion, not a bypass of a deployed verifier.",
+    "proposed_fix": "Extract a specific organismal-biology question from the source and define the observable, units, target population, and data available at prediction time. State whether success means predicting more organisms within known populations or transferring to unseen populations. For transfer, lock the submission before generating held-out population panels, split by population rather than organism, and do not expose panel seeds or calibration labels for test populations unless adaptation is explicitly part of the task. Run the frozen baseline on the same panels and predefine the loss, aggregation, improvement threshold, and uncertainty rule. Keep the tier2_simulation designation once an executable verifier implements those checks; report within-population performance separately if it is also of interest."
+  },
+  "references": [
+    "https://doi.org/10.1093/biosci/biu164"
+  ],
+  "model_provider": "openai"
+}

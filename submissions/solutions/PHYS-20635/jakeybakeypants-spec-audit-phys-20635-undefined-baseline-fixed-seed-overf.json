@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20635",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-20635 (habitat science grand challenge, ICES JMS 2021). The tier2_simulation / docker_benchmark criteria ask to 'beat the public baseline' on a fixed-seed benchmark, but define no simulator, metric, baseline, held-out seeds, or identifiability requirement. A stdlib repro shows a seed-replay memoriser beats both the baseline and the true mechanism on the fixed seed but is worse than the true model on fresh seeds, and that collinear habitat drivers give identical outputs under contradictory mechanistic attributions.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20635-undefined-baseline-fixed-seed-overf/verify_phys_20635.py",
+  "spec_issue": {
+    "loophole": "The criteria 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline' leave the problem unformalized: (1) no 'public baseline', score metric, simulator, or data-generating process is defined (verifier_repo verifiers/pending/phys-20635 is a placeholder), so 'objectively beating' is undefined. (2) A fixed seed makes the benchmark an overfittable target. The repro generates a toy stage-structured habitat to productivity series with seed 12345; a memoriser that replays the seeded noise gets RMSE 0, beating the mean baseline and even the true data-generating mechanism (RMSE about 1.0). On 200 fresh seeds it is about 1.4x worse than the true model, so the fixed-seed win measures nothing. (3) The title names stage-structured responses, nonlocal drivers, and mechanistic associations among habitat variables. These are structural claims, but an output-only score cannot test them. With collinear habitat variables (Gram determinant about 0), parameter sets (2,0), (0,1), and (1,0.5) give identical productivity predictions (max difference about 0), so contradictory mechanisms all score identically. (4) Tier2 with compute_runs_on=contributor_local means results are not independently re-executed; the open-ended 'grand challenge' also has no success threshold.",
+    "proposed_fix": "Specify a concrete simulator (stage-structured population model with explicit nonlocal habitat-driver kernels), a named baseline implementation with a pinned version, and a metric such as out-of-sample CRPS or RMSE on held-out simulated and real stock time series. Have the verifier draw secret seeds at evaluation time and require a pass margin across many seeds with confidence intervals. Forbid reading or replaying the generator state. Add identifiability tests: recovery of stage-specific and nonlocal driver coefficients, scored on perturbed or intervention scenarios with decorrelated habitat variables. Replace contributor_local execution with maintainer-run containers."
+  },
+  "references": [
+    "https://doi.org/10.1093/icesjms/fsaa236"
+  ]
+}

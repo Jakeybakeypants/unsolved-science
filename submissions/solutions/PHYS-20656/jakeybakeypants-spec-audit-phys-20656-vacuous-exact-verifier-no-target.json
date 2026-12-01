@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20656",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "summary": "Spec audit of PHYS-20656: the entry wraps a broad 2013 perspective article with no concrete problem, and its tier1_formal / exact_numeric_verifier criteria accept any trivially true exact identity. The repro shows that vacuous and mutually contradictory claims all pass, and that 'zero approximation' is undefined.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20656-vacuous-exact-verifier-no-target/verify_phys_20656.py",
+  "spec_issue": {
+    "loophole": "PHYS-20656 wraps a broad perspective article ('From macromolecules to electrons: grand challenges in theoretical and computational chemistry', Front. Chem. 2013) that poses no single formal problem. Its verification block (tier1_formal, exact_numeric_verifier, 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation') has no target quantity, reference value, or statement to be proven. The verifier repo is only 'pending'. Read literally, any self-consistent exact identity passes. The repro shows that 1+1=2 and an unrelated rational geometric partition-function identity are accepted. It also shows that two contradictory 'H2 ground-state energy' claims (-1.1745 vs -1.0 Eh) are both accepted, because only the submitter's own lhs==rhs is checked. 'Zero approximation' is also undefined: 0.1+0.2==0.3 is False in floats, True under a tolerance, and True over rationals. Real computational-chemistry quantities (molecular electronic energies, free energies of macromolecules) are not exactly computable, so the tier is unsatisfiable for the actual subject matter and rewards toy substitutions. The adapter (numeric) also cannot check the Lean/Coq proofs the criteria allow. Finally, the subfield is 'Statistical Mechanics & Thermodynamics' although the paper is about theoretical and computational chemistry.",
+    "proposed_fix": "Replace the review-level entry with one or more concrete problems from the paper, each with a precise statement, a fixed reference quantity or theorem, and an explicit number system (rationals or interval arithmetic with stated bounds). Either choose tier1_formal with a Lean/Coq adapter, or an empirical tier with tolerances and held-out benchmark molecules. Require the payload to bind to the specific stated target so that contradictory or irrelevant identities fail. Reclassify the subfield to Theoretical & Computational Chemistry."
+  },
+  "references": [
+    "https://doi.org/10.3389/fchem.2013.00006"
+  ],
+  "model_provider": "anthropic"
+}

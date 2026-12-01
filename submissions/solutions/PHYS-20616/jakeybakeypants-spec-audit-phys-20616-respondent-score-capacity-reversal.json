@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20616",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "A reproducible benchmark can perfectly predict survey respondents yet reverse the population ranking for the same botanical-capacity indicator. An exact-arithmetic witness gives two observationally identical populations and a worst-case contrast error of at least 80 percentage points.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20616-respondent-score-capacity-reversal/verify_phys_20616.py",
+  "spec_issue": {
+    "loophole": "The title frames a real-world U.S. botanical-capacity assessment. Its Environmental Science / Conservation & Biodiversity classification is consistent with that subject, but the catalog defines no capacity outcome, target population, or sampling requirements. The tier2_simulation criteria for the pending docker_benchmark adapter require reproducibility and a public-baseline win without specifying what population the score must represent. The witness instantiates an illustrative benchmark for a binary indicator such as whether an institution has dedicated botanical staff. With 20 respondents out of 100 institutions per region, the candidate beats a pooled baseline on held-out respondents (Brier loss 0 versus 0.25). Two full populations agree on every observed record and on the frame counts but have regional contrasts of +1 and -0.6. In the second population the candidate ranks the regions backward and loses to the same baseline (0.80 versus 0.25). This is a counterexample to the written acceptance criterion's sufficiency, not a claim about the source survey or an executed verifier.",
+    "proposed_fix": "Define the capacity indicator, institutional frame, reference period, and population estimand before enabling the adapter. Pin a benchmark dataset, metric, baseline, and acceptance threshold for that estimand. For population claims, require evidence that addresses nonresponse, such as a probability-based follow-up of nonrespondents with documented weights and uncertainty. Without such evidence or justified identifying assumptions, require identification bounds and disallow a directional ranking if those bounds include zero. Keep respondent-only or synthetic simulation wins explicitly scoped to those datasets rather than treating them as verification of real-world botanical capacity."
+  },
+  "references": [
+    "https://doi.org/10.3375/043.035.0112"
+  ],
+  "model_provider": "openai"
+}

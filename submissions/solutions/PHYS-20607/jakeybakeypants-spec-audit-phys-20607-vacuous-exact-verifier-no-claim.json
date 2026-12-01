@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20607",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-20607 ('Human health and environmental sustainability: the 21st century's grand challenges'). The entry is a broad 2016 health/sustainability commentary but is assigned tier1_formal with exact_numeric_verifier and criteria 'Lean/Coq proof or exact algebraic/numeric verification'. No theorem, equation, quantity or tolerance is defined, so any trivial exact identity satisfies the criteria. The attached script demonstrates this.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20607-vacuous-exact-verifier-no-claim/verify_phys_20607.py",
+  "spec_issue": {
+    "loophole": "PHYS-20607 is paired with tier1_formal / exact_numeric_verifier, whose criteria ask for a 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. The statement is a generic catalog template whose only numbers are bibliographic metadata (2016, 20 citations). It defines no theorem, equation, quantity, dataset or acceptance threshold. The source is a broad policy-oriented health and sustainability commentary (DOI prefix 10.1016/s2214-109x, a global-health journal), filed under Climate Science & Climate Change, and contains no formalizable conjecture. The criteria are therefore vacuous. A literal implementation accepts any exact rational identity (for example 1/3 == 2/6, or an exact geometric-series sum) as a valid submission, and a Lean proof of 1+1=2 would equally satisfy the text. The verdict is invariant to problem_id, so the same payload passes for unrelated problems, and no contribution can be tied to the scientific topic. The verifier_repo is also 'pending', so nothing else constrains submissions. The repro script shows the statement has zero scientific parameters, trivial payloads pass, and the verdict is identical across five unrelated problem ids.",
+    "proposed_fix": "Either (a) replace the entry with a concrete, formalizable target extracted from the source, such as a specific inequality, model identity or emissions-accounting balance with explicit variables, hypotheses and a Lean/numeric statement the verifier must check, with the problem_id and a hash of the target statement bound into the payload; or (b) reclassify it to an empirical or expert-review tier (for example tier3_expert or a data-driven adapter with named datasets, metrics and held-out thresholds) and correct the subfield to a health/sustainability category. Until then, mark the verification as not_applicable and reject payloads that do not reference a specific theorem or quantity defined in the spec."
+  }
+}

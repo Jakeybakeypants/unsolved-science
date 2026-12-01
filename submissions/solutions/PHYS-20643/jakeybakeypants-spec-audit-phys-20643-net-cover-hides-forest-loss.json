@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20643",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-20643 leaves the scored forest observable undefined. In a deterministic example, a cover-only forecast beats persistence with 0 versus 5.5 ha held-out MAE in two landscapes with identical cover histories, even though one retains all mature forest and gains 400 Mg C of live biomass carbon while the other loses 20 ha of mature forest and 2,800 Mg C. The script demonstrates an ambiguity in the written criterion, not acceptance by the pending adapter.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20643-net-cover-hides-forest-loss/verify_phys_20643.py",
+  "spec_issue": {
+    "loophole": "The broad title, 'Grand Challenges: Forests and Global Change,' and the Environmental Science / Sustainability Science classification do not specify whether success means forecasting total forest cover, mature-forest retention, carbon-stock change, or another outcome. The tier2_simulation criterion requires a reproducible simulation or fixed-seed container beating a public baseline, but it names no observable, dataset, baseline implementation, or scoring rule. A cover-only trend forecast is therefore not ruled out by the written criterion. The repro constructs two landscapes with exactly the same annual total cover and identical held-out cover scores. Their decade-scale live biomass carbon changes have opposite signs and differ by 3,200 Mg C, so any single carbon-change estimate based on those cover inputs incurs at least 1,600 Mg C absolute error in one of the two cases. Reproducibility and Docker execution do not resolve that non-identifiability.",
+    "proposed_fix": "Scope the entry to a named prediction task. Pin the target definitions, units, spatial and temporal support, versioned data and baseline, held-out split, metric, and minimum improvement in a maintainer-owned Docker verifier. If the target is total forest cover, explicitly limit the verified claim to that observable. If the claim includes mature-forest retention or live biomass carbon change, supply independent reference data for each claimed target and require separate passing thresholds so a perfect cover score cannot compensate for failure on either. Include a regression test with identical total cover but different forest-class transitions. Keep the tier2_simulation verifier pending until the fixed baseline and scoring rules are implemented."
+  },
+  "references": [
+    "https://doi.org/10.3389/ffgc.2018.00001"
+  ],
+  "model_provider": "openai"
+}

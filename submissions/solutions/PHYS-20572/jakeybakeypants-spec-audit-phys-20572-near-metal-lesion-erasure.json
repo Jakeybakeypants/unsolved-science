@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20572",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "For the Biomedical Engineering problem “AAPM CT metal artifact reduction grand challenge,” a deterministic synthetic CT phantom demonstrates that global nonmetal RMSE can favor a correction that erases all 30 HU of a near-metal lesion's contrast over a correction that preserves it. The catalog's two-stage review criteria do not require a signal-preservation check.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20572-near-metal-lesion-erasure/verify_phys_20572.py",
+  "spec_issue": {
+    "loophole": "The title identifies a CT metal artifact reduction challenge, but the tier3_hybrid_lab / protocol_peer_review entry specifies neither a screening metric nor a mandatory check for preservation of near-metal structures at either stage. A reproducible global-RMSE screen followed by expert review is compatible with the written criteria even if the reviewer is not required to test local feature preservation. On the same synthetic corrupted input, a correction that removes the streak and fills a fixed peri-implant region with background scores about 0.63 HU global nonmetal RMSE but reduces a 29-pixel lesion from 30 HU contrast to zero. A correction that leaves a weak streak scores about 1.29 HU while preserving all 30 HU. Both use the same nonmetal mask and clean reference. No upper RMSE threshold can accept the preserving output while rejecting the erasing output. This is a counterexample to a screening rule permitted by the catalog text, not a claim about the official AAPM scoring implementation or an actual reviewer decision.",
+    "proposed_fix": "Pin the official challenge protocol, data version, and scoring implementation if challenge performance is the target. Define the reference images, metal masks, near-metal strata, and a mandatory local signal-preservation gate in addition to aggregate artifact error. On held-out feature-positive and feature-negative cases, require prespecified limits for contrast recovery or task-based detectability and for false positives, with thresholds and uncertainty calculated at the independent scan or patient level. Require stage-two reviewers to document these checks, and state which claims can be supported by review alone and which require independent phantom or clinical confirmation."
+  },
+  "references": [
+    "https://doi.org/10.1002/mp.70050"
+  ],
+  "model_provider": "openai"
+}

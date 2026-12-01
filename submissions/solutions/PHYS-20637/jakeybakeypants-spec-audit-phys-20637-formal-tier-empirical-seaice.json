@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20637",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-20637 (Subseasonal to seasonal Arctic sea-ice prediction): the entry is tier1_formal with exact_numeric_verifier and zero-approximation criteria, but the underlying problem is an empirical, chaotic forecasting challenge with no formal statement. A stdlib repro shows exact rational arithmetic gives a lookup-table memorizer a perfect skill score of exactly 1 on a submitter-chosen dataset while its out-of-sample skill is negative.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "PHYS-20637 is classified tier1_formal / exact_numeric_verifier with criteria 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. The source (Arctic sea-ice S2S prediction, a grand challenge of climate science) is an empirical forecasting problem on a chaotic system, with no theorem or exact target. The statement is a generic template and defines no observable (extent, area, concentration, thickness), lead time, region, dataset, train/test split, baseline or skill metric. Exact arithmetic only certifies the computation of a score on a dataset the submitter picks. The repro generates an AR(1) anomaly series and shows a lookup-table memorizer of the verification targets achieves exactly skill = 1 against persistence (Fraction arithmetic, zero approximation), while on an independent realization the same predictor has negative skill. Any claimed forecast skill can therefore be 'verified' exactly without being scientifically meaningful, and different metrics (MSE vs MAE) give different verdicts with no specified choice.",
+    "proposed_fix": "Reclassify to an empirical tier (held-out statistical verification) or define a concrete formal sub-problem. Fix the observable (e.g. NSIDC September pan-Arctic extent), lead times, the dataset and a hidden, time-separated test period (e.g. forecasts issued before the verification years), a baseline (damped persistence or linear trend), and a single skill metric with a required margin and confidence interval. Require forecasts submitted before the verification data are released, and forbid in-sample or index-keyed lookup predictors."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20637-formal-tier-empirical-seaice/verify_phys_20637.py",
+  "references": [
+    "https://doi.org/10.1016/j.aosl.2021.100052"
+  ]
+}

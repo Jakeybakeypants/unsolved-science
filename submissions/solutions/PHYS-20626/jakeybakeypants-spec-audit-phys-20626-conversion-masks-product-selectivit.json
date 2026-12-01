@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20626",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-20626 does not define what a catalyst discovery benchmark should optimize. In a mass-balanced kinetic simulation, a candidate beats a baseline by 58% on reactant conversion while producing over 500 times less desired product. Two candidates with identical conversion at every residence time differ 999-fold in desired-product yield. This is a counterexample to the published criterion's ability to distinguish objectives, not a claim of acceptance by a live verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20626-conversion-masks-product-selectivit/verify_phys_20626.py",
+  "spec_issue": {
+    "loophole": "The title, 'Grand challenges on accelerating discovery in catalysis,' names a broad research agenda. Physical Sciences / Materials Science / Computational Materials Science is a plausible classification, but neither that classification nor the statement specifies a reaction, target product, or discovery objective. The tier2_simulation criterion requires 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline,' but names neither the observable to score nor the baseline. The docker_benchmark adapter points to a pending verifier path. In the repro, two irreversible first-order channels compete for the same feed. Conversion depends only on the sum of their rate constants; desired-product yield also depends on how that sum is split. A conversion-based benchmark would rank the candidate above the baseline, while a yield-based benchmark would reverse the ranking under exactly the same conditions. A fixed seed or even the entire noiseless conversion curve cannot recover the missing branch information. Neither ranking alone establishes that a search method accelerates discovery.",
+    "proposed_fix": "Define a concrete milestone before enabling automated verification. For a catalyst-performance milestone, publish the reaction, desired product, operating conditions, simulator version, baseline, and a product-resolved metric such as desired-product yield at a fixed residence time. Require a mass balance and verifier-side scoring from product-resolved outputs; do not accept total conversion as a substitute. If the intended result is faster discovery, define a qualifying catalyst by that physical metric, then compare search methods against a pinned public baseline on evaluator-controlled held-out tasks using a fixed oracle-call budget and a prespecified success or time-to-hit metric. Put the scoring rules and pass threshold in the benchmark specification rather than leaving them to the submitted container."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.cattod.2021.10.001"
+  ],
+  "model_provider": "openai"
+}

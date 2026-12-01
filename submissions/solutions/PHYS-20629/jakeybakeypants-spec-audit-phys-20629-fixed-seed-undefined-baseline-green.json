@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20629",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-20629 (ACS GCI Roundtable perspective on greener hydraulic fracturing chemicals). The tier2_simulation/docker_benchmark criterion ('fixed-seed benchmark beating the public baseline') has no defined simulator, metric, baseline or held-out protocol, the verifier is still pending, and the subfield is likely misclassified. A stdlib-only repro shows a zero-skill fixed-seed memorizer beating the baseline, and a verdict flip under an unspecified efficacy/toxicity weighting.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20629-fixed-seed-undefined-baseline-green/verify_phys_20629.py",
+  "spec_issue": {
+    "loophole": "PHYS-20629 is a qualitative perspective paper (Energy & Fuels 2020, doi 10.1021/acs.energyfuels.0c00933) on greener chemical alternatives in hydraulic fracturing. The catalog nevertheless assigns tier2_simulation / docker_benchmark with the criterion 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline'. (1) No simulator, state variables, units, scoring function or 'public baseline' is defined, and verifier_repo is 'verifiers/pending/phys-20629', so 'beating the baseline' is unidentifiable. (2) The verifier is a fixed-seed benchmark with compute_runs_on=contributor_local, so the seed and scenarios are known to the submitter. The repro builds a 40-scenario, 6-formulation seeded benchmark. A lookup-table memorizer of the seed-0 argmax beats the baseline by about +1.3 score units on the fixed seed. That margin is several held-out standard deviations above zero. On 2000 held-out seeds its mean margin is about 0 and its win rate is about 50%, so it has no real skill. (3) A 'greener' objective is multi-objective (efficacy, friction reduction, toxicity, biodegradability, cost, water use) but no weights or constraints are specified. In the repro a fluid with efficacy 1.0 and toxicity 0.9 beats one with 0.6 and 0.1 at lambda=0.1 and loses at lambda=1.0, so the 'objective' winner is a free choice. (4) The catalog statement is a generic template with no concrete open problem. The subfield 'Civil & Structural Engineering' (T10635) also looks mismatched with a chemical and petroleum engineering and environmental-chemistry paper.",
+    "proposed_fix": "Replace the template with a concrete, self-contained problem: a published reservoir and fluid-chemistry model with explicit units, a pinned baseline fluid recipe with a recorded score, and a stated multi-objective metric (for example, minimum friction reduction as a hard constraint, then minimize a toxicity or green-chemistry index with fixed weights, or report a Pareto front). Evaluate on hidden, freshly drawn seeds and scenarios that the verifier generates server-side, with a confidence interval or paired significance test against the baseline, never a single fixed seed. Forbid embedding seed-derived lookup tables. Alternatively, downgrade the entry to a literature or reduction tier until a verifier exists. Reclassify the subfield to Chemical or Petroleum Engineering / Environmental Chemistry."
+  },
+  "references": [
+    "https://doi.org/10.1021/acs.energyfuels.0c00933"
+  ]
+}

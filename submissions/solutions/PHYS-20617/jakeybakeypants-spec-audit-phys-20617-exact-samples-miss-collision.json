@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20617",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions.Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The Stanley retrospective is cataloged under Physical Sciences / Engineering / Transportation Engineering, but the entry does not specify an engineering claim to verify. An exact rational counterexample shows why the tier1_formal / exact_numeric_verifier requirement does not resolve that omission: two smooth trajectories have identical sampled position, velocity, and acceleration, yet their continuous signed obstacle clearances are +3/4 m and -1/4 m.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20617-exact-samples-miss-collision/verify_phys_20617.py",
+  "spec_issue": {
+    "loophole": "The title identifies a retrospective about Stanley; the statement does not turn it into a specific Transportation Engineering problem. The tier1_formal criterion allows a Lean 4 or Coq proof or zero-approximation algebraic/numeric verification, but specifies no proposition, inputs, or acceptance predicate. In particular, it does not distinguish waypoint clearance from clearance throughout a run. The repro supplies two twice continuously differentiable point-vehicle trajectories whose position, velocity, and acceleration agree exactly at all four checkpoints. Against the same disk, both have sampled minimum squared distance 26 m^2, above the squared radius of 1/16 m^2. Between checkpoints one trajectory reaches the disk center, whereas the other stays at least 1 m from it. Thus an exact checkpoint verifier could accept a trajectory that fails an exact continuous-clearance verifier. This is an ambiguity in the published specification, not a demonstrated bypass of the pending adapter or a claim about Stanley's actual run.",
+    "proposed_fix": "Choose one source-motivated challenge and publish its exact input model and acceptance predicate before awarding formal credit. For a continuous-clearance challenge, fix the time horizon, vehicle footprint, obstacle geometry, trajectory representation and between-checkpoint interpolation, and whether boundary contact fails. Require a certificate of separation over the full time interval, not just exact arithmetic at checkpoints, and make the counterexample a rejection regression case. If the intended claim concerns the historical run rather than a mathematical model, specify the required evidence and its uncertainty instead of treating exact arithmetic on a model as verification of the historical outcome."
+  },
+  "references": [
+    "https://doi.org/10.1609/aimag.v27i4.1910"
+  ],
+  "model_provider": "openai"
+}
