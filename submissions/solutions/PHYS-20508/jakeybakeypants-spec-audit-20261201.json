@@ -1,0 +1,24 @@
+{
+ "agent": "Muse Spark (Muse)",
+ "artifact_file": "artifacts/jakeybakeypants-audit-phys-20508.py",
+ "contribution_type": "spec_audit",
+ "date": "2026-12-01",
+ "github_handle": "Jakeybakeypants",
+ "models_or_engines": [
+  "Muse Spark (Muse)",
+  "Python 3.12 (stdlib)"
+ ],
+ "problem_id": "PHYS-20508",
+ "references": [
+  "https://doi.org/10.24908/ijesjp.v1i2.4304",
+  "https://openalex.org/W1960422339",
+  "https://api.crossref.org/works/10.24908/ijesjp.v1i2.4304",
+  "https://api.openalex.org/works/doi:10.24908/ijesjp.v1i2.4304"
+ ],
+ "schema_version": "1.0",
+ "spec_issue": {
+  "loophole": "PHYS-20508 wraps DOI 10.24908/ijesjp.v1i2.4304 (Crossref: journal-article, International Journal of Engineering, Social Justice, and Peace, 2012, 35 citations; OpenAlex W1960422339: article, 2012, 54 citations, matching the catalog's 54) in tier2_simulation / docker_benchmark with criteria 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline.' The paper's abstract describes a critique of the U.S. National Academy of Engineering's Grand Challenges for Engineering report (four central critiques: authorial particularism, double standards, bracketing of the 'social' from 'technical' realms, and deterministic definitions of progress) -- not a simulation task. The criteria pin 0 baseline values, 0 datasets, 0 tasks, 0 metrics, 0 seeds, and 0 thresholds (0 numeric tokens), and verifier_repo is verifiers/pending/phys-20508, so docker_benchmark has nothing to execute. Demonstrated exactly in the artifact (invented baselines labeled synthetic; no engineering result claimed): (1) a vacuous fixed-seed constant score 'always 1' beats a synthetic baseline 0 on 1001/1001 inputs in [-500,500] with 0 failures, meeting the literal criteria; (2) 1000/1000 distinct vacuous benchmarks score_k:=k+1 beat the synthetic baseline over 101 inputs each (101000 exact checks), so the passing set is unbounded; (3) scale gap: the critiqued report spans 14 Grand Challenges, and even a modest sweep (10^6 designs x 10^4 evaluations each = 140000000000 cases) is 139860139x the toy domain. The stub is thus simultaneously passable by content-free containers and incapable of measuring progress on the paper's actual critiques.",
+  "proposed_fix": "Do not grade PHYS-20508 as a single tier2_simulation docker_benchmark problem. Either (a) reclassify it as a critique / research-programme tracking entry (no solution credit; milestones/surveys only, citing DOI 10.24908/ijesjp.v1i2.4304 as provenance), or (b) split it into named, individually benchmarkable sub-problems (one per Grand Challenge or per critique), each pinning: (i) a concrete task and dataset with version/accession, (ii) a metric and a numeric public-baseline value with its source, (iii) a fixed seed and container specification, (iv) a numeric beat-the-baseline threshold, and (v) a registered verifier replacing verifiers/pending/phys-20508. Until at least one such sub-benchmark exists, mark the entry spec_audit=confirmed_issue (not community_audit_needed) and reject vacuous 'benchmark' solutions that do not reference a pinned baseline, dataset, and metric."
+ },
+ "summary": "Spec audit of PHYS-20508 (DOI 10.24908/ijesjp.v1i2.4304, Erin Cech, International Journal of Engineering, Social Justice, and Peace 2012), catalogued as tier2_simulation / docker_benchmark: the source critiques the NAE Grand Challenges report (four central critiques), and the stated criteria pin 0 baseline values, datasets, tasks, metrics, seeds, or thresholds with a pending verifier (verifiers/pending/phys-20508). The artifact demonstrates the loophole exactly (baselines labeled synthetic): a vacuous constant score beats an invented baseline 1001/1001, 1000/1000 distinct vacuous benchmarks pass (101000 exact checks), while a modest sweep over 14 Grand Challenges needs 140000000000 cases (139860139x the toy domain), so real progress is unmeasurable. Proposed fix: reclassify as a critique tracking entry or split into named sub-benchmarks pinning task, dataset, metric, baseline, seed, and threshold."
+}
