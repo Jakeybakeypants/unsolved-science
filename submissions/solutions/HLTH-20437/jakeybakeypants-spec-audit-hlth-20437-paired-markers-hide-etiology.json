@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20437",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The tier3_hybrid_lab protocol does not distinguish confirming the MRI and CSF findings from resolving their etiology. Two exact synthetic populations agree on the full joint distribution of the findings and on each marker's positive rate by etiology, yet put the probability of etiology A in a child with both findings at 36.67% versus 96.67%. The same reproducible phenotype screen can therefore support opposite etiologic decisions unless confirmation tests the diagnosis itself.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20437-paired-markers-hide-etiology/verify_hlth_20437.py",
+  "spec_issue": {
+    "loophole": "The title identifies two clinical findings in two children, while the catalog statement never specifies whether a solution must reproduce those findings or explain them. The tier3_hybrid_lab criteria and protocol_peer_review adapter require reproducible screening followed by lab confirmation or expert review, but do not say what the second stage must confirm. A submission could fit the paired MRI/CSF phenotype, nominate an etiology, and offer independently reproduced marker results without testing the etiologic claim. The exact-arithmetic counterexample holds etiology prevalence, the full unlabeled MRI/CSF distribution, and even both individual markers' etiology-specific positive rates fixed. Changing only the dependence between markers within etiologies yields P(A | both positive) of 11/30 versus 29/30 and reverses the equal-loss diagnostic decision. Thus even the stronger screen that checks all these quantities cannot distinguish the explanations. This audits the written acceptance criteria, not a deployed verifier, and does not infer either child's diagnosis.",
+    "proposed_fix": "Specify the intended endpoint from the source: descriptive confirmation, patient-specific etiologic adjudication, or validation of a general diagnostic rule. If the endpoint is etiologic, define eligible alternative explanations and require the confirmation or expert-review stage to evaluate evidence that discriminates among them, independently of simply reconfirming MRI lesions or CSF bands. For a population-level rule, prespecify a reference adjudication process, ascertainment, evaluation on jointly measured markers with reference labels, and decision and uncertainty criteria. For the original cases, specify what independent case-level evidence would count and permit an indeterminate result when it is unavailable. Credit marker replication only as descriptive evidence, not etiologic resolution."
+  },
+  "references": [
+    "https://openalex.org/W2608234699"
+  ],
+  "model_provider": "openai"
+}

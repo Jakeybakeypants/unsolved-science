@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20414",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "For a seizure-detection claim within this epilepsy overview, two detectors on the same synthetic recording have identical pooled one-second confusion matrices and false-alarm event counts, but detect 100% versus 10% of seizure onsets. The published hybrid review criteria do not specify which endpoint must be verified.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20414-seizure-window-event-aliasing/verify_hlth_20414.py",
+  "spec_issue": {
+    "loophole": "The review title and the Health Sciences / Neurology & Neurosurgery classification identify a topic, not a testable claim. The tier3_hybrid_lab criteria name a reproducible first stage and lab confirmation or expert review as a second stage, but do not bind either stage of protocol_peer_review to a specific endpoint. For seizure-onset detection, this leaves room to substitute duration-weighted window classification for event-level detection. The repro holds the recording and labels fixed: both alarm streams yield TP=3000, FP=20, FN=900, TN=56080 at one-second resolution and one false-alarm episode. One detects all 100 onsets in the first five seconds; the other detects only the 10 longest seizures. Even independent replication of the pooled window scores would not distinguish these claims. This is an ambiguity in the published criteria, not a claim that the pending adapter was run or that a reviewer would necessarily accept either detector.",
+    "proposed_fix": "Split the overview into claim-specific entries. For a seizure-onset detection entry, require an independently labeled, patient-disjoint test cohort, a frozen alarm threshold, a prespecified onset matching interval with one-to-one matching, and explicit rules for merging alarms and counting duplicates. Set acceptance thresholds for event-level sensitivity and false alarms per monitored hour, with uncertainty estimated at the patient level. Report pooled window metrics only as secondary outcomes. Require that the second stage assess the same endpoints on independent evidence, and distinguish review of a protocol from empirical confirmation."
+  },
+  "references": [
+    "https://openalex.org/W2749504649"
+  ],
+  "model_provider": "openai"
+}

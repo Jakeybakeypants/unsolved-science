@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20451",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "HLTH-20451 does not distinguish detecting cases that warrant medicolegal review among historically investigated deaths from detecting them among all eligible deaths. A fixed-seed synthetic benchmark gives the candidate 90% versus 70% labeled-case recall, yet two worlds with identical benchmark records, review budgets, and target prevalence give the candidate population recall margins of +60 and -40 percentage points.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20451-selective-verification-rank-reversa/verify_hlth_20451.py",
+  "spec_issue": {
+    "loophole": "The title concerns Japan's death-investigation system before organ transplantation practice; Health Sciences is a reasonable broad domain, but the Surgery & Surgical Specialties classification does not specify a surgical endpoint or resolve the forensic and health-system question. The statement supplies no operational target, eligible cohort, or independent reference-label protocol. The tier2_simulation criterion permits a reproducible fixed-seed benchmark that beats a public baseline, and docker_benchmark can rerun that comparison without testing whether the score measures performance across all eligible deaths. The repro constructs a permissible benchmark for flagging deaths that warrant medicolegal review: of 1,000 deaths, only 200 have reference labels, and each rule flags 200 deaths. On labeled cases the candidate beats the baseline 90% to 70% in recall. Two completions of the missing labels preserve every public record and the total number of true positives in the cohort, yet reverse the population ranking: 95% versus 35%, or 45% versus 85%. Thus a reproducible 20-point benchmark gain can mask a 40-point population loss at the same review capacity. Changing the seed does not identify the missing outcomes. This is a counterexample to the published criterion's sufficiency, not a claim about Japanese case data or the behavior of the pending verifier.",
+    "proposed_fix": "Specify the jurisdiction and time period, eligible deaths, legally grounded definition of a case warranting review, information available at the decision point, and fixed review capacity. If the claim concerns all eligible deaths, compare candidate and baseline on the same held-out cohort using independent reference adjudication of a probability sample that includes historically uninvestigated deaths, with known nonzero inclusion probabilities. Prespecify sampling-weighted population recall at the fixed review capacity, a paired uncertainty interval accounting for the sampling design, and a minimum improvement margin. If representative adjudication is unavailable, require sensitivity bounds and do not award population superiority when those bounds allow a ranking reversal. Keep tier2_simulation for claims explicitly conditional on a specified simulator; do not treat Docker reproducibility as empirical validation of the death-investigation system."
+  },
+  "references": [
+    "https://openalex.org/W7145014572"
+  ],
+  "model_provider": "openai"
+}

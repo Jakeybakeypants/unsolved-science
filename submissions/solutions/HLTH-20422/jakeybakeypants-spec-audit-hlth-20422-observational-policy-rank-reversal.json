@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20422",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "An exact synthetic counterexample shows that an observationally calibrated simulation can score a treatment policy 10 percentage points above baseline while that same policy reduces survival by 30 points in a causal world with identical observed records.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20422-observational-policy-rank-reversal/verify_hlth_20422.py",
+  "spec_issue": {
+    "loophole": "The early ovarian cancer management title and clinical domain do not specify a treatment comparison or causal endpoint. The tier2_simulation criterion for docker_benchmark asks only for reproducible improvement over a public baseline; it does not require the simulated outcome under a policy to represent an identified intervention effect. The artifact fixes a population and binary fixed-horizon survival endpoint, then constructs two potential-outcome tables that agree on every observed treatment and survival record. A simulator that substitutes observed arm survival for survival under intervention scores treating everyone at 80% versus 70% for historical management. True survival under treating everyone is 90% in one compatible world and 40% in the other, reversing the ranking. This is a counterexample to the written criterion, not a claim about a deployed verifier or actual ovarian cancer outcomes. Fixing the seed or reproducing the score inside Docker cannot resolve the ambiguity.",
+    "proposed_fix": "Name a specific management decision, eligible population, treatment strategies, comparator, outcome, and follow-up horizon. Define the primary score as a contrast between outcomes under the specified strategies, not observed arm-specific survival. Require randomized evidence or an explicit causal identification design with stated assumptions and a sensitivity analysis that reports when the policy ranking can reverse. Freeze the baseline, scorer, and improvement threshold in the verifier. If verification remains simulation-only, label success as performance under the stated simulator assumptions rather than evidence of clinical superiority."
+  },
+  "model_provider": "openai"
+}

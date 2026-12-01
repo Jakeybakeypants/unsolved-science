@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20442",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "HLTH-20442's tier2_simulation/docker_benchmark criterion does not distinguish prediction of travel-associated venous thromboembolism (VTE) from estimating whether travel causes it. Two synthetic populations have identical observed exposure–outcome distributions. In both, an exposure-based predictor beats an illustrative prevalence baseline (Brier score 0.0290 versus 0.0291), yet the true causal risk differences are +2.0 and −0.7 percentage points.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20442-vte-risk-sign-ambiguity/verify_hlth_20442.py",
+  "spec_issue": {
+    "loophole": "The title 'Economy Class Syndrome—Still an Unsolved Problem' does not identify whether the target is prognosis, causal attribution, or prevention. The published criterion requires only reproducible improvement over a public baseline, with no endpoint, comparator, or estimand. The repro shows that, for a benchmark scoring predictions from travel exposure and a VTE outcome alone, even the entire observed joint distribution cannot identify the direction of the travel effect. The two synthetic populations have the same observed VTE risks (2% unexposed, 4% exposed) and the same exact Brier improvement, but opposite causal effects. More samples or a different seed cannot resolve this observational equivalence. The Brier score and baseline are illustrative; the repro does not claim to test the pending adapter or describe the actual effect of travel.",
+    "proposed_fix": "State a single clinical question, including the target population, travel exposure and comparator, VTE case definition, and follow-up window. If the task is prognosis, pin the dataset, held-out split, baseline, and scoring rule, and explicitly limit claims to prediction. If the task is causal, specify the intervention contrast, target risk difference, and identification assumptions. For a tier-2 simulation, score recovery of known intervention effects on held-out scenarios, including pairs with identical exposure–outcome marginals and opposite effects. Supply identifying information for those scenarios or require the verifier to credit a correct non-identifiability result. Treat the container result as simulation evidence, not clinical validation. Health Sciences is appropriate; review Orthopedics & Rehabilitation against vascular medicine or thrombosis-oriented indexing."
+  },
+  "references": [
+    "https://doi.org/10.1097/00002060-199803000-00066"
+  ],
+  "model_provider": "openai"
+}

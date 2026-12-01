@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20409",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "HLTH-20409 does not specify what a simulation benchmark must establish about placental tissue therapy. In a synthetic observational benchmark consistent with the stated criteria, a predictor beats a prevalence baseline by 0.010 Brier loss on identical records from two worlds where the true therapy effect is +60 and −40 percentage points. This demonstrates a specification gap, not a bypass of an implemented verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20409-baseline-win-hides-harm/verify_hlth_20409.py",
+  "spec_issue": {
+    "loophole": "The broad placental tissue therapy title and Health Sciences / Medicine & Clinical Sciences / Surgery & Surgical Specialties classification do not identify an indication, intervention, comparator, endpoint, or estimand. The tier2_simulation criteria require a reproducible simulation or fixed-seed benchmark container that beats a public baseline, but do not constrain what the score measures. The docker_benchmark adapter can support repeatable scoring; repeatability cannot establish that the score identifies a therapy effect. The repro constructs two synthetic potential-outcome populations with exactly the same 1,000 observed treatment/outcome pairs. A treatment-stratified predictor beats a constant prevalence baseline in both (Brier loss 0.200 versus 0.210), while the average causal effect ranges from −40 to +60 percentage points across the two constructions. Any verifier that sees only those records receives identical evidence in both cases. The published criterion does not rule out rewarding this prediction improvement as progress on therapy efficacy. No claim is made about acceptance by the pending verifier or about actual clinical outcomes.",
+    "proposed_fix": "State one clinical question and define the indication, target population, intervention, comparator, endpoint, follow-up window, and estimand. If the task is prediction, label it as such and specify the held-out data, score, baseline, and minimum improvement; explicitly disallow causal interpretations. If the task is simulation-based causal estimation, have the verifier generate multiple held-out scenarios with known effects, including null and harmful effects, and score error against those effects rather than outcome-prediction loss. Publish the baseline, error tolerance, and scenario coverage. Keep tier2_simulation credit scoped to the defined simulation task; require separate empirical evidence for claims of real-world clinical efficacy."
+  },
+  "references": [
+    "https://doi.org/10.17513/mjpfi.13136"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20424",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20424 (treatment non-adherence in schizoaffective bipolar patients). The entry has no concrete problem, no adherence observable or threshold, and a tier3_hybrid_lab / protocol_peer_review verifier with only a generic 'or expert review' criterion. A stdlib-only script shows two cohorts ranked in opposite directions by uncapped MPR versus capped MPR or PDC.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20424-undefined-adherence-metric-tier/verify_hlth_20424.py",
+  "spec_issue": {
+    "loophole": "HLTH-20424 has four defects. (1) The statement is a boilerplate template with no concrete, falsifiable target (no outcome, population, effect size, or time horizon). (2) The 'treatment non-adherence' observable is undefined: MPR (capped or uncapped), PDC, pill count, self-report, or serum drug level are all admissible, and so is any threshold such as 0.8 or 0.85. The repro script builds two cohorts from deterministic 30-day refill histories. Cohort 1 is 30% early refillers and 70% large-gap patients. Cohort 2 is steady patients with small gaps. Uncapped mean MPR ranks cohort 1 higher (0.842 vs 0.833). Capped MPR (0.767 vs 0.833), mean PDC (0.767 vs 0.833) and the fraction with PDC >= 0.8 (0.30 vs 1.00) rank cohort 2 higher. The ranking reverses with the metric choice. Moving the PDC threshold from 0.80 to 0.85 changes cohort 2's non-adherence rate from 0% to 100%. (3) Dispensing metrics conflate refilling with ingestion: a patient refilling perfectly (MPR 1.0) but taking 50% of doses beats a patient with MPR 0.85 who takes 85% under MPR, yet loses on actual ingestion. Nothing requires an ingestion-level measure, and nothing handles stockpiling, hospitalisation days, depot injectables, or the schizoaffective versus bipolar diagnostic definition. (4) The tier and verifier do not match. tier3_hybrid_lab with adapter protocol_peer_review and verifier_repo 'verifiers/pending/hlth-20424' has no executable verifier. The criteria text, 'in-silico / analytical screening followed by experimental lab confirmation or expert review', lets an expert-review-only submission satisfy the second stage, and the first stage has no stated acceptance statistic. This is a human clinical-behavioural intervention problem with no wet-lab assay, so the 'lab confirmation' stage is undefined.",
+    "proposed_fix": "Replace the template statement with one concrete problem: the adherence endpoint, population, comparator, effect size and follow-up window. For example, 'PDC >= 0.80 over 12 months from pharmacy claims, ICD-coded schizoaffective-bipolar-type adults, intervention vs usual care, absolute difference >= 10 pp, preregistered'. Specify one primary metric and report the others as sensitivity analyses. Require at least one ingestion-level measure (long-acting injectable records, serum levels, or electronic pill caps), and fix thresholds, carryover rules and stockpile handling. Change the tier to a clinical-trial or observational-data protocol and drop the 'or expert review' alternative. Give the adapter a machine-checkable preregistration and statistics checklist, or hold the entry as 'unverifiable' until the verifier repo is populated."
+  },
+  "references": [
+    "https://doi.org/10.1097/01.yic.0000405696.15125.88"
+  ]
+}

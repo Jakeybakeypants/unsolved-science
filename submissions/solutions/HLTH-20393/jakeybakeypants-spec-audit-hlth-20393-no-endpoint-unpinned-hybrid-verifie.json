@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20393",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20393 (review on reactivation of retinopathy of prematurity): the entry has no concrete problem or endpoint, uses a generic tier3_hybrid_lab / protocol_peer_review template with a pending verifier, and its 'lab confirmation or expert review' clause is satisfiable without any lab work. A stdlib-only repro shows how much outcomes vary with the unpinned definition.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "HLTH-20393 wraps a literature review title ('Reactivation of retinopathy of prematurity: current aspects and unsolved problems') and a boilerplate statement, with no single falsifiable problem. Reactivation is not defined (time window after regression, treatment-requiring versus any recurrence, prior anti-VEGF versus laser, zone subgroup, corrected-age cutoff). The criteria ('reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review') pin no endpoint, effect size, alpha, sample size, multiplicity control, dataset, or pre-registration. The verifier repo is 'pending' and the adapter is protocol_peer_review, so the tier3_hybrid_lab label implies a lab stage that nothing enforces. The 'or expert review' clause makes lab confirmation optional, so a self-asserted review passes. The stage-1 script can compute nothing, or it can be fixed-seed overfit. The repro (stdlib only) shows that in one identical simulated cohort the 'reactivation' incidence varies by more than 3x across defensible definitions. A truly null intervention shows 'significant' results at a false-positive rate well above nominal 0.05 when the best of 8 unpinned endpoints is chosen post hoc, and a seed scan finds a significant null result on a single endpoint. The literal criteria logic passes an empty script with no lab work.",
+    "proposed_fix": "Replace the review title with one concrete question, for example the cumulative incidence of treatment-requiring ROP reactivation within a fixed number of weeks of regression after intravitreal anti-VEGF in infants born before a stated gestational age. Pin the definition, a primary endpoint, alpha, power and sample size, a multiplicity correction, and a named public dataset or lab protocol with a pre-registered analysis plan. Replace 'or expert review' with a mandatory lab or independent-cohort replication stage, with blinded reviewers who are not the submitter. Require the stage-1 verifier to run on a hidden held-out dataset with multiple seeds. Do not mark the verifier live until verifiers/pending/hlth-20393 is implemented."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20393-no-endpoint-unpinned-hybrid-verifie/verify_hlth_20393.py",
+  "references": [
+    "https://doi.org/10.17816/medjrf702716"
+  ]
+}

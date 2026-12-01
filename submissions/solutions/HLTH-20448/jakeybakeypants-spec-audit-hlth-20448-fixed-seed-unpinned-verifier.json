@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20448",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of HLTH-20448 ('RADON DIAGNOSTICS; INEFFECTIVE TECHNIQUES & UNSOLVED PROBLEMS'): the verification criteria allow a fixed-seed simulation run on contributor_local against an unpinned pending verifier (verifiers/pending/hlth-20448) with no concrete observables, dataset, or baseline defined in the catalog template statement, admitting trivial fixed-seed overfitting and inverse-crime baseline gaming.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20448-fixed-seed-unpinned-verifier/verify_hlth_20448.py",
+  "spec_issue": {
+    "loophole": "HLTH-20448 has three concrete specification and verification loopholes. First, verification.criteria explicitly permits a 'fixed-seed benchmark container objectively beating the public baseline' executed on 'contributor_local' with no multi-seed, held-out cohort, or statistical significance requirement. As demonstrated in the accompanying stdlib reproduction script, a seed-memorizing solver achieves >=99% accuracy on a fixed seed (seed=42) while collapsing by more than 50 percentage points on 50 unseen seeds from the exact same data-generating process (performing far worse than the baseline). Second, verification.verifier_repo points to an unpinned placeholder ('verifiers/pending/hlth-20448') while the catalog statement is a generic OpenAlex metadata stub ('Peer-reviewed open frontier (1995, 0 citations) in Medicine & Clinical Sciences > Oncology') that defines neither the scientific problem, the physical/clinical observables (e.g., indoor 222Rn gas concentration vs. 220Rn thoron interference, equilibrium factor F unidentifiability, or oncology lung-dose endpoints), nor the public baseline. Third, combining a self-reported 'reproducible simulation' with an undefined baseline enables inverse-crime reward hacking where a contributor constructs both the synthetic simulator and a strawman baseline that omits a latent confounder.",
+    "proposed_fix": "1) Replace the generic catalog stub with a concrete, falsifiable problem statement extracted from OpenAlex W2184839198 specifying the exact radon diagnostic technique, physical/clinical observables, unidentifiable confounders (such as equilibrium factor F and thoron cross-sensitivity), and oncology or dosimetry target metric. 2) Implement and hash-pin a public verifier container at verifiers/hlth-20448 containing an immutable baseline implementation and a held-out multi-seed / cross-cohort evaluation harness evaluated outside contributor control, requiring statistically significant improvement across unseen evaluation seeds rather than a single fixed-seed score."
+  },
+  "references": [
+    "https://openalex.org/W2184839198"
+  ]
+}

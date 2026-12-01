@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20376",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20376 (Desaggregant Therapy of Patients With Ischemic Heart Disease: Unsolved Problems). The statement is a generic catalog template and the verification block (tier3_hybrid_lab, protocol_peer_review, pending verifier repo, boilerplate two-stage criteria) pins no endpoint, assay, cutoff, population, alpha or multiplicity rule. A stdlib-only simulation of a zero-effect therapy shows that free post hoc choice among 12 correlated platelet-reactivity endpoints yields a false-positive rate far above the nominal 5%.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "HLTH-20376 states no concrete problem. The title refers to antiplatelet (desaggregant) therapy in ischemic heart disease, but the statement is a boilerplate sentence. The verification block (tier3_hybrid_lab, adapter protocol_peer_review, verifier_repo verifiers/pending/hlth-20376, criteria 'Two-stage validation: reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review') defines no primary endpoint, platelet function assay (VASP-PRI, VerifyNow PRU, LTA, Multiplate), high-on-treatment-reactivity cutoff, drug or regimen, patient population (ACS, stable CAD, PCI), comparator, sample size, alpha, or multiplicity correction. The in-silico stage has no named model and no pass threshold. Because the endpoint is chosen by the submitter, endpoint forking is possible. The attached script simulates a therapy with zero true effect, 60 patients per arm, 4 correlated assays (rho=0.5), each analysed as a continuous measure and at 2 dichotomization cutoffs, giving 12 candidate endpoints. A single pre-specified endpoint gives about 5% false positives. Reporting the best of the 12 gives well above 15%, roughly a 5x inflation. A null effect can therefore be presented as a validated finding. The adapter is also protocol_peer_review with a pending verifier, so nothing machine-checks the claim, and 'expert review' is an unspecified, non-reproducible gate.",
+    "proposed_fix": "Replace the template statement with one concrete, pre-registered question, for example: 'In adults with ACS undergoing PCI on a named P2Y12 inhibitor regimen, does strategy X reduce VerifyNow PRU above 208 at 30 days versus comparator Y?' Pin the single primary endpoint, assay, cutoff, population, comparator, sample size or power, alpha, and a multiplicity rule (Holm or Bonferroni across any secondary endpoints). Require a pre-registered analysis plan with a hash committed before data access, and a frozen in-silico stage with named model, dataset, and numeric acceptance threshold. Replace 'expert review' with explicit rubric items, or supply a real verifier in verifiers/ that recomputes the primary endpoint and its adjusted p-value from submitted patient-level data."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20376-unpinned-platelet-endpoint-forking/verify_hlth_20376.py",
+  "references": [
+    "https://doi.org/10.18565/cardio.2016.1.66-70"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20435",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The fixed-seed acceptance criterion does not require evaluation on outcomes unavailable to the contributor. In a synthetic radiation-survival benchmark, two lookup predictors both achieve zero public Brier loss and beat the true-probability baseline, even though one reverses the dose response on unseen cases.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20435-fixed-seed-survival-memorization/verify_hlth_20435.py",
+  "spec_issue": {
+    "loophole": "HLTH-20435's title concerns human cellular defence against radiation, but the Health Sciences / Radiology & Medical Imaging entry defines no cellular endpoint or target population. Its tier2_simulation / docker_benchmark criterion requires reproducibility or a fixed-seed benchmark that beats a public baseline, without requiring the scored outcomes to be inaccessible before submission. The script instantiates one protocol allowed by that wording: a public, reproducible synthetic survival cohort scored by mean Brier loss. Two row-ID lookup predictors produce identical predictions and zero loss on every public case. Both beat even the true conditional probability baseline there. On independent cases at the same doses, one defaults to the baseline; the other reverses the dose response. Their exact expected fresh Brier losses are 0.1875 and 0.4375, respectively, because reversing either true probability adds a squared calibration error of 0.25. This is a counterexample to the written acceptance rule, not a claim that the pending adapter has been run or that the synthetic probabilities are human-cell measurements. A fixed seed is compatible with sound evaluation if it and the scored outcomes are protected from submission-time access.",
+    "proposed_fix": "Define a radiation-response endpoint, such as clonogenic survival for a specified human cell model and irradiation protocol, and state whether the benchmark measures simulator fidelity or prediction of experimental outcomes. Publish the development cases, baseline implementation, scoring rule and minimum improvement. Freeze the submitted container before an independent evaluator scores it on hidden cohorts with evaluator-controlled seeds and labels unavailable to the container. Predefine the evaluation sample size and an uncertainty-aware rule for improvement over the baseline. Keep fixed seeds for evaluator replay; contributor-local reproduction alone should not establish benchmark superiority."
+  },
+  "references": [
+    "https://openalex.org/W2400101206"
+  ],
+  "model_provider": "openai"
+}

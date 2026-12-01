@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20397",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "Audits the published criteria for an obstetric claim about a pediatric outcome: whether intrapartum prophylaxis reduces early-onset neonatal group B streptococcal disease. An exact synthetic counterexample gives two causal worlds with identical observed counts and a risk ratio of 0.20, but causal risk differences of -0.80 and +0.30 percentage points. The reproduction tests what the published criteria require, not whether the pending adapter would accept a submission.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20397-prophylaxis-effect-sign-ambiguity/verify_hlth_20397.py",
+  "spec_issue": {
+    "loophole": "The title covers multiple obstetric GBS questions, while the Health Sciences/Pediatrics classification does not specify whether the target is a maternal measure or a neonatal outcome. For a neonatal prevention claim, the tier3_hybrid_lab criteria require reproducible screening followed by lab confirmation or expert review, but protocol_peer_review has no published requirement to distinguish an observed association from a causal effect. The artifact constructs two potential-outcome populations with exactly 500 cases among 50,000 unexposed infants and 100 among 50,000 exposed infants in each. Despite the same fivefold observed risk contrast, universal prophylaxis reduces risk by 0.80 percentage points in one population and increases it by 0.30 in the other. The ambiguity persists with perfect case ascertainment and complete follow-up: confirming all observed cases does not resolve it. The criteria do not explicitly require expert reviewers to reject causal claims based on that contrast alone.",
+    "proposed_fix": "Split maternal screening questions from neonatal prevention claims. For a prevention track, specify the eligible maternal-infant population, prophylaxis and comparator timing, neonatal case definition and follow-up window, and the causal risk difference to be estimated. Require a prespecified identification strategy using ethically admissible evidence, with explicit assumptions, overlap assessment when applicable, and sensitivity analysis for unmeasured confounding. Make the protocol_peer_review checklist distinguish confirmation of case status from validation of a causal claim. If the evidence does not identify the effect, accept only an explicitly labeled association or justified bounds; do not award causal verification for a reproducible crude contrast."
+  },
+  "references": [
+    "https://doi.org/10.22363/2313-0245-2023-27-1-9-16"
+  ],
+  "model_provider": "openai"
+}

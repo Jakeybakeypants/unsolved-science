@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20396",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20396 (AF and flutter). The statement is a generic catalog template with no concrete problem. The tier3_hybrid_lab / protocol_peer_review criteria have no endpoint, threshold, population or seed rule, and the lab stage is optional ('or expert review'). A stdlib-only repro shows contradictory claims both pass, a null treatment gives p<0.05 under many seeds and so can be seed-mined, and pooling AF with flutter can make a zero-effect AF intervention look significant.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "HLTH-20396 names 'Atrial fibrillation and flutter' but the statement is a generic template ('Ready for anti-loophole formalization') with no concrete falsifiable question. The criteria ('reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review') define no clinical endpoint, effect size, alpha, sample size, population, comparator or seed policy. (1) The 'or expert review' branch makes the lab stage optional, and tier3_hybrid_lab is a poor fit for a clinical arrhythmia problem. A claim and its exact opposite both satisfy the literal criteria, as does an empty claim. (2) 'Reproducible in-silico' is not tied to a pre-registered seed or multiplicity correction. The repro simulates a zero-effect treatment over 1000 seeds, finds p<0.05 in many of them, and shows a cherry-picked seed reruns bit-identically, so it counts as reproducible. (3) AF and atrial flutter are distinct arrhythmias with different mechanisms and therapies (macro-reentrant CTI-dependent flutter responds to ablation; AF does not respond in the same way). The title pools them without a defined endpoint. A pooled endpoint gives p<0.01 even when the AF effect is exactly zero. The verifier_repo is 'pending', so none of this is enforced by code.",
+    "proposed_fix": "Replace the template with one concrete, separately specified question, for example AF-only 12-month recurrence-free survival after a named intervention on a named public cohort. State the endpoint, population, comparator, alpha, minimum effect size, sample size and a pre-registered seed set with multiplicity correction. Require the lab or independent-cohort stage (AND, not OR), with an explicit rubric for expert review. Report AF and flutter as separate endpoints, and either reclassify the tier or justify why a hybrid-lab tier applies to a clinical question."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20396-af-flutter-unfalsifiable-hybrid-cri/verify_hlth_20396.py",
+  "references": [
+    "https://doi.org/10.20340/vmi-rvz.2024.3.clin.3"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20450",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "A deterministic counterexample shows that a screening policy can improve pooled sensitivity from 70.0% to 81.8% and specificity from 90.0% to 94.4% while missing every emergency-exposure case. A second policy has identical pooled scores and detects 18 of those 20 cases.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20450-pooled-scores-hide-misses/verify_hlth_20450.py",
+  "spec_issue": {
+    "loophole": "The Health Sciences entry is classified under Emergency Medicine and its title covers emergency, occupational, and medical exposures. Its tier2_simulation criteria ask only for a reproducible simulation or fixed-seed container that beats a public baseline. They require no exposure-specific performance checks. In a synthetic example, a policy raises pooled accuracy from 87.8% to 93.1% and improves both pooled sensitivity and specificity while dropping emergency-case detection from 14/20 to 0/20. Another policy detects 18/20 with the same pooled confusion matrix, so any metric computed solely from that matrix gives the two policies identical scores. This demonstrates a flaw in the written acceptance criteria under a pooled evaluation. The docker_benchmark adapter and a fixed seed can make that evaluation reproducible while leaving the gap intact. The counterexample uses a synthetic baseline and makes no claim about the pending verifier's implementation.",
+    "proposed_fix": "Define the target condition, eligible population, follow-up window, and exposure strata before choosing the benchmark. Publish the baseline, simulated cohort design, and scoring rule. Require aggregate improvement plus prespecified sensitivity floors and limits on sensitivity loss relative to baseline in each required exposure stratum, with a prespecified false-positive budget. Require enough positive cases per stratum to evaluate those gates using the stated uncertainty rule, and return an inconclusive result when the required precision is unattainable. Have the Docker adapter compute pooled and stratum-specific counts on verifier-controlled evaluation cases."
+  },
+  "model_provider": "openai"
+}

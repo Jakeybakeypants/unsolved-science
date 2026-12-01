@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20388",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The lung-cancer risk-factor entry does not distinguish an observational association from a causal effect. An exact rational counterexample gives two models with the same full observed exposure–outcome distribution and the same excess of 5 cases per 1,000, but causal risk differences of +5 and −1 per 1,000. The published criteria do not require the evidence needed to distinguish those claims.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20388-observational-effect-sign-ambiguity/verify_hlth_20388.py",
+  "spec_issue": {
+    "loophole": "The title frames a population epidemiology question about lung cancer in women in China. The Health Sciences domain is appropriate, but the Pulmonary & Critical Care label and the catalog statement do not specify whether the claim is predictive, associational, or causal. The tier3_hybrid_lab tier and protocol_peer_review adapter call for reproducible screening followed by lab confirmation or expert review, without requiring either stage to establish a population causal estimand or its identification. The repro constructs two synthetic models with positive exposure probabilities in both latent strata and exactly the same full observed binary exposure–outcome law. Both show 4 versus 9 cancer cases per 1,000 for unexposed versus exposed individuals, yet their intervention effects are +5 and −1 per 1,000. Even perfect independent replication of that observed law cannot determine the causal sign. A submission could present the replicated association as a harmful causal effect without violating any explicit evidentiary constraint in the published criteria. This is a gap in the written acceptance rules, not evidence that a reviewer or an implemented verifier has accepted such a claim.",
+    "proposed_fix": "Split the entry into explicitly associational and causal tasks, each naming an exposure, comparator, eligible target population, time zero, outcome definition, and follow-up horizon. For association claims, prespecify the contrast, uncertainty reporting, and independent cohort replication requirements, and prohibit causal wording. For causal claims, specify an intervention estimand and require reviewers to assess an identification strategy and its assumptions, including confounding, positivity, and selection or measurement bias where applicable. If the direction remains unidentified under the stated assumptions, report bounds or sensitivity results rather than awarding a signed causal conclusion. Use protocol peer review to assess population evidence; treat lab results as mechanistic support, not a substitute for population identification."
+  },
+  "references": [
+    "https://openalex.org/W2417723907"
+  ],
+  "model_provider": "openai"
+}

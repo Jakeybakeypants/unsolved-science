@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20431",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "summary": "Spec audit of HLTH-20431 (CPOE progress and unsolved problems). The catalog entry is a literature-review item mapped to tier2_simulation / docker_benchmark, but it defines no simulator, metric, baseline, or held-out seeds, and its verifier_repo is still 'pending'. A stdlib-only repro shows that a fixed-seed lookup table scores F1=1.0 on the fixed seed but about 0.05 on held-out seeds. The same honest method beats or loses to the 'public baseline' depending on which baseline is picked, and accuracy ranks a never-alert rule above a real detector.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20431-cpoe-undefined-baseline-fixed-seed/verify_hlth_20431.py",
+  "spec_issue": {
+    "loophole": "HLTH-20431 is a 2007 narrative literature item on computerized practitioner order entry (CPOE), with no formalized computational problem. Its verification block still demands tier2_simulation via docker_benchmark, with criteria 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline', and verifier_repo is 'verifiers/pending/hlth-20431'. Four defects follow. (1) No simulator, dataset, task, or order-error model is defined, so the benchmark is unidentifiable. (2) 'The public baseline' is not named or specified. In the repro, the same honest detector (F1 about 0.29) beats a weak baseline (threshold 0, F1 about 0.16) and loses to a strong one (threshold 1.75, F1 about 0.37), so pass/fail depends on an arbitrary baseline choice. (3) 'Fixed-seed' with no held-out seeds rewards memorisation. A lookup table of the fixed seed's error indices scores F1=1.0 against a baseline of about 0.29, but only about 0.05 on 30 held-out seeds, so it carries no clinical signal. (4) No metric is specified. At 5% error prevalence, accuracy ranks the trivial never-alert rule (about 0.95) above a real detector (about 0.88), while F1 ranks them the other way. 'Objectively beating' is therefore undefined. The simulation tier is also a poor fit for a clinical-informatics review whose open problems (usability, alert fatigue, workflow, safety culture) are sociotechnical and empirical, and are not exact or simulable.",
+    "proposed_fix": "Either reclassify the entry as a literature or empirical-evidence item with no simulation tier, or specify a concrete benchmark. A concrete benchmark would need: a named public dataset or a documented generative order-error model with parameters; a single primary metric (for example AUPRC and alert-burden at fixed sensitivity); a pinned, versioned baseline with its code and hash; evaluation on hidden, freshly drawn seeds or a held-out dataset with multiple seeds and confidence intervals; a required effect size or significance test; and a verifier that rejects lookup-table or seed-memorising submissions. Until then verifier_repo should not be marked as an active benchmark."
+  },
+  "references": [
+    "https://doi.org/10.4414/smi.23.00148"
+  ],
+  "model_provider": "anthropic"
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20445",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The verification criteria do not distinguish beating a simulator from improving clinical differential diagnosis. An exact two-world counterexample shows that a benchmark-optimal classifier beats a stable baseline by 20 percentage points in one simulated world and loses by 40 points in another, despite identical joint input distributions and diagnosis prevalence.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20445-simulation-to-clinic-gap/verify_hlth_20445.py",
+  "spec_issue": {
+    "loophole": "The title names a clinical differential-diagnosis task in oncology, but the tier2_simulation criteria require only a reproducible simulation or fixed-seed container that beats a public baseline. They do not specify a target population, a diagnostic reference standard, or any constraint connecting the simulator's relationship between inputs and diagnoses to the clinical target. The artifact constructs two synthetic binary-diagnosis worlds with identical joint input distributions and label prevalence. A stable baseline scores 60% in both worlds. A shortcut is Bayes-optimal in the benchmark world at 80% but scores 20% in the alternative. Exhaustive enumeration shows that no rule on these inputs can guarantee beating the baseline across both worlds, even with randomization. This is a population-level ambiguity, so fresh seeds from the same simulator do not resolve it. The docker_benchmark path is marked pending; the artifact demonstrates a gap in the written criteria, not a bypass of an implemented verifier or a claim about real patients.",
+    "proposed_fix": "If the intended claim is simulation-only, pin the generator, feature and label definitions, baseline, and metric; require performance across prespecified shifts in shortcut-label association and limit the verified claim to that simulator suite. If the intended claim is improved clinical differential diagnosis, define the target population, diagnosis taxonomy, allowable prediagnostic inputs, and reference-standard labels. Compare the frozen model and a pinned baseline on the same sequestered, independently labeled external cohort using a prespecified endpoint and paired uncertainty criterion. Use the container for reproducible scoring, not as a substitute for clinical validation."
+  },
+  "model_provider": "openai"
+}

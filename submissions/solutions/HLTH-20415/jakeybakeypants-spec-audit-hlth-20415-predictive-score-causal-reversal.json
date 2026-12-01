@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20415",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The published benchmark criterion does not distinguish predicting outcomes under recorded end-of-life cancer care from estimating what would happen if care changed. An exact-arithmetic repro constructs two worlds with identical observable data and identical Brier improvement over an illustrative baseline, but opposite optimal care strategies for the declared endpoint.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20415-predictive-score-causal-reversal/verify_hlth_20415.py",
+  "spec_issue": {
+    "loophole": "The title identifies a broad Health Sciences topic in end-of-life oncology, not a decision, endpoint, or estimand. The tier2_simulation criterion for docker_benchmark requires reproducibility and a baseline win but does not require that the scored quantity identify a treatment effect or policy value. With the adapter path listed as pending, this is a counterexample to the published acceptance text, not a claim about an implemented verifier or the source paper. The repro uses two populations with identical joint distributions of recorded strategy A and binary outcome Y, and treatment overlap even within unobserved prognosis groups. In both worlds the Bayes-optimal observational forecast has Brier loss 15/64 versus 1/4 for a constant prevalence baseline. Yet changing everyone from strategy 0 to strategy 1 increases the endpoint probability by 1/4 in one world and decreases it by 1/8 in the other. Choosing the strategy with the higher predicted observed outcome therefore incurs 1/8 regret in the second world despite the same benchmark win. Neither a container rerun nor a fresh seed can remove this ambiguity when the benchmark observes only A and Y.",
+    "proposed_fix": "Narrow the title and statement to one end-of-life oncology task. Specify the eligible population, care strategies, time zero, follow-up horizon, patient-centered endpoint, and handling of death and missingness. For a prognostic task, explicitly limit the claim to prediction under recorded care and publish the baseline, proper scoring rule, and held-out evaluation protocol. For a comparative-care simulation, define an interventional estimand or policy value, publish the identification assumptions and simulator family, and have the adapter score against interventional ground truth on hidden scenarios that vary confounding and include observationally equivalent cases. If entrants are given only observational inputs that do not identify the estimand, score valid bounds or abstention rather than requiring a point estimate. Treat tier-2 performance as evidence about the specified simulation, not as clinical validation."
+  },
+  "references": [
+    "https://openalex.org/W3174740385"
+  ],
+  "model_provider": "openai"
+}

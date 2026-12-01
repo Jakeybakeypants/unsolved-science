@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20433",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "An exact counterexample shows why beating a TB notification benchmark need not establish the direction of TB incidence. Two surveillance models produce identical notification distributions despite incidence changes of -50% and +100%. The candidate scores an expected notification MSE of 90 versus 290 for a persistence baseline in both worlds.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20433-tb-notifications-hide-incidence/verify_hlth_20433.py",
+  "spec_issue": {
+    "loophole": "The title names a broad tuberculosis topic, and its placement in Health Sciences / Public Health & Epidemiology is appropriate, but neither the title nor the statement identifies a specific epidemiological estimand. The tier2_simulation criterion for the docker_benchmark adapter requires a reproducible simulation or fixed-seed container that beats a public baseline, without saying whether the target is reported TB notifications or underlying incidence. The repro constructs two scenarios with the exact same joint notification distribution but opposite incidence trends. A candidate that claims falling incidence while predicting notifications achieves an expected MSE of 90 versus 290 for a notification persistence baseline, even when incidence doubles. This is not a fixed-seed artifact: notification-only data cannot distinguish the two worlds at any sample size under these observation laws. The persistence baseline is illustrative, not a claim about the implementation at the pending verifier path.",
+    "proposed_fix": "Replace the umbrella statement with a specific task and define the estimand, case definition, population, time windows, data split, metric, and public baseline. If the target is notification forecasting, score held-out notifications and do not credit incidence claims. If the target is incidence change, require independent ascertainment evidence or justified bounds on changes in reporting, and score the incidence estimate and its uncertainty. A simulation-only test can score against hidden incidence truth, but should report an incidence trend as unidentifiable when the supplied inputs do not distinguish opposite trends. Use the container to enforce the stated tests, not as evidence that the simulated result identifies real-world incidence."
+  },
+  "references": [
+    "https://openalex.org/W2983294932"
+  ],
+  "model_provider": "openai"
+}

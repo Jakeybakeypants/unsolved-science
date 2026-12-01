@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20446",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python-stdlib"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20446 (1997 review on differential diagnosis of posterior cranial fossa lesions): the entry uses a generic template, names no concrete task, metric, dataset, or baseline, and its tier2_simulation/docker_benchmark criteria ('fixed-seed benchmark objectively beating the public baseline') can be gamed by memorizing the fixed seed. A stdlib repro shows this.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20446-fixed-seed-memorization-no-baseline/verify_hlth_20446.py",
+  "spec_issue": {
+    "loophole": "The criteria require a 'reproducible simulation or fixed-seed benchmark container objectively beating the public baseline', but HLTH-20446 defines no task, data-generating process, metric, or baseline. The source is a 1997 narrative review of posterior fossa differential diagnosis, and no baseline exists to beat. With a fixed seed, a lookup table that ignores all inputs and returns the stored labels for that seed scores accuracy 1.000, versus 0.350 for the majority-class baseline in the repro. The same table falls to about 0.27 (chance) on 50 fresh seeds, below the baseline, so the benchmark rewards memorization rather than diagnostic skill. The tier is also mismatched: a simulation tier says nothing about clinical validity for a differential diagnosis problem, and the domain is filed under Oncology although posterior fossa differential diagnosis spans neuro-oncology, vascular, and inflammatory lesions.",
+    "proposed_fix": "Define a concrete task, such as multi-class classification of posterior fossa lesions on a named public imaging cohort, with a stated metric (balanced accuracy or macro-AUC with confidence intervals) and a specified public baseline. Require evaluation on hidden held-out data or on seeds drawn at verification time. Forbid input-independent outputs through held-out checks, and reclassify the tier and subfield (neuro-oncology or neuroradiology) or mark the entry as a survey with no verifiable target."
+  },
+  "references": [
+    "https://openalex.org/W2399654481"
+  ]
+}

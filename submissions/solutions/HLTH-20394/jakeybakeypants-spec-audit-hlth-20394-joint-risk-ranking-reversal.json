@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20394",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "Two deterministic combined-diagnosis benchmarks have identical diagnosis frequencies and single-diagnosis outcome rates, yet reverse the ranking of the same candidate and additive baseline under Brier loss. The published tier2_simulation criterion does not specify which joint outcome distribution the docker_benchmark must test.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20394-joint-risk-ranking-reversal/verify_hlth_20394.py",
+  "spec_issue": {
+    "loophole": "The title identifies a broad clinical topic, but the statement and verification criteria do not name a diagnosis pair, target population, outcome, or joint outcome distribution. The tier2_simulation criterion requires reproducibility or a fixed seed and a public-baseline win; the docker_benchmark adapter and pending verifier path do not publish a benchmark contract that fixes those choices. The repro gives two exact 400-record populations with identical joint diagnosis counts and identical outcome margins for each diagnosis. In both, adding either diagnosis increases risk at either level of the other diagnosis. Nevertheless, the additive-scale interaction is +0.56 in one population and -0.56 in the other. The same frozen candidate beats the same frozen additive baseline by 0.0196 Brier points on the first and loses by 0.0588 on the second. Thus picking an interaction regime can determine whether a reproducible baseline win exists, even without changing the metric or the single-diagnosis summaries. This is a counterexample to the written acceptance criterion, not a bypass of a running verifier.",
+    "proposed_fix": "Extract a specific clinical question from the source. Prespecify the diagnosis definitions, target population, outcome and time horizon, and whether the goal is joint-risk prediction or estimation of an interaction on a named scale. Publish a verifier-owned benchmark with a locked baseline, score, and pass threshold. For a simulation claim, use independent hidden draws from prespecified interaction regimes, with explicit regime weights and per-regime reporting; do not let entrants choose the evaluation law. For a claim about a real clinical population, require independent patient-level validation with sufficient observations in all relevant joint diagnosis strata and prespecified uncertainty reporting. Label simulation-only wins as such."
+  },
+  "references": [
+    "https://doi.org/10.18565/epidem.2025.15.1.74-83"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20441",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "HLTH-20441 frames the Health Sciences rehabilitation problem around independence for people with dual sensory impairment or deafblindness. Its tier2_simulation criterion leaves the docker_benchmark outcome undefined. A deterministic counterexample shows how a human-reliant system can beat a modeled baseline by 20 percentage points on task completion while losing 70 points on independent completion.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20441-assisted-completion-masks-autonomy/verify_hlth_20441.py",
+  "spec_issue": {
+    "loophole": "The published criterion requires reproducible baseline outperformance and leaves the meaning of success and the role of human assistance unspecified. A completion-only benchmark therefore fits the written criterion. On 100 fixed episodes, a modeled baseline completes 80 tasks, 70 independently. An intervention that relies on another person completes all 100, zero independently. A second intervention completes all 100 independently and has exactly the same binary completion record on every episode as the human-reliant intervention. Any scorer using only those records assigns the two interventions the same score. Repeating the same simulation preserves the ambiguity. The reproduction models an allowed benchmark interpretation while the catalog points to a pending verifier.",
+    "proposed_fix": "Define a specific assistive task, eligible scenarios, a success condition, and an assistance policy that distinguishes use of the submitted technology from another person's task-specific prompting, intervention, or takeover. Have the benchmark record those events and compute independent completion over all eligible episodes, including failures and abstentions in the denominator. Require a prespecified improvement over a versioned baseline on the same episodes and report assisted completions separately. Describe a Tier 2 result as improvement in the specified simulation and require separate evidence for claims about real-world independence."
+  },
+  "model_provider": "openai"
+}

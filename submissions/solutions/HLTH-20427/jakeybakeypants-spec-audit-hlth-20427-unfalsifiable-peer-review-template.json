@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20427",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20427 (acute cholecystitis treatment strategy in multifield hospitals). The statement is a generic catalog template with no concrete question, endpoint, or threshold. The tier3_hybrid_lab / protocol_peer_review criteria make the lab stage optional ('lab confirmation or expert review') and point to a pending verifier. A stdlib-only repro shows that noise-mined 'screening' passes on a null world and that contradictory claims are both available.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20427-unfalsifiable-peer-review-template/verify_hlth_20427.py",
+  "spec_issue": {
+    "loophole": "HLTH-20427's statement is a boilerplate template that never mentions cholecystitis, a patient population, an intervention comparison, an outcome measure, or any acceptance threshold. The verification block (tier3_hybrid_lab, protocol_peer_review, verifier_repo 'verifiers/pending/hlth-20427') says 'reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review'. (1) The 'or' makes lab confirmation optional, so the 'hybrid_lab' tier is not enforced; the repro enumerates the truth table and finds a passing combination with no lab step. A surgical timing or strategy question for acute cholecystitis is a clinical cohort or trial question, so the wet-lab tier does not fit it anyway. (2) 'Screening' has no metric, dataset, endpoint, or pass threshold, and 'expert review' has no reviewer qualification or rubric. In a simulated null world where early and delayed cholecystectomy are identical, a submitter who may choose among 10 post hoc endpoints finds a nominally significant result in about 40% of trials. Both 'early is better' and 'delayed is better' claims are available, sometimes within the same dataset. A single-endpoint seed hunt succeeds in about 20 tries on average. (3) No executable verifier exists (the repo is a pending placeholder), so nothing can detect fixed-seed overfitting or multiplicity abuse. As specified, any claim, including contradictory ones, can satisfy the criteria, and the entry cannot be verified or falsified.",
+    "proposed_fix": "Replace the template with a concrete, source-derived question, for example: in adults with acute calculous cholecystitis (Tokyo Guidelines grade I-II) treated at multifield hospitals, compare early (<=72 h) vs delayed laparoscopic cholecystectomy on a single prespecified primary endpoint (e.g. 30-day major complication rate by Clavien-Dindo >=III), with a stated margin, alpha, multiplicity control, and minimum sample size. Reclassify the tier as clinical-data or registry validation instead of tier3_hybrid_lab. Replace the 'lab confirmation or expert review' disjunction with an explicit conjunction of a prespecified analysis plan, a locked public dataset or trial registration, and a rubric-based review. Ship a real verifier in place of 'verifiers/pending' that rejects post hoc endpoint selection and checks the preregistered analysis."
+  },
+  "references": [
+    "https://openalex.org/W2993320942"
+  ]
+}

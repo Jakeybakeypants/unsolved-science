@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20389",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12 exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "HLTH-20389's tier2_simulation/docker_benchmark criterion does not distinguish asymptomatic bacteriuria from symptomatic catheter-associated UTI. In two deterministic cohorts with identical follow-up, both candidates halve culture positivity relative to baseline, yet one doubles symptomatic UTI and the other halves it. The reproduction demonstrates an ambiguity in the written criterion, not a bypass of the pending verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20389-culture-positivity-endpoint-swap/verify_hlth_20389.py",
+  "spec_issue": {
+    "loophole": "The title identifies nosocomial UTI in prolonged bladder catheterization, a clinically appropriate Nephrology & Urology topic. But the written tier2_simulation criterion asks only for a reproducible simulation or fixed-seed container that beats a public baseline, without defining the clinical endpoint. A docker_benchmark implementation could therefore score the fraction of patients with any positive urine culture, conflating asymptomatic bacteriuria with symptomatic infection. For 1,000 patients per arm, the baseline has 300 culture-positive patients including 20 symptomatic cases. Two candidates each have 150 culture-positive patients, but have 40 and 10 symptomatic cases, respectively. Both earn the same 50% improvement on the proxy while changing symptomatic risk in opposite directions. Equal denominators, follow-up, and complete ascertainment rule out denominator or missingness artifacts in this counterexample. A deterministic container can reproduce the proxy exactly without establishing clinical improvement.",
+    "proposed_fix": "Before accepting tier-2 claims, publish a benchmark contract specifying the eligible population, what counts as prolonged catheterization, the index time and follow-up window, and an explicit symptomatic catheter-associated UTI case definition. Prespecify outcome ascertainment, the risk denominator, and handling of catheter removal, discharge, death, and missing observations. Use adjudicated symptomatic UTI risk as the primary score and report asymptomatic bacteriuria separately. Publish the baseline and improvement threshold for that same estimand, and include the two-candidate counterexample as a regression test: the adapter must reject the clinically worse candidate despite its lower culture positivity. Report a passing tier-2 result as improvement in the specified simulation, not evidence of clinical efficacy."
+  },
+  "references": [
+    "https://openalex.org/W2395666333"
+  ],
+  "model_provider": "openai"
+}

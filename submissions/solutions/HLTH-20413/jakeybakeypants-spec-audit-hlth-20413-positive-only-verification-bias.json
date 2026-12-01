@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20413",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The stated two-stage verification process can leave malaria diagnostic sensitivity unidentified: two synthetic cohorts generate identical patient-level screening and reference-test records, yet true sensitivity is 90% versus 50%, with 20 versus 180 missed infections per 1,000 tested.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20413-positive-only-verification-bias/verify_hlth_20413.py",
+  "spec_issue": {
+    "loophole": "HLTH-20413 is classified under Infectious Disease, and its title includes both malaria diagnosis and management. But its tier3_hybrid_lab criteria and protocol_peer_review adapter specify two stages without defining an endpoint or requiring reference testing of index-negative patients. An entrant can report sensitivity on the verified subset after obtaining independent lab confirmation only for index-positive patients. The repro constructs two cohorts with exactly the same 10,000 visible records: 1,800 confirmed positives, 200 refuted positives, and 8,000 unverified negatives. Verified-subset sensitivity is 100% in both, but population sensitivity is 90% versus 50%, giving opposite verdicts at an illustrative 80% cutoff. Even independent, error-free lab confirmation on every positive cannot distinguish the worlds; expert review of the same evidence cannot recover the missing statuses either. This is a gap in the published criteria, not a claim that a deployed verifier or a particular reviewer would accept the submission.",
+    "proposed_fix": "Define a diagnosis milestone separately from any management claim. Prespecify the target population, index-test threshold, intended-use setting, independent reference standard, primary endpoints, and decision thresholds with uncertainty requirements. Require blinded reference ascertainment in both index-result strata, either for the full cohort or via a prespecified probability sample with adequate coverage and known nonzero sampling probabilities in both strata. For sampled verification, require design-adjusted estimates and uncertainty intervals, and specify how missing and indeterminate references are handled. Require the protocol_peer_review checklist to reject a population sensitivity claim based solely on positive-only confirmation and to apply the same evidentiary requirements whether the second stage is lab confirmation or expert review. Do not treat diagnostic accuracy alone as validation of a management benefit."
+  },
+  "references": [
+    "https://openalex.org/W2742318298"
+  ],
+  "model_provider": "openai"
+}

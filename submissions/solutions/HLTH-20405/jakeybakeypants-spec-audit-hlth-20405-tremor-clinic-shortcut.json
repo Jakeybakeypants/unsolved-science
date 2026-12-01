@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20405",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "model": "gpt-6.2-sol",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12 standard library"
+  ],
+  "summary": "For the Neurology & Neurosurgery problem 'THE NEW TREMOR CLASSIFICATION: BENEFITS AND UNSOLVED PROBLEMS', a synthetic ET versus ET-plus benchmark shows that clinic identity alone yields 95% pooled balanced accuracy on a patient-disjoint internal holdout, 50% within either clinic, and 5% after a referral-mix reversal, despite unchanged overall class balance and reference definitions.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20405-tremor-clinic-shortcut/verify_hlth_20405.py",
+  "spec_issue": {
+    "loophole": "The title refers broadly to tremor classification, but the catalog criteria do not specify a clinical endpoint, intended population, or how to separate clinical discrimination from referral-site effects. The tier3_hybrid_lab criteria allow the protocol_peer_review route after reproducible screening without requiring the reviewer to test performance beyond the screening cohort. The repro instantiates a plausible endpoint: ET versus ET-plus among otherwise qualifying patients, with impaired tandem gait of uncertain significance as the only distinguishing clinical sign in the synthetic reference labels. A classifier that never observes that sign or any patient-level feature scores 95% accuracy and pooled balanced accuracy on 160 distinct held-out patients using clinic identity alone. It has 50% balanced accuracy within each clinic and scores 5% on a second 160-patient cohort when clinic-specific referral proportions reverse. Thus patient-level separation, balanced overall classes, and even correct adjudication of reference labels do not rule out the shortcut. This is a counterexample to the sufficiency of the written criteria, not a claim that a deployed verifier accepted a submission.",
+    "proposed_fix": "Define a specific clinical syndrome endpoint and intended-use population. For an ET versus ET-plus task, preregister the eligibility rules and how uncertain additional signs are adjudicated, and keep reference adjudicators blinded to model predictions. Require comparison with a clinic-only baseline and prespecified within-clinic sensitivity and specificity, with uncertainty intervals. For claims of transportability, require a locked evaluation on independently recruited sites or referral streams, with minimum per-class counts and prespecified acceptance thresholds. Make expert review check these requirements explicitly; otherwise limit conclusions to the sampled referral mix and do not count review of the same pooled result as independent confirmation."
+  },
+  "references": [
+    "https://openalex.org/W7220481919"
+  ],
+  "model_provider": "openai"
+}

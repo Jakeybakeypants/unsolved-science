@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20401",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "date": "2026-12-01",
+  "summary": "HLTH-20401 concerns communication with migrant patients in Health Sciences, but its tier2_simulation criterion permits a fixed-seed baseline comparison without requiring held-out evaluation. In a synthetic benchmark consistent with the written criterion, answer replay scores 100% against a 75% public baseline and has exactly 50% expected accuracy on fresh seeds. The script demonstrates a gap in the written criterion using a mock benchmark. The catalog lists the docker_benchmark verifier as pending.",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20401-fixed-seed-answer-replay/verify_hlth_20401.py",
+  "spec_issue": {
+    "loophole": "The tier2_simulation criterion permits a reproducible fixed-seed container to beat a public baseline without specifying that scored cases or reference answers must be inaccessible before submission. If a contributor can reconstruct the ordered scored suite, a container can return each stored answer by position while ignoring all patient communication inputs. The synthetic repro models binary patient-message comprehension and gives the replay a 25-percentage-point public win over a cue-based baseline. Fresh seeds preserve the baseline's 75% accuracy while the replay has exactly 50% expected accuracy. A deterministic Docker run can reproduce the public win without measuring generalization.",
+    "proposed_fix": "Define a communication outcome such as correct comprehension of a patient message, together with its scoring rule, target case distribution, and minimum baseline improvement. Freeze the submitted container before the evaluator generates or selects private cases and randomizes their order. Keep reference answers and private seeds outside the container, score the submission and baseline on the same cases, and record the evaluation configuration and seeds for controlled reproduction."
+  },
+  "model_provider": "openai"
+}

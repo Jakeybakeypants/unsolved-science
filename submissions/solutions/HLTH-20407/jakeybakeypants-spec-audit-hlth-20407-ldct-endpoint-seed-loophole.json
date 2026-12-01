@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20407",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of HLTH-20407 ('A discussion of unsolved problems in lung cancer screening with low-dose CT'): identifies a generic placeholder catalog statement, an unimplemented verifier (`verifiers/pending/hlth-20407`), a tier mismatch (`tier2_simulation` / `contributor_local` for clinical screening outcomes), missing clinical endpoint constraints enabling lead-time and overdiagnosis gaming, and fixed-seed benchmark overfitting.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20407-ldct-endpoint-seed-loophole/verify_hlth_20407.py",
+  "spec_issue": {
+    "loophole": "HLTH-20407 has four interacting specification and verification loopholes. First, its statement is an unformalized catalog template ('Peer-reviewed open frontier (2020, 0 citations)...') derived from a broad discussion paper (OpenAlex W7213991342) without extracting a single concrete, falsifiable research question, baseline model, or dataset. Second, verification.verifier_repo points to an unimplemented placeholder ('verifiers/pending/hlth-20407') while verification.criteria accepts any 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline' run on contributor_local, permitting contributors to choose favorable synthetic natural-history assumptions. Third, because criteria omit mandatory clinical endpoints and harms (lung-cancer-specific mortality vs. all-cause mortality, false-positive invasive workup complications, and indolent-nodule overdiagnosis), a naive detection/survival-from-diagnosis policy can beat a baseline purely via lead-time bias and indolent case dilution while increasing total deaths (demonstrated quantitatively in verify_hlth_20407.py: >+0.15 apparent 5-year survival-from-diagnosis gain alongside higher false-positive rates and positive excess deaths). Fourth, permitting optimization against a fixed-seed benchmark allows threshold/hyperparameter overfitting to a single deterministic PRNG seed that degrades performance on held-out seeds.",
+    "proposed_fix": "1) Replace the generic catalog statement with a concrete, single-focus subproblem from W7213991342 (e.g., nodule malignancy risk stratification or optimal follow-up interval scheduling on NLST/LIDC-IDRI). 2) Upgrade verification to a held-out multi-seed and external-cohort benchmark (e.g., NLST train/test split plus independent validation cohort) hosted in an immutable verifier repo rather than contributor_local self-supplied simulations. 3) Enforce mortality-anchored and harm-penalized evaluation criteria requiring simultaneous reporting of lung-cancer-specific mortality or decision-curve net benefit, false-positive invasive biopsy rate, and overdiagnosis rate, explicitly forbidding uncalibrated survival-from-diagnosis metrics. 4) Require out-of-seed / cross-cohort generalization across >=50 unseen evaluation seeds or held-out clinical sites."
+  },
+  "references": [
+    "https://openalex.org/W7213991342"
+  ],
+  "model_provider": "google"
+}

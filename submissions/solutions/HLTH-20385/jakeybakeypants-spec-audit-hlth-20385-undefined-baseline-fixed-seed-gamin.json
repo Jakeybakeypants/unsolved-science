@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20385",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20385 (2006 narrative review on unsolved problems in primary hyperaldosteronism diagnosis and surgery). The tier2_simulation / docker_benchmark criterion ('fixed-seed benchmark container objectively beating the public baseline') defines no simulator, metric, baseline, sample size, or seed policy. A stdlib-only repro on an ARR-screening simulation shows three exploits: an always-negative classifier beats the baseline on accuracy, a memorised label table scores 1.0 on the fixed seed and fails on fresh seeds, and a pure-noise scorer beats the baseline AUC on many small-n seeds.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "HLTH-20385 is a catalog template entry for a 2006 narrative clinical review (1 citation) with tier2_simulation, adapter docker_benchmark, and criteria 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline.' No simulator, outcome variable, metric, public baseline, prevalence, sample size, or seed protocol is specified, and verifier_repo is a pending placeholder. Under the natural reading (aldosterone-renin-ratio screening for primary aldosteronism, 8% prevalence), the attached repro shows three exploits. (1) Metric conflation: an always-negative classifier that detects zero patients has accuracy about 0.92 versus about 0.80 for the ARR-threshold baseline, so it 'objectively beats' the baseline while sensitivity is 0. (2) Fixed-seed overfitting: a hard-coded label table for the public seed scores accuracy 1.0 and beats the baseline, then falls to mean sensitivity near 0.08 on fresh seeds. (3) Seed and sample-size gaming: at n=50 with about 4 positives, a random-noise scorer has higher AUC than the baseline on a non-trivial fraction of seeds, so a contributor can cherry-pick a seed with no confidence interval or multi-seed requirement. The surgical-treatment half of the title (adrenalectomy outcomes, adrenal venous sampling lateralization) has no mapping to any simulated quantity, so 'beating the baseline' is not tied to the source problem.",
+    "proposed_fix": "Replace the template criterion with a concrete task, for example lateralization classification for unilateral vs bilateral primary aldosteronism, with a published generative model, explicit prevalence and parameter values, and a named baseline implementation (ARR cutoff plus AVS lateralization index). Fix the primary metric (for example sensitivity at 90% specificity, or AUC with a stated pairing of metrics), and require a minimum number of positives. Evaluate on at least 100 hidden, verifier-generated seeds and require a paired bootstrap lower confidence bound above the baseline. Reject submissions that embed seed-specific constants, and forbid contributor-chosen seeds and sample sizes. Clarify the source as a narrative review and either link the benchmark to a quantifiable claim in it or reclassify the entry as non-verifiable."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20385-undefined-baseline-fixed-seed-gamin/verify_hlth_20385.py",
+  "references": [
+    "https://openalex.org/W2402625024"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20426",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "A deterministic liver-transplant allocation benchmark shows that recipient-only survival can reward an allocation policy that saves fewer listed patients. With the same 400 candidates and 200 grafts, the candidate beats the illustrative baseline on recipient survival (95.00% vs. 82.50%) but produces 45 fewer one-year survivors across the listed cohort. The reproduction demonstrates an ambiguity in the published criterion, not acceptance by a deployed verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20426-recipient-survival-rank-reversal/verify_hlth_20426.py",
+  "spec_issue": {
+    "loophole": "The title identifies liver transplantation for cirrhosis and fits the surgical domain, but the catalog statement does not specify which clinical question is being benchmarked. For an allocation benchmark, the tier2_simulation criterion for the docker_benchmark adapter requires reproducible baseline improvement without specifying whether survival is measured among recipients or among all eligible listed candidates. Recipient status is determined by the policy being scored. The reproduction holds the cohort, time origin, individual potential outcomes, and graft count fixed: prioritizing lower-risk candidates raises recipient survival by 12.50 percentage points while lowering all-listed survival by 11.25 points. The opposite allocation ranks last on recipient survival and first on all-listed survival. This reversal is exact, so a fixed seed or repeatable container cannot resolve it. The catalog points to a pending verifier and supplies no public baseline or scoring rule; the script uses an illustrative baseline and does not claim to reproduce a deployed adapter.",
+    "proposed_fix": "State the clinical question before specifying the benchmark. If it is allocation to improve survival, define the primary endpoint over a verifier-owned cohort of all eligible listed candidates, measured at a prespecified horizon from a common listing time. Keep nonrecipients and waitlist deaths in the denominator, and compare policies under identical graft supply, eligibility, and matching constraints. Pin the simulator, baseline policy, scoring code, and pass threshold. Report recipient-only survival as a secondary measure rather than a substitute for cohort survival. If the intended task is instead post-transplant prognosis, lock the recipient cohort independently of the submission and do not interpret improved prognosis scores as evidence of better allocation."
+  },
+  "references": [
+    "https://openalex.org/W2402873725"
+  ],
+  "model_provider": "openai"
+}

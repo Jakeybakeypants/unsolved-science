@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20387",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20387 (1998 clinical paper on prophylaxis of neurological manifestations of lumbar osteochondrosis). The tier2_simulation / docker_benchmark criterion ('fixed-seed benchmark beating the public baseline') defines no simulator, baseline, endpoint, cohort size or hidden-seed policy. The repro shows a zero-effect intervention passing via seed search, via an undefined baseline, and via endpoint choice.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "The verification block (tier2_simulation, docker_benchmark, criteria 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline') does not fit the problem. The source is a 1998 clinical paper on prophylaxis of neurological manifestations of lumbar osteochondrosis, with no mechanistic simulator, and the spec names no 'public baseline', outcome endpoint, cohort size, follow-up window, effect-size threshold or seed policy. Three exploits are demonstrated in the stdlib-only repro. (1) Fixed-seed overfitting: with a true effect of exactly 0 (both arms 30% recurrence, n=60/arm), a search over seeds quickly finds one where the inert 'intervention' gets z>=1.96 and a >=25% relative risk reduction. On thousands of fresh seeds the pass rate falls to about 2.5% or less and the mean effect is near 0. (2) Unidentified baseline: declaring a weak baseline risk of 0.45 against a true control risk of 0.30 lets an inert intervention win on >99% of seeds. (3) Endpoint ambiguity: an intervention that only shifts events from severe to mild improves 'severe recurrence' but not 'any recurrence', so pass/fail depends on an unspecified endpoint. Because 'compute_runs_on' is contributor_local, the submitter controls the container, seed and baseline, so the benchmark cannot establish clinical prophylactic efficacy.",
+    "proposed_fix": "Either reclassify the problem to a literature or clinical-evidence tier with human or maintainer review, or specify a complete benchmark. A complete benchmark needs: (a) a fixed, versioned public baseline model with stated parameters; (b) one pre-registered primary endpoint (for example, 12-month recurrence of radicular neurological deficit) with a defined time window; (c) fixed cohort size and a pre-specified effect-size and significance threshold with multiplicity control; (d) verifier-held hidden seeds or a hidden holdout dataset, with many seeds drawn by the verifier and a lower confidence bound on the improvement required; (e) a null-intervention control that must fail, to check the false-pass rate; (f) verifier-side execution rather than contributor_local compute."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20387-undefined-baseline-fixed-seed-gamin/verify_hlth_20387.py",
+  "references": [
+    "https://openalex.org/W2407948980"
+  ]
+}

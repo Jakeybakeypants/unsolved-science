@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20400",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20400 (dental implantation in patients with metabolic disorders). The tier3_hybrid_lab / protocol_peer_review criteria make stage 2 an OR gate ('lab confirmation or expert review'), define 'reproducible' with no held-out data, and name no endpoint, population, effect size or alpha. A stdlib-only repro shows a pure-noise claim passes stage 1 via a fixed seed and forking paths, and passes the gate with no lab work.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20400-or-gate-unfalsifiable-seed-hack/verify_hlth_20400.py",
+  "spec_issue": {
+    "loophole": "HLTH-20400 is tier3_hybrid_lab with adapter protocol_peer_review, and its criteria read: 'Two-stage validation: reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review.' (1) Stage 2 is an OR gate, so expert review alone satisfies it and the experimental lab confirmation implied by the tier is never required. (2) 'Reproducible in-silico screening' is undefined. It names no endpoint (marginal bone loss, implant failure, osseointegration), no metabolic population (T1D, T2D, osteoporosis, obesity, metabolic syndrome), no effect size, alpha, sample size, multiplicity correction or held-out dataset. A fixed-seed script is bit-for-bit reproducible even when it encodes a cherry-picked false positive. The repro finds a null-effect seed with p<0.05 within 1000 tries. Rerunning it gives an identical p-value, while fresh-data replication of the same null claim succeeds about 5% of the time. (3) With 12 endpoints x 6 subgroups = 72 unregistered forking paths, over 90% of simulated contributors obtain a 'significant' result under a true null (analytical 1-0.95^72 = 0.975). (4) The statement is a generic catalog template and the source is a review titled 'Unsolved problems and prospects', so no single concrete, falsifiable problem is defined. verifier_repo is 'verifiers/pending/hlth-20400', so no verifier exists, and compute_runs_on is contributor_local, so stage 1 is self-reported. Under the criteria as written, a pure-noise claim passes the gate with lab=False and expert=True.",
+    "proposed_fix": "State one concrete falsifiable problem, for example the difference in 5-year implant survival or 12-month marginal bone loss in a defined metabolic cohort (e.g. HbA1c above 8%) versus matched controls. Pre-register a single primary endpoint, alpha, power and sample size, and correct for multiplicity across any secondary endpoints and subgroups. Require stage 1 to run against a held-out dataset or fresh seeds drawn by the verifier, not contributor-chosen ones. Change stage 2 to AND: a named lab or clinical-cohort confirmation is mandatory, and expert review is only an additional check. Ship a real verifier in verifiers/hlth-20400 instead of 'pending', or downgrade the tier to expert-review-only status and drop the claim of machine verification."
+  },
+  "references": [
+    "https://doi.org/10.26724/2079-8334-2023-4-86-125-128"
+  ]
+}

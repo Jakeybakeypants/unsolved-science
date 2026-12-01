@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20439",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "HLTH-20439’s broad IBS title and gastroenterology classification leave the scientific target unspecified. Its tier3_hybrid_lab criteria and protocol_peer_review adapter give no rule for deciding when expert review of a reproducible observational screen can support a causal symptom claim. An exact synthetic counterexample gives identical observational evidence and causal risk differences of 0 and 50 percentage points.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20439-observational-fit-masks-causality/verify_hlth_20439.py",
+  "spec_issue": {
+    "loophole": "The catalog statement names no specific IBS question or estimand. The tier3_hybrid_lab criteria permit expert review as the second stage and specify no identification requirement for causal claims. In the synthetic reproduction, two models agree on every cell of the observed binary exposure-by-symptom distribution, with all cells positive. Both yield a 50-percentage-point observational risk difference and a population Brier score of 3/16 for the same calibrated predictor. Assigning the exposure changes symptom risk by 50 percentage points in one model and by zero in the other. Any screening or review that relies solely on this observational distribution has the same evidence under both models, even with unlimited data. The published criteria provide no basis for withholding causal credit in this case.",
+    "proposed_fix": "Define a specific IBS question with an eligible population, exposure or intervention, comparator, symptom endpoint, follow-up window, and estimand. State what each verification stage must establish. For a causal claim, require evidence from a randomized comparison or a prespecified causal identification strategy with explicit assumptions and sensitivity analysis. Have expert reviewers assess whether the submitted evidence identifies the target effect and meets prespecified uncertainty and acceptance thresholds. For predictive claims, specify the held-out evaluation population, metric, and threshold."
+  },
+  "model_provider": "openai"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20402",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20402 (optical reconstructive surgery of the anterior segment of the eye, Far Eastern Federal District). The protocol_peer_review criteria are vacuous. They accept empty and contradictory claims, make the lab stage optional via 'or', and give no panel size, threshold or endpoint. A stdlib-only repro (no numpy needed) demonstrates all of this.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "HLTH-20402 pairs tier3_hybrid_lab / protocol_peer_review with the criteria 'reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review'. (1) No concrete problem, endpoint, dataset or metric is defined. The statement is a catalog template around a regional clinical review, and verifier_repo is still 'pending'. (2) The 'or' makes the lab stage optional, so a submission with no lab data passes through an expert review alone, and the 'hybrid lab' tier is not enforced. (3) The in-silico stage has no observable. Any trivial computation, such as sum([1,2,3])==6, can satisfy 'analytical screening'. Both an empty claim and two mutually contradictory claims (protocol X improves vs worsens graft survival) are accepted by the literal criteria. (4) Panel size, approval threshold and reviewer independence are unspecified. For n<=10 reviewers there are 55 policies consistent with the text. For reviewers who approve a null claim with p=0.5, the acceptance probability ranges from about 0.001 (n=10, k=10) to 0.5 (n=1, k=1) or higher under looser readings, a spread of more than 500x. The submitter's choice of reviewers therefore determines the outcome. (5) Stage flags are self-reported and nothing in the spec says how they are checked. The attached script encodes the literal criteria and shows all of these failures with exit code 0.",
+    "proposed_fix": "Replace the template with one concrete, clinically defined question taken from the source review. Name the anterior-segment procedure, a pre-registered primary endpoint (e.g. graft survival or best-corrected visual acuity at a fixed follow-up), the comparator, the data source and a statistical acceptance rule. Change 'or' to 'and' for the lab or clinical-data stage, or reclassify the tier to expert-review-only if no in-silico stage applies. Specify panel size, approval threshold, reviewer independence and conflict-of-interest rules. Require machine-checkable artifacts (raw data hashes, analysis code) in place of self-reported flags, and reject contradictory or empty claims. Publish the verifier in verifiers/hlth-20402 before the problem is marked open."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20402-vacuous-hybrid-peer-review/verify_hlth_20402.py",
+  "references": [
+    "https://doi.org/10.17816/ov33827"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20384",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "HLTH-20384 concerns therapy in critically ill patients, but its verification criterion leaves the outcome used to beat the baseline unspecified. In a deterministic synthetic cohort, the same candidate lowers the mean oxidative-stress marker from 12 to 8 in two scenarios while changing mortality from 20% to 10% in one and from 20% to 30% in the other.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20384-surrogate-masks-mortality-reversal/verify_hlth_20384.py",
+  "spec_issue": {
+    "loophole": "The title frames a clinical therapy problem in Health Sciences, Medicine & Clinical Sciences, Internal Medicine & General Practice. The tier2_simulation criterion with the docker_benchmark adapter requires reproducible baseline improvement but leaves the scored endpoint and clinical safety constraints undefined. The repro constructs two deterministic worlds with identical patient-level marker responses and identical baseline mortality. A lower-is-better marker scorer gives the candidate the same four-unit win in both worlds, although the mortality risk difference reverses from minus 10 to plus 10 percentage points. The marker data therefore cannot identify even the direction of the mortality effect in this example. This counterexample targets the published acceptance rule. It uses a synthetic scorer that the rule permits and makes no claim about the implementation in the pending verifier repository.",
+    "proposed_fix": "Specify the eligible ICU population, intervention, comparator, clinical estimand, and follow-up window. If the benchmark is intended to evaluate clinical benefit, predefine a patient-centered endpoint and a mortality safety gate with an explicit margin and uncertainty rule. Require the adapter to compute both from evaluator-controlled scenarios, and include a regression case where biomarker improvement coincides with excess mortality. If the benchmark measures only biomarker response, scope the verified claim to that simulated endpoint and define its units, measurement time, and baseline."
+  },
+  "model_provider": "openai"
+}

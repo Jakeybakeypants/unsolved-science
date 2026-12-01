@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20403",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "The tier2_simulation criteria for HLTH-20403 permit a reproducible fixed-seed benchmark without requiring independent evaluation cases. In a synthetic postmortem imaging benchmark allowed by the written criteria, a case-ID lookup scores 100% balanced accuracy against an imaging baseline's 75% on the public fixture, then drops to 50% on fresh cases while the baseline stays at 75%. The script demonstrates a gap in the published criteria using a synthetic benchmark.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20403-fixed-seed-label-memorization/verify_hlth_20403.py",
+  "spec_issue": {
+    "loophole": "The title covers multiple technologies and unresolved questions in pathoanatomic autopsy, and the Health Sciences classification places the entry in Radiology & Medical Imaging. Neither the title nor the catalog statement defines a diagnostic target or reference standard. The tier2_simulation criteria allow a fixed-seed benchmark that beats a public baseline. The docker_benchmark adapter and pending verifier path provide no stated requirement for held-out cases or evaluator-controlled labels. If a benchmark scores the public fixture and its labels can be recovered from the simulator, a submitted container can key a lookup table by case ID and beat a baseline that uses the imaging signal. The reproduction keeps the class balance and image-to-pathology agreement identical across cohorts. The lookup ignores the imaging sign and scores 100% on the public fixture and 50% on fresh cases, while the imaging baseline scores 75% on both.",
+    "proposed_fix": "Define one postmortem imaging endpoint, its allowed inputs and pathology reference standard, and the baseline, primary metric, and minimum improvement needed to pass. Have an evaluator-controlled runner freeze the submitted container before generating hidden simulation cases or selecting a locked patient-disjoint test cohort. Keep reference labels outside the container and score the submission and baseline on the same held-out cases. Preserve reproducibility by recording seeds or cohort manifests with the evaluator. Scope any tier2 result to performance under the specified simulation unless the entry separately defines a clinical validation criterion."
+  },
+  "model_provider": "openai"
+}

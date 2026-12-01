@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20398",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20398 ('Hyperlipidemia in children: Unsolved problems'): the entry contains no concrete problem, endpoint or threshold. It pairs tier3_hybrid_lab / protocol_peer_review with a pending verifier, a contributor_local compute field and a $0 bounty, so no lab or review stage can run. A stdlib-only repro shows the only machine-checkable reading accepts every submission.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20398-vacuous-peer-review-no-endpoint/verify_hlth_20398.py",
+  "spec_issue": {
+    "loophole": "HLTH-20398 has four defects. (1) The statement is a generic catalog template ('Peer-reviewed open frontier ... Ready for anti-loophole formalization') that never mentions hyperlipidemia, children, lipids, or any concrete open question. The title is a review-style 'Unsolved problems' heading, so no single falsifiable problem is defined. There is no case definition (LDL-C, non-HDL-C or TG cutoffs, age range, familial vs. secondary dyslipidemia), no units (mg/dL vs mmol/L, a factor of 38.67), no outcome and no comparator. Under an illustrative Normal(100, 25) LDL-C model, prevalence differs by more than 1000x between plausible cutoffs (110 vs 190 mg/dL). (2) The criteria ('Two-stage validation: reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review') contain no numeric threshold, no definition of the in-silico stage and no pass/fail rule. The 'or expert review' branch makes the lab stage optional, which reduces tier3_hybrid_lab to unspecified peer opinion. The only machine-checkable reading is non-empty text per stage, and the repro shows trivial, contradictory (cutoff 130 vs 160) and pure-noise submissions are all accepted. (3) Tier/verifier mismatch: verifier_repo is 'verifiers/pending/hlth-20398' (no executable verifier), compute_runs_on is 'contributor_local' although a lab stage is required, and the bounty is $0, so no party is funded or obligated to run the lab or review stage. The reviewer quorum is unspecified: per-reviewer-pass 0.10 for junk gives acceptance of 0.1 (1-of-1), 0.271 (1-of-3), 0.028 (2-of-3) or 0.001 (3-of-3), a spread of more than 100x across equally valid readings. (4) Provenance and classification: the source DOI (10.21508/1027-4065-2022-67-6-40-45) encodes a 2022 volume while the catalog says publication_year 2023. The paper is a pediatric lipidology review filed only under Cardiology, with no pediatrics/lipidology/endocrinology classification.",
+    "proposed_fix": "Replace the template statement with one concrete, self-contained question extracted from the source paper, for example estimating or validating a specific pediatric dyslipidemia screening rule. Fix the case definition (age band, LDL-C/non-HDL-C/TG cutoffs in stated units with mg/dL<->mmol/L conversion), the cohort or dataset, the primary endpoint (e.g. sensitivity/specificity for familial hypercholesterolemia at a stated threshold with a CI) and the comparator. Replace 'lab confirmation or expert review' with a mandatory, specified stage: a named dataset or assay, a fixed reviewer panel size and quorum, and numeric acceptance thresholds. Ship an actual verifier in place of verifiers/pending/hlth-20398 that rejects empty, contradictory and noise submissions, with a negative-control test suite. Reconcile publication_year with the DOI and add Pediatrics/Lipidology to the subfield classification. Until then, mark the problem not-ready-for-solutions."
+  },
+  "references": [
+    "https://doi.org/10.21508/1027-4065-2022-67-6-40-45"
+  ]
+}

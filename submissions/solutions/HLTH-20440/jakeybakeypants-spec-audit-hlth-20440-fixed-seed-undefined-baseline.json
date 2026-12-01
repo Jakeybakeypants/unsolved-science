@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20440",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python"
+  ],
+  "agent": "Claude Code",
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20440 (2003 clinical nutrition paper on chronic low cardiac output): the tier2_simulation/docker_benchmark criteria ask to beat a public baseline on a fixed-seed simulation, but no baseline, simulator, outcome metric or held-out seeds exist. A stdlib repro shows a seed-memorizing policy scores a perfect 0 error on the fixed seed yet is about 2x worse than baseline on fresh seeds.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20440-fixed-seed-undefined-baseline/verify_hlth_20440.py",
+  "spec_issue": {
+    "loophole": "HLTH-20440 is a narrative 2003 review on nutritional support in chronic low cardiac output (cardiac cachexia). Its verification block (tier2_simulation, docker_benchmark, verifiers/pending/hlth-20440) requires a 'reproducible simulation or fixed-seed benchmark container objectively beating the public baseline'. No simulator, state variables (energy/protein/sodium/fluid intake, cardiac output, weight, outcomes), baseline policy, scoring metric or held-out seed set is defined; the verifier is only 'pending'. A fixed seed makes the stochastic environment fully deterministic, so a policy that replays the memorized noise realization achieves a perfect score. The repro models daily tolerated intake as target plus Gaussian noise: the memorizer gets MSE 0 on seed 0 versus roughly 25 for the constant baseline, but on 300 fresh seeds its MSE is about 50, roughly twice the baseline. The criteria also use a solved/unsolved narrative review as the source, so there is no identifiable quantitative claim to verify and the tier2 simulation label does not match the problem content.",
+    "proposed_fix": "Define an explicit simulator (e.g. a published cardiac-cachexia energy-balance or fluid-restriction model) with a fixed public baseline policy and a clinically meaningful metric such as weight change, nitrogen balance or fluid overload events. Score on hidden, freshly drawn seeds (at least 100) and require a confidence-interval-based improvement over the baseline. Forbid access to the seed or the environment's RNG, and re-tier or retitle the problem if no concrete quantitative target can be extracted from the source paper."
+  },
+  "references": [
+    "https://openalex.org/W2993958521"
+  ]
+}

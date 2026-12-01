@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20411",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20411 (T-tube biliary peritonitis risk factors): the entry has no concrete problem, outcome definition, effect-size or significance threshold. Its tier3_hybrid_lab / protocol_peer_review criteria are generic boilerplate pointing to a pending verifier. A stdlib-only script shows a pure-noise multi-factor screen reports a 'significant risk factor' in a large fraction of cohorts.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20411-ttube-peritonitis-unfalsifiable-spe/verify_hlth_20411.py",
+  "spec_issue": {
+    "loophole": "HLTH-20411 has four defects. (1) The title is malformed: 'T-Tube RemovalThe Unsolved Problem' fuses a catalog suffix onto the source title. The statement is a generic template and never defines the outcome (biliary peritonitis after T-tube removal), the candidate risk factors, the population, the time window, or any effect-size or significance requirement. (2) The criteria ('Two-stage validation: reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review') contain no numeric threshold, dataset, alpha, multiplicity correction, pre-registration or held-out validation cohort. verifier_repo is a pending placeholder. (3) Tier/adapter mismatch: tier3_hybrid_lab implies a wet-lab stage, but the source topic is a retrospective clinical association question, and protocol_peer_review is a human-judgement adapter with no machine-checkable pass/fail. (4) Multiple-comparison gaming: because the candidate-factor set is unconstrained, a pure-noise screen of 20 independent binary factors (200 patients, 6 events, true effect zero) yields at least one 'significant' factor (Fisher exact p<0.05) in a large fraction of simulated cohorts (the script prints the rate), versus below 0.06 under Bonferroni. The submitter can also shop seeds or cohorts until a pre-chosen factor passes, and nothing in the criteria forbids this. The repro script prints all of these numbers using only the standard library.",
+    "proposed_fix": "Retitle to 'Risk factors for biliary peritonitis after T-tube removal' and replace the template statement with a concrete protocol: define the outcome (clinically or radiologically confirmed bile leak with peritonitis within a fixed number of days after T-tube removal), the eligible population, and a closed list of pre-registered candidate predictors. Require a public or de-identified cohort with a stated minimum number of events, adjusted odds ratios with 95% CIs, family-wise or FDR control at a stated level, and external or temporal held-out validation. Drop tier3_hybrid_lab in favour of a retrospective-data tier, or state exactly what the lab stage measures. Supply a real verifier in verifiers/hlth-20411 that checks the pre-registration hash, multiplicity correction and validation metrics instead of free-form peer review."
+  },
+  "references": [
+    "https://doi.org/10.14260/jemds/2019/546"
+  ]
+}

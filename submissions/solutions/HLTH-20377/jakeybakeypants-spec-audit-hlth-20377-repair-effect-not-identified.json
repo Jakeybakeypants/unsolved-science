@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20377",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The Health Sciences / Surgery classification fits the inguinal hernia title, but the title and statement do not specify a clinical question. The tier2_simulation criterion and pending docker_benchmark adapter do not distinguish predicting recurrence under observed care from estimating how repair choice changes recurrence. An exact synthetic counterexample beats an illustrative Brier baseline by 0.010 in two observationally identical worlds where the better repair reverses. This demonstrates a gap in the written criterion, not acceptance by a deployed verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20377-repair-effect-not-identified/verify_hlth_20377.py",
+  "spec_issue": {
+    "loophole": "The written criterion rewards a reproducible baseline win without fixing the clinical estimand, metric, baseline, or evidence needed to connect the score to the claim. For a comparative repair claim, a benchmark implementation permitted by that wording can reward lower Brier loss on observed recurrence without testing whether choosing the lower-scored repair improves outcomes. In the witness, both worlds have exactly 100/1000 recurrences for repair A and 300/1000 for B, with treatment overlap in both hidden risk strata. In each world the same predictor scores 0.150 against a constant-prevalence baseline at 0.160. Yet the population effect of B versus A is +20 percentage points in one world and -12 in the other. Choosing A from the better predictor therefore incurs 12 percentage points of excess recurrence in the second world. Fixing the seed or packaging the score in Docker cannot distinguish identical observable tables. The catalog points to a pending verifier and does not name an actual baseline; the numbers demonstrate a specification loophole, not a bypass of existing code.",
+    "proposed_fix": "Extract a concrete question from the source and publish the eligible population, endpoint, follow-up horizon, and intended claim. For prediction, define the observed-care target and freeze the public baseline, held-out evaluation protocol, score, and required improvement; do not credit predictive performance as evidence for choosing a repair. For a comparative-effect task, define the repair strategies, effect estimand, and identifying design or assumptions. If using tier2_simulation, have the docker_benchmark adapter score effect estimates against known intervention outcomes in evaluator-controlled scenarios, including paired worlds that test whether the method recognizes non-identifiability when given only observational inputs. Report simulation performance as conditional on the modeled assumptions, not as clinical confirmation."
+  },
+  "references": [
+    "https://doi.org/10.1007/bf03355374"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20410",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20410 (clinical significance of isolated gastric varices in cirrhosis). The entry has no concrete question, endpoint, comparator, or effect size. Its verifier is a pending stub (protocol_peer_review, tier3_hybrid_lab) whose generic criteria demand 'experimental lab confirmation' for a bedside clinical question. A stdlib-only simulation shows that under a true null, picking among 45 endpoint/comparator/Child-Pugh forks yields a nominally significant IGV effect in a large fraction of datasets, versus about 5% for one fixed test.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20410-igv-unspecified-endpoint-forking/verify_hlth_20410.py",
+  "spec_issue": {
+    "loophole": "HLTH-20410 is a catalog stub that gives no testable claim. It does not specify an endpoint (variceal bleeding, rebleeding, all-cause or liver-related mortality, encephalopathy), a comparator (gastric-esophageal varices, esophageal varices, no varices), an IGV1/IGV2 definition, a Child-Pugh stratum, an effect measure or threshold, a multiplicity rule, or a data source. The verification block is tier3_hybrid_lab with adapter protocol_peer_review and verifier_repo 'verifiers/pending/hlth-20410'. That means there is no executable verifier, and the criteria text is a generic template ('in-silico screening followed by experimental lab confirmation or expert review') that does not fit a retrospective or observational bedside question, which has no bench assay. The repro simulates a null world in which IGV has zero effect on five endpoints. It then enumerates 45 analysis forks (5 endpoints x 3 comparators x 3 Child-Pugh strata). A single fixed test keeps the false-positive rate near 5%. An analyst who may report any fork gets a nominally significant 'clinically significant IGV effect' in a much larger share of datasets, and the criteria cannot reject this because they contain no endpoint, comparator, alpha, or multiplicity language. The 'expert review' branch is unspecified and unreproducible, so it cannot catch forking-path or p-hacked claims.",
+    "proposed_fix": "Replace the stub with one pre-registered estimand, for example: among adults with cirrhosis and isolated gastric varices (Sarin IGV1 and IGV2 reported separately) versus cirrhosis with no gastric varices, matched or adjusted for Child-Pugh and MELD, the 1-year cumulative incidence of first gastric variceal bleeding with death and transplant as competing risks. Require a named public or deposited cohort with a frozen analysis script, a primary endpoint, and a pre-specified alpha with Bonferroni or Holm correction for any secondary endpoints. Require a hazard ratio with a 95% CI and a minimum event count. Add a held-out validation cohort and a sensitivity analysis. Drop the 'experimental lab confirmation' language, and register an actual verifier rather than a pending placeholder."
+  },
+  "references": [
+    "https://doi.org/10.14309/01.ajg.0000593972.33267.08"
+  ]
+}

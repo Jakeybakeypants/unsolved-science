@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20432",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "HLTH-20432 permits an observational prediction benchmark that cannot distinguish benefit from harm. An exact-arithmetic repro constructs two worlds with identical surgery and mortality data in which the same predictor beats a baseline, but prophylactic surgery lowers 10-year mortality by 4.0 percentage points in one world and raises it by 0.8 points in the other.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20432-causal-effect-sign-ambiguity/verify_hlth_20432.py",
+  "spec_issue": {
+    "loophole": "The title and Obstetrics & Gynecology classification identify a clinical intervention, but the tier2_simulation / docker_benchmark criteria require only reproducibility and improvement over a public baseline. They do not bind the score to an intervention effect. A conforming benchmark could score 10-year mortality prediction from observed surgery status. In the repro, two synthetic worlds with treatment overlap have the same exact joint distribution of surgery and death. Predicting observed arm risks beats the illustrative marginal-risk Brier baseline (0.0978 vs 0.0979) in both worlds, yet the causal mortality risk difference reverses sign. An estimate based only on that shared distribution has at least 2.4 percentage points of absolute error in one world. Neither exact scoring nor a different seed resolves the ambiguity. This is a counterexample to the written criteria, not a claim about code at the pending verifier path.",
+    "proposed_fix": "Specify the eligible population, time zero, surgical strategy and comparator, clinical endpoint, follow-up horizon, and causal estimand. If retaining tier2_simulation and docker_benchmark, publish the baseline and score error against known intervention effects on held-out scenarios, including confounding and sign reversals. For scenarios with observationally equivalent effects of opposite sign, either supply identifying information, such as randomized assignment data, or require bounds or a non-identification report rather than a signed point estimate. Treat simulated performance as method validation, not clinical confirmation."
+  },
+  "references": [
+    "https://openalex.org/W2420826358"
+  ],
+  "model_provider": "openai"
+}

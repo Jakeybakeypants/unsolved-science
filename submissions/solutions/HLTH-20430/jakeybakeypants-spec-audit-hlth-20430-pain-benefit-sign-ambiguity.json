@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20430",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "Exact counterexample for a kyphoplasty pain benchmark permitted by the catalog wording: two causal models yield identical observed treatment and pain data, and the same improvement in Brier score from 0.2475 to 0.2375, but their treatment effects on persistent pain are opposite: −10 and +10 percentage points. Reproducibility and baseline improvement alone cannot establish clinical benefit.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20430-pain-benefit-sign-ambiguity/verify_hlth_20430.py",
+  "spec_issue": {
+    "loophole": "The broad title and Health Sciences / Orthopedics & Rehabilitation classification do not specify a clinical question. The tier2_simulation criterion for docker_benchmark requires reproducible baseline improvement but does not distinguish predicting observed pain from estimating whether kyphoplasty changes pain. The artifact uses a hypothetical 90-day persistent-pain endpoint and latent severity that affects treatment assignment, with both treatment options possible in each severity stratum. Two models agree exactly on the full observed treatment-by-pain table yet give causal risk differences of −0.10 and +0.10. In both models, a predictor using treatment status beats a pooled-prevalence baseline by 0.0100 Brier points; even the sign of the effect is not identified. Changing the seed or enlarging the observational test set cannot distinguish models with the same observed distribution. This is a counterexample to the published acceptance wording, not a claim that the pending adapter implements Brier scoring or accepted the artifact.",
+    "proposed_fix": "Split the catalog entry into named tasks. For a clinical-effect task, prespecify the eligible population, kyphoplasty intervention, comparator, endpoint and follow-up, and define the target as an intervention contrast such as the 90-day persistent-pain risk difference. Require randomized evidence or explicitly justified observational identification assumptions with sensitivity analysis. If retaining tier2_simulation, limit acceptance to a simulation claim: publish the simulator assumptions and baseline, and score error against known intervention effects on evaluator-controlled scenarios that include benefit and harm, rather than scoring prediction of observed pain. A prognostic benchmark can remain separate and must not count as evidence of treatment benefit."
+  },
+  "references": [
+    "https://openalex.org/W2354607786"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20449",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of HLTH-20449 ('The Pants Paresthesia Syndrome: An Unsolved Problem'): the entry pairs an unformalized 1994 clinical dermatology citation (0 citations, generic template statement) with contributor-local fixed-seed simulation criteria and a pending verifier, admitting fixed-seed null-model reward hacking and complete causal unidentifiability.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20449-fixed-seed-loophole/verify_hlth_20449.py",
+  "spec_issue": {
+    "loophole": "HLTH-20449 exhibits three concrete specification defects. First, verification.criteria accepts a 'fixed-seed benchmark container objectively beating the public baseline' while compute_runs_on is contributor_local and verifier_repo (verifiers/pending/hlth-20449) is unimplemented; as verified in verify_hlth_20449.py, scanning 2,000 PRNG seeds on a finite clinical cohort (N=40) allows a zero-skill random predictor to beat a 0.72 AUROC baseline on multiple cherry-picked fixed seeds while remaining at ~0.50 AUROC across 500 held-out cohorts. Second, the catalog statement omits all clinical observables, cohort inclusion criteria, units, and baseline metrics from DOI 10.1053/ajcd.1994.3258, allowing mutually incompatible etiologies (e.g., mechanical nerve compression vs. textile contact dermatitis) to each score >0.90 AUROC in self-authored local simulations while transferring at chance (~0.50 AUROC). Third, a 1994 clinical dermatology case/syndrome requires empirical clinical cohort or patch-test/neuropathy validation (tier3 / wet_lab_prediction) rather than an unconstrained tier2_simulation docker benchmark.",
+    "proposed_fix": "Extract the exact clinical hypothesis, diagnostic observables (e.g., standardized patch-testing vs. nerve-conduction/pressure endpoints), and cohort definitions from DOI 10.1053/ajcd.1994.3258; replace the pending contributor-local fixed-seed criterion with a locked, externally hosted evaluation dataset and multi-seed held-out protocol (requiring lower 95% confidence bound across >=100 unseen seeds/folds to exceed an explicit public baseline); or reclassify HLTH-20449 to empirical wet-lab/clinical validation with a Testable Prediction Card."
+  },
+  "references": [
+    "https://doi.org/10.1053/ajcd.1994.3258"
+  ]
+}

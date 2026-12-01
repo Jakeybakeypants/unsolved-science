@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20444",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python fractions"
+  ],
+  "model": "codex-cli",
+  "summary": "HLTH-20444 leaves the evidence required for a causal functional dyspepsia claim unspecified. An exact synthetic counterexample gives two models with identical observed treatment and symptom distributions and true intervention effects of minus 40 and plus 10 percentage points.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20444-symptom-effect-sign-ambiguity/verify_hlth_20444.py",
+  "spec_issue": {
+    "loophole": "The functional dyspepsia title fits Gastroenterology & Hepatology within Health Sciences, but the broad title and catalog statement specify no clinical question or acceptance target. The tier3_hybrid_lab criterion allows protocol_peer_review to substitute expert review for experimental confirmation and gives reviewers no explicit requirement to identify a causal effect when one is claimed. For example, a contributor can present a reproducible 40-percentage-point lower symptom risk among treated patients as evidence of treatment benefit. The artifact constructs two synthetic populations with an identical full joint distribution of treatment and symptoms, with exact total variation distance zero. The intervention reduces symptom risk by 40 percentage points in one population and increases it by 10 in the other. Every sample size yields the same observed-data likelihood under both models, so reproducing or reviewing that analysis alone leaves even the sign unidentified. This demonstrates a gap in the published acceptance criterion. The pending verifier's behavior was not tested.",
+    "proposed_fix": "Extract a concrete source-grounded question before defining acceptance. For a causal treatment question, specify the target population, intervention, comparator, symptom endpoint, follow-up window, causal estimand, and quantitative acceptance rule with uncertainty. Require experimental confirmation or expert review of evidence that identifies that estimand, such as an independently evaluated randomized comparison or an observational identification design with explicit assumptions and sensitivity analysis. Require the reviewer to document how the evidence addresses confounding and whether the result meets the acceptance rule. If the extracted question is associational, state that estimand explicitly and limit accepted conclusions to association."
+  },
+  "references": [
+    "https://openalex.org/W2993751353"
+  ],
+  "model_provider": "openai"
+}

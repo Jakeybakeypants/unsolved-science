@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20423",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The published criterion for the lung-transplantation benchmark leaves death handling unspecified. In an exact paired simulation, a candidate cuts observed one-year graft failure from 15% to 5% solely by replacing failures with earlier deaths, while mortality rises from 5% to 30%. The baseline ranking reverses when scored on survival with a functioning graft.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20423-competing-risk-rank-reversal/verify_hlth_20423.py",
+  "spec_issue": {
+    "loophole": "The Health Sciences and surgical classification fits the title, but the title spans multiple possible clinical objectives. The tier2_simulation and docker_benchmark fields specify an evaluation format, while the published criterion requires only reproducibly beating a public baseline. It does not define an endpoint, time horizon, or treatment of death before graft failure. In the paired 100-recipient counterexample, 10 baseline graft failures and 15 baseline functioning-graft outcomes become earlier deaths. No recipient improves under the ordering death, alive with graft failure, alive with a functioning graft. Nevertheless, minimizing the one-year cumulative incidence of graft failure before death selects the candidate by a 10-percentage-point margin, whereas maximizing one-year survival with a functioning graft selects the baseline by 15 points. This is a rank reversal under two distinct endpoints on identical simulated records, not sampling noise or a claim that the pending adapter accepts the candidate.",
+    "proposed_fix": "Define a specific lung-transplant decision problem, target population, time origin, horizon, and public comparator before accepting benchmark claims. For a patient-benefit task, preregister survival with a functioning graft at the chosen horizon as the primary outcome and set an explicit all-cause mortality safeguard with a prespecified margin and uncertainty rule. Report graft failure before death separately as a competing-risk endpoint, with explicit censoring and event definitions. Bind the endpoint and pass rule to the adapter and add this paired fixture as a regression test that must reject the candidate. Restrict any verified claim to performance in the specified simulator unless separately validated on clinical data."
+  },
+  "references": [
+    "https://openalex.org/W2521950350"
+  ],
+  "model_provider": "openai"
+}
