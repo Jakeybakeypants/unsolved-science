@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20438",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions.Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-20438 gives a Computer Vision survey title and an exact-arithmetic criterion, but no fixed segmentation task or scoring rule. On the same two labeled scenes, pooling point counts ranks A above B (50/51 vs. 9/11), while averaging scene scores ranks B above A (9/11 vs. 1/2). The reproduction uses exact fractions and demonstrates ambiguity in the published specification, not acceptance by the pending adapter.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20438-exact-iou-ranking-reversal/verify_form_20438.py",
+  "spec_issue": {
+    "loophole": "The survey title and Formal Sciences / Computer Science / Computer Vision classification identify a research area, but do not select an open claim or an evaluation unit. Even if the entry is narrowed to pointwise semantic segmentation and both contributors agree to use mean intersection over union (mIoU), the tier1_formal criteria and exact_numeric_verifier designation do not specify whether to pool confusion counts before computing mIoU or compute mIoU per scene and give each scene equal weight. In the reproduction, A labels a 2000-point scene perfectly and gets every label wrong on a 20-point scene. B labels 90% of each class correctly in each scene. Pooled mIoU ranks A higher (50/51 vs. 9/11); equal-scene mIoU ranks B higher (9/11 vs. 1/2). Both classes occur in both scenes, so neither rounding nor absent-class conventions explain the reversal. If an improvement claim is judged by the published criteria alone, a contributor can choose the aggregation that makes it win. The pending verifier path does not establish that a deployed adapter would accept either claim.",
+    "proposed_fix": "Replace the survey-level entry with one named task and acceptance claim. For an empirical segmentation benchmark, fix the dataset version, test split, prediction unit, label mapping, ignored-label and absent-class rules, aggregation order, baseline, and pass threshold. State whether the score targets performance over pooled points or over equally weighted scenes, and implement that formula in the verifier with this ranking-reversal case as a regression test. Use an empirical verification tier for claims limited to benchmark performance; reserve tier1_formal for a precisely stated theorem with a proof checker or an exact finite claim with a fully specified input and predicate. Exact arithmetic makes the chosen score reproducible, but does not select the score or establish generalization."
+  },
+  "references": [
+    "https://doi.org/10.1109/access.2025.3583136"
+  ],
+  "model_provider": "openai"
+}

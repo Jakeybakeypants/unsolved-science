@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20060",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "FORM-20060 pairs a broad symbolic computation title with tier1_formal and a pending exact_numeric_verifier, while leaving the target theorem and verification coverage unspecified. An illustrative verifier accepts a false polynomial identity at all 65 exact integer test points, although its exact error at the next integer is 65 factorial.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20060-exact-samples-miss-identities/verify_form_20060.py",
+  "spec_issue": {
+    "loophole": "The Formal Sciences classification fits symbolic computation, but the title 'Challenges of Symbolic Computation: My Favorite Open Problems' and the generic statement do not select a theorem or define its quantifiers. The tier1_formal criteria allow exact algebraic or numeric verification with zero approximation, and the pending exact_numeric_verifier has no published coverage or certificate requirement in the supplied spec. A pointwise checker can therefore satisfy the stated precision and reproducibility requirements while accepting a false universal identity. The script models that acceptance rule using a monic degree-65 polynomial with a root at each of the 65 tested integers. The zero polynomial and the false candidate give identical exact observations, yet their values differ by 65 factorial at x = 33. The same construction works for any fixed finite set of distinct test points when the degree is unrestricted.",
+    "proposed_fix": "Select a concrete open problem from the source and publish its definitions, admissible inputs, quantifiers, and exact target proposition. Bind the Lean or Coq route to that proposition and require the exact adapter to check a certificate that establishes the same proposition. For a univariate polynomial identity over a field, a pointwise route can be sound if the verifier independently establishes a degree bound d on the difference and checks equality at d + 1 distinct field elements. Reserve tier1_formal acceptance for a proof or a check with a stated soundness argument covering the full claim."
+  },
+  "references": [
+    "https://doi.org/10.1006/jsco.2000.0370"
+  ],
+  "model_provider": "openai"
+}
