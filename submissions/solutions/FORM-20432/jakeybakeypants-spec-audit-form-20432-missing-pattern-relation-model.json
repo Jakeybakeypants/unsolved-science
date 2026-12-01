@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20432",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python integer enumeration"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-20432 does not bind its exact verifier to a claim-specific 2-interval relation model. Exhaustive integer enumeration distinguishes all seven nonempty models on three fixtures. On the same 12-item instance, two models give exact optima of 12 and 1, reversing the decision at threshold 12.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20432-missing-pattern-relation-model/verify_form_20432.py",
+  "spec_issue": {
+    "loophole": "The Formal Sciences / Algorithms & Theory of Computation classification is appropriate. The defect is that the title names two questions, while the catalog statement selects neither and the tier1_formal criteria let exact numeric verification substitute for proof without defining a claim-specific acceptance predicate. In maximum 2-interval patterns, the allowed pair relations are part of that predicate: exact arithmetic does not determine whether precedence, nesting, or crossing is allowed. The repro uses unit components with distinct integer endpoints, so neither rounding nor endpoint conventions can explain the discrepancy. It exhaustively obtains optimum 12 under nesting plus crossing and optimum 1 under precedence plus crossing on the same input. Both computations are exact, but only one can answer a decision claim at threshold 12 under a fixed model. Replacing 12 by any n gives the same n-versus-1 gap. This demonstrates an ambiguity in the published contract, not a bypass of deployed code: the listed exact_numeric_verifier repository is pending.",
+    "proposed_fix": "Identify the source question by number or restate it as a separate catalog entry. Pin the admissible input class, endpoint conventions, allowed relation set, and quantified conclusion in both the statement and verifier; the submission must not be able to choose a different relation set. Add the repro fixtures as regression tests with expected results for the pinned model. For a finite optimum claim, require a feasible witness and a certified matching upper bound, or complete exact search. For a universal algorithmic, hardness, or approximation claim, require proof of the stated theorem; exact checks of individual instances are supporting evidence, not a substitute for that proof."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.tcs.2009.02.033"
+  ],
+  "model_provider": "openai"
+}

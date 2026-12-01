@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20499",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-20499 ('Five open problems in compressible mathematical fluid dynamics', 2013): the statement is a generic catalog template naming none of the five problems, and the tier1_formal / exact_numeric_verifier criteria are vacuous and mismatched to infinite-dimensional PDE questions.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20499-no-concrete-target-exact-verifier/verify_form_20499.py",
+  "spec_issue": {
+    "loophole": "The title promises five open problems in compressible fluid dynamics, but the statement is a generic template ('Ready for anti-loophole formalization...') that formulates none of them: no equations (e.g. compressible Navier-Stokes/Euler), function spaces, or claims. The criteria ('Formal proof or exact algebraic/numeric verification with zero approximation') define no target theorem or checkable payload, so any irrelevant exact identity (e.g. 1/3+1/6=1/2) satisfies an exact_numeric_verifier. Additionally, open PDE existence/regularity questions cannot be certified by finite exact numerics (finite partial sums never reach a limit), so the exact_numeric adapter mismatches the tier for most of the problems; the verifier is still 'pending' with no reference statement.",
+    "proposed_fix": "Select one concrete problem from the source paper (doi 10.4310/maa.2013.v20.n2.a6), state it as a precise Lean 4 theorem (equations, spaces, hypotheses, conclusion), require a Lean-checked proof against a fixed statement file, and drop the exact_numeric_verifier adapter in favor of a Lean adapter; split the five problems into separate catalog entries."
+  },
+  "references": [
+    "https://doi.org/10.4310/maa.2013.v20.n2.a6"
+  ]
+}
