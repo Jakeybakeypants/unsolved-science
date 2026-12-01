@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20357",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The title and Analysis & PDEs classification correctly identify a spectral-analysis problem, but the tier1_formal criteria do not distinguish exact roots of Galerkin pencils from eigenvalues of the infinite-dimensional operator. The artifact certifies 64 distinct nonreal Galerkin roots in the upper half-plane and proves that the underlying indefinite Sturm–Liouville operator has at most one. The entire sequence of exact Galerkin roots has a finite nonreal limit, even though the operator has no nonreal eigenvalue accumulation.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20357-exact-galerkin-spectral-pollution/verify_form_20357.py",
+  "spec_issue": {
+    "loophole": "The criteria allow exact algebraic/numeric verification with zero approximation without stating what must be verified exactly. For the fixed Dirichlet pencil A y = lambda B y on [-1,1], with A = -d²/dx² - 3 and B = sign(x), project onto the span of 1-x² and x(1-x²)+t*x³(1-x²) with t=1/n. The artifact uses rational arithmetic to certify zero matrix residual in the quadratic field of each nonreal root. The upper-half-plane roots are distinct and converge to i*sqrt(192/35). Yet A has exactly one negative direction and no kernel. For eigenvectors with both eigenvalues in the upper half-plane, self-adjointness gives (lambda_i - conjugate(lambda_j))*<B y_i,y_j> = 0 and hence <A y_i,y_j> = 0. Their span is therefore totally neutral for A and projects injectively onto the one-dimensional negative subspace. Since B is invertible, eigenvectors at distinct eigenvalues are linearly independent. At least 63 of the 64 checked upper-half-plane roots are thus not eigenvalues of the differential operator. Exact arithmetic and even a proven limit of exact matrix roots do not close this gap. This is a counterexample to the sufficiency of the written numerical criterion, not a claim that the pending adapter accepts the artifact or that this regular example lies in the source paper's conjecture class.",
+    "proposed_fix": "State the source's conjecture explicitly, including the admissible coefficients and weights, interval, boundary or endpoint conditions, operator realization, quantifiers, and which accumulation locations are at issue. For tier1_formal, pin the formal theorem or define a sound exact certificate for that same theorem. An existence certificate must prove that infinitely many distinct nonreal eigenvalues belong to the same specified operator and converge to an allowed limit. If it uses finite projections, require a proved link to the original operator, for example disjoint certified enclosures each containing a true nonreal eigenvalue, together with a proof that the enclosures shrink toward the claimed limit. Exact finite-matrix residuals alone should not count as solution evidence."
+  },
+  "references": [
+    "https://doi.org/10.1007/s00020-013-2065-1"
+  ],
+  "model_provider": "openai"
+}

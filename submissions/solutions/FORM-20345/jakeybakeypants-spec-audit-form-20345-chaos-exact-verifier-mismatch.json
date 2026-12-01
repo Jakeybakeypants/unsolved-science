@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20345",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-20345 ('Various notions of chaos, recent results, open problems', OpenAlex W190321816): identifies an unformalized multi-problem survey statement with no specified dynamical system or chaos definition, plus a tier/adapter mismatch where tier1_formal relies on a pending contributor-local exact_numeric_verifier that provably fails on both true chaotic maps (0% Li-Yorke scrambled pairs across exact rationals) and non-chaotic finite-horizon spoofs.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20345-chaos-exact-verifier-mismatch/verify_form_20345.py",
+  "spec_issue": {
+    "loophole": "FORM-20345 suffers from three coupled specification defects. First, the statement wraps a generic catalog template around a 2002 survey paper ('Various notions of chaos, recent results, open problems', W190321816) without isolating any concrete open problem, dynamical system (X, f), or definition of chaos (e.g., Devaney, Li-Yorke, Auslander-Yorke, distributional chaos, or positive topological entropy), even though these notions are strictly non-equivalent (e.g., at block length n=20, a transitive minimal Sturmian subshift has subword complexity p(20)=21 and zero topological entropy, versus p(20)=1,048,576 and h_top=ln(2) for the full shift). Second, verification.tier is 'tier1_formal' ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'), yet verification.adapter is 'exact_numeric_verifier' with a nonexistent verifier_repo ('verifiers/pending/form-20345') and 'contributor_local' execution. Third, exact numeric verification cannot decide infinite-time topological chaos, creating bidirectional exploits verified in exact rational arithmetic (fractions.Fraction): (a) False negatives: on the genuinely chaotic tent map T(x)=1-|2x-1| (h_top=ln 2), 100% of 1,025 dyadic rationals k/2^10 collapse to 0 in <=11 steps, and across all 73 rationals with denominator q<=15 (2,628 pairs), 100% are eventually periodic with exactly 0 Li-Yorke scrambled pairs; (b) False positives: the strictly non-chaotic continuous monotone map g(x)=min(2x, 1/2) (zero entropy, zero period>=2 points) matches T bit-for-bit over horizon N=80 from x0=2^-82, producing finite-time Lyapunov exponent 0.693147=ln(2) and 2^80 pair growth before collapsing to the fixed point 1/2.",
+    "proposed_fix": "Replace the boilerplate statement with a single concrete open problem extracted from W190321816 specifying the exact phase space, map/class of systems, and precise mathematical definition of chaos under study. For tier1_formal verification, require a machine-checked formal proof artifact (Lean 4 or Coq) against an explicit theorem signature rather than exact_numeric_verifier, and eliminate the pending contributor-local verifier dependency."
+  },
+  "references": [
+    "https://openalex.org/W190321816"
+  ]
+}
