@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20637",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "summary": "Spec audit of FORM-20637 (VKF system applications, open problem): the entry assigns tier1_formal / exact_numeric_verifier to an empirical, randomized data-mining system with no stated theorem, dataset, or target value. A stdlib-only repro shows seed and dataset choice change 'exact' outputs, so the verification is unidentifiable and gameable.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20637-vkf-exact-verifier-seed-gaming/verify_form_20637.py",
+  "spec_issue": {
+    "loophole": "FORM-20637 pairs a paper on empirical results of applying the VKF system (a JSM/FCA-style hypothesis-generation machine learning system with randomized coupling-Markov-chain generation) with tier1_formal, adapter exact_numeric_verifier, and criteria 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. The statement is a generic template and names no theorem, dataset, hypothesis definition, target quantity, tolerance, or seed policy. Consequences demonstrated by the repro on a toy VKF-style context: (1) with identical data and algorithm, the number of generated hypotheses and test accuracy vary across seeds, so an 'exact' numeric match is satisfiable by seed search for any reachable target; (2) a cherry-picked seed reports a markedly higher accuracy than the mean or the deterministic full-enumeration value; (3) randomized sampled hypothesis sets are strict subsets of the exact closed-intersection set, so it is ambiguous which 'exact' observable is verified (sampled vs full enumeration); (4) a vacuous computation on an empty context passes as 'zero approximation' because no non-triviality condition exists. The tier/adapter therefore mismatches an empirical open problem and admits metric gaming and unverifiable claims.",
+    "proposed_fix": "Either reclassify to an empirical tier with a pinned public dataset, fixed train/test split, explicit hypothesis definition (positive/negative, minimum parent count, minimum support), and report mean and variance over many pre-declared seeds with confidence intervals; or extract a concrete formal statement (e.g., a complexity or correctness theorem about closed-set hypothesis generation) with a Lean/Coq statement and an exact deterministic full-enumeration reference. Require non-vacuity checks (minimum context size and nonzero hypothesis counts) and ban seed selection by requiring the verifier to choose the seeds."
+  },
+  "references": [
+    "https://doi.org/10.3103/s0005105517030062"
+  ],
+  "model_provider": "anthropic"
+}

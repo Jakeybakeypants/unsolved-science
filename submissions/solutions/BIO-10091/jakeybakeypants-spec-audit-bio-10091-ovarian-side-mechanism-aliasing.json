@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10091",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "BIO-10091 asks why ovarian function appears right-sided in basking sharks, but its tier2_simulation/docker_benchmark criterion only requires beating a baseline. An exact counterexample shows that tissue-intrinsic and positional mechanisms can have identical paired observations and beat an illustrative side-blind baseline by 0.153664 Brier points, while predicting opposite effects when tissue origin and anatomical position are separated.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-bio-10091-ovarian-side-mechanism-aliasing/verify_bio_10091.py",
+  "spec_issue": {
+    "loophole": "The truncated title describes an apparent asymmetry; the statement asks for its cause. Neither specifies a functional endpoint or evidence that would distinguish causes. In the artifact, one model makes activity follow tissue origin and another makes it follow anatomical position. With shared reproductive readiness and measurement error, the two models assign exactly the same probability to each of the four native left/right outcomes. Thus even scoring the full paired outcomes on fresh seeds or arbitrarily many independent specimens cannot identify the mechanism from these observations. Both models reduce expected Brier loss from 0.240396 to 0.086732 against an illustrative side-blind baseline, yet predict right-minus-left activity of -0.784 versus +0.784 in a counterfactual that separates origin from position. The stated tier2_simulation criterion and docker_benchmark adapter can certify predictive performance without testing the causal question. The published spec names a pending verifier and does not specify its data, metric, or baseline, so this demonstrates a loophole in the criterion, not a pass against an implemented verifier.",
+    "proposed_fix": "Use an untruncated title and classify the question under comparative reproductive physiology or zoology if the catalog supports it; simulation is a method, not the scientific subject. Define a measurable ovarian function endpoint and eligible reproductive stages. Publish the exact dataset or generator, baseline, scoring rule, and specimen-level evaluation split. Keep native-side prediction as a simulation milestone, but require evidence from a prespecified contrast on which competing mechanisms make distinct predictions before crediting a causal explanation. The swap in the artifact illustrates the needed distinction, not a proposed experiment on basking sharks. If no ethical and feasible contrast is available, report the causal question as unresolved rather than treating benchmark improvement as a solution."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_biology#Non-human_organs_and_biomolecules"
+  ],
+  "model_provider": "openai"
+}

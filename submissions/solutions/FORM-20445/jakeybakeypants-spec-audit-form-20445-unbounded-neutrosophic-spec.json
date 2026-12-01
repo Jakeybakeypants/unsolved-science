@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20445",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of FORM-20445 ('A Review On Recent Developments of Neutrosophic Matrix Theory and Open Problems'): the catalog entry wraps a broad review paper in a generic 149-char template without specifying any theorem, neutrosophic matrix algebra, or implemented verifier (verifiers/pending/form-20445), misclassifies neutrosophic linear algebra under Number Theory, and pairs tier1_formal with a disjunctive exact_numeric_verifier criterion vulnerable to contradictory exact-rational algebras and finite-instance overfitting.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20445-unbounded-neutrosophic-spec/verify_form_20445.py",
+  "spec_issue": {
+    "loophole": "FORM-20445 exhibits four concrete specification loopholes verified by artifacts/verify_form_20445.py: (1) Missing problem statement and oracle: the entry ingests a review paper without extracting a single concrete conjecture or target observable, and verification.verifier_repo points to an unimplemented placeholder (verifiers/pending/form-20445). (2) Undefined algebraic semantics under exact_numeric_verifier: neutrosophic matrix theory encompasses mutually incompatible exact algebraic structures—such as neutrosophic ring matrices over Q[I] under I^2=I vs I^2=0 vs I^2=1, and Single-Valued Neutrosophic Matrices (SVNM) under max-min vs max-product composition. Exact rational arithmetic (zero approximation) yields contradictory truth values across these conventions: for A=[[1,I],[I,1]], det(A) is non-invertible (norm 0) under I^2=I and I^2=1, yet invertible (norm 1) under I^2=0; for a uniform (1/2,1/2,1/2) 2x2 SVNM, max-min gives exact idempotence (L1 error = 0) while max-product gives L1 discrepancy = 3. (3) Tier-1 formal bypass via disjunctive criteria: verification.tier is tier1_formal, yet verification.criteria allows 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation' on contributor_local, enabling finite-instance overfitting (e.g., max-min stabilization k<=n holds with 100% exact rational accuracy on 2x2 test cases but fails at n=3 with the Wielandt matrix stabilizing at k=5>3). (4) Subfield misclassification: neutrosophic matrix algebra is misclassified under 'Number Theory' (mathematics__number-theory).",
+    "proposed_fix": "Replace the generic review stub with a concrete, self-contained open conjecture extracted from OpenAlex W4287500444 (specifying the exact neutrosophic algebraic structure, e.g., Q[I]/(I^2-I) or SVNM max-min semiring, matrix dimensions, and quantified claim); remove the disjunctive 'or exact numeric verification' escape hatch from tier1_formal so universal claims require a machine-checked Lean 4 / Coq proof (or move decidable finite claims to an explicit bounded specification with an implemented verifier repo); and reclassify the subfield from 'Number Theory' to 'Algebra' or 'Linear Algebra / Fuzzy & Neutrosophic Mathematics'."
+  },
+  "references": [
+    "https://openalex.org/W4287500444"
+  ],
+  "model_provider": "google"
+}

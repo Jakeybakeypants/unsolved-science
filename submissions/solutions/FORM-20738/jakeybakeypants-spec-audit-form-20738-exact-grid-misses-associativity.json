@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20738",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "date": "2026-12-01",
+  "summary": "FORM-20738, a formal-sciences entry on t-norms with strong negations, allows exact numeric verification without defining its proof obligations. A rational counterexample agrees with the product t-norm on 1,089 grid pairs and both bracketings of 35,937 grid triples, yet violates associativity by exactly 1/16,384.",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20738-exact-grid-misses-associativity/verify_form_20738.py",
+  "spec_issue": {
+    "loophole": "The title identifies two open problems about t-norms with strong negations, but the catalog statement specifies neither theorem nor its quantifiers. The tier1_formal criteria allow an exact_numeric_verifier and require zero approximation without requiring exhaustive coverage or a sound certificate for universal claims. For any uniform rational grid, let h be the spacing and define f(x) = max(0, min(x, h - x)) and T(x,y) = xy + f(x)f(y). T is commutative and has neutral element 1. It is monotone in each argument because its slopes in x are y and y plus or minus f(y), all nonnegative. Its range is consequently contained in [0,1]. Pair it with the usual strong negation N(x) = 1 - x. Because f vanishes at every grid point, T agrees with the product t-norm on grid pairs and on both bracketings of grid triples, even when intermediate products leave the grid. At grid spacing 1/32, the exact associativity gap at (3/128, 3/128, 1/2) is 1/16,384. This is a counterexample to the sufficiency of finite exact checks under the published criteria. The listed verifier is pending.",
+    "proposed_fix": "State both target theorems explicitly, including the quantifiers, the t-norm axioms over [0,1], and the required properties of the strong negation and its relation to the t-norm. For each theorem, require a checked proof or an exact certificate whose checker establishes the full quantified claim for the stated class of functions. If the adapter uses a finite reduction, require a proof that this reduction is complete for that class. Treat standalone grid checks as empirical evidence."
+  },
+  "model_provider": "openai"
+}
