@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21783",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions.Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "Exact rational ADMM trajectories at dual step length 7/4 show that zero primal residual does not certify stationarity and that arbitrarily long, identical exact iteration logs can occur on a solvable and an unbounded instance. The tier1_formal criteria specify arithmetic exactness but not the convergence proposition or what an exact_numeric_verifier must certify.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21783-exact-residual-false-certificate/verify_form_21783.py",
+  "spec_issue": {
+    "loophole": "The title and Formal Sciences / Algorithms & Theory of Computation classification fit a theoretical ADMM convergence question, but the criteria name no theorem, admissible instance class, quantifiers, or observable. In standard two-block ADMM for x = y with penalty 1, f(x)=0, g(y)=|y|, and dual step length 7/4, a stationary run and a nonstationary run both give 1,000 consecutive exact zero primal residuals. At iteration 1,000 the latter has objective gap 2 and x-stationarity defect 1. Replacing |y| with y and keeping the nonstationary initialization gives the same full 1,000-step trace, including objective values, but the new problem is unbounded and its iterates diverge with identically zero primal residual. Any finite prefix length can be obtained by increasing the initial y. The unbounded instance is not a counterexample to a theorem assuming a saddle point; it shows why admissibility must be established separately. Exact arithmetic alone cannot distinguish a finite feasibility trace from the stated mathematical conclusion. This audits the published criteria, not the behavior of the pending adapter.",
+    "proposed_fix": "State the source question as a self-contained theorem or its negation: specify the exact two-block updates, the dual step-length range and endpoints, the admissible convex problem data, the existence and subproblem-solvability assumptions, the allowed initializations and minimizer selections, and exactly which quantities must converge and to what. Require a kernel-checked proof of that proposition or a machine-checkable exact certificate whose soundness proves it or its negation. For a counterexample, certify all admissibility conditions and violation of the specified asymptotic conclusion. Treat finite exact traces as diagnostics, not tier1 evidence of convergence or nonconvergence; report primal feasibility and KKT stationarity separately."
+  },
+  "references": [
+    "https://doi.org/10.1007/s10957-018-1338-x"
+  ],
+  "model_provider": "openai"
+}

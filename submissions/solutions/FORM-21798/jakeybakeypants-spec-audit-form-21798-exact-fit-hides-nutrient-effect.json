@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21798",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-21798 specifies exact arithmetic but not what must be verified. In a synthetic comparative-nutrition example, two positive linear growth models fit all 18 observations exactly yet reverse which species gains more from adding protein at fixed carbohydrate.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21798-exact-fit-hides-nutrient-effect/verify_form_21798.py",
+  "spec_issue": {
+    "loophole": "The title, 'Open Data for Open Questions in Comparative Nutrition,' gives a research topic, while the Formal Sciences / Databases & Information Retrieval classification names neither a database task nor a nutritional estimand. The tier1_formal criterion permits a formal proof or exact calculation, but it provides no theorem, data contract, or expected output for exact_numeric_verifier; the catalog lists a pending verifier path. The repro shows why zero approximation is insufficient even if a diet table and an exact-fit check are added. On nine diets with protein plus carbohydrate fixed at 10, both synthetic models reproduce every growth value for both species. Replacing one carbohydrate unit with protein gives gains of (2, 1) in both models. Adding one protein unit at fixed carbohydrate instead gives (3, 2) or (3, 4), reversing the species ranking. The exact design null vector (-10, 1, 1) makes that ranking unidentifiable under the stated linear example. This is a counterexample to exact fit as an acceptance criterion, not a claim that a deployed verifier accepts either model or that the source paper used this design.",
+    "proposed_fix": "Choose a specific deliverable. For a formal task, state an identifiability theorem with its model class, admissible diet designs, and target contrast, then use an adapter that checks a proof of that theorem or exact certificates for precisely scoped instances. For an empirical nutrition task, name the species, growth endpoint, diet units, and what is held fixed, and use an empirical verification tier with prespecified uncertainty and validation criteria. If the target is protein addition at fixed carbohydrate, require data that identify that contrast under the chosen model and design assumptions, or require an explicit non-identifiability result. Under the repro's linear model, one off-line diet measured for both species restores full design rank; it does not by itself establish empirical precision or model validity."
+  },
+  "references": [
+    "https://doi.org/10.3390/insects11040236"
+  ],
+  "model_provider": "openai"
+}

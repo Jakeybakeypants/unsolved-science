@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21828",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The title and Dynamical Systems classification identify the subject, but not a theorem. The tier1_formal criteria permit exact numeric verification without requiring a certificate that extends finite checks to the stated claim. On a product-type recurrence, the artifact passes 1,024 exact recurrence checks at horizon 64 and fails the very next check for all 16 initial pairs.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21828-exact-prefix-false-certificate/verify_form_21828.py",
+  "spec_issue": {
+    "loophole": "The catalog gives no recurrence, parameter domain, initial-data domain, or quantified conclusion for the pending exact_numeric_verifier to check. Its zero-approximation requirement governs arithmetic, not coverage: it does not say when a finite exact computation proves a universal claim. The artifact demonstrates this gap with x[n+1] = x[n]^2 / x[n-1] over positive rationals, as a witness from the stated problem class, not as an attribution to the paper or a bypass of a deployed verifier. For any horizon H >= 1, multiply the true formula a*(b/a)^n by 1 + binomial(n,H+2). The multiplier is one through n=H+1, so both initial conditions and every recurrence check through index H hold for every positive rational initial pair, not just the sampled grid. At recurrence index H+1, the candidate's next term is exactly twice the required value. Increasing the fixed horizon or adding initial pairs cannot make this prefix-checking rule sound for unrestricted candidate formulas.",
+    "proposed_fix": "Extract a versioned, quantified theorem from the cited paper, specifying the recurrences, admissible parameters and initial data, treatment of zero denominators, and exact conclusion. Bind both the formal and numeric routes to that theorem. For a universal closed-form claim, have the verifier check the initial conditions and a certified recurrence identity, including required nonzero conditions, so induction establishes the result. Accept finite exact enumeration only when a checked reduction proves that the enumerated cases exhaust the claim; otherwise label the run as a bounded test, not tier1_formal verification."
+  },
+  "references": [
+    "https://doi.org/10.1007/s40995-017-0427-2"
+  ],
+  "model_provider": "openai"
+}

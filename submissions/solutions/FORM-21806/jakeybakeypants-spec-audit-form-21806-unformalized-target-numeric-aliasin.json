@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21806",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-21806 ('Some open questions in quiver gauge theory'): the catalog entry has no concrete problem statement and a pending verifier, while pairing tier1_formal with exact_numeric_verifier via a disjunctive acceptance rule. Exact integer Molien-Weyl and monopole computations prove three resulting gaming vectors: finite-truncation aliasing, Higgs/Coulomb branch conflation, and bounded-rank collapse.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21806-unformalized-target-numeric-aliasin/verify_form_21806.py",
+  "spec_issue": {
+    "loophole": "FORM-21806 has three compounding specification defects. First, its statement is an unformulated boilerplate summary, its title refers to an unspecified plurality ('Some open questions in quiver gauge theory'), verification.verifier_repo is unimplemented ('verifiers/pending/form-21806'), and agent_prompt_hint delegates problem selection/formulation to the solver. Second, verification.tier is 'tier1_formal' while verification.adapter is 'exact_numeric_verifier' and criteria accepts 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation' — allowing finite exact-integer checks to substitute for universally quantified formal proofs. Third, as demonstrated quantitatively in artifacts/verify_form_21806.py using exact integer Laurent series, exact_numeric_verifier checks fail to uniquely identify or prove universal quiver gauge theory claims: (a) U(1)_[2] x U(1)_[2] (dim_C=4) and SU(2)_[2] (dim_C=2) have identical exact Molien-Weyl Higgs Hilbert series through t^3 (1 + 6t^2) before diverging at t^4 (19 vs 10); (b) U(1)_[3] and ugly U(2)_[3] share identical exact Higgs Hilbert series through t^8 (1 + 8t^2 + 27t^4 + 64t^6 + 125t^8) while having distinct Coulomb branches (dim_C=2 vs 4, monopole series diverging at t^1: 0 vs 2); and (c) U(1)-[N] satisfies exact H_H(t)=H_C(t) at N=2 yet fails at N=3 (8 vs 1 at t^2).",
+    "proposed_fix": "Replace the boilerplate statement with a single, self-contained mathematical conjecture extracted from doi:10.22199/issn.0717-6279-5274 specifying the exact quiver class, gauge groups, superpotential, observables (e.g., both refined Higgs and Coulomb invariants or explicit algebraic relations), and universal quantifiers. Remove the disjunctive exact_numeric_verifier bypass from tier1_formal: require a machine-checked Lean 4 / Coq proof for tier1_formal, or reclassify finite computational conjectures into a numeric tier with an implemented, non-truncatable symbolic/exact verifier in verifiers/ that enforces full rational generating-function equivalence and multi-rank coverage."
+  },
+  "references": [
+    "https://doi.org/10.22199/issn.0717-6279-5274"
+  ]
+}

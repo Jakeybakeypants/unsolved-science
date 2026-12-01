@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21818",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python-fractions"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21818 (Brezis-Nirenberg problems in dimension six): the statement is a generic catalog template naming no concrete open question, and the verification block pairs tier1_formal with exact_numeric_verifier and an either/or criterion. A repro shows that a textbook n=6 bubble identity, a trivial 1/3+2/3=1, and an empty identity list all pass an exact-verification model, so the criteria do not constrain a real result.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "FORM-21818 has no concrete target: the statement is a generic template and does not state which Brezis-Nirenberg open question in dimension six (existence, nonexistence, multiplicity, or the range of lambda) must be resolved. The criteria accept 'Formal proof (Lean 4 / Coq) OR exact algebraic/numeric verification with zero approximation'. For a PDE existence or nonexistence question, no finite exact numeric check can establish the claim, and the claim is not specified, so any exact identity satisfies the criteria. The repro (verify_form_21818.py) accepts the known n=6 Aubin-Talenti bubble identity -Delta u = u^2 with u = 24(1+r^2)^-2, verified exactly in rationals, as well as 1/3+2/3=1 and an empty identity list. All three pass while resolving nothing. The tier1_formal tier, the exact_numeric_verifier adapter and the either/or criterion also contradict each other: the adapter cannot check a formal proof, and the verifier repo is still 'pending'.",
+    "proposed_fix": "Replace the template with one precise theorem or conjecture from the source paper (doi 10.3934/dcds.2026046), with explicit domain, parameter range of lambda, and quantifiers. Then choose one verification route: either require a Lean 4 proof of that exact statement (with a fixed theorem signature checked by the verifier), or, for a computational sub-claim, require a certified interval-arithmetic or exact-rational certificate that is bound to the stated theorem and has a non-vacuous input schema (non-empty, tied to the problem parameters). Drop the either/or wording."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21818-vacuous-exact-verifier-no-target/verify_form_21818.py",
+  "references": [
+    "https://doi.org/10.3934/dcds.2026046"
+  ]
+}

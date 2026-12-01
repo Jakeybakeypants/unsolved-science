@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21817",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python-stdlib"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21817 (operator learning theory survey): the entry pairs a broad theory survey on convergence rates and statistical limits with tier1_formal / exact_numeric_verifier ('zero approximation') and states no concrete claim. A stdlib-only repro shows a lookup-table pseudo-learner passes an exact zero-error check for every n while held-out error stays near 1, and that finite exact checks cannot separate a 1/n rate from an error floor.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21817-exact-verifier-rate-mismatch/verify_form_21817.py",
+  "spec_issue": {
+    "loophole": "FORM-21817 is a survey-derived entry (arXiv 2603.00819, 'A short tour of operator learning theory: Convergence rates, statistical limits, and open questions'). Its statement is the generic catalog template and defines no concrete problem, yet it is assigned tier1_formal with adapter exact_numeric_verifier and criteria 'exact algebraic/numeric verification with zero approximation'. The verifier_repo is 'pending'. (1) Mismatch between exact and empirical content: the source questions concern asymptotic rates and minimax statistical limits, which are statements over all n and over a distribution, not finite exact numeric facts. A finite exact check can only test fixed inputs. The repro builds a lookup-table 'operator learner' for the antiderivative operator that stores training pairs and returns zero otherwise. It has exactly zero error (Fraction arithmetic) on its training set for n = 10 to 320, so any claimed rate C*n^-alpha is trivially met, while held-out relative squared error is about 1.0, meaning nothing was learned. (2) No identifiability of the rate: two error sequences, 1/n and max(1/n, 1/1000), are exactly equal for all n up to 1000 but have log-log slopes -1 and 0 beyond. Any finite exact verification accepts both. (3) No specified operator class, input/output function spaces, norm, data distribution, held-out protocol, or seed policy, so a fixed public seed can be hard-coded and the 'zero approximation' wording admits memorization.",
+    "proposed_fix": "Replace the survey with one concrete theorem-level target (for example a stated lower or upper bound on the sample complexity of learning a specific operator class, such as Lipschitz operators between Sobolev spaces, with explicit constants and norms), and require a Lean 4 / Coq proof checked by a pinned kernel. If an empirical rate is intended, switch to a statistical tier with hidden held-out data drawn from a fixed distribution, a bound on model description length (to forbid lookup tables), and a multi-scale n grid with confidence intervals. Do not use exact_numeric_verifier for asymptotic or statistical claims."
+  },
+  "references": [
+    "https://doi.org/10.48550/arxiv.2603.00819"
+  ]
+}

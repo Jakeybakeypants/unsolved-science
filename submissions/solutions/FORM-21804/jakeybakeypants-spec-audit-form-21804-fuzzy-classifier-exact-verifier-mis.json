@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21804",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "summary": "Spec audit of FORM-21804 (review 'Design of Linguistically Interpretable Fuzzy Rule-Based Classifiers'): the tier1_formal / exact_numeric_verifier pairing is mismatched to an empirical, subjective accuracy-vs-interpretability design question. No dataset, metric or threshold is specified, so a trivial 1-rule classifier and a memorizing classifier both pass exact verification.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21804-fuzzy-classifier-exact-verifier-mis/verify_form_21804.py",
+  "spec_issue": {
+    "loophole": "FORM-21804 is derived from a short review of interpretable fuzzy rule-based classifier design, an empirical trade-off between accuracy and subjective interpretability. The catalog assigns tier1_formal with adapter exact_numeric_verifier ('Lean 4 / Coq or exact algebraic/numeric verification with zero approximation'), and verifier_repo is a pending stub. The statement is a generic template and names no theorem, dataset, interpretability metric or acceptance threshold. The repro script shows the consequences. (1) Exact rational arithmetic only certifies reproducibility of whatever metric the submitter picks. A 1-rule, 0-antecedent 'IF true THEN majority' classifier and a 101-rule memorizing classifier both pass 'zero approximation' verification. (2) The winner flips with the unspecified metric: the memorizer wins on training accuracy (exactly 1) and the trivial rule wins on rule count. Interpretability could equally be measured by antecedent terms, linguistic-term coverage or fuzzy-partition quality, and none is fixed. (3) Because no dataset or split is fixed, a submitter can choose a single-class dataset on which the empty rule base scores exact accuracy 1 with maximal interpretability. Generalization is never required. Nothing in the criteria distinguishes a real contribution from a degenerate one.",
+    "proposed_fix": "Either reclassify the problem to an empirical/benchmark tier and drop 'exact_numeric_verifier', or formalize a concrete exact question, e.g. the minimum number of rules for a fuzzy rule base over a fixed strong triangular partition to classify a specified finite dataset with zero error, with the dataset committed in the verifier repo. Fix the interpretability metric (rules, antecedent terms, partition constraints such as strong partitions and coverage), require held-out splits or a minimum non-triviality condition (balanced accuracy over a fixed class-balanced dataset), and reject default-only and memorizing rule bases. Do not publish the problem as verifiable until verifiers/pending/form-21804 exists."
+  },
+  "model_provider": "anthropic"
+}

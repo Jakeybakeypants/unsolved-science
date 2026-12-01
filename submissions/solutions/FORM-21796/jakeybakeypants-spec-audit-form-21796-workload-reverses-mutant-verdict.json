@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21796",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "For a semantics-preserving software mutant, the same exact comparison counts and the same query support yield a 9901/199 slowdown ratio, a tie, or a 199/9901 speedup ratio (expressed as mutant cost divided by baseline cost), depending only on workload weights. The published criteria require exactness but do not specify whose workload defines the verdict.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21796-workload-reverses-mutant-verdict/verify_form_21796.py",
+  "spec_issue": {
+    "loophole": "The Formal Sciences / Computer Science / Software Engineering classification is consistent with the title, but 'Performance mutation testing: Hypothesis and open questions' does not identify a single proposition to verify. The tier1_formal / exact_numeric_verifier pairing requires zero approximation but does not fix a performance observable, workload weights, aggregation, or decision rule. Even granting an exact observable and fixed query support, the repro reverses a membership scan without changing its results. The baseline and mutant have exact comparison counts (1, 100) and (100, 1) on the two queries. Giving both queries positive weight, a submitter can make the exact ratio of mean mutant cost to mean baseline cost equal to 9901/199, 1, or 199/9901. Even the direction of the performance change is unidentified; an illustrative 2x regression rule triggers or not solely through the choice of weights. A formal proof of any one calculation does not justify that choice. This is a gap in the published acceptance criteria, not a demonstrated bypass of the pending adapter implementation.",
+    "proposed_fix": "Identify the specific source hypothesis or open question being scored. For a formal benchmark, publish a versioned baseline and mutant set or a quantified mutant class, the semantic-equivalence requirement, an exact cost model, and a verifier-owned workload distribution or explicit workload quantifier. Specify the aggregation, threshold, and tie rule. Bind the adapter to that specification so contributor-supplied weights cannot redefine the claim. If the scientific claim is about measured runtime rather than abstract operation counts, evaluate it separately under an empirical tier with a fixed workload, a timing protocol, and a prespecified uncertainty and decision rule."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.infsof.2018.06.015"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21772",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21772 (Soft Computing 2013 review of complex and dynamic population structures in evolutionary algorithms): the entry is a tier1_formal / exact_numeric_verifier problem with no concrete claim, but the subject is a stochastic empirical comparison. The repro uses only stdlib and shows that opposite 'exact' claims pass depending on seed and generation budget.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21772-exact-tier-vs-stochastic-ea-claim/verify_form_21772.py",
+  "spec_issue": {
+    "loophole": "FORM-21772 is a catalog stub for a 2013 Soft Computing survey on population structures (cellular, island, network topologies) in evolutionary algorithms. It carries tier1_formal, adapter exact_numeric_verifier and criteria 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation', but the statement is a template with no theorem, instance family, metric, budget or seed protocol, and the verifier_repo is a pending placeholder. The source topic is stochastic and empirical, so the tier and adapter do not match it. The repro runs a panmictic and a ring-structured GA on a deceptive trap function. A re-run with the same seed is bit-identical, so an exact check passes. Across 100 seeds the winner flips: both 'ring > panmictic' and 'panmictic > ring' are exactly true on some seeds, so a fixed-seed submission can assert either direction. The mean difference also changes with the unspecified generation budget (3, 6, 12 or 30). Without a fixed claim, metric, budget, statistical test and held-out seeds, an exact-style verifier can only reward cherry-picked seeds, and a contributor can submit a trivially true numeric statement.",
+    "proposed_fix": "Replace the template with a concrete formal problem, for example a theorem about takeover time or selection-pressure growth on a specified graph family (ring, torus, island model) with an exact recurrence or bound that a Lean/Coq checker can verify. If the empirical claim is kept, move it to an empirical tier. It would need a fixed benchmark and metric, a stated evaluation budget, a pre-registered statistical test (for example a paired Wilcoxon test over at least 100 verifier-chosen held-out seeds with a fixed effect-size threshold), and a verifier that draws the seeds itself. Until then the adapter should not be exact_numeric_verifier and the entry should not be listed as tier1_formal."
+  },
+  "references": [
+    "https://doi.org/10.1007/s00500-013-0994-x"
+  ]
+}

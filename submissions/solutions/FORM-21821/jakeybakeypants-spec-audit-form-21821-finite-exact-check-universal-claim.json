@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21821",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21821 ('On some open questions concerning determinantal inequalities'): the statement is a generic catalog template naming no concrete question, the tier1_formal tier is paired with an exact_numeric_verifier adapter that cannot certify universal claims, and the subfield looks misclassified.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "FORM-21821 has three defects. (1) The statement is only the template 'Peer-reviewed open frontier ... Ready for anti-loophole formalization', so no determinantal inequality or open question from the source paper is stated, and nothing identifies what a submission must prove. (2) Tier/verifier mismatch: tier is tier1_formal but the adapter is exact_numeric_verifier, and the criteria accept 'exact algebraic/numeric verification with zero approximation' as an alternative to a Lean 4/Coq proof. Open questions about determinantal inequalities are universally quantified over matrix sizes, so finitely many exact checks prove nothing. The attached script shows this with a Fibonacci-pattern conjecture that holds exhaustively and exactly for n<=4 and by search at n=5 (max 0/1 determinant 1,1,2,3,5) yet fails at n=6 with an explicit integer witness of determinant 9 > F(7)=8. A numeric verifier would accept such a false universal claim. (3) The DOI prefix 10.1016/j.laa indicates Linear Algebra and its Applications (matrix analysis), while the subfield is Analysis & PDEs, so the classification looks wrong.",
+    "proposed_fix": "Replace the template with the concrete open questions from the source paper, each stated as a precise inequality with quantifiers and domain. Require a Lean 4/Coq proof or a machine-checkable counterexample with an exact rational witness, and drop the 'exact numeric verification' alternative for universal claims or restrict it to refutations. Reclassify the subfield to Linear/Matrix Algebra."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21821-finite-exact-check-universal-claim/verify_form_21821.py",
+  "references": [
+    "https://doi.org/10.1016/j.laa.2020.03.009"
+  ]
+}

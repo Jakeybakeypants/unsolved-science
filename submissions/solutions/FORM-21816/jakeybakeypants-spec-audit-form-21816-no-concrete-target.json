@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21816",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21816 ('People Tracking in Camera Networks: Three Open Questions'): the title promises three open questions but the catalog statement is a generic template naming none, and the tier1_formal / exact_numeric_verifier pairing has no reference object, so it is vacuous and mismatched to an empirical computer-vision problem.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21816-no-concrete-target/verify_form_21816.py",
+  "spec_issue": {
+    "loophole": "FORM-21816 has three specification defects. (1) The title says 'Three Open Questions' but the statement is a generic template ('Peer-reviewed open frontier ... Ready for anti-loophole formalization') that states no question, theorem, dataset, or metric, so no concrete target is identifiable. (2) The verification is tier1_formal with exact_numeric_verifier and criteria 'formal proof or exact verification with zero approximation', yet no reference theorem, object, or ground truth is defined; an exact check against an undefined reference is vacuous and any payload passes (the repro shows 4 of 4 arbitrary payloads accepted). (3) People tracking in camera networks is an empirical, noisy-sensor problem (association, calibration, identity metrics), so a zero-approximation formal tier mismatches the science, and the criteria mention no dataset, metric, held-out split, or seed. The domain 'Formal Sciences' is also questionable for an applied vision/sensing problem.",
+    "proposed_fix": "Extract the three concrete questions from the source paper (doi 10.1109/mc.2015.83) into precise statements. For each, either state a formal theorem to be proven in Lean 4 with a fixed statement file, or reclassify to an empirical tier with a named benchmark, metric (e.g. MOTA/IDF1), held-out split, multiple seeds, and thresholds. Replace the vacuous exact verifier with one that checks against a defined reference and rejects empty or arbitrary payloads."
+  },
+  "references": [
+    "https://doi.org/10.1109/mc.2015.83"
+  ]
+}

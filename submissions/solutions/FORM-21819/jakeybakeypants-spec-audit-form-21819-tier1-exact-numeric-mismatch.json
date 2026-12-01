@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21819",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of FORM-21819 ('On two open questions for extension bundles', DOI 10.1016/j.jalgebra.2024.08.015): identifies a tier1_formal vs exact_numeric_verifier soundness mismatch, an uninstantiated pending verifier, and an underspecified catalog stub that omits both open questions, their base space/characteristic, and whether one or both must be solved.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21819-tier1-exact-numeric-mismatch/verify_form_21819.py",
+  "spec_issue": {
+    "loophole": "FORM-21819 has three compounding specification loopholes. First, its verification spec pairs tier='tier1_formal' with adapter='exact_numeric_verifier', verifier_repo='verifiers/pending/form-21819', and criteria allowing 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. Treating finite exact algebraic/numeric checks as equivalent to a deductive formal proof creates a soundness loophole: as demonstrated in verify_form_21819.py using exact rational (Fraction) and modular arithmetic, bounded-rank identities (e.g. S_4=0 at rank<=2 vs failing at rank=3; (I+N)^5=I over F_5 at rank<=5 vs failing at rank=6) and characteristic-0 vs characteristic-p extension splitting (Ext^1(M2,M1)=0 over Q and 11/15 tested primes, vs dim Ext^1=2 at p in {2,3,5,7}) pass 100% of bounded exact tests with zero approximation error while failing universally. Second, the statement is a generic metadata stub that fails to state either of the 'two open questions for extension bundles' from the source paper or specify whether solving one or both is required. Third, base ring/field characteristic, bundle type, rank, and base space are left unspecified, allowing trivial exact-numeric checks on degenerate domains.",
+    "proposed_fix": "Extract and formalize the exact statements of both open questions from DOI 10.1016/j.jalgebra.2024.08.015 (or split FORM-21819 into two single-question entries), explicitly specifying the base variety/ring, field characteristic, bundle class, and rank/degree quantifiers. For tier1_formal, remove the 'or exact algebraic/numeric verification' clause from verification.criteria unless the problem is strictly a finite/counterexample search, and require a machine-checked Lean 4 / Coq proof (or a concrete counterexample schema implemented in a non-pending verifier repo)."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.jalgebra.2024.08.015"
+  ],
+  "model_provider": "google"
+}

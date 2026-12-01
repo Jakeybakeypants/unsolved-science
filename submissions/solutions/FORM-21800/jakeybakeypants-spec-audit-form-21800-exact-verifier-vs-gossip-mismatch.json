@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21800",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "summary": "Spec audit of FORM-21800 (resilient gossip-inspired all-reduce, Distributed & Parallel Computing): the tier1_formal / exact_numeric_verifier 'zero approximation' criterion does not match an inherently stochastic, asymptotic, floating-point, fault-tolerant problem. The statement is a generic template with no concrete claim. Code-backed demonstrations are included.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21800-exact-verifier-vs-gossip-mismatch/verify_form_21800.py",
+  "spec_issue": {
+    "loophole": "FORM-21800 is a survey-style open-questions paper on resilient gossip all-reduce (DOI 10.1177/1094342018762531). It is paired with tier1_formal / exact_numeric_verifier and the criterion 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. The statement is a generic template with no concrete claim, theorem, n, topology, fault model, convergence target or tolerance. The repro script shows three concrete mismatches. (1) With exact Fraction arithmetic, randomized pairwise gossip on n=16 never reaches exact consensus: 0/200 runs have zero error after 100 rounds, so 'zero approximation' can only be met by a non-gossip centralized or deterministic reduction, or needs an undeclared tolerance. (2) Floating-point all-reduce is order-dependent: the same 10 inputs give multiple distinct float sums across 2000 orderings, so 'exact numeric' is undefined without a fixed number system and reduction order. (3) Under message loss, push-sum converges to a biased value (max node error vs the true mean is well above 1e-3 over 20 seeds), while a centralized exact reduce over survivors and over all inputs gives two different 'exact' answers. The spec does not say which observable counts. A trivial Fraction sum would therefore satisfy the verifier while having no gossip or resilience content, which is a reward-hacking vector and a tier/verifier mismatch.",
+    "proposed_fix": "Replace the survey abstract with one concrete, formalizable claim, for example: for push-sum on a stated graph family with per-round message-loss probability p, prove an explicit bound on the bias or on rounds-to-epsilon, or exhibit a specific counterexample. Fix n, topology, fault model, number system (rational or IEEE-754 with a declared reduction order) and the reference observable (sum over all initial values or over survivors). Use a Lean/Coq proof tier for theorems, or an empirical tier with declared tolerance, seeds and statistics for simulation claims. Do not accept an exact-arithmetic centralized reduction as satisfying a gossip-resilience claim."
+  },
+  "references": [
+    "https://doi.org/10.1177/1094342018762531"
+  ],
+  "model_provider": "anthropic"
+}

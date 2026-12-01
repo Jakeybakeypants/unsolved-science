@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21766",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "The exact verification criterion for “Multiscale modeling: recent progress and open questions” leaves the target observable and time scales unspecified. An integer-only counterexample shows two dynamics with identical four-step checkpoints and block occupancies for every initial state, yet maximal one-step total variation distance and opposite signed currents.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21766-exact-checkpoint-aliasing/verify_form_21766.py",
+  "spec_issue": {
+    "loophole": "The Formal Sciences entry under Algorithms & Theory of Computation names a broad multiscale modeling topic. Its tier1_formal criterion permits a formal proof or exact verification, and its exact_numeric_verifier adapter points to a pending path. The published criterion gives no proposition, target observables, or time scales. On a four-state ring, clockwise and counterclockwise dynamics both return to their initial state every four steps and visit each state once per block. A check of these observables therefore gives exactly zero error for either model at every block and for every initial distribution. From each point-mass initial state the one-step laws have total variation distance 1, and the signed current per block is +4 versus -4. This demonstrates that exact checkpoint and occupancy agreement cannot establish directional transport or fine-scale agreement if either is intended. The script demonstrates this ambiguity in the published criterion using an illustrative system.",
+    "proposed_fix": "State a specific mathematical problem and define its reference dynamics, admissible models and initial conditions, target observables, time scales, and acceptance relation. If the claim concerns directional transport, require an exact signed edge-current check over the specified windows. If it concerns fine-scale dynamics, require equality of the transition laws on the specified state space or a formal proof that the chosen observables identify those laws. Tie the tier1_formal proof or exact checker to that explicit claim."
+  },
+  "model_provider": "openai"
+}

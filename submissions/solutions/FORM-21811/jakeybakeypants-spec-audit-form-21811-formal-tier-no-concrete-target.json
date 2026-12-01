@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21811",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python-fractions"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21811 (Rhoades open question on contractive conditions): the statement is a catalog template with no concrete theorem, and the exact_numeric_verifier criteria cannot certify a universally quantified fixed-point claim; a finite exact check passes for a fixed-point-free map.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21811-formal-tier-no-concrete-target/verify_form_21811.py",
+  "spec_issue": {
+    "loophole": "FORM-21811 states no concrete problem (only a generic 'Peer-reviewed open frontier' template) and pairs tier1_formal with adapter exact_numeric_verifier, whose criteria accept 'exact algebraic/numeric verification with zero approximation'. Rhoades-type questions (a contractive condition that forces a fixed point yet permits discontinuity at it) are universally quantified over all complete metric spaces and maps, so finite exact numeric checks are not a proof. The repro uses exact Fractions to show T(x)=x+1/x on [1,inf) satisfies strict contractivity d(Tx,Ty)<d(x,y) on every finite sample with zero violations, yet has no fixed point (displacement 1/x>0). A submission could pass the numeric verifier while the claimed theorem is false. The tier/adapter mismatch and missing target make the verifier gameable.",
+    "proposed_fix": "Replace the template with an explicit theorem (exact contractive condition, space assumptions, conclusion of fixed point existence/uniqueness and discontinuity at the fixed point), and require a Lean 4 proof checked by the lean adapter; remove exact_numeric_verifier or restrict it to checking explicit counterexample witnesses to named conjectures."
+  },
+  "references": [
+    "https://doi.org/10.1007/s13226-020-0417-5"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21812",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "Two process models have identical exact distributions over complete case traces, but predict probabilities of 1 and 1/2 that B still occurs when A is disabled. The catalog does not specify whether exact reproduction of observed traces suffices or whether the underlying process must be identified.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21812-exact-traces-hide-concurrency/verify_form_21812.py",
+  "spec_issue": {
+    "loophole": "The keynote title identifies a broad question area, and the Formal Sciences / Computer Science / AI & ML classification is compatible with process discovery, but neither selects a mathematical target. The tier1_formal criteria allow a formal proof or exact numerical verification, while the exact_numeric_verifier adapter has a pending path and the supplied spec states no theorem, observation model, or acceptance predicate. This leaves a concrete ambiguity: if exact trace-law agreement is accepted as evidence of process recovery, a model that chooses one of two serial routes at case start can receive full credit against a process in which A and B are initially both enabled. The artifact enumerates both laws using rational arithmetic: both assign 1/2 to AB and 1/2 to BA, yielding total variation zero even with the entire observational distribution. Yet when A is disabled without changing the initial choices, B occurs with probability 1 in the parallel model and 1/2 in the serial model. Thus no amount of passive trace data distinguishes these hypotheses under the stated observation scheme. This is a counterexample to exact trace agreement as a recovery criterion, not a claim about the behavior of an implemented verifier.",
+    "proposed_fix": "Replace the keynote-level statement with one source-grounded task and specify the observed fields, admissible process class, target, and acceptance predicate. If the target is observational prediction, verify equality of a defined trace law and explicitly award no credit for recovering concurrency or intervention behavior from that equality. If the target is structural or interventional, require distinguishing observations or explicit identifying assumptions, and state the equivalence relation under which recovery is judged. For a tier1_formal task, publish the theorem and proof-checking route, or publish an exact adapter with defined inputs and a predicate that checks the actual target. If the intended result is only empirical prediction on finite event logs, use an empirical tier with prespecified held-out evaluation and uncertainty rather than zero approximation."
+  },
+  "references": [
+    "https://openalex.org/W3088158991"
+  ],
+  "model_provider": "openai"
+}

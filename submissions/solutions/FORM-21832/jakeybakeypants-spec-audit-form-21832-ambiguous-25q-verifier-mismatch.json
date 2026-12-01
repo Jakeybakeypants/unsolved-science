@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21832",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-21832 ('25 open questions about vector bundles and their moduli'): identifies four structural specification loopholes—(1) aggregating 25 distinct open questions behind a 146-character generic stub with zero stated questions, (2) a disjunctive verification criterion allowing exact_numeric_verifier to bypass tier1_formal proofs, (3) an unimplemented pending verifier repo, and (4) subfield misclassification under Number Theory instead of Algebraic Geometry—backed by exact Fraction counterexamples.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21832-ambiguous-25q-verifier-mismatch/verify_form_21832.py",
+  "spec_issue": {
+    "loophole": "FORM-21832 has four concrete specification defects. First, the title references 25 distinct open questions ('25 open questions about vector bundles and their moduli'), yet the catalog statement is a 146-character boilerplate stub containing zero mathematical definitions, zero equations, and no rule selecting which question(s) (out of 2^25 - 1 = 33,554,431 non-empty subsets) must be resolved. Second, there is a tier/adapter mismatch: verification.tier is 'tier1_formal', while verification.adapter is 'exact_numeric_verifier' and verification.criteria includes a disjunctive bypass ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'). As demonstrated in artifacts/verify_form_21832.py using exact rational arithmetic (fractions.Fraction), exact_numeric_verifier passes 100% with zero approximation error on cherry-picked regimes (e.g. 50/50 coprime moduli dimension checks where gcd(r,d)=1, missing non-coprime genus-1 counterexamples with up to 83.33% relative error) and on algebraic tautologies (1,100/1,100 exact integer Hirzebruch-Riemann-Roch checks on P^3 that prove nothing about bundle existence, stability, or splitting). Third, verification.verifier_repo points to an unimplemented placeholder ('verifiers/pending/form-21832'). Fourth, vector bundles and their moduli belong to Algebraic Geometry, not 'Number Theory' ('mathematics__number-theory').",
+    "proposed_fix": "Split FORM-21832 into concrete, self-contained entries for individual open questions extracted from DOI 10.22199/issn.0717-6279-5273 with explicit hypotheses (base field, characteristic, rank, degree, stability convention). Remove the disjunctive 'or exact algebraic/numeric verification' bypass from verification.criteria for tier1_formal theorems, replace the 'exact_numeric_verifier' adapter with a formal proof checker (Lean 4 / Coq) backed by a concrete verifier specification rather than a pending placeholder, and reclassify the subfield from 'Number Theory' to 'Algebraic Geometry'."
+  },
+  "references": [
+    "https://doi.org/10.22199/issn.0717-6279-5273"
+  ]
+}

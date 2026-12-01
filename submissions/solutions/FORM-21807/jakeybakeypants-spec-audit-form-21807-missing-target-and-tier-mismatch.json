@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21807",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-21807 ('Some open questions in real algebraic geometry'): the catalog entry has no concrete problem statement (only generic boilerplate), leaves target selection to the solver, pairs tier1_formal with an unimplemented exact_numeric_verifier and an 'or exact algebraic/numeric' loophole that fails on universally quantified real semi-algebraic claims, and misclassifies real algebraic geometry under Number Theory.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21807-missing-target-and-tier-mismatch/verify_form_21807.py",
+  "spec_issue": {
+    "loophole": "FORM-21807 exhibits four concrete specification defects. (1) Missing target problem: the title refers to plural 'Some open questions in real algebraic geometry', while the statement is a generic 2-sentence catalog template containing zero mathematical definitions, quantifiers, or conjectures, and agent_prompt_hint instructs contributors to extract their own problem statement—allowing cherry-picking of trivial or peripheral claims. (2) Tier/adapter/criteria mismatch: verification.tier is 'tier1_formal', yet verification.adapter is 'exact_numeric_verifier' with a placeholder repo 'verifiers/pending/form-21807', and verification.criteria permits 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. In real algebraic geometry, finite exact rational/numeric evaluation cannot establish universally quantified real theorems: as the repro demonstrates for P(x) = 10^7(x^2 - 2)^2 - 1, all 5,150 exact rational points p/q with 1 <= q <= 50 and |p| <= 2q satisfy P(p/q) > 13.1 > 0, yet P(141421/100000) < -0.998 < 0 and P(sqrt(2)) = -1 < 0. (3) Unimplemented verifier: verifiers/pending/form-21807 does not enforce any specification. (4) Subfield misclassification: real algebraic geometry is cataloged under 'Number Theory' (mathematics__number-theory) instead of Algebraic Geometry.",
+    "proposed_fix": "Extract a single, self-contained conjecture or theorem from https://doi.org/10.22199/issn.0717-6279-5278 with explicit mathematical quantifiers and hypotheses in the statement. For tier1_formal verification, remove the 'or exact algebraic/numeric verification' escape hatch (or restrict exact algebraic verification to symbolic cylindrical algebraic decomposition / Positivstellensatz certificates rather than finite rational sampling), replace exact_numeric_verifier with a formal proof checker (e.g., lean4_verifier) plus a non-pending verifier repo, and reclassify the subfield from 'Number Theory' to 'Algebraic Geometry'."
+  },
+  "references": [
+    "https://doi.org/10.22199/issn.0717-6279-5278"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21760",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions.Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "Exact rational arithmetic gives a nonminimal disk that matches the equatorial disk through second order at every prescribed sample point and meets the free-boundary condition on the entire rim. Zero approximation therefore does not make finite pointwise verification a formal certificate of minimality.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21760-exact-samples-miss-curvature/verify_form_21760.py",
+  "spec_issue": {
+    "loophole": "The survey title fits Mathematics / Geometry & Topology, but the catalog entry states no particular conjecture or quantified acceptance condition. Its tier1_formal criteria allow an exact_numeric_verifier with zero approximation without specifying what that adapter must certify globally. Exact finite tests are insufficient even for certifying that a candidate is a free-boundary minimal disk: given any fixed finite sample of parameter points, take the graph z=p(x²+y²), where p is one quarter times the product of (s-a)^3 over all sampled squared radii a plus the rim radius 1. It agrees with the equatorial disk through second order at every sample. The entire rim lies on the sphere and meets it orthogonally, and the graph interior lies strictly inside the ball. Nevertheless, the curvature numerator is a nonzero polynomial, and the script prints an exact rational interior witness. This establishes a specification gap, not a bypass of a deployed verifier: the listed adapter path is pending.",
+    "proposed_fix": "Split the survey entry into explicitly stated conjectures with quantified surface classes and conclusions. For candidate-surface checks, specify the representation and require certificates over the full domain for regularity, containment, zero mean curvature, and the free-boundary condition, plus any topology or embeddedness hypotheses of the chosen conjecture. For polynomial graphs, an exact coefficient identity can certify zero curvature; a finite evaluation scheme is sufficient only with a verified degree bound and a proof that the evaluations imply that identity. Label sample-only checks as empirical, and require a proof of the quantified conclusion rather than a candidate check for any uniqueness or classification claim."
+  },
+  "references": [
+    "https://doi.org/10.48550/arxiv.1907.05053"
+  ],
+  "model_provider": "openai"
+}

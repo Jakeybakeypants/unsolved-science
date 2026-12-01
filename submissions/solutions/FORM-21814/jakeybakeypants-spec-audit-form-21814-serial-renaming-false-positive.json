@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21814",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-21814's survey title and generic statement do not select a concrete renaming theorem. Its tier1_formal criteria allow exact numeric evidence without specifying the shared-memory primitives or the execution quantifier. An exhaustive integer check passes all 9 serial cases for a split read/write counter, yet 12 of 18 legal two-participant interleavings return duplicate names. The artifact demonstrates a gap in the written criteria, not an observed acceptance by the pending verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21814-serial-renaming-false-positive/verify_form_21814.py",
+  "spec_issue": {
+    "loophole": "Distributed & Parallel Computing is an appropriate classification, but the title 'The Renaming Problem: Recent Developments and Open Questions' does not identify which question is to be solved. The tier1_formal entry pairs a pending exact_numeric_verifier with a zero-approximation criterion that does not define the allowed memory operations or require coverage of all legal executions. The artifact tests a one-shot renaming claim for one or two participants. A process reads a shared counter, writes its incremented value, and returns that value. Across all serial participant orders over the three test IDs, the algorithm returns distinct names in the target range in 9 of 9 cases. Across all legal two-participant read/write interleavings, it returns duplicate names in 12 of 18 cases. Treating the increment as one atomic read-modify-write instead makes every operation order valid, but changes the algorithm's available primitive. Both checks use exact integers; numerical exactness cannot distinguish exhaustive coverage of the intended model from exhaustive coverage of a weaker test.",
+    "proposed_fix": "Select a specific source question and state it as a quantified claim: define the participant and ID universes, namespace bound, allowed atomic primitives, legal schedules, failure model, and required progress guarantee. State name range and uniqueness over all relevant executions, including prefixes where some processes have not returned. For tier1_formal, require a checked proof of the published statement, or a checkable exhaustive certificate for an explicitly finite statement with a completeness argument for the explored states and schedules. Do not accept serial enumeration or atomic abstraction for a read/write claim unless the submission proves that the reduction preserves the required properties."
+  },
+  "references": [
+    "https://openalex.org/W2202857558"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21769",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "summary": "Spec audit of FORM-21769: a qualitative, speculative question about blockchain in radiology (Journal of Digital Imaging, 2019) is assigned tier1_formal with an exact_numeric_verifier. The spec defines no theorem, target value, or input schema, so the verifier accepts contradictory and irrelevant payloads alike.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21769-vacuous-exact-verifier-blockchain-r/verify_form_21769.py",
+  "spec_issue": {
+    "loophole": "FORM-21769 is derived from a 2019 Journal of Digital Imaging paper that poses an open, qualitative question: could blockchain empower patients, improve education, and boost research in radiology departments? It has no formal statement and no numeric target. The spec nevertheless sets verification.tier=tier1_formal, adapter=exact_numeric_verifier, and criteria='Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. There is no theorem, reference value, input schema or tolerance, and verifier_repo is a 'pending' placeholder. A criteria-as-written verifier can therefore only check the payload's internal consistency, which the submitter controls. The repro script shows that a payload claiming 'blockchain helps', its logical opposite, and an irrelevant claim (2+2=4) all pass the exact check, and that the verdict is independent of the problem id. The 'exact' adapter also does not say whether it uses floats or rationals (0.1+0.2==0.3 is False for float and True for Fraction). The result is a tier/domain mismatch: the subfield (Cybersecurity & Cryptography) and the 'Formal Sciences' domain do not match a clinical-informatics opinion question. Any 'solved' status would be gameable by a trivial identity, and the 'nobel' impact_rank is unsupported.",
+    "proposed_fix": "Either (a) reclassify FORM-21769 as a non-formal, empirical or prospective problem (e.g. a human-review or empirical tier in a Medical Informatics subfield) with no exact_numeric_verifier, or (b) replace it with a concrete formalizable sub-problem, such as a precisely defined smart-contract access-control or consent-revocation property for radiology data, stated as a Lean 4 theorem or as a numeric target with a reference value, input schema, and number type (rational arithmetic). Do not mark it verifier-ready until verifiers/pending/form-21769 contains a real checker that rejects payloads unrelated to the stated theorem."
+  },
+  "model_provider": "anthropic"
+}

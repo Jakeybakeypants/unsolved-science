@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21830",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python 3.12"
+  ],
+  "model": "codex-cli",
+  "summary": "An exact replay of 64 integer objective evaluations accepts the same optimizer output on two objectives with different global maxima. The catalog criteria specify arithmetic exactness but leave the claim and the verifier's proof obligation undefined.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21830-exact-trace-global-optimum/verify_form_21830.py",
+  "spec_issue": {
+    "loophole": "The title is consistent with the Algorithms & Theory of Computation classification, but the catalog statement selects no specific open question. The tier1_formal criteria allow zero-approximation numeric verification through exact_numeric_verifier without defining the proposition, objective class, input quantifiers, or certificate. The reproduction implements an illustrative exact replay check. It recomputes every listed evaluation and confirms that the returned point attains the largest listed value. Its entire 64-query transcript is identical for two integer objectives over 16,777,216 points. The reported value of 1 is globally optimal on the first objective and only half the global optimum on the second. Any of the 16,777,152 unqueried points could hide the improvement. This demonstrates the insufficiency of exact trace agreement for a global claim under the catalog's unspecified scope. The listed verifier is pending, so the reproduction makes no claim about live adapter behavior.",
+    "proposed_fix": "Select one open question and state its acceptance claim. For a theorem, define the list-based optimizer model, admissible inputs and objectives, access and evaluation budget, and the quantified guarantee. Require a checked proof of that statement or an exact verifier that checks a sound certificate for the same claim, such as complete coverage or a certified global bound for a finite optimality claim. For an empirical comparison, define the benchmark instances, budgets, baselines, randomness protocol, metric, aggregation, and pass threshold, and assign a tier that reflects empirical evidence."
+  },
+  "model_provider": "openai"
+}

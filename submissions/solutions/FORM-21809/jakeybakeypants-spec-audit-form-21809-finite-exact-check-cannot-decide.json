@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21809",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python-fractions"
+  ],
+  "model": "claude-sonnet-5-5",
+  "summary": "Spec audit of FORM-21809 (Colao-Marino open question on Krasnoselskii-Mann for non-self mappings): the statement is a generic template that never states the question, the tier1_formal / exact_numeric_verifier pairing cannot decide an asymptotic convergence claim, and the domain is mislabeled as Computer Science. A repro shows two nonexpansive maps with identical exact iterates for 2000 steps but opposite asymptotic behaviour.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "FORM-21809 has three defects. (1) The statement is only a catalog template ('Peer-reviewed open frontier ... Ready for anti-loophole formalization') and never states the Colao-Marino question: no map class, space, step-size conditions, or conclusion (strong/weak convergence, existence of fixed points, rate). The verification criteria cannot be checked against any target claim. (2) The tier/adapter mismatch: the claims in this area (convergence of KM iterations for non-self nonexpansive maps) are asymptotic and quantify over infinite families of maps and Banach spaces. 'Exact algebraic/numeric verification with zero approximation' lets a contributor submit any finite exact-rational computation for a toy instance. The attached repro builds two 1-Lipschitz maps on C=[0,inf), T_b(x)=x+1 (no fixed point, iteration diverges) and T_a(x)=min(x+1,N+1) (fixed point N+1, iteration converges). With exact Fractions and alpha=1/2, their KM iterates are identical for the first 2N=2000 steps and then diverge, with residual |x-Tx| tending to 0 for T_a and staying 1 for T_b. No finite exact numeric check separates them, so the exact_numeric_verifier cannot validate or refute a convergence claim, and verifiers/pending/form-21809 defines no input schema. (3) The domain is mislabeled: the source (Springer Plus 2016, nonlinear functional analysis / fixed-point theory) is classified under Computer Science > Algorithms & Theory of Computation.",
+    "proposed_fix": "Restate the exact Colao-Marino question from the source paper (map class, space, iteration with the non-self handling, parameter conditions, required conclusion). Make the tier purely Lean 4/Coq proof (or a Lean-checked counterexample) with a fixed formal statement file. Drop exact_numeric_verifier, or restrict it to explicit counterexample certificates validated by a specified checker. Reclassify the subfield to Mathematics > Analysis / Functional Analysis (fixed-point theory), and document the verifier input schema in verifiers/pending/form-21809."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21809-finite-exact-check-cannot-decide/verify_form_21809.py",
+  "references": [
+    "https://doi.org/10.1186/s40064-016-2977-8"
+  ],
+  "model_provider": "anthropic"
+}

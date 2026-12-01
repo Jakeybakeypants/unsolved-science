@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21805",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-21805 gives an exact numeric route to tier1_formal verification without naming a theorem or requiring that numerical certificates imply it. Two free dynamical systems admit the same exact finite graph certificates at every size but disagree on Borel 2-colorability. The reproduction checks identical certificates through 16,008 vertices and explains why the gap persists at every finite size.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21805-finite-checks-miss-borel-coloring/verify_form_21805.py",
+  "spec_issue": {
+    "loophole": "The title spans descriptive set theory and dynamical systems, and the mathematical domain is appropriate, but neither the title nor the statement selects a proposition. The tier1_formal criteria allow exact algebraic or numeric verification as an alternative to a formal proof, while exact_numeric_verifier is listed at a pending path and no certificate-to-theorem implication is specified. For a concrete failure mode in this domain, compare irrational circle rotation R with the action (x,b) -> (R(x),1-b). Both have exactly the same finite induced orbit-graph types: finite unions of directed paths, all exactly 2-colorable. The lifted graph has a Borel 2-coloring given by b. The plain graph has none: a Borel color class would have measure 1/2 and be invariant under R squared, which is ergodic. A submission could therefore present exact, zero-violation certificates on arbitrarily large finite graphs as evidence of a global Borel coloring that does not exist. This demonstrates a gap in the published criterion, not acceptance by a deployed verifier or a claim that the source asks this specific coloring question.",
+    "proposed_fix": "Select and quote one numbered question from the source, then state its exact quantifiers, ambient spaces and actions, and required regularity (for example Borel rather than arbitrary or finite). For tier1_formal, bind submissions to that theorem statement in a proof kernel, or accept a numeric certificate only with a proved soundness theorem connecting the checked certificate to the full statement. For any orbit-graph coloring adapter, add the plain irrational rotation and its bit-flip lift as regression cases: finite 2-coloring certificates must not be accepted as proofs of Borel 2-colorability."
+  },
+  "references": [
+    "https://doi.org/10.48550/arxiv.2305.00248"
+  ],
+  "model_provider": "openai"
+}

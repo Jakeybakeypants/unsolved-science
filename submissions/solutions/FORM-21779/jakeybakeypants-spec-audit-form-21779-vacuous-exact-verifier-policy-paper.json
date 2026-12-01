@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21779",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21779 ('Exploring digital sovereignty: open questions for design in digital healthcare'). The problem is a qualitative design/policy paper, yet it is tiered tier1_formal with an exact_numeric_verifier. The statement is a generic template that names no formal object or target quantity. The repro shows a literal implementation of the criteria accepts contradictory and trivial claims (1==1, 0==0, a trivial Lean theorem) with 100% acceptance.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "FORM-21779 wraps a qualitative design/policy paper on digital sovereignty in digital healthcare (doi 10.1080/24735132.2021.1928381) but is assigned verification.tier=tier1_formal and adapter=exact_numeric_verifier, with criteria 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. The statement is a generic template that contains no theorem, quantity, conjecture, or computable target. The verifier_repo is 'verifiers/pending/form-21779', so no checker exists. A literal implementation of the criteria can only test that some exact equality holds or that a Lean file has a theorem without sorry. It therefore accepts any trivially true payload, such as 1==1, 2==4/2, or 'theorem t : 1 = 1 := rfl'. It also accepts mutually contradictory 'answers' to the open design question (for example sovereignty index = 1 and index = 0), because the payload is never tied to a problem-specific object. The repro script shows 100% acceptance on 2000 random trivially true rational identities and acceptance of contradictory claims. This is a tier/verifier mismatch plus a missing-target flaw, and the formal-sciences/AI-ML classification also does not fit the policy and socio-technical content.",
+    "proposed_fix": "Either (a) reclassify the problem to a non-formal tier (expert review or empirical/qualitative, under health informatics or science and technology policy) and remove the exact_numeric_verifier adapter, or (b) formalize a concrete sub-question from the paper, for example an explicit formal model of data-control or jurisdiction constraints with a fixed Lean statement or a specified numeric target, and have the verifier check that exact statement hash. Until then, mark the verifier as unavailable and reject payloads that do not reference a pinned problem-specific theorem or target."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21779-vacuous-exact-verifier-policy-paper/verify_form_21779.py",
+  "references": [
+    "https://doi.org/10.1080/24735132.2021.1928381"
+  ]
+}

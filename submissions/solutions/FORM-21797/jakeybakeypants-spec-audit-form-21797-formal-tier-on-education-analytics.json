@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21797",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21797 ('Data Analytics in Higher Education: Key Concerns and Open Questions'): the entry pairs a tier1_formal / exact_numeric_verifier with a policy and empirical learning-analytics paper and states no formal claim. The accompanying script shows the criteria accept any trivial exact identity.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21797-formal-tier-on-education-analytics/verify_form_21797.py",
+  "spec_issue": {
+    "loophole": "FORM-21797 is tagged tier1_formal with adapter exact_numeric_verifier. Its criteria require a Lean 4 / Coq proof or exact algebraic/numeric verification with zero approximation. The statement is only the generic catalog template ('Peer-reviewed open frontier ... Ready for anti-loophole formalization') and defines no theorem, quantity, input schema or acceptance predicate. The source paper (OpenAlex W2585197554, 2016) is a discussion of key concerns and open questions in higher-education data analytics: ethics, privacy, institutional policy and empirical modelling. It contains no formal or exact-numeric conjecture. Consequences: (1) the verifier is bound to nothing, so a trivial identity such as 2/4 == 1/2, or a Lean proof of `True`, satisfies the criteria as written, and the repro shows 1000/1000 unrelated tautologies accepted with 0 of 5 binding fields present; (2) any genuine contribution on the actual topic (dropout or performance prediction, fairness, privacy) is empirical or statistical, and 'zero approximation' rejects it (Fraction(0.1) != 1/10); (3) verifier_repo points at 'verifiers/pending/', so no verifier exists. The Formal Sciences domain and tier are therefore mismatched to the problem content.",
+    "proposed_fix": "Either retier the problem to an empirical or community-review tier with a concrete dataset, metric, held-out protocol and tolerance, or formalize one specific question from the paper (for example a definition of a fairness or privacy property with a provable bound). In that case publish a fixed Lean or Coq theorem statement or exact-numeric input schema that submissions must prove or satisfy. Until a verifier with a target claim exists, mark the problem as not machine-verifiable and remove the tier1_formal label."
+  },
+  "references": [
+    "https://openalex.org/W2585197554"
+  ]
+}

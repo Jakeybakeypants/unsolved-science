@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21781",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21781 (arXiv:2403.09798, comparing rationality of LLMs and humans): the entry is an empirical behavioral question but is assigned tier1_formal with exact_numeric_verifier, and states no concrete claim to verify.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21781-tier1-formal-on-empirical-llm-study/verify_form_21781.py",
+  "spec_issue": {
+    "loophole": "FORM-21781 is an empirical question about LLM versus human rationality (an NLP and cognitive-science study), yet it is labelled tier1_formal with exact_numeric_verifier and criteria demanding a Lean/Coq proof or zero-approximation verification. No formal statement exists: the statement is a generic catalog template with no theorem, no defined rationality metric, no task set, no human reference population and no model/prompt/sampling specification. Any 'exact' check therefore either is vacuous or depends on unfixed stochastic choices. The repro simulates an identical model against an identical human baseline and shows the verdict 'LLM > human' flips with the random seed, so a contributor can cherry-pick a passing seed. The domain 'Formal Sciences' also misfiles an empirical behavioral study.",
+    "proposed_fix": "Re-tier to an empirical tier with a statistical verifier that fixes the task battery, rationality metric, model versions, decoding parameters, and human reference data, and requires a confidence interval across many seeds and held-out prompts. Alternatively extract a concrete formal sub-problem (for example a formally defined rationality axiom, such as transitivity of preferences, with a decidable check) before assigning tier1_formal, and reclassify the domain."
+  },
+  "references": [
+    "https://doi.org/10.48550/arxiv.2403.09798"
+  ]
+}

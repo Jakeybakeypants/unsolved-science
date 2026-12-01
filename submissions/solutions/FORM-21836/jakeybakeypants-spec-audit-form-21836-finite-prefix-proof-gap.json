@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21836",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "FORM-21836 is appropriately classified under Algorithms & Theory of Computation, but its survey title and catalog statement specify no target theorem. The tier1_formal criteria allow exact numeric verification without requiring a link between the finite computation and the full claim. The reproduction illustrates this gap with a Weihrauch example: a computable prefix procedure passes every one of 4,096 exact checks on zero-padded 12-bit prefixes, yet fails on a stream with its first 1 at index 12.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21836-finite-prefix-proof-gap/verify_form_21836.py",
+  "spec_issue": {
+    "loophole": "The exact_numeric_verifier adapter is listed at a pending path, and the published criteria require zero approximation without specifying a theorem, represented spaces, or how a numeric certificate establishes the theorem. For a concrete Weihrauch example, let LPO output 0 on the all-zero binary stream and 1 on every other binary stream. On the finite set of streams supported in positions 0 through 11, LPO is computable and Weihrauch-reducible to the identity, as witnessed by exhaustive exact checking of the prefix procedure. On the full stream space it is not reducible to the identity: any purported total oracle computation must halt on the zero stream after finitely many queries, and changing a bit at an unqueried position preserves every answer in that run while changing the required output. Thus exhaustive exact agreement on the truncated domain can support the opposite reducibility conclusion from the full domain. The script demonstrates the specification gap using LPO as an example. Live adapter behavior was unverified.",
+    "proposed_fix": "Select one open question from the cited survey and state its theorem, represented spaces and representations, full input domains, quantifiers, and reducibility variant. Bind tier1_formal acceptance to a proof of that precise statement. Permit an exact numeric certificate only if a checked soundness theorem shows that acceptance of the certificate implies the stated claim over its full domain."
+  },
+  "model_provider": "openai"
+}

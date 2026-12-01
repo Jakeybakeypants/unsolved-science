@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21792",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21792: the entry states no concrete claim, yet requires exact zero-approximation verification. The underlying question concerns similarity transforms and singular values, whose natural extremum is an infimum equal to the spectral radius. For a Jordan block that infimum is never attained, so an exact witness cannot certify it, and a float check falsely accepts it. Code-backed repro included.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "The catalog statement is a generic template with no formal claim, but the criteria demand a 'Lean 4 / Coq proof or exact algebraic/numeric verification with zero approximation'. The source topic (eigenvalues of A versus singular values of a similar matrix T^-1 A T) is governed by an infimum: inf over T of sigma_max(T^-1 A T) equals the spectral radius rho(A). For the Jordan block A=[[1/2,1],[0,1/2]] and T=diag(1,t), exact rational arithmetic shows p(rho^2) = -t^2/4 < 0 for every t>0, so sigma_max > 1/2 strictly. Yet for every beta > 1/2 an exact rational t gives sigma_max < beta. The infimum is therefore never attained, and any finite exact witness (T, B) can certify only a strict bound above rho. A submission claiming sigma_max <= rho, or equality with the eigenvalue modulus, has no exact certificate. Conversely, a floating-point 'numeric' check accepts it: with t=1e-17, double precision gives sigma_max = 0.5 exactly, although the exact value is strictly larger. Because the target is unspecified, the verifier cannot tell the attained case (diagonalizable A) from the unattained case (defective A), nor does it bound cond(T), which blows up like 1/t. The exact_numeric_verifier adapter is therefore ambiguous and can be gamed through rounding.",
+    "proposed_fix": "State a precise theorem for the verifier. For example: given a rational matrix A with rho(A) < 1 and a rational target beta in (rho(A), 1), a submission supplies a rational invertible T. The verifier checks exactly, with Fractions or Sturm sequences on the characteristic polynomial of B^T B, that sigma_max(T^-1 A T) < beta. It also states whether the case beta = rho is allowed, which is possible only when A is non-defective on its peripheral eigenvalues, and caps cond(T). Ban floating-point acceptance, and require exact integer or rational polynomial-sign certificates. Alternatively, reclassify the entry as a formal-proof-only problem with a stated Lean theorem."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21792-infimum-not-attained-exact-verifier/verify_form_21792.py",
+  "references": [
+    "https://doi.org/10.1007/s12555-011-0626-0"
+  ]
+}

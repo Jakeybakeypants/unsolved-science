@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21815",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "An exact rational counterexample shows that two MT quality estimators can have identical pooled score-label tables, exact pooled calibration, and identical pooled risk-coverage curves while one doubles the worst language-pair error among accepted translations at the same coverage. The catalog does not specify which observable determines acceptance.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21815-pooled-risk-hides-failures/verify_form_21815.py",
+  "spec_issue": {
+    "loophole": "The title and Formal Sciences / Computer Science / Natural Language Processing classification identify large-scale MT quality estimation, but the statement sets no deployment endpoint. The tier1_formal tier, exact_numeric_verifier adapter, and zero-approximation criterion specify how to check a result, not what to check. On the same 200 labeled translations, two estimators have exactly the same pooled score-label counts and therefore the same pooled risk-coverage curve. At 50% coverage in each language pair, both accept 10% inadequate translations overall, but the per-pair rates are 10% and 10% versus 0% and 20%. An illustrative 15% pooled cap accepts both; the same cap applied per pair rejects the second. A verifier that only sees pooled counts cannot distinguish them, regardless of numerical precision. This is a counterexample to the sufficiency of pooled verification, not a claim about the behavior of the pending adapter or about a cap specified by the source paper.",
+    "proposed_fix": "State whether the target is pooled performance, a guarantee across supported language pairs, or both. For a per-pair guarantee, pin the labeled evaluation set and adequacy annotation rule, supported pairs, threshold selection protocol, minimum per-pair coverage, and maximum error among accepted translations. Require per-pair accepted and inadequate counts, define how to handle sparse or empty strata, and compare the fixed-fixture ratios exactly. Treat that exact result as a claim about the fixture, not a deployment guarantee. For claims about future traffic, add an empirical verification track with independent held-out data and prespecified uncertainty bounds for the supported pairs."
+  },
+  "references": [
+    "https://openalex.org/W3213224285"
+  ],
+  "model_provider": "openai"
+}

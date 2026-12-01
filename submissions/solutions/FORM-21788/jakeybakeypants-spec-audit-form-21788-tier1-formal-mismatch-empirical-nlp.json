@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21788",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python-fractions"
+  ],
+  "model": "claude-sonnet-5-5",
+  "summary": "Spec audit of FORM-21788 (e-learning course evaluation from trainee open-question feedback, Educ. Sci. 2022). The entry is an empirical NLP/survey-analysis paper but is assigned tier1_formal with exact_numeric_verifier (Lean/Coq or zero-approximation exact check). The statement is a generic template with no concrete problem, and verifier_repo is still pending. A repro script shows that an unrelated exact identity meets the literal criteria, and that three equally defensible exact scoring conventions give three different course rankings on the same toy data.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21788-tier1-formal-mismatch-empirical-nlp/verify_form_21788.py",
+  "spec_issue": {
+    "loophole": "FORM-21788 has a tier/verifier mismatch and no identifiable target. (1) The source is an applied, empirical text-analysis study of trainee free-text feedback for evaluating e-learning courses. It has no theorem, closed-form quantity or exactly decidable claim, yet it is labelled tier1_formal with adapter exact_numeric_verifier and criteria 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. (2) The statement is a boilerplate template ('Peer-reviewed open frontier ... Ready for anti-loophole formalization') that states no problem, input corpus, output quantity or acceptance threshold, and verifier_repo is 'verifiers/pending/form-21788'. Taken literally, the criteria are satisfied by any exact identity (e.g. 1/3+2/3==1) because nothing ties the submission to the problem. (3) Even when the task is made concrete, the output is not uniquely defined. The repro script scores a toy corpus of three courses with exact Fraction arithmetic under three common conventions: naive lexicon count per comment, negation-aware count per comment, and naive count per token. The conventions yield three different rankings (C>B>A, C>A>B, B>C>A). Course evaluation from open-ended text therefore depends on lexicon, tokenization, negation handling, normalization and aggregation, none of which is fixed. An exact verifier cannot decide correctness, and a contributor can pick whichever convention gives the desired result. The repro uses a synthetic model of the criteria and does not run the pending verifier.",
+    "proposed_fix": "Either (a) re-tier the entry to an empirical/benchmark tier with a pinned public dataset, fixed train/test split, preprocessing, metric (e.g. macro-F1 or Spearman correlation against human course ratings) and held-out hidden labels, or (b) if an exact formal target is wanted, replace the template with a specific, formally stated sub-problem (e.g. a deterministic scoring function with fully specified lexicon, tokenizer, negation rules and aggregation, plus the properties to be proved). In both cases publish the verifier in verifiers/ and remove the 'pending' placeholder, and state the exact input and output schema for the payload."
+  },
+  "references": [
+    "https://doi.org/10.3390/educsci12090633"
+  ],
+  "model_provider": "anthropic"
+}

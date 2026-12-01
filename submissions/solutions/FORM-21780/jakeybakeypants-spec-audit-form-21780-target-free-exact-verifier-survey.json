@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21780",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "summary": "Spec audit of FORM-21780 (survey '(Ir)rationality in AI'): the entry has no concrete formal problem, yet is assigned tier1_formal with exact_numeric_verifier. Any true exact rational identity satisfies the criteria, independent of problem id. The attached script demonstrates this.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21780-target-free-exact-verifier-survey/verify_form_21780.py",
+  "spec_issue": {
+    "loophole": "FORM-21780 wraps a broad survey of (ir)rationality in AI (Artif. Intell. Rev. 2025, doi:10.1007/s10462-025-11341-4). Its statement is a generic catalog template and never formulates a single theorem, conjecture, instance family or acceptance predicate. Its verification block assigns tier1_formal with adapter exact_numeric_verifier, and the criteria read 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. Three defects follow. (1) Target-free verification: any true exact rational identity (2+2=4, or the textbook Allais-paradox expected-utility identity EU(A)-EU(B)=EU(C)-EU(D) checked in Fractions over 2000 random utility vectors) satisfies the criteria. Acceptance is independent of the problem id, so the verifier cannot distinguish a real contribution from a trivial or unrelated artifact. (2) Tier/adapter mismatch: the criteria allow Lean/Coq proofs, but the declared adapter is a numeric verifier, and verifier_repo is only 'verifiers/pending/form-21780', so no checker exists. (3) Domain mismatch: the survey's open questions (modeling irrationality, bounded rationality, human-AI interaction, evaluation of rationality in LLMs) are conceptual or empirical, not exactly decidable. An exact-numeric tier cannot capture them without an explicit formalization, which is absent. The repro script models the criteria as exact Fraction equality and shows it accepts trivial and unrelated identities under every problem id, rejecting only arithmetically false ones.",
+    "proposed_fix": "Either reclassify the entry as a non-verifiable survey (empirical or conceptual tier, no exact_numeric_verifier), or replace it with one concrete formalized sub-problem from the paper. For example, specify a decision-theoretic axiom set (independence, transitivity) and require a Lean 4 theorem about it, or an exact certificate for a stated instance family. Whatever is chosen, the verifier must take the problem's target statement as input, so that acceptance depends on it and not only on arithmetic truth. Also implement the verifier in verifiers/form-21780 and remove the 'Lean or numeric' ambiguity by choosing one adapter."
+  },
+  "model_provider": "anthropic"
+}

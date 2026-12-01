@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21787",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions.Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-21787 does not specify a theorem or distinguish exact checks of a fuzzy contraction from a certificate of its fixed-point conclusion. Two standard fuzzy metric spaces yield identical transcripts in 2,304 exact checks and satisfy the same contraction identity globally, yet have different fixed-point counts. The reproducer demonstrates a gap in the published specification, not acceptance by a deployed verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21787-exact-checks-miss-completeness/verify_form_21787.py",
+  "spec_issue": {
+    "loophole": "The title drops the symbol before '-contractions', and the Analysis & PDEs catalog blurb supplies no source question, quantified theorem, or certificate requirements. The tier1_formal criteria allow zero-approximation numeric verification, but the exact_numeric_verifier points to a pending path and the criteria do not say what makes an exact computation a proof. In the standard fuzzy metric M(x,y,t)=t/(t+|x-y|) with the minimum t-norm, take f(x)=x/2 and psi(u)=2u/(1+u). Direct substitution gives M(f(x),f(y),t)=psi(M(x,y,t)) in both [0,1] and (0,1], for every pair and every t>0. On their shared positive domain all pointwise metric and map observations agree. The only possible fixed point is 0, so the fixed-point counts are 1 and 0. Fuzzy Cauchy convergence for this M is equivalent to ordinary metric Cauchy convergence; [0,1] is complete, whereas the orbit 2^(-n) is Cauchy in (0,1] with no limit there. Thus exact contraction checks, even a globally valid contraction identity, cannot substitute for a completeness certificate in a theorem that requires completeness. This is a counterexample to that verification shortcut, not a claim that either construction resolves the source paper's question.",
+    "proposed_fix": "Recover the missing title notation from the DOI source and state the specific question being benchmarked. Pin the fuzzy metric axioms, t-norm assumptions, comparison function class, completeness notion, and quantified conclusion as required by that question. For tier1_formal, bind acceptance to a named Lean or Coq theorem or to a specified exact certificate checker that establishes the full claim. For a counterexample, require verification of each stated hypothesis and exact falsification of the conclusion. If the adapter only evaluates finitely many pointwise tests without an exhaustive reduction, label those results as benchmark evidence rather than a formal solution."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.fss.2012.10.008"
+  ],
+  "model_provider": "openai"
+}

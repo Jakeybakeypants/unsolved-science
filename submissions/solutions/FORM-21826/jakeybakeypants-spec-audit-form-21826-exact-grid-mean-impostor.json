@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21826",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-21826 is a formal mathematics entry on functional equations and means, but its tier1_formal criteria allow exact numeric verification without specifying a claim or requiring universal coverage. A continuous, symmetric, idempotent self-map agrees exactly with min on all 289 grid pairs and passes all 4,913 exact associativity checks on that grid, yet exceeds the upper bound required of a mean by 27/64 at a rational input.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21826-exact-grid-mean-impostor/verify_form_21826.py",
+  "spec_issue": {
+    "loophole": "The title refers to multiple examples and open questions, but the catalog statement selects no conjecture and supplies no domain, quantifiers, or definition of weak associativity. The tier1_formal criteria pair a pending exact_numeric_verifier adapter with an exact-arithmetic requirement but no rule separating a complete certificate from finite testing. The repro isolates that gap using the internality axiom common to real-valued means: on [0,1], a nonnegative rational bump added to min gives a continuous symmetric idempotent self-map. The bump vanishes whenever either input is on the test grid, so every grid pair and every nested grid triple agrees with min, with zero approximation. At (1/32, 3/32) the candidate instead returns 33/64 and is not a mean. The vanishing polynomial can be rebuilt for any finite set of queried coordinates. The full-associativity checks illustrate the nested-query failure; they are not a proposed definition of the paper's weak law. This is a counterexample to the sufficiency of exact finite testing, not a claim that an implemented adapter accepted a submission.",
+    "proposed_fix": "Split the source into individually named and numbered claims. For each, publish the exact equation, domain, quantifiers, admissible function class, mean axioms, and any required novelty or equivalence conditions. Require a Lean or Coq proof, or an exact certificate whose verifier establishes all obligations over the full stated domain. Allow finite exact enumeration as formal verification only when the domain is explicitly finite or a proved completeness bound makes the enumeration exhaustive. Treat other finite checks as evidence, not as tier1_formal verification."
+  },
+  "references": [
+    "https://doi.org/10.1007/s00010-025-01228-8"
+  ],
+  "model_provider": "openai"
+}

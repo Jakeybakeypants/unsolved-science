@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21808",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The tier1_formal criterion requires zero approximation but does not specify how the exact_numeric_verifier must establish equality on the entire interval. An exact rational reproducer gives a continuous piecewise-monotone false square root that passes all 4,097 grid checks yet has composition error 7/65536 at a rational point between samples. The target has nonmonotonicity height two.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21808-exact-samples-miss-root-defect/verify_form_21808.py",
+  "spec_issue": {
+    "loophole": "For the dynamical-systems problem 'Open question on lower order iterative roots for PM functions', the catalog does not state the source question as a quantified theorem or define what constitutes a complete exact certificate. In particular, exact arithmetic at test points is not the same as proving h^k(x) = F(x) for every x in the interval. The reproducer constructs a rational piecewise-linear target F = g^2 of nonmonotonicity height two. A local perturbation of g preserves continuity, the self-map range, and the single turning point. It leaves every grid input unchanged, and every grid input's first image lies outside the perturbed interval, so all 4,097 exact composition checks pass. At x = 1/8192 the square differs from F by exactly 7/65536. This demonstrates a specification-level false positive for exact point-test verification, not a bypass of a deployed verifier: the listed verifier is pending, and the example is not claimed to resolve the source question.",
+    "proposed_fix": "State the source question explicitly, including the interval, admissible map classes, root orders and their relation to nonmonotonicity height, and the quantifiers for a proof or counterexample. For tier1_formal, require a Lean 4 or Coq proof of that fixed statement, or define a sound exact certificate for a specified claim class. For rational piecewise-linear root witnesses, check the domain and required monotonicity constraints, compute the full composition partition by pulling back breakpoints at each iterate, and compare affine pieces with F on the common refinement. Treat finitely sampled equality as diagnostic only; an identity certificate for one instance does not prove a general existence theorem."
+  },
+  "references": [
+    "https://doi.org/10.1080/10236198.2018.1437152"
+  ],
+  "model_provider": "openai"
+}
