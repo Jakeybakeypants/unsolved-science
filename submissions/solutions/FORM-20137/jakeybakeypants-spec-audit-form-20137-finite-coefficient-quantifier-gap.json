@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20137",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact integer arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-20137's title names a mathematical setting, but the catalog does not state the proposition to be proved. An exact countermodel shows why the tier1_formal criterion must specify the scope of exact_numeric_verifier certificates: every finite restriction can admit a triangle constant while no finite constant works on the full rectangular metric space.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20137-finite-coefficient-quantifier-gap/verify_form_20137.py",
+  "spec_issue": {
+    "loophole": "The Formal Sciences entry provides no theorem, quantifier order, or certificate semantics for its pending exact_numeric_verifier adapter. Its tier1_formal criterion allows exact numeric verification but does not say when finite checks suffice. The repro separates two claims that exactness alone cannot distinguish: every finite restriction has some triangle constant, versus one finite triangle constant works globally. Take two copies of the positive integers, set distinct same-side distances to 1, and set cross distances to max(2^(-i), 2^(-j)). For same-side endpoints, every three-edge path through distinct points contains a same-side edge of length 1. For opposite-side endpoints, either the path has such an edge or all three edges cross, in which case its end edges cover both endpoint weights. Thus the full space satisfies the rectangular inequality with factor 1. Yet indices n-1 and n on one side, with index n on the other as intermediate, require triangle factor at least 2^n/3. The script checks all distinct quadruples on prefixes and finds that this bound is also the exact optimal triangle factor on each tested prefix. Checking more finite prefixes with separately chosen constants never proves the global claim. This demonstrates a gap in the written acceptance rule, not an observed pass by a deployed verifier or a claim that the illustrative triangle assertion is the source paper's open problem.",
+    "proposed_fix": "State the source paper's precise open proposition in the catalog, including the rectangular inequality's distinctness conditions, the allowed spaces, and the dependency and quantifier order of every constant used in the target. Require Lean or Coq proofs to prove that exact proposition. Permit exact numeric artifacts at tier1_formal only when the verifier checks a complete certificate for the proposition, for example via a proved finite reduction or an exact counterexample to a universal claim. Treat finite-prefix evidence without such a justification as exploratory, not as formal verification."
+  },
+  "references": [
+    "https://doi.org/10.1007/s41478-017-0036-7"
+  ],
+  "model_provider": "openai"
+}

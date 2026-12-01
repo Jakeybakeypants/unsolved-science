@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20189",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-20189 ('On an open problem of Bai-Ni Guo and Feng Qi'): the statement is a generic catalog template with no concrete claim, and the tier1_formal tier is paired with an exact_numeric_verifier whose criteria allow exact numeric checks in place of a proof. A runnable script shows a false analytic inequality passes every exact rational grid check.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20189-finite-exact-check-passes-false-cla/verify_form_20189.py",
+  "spec_issue": {
+    "loophole": "FORM-20189 has no concrete mathematical statement: the text is a template ('Peer-reviewed open frontier (2003, 23 citations)...') and the title only names an open problem of Guo and Qi without stating the inequality or conjecture. The verification block is also inconsistent. The tier is tier1_formal, but the adapter is exact_numeric_verifier, and the criteria accept either a Lean 4/Coq proof or 'exact algebraic/numeric verification with zero approximation'. Analysis problems quantify over a continuum, so finitely many exact rational evaluations prove nothing. The attached script (verify_form_20189.py) builds f(x) = -P(x)^2, where P vanishes on the grid k/20, and checks f(x) >= 0 in exact Fraction arithmetic. Every grid point passes with zero approximation, even at finer grids with denominators 40 and 100 that divide into the grid. The claim is false, and f(1/40) < 0 is an exact counterexample. A verifier that accepts finite exact numeric evidence can therefore be satisfied by a false claim, and the pending verifier does not say which claim it checks.",
+    "proposed_fix": "Fetch the source paper (OpenAlex W2182132877) and state the Guo-Qi problem explicitly as a formal theorem. Make the Lean 4 proof the only accepted artifact for tier1_formal, with a pinned statement file that submissions must typecheck against and no sorry or extra axioms. If a numeric adapter is kept, restrict it to refuting the conjecture with a certified counterexample (interval arithmetic or exact rationals) and never to confirming it. Remove the 'or exact numeric verification' alternative from the criteria for universal claims."
+  },
+  "references": [
+    "https://openalex.org/W2182132877"
+  ]
+}

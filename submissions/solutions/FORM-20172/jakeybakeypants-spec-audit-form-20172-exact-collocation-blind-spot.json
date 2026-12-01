@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20172",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-20172 is correctly classified as Analysis & PDEs, but its title names multiple related open problems and its tier-1 criterion does not specify what exact verification must prove. A rational-arithmetic counterexample passes 771 exact momentum checks while having a nonzero residual curl at an interior holdout point, ruling out any pressure correction.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20172-exact-collocation-blind-spot/verify_form_20172.py",
+  "spec_issue": {
+    "loophole": "The tier1_formal criterion permits zero-approximation numeric verification via exact_numeric_verifier without naming the theorem, its quantifiers, or a certificate that extends checked values to the continuum. On the three-dimensional unit ball, set u=a(t)(1-|x|^2)(-y,x,0), where a(t)=[t(t-1/2)(t-1)]^2. The field is identically divergence-free, vanishes on the entire boundary, and has zero initial data. Both a and its derivative vanish at the three checked times, so the unforced unit-viscosity momentum residual with zero pressure vanishes there at every spatial point. Nevertheless, at t=1/4 and (1/2,0,0), the z-component of its curl is exactly 39/1024. A pressure gradient cannot cancel it. Squared factors at any predetermined finite set of test times give the same blind spot. This is a counterexample to the sufficiency of exact collocation, not a claim that the pending adapter implements or accepts those checks.",
+    "proposed_fix": "Select one named open problem from the source and state its theorem, including dimension, admissible domains and boundary smoothness, no-slip and initial-data assumptions, solution class, and exact vorticity hypothesis and regularity conclusion. For tier1_formal, require a kernel-checked proof of that statement or a sound exact certificate checker whose accepted certificate implies the fully quantified statement. If exact polynomial identities are used in a certificate, check coefficients or justify an unisolvent test set under verifier-enforced degree bounds. Unrestricted finite collocation should never count as a tier-1 proof."
+  },
+  "references": [
+    "https://doi.org/10.1007/s00021-005-0210-6"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20050",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python 3.12"
+  ],
+  "model": "codex-cli",
+  "model_provider": "openai",
+  "summary": "Audits the exact verification criterion for FORM-20050 using a regular-language equivalence counterexample. Two classical binary regular expressions agree on every membership test through length 20 and have identical exact accepted-word counts at every length, yet disagree on all 2,097,152 words of length 21. The repro models a candidate acceptance rule permitted by the underspecified criterion. The catalog lists a pending adapter, and the script was not executed.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20050-exact-counts-mask-inequivalence/verify_form_20050.py",
+  "spec_issue": {
+    "loophole": "The title 'Regular Expressions: New Results and Open Problems' and the Algorithms & Theory of Computation classification identify the subject but leave the target theorem, observables, and quantifiers unspecified. The tier1_formal criteria allow exact numeric verification with zero approximation, while the pending exact_numeric_verifier has no stated acceptance predicate. For a language-equivalence claim, the written criterion leaves room for a verifier to use exact word counts or exact bounded membership as a proxy. Let S = (0|1), and use the two expressions (ε|0|1)^20 | S^20 S*0 and (ε|0|1)^20 | S^20 S*1, with powers denoting repeated concatenation. Both accept all words of length at most 20. At each longer length n, flipping the last bit bijects their accepted sets, so both counts equal 2^(n-1) even though those sets are disjoint. At length 21 both counts are 1,048,576 and all 2,097,152 words have opposite membership. This is a counterexample to the sufficiency of those exact checks under the written specification. It does not establish that the pending adapter implements them or that equivalence is the cited paper's intended open problem.",
+    "proposed_fix": "State a specific open problem from the cited source as a self-contained proposition with explicit quantifiers, regular-expression grammar, semantics, and any relevant size measure. Require a Lean 4 or Coq proof of that exact proposition, or specify the mathematical conditions under which a finite certificate proves it. For classical regular-language equivalence, compile both expressions to complete automata over the declared alphabet and check that the symmetric-difference product has no reachable accepting state. If using bounded membership checks, derive a completeness bound from the instantiated automata. For universal claims about families of inputs, require a proof covering the full quantified family."
+  }
+}

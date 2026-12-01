@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10086",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of BIO-10086 ('Blue whale. There is not much data on the sexuality of the blue whale.'): identifies severe taxonomy misclassification (assigning a cetacean ethology stub to Microbiology), an ill-posed data-scarcity statement lacking any defined observable, metric, or sample-size stopping criterion, structural non-identifiability between mating prevalence and pelagic detection probability, and a tier3_hybrid_lab / pending-verifier mismatch with an 'or expert review' bypass.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-bio-10086-whale-ethology-spec-defects/verify_bio_10086.py",
+  "spec_issue": {
+    "loophole": "BIO-10086 contains four concrete specification defects verified by artifacts/verify_bio_10086.py. First, taxonomy misclassification: despite referencing Balaenoptera musculus and linking to Wikipedia's #Ethology section, the catalog classifies the problem under subfield 'Microbiology' (scinet_subfield_id 'biology__microbiology'), a 7.13-order-of-magnitude organismal length mismatch and ~20-order-of-magnitude mass mismatch. Second, ill-posed non-problem: title and statement are identical (12 words, 65 characters) and merely state an unquantified data-scarcity observation ('There is not much data') with no hypothesis, observable, or precision target; required binomial sample sizes vary by 384x across standard CI half-widths (25 to 9604) and 37x across two-arm power targets (39 to 1564). Third, parameter non-identifiability: without specifying detection calibration or genetic/telemetry observables, distinct mating systems (e.g., theta=0.15 vs theta=0.80 along q=theta*delta=0.12) yield identical binomial log-likelihoods (spread < 1e-12) and a singular Fisher Information Matrix (det=0). Fourth, verifier/tier mismatch: verifier_repo points to 'verifiers/pending/bio-10086', and tier3_hybrid_lab requires 'experimental lab confirmation or expert review', misapplying wet-lab confirmation to wild baleen whale ethology while allowing arbitrary subjective bypass via 'or expert review'.",
+    "proposed_fix": "Reclassify BIO-10086 from 'Microbiology' to an appropriate organismal domain (e.g., 'Marine Biology', 'Ethology', or 'Ecology & Evolutionary Biology'), recalibrate impact_rank from 'nobel', and replace the 12-word Wikipedia stub with a falsifiable, quantitative cetacean reproductive ethology problem (e.g., estimating genetic paternity distribution, operational sex ratio, or acoustic/hormonal reproductive-state classification across defined biopsy, telemetry, and passive-acoustic cohorts with explicit detection-probability calibration, minimum sample-size/CI-width targets, and an implemented field-data/statistical verifier in place of the pending stub and 'or expert review' disjunction)."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_biology#Ethology"
+  ]
+}

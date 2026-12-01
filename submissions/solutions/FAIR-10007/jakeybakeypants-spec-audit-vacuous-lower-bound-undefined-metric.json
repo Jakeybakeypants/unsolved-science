@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FAIR-10007",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FAIR-10007: the statement 'For any n, there is an algorithm that attains 1/(3n)' defines no quantity, model, or direction of bound. Under the natural reading (guaranteed fraction of value) it is trivially met by Dubins-Spanier (>=1/n). Repro code at submissions/solutions/FAIR-10007/artifacts/jakeybakeypants-spec-audit-vacuous-lower-bound-undefined-metric/verify_fair_10007.py.",
+  "date": "2026-01-15",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-vacuous-lower-bound-undefined-metric/verify_fair_10007.py",
+  "spec_issue": {
+    "loophole": "The statement 'For any n, there is an algorithm that attains 1/(3n)' is not a well-posed formal claim. (1) It never defines what 1/(3n) measures (guaranteed value share, approximation ratio, query count, envy bound), the valuation model (additive, piecewise-constant, connected pieces, truthfulness), or whether 'attains' means at least, at most, or exactly. (2) If read as a guaranteed fraction of one's own value, which is the only reading in which 1/(3n) is a natural quantity for n agents, it is vacuous: the Dubins-Spanier moving-knife algorithm guarantees every agent at least 1/n, which is 3 times the target. The attached script verifies this with exact Fraction arithmetic on 360 random piecewise-constant instances for n=1..12, with minimum ratio to 1/(3n) of at least 3. An exact_numeric_verifier would accept such a trivial submission. (3) The source anchor points to 'Query complexity of envy-free cake-cutting', which suggests a different intended quantity, so the catalog line looks to be a mis-extracted fragment of a sentence. (4) The verifier is exact_numeric_verifier with tier1_formal, but a universal claim over all n cannot be checked by finite numeric evaluation, and no verifier is specified in verifiers/pending. (5) The subfield 'Finance & Financial Economics' is misclassified, since fair division and cake-cutting belong to economics/computer science (algorithmic game theory or social choice).",
+    "proposed_fix": "Replace the fragment with the full sourced statement from the Wikipedia fair-division entry, including the valuation model, the exact performance measure (for example the query-complexity bound or approximation guarantee), and the direction of the inequality. Ask for a formal Lean/Coq proof or an explicit parametric algorithm with a proof valid for all n, rather than numeric checks. Add a non-triviality criterion that rejects algorithms already known to meet the bound (such as Dubins-Spanier for 1/n proportionality), and reclassify the subfield to fair division / algorithmic game theory."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_fair_division#Query_complexity_of_envy-free_cake-cutting"
+  ]
+}

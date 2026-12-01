@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10090",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of BIO-10090 (Arthropod head problem). The title is truncated mid-phrase, the subfield is wrongly Microbiology, and the tier3_hybrid_lab / protocol_peer_review criteria are boilerplate with no observable, schema or threshold. A script formalizing the criteria literally accepts contradictory and arbitrary claims.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "Four defects, demonstrated in artifacts/verify_bio_10090.py. (1) The title is truncated mid-phrase ('segmental composition of' plus an ellipsis). It drops about 40% of the statement, including the second half of the question (how arthropod groups are evolutionarily related). (2) The subfield is 'Microbiology' (biology__microbiology), but the statement has zero microbiology keywords and is a zoology / evolutionary-developmental / phylogenetics problem. (3) The verification.criteria is a generic two-stage template. It names no observable (segment homology map, Hox/neuromere correspondence, tree topology), no numeric threshold, no input schema and no reference dataset. verifier_repo is a 'pending' placeholder and the adapter is the human-judgement protocol_peer_review. (4) The tier3_hybrid_lab tier requires lab confirmation, but the criterion allows 'lab confirmation OR expert review', so the lab arm is optional, and the problem is mainly morphological and phylogenetic with no defined wet-lab assay. Formalizing the criteria literally (in-silico flag AND (lab OR review flag)) accepts the Mandibulata-style and Myriochelata/Paradoxopoda-style topologies, which contradict each other. It also accepts a nonsense topology, and all 945 rooted binary topologies of 6 taxa with head-segment counts of 4 to 7, an acceptance rate of 100%. The spec therefore cannot distinguish a correct answer from a wrong one.",
+    "proposed_fix": "Fix the title to the full statement and reclassify the subfield to Evolutionary Biology / Zoology (arthropod phylogenetics and evo-devo). Replace the template criteria with a formal, machine-checkable target. For example, require a JSON payload with a rooted tree over a fixed taxon set (Chelicerata, Pycnogonida, Myriapoda, Crustacea, Hexapoda, Onychophora) and a segment-homology matrix assigning each head segment to a labelled homology class. Score it against a fixed reference dataset (published Hox/Dll/otd expression and neuroanatomy plus a fixed sequence alignment) using a stated metric (e.g. Robinson-Foulds distance below a stated threshold, or posterior support above a stated cutoff). Make the in-silico stage deterministic and seed-pinned, and require at least one named independent experimental or fossil-based check (e.g. a specified gene-expression assay) rather than an optional 'or expert review'. Switch the tier to a computational or empirical tier if no lab assay can be defined."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-bio-10090-arthropod-head-unverifiable-spec/verify_bio_10090.py",
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_biology#Non-human_organs_and_biomolecules"
+  ]
+}

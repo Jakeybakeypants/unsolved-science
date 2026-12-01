@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "CS-10020",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "CS-10020 leaves the order of optimization over algorithms and input lengths unspecified. Minimizing worst-case time separately at each length gives a linear optimum on a multitape Turing machine, even when every candidate must multiply correctly at all lengths. The inline reproduction checks exact products and transition counts for binary lengths 2 through 7. Its intended repository path is submissions/solutions/CS-10020/artifacts/jakeybakeypants-spec-audit-cs-10020-pointwise-optimality-via-hardcoding/verify_cs_10020.py. The optional artifact_file field is omitted because the checker reported that the file does not exist.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "The word 'fastest' leaves open whether to minimize worst-case running time over globally correct algorithms separately for each n or to establish an asymptotic bound for one fixed algorithm. For any selected n, a multitape Turing machine can encode the products of all pairs of positive n-bit integers in its finite control. It reads the two operands, separator, and end marker in 2n+2 transitions, then writes the stored product in at most 2n more transitions. If the input leaves the trie of target-length encodings, the machine rewinds the unchanged input and uses ordinary multiplication, so each specialized machine is correct at all lengths. An initially blank explicit binary output tape requires at least 2n-1 bit writes for every target-length pair. The pointwise optimum is therefore Theta(n), with a different exponentially large finite control allowed at each length. Exhaustive exact checks at any finite set of lengths can verify the products and transition counts while leaving the uniform asymptotic claim unproved.",
+    "proposed_fix": "Specify the radix, input and output encodings, machine model, and unit costs. Require a worst-case bound over all pairs of n-digit operands for one fixed finite program whose description and constants are independent of n. Count any input-length-dependent preprocessing in the running time and require a proof covering all input lengths. State separately what lower bound or comparison class would establish optimality."
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10083",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "BIO-10083 asks for a neurobiological explanation of animal homing, but its tier3_hybrid_lab criteria and protocol_peer_review adapter do not require evidence that distinguishes competing mechanisms. The repro shows that path integration and landmark following have identical heading likelihoods when both cues agree, yet predict rightward headings with probabilities 0.90 and 0.10 when the cues conflict. The catalog also misclassifies animal navigation as Microbiology rather than ethology or behavioral neuroscience.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-bio-10083-aligned-cues-hide-mechanism/verify_bio_10083.py",
+  "spec_issue": {
+    "loophole": "The published criteria require reproducible in-silico or analytical screening followed by lab confirmation or expert review, but do not specify what either stage must discriminate. A submission could fit a path-integration account and reproduce its heading predictions in independent lab trials that keep a familiar landmark aligned with the path-integration estimate. A landmark-only account with the same error rate assigns exactly the same probability to every possible set of headings under that design, not just the same accuracy on a selected sample. The repro gives both accounts 36/40 correct modal predictions and identical log loss, with zero total variation between their joint outcome distributions on aligned trials. On a cue-conflict trial, total variation is 0.80 and the predicted directions reverse. Thus neither more aligned trials nor a different score on those trials can establish which cue was used, let alone the neural mechanism. The counterexample concerns what the published criteria permit; it does not claim that a live verifier or reviewer accepted a submission.",
+    "proposed_fix": "Replace the broad title and statement with a scoped claim that names the species, homing task, candidate mechanisms, and distinct behavioral and neural endpoints. Reclassify the entry under ethology or behavioral neuroscience. Have protocol_peer_review require preregistered rival predictions under independently varied cues, including counterbalanced cue conflicts for this example, and specify a held-out predictive comparison with a prespecified effect threshold and uncertainty rule. Treat cue discrimination as a behavioral milestone, not proof of a neural mechanism. For tier3_hybrid_lab confirmation of a neural claim, require mechanism-specific causal evidence with controls for sensory and motor deficits. Expert review can assess that evidence or the protocol but should not substitute for the evidence when awarding lab confirmation."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_biology#Ethology"
+  ],
+  "model_provider": "openai"
+}

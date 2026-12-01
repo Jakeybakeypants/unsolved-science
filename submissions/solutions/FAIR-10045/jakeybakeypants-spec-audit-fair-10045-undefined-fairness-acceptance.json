@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FAIR-10045",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "FAIR-10045 leaves the fairness predicate undefined. At k = n - 1, an exact three-agent example yields a fully allocated zero-sharing witness that passes proportionality and fails envy-freeness by 25% of one agent's total value. The same instance admits an envy-free witness using one sharing.",
+  "date": "2026-11-30",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-fair-10045-undefined-fairness-acceptance/verify_fair_10045.py",
+  "spec_issue": {
+    "loophole": "The catalog says the answer is always yes for k >= n - 1 and requires beating a public baseline, but it gives no fairness test for the returned allocation. On a three-agent additive instance at k = 2, assigning one whole good to each agent gives own values of 4/12, 8/12, and 8/12 of their respective totals, so every agent meets the proportionality threshold. Agent 1 values agent 2's bundle at 7/12 of their total and envies it by 3/12. A benchmark that checks proportionality and rewards fewer sharings could favor this zero-sharing output over an envy-free witness. The same instance has an envy-free allocation using one sharing. The script checks both witnesses with exact arithmetic.",
+    "proposed_fix": "Specify the valuation domain, fairness predicate, any required efficiency predicate, and how sharings are counted. Require the verifier to check full assignment, nonnegative shares, the sharing budget, and all required predicates before comparing performance with the baseline. Include the three-agent instance with expected outcomes under the chosen predicate. Define polynomial time in terms of encoded input length and require a complexity argument."
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20187",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-20187 (IEEE Signal Processing Magazine guest editorial, 'Signal Processing for Assisted Living: Developments and Open Problems'): the entry has no formal statement, yet it is assigned tier1_formal with exact_numeric_verifier and a zero-approximation criterion. A stdlib-only repro shows vacuous identities pass for any problem id, while genuine floating-point signal-processing identities (Parseval) fail exact equality.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "FORM-20187 wraps a 2016 guest editorial (doi 10.1109/msp.2016.2514718) that contains no theorem, conjecture or numeric target. The catalog statement is only a generic template ('Peer-reviewed open frontier'), and the verification block (tier1_formal, exact_numeric_verifier, 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation') defines no target statement, input schema, reference value or link to the source. Consequences, demonstrated in the repro: (1) a vacuous exact identity such as 1/2 == 3/6, or a trivial Lean proof such as 'theorem t : 1 + 1 = 2 := rfl', satisfies the stated criteria, and the verdict is identical for FORM-20187 and any other problem id, so the gate can be cleared without addressing the problem; (2) the actual subject, signal processing for assisted living (sensing, activity and fall recognition, and similar empirical tasks), is statistical and floating-point. Genuine signal-processing claims fail a zero-approximation check, e.g. Parseval's identity on random 16-sample signals rarely or never holds with exact float equality, and ten additions of 0.1 do not equal 1. The tier is therefore mismatched to the domain: it admits trivial exploits and rejects legitimate content. The subfield 'Artificial Intelligence & Machine Learning' and domain 'Formal Sciences' also do not match an applied signal-processing editorial.",
+    "proposed_fix": "Retire or reclassify FORM-20187 as a non-problem editorial, or replace it with a concrete open problem extracted from the paper. Choose a tier that fits (e.g. an empirical benchmark tier with a held-out dataset, a fixed metric, tolerances and confidence intervals, with a hidden test split). If a formal tier is kept, supply an explicit Lean/Coq theorem statement or a fixed exact target (a specific instance and reference value) and require that submissions prove that statement. The verifier must bind each payload to the problem id and reject statements not matching the pinned target."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20187-vacuous-exact-verifier-editorial/verify_form_20187.py",
+  "references": [
+    "https://doi.org/10.1109/msp.2016.2514718"
+  ]
+}

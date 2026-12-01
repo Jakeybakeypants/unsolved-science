@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "CS-10031",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of CS-10031 ('Is multiplicative-exponential linear logic decidable?'): identifies a tier/adapter mismatch pairing tier1_formal with exact_numeric_verifier (allowing finite exact checks to bypass universal computability proofs), ambiguity over propositional vs. first-order MELL and structural variants (Mix, units, classical vs. intuitionistic), an unformalized binary question without a Lean 4/Coq target, and misclassification under Artificial Intelligence & Machine Learning.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-cs-10031-mell-verifier-fragment-ambiguity/verify_cs_10031.py",
+  "spec_issue": {
+    "loophole": "CS-10031 has four concrete specification defects demonstrated in artifacts/verify_cs_10031.py. First, verification.tier is 'tier1_formal' yet verification.adapter is 'exact_numeric_verifier' (with verifier_repo 'verifiers/pending/cs-10031'), and verification.criteria permits 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. A universal computability question over an infinite set of formulas cannot be verified by finite numeric/algebraic checks; as the repro shows, a bounded-contraction checker (budget=3) achieves 4/4 (100%, 0.0 error) on !p |- p^n for n<=4 while misclassifying n=5,6 (0/2). Second, the statement omits which MELL variant is intended: first-order MLL/MELL is already known to be undecidable, whereas the open problem is propositional MELL, and variants differ on provability (the repro proves |- (p par p^bot) par (q par q^bot) is unprovable without Mix and provable with Mix), units (1, bot), and classical vs. intuitionistic (IMELL) rules. Third, the bare yes/no question lacks a formalized Lean 4/Coq theorem predicate for either decidability or undecidability. Fourth, the problem is misclassified under 'Artificial Intelligence & Machine Learning' rather than Theoretical Computer Science / Mathematical Logic.",
+    "proposed_fix": "Restrict the statement explicitly to propositional classical multiplicative-exponential linear logic (specify whether multiplicative units 1, bot and the Mix rule are included or excluded, or state IMELL separately). Replace verification.adapter 'exact_numeric_verifier' and the 'exact algebraic/numeric verification' criteria clause with a formal proof-checker adapter (Lean 4 / Coq) requiring a verified syntax and sequent-calculus definition plus a machine-checked proof of either a total sound/complete decision procedure or a formal reduction from an undecidable problem. Reclassify subfield from 'Artificial Intelligence & Machine Learning' to 'Theoretical Computer Science' (or 'Logic & Foundations of Computer Science')."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_computer_science#Other_problems",
+    "https://en.wikipedia.org/wiki/Linear_logic"
+  ]
+}

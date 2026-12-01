@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20174",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "An exact one-state inverse reinforcement learning counterexample shows that two rewards can generate identical demonstrations and have zero Bellman residual while predicting opposite choices after the demonstrated action is removed. The catalog does not distinguish exact policy fit from reward identification or intervention prediction.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20174-exact-fit-reward-ambiguity/verify_form_20174.py",
+  "spec_issue": {
+    "loophole": "The review title identifies inverse reinforcement learning and Theory of Mind in Computer Science / Robotics, but neither the catalog statement nor the tier1_formal criterion names an observable or a theorem to verify. The exact_numeric_verifier adapter is listed at a pending path. Consequently, the written criteria do not rule out treating an exact demonstration-fit certificate as evidence of reward recovery or counterfactual prediction. In a known one-state MDP with three self-loop actions and discount 1/2, rewards (3,2,0) and (3,0,2) give the same unique demonstrated action A, exact optimal value 6, and zero Bellman residual. Every length of deterministic optimal demonstration is identical in both worlds. Removing A gives opposite unique optimal actions, so any predictor using only the shared observations has worst-case error at least 1/2, even if randomized. The rewards reverse the ordering of B and C, which cannot be explained by positive affine rescaling or discounted potential-based shaping in this one-state MDP. This is a counterexample to the implied sufficiency of exact fit, not a claim about executable acceptance by a deployed verifier.",
+    "proposed_fix": "Replace the review-level entry with a specific IRL task that fixes the MDP class, demonstrator model, and available observations or interventions. For a tier1_formal task, state the theorem and quantifiers explicitly: require a proof of reward identifiability up to a specified equivalence under a specified coverage condition, or require the exact set of compatible counterfactual choices when identification is impossible. If the task instead measures empirical transfer, use an empirical tier with a separately scored held-out intervention test. Bind the adapter to the chosen objective and include this pair of indistinguishable rewards as a regression case."
+  },
+  "references": [
+    "https://doi.org/10.3390/a16020068"
+  ],
+  "model_provider": "openai"
+}

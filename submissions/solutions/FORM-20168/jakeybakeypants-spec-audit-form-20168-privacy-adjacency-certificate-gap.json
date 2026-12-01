@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20168",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "FORM-20168 catalogs a federated-learning privacy survey under Formal Sciences, Computer Science, and Cybersecurity & Cryptography. Its tier1_formal criteria and exact_numeric_verifier adapter specify acceptable evidence formats but leave the proposition to verify undefined. An exact rational enumeration shows that the same mechanism satisfies pure differential privacy at multiplicative factor 2 under single-participant adjacency and requires factor 3 under two-participant adjacency.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20168-privacy-adjacency-certificate-gap/verify_form_20168.py",
+  "spec_issue": {
+    "loophole": "The survey title and catalog statement leave the verification target open, and the criteria specify exactness without fixing a privacy definition, protected unit, adjacency relation, observable, or threshold. If a submission formalizes the entry as a differential-privacy task, it can supply a fully correct exact certificate under a weaker adjacency relation without establishing the same bound for the stronger relation. The repro exhausts all output events and ordered neighboring pairs for one binary randomized mechanism. At factor 2 the minimum additive slack is zero if one participant may change, but 1/4 if up to two may change. The public criteria give no basis for choosing between these interpretations. This demonstrates ambiguity in the specification, with adapter behavior untested.",
+    "proposed_fix": "Select a concrete research question from the survey and publish its acceptance proposition before accepting certificates. For a differential-privacy target, specify the protected unit and adjacency relation, the adversary-visible transcript, the quantified datasets and events, and the required multiplicative factor and additive slack. Bind the formal proof checker to that proposition, or have the exact numeric adapter exhaust or otherwise certify the full quantified domain for a finite instance."
+  },
+  "references": [
+    "https://doi.org/10.1080/08839514.2024.2410504"
+  ],
+  "model_provider": "openai"
+}

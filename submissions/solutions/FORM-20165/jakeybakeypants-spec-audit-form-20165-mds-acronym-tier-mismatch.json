@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20165",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-20165 ('A Brief Survey of Asymmetric MDS and Some Open Problems', 2012 psychometrics survey): the catalog entry is a generic template with no concrete problem, the tier1_formal/exact_numeric_verifier pairing does not fit a statistical data-analysis survey, the verifier is pending, and the acronym MDS is ambiguous with Maximum Distance Separable codes.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20165-mds-acronym-tier-mismatch/verify_form_20165.py",
+  "spec_issue": {
+    "loophole": "FORM-20165 states no concrete problem; the statement is a citation-count template. The source is a survey of asymmetric multidimensional scaling (psychometrics, Bulletin of the Behaviormetric Society), whose open problems concern model choice and fitting for asymmetric proximity data, which are statistical and empirical. The entry is tagged tier1_formal with exact_numeric_verifier and criteria demanding 'exact algebraic/numeric verification with zero approximation', a tier/verifier mismatch. The verifier repo is only 'pending', and no input format, model, dimension or data set is defined. Two exploits follow. (1) Non-identifiability and saturation: any asymmetric matrix equals its symmetric part plus its skew part exactly, so a residual-zero 'fit' is trivially achievable with as many free parameters as data entries; the repro shows this on a random 6x6 matrix in exact rational arithmetic. (2) Acronym conflation: MDS also means Maximum Distance Separable codes, and an exact Reed-Solomon [6,3,4] code over GF(7) meets the Singleton bound and passes the literal criteria while being unrelated to asymmetric MDS. Nothing in the spec distinguishes either from a genuine contribution.",
+    "proposed_fix": "Replace the template with one concrete, self-contained open problem from the survey (for example a specific asymmetric MDS model with a fixed dimension, a stated data matrix and a fit/lower-bound claim). Spell out 'MDS' as multidimensional scaling. Define the verifier input schema and a parameter budget. If the problem is empirical, move it off tier1_formal to an empirical tier with held-out data; if it is a theorem, require a Lean 4 statement fixed in advance."
+  },
+  "references": [
+    "https://doi.org/10.2333/bhmk.39.127"
+  ]
+}

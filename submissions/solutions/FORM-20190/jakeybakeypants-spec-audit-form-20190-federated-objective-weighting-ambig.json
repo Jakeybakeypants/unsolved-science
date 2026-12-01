@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20190",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "Exact rational counterexample to an unspecified federated-learning objective: the same pooled loss and client sizes admit different equal-client optima. A zero-error pooled certificate can have equal-client excess loss of 9/256.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20190-federated-objective-weighting-ambig/verify_form_20190.py",
+  "spec_issue": {
+    "loophole": "The title covers several federated-learning questions under Formal Sciences / Computer Science / Cybersecurity & Cryptography, but the catalog statement selects no theorem, optimization objective, or security property. The tier1_formal criteria specify exactness and acceptable proof formats, not the proposition to verify; the exact_numeric_verifier is listed at a pending path. In particular, nothing distinguishes weighting each sample equally from weighting each client equally. The artifact constructs two partitions with the same ten labels, client sizes (2, 8), and identical pooled loss x^2 - x + 1/2. Both have exact pooled minimizer 1/2, but their equal-client minimizers are 5/16 and 1/2. On the first partition, the exact pooled answer incurs equal-client excess loss 9/256. An exact pooled-loss check cannot distinguish these partitions, even if it checks the whole loss polynomial. This demonstrates an ambiguity in the written criteria, not an acceptance bypass of a deployed verifier.",
+    "proposed_fix": "Select a specific source question and state the proposition before assigning the verification route. For an optimization task, bind the client partition or its quantified admissible family, local loss, client weights, parameter domain, and optimality or convergence claim. For a security task, define the threat model and security property separately rather than using optimization performance as its proxy. Pin the formal theorem statement for Lean or Coq. If exact numeric verification is retained, define the certificate and what it establishes; a finite instance check must not count as proof of a universal claim without a sound reduction. Add the first partition in the artifact as a regression case that rejects 1/2 when the stated objective weights clients equally."
+  },
+  "references": [
+    "https://doi.org/10.5829/ije.2021.34.07a.11"
+  ],
+  "model_provider": "openai"
+}

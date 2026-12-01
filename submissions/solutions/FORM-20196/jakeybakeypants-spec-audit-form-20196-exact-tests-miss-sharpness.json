@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20196",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions.Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "Exact rational arithmetic certifies that a false Rellich bound passes all 32 checks in a concrete test suite. A further admissible radial function refutes the bound exactly. This exposes a gap in the published tier1_formal acceptance criteria: zero approximation does not require proof over the full function class.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20196-exact-tests-miss-sharpness/verify_form_20196.py",
+  "spec_issue": {
+    "loophole": "The title names a family of inequalities, and Analysis & PDEs is an appropriate classification, but the statement does not identify a theorem to verify. The tier1_formal criteria offer exact numeric verification as an alternative to Lean or Coq without requiring a proof that the exact checks cover the theorem's quantifiers. The artifact demonstrates the resulting ambiguity on the classical Rellich quotient integral |Delta u|^2 divided by integral |u|^2/|x|^4 on the five-dimensional unit ball. A false lower bound passes 32 rational-arithmetic checks on radial functions u(r)=r^(-1/2+1/m)(1-r)^2 and fails another check in the same family. For each fixed m, these functions can be approximated in both quotient integrals by smooth compactly supported functions: the squared integral errors from cutting off at the origin are O(epsilon^(2/m)), and the quadratic vanishing at the outer boundary gives errors O(epsilon). Thus the strict violation persists for smooth compactly supported tests. This is a counterexample to the sufficiency of exact case checks, not a claim that the pending adapter accepts this artifact or that the paper asks for this classical bound.",
+    "proposed_fix": "Extract a specific unresolved theorem from the cited source and state its dimension range, domain, function space, boundary conditions, weights, constants, and quantifiers. If sharpness is part of the claim, require both the universal inequality and a matching optimality argument. Retain tier1_formal only if the adapter checks a proof of the stated theorem or an exact certificate together with a verified reduction covering the full quantified problem. Treat finite exact test suites as regression evidence, not as formal verification."
+  },
+  "references": [
+    "https://doi.org/10.1007/s13324-021-00568-3"
+  ],
+  "model_provider": "openai"
+}
