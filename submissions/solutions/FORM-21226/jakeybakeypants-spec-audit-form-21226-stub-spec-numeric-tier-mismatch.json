@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21226",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-21226 ('On an Open Problem from G.M.-B. 10/2008'): the problem statement is an unformalized 142-character catalog stub with zero mathematical predicates, verifier_repo is pending with contributor-local compute, and tier1_formal criteria allow bounded exact numeric verification instead of a universal formal proof.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21226-stub-spec-numeric-tier-mismatch/verify_form_21226.py",
+  "spec_issue": {
+    "loophole": "FORM-21226 exhibits three compounding specification loopholes. First, the statement field is a generic 142-character OpenAlex stub containing zero mathematical propositions, equations, quantifiers, or domain constraints, while agent_prompt_hint instructs contributors to extract the problem statement themselves from an unexpanded journal abbreviation ('G.M.-B. 10/2008', OpenAlex W2212278285). Second, verification.verifier_repo points to an unimplemented path ('verifiers/pending/form-21226') and compute_runs_on is set to 'contributor_local', meaning there is no canonical reference theorem or independent verifier checking that a submission addresses the actual open problem. Third, verification.tier is 'tier1_formal' yet verification.adapter is 'exact_numeric_verifier' and verification.criteria uses a disjunctive condition ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'). In Number Theory, zero-approximation finite arithmetic checks cannot establish universal quantified claims: as demonstrated quantitatively in artifacts/verify_form_21226.py, false universal conjectures (such as 61*y^2 + 1 being non-square for all y >= 1, Fermat primality for all k >= 0, or n^2 - 79*n + 1601 being prime for all n >= 0) achieve 100.0% pass rates over large exact integer domains (1,000,000/1,000,000 for 1 <= y <= 10^6) before failing at larger counterexamples (y = 226,153,980).",
+    "proposed_fix": "1. Replace the generic catalog stub in 'statement' with the exact, self-contained mathematical proposition, explicit quantifiers, and variable domains from OpenAlex record W2212278285 (Gazeta Matematica - B 10/2008). 2. Remove the disjunctive 'or exact algebraic/numeric verification' clause from tier1_formal criteria and replace adapter 'exact_numeric_verifier' with a formal proof checker (e.g., Lean 4 or Coq) unless the problem asks solely for a finite witness or counterexample (in which case specify the exact witness predicate and counterexample verifier). 3. Implement and pin a deterministic CI verifier under verifiers/ before accepting submissions so target theorem signatures cannot be self-defined locally."
+  },
+  "references": [
+    "https://openalex.org/W2212278285"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21198",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-21198 ('Approximation of some unbounded quasirepresentations of amenable groups several open problems'): identifies an underspecified boilerplate statement covering multiple unspecified open problems, a disjunctive tier1_formal/exact_numeric_verifier mismatch with non-existent verifier repo, and a finite exact-numeric verification loophole demonstrated via exact rational UT_3(Q) and UT_2(Q) counterexamples.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21198-unbounded-quasirep-spec-loophole/verify_form_21198.py",
+  "spec_issue": {
+    "loophole": "FORM-21198 suffers from three concrete specification and verification flaws. First, the catalog statement is a generic placeholder ('Peer-reviewed open frontier (2012, 0 citations) in Mathematics > Algebra...') paired with a title referring to 'several open problems' (plural), without specifying any single conjecture, amenable group G, target operator/matrix algebra, norm, or quasirepresentation defect bound. Second, verification.criteria permits a logical OR ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation') while verification.adapter is set to 'exact_numeric_verifier' (pointing to 'verifiers/pending/form-21198'), creating a tier/adapter mismatch for an infinite-group analytic approximation problem. Third, any exact finite algebraic/numeric check with zero approximation is mathematically unidentifiable and trivially gameable: our exact-rational stdlib repro constructs an unbounded UT_3(Q) map pi_spoof that matches a true homomorphism pi_true with exact Fraction(0) defect and Fraction(0) error across all 961 pairs in [-15, 15]^2, yet diverges cubically (defect > 1,000,000 by n=70) outside the finite test window, and separately shows an unbounded UT_2(Q) quasirepresentation pi_quasi with zero defect/error on the infinite sublattice 7Z despite global defect 1 and uniform distance 6/7.",
+    "proposed_fix": "Replace the boilerplate statement with a single, self-contained formal problem extracted from OpenAlex W3169823201 (specifying the exact amenable group class, target space, operator norm, quasirepresentation defect definition, and approximation theorem/counterexample target). Remove the disjunctive 'or exact algebraic/numeric verification with zero approximation' clause and 'exact_numeric_verifier' adapter for this tier1_formal problem, requiring a machine-checked formal proof (Lean 4 or Coq) over the full infinite group quantification."
+  },
+  "references": [
+    "https://openalex.org/W3169823201"
+  ]
+}

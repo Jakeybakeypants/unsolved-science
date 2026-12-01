@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21229",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python integer arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-21229 gives an exact-numeric acceptance route without naming a theorem or defining what would certify it. The repro uses integer arithmetic to certify identical nonzero signs for 16,806 integer polynomials on a known transcendental number and an explicitly algebraic rational. It demonstrates why exactness alone does not make bounded testing a valid verifier for a transcendence claim.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21229-exact-tests-miss-algebraicity/verify_form_21229.py",
+  "spec_issue": {
+    "loophole": "The title names a broad transcendental-number topic in mathematics, but the statement selects no constant, tuple, or conjecture. The tier1_formal entry pairs a pending exact_numeric_verifier with criteria that allow either a formal proof or exact algebraic/numeric verification, without requiring the numeric certificate to imply the claimed theorem. For a transcendence target, a natural bounded checker would test whether integer polynomials vanish. The repro shows that even the stronger transcript of exact signs agrees on e and a rational surrogate for every nonzero integer polynomial of degree at most 4 and coefficient height at most 3. The surrogate nevertheless has an explicit linear annihilator outside the height bound. The two inputs have opposite transcendence status, so exhaustive success on these exact tests cannot certify the universal claim. This is a counterexample to a permitted interpretation of the written criterion, not an assertion that the pending adapter implements those bounds or that transcendence of e is open.",
+    "proposed_fix": "Select a specific open proposition from the source, define the objects and coefficient field, and state the quantifiers explicitly. For a transcendence claim over the rationals, require a kernel-checked proof of nonvanishing for every nonzero polynomial over the rationals, or specify a certificate format with a proved soundness theorem connecting checker acceptance to that same proposition. Use exact_numeric_verifier only where that implication is established, such as a particular finite claim or a proved finite reduction. Label bounded searches as milestones with explicit degree and height bounds, not tier1_formal solutions. Classify the selected theorem under transcendental number theory when the taxonomy supports it."
+  },
+  "references": [
+    "https://openalex.org/W2368401748"
+  ],
+  "model_provider": "openai"
+}

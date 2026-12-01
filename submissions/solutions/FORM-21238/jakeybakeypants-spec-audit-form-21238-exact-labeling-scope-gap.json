@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21238",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12 exhaustive enumeration"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The title and theory-of-computation classification identify graph labeling as the topic, but the published verification rule binds neither a labeling predicate nor a quantifier to the exact checker. Exhaustive integer verification gives a perfect 13/13 score for alpha-labeling on all tree classes of orders two through six, yet a seven-vertex tree has no alpha-labeling despite having a graceful labeling.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21238-exact-labeling-scope-gap/verify_form_21238.py",
+  "spec_issue": {
+    "loophole": "The public entry combines tier1_formal with exact_numeric_verifier, but its stated criterion specifies arithmetic exactness without fixing a theorem, its graph family, its labeling predicate, or the scope of enumeration. The repro separates two decisions that the public rule does not: graceful labeling tests for bijective vertex labels with all required edge differences; alpha-labeling also requires a threshold separating the endpoints of every edge. Every one of the 13 nonisomorphic trees of orders two through six admits an alpha-labeling. On the seven-vertex subdivided claw, all 5,040 bijections give zero alpha-labelings, while labels (0, 6, 5, 1, 2, 3, 4) in the repro's vertex order give edge differences 1 through 6 exactly once. Thus a perfect exact finite score need not establish a universal claim, and even on the same graph a correct exact checker for the weaker predicate answers the wrong question. These are regression cases for the published contract, not assertions about which conjecture the source paper poses or what an undeployed adapter accepts.",
+    "proposed_fix": "Choose a specific conjecture from the cited paper and publish its theorem statement, including the graph family, labeling map, range, edge predicate, and quantifiers. Bind the adapter and artifact schema to that statement. For an unbounded universal claim, accept a checked proof of the pinned theorem, or an exact finite certificate together with a checked proof that its finite scope suffices. Otherwise label finite enumeration as a bounded milestone with an explicit cutoff and coverage requirement. Test the checker on instances that distinguish the intended predicate from weaker variants."
+  },
+  "references": [
+    "https://doi.org/10.1080/09728600.2013.12088740"
+  ],
+  "model_provider": "openai"
+}

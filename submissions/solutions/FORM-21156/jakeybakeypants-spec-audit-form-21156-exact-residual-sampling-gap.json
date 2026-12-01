@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21156",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The Analysis & PDEs entry does not state a theorem, yet its tier1_formal criterion permits exact numeric verification without specifying what makes it conclusive. A rational-arithmetic witness on an energy-supercritical wave equation matches the initial data and every sampled PDE residual but fails the same equation at an unchecked point.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21156-exact-residual-sampling-gap/verify_form_21156.py",
+  "spec_issue": {
+    "loophole": "The title names a class of equations, and the catalog statement supplies no PDE, sign, dimension, data class, or quantified conclusion. The tier1_formal / exact_numeric_verifier pairing allows zero-approximation computations without requiring a theorem that connects the checked quantities to the intended claim. The repro illustrates the gap on the five-dimensional cubic wave equation u_tt - Laplacian(u) = 2u^3, an energy-supercritical example, not an attribution to the source paper. The spatially constant profile u = 1/(1-t) solves the equation on an interior cone; its initial value and velocity there can be extended to smooth compactly supported data by cutting them off outside the cone's base. Adding a polynomial with a triple root at every sampled time, including zero, preserves the initial data and all four exact residual checks, yet the perturbed profile has a nonzero exact residual at t=1/8. The same construction works for any finite set of sampled times if the candidate class has no degree bound. Flipping the PDE sign also changes the true profile's residual at t=1/8 from zero to 2048/343. This is a specification-level counterexample to exact sampling as proof, not a claim that a deployed verifier accepts the witness; the verifier is listed as pending.",
+    "proposed_fix": "State the source problem as a self-contained theorem: give the PDE and sign, spatial domain and dimension, nonlinearity, initial-data and solution spaces, time interval, and all quantifiers in the conclusion. For tier1_formal, require a kernel-checked proof of that exact theorem, or an exact certificate checked against a proved reduction whose hypotheses the checker verifies. For example, a finite identity test needs a justified degree bound and an unisolvent test set; proving a residual identity alone still does not prove a global existence or regularity claim. Label sampled residuals as computational evidence, not formal verification."
+  },
+  "references": [
+    "https://doi.org/10.11845/sxjz.2015001e"
+  ],
+  "model_provider": "openai"
+}

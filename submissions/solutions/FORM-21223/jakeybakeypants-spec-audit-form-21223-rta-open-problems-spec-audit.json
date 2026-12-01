@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21223",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-21223 ('The RTA List of Open Problems'): identifies an unconstrained multi-problem compendium statement with a pending verifier, a tier/adapter mismatch pairing tier1_formal symbolic term-rewriting problems with exact_numeric_verifier, and misclassification under Software Engineering, backed by an exhaustive Python term-rewriting soundness counterexample.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21223-rta-open-problems-spec-audit/verify_form_21223.py",
+  "spec_issue": {
+    "loophole": "FORM-21223 has four concrete specification loopholes. First, the title ('The RTA List of Open Problems') refers to an entire compendium of dozens of distinct open problems in term rewriting, yet the catalog statement uses a generic 20-word placeholder naming zero concrete theorems, zero RTA problem numbers, and zero formal signatures, while verifier_repo is unimplemented ('verifiers/pending/form-21223'). Paired with agent_prompt_hint instructing solvers to 'extract a loophole-free verifiable problem statement', a contributor can cherry-pick a trivial or already-resolved sub-problem and claim completion. Second, verification.tier is 'tier1_formal' while verification.adapter is 'exact_numeric_verifier' and criteria uses an unconstrained disjunction ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'). Term-rewriting properties from the RTA list (such as termination of TRS unions, confluence, or word problems) are universally quantified over infinite term algebras and cannot be soundly verified by finite exact numeric evaluations. As verified quantitatively in artifacts/verify_form_21223.py on the parametric Toyama TRS family R_k = {f(s^k(0), s^k(1), x) -> f(x, x, x), g(x, y) -> x, g(x, y) -> y}, 100.00% of all 6,016 ground terms up to size 8 terminate cleanly for k=1 and k=2, yet each R_k diverges into a 3-step infinite cycle at term size 3k+6 (e.g., f(s(0), s(1), s(g(0, 1))) at size 9). Third, the entry misclassifies Rewriting Techniques and Applications (RTA) under 'Software Engineering' (OpenAlex T10126) instead of Theoretical Computer Science / Formal Methods.",
+    "proposed_fix": "Split FORM-21223 into individual, self-contained entries corresponding to specific numbered open problems from the RTA List of Open Problems, each with an explicit formal theorem statement over a specified signature and rewrite system. Replace the pending verifier and 'exact_numeric_verifier' adapter with a genuine formal proof-checker adapter (Lean 4 / Coq / certified termination or confluence proof checker) and remove the disjunctive 'or exact algebraic/numeric verification' clause from tier1_formal criteria. Reclassify the subfield from 'Software Engineering' to 'Theoretical Computer Science' or 'Formal Methods / Logic in Computer Science'."
+  },
+  "references": [
+    "https://openalex.org/W2130789212"
+  ]
+}

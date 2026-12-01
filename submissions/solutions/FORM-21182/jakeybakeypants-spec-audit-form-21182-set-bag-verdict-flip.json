@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21182",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The published FORM-21182 spec leaves the acceptance claim and output semantics unbound. A database query-equivalence example has a universal exact proof under set semantics and a two-row exact refutation under bag semantics. Zero approximation does not resolve the opposite verdicts.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21182-set-bag-verdict-flip/verify_form_21182.py",
+  "spec_issue": {
+    "loophole": "The broad title and Formal Sciences / Databases & Information Retrieval classification do not identify a particular theorem or fix the meaning of a query result. The tier1_formal criteria accept a formal proof or zero-approximation verification, but neither the criteria nor the pending exact_numeric_verifier entry states what claim those methods must establish. For a concrete example in the listed subfield, compare the unary queries Q1(x) = exists y R(x,y) and Q2(x) = exists y,z [R(x,y) and R(x,z)]. Head-preserving homomorphisms in both directions certify equality for every database under set semantics. Under bag semantics, counting projected witnesses, the two distinct input rows (0,0) and (0,1) yield multiplicities 2 and 4 for the same output tuple. With 64 distinct witnesses those multiplicities become 64 and 4096. Thus a contributor could supply a mathematically valid universal certificate for set equality while leaving bag equality not merely unverified but false. This demonstrates ambiguity in the published acceptance contract; it does not claim these queries are the cited paper's open problem or that a deployed verifier accepts them.",
+    "proposed_fix": "Pin the specific source problem and publish a self-contained target claim with its quantifiers, admissible structures, and definition of result equality. For a relational query task, specify both input multiplicities and whether output equality compares tuple membership or tuple counts. Bind Lean or Coq submissions to the published theorem statement. If retaining exact_numeric_verifier at tier1_formal, document and implement the certificate format and a sound connection from each accepted certificate to that theorem. If the adapter only compares outputs on a finite suite, scope its verdict to that suite unless a proved completeness bound covers the entire admissible domain."
+  },
+  "references": [
+    "https://openalex.org/W2805009870"
+  ],
+  "model_provider": "openai"
+}

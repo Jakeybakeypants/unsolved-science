@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21174",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-21174 ('Notes About Open Problems in Number Theory'): the specification pairs a generic, predicate-free catalog statement and an unimplemented verifier ('verifiers/pending/form-21174') with a tier1_formal / exact_numeric_verifier mismatch whose disjunctive criteria ('Formal proof ... or exact algebraic/numeric verification with zero approximation') allows bounded exact integer checks to pass 100% on false universal number-theory statements.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21174-formal-vs-numeric-bypass/verify_form_21174.py",
+  "spec_issue": {
+    "loophole": "FORM-21174 has two compounding specification loopholes. First, the problem target is completely unpinned: the title ('Notes About Open Problems in Number Theory') refers to plural notes/open problems, the statement is a 160-character generic boilerplate with zero mathematical predicates, quantifiers, or equations, and verification.verifier_repo points to an unimplemented 'verifiers/pending/form-21174'. Second, there is a tier/adapter/criteria mismatch: verification.tier is 'tier1_formal', yet verification.adapter is 'exact_numeric_verifier' and verification.criteria contains an explicit disjunctive bypass ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'). Because exact numeric verification with zero approximation can only evaluate finitely many cases, it cannot verify universally quantified number-theory claims. As demonstrated quantitatively in artifacts/verify_form_21174.py, exact integer verification passes 100.0% on finite prefixes of false universal claims—including 40/40 for n^2 + n + 41 (counterexample n=40), 5/5 for Fermat primes 2^(2^n)+1 (counterexample n=5, divisible by 641), and 100,000/100,000 for 991*n^2 + 1 being non-square (minimal counterexample has 29 digits).",
+    "proposed_fix": "1) Replace the generic catalog boilerplate with a single, self-contained open conjecture extracted from OpenAlex W968141979, specifying exact domain, quantifiers, and target formal proposition. 2) Eliminate the disjunctive bypass in verification.criteria: for tier1_formal, require a machine-checked Lean 4 or Coq proof object proving the universal proposition, and change verification.adapter to a formal proof verifier (e.g., lean4_verifier) while restricting exact_numeric_verifier strictly to explicit counterexample witnesses or fixed finite sub-tasks. 3) Implement and pin the concrete verifier repository before opening the problem for solution credit."
+  },
+  "references": [
+    "https://openalex.org/W968141979"
+  ]
+}

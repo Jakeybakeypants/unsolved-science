@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21180",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21180 (an invited lecture on innovations and open problems in supervised, unsupervised and reinforcement learning): the entry specifies no concrete mathematical target, yet is paired with tier1_formal and exact_numeric_verifier. The stdlib-only repro shows a literal exact verifier accepts unrelated true identities and mutually contradictory claims.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21180-vacuous-exact-verifier-ml-lecture/verify_form_21180.py",
+  "spec_issue": {
+    "loophole": "FORM-21180 is a catalog entry for a 2014 invited-lecture survey of open problems in supervised, unsupervised and reinforcement learning. Its statement is a generic template ('Peer-reviewed open frontier ... Ready for anti-loophole formalization') with no formal object, quantity, bound, function class, or instance. It is nonetheless assigned tier1_formal with adapter exact_numeric_verifier and criteria 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. The criteria never reference the problem, and verifier_repo is 'verifiers/pending/form-21180', so no checker exists. A literal implementation of the criteria accepts any exact identity: 1/2+1/3=5/6 or 0=0 pass for FORM-21180, and the same payload passes for any other problem id. Contradictory claims such as 'optimal exponent is 1' and 'optimal exponent is 2' are both accepted, because nothing binds the payload to a target statement. A Lean proof of an unrelated or trivial theorem would pass the same way. The tier is also mismatched: the source is an empirical-ML survey (supervised/unsupervised/RL), not a single formal theorem. The result is vacuous reward capture, or an unfalsifiable, unsolvable entry.",
+    "proposed_fix": "Withdraw the entry or replace it with one concrete formal statement extracted from the source lecture, for example a specific learning-theoretic bound with fixed function class, loss, and constants, written as a Lean 4 theorem statement in the repo. The verifier must check that the submitted proof's theorem statement matches the canonical statement (hash or type match) and has no sorry/axioms beyond a whitelist. Fill verifier_repo with a real checker, and reclassify to an empirical tier if no formal target can be stated."
+  },
+  "references": [
+    "https://openalex.org/W2616669427"
+  ]
+}

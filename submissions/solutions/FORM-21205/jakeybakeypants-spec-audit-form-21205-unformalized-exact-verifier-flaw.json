@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21205",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-21205 ('On some open problems involving range of vector measures'): the catalog entry provides only a generic placeholder statement without specifying a concrete problem from doi:10.2298/fil1205037s, links a pending verifier, and mismatches tier1_formal with exact_numeric_verifier, which is quantitatively blind to infinite-dimensional range pathologies and atomless-measure limits.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21205-unformalized-exact-verifier-flaw/verify_form_21205.py",
+  "spec_issue": {
+    "loophole": "FORM-21205 suffers from three concrete specification flaws. First, the statement is an unformalized boilerplate stub ('Peer-reviewed open frontier (2012, 0 citations) in Mathematics > Analysis & PDEs...') that extracts none of the mathematical conjectures, vector spaces, or sigma-algebra hypotheses from the source paper (doi:10.2298/fil1205037s, which covers multiple open problems), and verifier_repo points to a non-implemented 'verifiers/pending/form-21205'. Second, verification.tier is 'tier1_formal', yet verification.adapter is 'exact_numeric_verifier' and verification.criteria permits 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. Third, as proved quantitatively in artifacts/verify_form_21205.py using exact rational arithmetic, finite exact numeric verification cannot adjudicate theorems on vector-measure ranges: (a) for the atomless countably additive Walsh vector measure nu: B([0,1]) -> l^2 (isometric to 1_E in L^2), every d-dimensional projection P_d(nu(E_n)) on Rademacher sets E_n (2^n >= d) hits the midpoint 0.5 * P_d(nu([0,1])) with exact squared residual 0 and collapses distinct sets E_3, E_4, E_5 to the same vector at d=8, completely masking that the true l^2 distance from 0.5*nu([0,1]) to nu(E) is identically 1/2 (squared distance 1/4, non-convex) and pairwise distances ||nu(E_a) - nu(E_b)||^2 equal 1/2 (non-compact); (b) conversely, finite-atom discretizations of a valid 1D atomless Lyapunov measure exhibit exact convexity gaps of 1/(2N) > 0 for odd N.",
+    "proposed_fix": "Replace the boilerplate statement with a single self-contained, formally stated conjecture extracted from doi:10.2298/fil1205037s specifying the exact topological vector space, measure-space axioms, and range property (e.g., norm/weak compactness or convexity). Align verification.tier ('tier1_formal') with a formal proof adapter (e.g., lean4 or coq), remove the 'or exact algebraic/numeric verification with zero approximation' disjunction from verification.criteria so finite numeric witnesses cannot bypass formal proof, and implement the corresponding formal verifier repository."
+  },
+  "references": [
+    "https://doi.org/10.2298/fil1205037s"
+  ]
+}

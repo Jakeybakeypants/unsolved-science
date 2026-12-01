@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21146",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions.Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "Exact rational counterexample: for three storage replicas, identical per-replica and pairwise outage statistics admit a 100-fold gap between the independence estimate and the worst compatible all-replica outage probability. That gap reverses a threshold decision despite zero numerical approximation.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21146-replica-outage-not-identified/verify_form_21146.py",
+  "spec_issue": {
+    "loophole": "The title spans distributed storage and resource management, and Formal Sciences / Computer Science / Distributed & Parallel Computing is an appropriate classification. But the statement does not select a claim from either topic. The tier1_formal criteria allow an exact numeric route via exact_numeric_verifier without specifying what quantity, system model, or assumptions that route must verify. For a concrete storage-availability claim, consider three replicas at one observation instant. The repro enumerates exact joint laws with per-replica outage 1/100 and every pair's joint outage 1/10000. Under mutual independence the all-down probability is 1/1000000, but another law with the same reported statistics gives 1/10000. An illustrative upper limit of 1/100000 therefore passes under the first law and fails under the second. A contributor can choose the favorable dependence assumption and report an exact result; even checking every pair would not establish that assumption. This is a specification ambiguity, not a demonstrated bypass of the pending adapter.",
+    "proposed_fix": "Split the broad entry into explicitly scoped claims. For a storage-availability claim, define the observation window, when data count as unavailable, the allowed replica placements and failure domains, and the admissible joint failure laws. If only marginal and pairwise statistics are fixed, require a bound that holds for every compatible joint law rather than an estimate that assumes independence. Bind the tier1_formal proof or exact_numeric_verifier certificate to that same published claim. If acceptance instead depends on empirical workload or failure measurements, publish a separate empirical protocol with uncertainty and acceptance rules."
+  },
+  "references": [
+    "https://openalex.org/W2903310928"
+  ],
+  "model_provider": "openai"
+}

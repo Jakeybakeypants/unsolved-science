@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21228",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-21228 ('Some open problems in chaos theory and dynamics 10000 open problems'): the catalog entry lacks any concrete mathematical problem statement, pairs a tier1_formal requirement with an exact_numeric_verifier adapter and missing pending verifier, and permits exact numeric verification of chaotic systems that is both computationally intractable and trivially gameable.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21228-unformulated-chaos-spec-mismatch/verify_form_21228.py",
+  "spec_issue": {
+    "loophole": "FORM-21228 has three compounded specification defects. First, the catalog entry wraps an entire multi-problem survey ('Some open problems in chaos theory and dynamics 10000 open problems', OpenAlex W2341879320) with a generic 152-character placeholder statement containing zero equations, parameters, or falsifiable claims, allowing a contributor to cherry-pick any trivial claim. Second, verification.tier is 'tier1_formal', yet verification.adapter is 'exact_numeric_verifier', verifier_repo is an unimplemented placeholder ('verifiers/pending/form-21228'), compute_runs_on is 'contributor_local', and verification.criteria uses an 'or' disjunction ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation') that lets contributors bypass formal proof entirely. Third, as demonstrated quantitatively in artifacts/verify_form_21228.py, 'exact numeric verification with zero approximation' is mathematically broken for chaotic dynamical systems: IEEE-754 float64 arithmetic executes the chaotic doubling map T(x) = 2x mod 1 with zero rounding error yet collapses 1000/1000 sampled orbits identically to the fixed point 0.0 within <= 53 steps; exact rational Fraction arithmetic on the logistic map f_4(x) = 4x(1 - x) from x_0 = 1/5 suffers O(2^n) bit-length blowup (38,043 bits / ~11,452 digits by step 14); and exact evaluation from x_0 = 1/4 lands on the unstable fixed point 3/4 with zero error over 1,000 steps despite global chaos.",
+    "proposed_fix": "Extract a single concrete, self-contained conjecture from OpenAlex W2341879320 (specifying the exact dynamical system, phase space, parameter domain, and quantifiers) into the statement field. Remove the 'or exact algebraic/numeric verification' bypass from verification.criteria so tier1_formal requires a machine-checked Lean 4 or Coq proof kernel (replacing exact_numeric_verifier with a formal proof adapter), or split any computational sub-bounds into an explicit interval-arithmetic / rigorous-numerics verifier repo before removing the 'pending' status."
+  },
+  "references": [
+    "https://openalex.org/W2341879320"
+  ]
+}

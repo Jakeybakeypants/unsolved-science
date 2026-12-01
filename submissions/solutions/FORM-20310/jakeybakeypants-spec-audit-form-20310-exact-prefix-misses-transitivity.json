@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20310",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "FORM-20310 permits exact numerical verification without specifying how it establishes the infinite-time dynamical claims. For every finite horizon H, two sequences of continuous circle maps can have identical compositions through H while disagreeing on topological transitivity. The repro computes an exact open-set hitting witness at H+2 for one sequence and shows that the other misses the target forever.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20310-exact-prefix-misses-transitivity/verify_form_20310.py",
+  "spec_issue": {
+    "loophole": "The title identifies two problems in non-autonomous dynamics, but the Formal Sciences catalog entry states neither proposition. The tier1_formal criterion permits an exact_numeric_verifier and requires zero approximation without requiring a completeness argument for finite checks. For any positive integer horizon H, take continuous circle maps given by doubling modulo one for the first H steps in both systems. Continue doubling in one system and use the identity forever in the other. Every observation of the compositions through H agrees, even if checked exactly at every point. Continued doubling is topologically transitive because any nonempty open arc contains an interval whose lift eventually expands to length greater than one and hence projects onto the entire circle. In the identity-tail system the images of U=(0,1/(4*2^H)) stay within (0,1/4) and freeze there from time H, so they never meet V=(1/2,3/4). Continued doubling first hits V from U at H+2. Thus a fixed-horizon composition check cannot certify the unbounded open-set hitting property even with exact arithmetic. This demonstrates a gap in the published acceptance criterion. The listed verifier is pending, so the repro does not claim acceptance by an implemented checker.",
+    "proposed_fix": "State both source questions separately with their phase-space and map hypotheses, time-index and composition conventions, dynamical definitions, quantifier order, and requested proof or counterexample. For tier1_formal, require a checked proof of each pinned statement or an exact certificate checked under a proved soundness theorem that connects certificate acceptance to the full statement. For any finite time bound or finite representation, require a proof that the reduction covers the relevant infinite-time quantifiers under the stated hypotheses."
+  },
+  "references": [
+    "https://doi.org/10.1080/10236198.2019.1696324"
+  ],
+  "model_provider": "openai"
+}

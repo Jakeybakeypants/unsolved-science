@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21236",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21236 (monotonic and conservative learning open problems, IPL 2009). The entry has no concrete problem, its tier1_formal criteria offer proofs or exact numeric checks while the adapter is exact_numeric_verifier with a pending verifier_repo, and a finite exact check can be passed by a hard-coded learner. The attached script demonstrates this.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21236-exact-numeric-adapter-finite-overfi/verify_form_21236.py",
+  "spec_issue": {
+    "loophole": "FORM-21236 is a catalog template with no formal statement. It names no concrete open question from the source paper (inductive inference: monotonic versus conservative learners on classes of recursive languages), and it gives no class, learner model, text type or success predicate. The verification block is also inconsistent. Tier is tier1_formal and the criteria allow a Lean/Coq proof or an exact numeric check, but the only adapter is exact_numeric_verifier, and verifier_repo is 'verifiers/pending/form-21236', so no checker exists. The open problems in this area are statements universally quantified over infinite language classes (for example whether one learnability class strictly contains another). Any numeric adapter can only test a finite enumerated instance. The repro script shows this. A hard-coded learner that caps its hypothesis at index N=60 gets an exact score of 1 (Fraction arithmetic, zero approximation) on conservativeness, monotonicity and identification for all L_k with k<=60, the same as the correct learner. It fails on every L_k with k>60. The numeric route therefore accepts finite-range overfitting as 'exact verification', and without a fixed instance or a bound a trivial payload can be argued to satisfy the criteria.",
+    "proposed_fix": "Replace the template statement with one precisely stated theorem from the source paper, including the language-class definitions, the learning criteria (conservative, strong-monotonic, weak-monotonic, text vs informant) and the required separation or inclusion claim. Set the adapter to a Lean 4/Coq proof checker, since the claims are universally quantified, and give the pending verifier_repo a concrete spec. If a numeric adapter is kept, restrict it to certifying finite witnesses, such as an explicit class, a learner given as a finite program, and a proof of identification or non-identification for all texts, and not to bounded enumeration."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.ipl.2009.04.020"
+  ]
+}

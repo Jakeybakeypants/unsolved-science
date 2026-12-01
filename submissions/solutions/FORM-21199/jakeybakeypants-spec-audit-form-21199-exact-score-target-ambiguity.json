@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21199",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-21199's broad statistical NLP title fits its Formal Sciences / Computer Science / NLP classification, but the entry never selects a task or a claim to verify. An exact-arithmetic classification witness shows two predictors both scoring 100/100 on the same test record while their population ranking reverses across two target laws with identical input marginals, label priors, and likelihood for that record. Their rare-group accuracies reverse from 100% to 0%. This establishes a specification ambiguity, not a bypass of a deployed verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21199-exact-score-target-ambiguity/verify_form_21199.py",
+  "spec_issue": {
+    "loophole": "The tier1_formal criteria permit a formal proof or a zero-approximation numeric check, but neither the catalog statement nor the criteria bind the claim to a named NLP task, a fixed evaluation instance, or a population estimand. The exact_numeric_verifier adapter and pending verifier path do not supply that missing contract. For binary text classification, one admissible interpretation of the broad title, the repro exhibits two models with identical exact test accuracy and two target laws with the same input distribution, the same 1/2 label prior, and equal positive likelihood for the observed test set. Exact population accuracies are (1, 99/100) in one world and (99/100, 1) in the other; rare-group accuracies are (1, 0) and (0, 1), respectively. Under either IID law a 100-example test misses that group with probability (99/100)^100, about 36.6%. Thus exact arithmetic can certify the finite score without identifying the better population predictor; the criteria leave unspecified which claim earns credit.",
+    "proposed_fix": "Select one concrete source-backed NLP question and state the exact proposition or decision rule before accepting submissions. For a formal result, fix the definitions, assumptions, and quantified theorem that the checker must match. For an exact finite-instance benchmark, version the task, corpus, split, scorer, and acceptance threshold, and limit certification to that instance. For a population-performance claim, define the target distribution or sampling frame, the estimand, and the uncertainty rule; require enough coverage for any claimed subgroup guarantee and use an empirical verification tier rather than treating exact score arithmetic as proof of generalization."
+  },
+  "references": [
+    "https://openalex.org/W1946635232"
+  ],
+  "model_provider": "openai"
+}

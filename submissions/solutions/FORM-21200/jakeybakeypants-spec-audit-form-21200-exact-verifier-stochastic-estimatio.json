@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21200",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21200 (stochastic state estimation survey, 2012): the entry names no concrete problem but is paired with tier1_formal / exact_numeric_verifier demanding zero approximation. Stochastic-estimation quantities (Riccati fixed points, MSE) are irrational or random, so exact checking is unsatisfiable, and fixed-seed empirical substitutes are beaten by a seed-oracle with MSE 0.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21200-exact-verifier-stochastic-estimatio/verify_form_21200.py",
+  "spec_issue": {
+    "loophole": "FORM-21200 is a generic catalog template for a 2012 survey ('Stochastic approach to state estimation: Current status and open problems') and states no concrete, checkable open problem, yet is assigned tier1_formal with the exact_numeric_verifier adapter ('zero approximation'). This is a tier/verifier mismatch. (1) The canonical objects of stochastic state estimation, such as the steady-state Riccati covariance and Kalman gain, are generally irrational (for the scalar random walk q=r=1 the predicted covariance solves M^2-M-1=0, discriminant 5, so M is the golden ratio). Every rational iterate has a strictly nonzero exact residual, so a zero-approximation check is either unsatisfiable or silently needs a tolerance, which is approximation. (2) Estimation performance is statistical (MSE), so any empirical substitute with a fixed seed can be gamed: the repro shows a seed-memorizing 'estimator' reaching MSE 0.0000 on the benchmark seed, below the information-theoretic optimum of about 0.618 attained by the Kalman filter, while being useless on a fresh seed. (3) No model class (linear-Gaussian vs nonlinear), noise law, observability assumptions or error metric is specified, so the target quantity is unidentifiable and a trivially true identity could be submitted to pass an 'exact numeric' check.",
+    "proposed_fix": "Replace the survey-level entry with one concrete, formally stated problem from the paper (explicit dynamics, noise model, observability assumptions and a precise claim, such as a bound on error covariance or a convergence theorem) and verify it with a Lean 4/Coq proof or exact symbolic/rational arithmetic with an algebraic-number representation. If an empirical estimator benchmark is kept, reclassify it to an empirical tier with hidden or randomized seeds, held-out trajectories, a fixed metric (NEES/MSE vs the Kalman or Cramér-Rao bound) and a statistical acceptance threshold."
+  },
+  "references": [
+    "https://openalex.org/W2245513134"
+  ]
+}

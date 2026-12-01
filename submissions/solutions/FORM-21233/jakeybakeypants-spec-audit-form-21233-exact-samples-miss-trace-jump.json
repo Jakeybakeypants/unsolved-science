@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21233",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-21233's Analysis & PDEs classification fits the title, but the entry names no particular Cauchy-data continuity theorem. An exact rational reproduction gives two smooth first-order elliptic families with identical operators and trace projections at every sampled parameter. Both trace spaces have rank two throughout, yet one family has an unsampled orthogonal-projector jump of norm one. Exact samples and exact rank checks therefore cannot certify the advertised continuity.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21233-exact-samples-miss-trace-jump/verify_form_21233.py",
+  "spec_issue": {
+    "loophole": "The tier1_formal criterion accepts exact algebraic or numeric verification as an alternative to a formal proof, but the pending exact_numeric_verifier has no specified theorem, operator class, topology, or universal certificate to check. The reproduction uses the formally self-adjoint block operator with off-diagonal entries D_a and its formal adjoint, where D_a is the interval derivative plus a rank-one smoothing term. The two smooth families agree as operators at all 17 checked parameters and have the same trace rank everywhere. One trace projection is constant; the other has gap one at t=1/3 from its value at every neighboring parameter. The construction adapts to any prescribed finite parameter grid. This is a counterexample to interpreting exact finite checks as a continuity certificate, not a claim about acceptance by the pending adapter or a counterexample to a theorem in the source paper. In particular, the example uses a nonlocal smoothing term and loses injectivity of the solution trace map at the jump; the catalog does not specify whether either feature is excluded.",
+    "proposed_fix": "Select a specific open question from the source and state its quantifiers, admissible operator class (including whether smoothing perturbations are allowed), hypotheses on interior zero-trace solutions, topology on the operator family, and boundary trace topology. For tier1_formal, require a proof of that statement or define an exact certificate whose checked conditions imply the universal claim. If the adapter only checks a finite grid, describe its result as a finite benchmark rather than formal verification of continuity."
+  },
+  "references": [
+    "https://doi.org/10.48550/arxiv.0911.4460"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21240",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The Tier 1 criteria permit exact numerical verification without specifying what makes a numerical certificate prove the Banach-space claim. The repro shows that two norms can agree on an entire tested subspace while only one satisfies the power-type smoothness named in the title. The title also places the problem in functional analysis and fixed-point theory, not Algorithms & Theory of Computation.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21240-exact-probes-miss-smoothness/verify_form_21240.py",
+  "spec_issue": {
+    "loophole": "The title names a global hypothesis, p-uniform smoothness, but the generic statement and tier1_formal criteria do not state the quantified Reich claim or require the exact_numeric_verifier route to certify that hypothesis globally. A contributor could present exact results on a finite coordinate restriction as evidence of global smoothness without a stated rule rejecting that inference. On the same underlying l2 space, compare the Hilbert norm with the equivalent Banach norm N(x) = ||x off axis j||_2 + |x_j|. The norms agree on the entire hyperplane x_j = 0, so any finite set of finitely supported probes can miss the discrepancy. The repro reports 0 disagreements across 512 exact probes, but the unit vectors on a visible axis and axis j give rho_N(t) = t by the triangle inequality, whereas the Hilbert modulus is at most t^2/2. Thus the alternative norm satisfies no bound rho_N(t) <= C t^p for any p > 1. At t = 2^-24 its ratio rho_N(t)/t^2 is 16777216. Zero numerical approximation does not resolve this ambiguity. This is a counterexample to the sufficiency of exact probe evidence, not a claimed bypass of the pending adapter or a counterexample to Reich's conjecture.",
+    "proposed_fix": "Extract the precise Reich statement from the cited source and publish its quantified hypotheses and conclusion, including the exponent range, the modulus inequality and its quantifiers, and the relevant mapping, iteration, and convergence conditions. Keep Formal Sciences as the broad domain but classify the problem under Mathematics / Functional Analysis and Fixed-Point Theory. For Tier 1, require a kernel-checked proof of the stated claim or an exact certificate checked by a verifier with a soundness theorem linking certificate acceptance to that claim. Reject finite norm probes or finite-dimensional restrictions as standalone evidence of a global hypothesis unless a proved reduction makes them sufficient."
+  },
+  "references": [
+    "https://openalex.org/W2349056504"
+  ],
+  "model_provider": "openai"
+}

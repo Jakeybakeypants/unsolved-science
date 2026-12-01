@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21227",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The tier1_formal criteria do not distinguish exhaustive exact checks on a finite test domain from proof of a function-field identity. The artifact constructs distinct polynomials that agree at all 510 field-element evaluations across extension degrees 1 through 8 but disagree in degree 9. Their difference has the smallest possible degree for this test suite: 472.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21227-finite-specializations-mask-false-i/verify_form_21227.py",
+  "spec_issue": {
+    "loophole": "The survey title fits Formal Sciences / Mathematics / Number Theory, but the title and catalog statement select no conjecture, quantifier domain, or acceptance predicate. Despite the tier1_formal label, the criteria allow zero-approximation algebraic or numeric verification without specifying what makes a finite exact check conclusive, and the exact_numeric_verifier path is listed as pending. The artifact demonstrates the gap for a function-field identity: over F_2(T), let P be the monic LCM of T^(2^d) - T for d = 1 through 8. The false identity 1 + P = 1 passes every exact evaluation over those eight extensions, including exhaustive testing. It fails over F_(2^9) at the residue class of T modulo a verified irreducible polynomial. Every polynomial vanishing on the tested fields is divisible by P, so degree 472 is the sharp failure threshold for a nonzero polynomial difference. This is a counterexample to the sufficiency of the published evidence rule, not a claim that a deployed verifier accepts the artifact or that the survey poses this identity.",
+    "proposed_fix": "Select and cite a specific conjecture from the survey. State its base fields, objects, quantifiers, exceptional cases, and exact acceptance predicate. For tier1_formal, require a kernel-checked proof of that statement or an exact certificate with a soundness argument connecting it to the full quantified claim. For polynomial identities, compare coefficients directly or prove that the degree of the difference is strictly below the degree of the LCM of the test-field vanishing polynomials. For rational identities, check admissible specializations and apply a justified bound to the cross-multiplied difference. Treat finite checks without such a guarantee as bounded verification, not a formal solution."
+  },
+  "references": [
+    "https://doi.org/10.4310/pamq.2010.v6.n1.a1"
+  ],
+  "model_provider": "openai"
+}
