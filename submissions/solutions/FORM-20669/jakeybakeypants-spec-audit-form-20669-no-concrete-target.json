@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20669",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-20669 (OpenAlex W956057177, 'The quantization of probability distributions: Some results and open problems'): the statement is a generic catalog template with no concrete open problem, and the tier1_formal / exact_numeric_verifier criteria cannot be matched to any target. Repro shows trivial exact identities satisfy the criteria while real quantization values are irrational.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "FORM-20669 states no concrete problem: no distribution, dimension, norm order r, codebook size n, or conjecture is given, only a generic template ('Ready for anti-loophole formalization'). The criteria ask for a Lean/Coq proof or 'exact algebraic/numeric verification with zero approximation' with no target to check, so any unrelated true exact identity (e.g. uniform [0,1] n=1 distortion 1/12, n=2 distortion 1/48) satisfies it vacuously. Conversely, for generic laws such as the Gaussian the optimal n=2 codebook is +-sqrt(2/pi) with distortion 1-2/pi, which cannot be verified with zero approximation by a numeric verifier; this makes the exact_numeric_verifier adapter mismatched with tier1_formal for the source's real (asymptotic, high-resolution quantization) open problems.",
+    "proposed_fix": "Replace the template with one concrete open problem from the source paper (specified distribution family, norm order r, dimension d, and the exact claim, e.g. a stated constant or asymptotic rate of the quantization coefficient), require a Lean 4 statement with a fixed theorem signature, and drop exact_numeric_verifier unless the target is a rational or algebraic value checkable in exact arithmetic."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20669-no-concrete-target/verify_form_20669.py",
+  "references": [
+    "https://openalex.org/W956057177"
+  ]
+}

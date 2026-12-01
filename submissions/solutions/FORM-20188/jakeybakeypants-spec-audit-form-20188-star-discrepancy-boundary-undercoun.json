@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20188",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "FORM-20188 leaves the star-discrepancy objective and acceptance predicate unspecified. An exact integer scan using only closed boxes at coordinate-grid vertices reports 19/100 for a singleton whose star discrepancy is 90/100. The error produces a false pass at 20/100 and reverses the ranking of two point sets.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20188-star-discrepancy-boundary-undercoun/verify_form_20188.py",
+  "spec_issue": {
+    "loophole": "The Numerical Analysis & Scientific Computing classification fits star discrepancy, but the plural title and catalog statement select no theorem, benchmark instance, or bound. The tier1_formal criteria and exact_numeric_verifier adapter specify exact arithmetic without defining which observable or quantified claim must be checked. For a finite point set, a plausible coordinate-grid implementation takes the absolute deviation using only inclusive counts at grid vertices. For {(9/10,9/10)} this yields 19/100 exactly, while the standard half-open star discrepancy is 90/100. The half-open box [0,9/10) x [0,1) already witnesses the latter value. At the illustrative upper-bound threshold 20/100 the closed-grid score passes a false claim. The center singleton scores 75/100 by both methods, so the error also reverses their ranking. This is a counterexample to the sufficiency of the published criteria. The reproduction demonstrates a possible verifier interpretation, and the supplied record identifies the adapter implementation as pending.",
+    "proposed_fix": "Select one explicit source problem and state its dimension, input class, quantifiers, target inequality, and acceptance predicate. Define star discrepancy as the supremum of the absolute deviation of the normalized count in anchored half-open boxes from their volume. For finite rational instances, include 1 in each coordinate grid and check both signed deviations at each vertex using exact arithmetic. Check volume minus normalized strict count, and normalized inclusive count minus volume, with the latter representing the one-sided limit for point coordinates in [0,1). Add both singleton cases as regression fixtures. For a universal theorem at tier1_formal, require a proof or a checkable certificate with a proved reduction covering the quantified domain. Treat exact checks on individual instances as evidence for those instances."
+  },
+  "model_provider": "openai"
+}

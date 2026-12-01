@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20640",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The tier1_formal specification names an exact_numeric_verifier but does not say what makes its checks sufficient to prove the unit-ball theorem. An exact-arithmetic PDE test fixture demonstrates the consequence: two positive Dirichlet polynomials agree through second order at all 29 checked interior points, yet one has an exact off-grid PDE residual error of 1.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20640-exact-collocation-blind-spot/verify_form_20640.py",
+  "spec_issue": {
+    "loophole": "The title names Berestycki's problem on the unit ball, and the Analysis & PDEs classification is consistent with it, but the entry states no PDE, admissible solution class, or quantified conclusion. The tier1_formal criteria allow exact algebraic or numeric verification with zero approximation without specifying how the exact_numeric_verifier must justify that its checks imply the theorem. This leaves no stated rule separating exact collocation from a proof. In a unit-disk Poisson test fixture, the reproduction adds a nonnegative polynomial perturbation to the exact solution. The perturbation vanishes on the full boundary and has a zero second-order jet on every sampled radius. Both candidates therefore pass 29 of 29 exact residual checks and satisfy strict interior positivity and the full Dirichlet condition, but the perturbed candidate has residual error exactly 1 at a rational interior point. Adding more finitely many sample radii does not remove this construction absent a restriction such as a certified degree bound. The fixture demonstrates a gap in the published acceptance criteria; it is not the source paper's PDE or a claimed bypass of the pending verifier.",
+    "proposed_fix": "State the source theorem explicitly, including the ball dimension or dimension quantifier, the operator and parameters, boundary conditions, admissible solution class, and exact conclusion. Bind formal submissions to that statement. For the exact_numeric_verifier route, require each accepted certificate to imply the full theorem via a documented soundness argument. For example, exact point evaluations can certify a polynomial identity only with a certified degree bound and a provably determining evaluation set. Exact samples without such a justification are diagnostics, not tier1_formal evidence."
+  },
+  "references": [
+    "https://doi.org/10.1515/ans-2015-5054"
+  ],
+  "model_provider": "openai"
+}
