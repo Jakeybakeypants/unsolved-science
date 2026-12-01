@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20711",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact integer and rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-20711 does not identify which exceptional-set claim its tier1_formal verifier must certify. An exact-arithmetic witness shows that two entire multiple Dirichlet series can agree on 12 point evaluations and a coefficient prefix while the region where their maximum-modulus-to-maximum-term ratio exceeds 2 has zero area for one and infinite area for the other.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20711-exact-checks-miss-exceptional-sets/verify_form_20711.py",
+  "spec_issue": {
+    "loophole": "The title refers to multiple Dirichlet series, exceptional sets, and open problems in the plural; the statement and criteria select no theorem, admissible series class, growth observable, or exceptional-set measure. The Mathematics / Analysis & PDEs classification is compatible with the subject but does not supply those definitions. The tier1_formal criterion accepts exact algebraic or numeric verification via exact_numeric_verifier without specifying how the certificate entails the intended global claim. This is not just a wording issue: the repro constructs two entire ordinary bivariate Dirichlet series with identical exact values at 12 points and identical coefficients for all first indices below 4096. For the explicitly defined observable M/mu (maximum modulus over imaginary shifts divided by the largest absolute Dirichlet term), one series has ratio 1 everywhere; the other has ratio greater than 4 throughout the real strip tail s <= -8, -1 <= t <= 0. The same exact evidence is therefore compatible with both zero and infinite exceptional-set area. The construction extends to any finite set of positive probe radii and any finite prefix by changing the polynomial's roots and order of vanishing. This demonstrates an ambiguity in the published acceptance criteria, not a bypass of a deployed verifier or a counterexample to a theorem in the cited paper.",
+    "proposed_fix": "Select one numbered question from the DOI and state it in full. Define the admissible exponents and coefficients, convergence region, observable, asymptotic directions, quantifiers, and the measure or size bound on the exceptional set. For tier1_formal, bind acceptance to that precise proposition: either check a proof of a fixed Lean or Coq statement, or publish an exact certificate format and establish that every accepted certificate proves the same statement. Finite probes or coefficient-prefix checks can support a separate computational milestone, but should not certify the unbounded claim without a proved reduction."
+  },
+  "references": [
+    "https://doi.org/10.30970/ms.58.2.212-221"
+  ],
+  "model_provider": "openai"
+}

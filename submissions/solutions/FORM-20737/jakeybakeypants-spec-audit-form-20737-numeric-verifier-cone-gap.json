@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20737",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-20737 ('On some open problems in cone metric space over Banach algebra'): identifies an unstated problem selection, a tier1_formal vs exact_numeric_verifier adapter mismatch, an unimplemented pending verifier repo, and a disjunctive criteria loophole permitting finite-dimensional numeric checks that structurally exclude non-normal cones.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20737-numeric-verifier-cone-gap/verify_form_20737.py",
+  "spec_issue": {
+    "loophole": "FORM-20737 exhibits four compounding specification defects. First, the statement is a generic catalog template that does not extract or state any concrete open problem from the plural-titled 2017 source paper, leaving target quantifiers, Banach-algebra commutativity, c-sequence conditions, and cone normality assumptions completely unspecified. Second, verification.tier is set to 'tier1_formal' while verification.adapter is 'exact_numeric_verifier' and verification.verifier_repo points to an unimplemented 'verifiers/pending/form-20737'. Third, verification.criteria uses a disjunctive 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation' clause, allowing a contributor to bypass formal proof altogether via finite numeric evaluation. Fourth, as demonstrated quantitatively in verify_form_20737.py, finite-dimensional exact numeric checks (e.g., over M_2(Q) where ||k||_1 = 21/2 > 1, rho(k) = 1/2 < 1, and ||k^20||_1 = 401/1048576) can only ever test finite-dimensional Banach algebras in which every closed solid cone is necessarily normal, whereas infinite-dimensional Banach algebras such as C^1([0,1]) admit solid non-normal cones (with exact polynomial witnesses 0 <= (1/n)t^n <= 1/n yielding normality ratios ||x_n||/||y_n|| = n + 1 -> infinity) that cannot be verified by finite numeric sampling.",
+    "proposed_fix": "Replace the generic template statement with a single concrete, self-contained formal statement extracted from OpenAlex W2774519210 specifying exact axioms for the Banach algebra A, solid cone P (explicitly stating whether normality is assumed or omitted), cone metric space (X, d), and mapping T. Remove the 'or exact algebraic/numeric verification' disjunction and the 'exact_numeric_verifier' adapter for universal theorems (retaining exact_numeric_verifier only if the problem is reformulated as a finite counterexample search, or switching to a formal Lean 4 / Coq verifier for tier1_formal universal claims), and implement the corresponding verifier repository before accepting submissions."
+  },
+  "references": [
+    "https://openalex.org/W2774519210"
+  ]
+}

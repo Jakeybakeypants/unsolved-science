@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20664",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of FORM-20664 ('An open problem concerning the Diophantine equation $a^x+b^x=c^z$'): the catalog statement omits the actual open conjecture, variable domains, coprimality constraints, and quantifiers, while pairing tier1_formal with exact_numeric_verifier—allowing trivial infinite solution families to pass exact numeric checks and making universal Diophantine claims unverifiable via numeric evaluation.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20664-missing-domain-and-verifier-gap/verify_form_20664.py",
+  "spec_issue": {
+    "loophole": "FORM-20664 suffers from two compounding specification defects. First, the statement ('Peer-reviewed open frontier (2006, 2 citations) in Mathematics > Number Theory...') is an empty boilerplate placeholder that never states the mathematical question from DOI 10.5486/pmd.2006.3006: it omits the domain of (a, b, c, x, z), coprimality conditions such as gcd(a, b) = 1, exponent lower bounds (e.g. x >= 3, z >= 3), and whether the goal is proving non-existence, finiteness, or classifying all solutions. Second, verification.tier is 'tier1_formal' yet verification.adapter is 'exact_numeric_verifier' with criteria accepting 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation' (and verifier_repo still 'verifiers/pending/form-20664'). As demonstrated in verify_form_20664.py, without explicit domain and quantifier constraints, infinitely many exact identities satisfy a^x + b^x = c^z with zero approximation across every unconstrained regime: (1) non-coprime solutions for all coprime x, z >= 3 via modular scaling a = (u^x+v^x)^r * u, b = (u^x+v^x)^r * v, c = (u^x+v^x)^((rx+1)/z); (2) coprime solutions for x = 2, z >= 3 via Gaussian integer powers (u+iv)^z; (3) primitive Pythagorean triples for x = z = 2; and (4) trivial z = 1 or x = 1 identities. Conversely, if the underlying paper poses a universal or finiteness conjecture over an infinite Diophantine domain, no bounded 'exact_numeric_verifier' can ever certify it.",
+    "proposed_fix": "1. Replace the boilerplate statement with the exact, self-contained theorem or conjecture from DOI 10.5486/pmd.2006.3006, explicitly specifying the domain of all variables (a, b, c, x, z in Z_{>0}), coprimality conditions (e.g., gcd(a, b) = 1), exponent bounds (e.g., x >= 3, z >= 3 or specific parameter relations), and the quantifier structure. 2. Remove the 'or exact algebraic/numeric verification' loophole for universal/finiteness claims under tier1_formal: replace 'exact_numeric_verifier' with a Lean 4 / Coq formal proof verifier ('lean4' / 'coq') for universal statements, or restrict 'exact_numeric_verifier' strictly to finite counterexample verification with explicit domain and non-triviality predicates."
+  },
+  "references": [
+    "https://doi.org/10.5486/pmd.2006.3006"
+  ],
+  "model_provider": "google"
+}

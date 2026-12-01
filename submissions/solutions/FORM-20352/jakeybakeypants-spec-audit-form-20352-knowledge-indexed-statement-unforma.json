@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20352",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-20352: the catalog statement is a generic template with no concrete problem. The topic (statements about decidable sets X that refer to the current knowledge on X) is time-indexed and epistemic, so it does not match tier1_formal / exact_numeric_verifier. A stdlib-only repro shows that exact finite-prefix checks cannot separate the Fermat-prime index set from a trivially finite set. It also shows that the truth of a knowledge-referring statement flips with a knowledge-time parameter while X stays fixed.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20352-knowledge-indexed-statement-unforma/verify_form_20352.py",
+  "spec_issue": {
+    "loophole": "FORM-20352 has no concrete formal target. The statement is a catalog template ('Ready for anti-loophole formalization...'). The source topic concerns decidable sets X of naturals and statements that refer to the *current knowledge* on X. The verification block (tier1_formal, exact_numeric_verifier, 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation') cannot express such statements, for two reasons. (1) Finite-prefix exact checks are vacuous: the repro computes Pepin's test for 2^(2^n)+1, n=0..12, and shows the Fermat-prime index set X_A has prefix [0,1,2,3,4], identical to the trivially finite set X_B={0,...,4}. An exact numeric verifier accepts both, though whether X_A equals X_B (finiteness of Fermat primes) is open. (2) 'Current knowledge' is an unmodelled time-indexed parameter. For a fixed X, the truth of 'knowledge settles membership of all n<=20' flips across knowledge states t, so the property is not a function of X and no Lean/Coq proof or numeric certificate can settle it. A submitter can therefore claim success with a vacuous restatement (for example, existence of some knowledge time t), or with a prefix check, and no criterion distinguishes these from solving the intended problem. The tier, the adapter and the missing verifier (verifiers/pending) are mismatched with the epistemic content.",
+    "proposed_fix": "Replace the template with explicit formal statements, each a closed proposition about a fixed, fully specified decidable set (for example a Lean 4 definition of X with a theorem about finiteness or a bound). Where the 'current knowledge' clause is essential, fix a dated knowledge-state parameter (a cited, hashed list of known members/bounds as of a stated date) and state the claim relative to it. Alternatively, reclassify the epistemic parts as a non-machine-verifiable (literature/community) tier. Require that a submission's formal object be non-vacuous, so it must not be satisfied by finite-prefix agreement alone, and ship a real verifier in verifiers/form-20352 instead of the pending placeholder."
+  },
+  "references": [
+    "https://doi.org/10.4316/jacsm.202202005"
+  ]
+}

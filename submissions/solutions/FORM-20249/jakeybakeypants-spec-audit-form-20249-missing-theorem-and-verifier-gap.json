@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20249",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-20249 ('Note on an open problem of Feng Qi.'): the statement is a vacuous boilerplate stub with zero mathematical content, the verifier is unimplemented (verifiers/pending/form-20249) with contributor_local grading, and pairing tier1_formal with exact_numeric_verifier allows finite exact checks to certify false universal analytic claims.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20249-missing-theorem-and-verifier-gap/verify_form_20249.py",
+  "spec_issue": {
+    "loophole": "FORM-20249 exhibits three concrete specification flaws demonstrated in artifacts/verify_form_20249.py. First, the catalog statement is a generic 163-character OpenAlex boilerplate stub containing zero mathematical variables, quantifiers, domains, or relations; even the title ('Note on an open problem of Feng Qi.', 2006) neither identifies which of Feng Qi's open problems is meant nor confirms that the 2006 note left it unsolved. Second, verification.verifier_repo points to 'verifiers/pending/form-20249' while compute_runs_on is 'contributor_local' and agent_prompt_hint instructs contributors to extract their own problem statement, allowing arbitrary selection of a trivial or already-resolved claim without independent verification. Third, there is a tier/adapter mismatch: verification.tier is 'tier1_formal' in Analysis & PDEs, yet verification.adapter is 'exact_numeric_verifier' and criteria allow 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. Finite exact rational checks (zero approximation) cannot certify universal continuous or asymptotic analytic statements—as proved in the repro script, false universal inequalities achieve 0 violations across 10,001 exact dyadic Fraction points and 50,000 exact integers while failing at x = 157/500 and n = 2*10^9.",
+    "proposed_fix": "Extract the exact mathematical theorem or inequality from https://openalex.org/W2600033071 (verifying first that it was not already resolved in the 2006 note) and replace the boilerplate statement with a self-contained formal statement specifying all variables, domains, and quantifiers. Replace 'verifiers/pending/form-20249' with an implemented formal proof checker (Lean 4 / Coq kernel verification) instead of contributor_local self-grading. Remove 'exact_numeric_verifier' and the 'or exact algebraic/numeric verification with zero approximation' clause from tier1_formal acceptance criteria for universal Analysis & PDEs statements, restricting exact numeric checks to bounded counterexample validation or fixed constant evaluation."
+  },
+  "references": [
+    "https://openalex.org/W2600033071"
+  ]
+}
