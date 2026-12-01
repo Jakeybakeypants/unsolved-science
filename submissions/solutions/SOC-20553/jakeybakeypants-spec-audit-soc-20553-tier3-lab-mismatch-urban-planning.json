@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20553",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of SOC-20553 (Right to the City and Planning Responsibilities, Urban Studies & Planning): the title fuses an Italian and an English title with no delimiter, the statement is a 4-slot catalog template with no concrete problem, the tier3_hybrid_lab criteria demand in-silico and lab confirmation for a social-science planning question, the verifier is pending, and no quantitative acceptance condition exists.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20553-tier3-lab-mismatch-urban-planning/verify_soc_20553.py",
+  "spec_issue": {
+    "loophole": "Verified by the repro script: (1) The title concatenates the Italian and English titles with no separator ('...questioni irrisolteThe Right to the City...'), so the record has two non-equivalent parses and is fragile for title-keyed lookup or dedup. (2) The statement is exactly a four-slot template (year, citations, field, subfield). It states no question, object, variable, or acceptance condition, so the problem is unidentifiable without the source paper. (3) verification.criteria contains zero digits, thresholds, metrics, or rubric terms, so no pass/fail predicate can be derived from it. Four very different payloads (empty, one sentence, 10k filler characters, a substantive analysis) get the same undefined verdict. (4) The tier is tier3_hybrid_lab, and the criteria require 'in-silico / analytical screening' and 'experimental lab confirmation', but the domain is Social Sciences > Urban Studies & Planning, where no lab or in-silico observable exists for 'planning responsibilities'. The tier and domain are mismatched and both stages are vacuous. (5) The adapter is protocol_peer_review, the verifier_repo is 'verifiers/pending/soc-20553', and the criteria end in 'or expert review'. This OR-clause lets an unspecified reviewer satisfy stage 2 without any reproducible check, which makes acceptance discretionary and gameable.",
+    "proposed_fix": "Fix the title by splitting it into a primary title and an 'alternate_title' field, with a delimiter such as ' / '. Replace the template statement with one concrete, falsifiable question taken from the source paper (W2963214643), for example a defined operationalization of 'planning responsibility' with named variables and a named dataset. Reclassify the tier to a non-lab tier (a rubric-based expert-review or literature/analytical tier). Replace the criteria with an explicit rubric: required deliverables, a scoring scale with a pass threshold, a minimum number of independent reviewers and an inter-rater agreement requirement, and no 'or expert review' bypass. Ship an actual verifier in place of verifiers/pending/soc-20553 or mark the problem as not machine-verifiable."
+  },
+  "references": [
+    "https://openalex.org/W2963214643"
+  ]
+}

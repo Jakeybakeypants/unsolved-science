@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20538",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of SOC-20538: the source is an anniversary interview (Part 2) with N.N. Nechaev, not a formulated problem. The tier3_hybrid_lab / protocol_peer_review criteria are a generic template with no measurable target, an optional lab stage ('lab confirmation or expert review'), no reviewer panel or threshold, and a pending verifier. A stdlib repro shows a content-free submission passes under one reading and fails under another.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20538-interview-no-problem-optional-lab/verify_soc_20538.py",
+  "spec_issue": {
+    "loophole": "SOC-20538 wraps an interview ('How is a Doer done... Part 2. Some Unsolved Problems of Psychology') rather than one concrete problem, and its statement is generic template text with no variable, population, construct or measurable outcome. The criteria 'reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review' have four defects. (1) The 'or' makes the lab stage optional, so a tier3_hybrid_lab problem can be accepted on expert review alone, and strict (AND) and lenient (OR) readings give opposite verdicts on the same submission. (2) Stage 1 defines no quantity, pass condition, threshold, effect size or dataset, so a non-empty text is the only checkable requirement. (3) Panel size, expertise, independence and approval threshold are unspecified; with a per-reviewer false-approval rate of 5% and an any-one-approves rule, 60 self-recruited reviewers approve a content-free submission with probability about 0.95. (4) verifier_repo is verifiers/pending/soc-20538 (no executable verifier) and compute_runs_on is contributor_local, which contradicts a lab-dependent tier. The repro script encodes the criteria literally and shows these outcomes.",
+    "proposed_fix": "Replace the interview wrapper with one or more concrete, falsifiable developmental-psychology questions extracted from the paper, each with a defined construct, population, measurement instrument, preregistered analysis and numeric acceptance threshold. Change 'or' to an explicit rule (lab replication AND independent review, or reclassify the tier to expert-review only). Specify a minimum independent panel size, conflict-of-interest rules and a supermajority threshold. Replace the pending verifier with a schema validator that rejects submissions lacking a preregistered protocol, data and analysis plan."
+  },
+  "references": [
+    "https://doi.org/10.17759/chp.2022180316"
+  ]
+}

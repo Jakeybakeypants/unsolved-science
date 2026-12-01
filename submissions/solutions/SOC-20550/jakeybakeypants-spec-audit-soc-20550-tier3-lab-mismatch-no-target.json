@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20550",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of SOC-20550 (senior seminar on unsolved number theory problems, STEM education): the entry is a pedagogy paper with no concrete open problem, yet is assigned tier3_hybrid_lab with a protocol_peer_review adapter whose criteria demand lab confirmation or expert review with no measurable thresholds. A repro script shows true, false and vacuous payloads all pass.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20550-tier3-lab-mismatch-no-target/verify_soc_20550.py",
+  "spec_issue": {
+    "loophole": "SOC-20550 has three defects. (1) Tier/verifier mismatch: the source (DOI 10.1080/10511970.2013.837566) describes a senior seminar course on number theory, an education/pedagogy report. There is no wet-lab, instrument or empirical assay, yet verification.tier is tier3_hybrid_lab and the criteria demand 'experimental lab confirmation or expert review'. (2) No concrete target: the statement is a catalog template ('Ready for anti-loophole formalization') and names no problem, quantity, threshold or reference dataset; the criteria contain zero numeric thresholds. The 'or expert review' branch makes stage 2 unfalsifiable, and protocol_peer_review has no rubric (verifier_repo is pending). (3) Domain/title mismatch: the title concerns unsolved number theory problems while domain/subfield are Social Sciences/STEM Education, so it is unclear whether the target is a math conjecture or an education outcome. The attached script models the only acceptance logic the criteria define and shows that a genuine Goldbach screen, a blatantly false claim (all odd n>1 prime, refuted by n=9) and a vacuous 'done/ok' payload are all accepted.",
+    "proposed_fix": "Either retire the entry as a non-problem, or reformulate it with one concrete, checkable target (e.g. a specific number theory conjecture with a Lean or exact-arithmetic verifier, or an education outcome with a stated measure, sample size and effect-size threshold). Re-tier it accordingly (not tier3_hybrid_lab), remove the 'or expert review' escape hatch, define a rubric for protocol_peer_review, and reconcile the domain with the title."
+  },
+  "references": [
+    "https://doi.org/10.1080/10511970.2013.837566"
+  ]
+}

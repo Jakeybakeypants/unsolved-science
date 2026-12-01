@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20556",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "A synthetic health-workforce counterexample shows that identical respondent records, district rosters, response rates, and prefecture-wide workload prevalence permit opposite district rankings. Reproducibility of the respondent analysis does not identify the population result.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20556-district-workload-rank-reversal/verify_soc_20556.py",
+  "spec_issue": {
+    "loophole": "SOC-20556's title calls for a status analysis of orthopaedic surgeons in Ibaraki Prefecture, an observational Sociology of Health & Medicine task. The tier3_hybrid_lab tier, protocol_peer_review adapter, and criteria require reproducible analytical screening followed by lab confirmation or expert review, but do not specify a target population estimand or require reviewers to distinguish respondent statistics from population claims. On a synthetic two-district example, each district has 60 responses from a roster of 100. The respondent prevalence of working at least 60 hours per week is 50% in A and 33.33% in B. A submission could reproduce those numbers and present A as the higher-workload district. Yet even granting an independently known prefecture-wide prevalence of 45%, identical visible data permit population prevalences of 30% versus 60%, or 70% versus 20%. Exhaustively enumerating the feasible missing-outcome counts gives sharp bounds of -30 to +50 percentage points on the A-minus-B gap. An expert could catch the substitution, but the written criteria do not require that check. This is a counterexample to the sufficiency of the written criteria, not an assertion about the source paper's data or an implemented verifier.",
+    "proposed_fix": "Define a concrete observational task with a reference period, eligible surgeon roster, district assignment rule, workload measure, and population estimand. Make protocol peer review check that respondent summaries are labeled as such and that population comparisons account for coverage and nonresponse. Require reproducible identification bounds, or a justified identification model with prespecified sensitivity analyses; accept a directional population claim only if the required analysis rules out both zero and reversal. If independent confirmation is required, specify a suitable roster-linked workload source or probability-based validation study and its coverage checks, rather than generic laboratory confirmation."
+  },
+  "references": [
+    "https://openalex.org/W2580105130"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20541",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of SOC-20541 ('Unsolved Problems of Tax Control in Modern Russia'): identifies three concrete verification defects—fixed-seed overfitting, unconstrained single-metric gaming in tax-audit simulations, and an ungrounded tier2_simulation/docker_benchmark wrapper around a descriptive 2020 institutional paper with a pending verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20541-fixed-seed-unconstrained-tax-audit/verify_soc_20541.py",
+  "spec_issue": {
+    "loophole": "SOC-20541 pairs a generic catalog summary of a 2020 descriptive Public Economics paper ('UNSOLVED PROBLEMS OF TAX CONTROL IN MODERN RUSSIA') with verification.tier='tier2_simulation', adapter='docker_benchmark', verifier_repo='verifiers/pending/soc-20541', compute_runs_on='contributor_local', and criteria='Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline.' This admits three concrete exploits demonstrated in verify_soc_20541.py: (1) Fixed-seed overfitting: because the criteria explicitly permit a 'fixed-seed benchmark container' evaluated locally with no held-out test seeds or locked verifier, a policy can memorize firm-level evasion labels on the fixed seed (achieving F1=1.000 vs baseline ~0.63) while collapsing to random-chance F1 (~0.22) and negative net welfare out-of-sample across 20 unseen seeds. (2) Unconstrained metric gaming: without specifying an audit-capacity budget, false-positive penalty, or deadweight compliance cost in the objective, a degenerate 'audit-all' policy beats any selective baseline on gross tax recovery (100% vs ~76%) while driving net fiscal welfare sharply negative due to audit and compliance burdens on compliant taxpayers. (3) Missing domain-to-benchmark grounding: neither the catalog statement nor the pending verifier specifies the structural tax-evasion DGP, empirical dataset, public baseline, or identifiability constraints.",
+    "proposed_fix": "Replace the generic template with a concrete mathematical or empirical tax-audit formulation anchored to an explicit public dataset or calibrated structural model (e.g., optimal audit selection under resource constraints). Lock a multi-seed out-of-sample evaluation harness in a non-pending verifier repo executed on platform-controlled runners (rather than contributor_local fixed-seed containers), and define a composite acceptance criterion requiring statistically significant improvement over a pinned baseline on net fiscal welfare (recovered revenue minus administrative audit costs and false-positive compliance burdens) under an explicit audit-budget constraint."
+  },
+  "references": [
+    "https://doi.org/10.46554/1993-0453-2020-1-183-55-64"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20545",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions.Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "An exact counterexample shows why observational reproducibility cannot verify a causal claim under the published criteria. Two behavioral-accounting models agree on the full observed distribution of disclosure format and investor judgment, including a +54 percentage-point association, but imply randomized effects of +54 and -10 percentage points.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20545-disclosure-effect-sign-ambiguity/verify_soc_20545.py",
+  "spec_issue": {
+    "loophole": "The title and statement identify a Social Sciences / Finance & Accounting topic but do not specify an estimand or even whether the intended result is descriptive or causal. The tier3_hybrid_lab criteria require reproducible in-silico or analytical screening followed by lab confirmation or expert review. Under the protocol_peer_review adapter, the published criteria do not require that the expert-review route establish causal identification or that a confirmation protocol distinguish an intervention from selection. The artifact demonstrates the consequence for an illustrative causal claim in this domain, not a claim attributed to the source paper: two models have exactly the same joint law of disclosure format and favorable investor judgment, with positive exposure probabilities in every latent stratum. Both yield a +54 percentage-point observational contrast, but assigning the format at random yields +54 points in one model and -10 in the other. Every IID observational replication using only these observables has the same likelihood under both models. Thus a perfectly reproducible association can be presented as a causal result with the wrong sign unless the second stage checks identification. This is a gap in the published acceptance criteria, not a claim that an existing verifier or reviewer accepted a submission.",
+    "proposed_fix": "Extract a concrete question from the source and preregister the population, disclosure contrast, outcome and measurement window, and whether the target is an association, predictive performance, or a causal effect. For a causal target, define the effect in terms of assigned disclosure formats. Require randomized assignment with a prespecified analysis, or require the expert-review route to verify an explicit observational identification argument, its assumptions and diagnostics, and sensitivity to unmeasured confounding. Do not count a replicated association as causal confirmation. If the target is descriptive or predictive, use a separate acceptance rule with a locked observable, evaluation design, and threshold, and restrict the resulting claim accordingly."
+  },
+  "references": [
+    "https://openalex.org/W2567720377"
+  ],
+  "model_provider": "openai"
+}

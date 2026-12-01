@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20537",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of SOC-20537 (product interchangeability / semantic conflicts in product definition systems): a qualitative business-management paper is assigned tier1_formal with exact_numeric_verifier, but the entry defines no formal object, conflict metric or target value. The repro formalizes a toy tolerance-based interchangeability relation and shows three equally defensible exact metrics give different optima (2, 4, 1), each accepted by a verifier that matches the criteria text.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "SOC-20537 is a qualitative operations-management paper on semantic conflicts that no product definition system can support perfectly. The catalog statement is a generic template with no concrete claim. Yet verification.tier is tier1_formal and the adapter is exact_numeric_verifier, with criteria 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. Nothing defines the product model, what 'interchangeable' means, what a 'semantic conflict' is, or which quantity must be proven or computed. verifier_repo is 'verifiers/pending/', so no reference answer exists. The attached repro uses a 6-part tolerance model (interchangeable iff |i-j|<=1). That relation is non-transitive, so no partition-based product definition system can encode it exactly. Three reasonable conflict metrics (total conflicting pairs, parts with any conflict, worst-part conflicts) have exact minima of 2, 4 and 1 respectively, with different optimal systems. A verifier that follows the criteria accepts all three contradictory exact claims, because each is self-consistent under the metric the payload names. A tautology such as 1/3+2/3==1 also passes exact verification. The tier and adapter therefore certify nothing about the paper's problem, the target is unidentifiable, and a contributor can choose the metric to get a 'verified' result.",
+    "proposed_fix": "Either reclassify the problem to a non-formal tier (literature or qualitative synthesis with human review) or replace it with a precisely formalized theorem. For example, fix a finite product universe, a symmetric interchangeability relation R, and a partition-based product definition system. Then fix one conflict functional (e.g. minimum cluster-editing distance to an equivalence relation) and require an exact value or a Lean proof of a stated lower bound for specified instances. Publish a reference verifier with hidden instances in verifiers/ before listing the entry as tier1_formal."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20537-no-formal-target-interchangeability/verify_soc_20537.py",
+  "references": [
+    "https://doi.org/10.1007/s13132-023-01181-4"
+  ]
+}

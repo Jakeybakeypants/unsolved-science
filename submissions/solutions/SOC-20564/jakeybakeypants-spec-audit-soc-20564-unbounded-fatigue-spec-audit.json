@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20564",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of SOC-20564 ('Fatigue--still an unsolved problem'): the catalog entry ingests a generic 2003 0-citation title without operationalizing a specific fatigue construct, target population, or falsifiable endpoint, while pairing a pending verifier (verifiers/pending/soc-20564) with unbounded local Stage-1 screening criteria and an 'or expert review' bypass.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20564-unbounded-fatigue-spec-audit/verify_soc_20564.py",
+  "spec_issue": {
+    "loophole": "SOC-20564 exhibits three concrete specification loopholes. First, construct and endpoint unidentifiability: the statement merely states 'Peer-reviewed open frontier (2003, 0 citations) in Psychology > Health Psychology' for 'Fatigue--still an unsolved problem', without specifying whether 'fatigue' refers to subjective self-report scales (e.g., FSS/MFI), cognitive vigilance decrement, peripheral neuromuscular fatigue, or chronic fatigue syndrome, nor specifying any population, intervention, or quantitative primary endpoint. As demonstrated in the repro script, a proxy capturing an affective or sleep-related factor achieves strong screening correlation (r ~ 0.88, AUC ~ 0.94) on subjective fatigue while scoring near chance (r ~ 0.0, AUC ~ 0.50) on objective neuromuscular fatigue. Second, Stage-1 metric gaming: verification.criteria ('reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review') combined with compute_runs_on='contributor_local' sets no fixed dataset, train/test protocol, minimum sample size, effect-size floor, or multiplicity correction, allowing pure noise across K=50 candidate features on N=60 local samples to yield reproducible apparent screening AUC > 0.70 and nominal p < 0.01 under a fixed seed. Third, verifier and tier bypass: verifier_repo points to 'verifiers/pending/soc-20564' (no implemented verifier), and the disjunction 'experimental lab confirmation or expert review' allows bypassing empirical lab validation entirely.",
+    "proposed_fix": "Replace the boilerplate statement with a concrete, falsifiable problem extracted from OpenAlex W2398418031 specifying (1) the exact fatigue construct, clinical/experimental population, and validated primary instrument or physiological assay; (2) explicit Stage-1 analytical constraints (pre-registered dataset or held-out out-of-sample split, minimum N, multiplicity-adjusted alpha or FDR threshold, and minimum out-of-sample effect size/AUC floor) implemented in a non-pending verifier repo; and (3) remove the 'or expert review' bypass so tier3_hybrid_lab claims require both out-of-sample Stage-1 verification and pre-registered experimental confirmation."
+  },
+  "references": [
+    "https://openalex.org/W2398418031"
+  ]
+}

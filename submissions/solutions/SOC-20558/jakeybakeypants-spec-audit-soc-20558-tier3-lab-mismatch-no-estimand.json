@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20558",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of SOC-20558 (German dual vocational training, Education Policy). The tier3_hybrid_lab / protocol_peer_review criteria demand in-silico screening plus lab confirmation for a policy topic, and define no estimand, dataset or acceptance rule. A stdlib-only repro shows that the criteria text accepts contradictory and empty claims, and that an undefined 'relaxation' flips verdict between traditional and extended apprenticeship supply-demand ratios.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20558-tier3-lab-mismatch-no-estimand/verify_soc_20558.py",
+  "spec_issue": {
+    "loophole": "SOC-20558 is an education-policy problem about German dual vocational training (unsolved problems despite relaxation, 2009). It is assigned tier3_hybrid_lab with adapter protocol_peer_review and generic criteria ('in-silico / analytical screening followed by experimental lab confirmation or expert review'). (1) Tier/domain mismatch: no wet-lab experiment exists for this topic, and the 'or expert review' branch makes stage 2 an unconstrained OR. (2) No estimand: the statement is a catalog template with no variable, dataset, time window or threshold, and 'Entspannung' (relaxation) is never operationalised. The repro shows that a literal implementation of the criteria accepts a 'shortage persists' claim, a 'shortage solved' claim and an empty claim alike. (3) Metric gaming: on identical synthetic market data, the traditional apprenticeship supply-demand ratio (ANR, 103.8) says 'relaxed' while the extended ANR counting alternative-placed seekers (88.5) says 'shortage'. The verdict flips once more than 20 alternative-seekers are counted, so a submitter can choose the definition that supports either claim. (4) The verifier_repo is 'pending', so nothing machine-checks any of this.",
+    "proposed_fix": "Reclassify to a human-review tier without a lab stage, or drop the lab confirmation requirement. Replace the template statement with a concrete question: name the estimand (e.g. BIBB traditional vs extended ANR, unfilled-places rate, unplaced-applicant rate), the data source and years, and the numeric acceptance threshold. Require every submission to report both definitions and to pre-register which one defines 'relaxation'. Give the peer-review adapter a rubric with falsifiable pass/fail items and require at least two independent reviewers. Do not mark the problem verifiable until verifiers/pending/soc-20558 contains an executable check."
+  },
+  "references": [
+    "https://openalex.org/W7113725834"
+  ]
+}

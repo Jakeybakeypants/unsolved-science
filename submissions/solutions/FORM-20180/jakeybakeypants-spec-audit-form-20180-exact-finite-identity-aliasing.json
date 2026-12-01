@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20180",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "FORM-20180's title places it in algebra and refers to multiple open problems, while its statement selects no theorem. Its tier1_formal criteria permit exact algebraic or numeric verification without stating what makes the checks sufficient. The attached script gives an exact exponent-identity counterexample with 36 passing cases and explicit failures in cyclic groups of order 11 and infinite order.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20180-exact-finite-identity-aliasing/verify_form_20180.py",
+  "spec_issue": {
+    "loophole": "The catalog selects no conjecture, specifies no group or presentation, and leaves the acceptable scope of exact verification undefined. A finite checker can therefore satisfy the written zero-approximation condition while giving no evidence that its test domain exhausts the intended claim. For example, x^840 = e passes all 36 element checks over cyclic groups of orders 1 through 8. By Lagrange's theorem it also holds in every group of order at most 8, since each such order divides 840. In additive notation the generator of the cyclic group of order 11 evaluates to 4 rather than the identity 0, and the generator of the infinite cyclic group evaluates to 840. More generally, the least common multiple of any finite list of tested group orders produces the same ambiguity. The example demonstrates a gap in the published acceptance criteria. It makes no claim about the source paper's conjectures or the behavior of the pending verifier.",
+    "proposed_fix": "Select a specific question from the cited paper and state the group construction, any hypotheses on parameters, and the exact quantified proposition. Pin the Lean or Coq statement to those definitions. For the exact_numeric_verifier route, specify the certificate and require a soundness argument connecting acceptance to the same proposition, such as exhaustive coverage of a specified finite domain or a proved reduction to finitely many exact checks. If only bounded cases are verified, label the result with that explicit bound."
+  },
+  "references": [
+    "https://doi.org/10.54216/gjmsa.010102"
+  ],
+  "model_provider": "openai"
+}

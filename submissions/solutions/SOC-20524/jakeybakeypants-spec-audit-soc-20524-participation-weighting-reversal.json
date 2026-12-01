@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20524",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "SOC-20524 does not specify whose outcomes count when assessing the Orlik program's success. For one plausible Cultural Sociology endpoint, youth sports participation, the same complete synthetic records yield a +25.0 percentage-point change for the average catchment and a -15.5 point change for the average eligible youth. Both calculations are exact and reproducible; the written review criteria do not say which answers the benchmark question.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20524-participation-weighting-reversal/verify_soc_20524.py",
+  "spec_issue": {
+    "loophole": "The title frames a program-level assessment, but neither the catalog statement nor the tier3_hybrid_lab criteria specify an outcome, target population, or aggregation weights. Even after fixing a plausible endpoint (the share of eligible youths participating in sport) and holding all catchment populations fixed, the sign can be selected by choosing weights after seeing the data. In the synthetic fixture, nine 100-youth catchments improve by 30 percentage points each, while one 9,100-youth catchment declines by 20 points. Equal catchment weights yield +25.0 points; equal youth weights yield -15.5 points and 1,550 fewer participants. Neither calculation is erroneous: they answer different questions. Reproducible analytical screening and the expert-review option under protocol_peer_review can check either calculation, but the written criteria supply no rule for which one may support a success claim. This demonstrates ambiguity in the specification, not an observed result about Orlik or a bypass of a deployed verifier.",
+    "proposed_fix": "State the policy question and preregister the primary estimand before scoring: define the participation outcome, observation windows, eligible population, catchment boundaries, missing-data rules, aggregation weights, and success threshold. If the question is population reach, weight by eligible youth under the specified population definition; if it is improvement in the typical catchment, weight catchments equally. Report both as distinct results when both are relevant, but do not permit the secondary result to substitute for the primary criterion. At stage one, recompute the registered metric from catchment-level numerators and denominators; at stage two, have reviewers check population coverage and measurement comparability. If the benchmark asks whether Orlik caused the change, separately require a credible counterfactual design rather than treating a before-and-after contrast as causal evidence."
+  },
+  "references": [
+    "https://doi.org/10.31392/udu-nc.series15.2026.09(209).32"
+  ],
+  "model_provider": "openai"
+}

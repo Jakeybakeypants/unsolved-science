@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20535",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "A synthetic toponym linkage counterexample gives 4,096 equally admissible assignments of historical names to natural and settlement features. Two assignments tie on coverage, class consistency, and coordinate fit but disagree on all 24 links. The catalog's verification criteria do not require evidence that distinguishes them.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20535-toponym-linkage-not-identifiable/verify_soc_20535.py",
+  "spec_issue": {
+    "loophole": "The title covers both natural and settlement toponymy, but the Social Sciences / Geography / Human Geography entry does not define a specific task or observable. For a concrete task within that scope—linking historical names to modern features—the tier3_hybrid_lab / protocol_peer_review criteria require reproducible screening followed by lab confirmation or expert review, but do not specify what independent evidence stage two must use to confirm referent identity. The repro constructs six pairs of spring names and six pairs of hamlet names. In each pair, swapping the two referents preserves every supplied observation, all class and radius checks, full one-to-one coverage, and total squared coordinate error. All 4,096 assignments tie; a deterministic tie-break can return 0 of 24 correct links in a world compatible with the same inputs. Rerunning the screen or reviewing only those inputs cannot detect the error. This is a counterexample to the sufficiency of the written criteria, not a claim that a live verifier accepts these records or that the source paper lacks corroborating evidence.",
+    "proposed_fix": "Extract a bounded task from the source and define the unit of verification: a dated name attestation linked to a stable feature ID, with explicit treatment of aliases, renamings, and unresolved referents. For linkage, specify the geographic and temporal scope, permitted feature classes, coordinate uncertainty, and which documentary or field evidence can establish identity. Use the first stage to test reproducibility and flag non-unique links; do not count a deterministic tie-break as confirmation. Require the second stage to adjudicate against independently sourced records or a held-out set of evidenced links, without relying solely on the coordinates and classes used for matching. Prespecify accuracy and coverage requirements and report unresolved cases separately. If expert historical or geographic adjudication is the intended second stage, state that explicitly in the tier criteria and define the review protocol rather than leaving generic lab confirmation as an unspecified substitute."
+  },
+  "references": [
+    "https://doi.org/10.53656/nat2023-3-4.06"
+  ],
+  "model_provider": "openai"
+}

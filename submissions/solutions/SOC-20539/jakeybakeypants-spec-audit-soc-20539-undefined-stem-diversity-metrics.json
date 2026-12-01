@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20539",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of SOC-20539 ('Another Famous Unsolved Problem: Improving Diversity in STEM'): the generic catalog template lacks fixed demographic observables, pipeline denominators, non-shrinkage constraints, subfield stratification, and an implemented verifier (pointing to pending verifiers/pending/soc-20539 under tier3_hybrid_lab), allowing net-harm interventions and null subgroup cherry-picking to pass.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20539-undefined-stem-diversity-metrics/verify_soc_20539.py",
+  "spec_issue": {
+    "loophole": "SOC-20539 suffers from three concrete specification and verification flaws. First, the statement ('Peer-reviewed open frontier (2022, 0 citations) in Education > STEM Education') wraps a broad commentary title ('Another Famous Unsolved Problem: Improving Diversity in STEM', doi:10.5206/mt.v2i1.15198) without specifying (a) target demographic axes, (b) the diversity/equity metric, (c) the STEM pipeline stage (enrollment, persistence, graduation, or workforce), or (d) cohort-denominator bounds. As verified by artifacts/verify_soc_20539.py, a policy that cuts underrepresented STEM enrollment by 10% (200 to 180) while cutting majority enrollment by 60% (800 to 320) still increases URM share (20.0% to 36.0%), Shannon entropy (+0.295 bits), and Simpson diversity (+0.214). Second, without mandatory subfield stratification, Simpson's paradox allows an intervention that lowers URM retention in both Engineering (40.0% to 35.0%) and Life Sciences (60.0% to 55.0%) to raise pooled retention (46.67% to 48.33%). Third, verification.tier is set to 'tier3_hybrid_lab' ('experimental lab confirmation') with an unimplemented placeholder repo ('verifiers/pending/soc-20539') and no multiple-testing control, letting a zero-effect null intervention achieve p < 0.05 across K=20 demographic-by-stage subgroups with >50% empirical false-positive rate (theoretical FWER = 64.15%).",
+    "proposed_fix": "Replace the placeholder catalog statement with a concrete, falsifiable STEM education intervention problem anchored to doi:10.5206/mt.v2i1.15198: (1) fix the primary causal estimand (e.g., intent-to-treat ATE on 4-year STEM degree completion and absolute underrepresented headcount, requiring non-decreasing total STEM cohort capacity); (2) mandate subfield-stratified reporting (Engineering, Physical/Computing Sciences, Life Sciences) to block Simpson's paradox and denominator-shrinkage gaming; (3) enforce pre-registered family-wise error / FDR correction across all demographic and pipeline subgroups; and (4) align verification.tier and adapter with Social Sciences / Education empirical standards (quasi-experimental or RCT protocol review rather than 'experimental lab confirmation') and implement the verifier repository."
+  },
+  "references": [
+    "https://doi.org/10.5206/mt.v2i1.15198"
+  ]
+}

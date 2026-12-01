@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20546",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "SOC-20546 does not distinguish faster driver response from more timely intervention. A Python counterexample holds both policies' complete response-time and deadline distributions fixed while reversing their deadline-miss ranking by changing only the trial-level pairing.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20546-unpaired-takeover-deadline-metrics/verify_soc_20546.py",
+  "spec_issue": {
+    "loophole": "The title frames a driver-behavior question in a crash context but does not specify a testable claim. The Social Sciences/Psychology label is plausible, but Organizational & Industrial Psychology does not identify a workload or employment setting; the takeover claim tested here is a transportation human-factors question. The tier3_hybrid_lab criteria specify reproducible screening followed by lab confirmation or expert review, while protocol_peer_review does not specify what endpoint either stage must verify. In particular, nothing requires same-trial pairing of effective intervention time T with the scenario-specific latest effective intervention time D. The artifact exhibits two sets of trial records with identical complete policy-specific marginal distributions of T and D. Policy A is 100 ms faster on average in both, but A versus B misses 0% versus 75% of deadlines in one set and 75% versus 0% in the other. Thus even exact replication of both marginal distributions cannot identify which policy misses fewer deadlines. This is a gap in the published acceptance criteria, not a claim that an implemented verifier accepts a particular submission.",
+    "proposed_fix": "If takeover timing is the intended question, state it explicitly as a transportation human-factors task and specify the alert time origin, what counts as effective intervention, and how each scenario's deadline is computed and validated independently of the observed response. Require same-trial records of T and D, count absent interventions as misses, and preregister the scenario mix, comparator, improvement threshold, and uncertainty rule accounting for repeated drivers. Require both stages to assess the paired deadline-miss endpoint on the stated target population. Distinguish review of an in-silico result from empirical confirmation, and do not treat timely intervention alone as evidence of reduced crashes."
+  },
+  "references": [
+    "https://openalex.org/W2526661307"
+  ],
+  "model_provider": "openai"
+}

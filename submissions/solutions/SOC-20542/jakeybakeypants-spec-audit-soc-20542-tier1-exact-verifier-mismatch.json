@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20542",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of SOC-20542 ('Solving Unsolved Problems in Neuroscience'): identifies a tier/verifier mismatch assigning tier1_formal and exact_numeric_verifier (zero approximation) to an underspecified, generic catalog template in Cognitive Psychology/Neuroscience with a pending verifier and zero defined observables, allowing arbitrary exact rational fits with zero residual error.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20542-tier1-exact-verifier-mismatch/verify_soc_20542.py",
+  "spec_issue": {
+    "loophole": "SOC-20542 exhibits three critical specification defects. First, the catalog statement is a generic 20-word placeholder template ('Peer-reviewed open frontier (2019, 0 citations) in Psychology > Cognitive Psychology. Ready for anti-loophole formalization, benchmarking, or verifiable breakthroughs.') copied over a broad meta-scientific title ('Solving Unsolved Problems in Neuroscience'), specifying no concrete theorem, mathematical model, empirical observable, or dataset. Second, there is a severe tier/verifier mismatch: empirical cognitive psychology and neuroscience problems inherently involve noisy, continuous measurements and cannot be evaluated by 'tier1_formal' with 'exact_numeric_verifier' ('zero approximation') without first extracting a formal mathematical statement, yet 'verifier_repo' points to an unimplemented 'verifiers/pending/soc-20542'. Third, as demonstrated by the accompanying exact rational reproduction script, evaluating 'exact_numeric_verifier' without a fixed formal target or complexity bound allows any solver using exact rational arithmetic (fractions.Fraction) to achieve an exact 0/1 in-sample residual on both genuine noisy cognitive curves and pure random noise via degree-(N-1) polynomial interpolation while suffering >50x out-of-sample error explosion, rendering models completely unidentifiable. In addition, the entry misclassifies a neuroscience meta-paper solely under Social Sciences > Psychology > Cognitive Psychology.",
+    "proposed_fix": "1) Retrieve the source work (https://openalex.org/W2993685114) and replace the placeholder statement with a concrete, self-contained open problem containing explicit inputs, observables, and mathematical/empirical constraints. 2) Realign verification.tier and verification.adapter to match the extracted problem type (e.g., tier3_empirical or bounded statistical benchmark if empirical neuroscience/cognitive data is involved, or specify an explicit Lean 4 / Coq theorem statement if tier1_formal is retained). 3) Replace 'verifiers/pending/soc-20542' with an implemented verifier enforcing held-out cross-validation or bounded hypothesis complexity rather than unconstrained exact zero-approximation fitting, and add Neuroscience to the domain/field taxonomy."
+  },
+  "references": [
+    "https://openalex.org/W2993685114"
+  ]
+}

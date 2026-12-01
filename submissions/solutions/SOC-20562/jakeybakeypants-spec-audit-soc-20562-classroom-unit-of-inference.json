@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20562",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact enumeration"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The published verification criteria for SOC-20562 require reproducible screening but do not specify the unit of inference for an empirical classroom claim. Two synthetic trials have identical pooled results (260/400 versus 140/400, a 30-percentage-point difference) and the same pupil-level shuffle p-value below 10^-12. Exact tests respecting classroom assignment instead yield p = 2/70 and p = 34/70, on opposite sides of an illustrative 0.05 cutoff.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20562-classroom-unit-of-inference/verify_soc_20562.py",
+  "spec_issue": {
+    "loophole": "The title names Giroux's critical pedagogy and its unsolved problems, and Social Sciences / Education / Curriculum & Instruction is consistent with that topic. But neither the title nor the catalog statement selects an empirical claim or distinguishes one from a normative or interpretive question. For a classroom-level empirical submission, the tier3_hybrid_lab criteria and protocol_peer_review adapter description require reproducibility and follow-up confirmation or expert review without requiring reviewers to check the assignment unit, retain classroom-level data, or reject an invalid pupil-level analysis. The repro enumerates the null distributions for two synthetic trials with four of eight classrooms assigned to treatment. Pooling pupils erases the only difference between the trials that affects the design-based p-value: how the successes are distributed across classrooms. A reproducible pupil-shuffle screen therefore reports the same highly significant result for both, while the design-valid classroom test gives p = 0.028571 in one and p = 0.485714 in the other. The 0.05 cutoff is illustrative, not a catalog rule. This demonstrates a gap in the published review criteria, not a bypass of a live verifier or a claim about the source paper's data.",
+    "proposed_fix": "Extract one specific question from the source and state what evidence could resolve it. For an empirical question, specify the intervention, comparator, outcome, time point, population, and estimand, including whether classrooms or pupils receive equal weight. Require a preregistered assignment and analysis plan, data sufficient to check inference at the assignment level, and an explicit decision rule. For a classroom-randomized design, require analysis that respects the classroom assignment; a pupil-level shuffle must not qualify. Make that check mandatory before confirmation or expert review can count toward acceptance. If the extracted question is normative or interpretive, use a source-grounded expert-review rubric instead of treating an empirical screen as a required test of the claim."
+  },
+  "references": [
+    "https://openalex.org/W2573495969"
+  ],
+  "model_provider": "openai"
+}

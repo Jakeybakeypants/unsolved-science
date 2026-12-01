@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20560",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of SOC-20560 ('The long march of aggregation: legislative innovations and unsolved problems'). The entry is a catalog template with no concrete problem, a tier3_hybrid_lab verifier that does not fit a social-science topic, a pending verifier repo, and an unspecified aggregation operator. A script demonstrates these defects.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "(1) The statement is a generic template: it shares no content words with the title or the criteria, and it names no concrete open question, observable, dataset or acceptance threshold. (2) Tier/verifier mismatch: verification.tier is 'tier3_hybrid_lab', which implies in-silico screening followed by wet-lab confirmation, but the problem is a Social Sciences / Organizational Behavior topic about legislative aggregation with no lab modality. The criteria weaken stage two to 'experimental lab confirmation OR expert review', so the only effective gate is a free-form protocol_peer_review flag. verifier_repo is 'verifiers/pending/soc-20560', so no executable verifier exists. In the repro, a naive gate accepts any non-empty claim. (3) Identifiability: 'aggregation' is not tied to any rule, data or metric. In the repro, the same ballot profile gives different winners under plurality, Borda, anti-plurality and Condorcet rules, so a result can be 'verified' under one reading and refuted under another. The domain and subfield labels (Social Sciences / Organizational Behavior & HR) are also not obviously consistent with a legislative-aggregation title.",
+    "proposed_fix": "Replace the template with one concrete, self-contained question extracted from the source paper (doi 10.1441/27921): name the aggregation operator or axiom set, the input data or simulation model, and a numeric acceptance criterion. Change the tier to an analytical or empirical tier that matches a social-science problem and drop the lab stage, or define what lab confirmation means (for example, a behavioral experiment with a preregistered protocol). Remove the 'or expert review' escape hatch and ship a real verifier in place of the pending repo. Re-check the field and subfield classification against the source paper."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20560-no-operational-aggregation-spec/verify_soc_20560.py",
+  "references": [
+    "https://doi.org/10.1441/27921"
+  ]
+}

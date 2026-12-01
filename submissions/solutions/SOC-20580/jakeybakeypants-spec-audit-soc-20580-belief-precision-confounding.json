@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20580",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python standard library"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "A strategic-choice counterexample shows that the published two-stage criteria do not require evidence that distinguishes beliefs from choice precision. Two models with beliefs of 0.50 and 0.75 exactly reproduce the same baseline joint distribution of player choices and opponent moves, yet predict risky-choice rates of 0.25 and 0.50 after a payoff change. The artifact demonstrates an identification gap in the specification, not an executed verifier bypass.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20580-belief-precision-confounding/verify_soc_20580.py",
+  "spec_issue": {
+    "loophole": "The title points to strategic mental models (and has a stray space in 'S trategic'); Social Sciences / Strategic Management is appropriate. The substantive gap is that tier3_hybrid_lab with protocol_peer_review allows reproducible screening followed by either lab confirmation or expert review, but does not say which observable identifies a claimed mental model. In the artifact's one-shot game, the risky action pays 4 against Left and 0 against Right; the safe action pays 1. A logistic choice model with belief q about Left and precision beta has risky-choice probability logistic(beta * (4q - 1)). The pairs (0.50, log(3)) and (0.75, log(3)/2) both produce a risky-choice probability of 0.75. With an independently randomized opponent whose move is hidden until choice, they also generate the same full joint distribution of observed choices and opponent moves. Both attain the same maximum likelihood on the supplied 800-trial table. Even unlimited lab replication of that baseline or expert review of the fit cannot distinguish the beliefs. Yet raising the safe payoff to 3 separates their predictions by 25 percentage points. The criteria do not require this or another identifying test before a baseline fit is treated as evidence for a specific belief.",
+    "proposed_fix": "For claims about latent beliefs, specify the estimand, payoff and observation model, and identify which parameters are held constant across conditions. Require an identification argument before either second-stage route can certify the latent claim. For this model, randomize the safe payoff after the belief is formed and test predictions in a preregistered second condition, holding the information about the opponent fixed. Under a common belief, common positive precision, and a fixed utility scale, the change in choice log odds identifies precision and the baseline log odds then identify belief. Prespecify uncertainty and acceptance criteria; if these assumptions cannot be defended or the data do not distinguish the models, certify only the observable prediction, not a recovered belief."
+  },
+  "references": [
+    "https://doi.org/10.1002/smj.2700"
+  ],
+  "model_provider": "openai"
+}

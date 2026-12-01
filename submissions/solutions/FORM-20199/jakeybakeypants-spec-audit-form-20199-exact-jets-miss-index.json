@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20199",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "The title names a family of open problems in complex analysis, and the statement supplies no theorem. The repro uses integer arithmetic to construct two entire functions with 27 identical sampled normalized derivatives. One has directional index zero, while the other has index at least five. The supplied verifier path is pending, so the repro demonstrates a gap in the written acceptance criteria.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20199-exact-jets-miss-index/verify_form_20199.py",
+  "spec_issue": {
+    "loophole": "The tier1_formal criteria allow exact numeric verification through exact_numeric_verifier without specifying what establishes a universal directional-index claim. For unit direction e1 and functions F(z1,z2)=p(z1), an index bound N requires |p^(m)(z)/m!| to be at most the maximum of |p^(k)(z)/k!| for 0 <= k <= N, at every complex z and for every m. The repro gives two polynomials with identical exact data through derivative order eight at three points. At a fourth point, the second polynomial has a zero of multiplicity five, so its order-five normalized derivative is nonzero while all lower ones vanish. A verifier using those sampled data would give both inputs the same verdict even though only the constant satisfies the proposed bound of two. For any finite preassigned sample set and finite jet order, take Q to be the product of the corresponding vanishing factors with sufficiently high powers, choose an unsampled point a, and compare Q(a)^M with (Q(a)-Q)^M for M>N.",
+    "proposed_fix": "State one precise conjecture with its function class, ambient dimension, direction, derivative normalization, and quantifiers. For tier1_formal, pin the formal theorem and assumptions, or require an exact certificate with a proved soundness result covering the full statement. Specify the certificate format and its machine-checked acceptance rule. Where a numeric verifier uses a finite reduction, require a proof that the reduction is sufficient for the declared input class."
+  },
+  "model_provider": "openai"
+}

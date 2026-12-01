@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20586",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python Fraction"
+  ],
+  "model": "codex-cli",
+  "summary": "Audits the exact-verification criterion for Infinite totally positive matrices: some open problems. A one-entry rational perturbation preserves all 251 nonempty minors of a 5-by-5 leading block exactly and leaves every matrix entry positive, yet flips an unchecked 2-by-2 minor from 1/9900 to -17/1800. The construction works at every positive prefix size, so zero approximation alone cannot certify total positivity of an infinite matrix.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20586-finite-prefix-minor-blindness/verify_form_20586.py",
+  "spec_issue": {
+    "loophole": "The Formal Sciences / Mathematics entry uses tier1_formal and exact_numeric_verifier. Its prose permits exact algebraic or numeric verification but supplies neither a theorem nor a condition making finite checks sufficient for an infinite claim. The infinite Hilbert matrix H(i,j)=1/(i+j+1) has strictly positive minors by the Cauchy determinant formula for strictly increasing row and column indices. For any positive prefix size n, replacing only H(n,n) with 1/(8n^2) preserves every minor of the leading n-by-n block and leaves every entry positive. The principal minor on indices n-1 and n becomes (3-4n)/(8n^2(2n-1)), which is negative for every n>=1. The same construction defeats any finite collection of minor probes on an unrestricted infinite matrix by choosing n above every probed index. This demonstrates a gap in the published criterion. The pending verifier path does not establish that a deployed checker accepts such a certificate.",
+    "proposed_fix": "State a specific open theorem from the cited source and define the infinite matrix class, index set, minor quantifiers, and required sign. For tier1_formal, require a kernel-checked proof of that exact theorem or a certificate checked against a proved soundness result that connects its finite checks to the full quantified claim. If the intended task checks only bounded minors, publish those bounds and describe the result as a finite benchmark."
+  },
+  "model_provider": "openai"
+}

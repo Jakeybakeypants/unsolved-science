@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-22060",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "FORM-22060 pairs a tier1_formal label with a pending exact_numeric_verifier and leaves the theorem unstated. The repro constructs a strictly convex nonellipse that shares the unit circle's regular billiard orbits for periods 3 through 12, including all 75 contact normals and all 10 orbit lengths. This gives a concrete false positive for a finite orbit-witness interpretation of the published criteria.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-22060-finite-period-circle-impostor/verify_form_22060.py",
+  "spec_issue": {
+    "loophole": "The title identifies a rigidity question in convex billiards, but the catalog never defines the local neighborhood, the integrability hypothesis, or the quantified conclusion. The published criterion requires exactness without specifying what an exact numerical certificate must establish. A certificate checking one regular periodic orbit per period can therefore be made to look like evidence of integrability under the stated criteria. For any finite set of tested periods, take their least common multiple L and use the support function h(theta) = 1 + epsilon sin^4(L theta). Its value and first two derivatives agree with the unit circle at every tested polygon vertex, preserving the contact geometry, reflection law, and lengths. With epsilon = 1/(32 L^2), curvature radius is at least 1/2 and the shape has a positive directional width difference. Its rotational symmetry would force any ellipse of that shape to be a circle. With L fixed, reducing epsilon makes the examples arbitrarily close to the circle in any fixed finite differentiability norm. This demonstrates a gap in the written acceptance criteria. Acceptance by a deployed adapter was not tested.",
+    "proposed_fix": "State the precise rigidity theorem being benchmarked, including the reference domain, boundary regularity, topology and size or quantification of the neighborhood, the required invariant-caustic or foliation hypothesis with its quantifiers, and the ellipse conclusion. For tier1_formal, pin the theorem declaration and require a kernel-checked proof or an exact certificate whose soundness theorem implies the full pinned statement. Treat finite orbit checks as explicitly scoped milestones and distinguish isolated periodic witnesses from invariant families."
+  },
+  "model_provider": "openai"
+}

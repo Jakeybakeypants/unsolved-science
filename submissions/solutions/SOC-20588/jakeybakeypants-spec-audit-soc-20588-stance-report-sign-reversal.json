@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20588",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "SOC-20588 does not distinguish an effect on mentalistic reports from an effect on the intentional mindset in its title. An exact rational counterexample gives two models with identical observable data under randomization but opposite effects on latent intentional stance.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20588-stance-report-sign-reversal/verify_soc_20588.py",
+  "spec_issue": {
+    "loophole": "The title describes a methodological question in cognitive psychology, which fits the Social Sciences classification. But the catalog statement and criteria name neither a formal proposition nor an empirical estimand. The tier1_formal criteria accept a proof or zero-approximation calculation without specifying what it must establish, and the exact_numeric_verifier adapter points to a pending path. The resulting specification loophole is that an exact effect on mentalistic explanation choices can be presented as evidence of a change in intentional mindset without identifying that change. In the reproduction, a randomized robot cue raises the probability of a mentalistic choice from 5/16 to 11/16 in both models. The entire observable joint distribution is identical, even though the latent stance effect is +1/2 in one model and -1/2 in the other. In both models, at each cue level, adopting the stance makes a mentalistic choice more likely. The reversal is possible because the specification does not rule out a cue changing how participants report a given stance. Neither exact arithmetic nor additional samples of the same observables can distinguish these models. This demonstrates a specification gap, not acceptance by a deployed verifier.",
+    "proposed_fix": "Choose one target and state it explicitly. For an empirical target defined as the effect of a randomized robot cue on mentalistic choices, specify the population, cues, items, scoring, and preregistered uncertainty criterion; use empirical verification and limit the claim to reported choices. If the target is a latent stance effect, require a measurement design and identification argument that address cue-dependent reporting. For a binary report, cue-invariant sensitivity and false-positive rates with sensitivity greater than the false-positive rate identify the sign; independently calibrated rates are needed to recover the magnitude from this measure alone. Keep tier1_formal and exact verification only for an explicitly stated mathematical claim, such as an identifiability theorem under stated assumptions, and do not treat that theorem as empirical validation of the assumptions."
+  },
+  "references": [
+    "https://doi.org/10.3389/frobt.2018.00139"
+  ],
+  "model_provider": "openai"
+}
