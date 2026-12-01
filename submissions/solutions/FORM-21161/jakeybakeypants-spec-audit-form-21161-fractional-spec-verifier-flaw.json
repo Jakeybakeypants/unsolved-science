@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21161",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of FORM-21161 ('One and n-dimensional fractional operators: Some open problems'): the catalog omits any concrete problem statement, leaves the fractional operator definition and domain unidentifiable, points to a pending verifier with contributor-local compute, and pairs transcendental continuous fractional operators with an impossible 'exact_numeric_verifier' zero-approximation criterion.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21161-fractional-spec-verifier-flaw/verify_form_21161.py",
+  "spec_issue": {
+    "loophole": "FORM-21161 has four concrete specification and verification flaws. (1) Missing problem formulation and plural scope: the statement is generic boilerplate and the title references 'Some open problems' without specifying which problem, operator, dimension n, or function space is targeted. (2) Unidentifiable operator definition: 'fractional operators' in 1D and nD can denote Riemann-Liouville, Caputo, Hadamard, Riesz, or spectral/regional fractional Laplacians; as demonstrated quantitatively in verify_form_21161.py, D_RL^{0.5}(1)(1) = 1/sqrt(pi) ~= 0.56419 while D_C^{0.5}(1)(1) = 0.0, and the nD Riesz potential normalization c_{n,alpha} diverges as alpha -> n. (3) Tier/verifier mismatch and exactness impossibility: verification.tier='tier1_formal' is paired with adapter='exact_numeric_verifier' requiring 'exact algebraic/numeric verification with zero approximation', yet non-integer fractional integrals/derivatives produce transcendental values (e.g., I^{0.5}(t)(1) = 4/(3*sqrt(pi)) cannot be represented in IEEE-754 float64 with zero rounding error, and singular-kernel quadrature converges slowly with O(N^{-0.5}) error), while finite numeric evaluation cannot prove universally quantified theorems over infinite-dimensional function spaces. (4) Cherry-picking and local-compute gaming: with verifier_repo='verifiers/pending/form-21161' and compute_runs_on='contributor_local', an agent can pass an exact numeric check by testing trivial monomials (e.g., D_C^{0.5}(D_C^{0.5} x) = x' gives 0.0 error) while general identities fail (D_C^{0.5}(D_C^{0.5} sqrt(x)) = 0 != 0.5 at x=1).",
+    "proposed_fix": "Extract a single, unambiguous open problem from OpenAlex W2322102482 stating the exact fractional operator definition (e.g., Riemann-Liouville, Caputo, or Riesz with explicit normalization and boundary conditions), domain, function space, and parameter ranges (including excluding singular poles such as alpha - n in 2*Z_{>=0}). Replace the contradictory 'exact_numeric_verifier' / 'zero approximation' numerical requirement with either (a) a Lean 4 / Coq formal proof verifier with no numeric fallback for universal analytic claims, or (b) an explicit symbolic CAS verifier (e.g., SymPy/Mathematica exact symbolic equality) coupled with bounded-error high-precision numerical sanity checks on an independent CI runner rather than contributor_local."
+  },
+  "references": [
+    "https://openalex.org/W2322102482"
+  ],
+  "model_provider": "google"
+}

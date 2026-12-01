@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21152",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "Exact arithmetic verifies two collision-free Newtonian three-body rotations with the same geometry and period, yet one has an exponentially growing shape mode and the other has purely imaginary shape exponents. FORM-21152 specifies zero approximation but does not say which stability claim the verifier must establish.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21152-exact-periodicity-masks-instability/verify_form_21152.py",
+  "spec_issue": {
+    "loophole": "Formal Sciences / Mathematics / Dynamical Systems is appropriate for the title, but the title asks about stability while the tier1_formal criteria specify only proof formats and exactness. They supply no theorem or acceptance predicate for the exact_numeric_verifier, whose repository path is marked pending. The repro derives the relative variational characteristic polynomial over the rationals for two equilateral Newtonian three-body orbits. Both have positive masses, unit separation, exact force balance and exact return at 2*pi. The equal-mass orbit nevertheless has a shape Floquet multiplier of modulus exp(sqrt(2)*pi), whereas the second orbit has all four shape multipliers on the unit circle. A certificate checking exact force balance and return therefore proves periodicity, not even transverse spectral stability. This is a counterexample to the sufficiency of orbit-only checks, not a claim that an implemented verifier accepts either orbit or that the second orbit is nonlinearly stable.",
+    "proposed_fix": "Extract a specific question from the cited source and state it as a quantified theorem: pin down the equations, dimension, mass and orbit families, collision exclusions, symmetry reduction and stability notion. For a transverse spectral claim, require a certificate linking the specified orbit to its variational flow and proving the claimed multiplier condition on the specified reduced space. If the claim is bounded linear stability, also address Jordan blocks; if it is nonlinear orbital stability, require a separate proof of that property. Treat exact orbit closure as a prerequisite only. Keep tier1_formal only for a proof or exact certificate checked against the pinned theorem, and mark the adapter as pending until that checker exists."
+  },
+  "references": [
+    "https://doi.org/10.1007/s12346-015-0171-y"
+  ],
+  "model_provider": "openai"
+}

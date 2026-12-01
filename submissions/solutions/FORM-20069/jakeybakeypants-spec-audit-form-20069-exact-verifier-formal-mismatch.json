@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20069",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of FORM-20069 ('Open Problems on Syzygies and Hilbert Functions'): the catalog wraps a 37-page multi-problem survey (misdated 2008 instead of 2009) without stating a concrete conjecture or ground field characteristic, and pairs tier1_formal with an 'or exact algebraic/numeric verification' loophole that passes bounded/characteristic-specific checks on false or characteristic-dependent universal claims.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20069-exact-verifier-formal-mismatch/verify_form_20069.py",
+  "spec_issue": {
+    "loophole": "FORM-20069 has three concrete specification defects. First, the catalog statement is a generic placeholder referencing Peeva and Stillman's 37-page survey 'Open Problems on Syzygies and Hilbert Functions' (J. Commut. Algebra 1 (2009), no. 1, 159-195, misdated as publication_year 2008) without selecting a single open problem, ring dimension, or ground field characteristic. Second, there is a tier/verifier mismatch: verification.tier is 'tier1_formal', yet verification.adapter is 'exact_numeric_verifier' (pointing to non-existent 'verifiers/pending/form-20069') and verification.criteria accepts 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. Because universal syzygy and Hilbert-function theorems quantify over all polynomial rings, degrees, and characteristics, allowing finite exact numeric verification via 'or' enables false-positive certification. As verified quantitatively by verify_form_20069.py: (1) for the 6-vertex minimal triangulation of RP^2, the Stanley-Reisner ideal has identical Hilbert numerator 1 - 10t^3 + 15t^4 - 6t^5 over Q and F_2, yet exact Hochster homology gives pdim=3, reg(S/I)=2 over Q vs pdim=4, reg(S/I)=3 over F_2; (2) for Caviglia's 3-generator ideal I_d = (x1^d, x2^d, x1*x3^(d-1) - x2*x4^(d-1)), exact syzygy verification passes the false linear bound reg(I_d) <= 2d - 1 for all d <= 2 (1 <= 1, 3 <= 3), while at d=3 a minimal first syzygy at degree 8 forces reg(I_3) >= 7 > 5.",
+    "proposed_fix": "Replace the generic survey placeholder with one or more concrete, self-contained problems from doi:10.1216/jca-2009-1-1-159 with explicit polynomial ring S = k[x_1,...,x_n], fixed or universally quantified field characteristic char(k), and corrected publication_year 2009. Remove the 'or exact algebraic/numeric verification' disjunction from tier1_formal criteria (requiring a formal Lean 4 / Coq proof for universal claims, and restricting exact_numeric_verifier to bounded finite-instance checks or counterexample witnesses)."
+  },
+  "references": [
+    "https://doi.org/10.1216/jca-2009-1-1-159"
+  ],
+  "model_provider": "google"
+}

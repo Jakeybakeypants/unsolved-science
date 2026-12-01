@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21164",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-21164 ('Known Results and Open Problems in Hypercomplex Convexity'): identifies (1) a critical tier/verifier mismatch where tier1_formal accepts exact algebraic/numeric verification via exact_numeric_verifier, enabling 100% exact grid pass rates on non-convex hypercomplex domains; (2) severe mathematical under-specification because the boilerplate statement fails to select a single open problem, target hypercomplex algebra, or convexity notion among inequivalent definitions (slice-wise vs. R^4 vs. left/right H-linear convexity); and (3) an unimplemented pending verifier running contributor-locally.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21164-hypercomplex-verifier-ambiguity/verify_form_21164.py",
+  "spec_issue": {
+    "loophole": "FORM-21164 contains three concrete specification loopholes verified quantitatively in artifacts/verify_form_21164.py using exact rational quaternion arithmetic (zero floating-point approximation). First, verification.tier is 'tier1_formal', yet verification.adapter is 'exact_numeric_verifier' (with verifier_repo 'verifiers/pending/form-21164' and compute_runs_on 'contributor_local') and verification.criteria allows 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. In continuous Analysis & PDEs domains like H or H^n, finite exact algebraic/numeric verification cannot establish universal theorems: verify_form_21164.py exhibits an exact rational domain Omega1 passing 19,683/19,683 (100.00%) exact grid segment checks while failing midpoint convexity at p=(1/32,0,0,0), q=(3/32,0,0,0), midpoint (1/16,0,0,0). Second, the catalog statement is a generic 150-character OpenAlex boilerplate wrapping a survey with plural 'Open Problems', specifying neither which problem from doi:10.2478/auom-2014-0025 is targeted, nor which hypercomplex algebra (H, bicomplex, Clifford, octonions), nor which convexity definition applies. Our script proves these definitions quantitatively diverge: Omega2 passes 100% (14,406/14,406) of slice-wise convexity checks across 8 exact complex slices C_I yet fails R^4 convexity at (i+j)/2; and Omega3 in H^2 contains the entire left H-line {(q, qi)} (100%) while failing midpoint convexity on the right H-line {(q, iq)} with exact squared ratio error 4 >= 1/4.",
+    "proposed_fix": "1) Replace the generic catalog boilerplate in 'statement' with a single, self-contained mathematical claim extracted from doi:10.2478/auom-2014-0025, explicitly fixing the hypercomplex algebra (e.g. quaternions H, bicomplex numbers, or Clifford algebra Cl_{0,n}), domain dimensionality, and exact formal definition of convexity (real, slice-wise, left/right H-linear, or plurisubharmonic/slice-convex). 2) Remove the disjunctive 'or exact algebraic/numeric verification' clause from verification.criteria for tier1_formal: require a machine-checked formal proof (Lean 4 / Coq) with an explicit theorem signature in a dedicated verifier repo (removing 'exact_numeric_verifier' and 'verifiers/pending/form-21164'), or split out any finite algebraic/combinatorial sub-conjecture into its own bounded verification problem."
+  },
+  "references": [
+    "https://doi.org/10.2478/auom-2014-0025"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20717",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "FORM-20717's Systems & Networking title calls for characterising wireless path loss across scenarios and variables. An exact integer benchmark can give zero error to distinct distance and obstruction laws that disagree by 30 dB when those variables change independently. The tier1_formal criteria and pending exact_numeric_verifier specify exactness without defining the target, scenario design, or identifiability conditions.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20717-distance-obstruction-confounding/verify_form_20717.py",
+  "spec_issue": {
+    "loophole": "The catalog gives no problem-specific proposition, required scenarios, or parameter recovery criterion. In a synthetic wireless path-loss model L = 40 + 10*n*x + b*k dB, x is log10(d/d0) and k is an obstruction count. For four scenarios with k=x, the loss identifies only 10*n+b. The positive parameter pairs (n,b)=(2,20) and (3,10) both give exact losses of 40, 80, 120, and 160 dB. For crossed cases (x,k)=(3,0) and (0,3), they disagree by +30 and -30 dB, equivalent to a 1000-fold received-power ratio in each case at fixed transmit power. A contributor could certify zero residual on the confounded design and present it as characterisation of distance and obstruction effects. The reproduction demonstrates this gap in the published criteria using a synthetic exact fit. The catalog lists the adapter as pending, so the demonstration makes no claim about a deployed verifier's acceptance.",
+    "proposed_fix": "State a concrete target tied to a defined model family, with units, reference distance, and parameter bounds. For formal parameter recovery in this model, require an intercept and two independently varying predictors, verify full column rank of the specified design, and require an identifiability proof conditional on the model. For a predictive benchmark, define scenario-level acceptance on held-out distance and obstruction combinations that vary independently, including per-scenario thresholds. Use tier1_formal and the exact adapter for the stipulated mathematical claims or exact synthetic instances. If the target is prediction of measured wireless loss, define an empirical protocol with measurement uncertainty and explicit tolerances."
+  },
+  "references": [
+    "https://doi.org/10.1504/ijuwbcs.2022.126795"
+  ],
+  "model_provider": "openai"
+}
