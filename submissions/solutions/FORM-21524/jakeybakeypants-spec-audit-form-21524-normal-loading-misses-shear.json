@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21524",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python fractions.Fraction"
+  ],
+  "model": "codex-cli",
+  "summary": "Two positive-definite elastic material models agree exactly on the full stress tensor for every diagonal strain, yet differ tenfold in pure shear. FORM-21524 permits exact verification without specifying the loading modes or observables needed to distinguish these models.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21524-normal-loading-misses-shear/verify_form_21524.py",
+  "spec_issue": {
+    "loophole": "The title points to automotive material modeling, while the Formal Sciences / Computer Graphics & Visualization statement names no constitutive claim, admissible material class, loading domain, or observable. The tier1_formal criteria and pending exact_numeric_verifier specify a proof or arithmetic standard without defining what must be verified. The reproduction gives a positive-definite isotropic reference and a positive-definite cubic elastic candidate with identical normal stiffness columns. Consequently, the candidate can certify zero error in every stress component over the entire diagonal-strain subspace, including arbitrary combinations of normal tension and compression. At 1% engineering xy shear, the candidate produces 7/100 stress units against the reference's 7/10, a 90% relative error. This is a counterexample to the sufficiency of the published criteria under a normal-loading benchmark, with no claim about acceptance by a deployed adapter.",
+    "proposed_fix": "Define a specific constitutive claim with an admissible material class and symmetry, a strain convention, a loading domain, and required stress observables. For exact identification of a three-dimensional linear elastic stiffness map, require full stress vectors on a spanning set of six strain modes covering normal and shear loading, or require a proof of equality over the stated domain. Publish the target and acceptance predicate in the verifier. If the intended claim is predictive agreement with physical measurements, specify calibration and held-out loading paths, measurement uncertainty, and an error threshold, and use an empirical verification tier for that claim."
+  },
+  "model_provider": "openai"
+}

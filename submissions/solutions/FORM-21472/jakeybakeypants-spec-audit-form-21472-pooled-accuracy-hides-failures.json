@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21472",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "Demonstrates an exact ranking reversal under two scoring rules that the published FORM-21472 criteria do not distinguish. On the same synthetic visual anomaly-triage cases, pooled accuracy prefers a rule that misses every anomaly (90% versus 72%), while balanced accuracy prefers the detector (80% versus 50%). Exact arithmetic certifies either score but cannot determine which score addresses the challenge.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21472-pooled-accuracy-hides-failures/verify_form_21472.py",
+  "spec_issue": {
+    "loophole": "The title names a portfolio of visual analytics challenges, and the Computer Graphics & Visualization classification is consistent with that scope. Neither the title nor the statement selects a task, observable, or aggregation rule. The tier1_formal criteria require a formal proof or zero-approximation verification, but do not state the proposition or quantity the pending exact_numeric_verifier must check. In a concrete anomaly-triage formalization, an always-routine rule beats a detector by 18 percentage points in exact pooled accuracy despite missing all 100 anomalies; equal class weighting instead gives the detector a 30-point lead. At an illustrative common cutoff of 3/4, the two metrics accept opposite candidates. Even with class recalls fixed, changing test prevalence through 1/4 reverses the pooled ranking. The artifact demonstrates underdetermination in the published criteria, not acceptance by an implemented verifier.",
+    "proposed_fix": "Split the entry into named tasks and publish each task's acceptance predicate before submissions. For an anomaly-triage task, specify the labels, evaluation cases or sampling protocol, class weights or target prevalence, primary metric, and threshold. If anomaly detection is required, enforce a minimum anomaly recall alongside the aggregate score. Use the exact adapter for the stated arithmetic predicate on fixed cases, identify the exact theorem for any Lean or Coq route, and verify claims about performance on future cases or human analysts separately under an empirical protocol with uncertainty reporting."
+  },
+  "references": [
+    "https://doi.org/10.1109/mcg.2023.3284620"
+  ],
+  "model_provider": "openai"
+}

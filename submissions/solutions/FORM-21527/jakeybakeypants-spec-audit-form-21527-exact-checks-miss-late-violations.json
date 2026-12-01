@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21527",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The zero-approximation criterion does not distinguish exact bounded checking from proof of unbounded safety. Two 66-state systems have identical behavior through depth 64 across all 36,893,488,147,419,103,231 input words of lengths 0 through 64, but one reaches a bad state at depth 65 and the other never does. The script demonstrates a specification ambiguity, not acceptance by the pending verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21527-exact-checks-miss-late-violations/verify_form_21527.py",
+  "spec_issue": {
+    "loophole": "The broad title fits Formal Sciences / Computer Science / Software Engineering, but the catalog does not select a verification theorem. Its tier1_formal criteria allow a Lean/Coq proof or exact numeric verification, while the exact_numeric_verifier adapter has no stated obligation to bind either artifact to a fixed model, property, or temporal quantifier. A contributor can therefore choose a finite horizon, exhaustively verify that bounded claim with integer arithmetic, and present it as evidence for an unbounded safety claim. In the reproduction the systems agree on every trace through depth 64 because their sole differing transition cannot be taken earlier. Exactly one length-65 input reaches BAD in the second system; complete reachability proves BAD unreachable in the first. This shows why zero approximation is insufficient even with exhaustive input coverage and no sampling error. No acceptance by the pending adapter is claimed.",
+    "proposed_fix": "Split the umbrella entry into concrete challenges. For a safety challenge, pin the transition model, initial states, admissible environment inputs, bad-state predicate, and time quantifier. If the goal is unbounded safety, require Lean/Coq to check the pinned theorem or require an exact adapter to check a complete certificate, such as a reachable-set overapproximation containing all initial states, closed under every admissible transition, and disjoint from BAD. Accept a bounded check as an unbounded proof only with a checked completeness bound for the fixed model; otherwise record it as a distinct bounded result."
+  },
+  "references": [
+    "https://doi.org/10.48550/arxiv.2411.14155"
+  ],
+  "model_provider": "openai"
+}

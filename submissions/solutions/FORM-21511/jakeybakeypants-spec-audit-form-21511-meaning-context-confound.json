@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21511",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "For the Computer Vision challenge on meaning in authored images, an exact, class-balanced, image-disjoint benchmark gives a cosmetic border shortcut 8/8. Pairing each held-out raster with both author briefs drops it to 8/16, the exact pixel-only ceiling, while a brief-aware rule gets 16/16. The repro shows that exact scoring does not resolve what meaning is identifiable from the allowed inputs.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21511-meaning-context-confound/verify_form_21511.py",
+  "spec_issue": {
+    "loophole": "The title asks for meaning in authored images, but the catalog specifies neither which meaning is being scored nor whether authorial context is an admissible input. Formal Sciences / Computer Science / Computer Vision is a reasonable classification; the mismatch is with tier1_formal and exact_numeric_verifier. The criterion requires a formal proof or zero-approximation computation but names no proposition, observable, or link between a score and the semantic claim. The synthetic repro implements a benchmark consistent with that criterion, not a bypass of deployed code: exact accuracy on a balanced, raster-disjoint holdout cannot distinguish a border-color shortcut from a rule that reads the author brief. Under paired briefs the raster is identical but its authored meaning changes, so each pixel-only answer can score at most one hit per pair. Reporting the first exact score as a general authored-meaning result overstates the shortcut's performance by 50 percentage points on the paired test.",
+    "proposed_fix": "Define the target explicitly, such as intended meaning under a documented author brief versus viewer interpretation, and specify which context is available at inference. For a context-aware target, include held-out pairs with identical pixels and different documented intended labels, vary cosmetic features independently of meaning, and require a minimum score on the paired subset separately from aggregate accuracy. For a pixels-only target, distinguish ambiguous cases and score a label distribution or allow abstention rather than requiring a unique intended label on identical inputs. Use empirical verification for claims about real authored images; reserve tier1_formal and exact_numeric_verifier for a stated theorem or fully specified finite task, and limit the verified claim to that theorem or task."
+  },
+  "references": [
+    "https://doi.org/10.1145/3471619"
+  ],
+  "model_provider": "openai"
+}

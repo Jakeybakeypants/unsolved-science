@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21518",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21518 (Wilma-SIE pose and affinity prediction, D3R Grand Challenge 2): an empirical computational-docking benchmark paper is catalogued under tier1_formal / exact_numeric_verifier with a generic 'zero approximation' criterion and no concrete claim. The repro shows a vacuous exact claim passes, exact vs float RMSD verdicts disagree, and best-of-K random affinity rankings reach a nominally significant Spearman rho.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21518-formal-tier-vs-empirical-docking/verify_form_21518.py",
+  "spec_issue": {
+    "loophole": "FORM-21518 is a retrospective blind-docking study (pose RMSD and affinity ranking on the D3R GC2 FXR set), which is inherently empirical and statistical. It is nonetheless catalogued as tier1_formal with adapter exact_numeric_verifier and the generic criterion 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. The statement is a catalog template and names no dataset, metric, threshold, reference data, split or target. (1) Vacuity: a literal exact verifier accepts trivial identities such as RMSD(ref, ref) = 0 as a 'solution', because nothing ties the claim to the Wilma-SIE task. (2) Exact vs float mismatch: RMSD is a square root, so 'zero approximation' is undefined for floats. In the repro, a pose with exact RMSD^2 = 4 + 1e-20 A^2 fails an exact <=2 A cutoff but passes the float test sqrt(x) <= 2.0. (3) Metric gaming: at n=102 ligands the null Spearman sd is about 0.1, and the best of 2000 pure-noise predictors reaches about 3 sigma. With no blind hold-out, attempt cap or multiple-testing control, any threshold on rho can be met by resubmission or fixed-seed overfitting. The affinity reference values also carry experimental noise, so no exact match is attainable, and the tier does not match the problem.",
+    "proposed_fix": "Either reclassify the problem as an empirical or statistical tier, or replace it with a concrete formal sub-problem. For the empirical reading, specify the D3R GC2 dataset and version, the pose metric (symmetry-corrected heavy-atom RMSD with a cutoff in A) and the affinity metric (Spearman rho or Kendall tau with a bootstrap confidence interval against a stated baseline). Require a sealed blind hold-out, a cap on attempts, multiple-testing correction, and exact-rational RMSD^2 comparison. If a formal tier is kept, require a Lean/Coq statement of a precisely defined proposition, and have the verifier reject claims not bound to the dataset or task."
+  },
+  "references": [
+    "https://doi.org/10.1007/s10822-017-0071-0"
+  ]
+}

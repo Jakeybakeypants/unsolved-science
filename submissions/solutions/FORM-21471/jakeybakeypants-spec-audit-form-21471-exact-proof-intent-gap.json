@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21471",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-21471 specifies exact verification but does not fix what intent an accepted formalization must preserve. An exhaustive software-engineering example shows that two implementations pass the same exact contract on all 6,144 inputs yet disagree on 3,428; one violates the intended stability property on every disagreement.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21471-exact-proof-intent-gap/verify_form_21471.py",
+  "spec_issue": {
+    "loophole": "The title concerns intent formalization for reliable coding, which fits Software Engineering. But the catalog statement and tier1_formal criteria require an exact check or proof without specifying a theorem, an independently fixed intent contract, or how to handle ambiguous requirements. For a toy instance of the titled task, 'sort records by priority' can be formalized as a sorted, idempotent permutation, omitting a stakeholder's requirement to preserve input order among ties. Stable sorting and sorting ties by record ID both satisfy that weaker contract on all 6,144 inputs and agree on all 576 inputs with distinct priorities. Yet the ID tie-break violates stability on 3,428 inputs. A contributor could therefore prove the weaker, self-selected contract exactly without establishing fidelity to the intended behavior. The repro demonstrates the gap in the published criteria, not acceptance by the pending adapter.",
+    "proposed_fix": "Publish the task instances and acceptance semantics before evaluating submissions. For each instance, fix an independently reviewed behavioral contract or define the set of admissible interpretations and when the system must ask for clarification. Include distinguishing cases, such as tied priorities presented out of ID order when stability is required. Keep exact_numeric_verifier for explicitly finite tasks where it checks the full specified domain against that fixed contract. For a general correctness claim, bind formal-tier credit to a named, independently authored Lean or Coq theorem rather than a contributor-selected predicate."
+  },
+  "references": [
+    "https://doi.org/10.48550/arxiv.2603.17150"
+  ],
+  "model_provider": "openai"
+}

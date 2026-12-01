@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21487",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "summary": "Spec audit of FORM-21487 (ICM macrocycle modeling, D3R Grand Challenge 4): an empirical docking-benchmark paper is paired with tier1_formal / exact_numeric_verifier ('zero approximation'), no formal statement, and a boilerplate statement. A stdlib-only repro shows exact float equality of RMSD depends on summation order, a ring-symmetry atom-mapping convention flips a pose from 5 A to 0 A, and a self-referential exact check accepts any number.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21487-exact-verifier-rmsd-mismatch/verify_form_21487.py",
+  "spec_issue": {
+    "loophole": "FORM-21487 is derived from an empirical computational-chemistry paper (ICM macrocycle docking/pose and affinity evaluation in D3R GC4, doi:10.1007/s10822-019-00225-9), but is labelled Formal Sciences / tier1_formal with adapter exact_numeric_verifier and criteria 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. The statement is a generic template and defines no theorem, dataset, reference structures, metric, or threshold. Repro (stdlib only) demonstrates three concrete failures. (A) Zero-approximation equality of an RMSD is ill-defined: the same 20,000 per-atom deviations give different float64 RMSD values under forward, reversed, sorted, fsum and exact-rational summation, so exact equality passes or fails depending on evaluation order, and no tolerance or rounding rule is given. (B) The metric is under-specified: for a C12-symmetric macrocycle ring, a physically identical pose with cyclically relabelled equivalent atoms scores 5.0 A index-matched (FAIL at the usual 2 A D3R threshold) but 0.0 A with symmetry-minimised mapping (PASS); the spec fixes no atom-mapping, symmetry, or superposition convention. (C) With no reference data bound to the verifier, the only checkable condition is claimed == recomputed, which is tautological, so any self-consistent number (even a 7.3 A-displaced pose) is accepted as 'exactly verified'. Tier and adapter therefore do not match an empirical benchmark whose quantities are statistical and conformational.",
+    "proposed_fix": "Either retier the problem to an empirical/benchmark tier with a pinned dataset (D3R GC4 macrocycle ligand set with fixed PDB references and SHA-256 hashes), a fully specified protocol (heavy-atom, in-place, symmetry-corrected RMSD with a named algorithm, success threshold, and rank-correlation metric for affinities), a held-out blind split, and an explicit tolerance; or replace it with a genuinely formal sub-problem (for example a precisely stated combinatorial or geometric theorem about macrocycle conformer counting) with a Lean/Coq statement. Remove the formal-proof criteria and exact-equality wording for floating-point quantities, and require the verifier to recompute metrics from pinned reference data rather than trusting submitter-supplied values."
+  },
+  "references": [
+    "https://doi.org/10.1007/s10822-019-00225-9"
+  ],
+  "model_provider": "anthropic"
+}

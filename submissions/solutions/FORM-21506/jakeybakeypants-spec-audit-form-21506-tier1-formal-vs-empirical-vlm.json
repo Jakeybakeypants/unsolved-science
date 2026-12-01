@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21506",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python-stdlib"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21506 (Driving with InternVL, arXiv:2412.07247): an empirical CVPR 2024 DriveLM challenge report is tagged tier1_formal / exact_numeric_verifier ('Lean/Coq proof or exact numeric verification with zero approximation') with no formal statement or exact target. A stdlib-only repro shows lexical metrics reward opposite-meaning answers and blind templates, and that float aggregation order breaks 'zero approximation' equality.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21506-tier1-formal-vs-empirical-vlm/verify_form_21506.py",
+  "spec_issue": {
+    "loophole": "Tier/verifier mismatch plus missing target. FORM-21506 is a challenge-report paper (arXiv:2412.07247, InternVL fine-tuning for the DriveLM-nuScenes language track), an empirical ML result. Yet verification.tier is tier1_formal with adapter exact_numeric_verifier and criteria 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. The statement is a generic template and defines no theorem, no exact quantity, no dataset or split, no metric, and no threshold, so nothing can be proven or exactly checked, and any trivially true exact identity could satisfy a verifier that has no target. The only measurable quantities are empirical: BLEU/ROUGE-L/CIDEr, GPT-judged score and accuracy on a finite, fixed benchmark. These are gameable. The repro (stdlib only) shows that (1) ROUGE-L gives 0.909 to 'The ego vehicle should not brake' against 'The ego vehicle should brake' (opposite meaning) but under 0.2 to a correct paraphrase; (2) a blind constant template with zero perception beats fully correct, reworded answers on templated driving QA; (3) the mean of identical per-sample float scores takes multiple distinct values depending only on summation order, so 'zero approximation' equality is ill-posed and non-reproducible across machines. Fixed public test sets additionally permit overfitting or leakage, with no held-out or seed protocol. The 'nobel' impact_rank is also unjustified for a challenge-report entry, and the title contains the typo 'Oustanding'.",
+    "proposed_fix": "Reclassify to an empirical/benchmark tier (not tier1_formal) or remove the exact_numeric_verifier. If a formal problem is wanted, replace the entry with a concrete theorem (for example, a provable property of a specified metric or a bound for a stated model class) with an explicit Lean/Coq statement. If empirical, specify the dataset, hidden held-out split, exact metric implementation and version, semantic/factual judge instead of n-gram overlap, deterministic or tolerance-bounded aggregation (e.g. fsum plus a stated tolerance), a baseline-to-beat threshold, and anti-template controls such as blind and constant baselines. Fix the title typo and lower the impact_rank."
+  },
+  "references": [
+    "https://doi.org/10.48550/arxiv.2412.07247"
+  ]
+}

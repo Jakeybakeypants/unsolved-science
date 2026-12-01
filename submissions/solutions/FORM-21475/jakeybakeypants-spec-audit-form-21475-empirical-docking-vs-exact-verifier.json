@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21475",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21475 (D3R optimal affinity ranking for virtual screening): the entry is an empirical, noisy, prospectively validated ML/docking task but is filed under Formal Sciences with tier1_formal / exact_numeric_verifier and a generic 'zero approximation' criterion. A stdlib repro shows a memorising lookup passes an exact check while the true-affinity optimum fails it.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21475-empirical-docking-vs-exact-verifier/verify_form_21475.py",
+  "spec_issue": {
+    "loophole": "FORM-21475 (title: 'Optimal affinity ranking for automated virtual screening validated in prospective D3R grand challenges') has a statement that is only a generic catalog template with no concrete problem, objective, metric, dataset, or definition of 'optimal'. It is assigned tier1_formal with adapter exact_numeric_verifier and criteria 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. The source task is empirical: ranking protein-ligand binding affinities that are measured with experimental noise, validated prospectively on unseen ligands. This is a tier/verifier mismatch. The repro (verify_form_21475.py, stdlib only) simulates a public set of 60 ligands with noisy labels (sigma=1.0). A zero-tolerance ranking check (no discordant pair) is passed by a memorised lookup table of the released labels (tau=1.0), which has no predictive value: tau is about 0 on fresh ligands. The true latent-affinity ranking fails the same check, with a prospective tau well below 1, because of measurement noise. So the exact verifier rewards overfitting and label leakage, penalises truthful rankings, and cannot test the prospective validation the title requires. The criteria also specify no metric (Kendall tau, Spearman, AUC, or enrichment), tie handling, noise or error model, held-out split, or definition of 'optimal', so the claim is unidentifiable and no formal proof could be stated.",
+    "proposed_fix": "Reclassify the problem as an empirical benchmark and drop the exact_numeric_verifier / tier1_formal assignment. Fix a specific D3R dataset (e.g. a named Grand Challenge target set) with an explicit metric (Kendall tau-b, Spearman rho and enrichment), a defined tie-handling rule, and bootstrap confidence intervals that account for experimental error. Score submitted predictions only on sealed, held-out ligands with labels withheld from submitters, require a deterministic reproducible scoring script, and compare against a documented baseline. Alternatively, replace the problem with a precisely formalized theorem, for example the maximum achievable expected rank correlation under a stated noise model, which can legitimately be exactly verified."
+  },
+  "references": [
+    "https://doi.org/10.1007/s10822-017-0065-y"
+  ]
+}

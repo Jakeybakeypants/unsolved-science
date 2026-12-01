@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21494",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21494 (shape-similarity pose prediction, D3R Grand Challenge 3): an empirical RMSD-based docking task is filed as tier1_formal with exact_numeric_verifier and zero-approximation criteria, with no concrete problem statement. A stdlib-only repro shows an RMSD verdict flipping between 2.86 A and 0 A on the same pose, and the exact-zero check rejecting a rounded correct answer while accepting a copy of the reference.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21494-pose-rmsd-symmetry-exact-mismatch/verify_form_21494.py",
+  "spec_issue": {
+    "loophole": "FORM-21494 is a literature entry on shape-similarity-guided ligand pose prediction in D3R Grand Challenge 3, an empirical docking benchmark scored by heavy-atom RMSD against crystal poses. It is filed under tier1_formal with adapter exact_numeric_verifier and criteria 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. The statement is a generic template with no formal claim, no input and output format, no reference structures, no RMSD definition and no threshold. The repro (verify_form_21494.py) demonstrates three consequences. (1) Symmetry and atom-mapping ambiguity: a 180-degree flip of a para-substituted ring is the identical physical pose, yet index-ordered RMSD gives 2.86 A (FAIL at the usual 2.0 A cutoff) while the symmetry-corrected RMSD is 0.0 A (PASS). The spec does not say which convention applies. (2) Exact-zero criterion vs data precision: the correct pose rounded to PDB 3-decimal precision has RMSD about 3e-4 A, so a zero-approximation check rejects a faithful answer. (3) Reference leakage: submitting the reference or template coordinates gives RMSD exactly 0, so it passes the exact check with no shape-similarity method at all. The tier is therefore mismatched with an empirical, threshold-based problem, and the verifier is gameable.",
+    "proposed_fix": "Reclassify as an empirical/statistical benchmark tier, not tier1_formal exact numeric. Specify the held-out target set, the pose file format, the RMSD definition (heavy atoms, symmetry-corrected via graph automorphisms, with or without superposition on the receptor frame), the success threshold (e.g. 2.0 A) and the metric (success rate over targets with confidence intervals). Hide the crystal references server-side and reject submissions that copy template or reference ligand coordinates. Alternatively, replace the template statement with one concrete formal claim, such as a provable property of a shape-overlap scoring function, that can be checked in Lean 4 or with exact rational arithmetic."
+  },
+  "references": [
+    "https://doi.org/10.1007/s10822-018-0142-x"
+  ]
+}

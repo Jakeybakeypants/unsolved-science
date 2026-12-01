@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21517",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "An exact-rational counterexample shows that the published criteria for Cyber Grand Challenge scoring do not determine the ranking: pooling availability checks flips the winner when an identical check record is repeated, while equal-service weighting leaves the ranking unchanged.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21517-availability-weight-rank-reversal/verify_form_21517.py",
+  "spec_issue": {
+    "loophole": "The title identifies a scoring-design problem in Formal Sciences / Computer Science / Cybersecurity & Cryptography, but the statement and criteria do not specify whether availability weights belong to check records or to services. With all other scoring inputs tied, A passes 8/10 and 1/1 checks across two services, while B passes 10/10 and 0/1. Exact pooling ranks B above A (10/11 vs 9/11). Counting the second service's same check record three times for both contestants changes neither service's measured pass rate nor the underlying observations, but exact pooling now ranks A above B (11/13 vs 10/13). Exact equal-service weighting instead gives A=9/10 and B=1/2 under both representations. The tier1_formal criterion and exact_numeric_verifier adapter name a verification method but give no scoring function or property that distinguishes these outcomes. This is a counterexample to the sufficiency of the published criteria, not a claim about the historical CGC scorer or a live verifier.",
+    "proposed_fix": "Specify the scored unit, the identity of a check event, the treatment of duplicate records versus independent trials, and the service weights before evaluation. If services are the scored units, use fixed published weights over per-service rates computed from unique events; require that duplicating an existing event record cannot change any score or rank. If independently sampled checks are the scored units, freeze or explicitly weight the sampling plan and reject duplicate event IDs. Publish the exact scoring and tie rules, add the rank-reversal fixture, and require a proof of the chosen invariance for tier1_formal; exact evaluation of finite fixtures alone does not establish that universal property."
+  },
+  "references": [
+    "https://doi.org/10.1109/msp.2018.1870877"
+  ],
+  "model_provider": "openai"
+}

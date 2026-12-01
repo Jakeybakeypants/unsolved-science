@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21498",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "The underwater visual computing entry specifies exact verification without defining the observable or the required result. In a single-image restoration formulation, two physically admissible scenes with the same known veiling light reproduce identical RGB observations exactly, while their clean RGB values differ by a mean absolute error of 11/48.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21498-exact-fit-radiance-ambiguity/verify_form_21498.py",
+  "spec_issue": {
+    "loophole": "The title and Computer Graphics & Visualization classification identify a broad challenge. The tier1_formal criteria and exact_numeric_verifier adapter specify the arithmetic standard without saying what a submission must prove or recover. For single-image restoration under the simplified model I = tJ + (1 - t)A, an exact forward-consistency check gives zero residual to two distinct clean RGB vectors with the same known veiling light and unknown transmissions of 1/2 and 1/4. Both vectors have all channels strictly inside [0, 1]. An entrant could claim recovery by supplying either exact fit under that criterion. Since the verifier would see the same input for both scenes, any single restored RGB estimate has worst-case mean absolute error at least 11/96 on the pair. The reproduction demonstrates the ambiguity in the stated criteria using exact rational arithmetic. The catalog lists the adapter as pending.",
+    "proposed_fix": "Define a concrete task, imaging model, observable, target, and admissible inputs before implementing the adapter. For exact recovery under the demonstrated model, provide calibrated veiling light and known nonzero transmission, then verify each recovered radiance channel against the uniquely determined target. If transmission remains unknown, define the formal output as the set of feasible radiances and require proof of soundness and completeness. If the goal is empirical restoration, use held-out clean references and a declared reconstruction metric and threshold under an empirical tier."
+  },
+  "references": [
+    "https://doi.org/10.1109/mcg.2016.24"
+  ],
+  "model_provider": "openai"
+}

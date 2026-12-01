@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21476",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "summary": "Spec audit of FORM-21476 (D3R Grand Challenge 2 docking pose ranking via interaction graph matching): the tier1_formal/exact_numeric_verifier pairing is mismatched with an empirical pose-ranking problem, binds to no instance, and the ranking/RMSD metrics are ambiguous. A stdlib-only repro demonstrates these defects quantitatively.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21476-docking-pose-exact-verifier-mismatc/verify_form_21476.py",
+  "spec_issue": {
+    "loophole": "FORM-21476 is an empirical docking-pose ranking problem (D3R GC2: rank poses by protein-ligand interaction graph matching), yet it is assigned tier1_formal with exact_numeric_verifier and criteria 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. (1) The statement is a generic template: no dataset, target set, scoring function, metric, or threshold is defined, so a criteria-literal exact verifier is satisfied by any trivial identity (repro: Fraction(1)+Fraction(1)==2 passes). (2) The success metric (pose RMSD vs crystal pose) is ill-defined without symmetry handling: a 180-degree flipped benzene-like ring shifted 0.5 A gives naive atom-index RMSD of about 2.04 A (fails the 2.0 A cutoff) but symmetry-corrected RMSD of 0.5 A (passes), so the same pose is both success and failure. (3) Interaction-graph/fingerprint matching scores (exact Jaccard) produce ties, so the ranking is not uniquely determined; in the repro, top-1 success depends on tie-break/input order (success in only some orderings of 24, with distinct top-1 poses of RMSD 0.9 vs 6.1 vs 3.5 A), making any reported ranking performance non-identifiable and gameable by choosing ordering. Exact verification cannot adjudicate an empirical, tie-dependent, tolerance-based metric.",
+    "proposed_fix": "Either reclassify to an empirical/benchmark tier with a fixed public dataset (specific D3R GC2 targets and crystal poses with hashes), a held-out evaluation, and a precisely defined metric, or reformulate a genuinely formal sub-problem (e.g. a defined labelled-graph matching/maximum common subgraph optimality claim on explicit graphs) with exact inputs and a checkable certificate. Specify symmetry-corrected RMSD (graph automorphism minimum) with the threshold, define a deterministic tie-break rule for equal interaction scores (or require strict total order), and bind the verifier to an explicit instance and output schema."
+  },
+  "references": [
+    "https://doi.org/10.1007/s10822-017-0046-1"
+  ],
+  "model_provider": "anthropic"
+}

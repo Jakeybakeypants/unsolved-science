@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21525",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21525 ('Grand Challenges in Cross Reality'): the entry is a generic catalog template with no concrete problem, and its docker_benchmark criteria reference an unidentified 'public baseline' with a pending verifier, so any fixed-seed result is gameable.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "FORM-21525 wraps a 'Grand Challenges' position/vision paper on cross reality (IEEE TVCG 2026, doi 10.1109/tvcg.2026.3695303) in the generic template statement, which names no concrete task, metric, dataset or success threshold. The tier2_simulation / docker_benchmark criteria ('fixed-seed benchmark container objectively beating the public baseline') refer to a baseline that is never identified, and verifiers/pending/form-21525 means no verifier exists. A submitter can therefore choose the metric, the baseline and the seed. The attached repro shows that selecting the best of 2000 seeds for a null system yields an error more than 20x smaller than the median seed, and that the statement contains none of the terms a benchmark needs. A fixed-seed pass would carry no scientific meaning. The tier is also mismatched: a grand-challenges agenda is a set of qualitative research directions, not a simulable quantity.",
+    "proposed_fix": "Replace the template with one concrete, quantitative challenge extracted from the paper (for example a named XR task with a defined metric such as motion-to-photon latency or task error rate), pin the baseline by dataset, version and numeric value, require evaluation over many held-out or verifier-chosen seeds with confidence intervals, and ship the verifier before the problem is opened. Otherwise reclassify the entry as a survey with no verification tier."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21525-cross-reality-no-concrete-benchmark/verify_form_21525.py",
+  "references": [
+    "https://doi.org/10.1109/tvcg.2026.3695303"
+  ]
+}

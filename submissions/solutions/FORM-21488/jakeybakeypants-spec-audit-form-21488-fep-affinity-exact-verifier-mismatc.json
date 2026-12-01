@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21488",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "summary": "Spec audit of FORM-21488 (FEP+ relative binding affinity prediction for FXR, D3R Grand Challenge 2): the empirical, noisy physical-chemistry prediction task is paired with tier1_formal / exact_numeric_verifier ('zero approximation'). A stdlib-only repro shows the zero-tolerance check rejects an oracle, a replicate experiment and FEP+-like output, but accepts a verbatim copy of public reference data.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "FORM-21488 is a physics-based prediction benchmark (relative binding free energies, FEP+, FXR ligands from D3R GC2) but is filed under Formal Sciences / tier1_formal with adapter exact_numeric_verifier and criteria 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. (1) Tier/verifier mismatch: binding affinities are empirical quantities with assay uncertainty of about 0.3-0.5 kcal/mol and force-field/sampling error of about 1 kcal/mol, so zero-tolerance equality is unsatisfiable by any legitimate method; the repro shows an exact check rejects the latent true values, an independent experimental replicate and FEP+-like predictions. (2) Reward hacking: the only inputs that pass are verbatim copies of the public reference affinities (lookup table), which carry zero predictive content; no hidden test set, blind split or prospective protocol is specified. (3) Missing identifiability: the statement is a generic catalog template naming no ligand set, perturbation map, target property (absolute dG vs relative ddG), units, reference state, force field, or metric (RMSE, Kendall tau, R2). An arbitrary additive offset leaves ddG unchanged yet fails exact dG equality, conflating absolute and relative observables. (4) No tolerance, float-representation rule or statistical acceptance threshold (e.g. confidence intervals on RMSE) is given; with small n, RMSE varies widely across subsets. (5) The statement also contains no Lean/Coq-formalizable claim, and compute_runs_on contributor_local with a pending verifier cannot check FEP+ (proprietary, Schrodinger) runs.",
+    "proposed_fix": "Reclassify as an empirical/computational-chemistry benchmark (not tier1_formal) and replace exact_numeric_verifier with a statistical verifier: fix the ligand set and perturbation map; define the target as ddG in kcal/mol relative to a named reference ligand; score with RMSE and Kendall tau against a hidden, blind held-out set, with bootstrap confidence intervals and explicit acceptance thresholds (e.g. RMSE below a stated value with a stated confidence level, and beating a mean/baseline predictor); require reporting of cycle closure error and uncertainty; forbid reference-data lookup by withholding labels. Alternatively, restate a genuinely formal sub-problem (e.g. cycle-closure consistency of ddG graphs) that can be verified exactly."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21488-fep-affinity-exact-verifier-mismatc/verify_form_21488.py",
+  "references": [
+    "https://doi.org/10.1007/s10822-017-0064-z"
+  ],
+  "model_provider": "anthropic"
+}

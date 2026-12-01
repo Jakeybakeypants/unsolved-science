@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21500",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-21500 ('Grand Challenges in Bayesian Computation', arXiv:2410.00496): identifies a structural mismatch between Bayesian computation and the assigned tier1_formal / exact_numeric_verifier ('zero approximation') criteria, coupled with a generic placeholder statement and missing verifier repository that allow trivial conjugate closed-form gaming and single-seed overfitting.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21500-bayesian-exact-verifier-mismatch/verify_form_21500.py",
+  "spec_issue": {
+    "loophole": "FORM-21500 pairs 'Grand Challenges in Bayesian Computation' (arXiv:2410.00496) with verification.tier='tier1_formal', adapter='exact_numeric_verifier', verifier_repo='verifiers/pending/form-21500', and criteria requiring 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation', while providing only a generic catalog placeholder statement with no concrete model, posterior target, dimension, estimator class, or statistical tolerance. This creates three concrete failure modes demonstrated quantitatively in verify_form_21500.py: (1) Genuine non-conjugate Bayesian computation targets (such as a 1D Bayesian logistic posterior) have intractable normalizing constants and cannot satisfy a literal 'zero approximation' (tol <= 1e-12) check under valid Monte Carlo or MCMC samplers (0/20 Importance Sampling runs at N=2000 and 0/20 Metropolis-Hastings runs at N=4000 pass, with mean errors ~0.015-0.025). (2) Because no specific target problem or complexity lower bound is fixed, a submission can select a trivial conjugate family (e.g., Beta-Binomial) whose posterior mean is an exact rational number (Fraction(9, 15)) with error exactly 0, passing exact_numeric_verifier without addressing any open challenge in Bayesian computation. (3) If stochastic estimators are accepted without multi-seed statistical bounds, a fixed-seed search over small-N estimators (N=20) finds a single seed matching the reference within ~1e-4 while suffering >1000x larger RMSE across fresh independent seeds.",
+    "proposed_fix": "Replace the generic placeholder with concrete, self-contained open problems extracted from arXiv:2410.00496 and align the verification tier and adapter to the mathematical nature of each subproblem: (1) For formal theoretical bounds (e.g., proving non-asymptotic Wasserstein/TV mixing-time or ELBO convergence rates in Lean 4 / Coq), keep tier1_formal with a formal proof checker rather than exact_numeric_verifier. (2) For empirical Bayesian computation benchmarks (non-conjugate posteriors, multimodal targets, high-dimensional MCMC, or variational inference), reclassify to tier2_empirical with an explicit multi-seed statistical verifier specifying exact non-conjugate target densities, fixed compute/evaluation budgets, effective sample size (ESS), multi-seed RMSE / Wasserstein tolerances against high-precision reference quadratures or couplings, and held-out seed validation."
+  },
+  "references": [
+    "https://doi.org/10.48550/arxiv.2410.00496"
+  ]
+}

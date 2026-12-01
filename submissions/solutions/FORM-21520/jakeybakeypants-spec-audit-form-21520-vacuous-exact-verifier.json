@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21520",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21520 (hybrid-system HPC 'grand challenges' paper): the open-ended title question has no formal statement, yet it is paired with tier1_formal / exact_numeric_verifier / zero-approximation criteria. Any trivial exact identity satisfies the stated criteria, and contradictory claims both pass. Real HPC measurements cannot pass an exact check.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21520-vacuous-exact-verifier/verify_form_21520.py",
+  "spec_issue": {
+    "loophole": "FORM-21520 is derived from a 2015 discussion paper whose title is a qualitative question ('will grand challenges be solved?'). The statement is a generic catalog template with no formal claim, no parameters (machine model, workload, N, precision) and no acceptance target. It is nevertheless assigned tier1_formal with adapter exact_numeric_verifier and the criteria 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. Under those criteria, with the verifier repo still 'pending', a payload such as 1/2+1/2==1 is an exact verification, and it is accepted equally as a 'YES' answer or a 'NO' answer. The reproduction script shows contradictory submissions and an empty identity list all pass. Second, the real subject (speedup and efficiency on CPU/GPU hybrid systems) is empirical and measured in floating point. An exact, zero-approximation check rejects honest measurements (Fraction(10.0/3.0) != 10/3) and can only accept idealised rational models such as Amdahl's law, which say nothing about hybrid hardware. This is a tier/verifier mismatch and an identifiability gap. The domain label 'Formal Sciences' is also questionable for an applied HPC position paper.",
+    "proposed_fix": "Withdraw the tier1_formal/exact_numeric_verifier assignment until a concrete, formalizable claim is extracted from the paper, for example a theorem about speedup bounds under a stated hybrid cost model with explicit parameters. The verifier must bind the payload to that claim by checking a named theorem or statement and rejecting payloads that do not reference it. If the question stays empirical, move it to an empirical tier with a stated benchmark suite, hardware spec, metric definition, tolerance and held-out workloads, and reclassify the domain accordingly."
+  },
+  "references": [
+    "https://doi.org/10.20537/2076-7633-2015-7-3-429-437"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21481",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21481 (D3R Grand Challenge 2015 shape-similarity pose prediction): the entry pairs an empirical docking benchmark with tier1_formal / exact_numeric_verifier and a 'zero approximation' criterion. A stdlib-only repro shows pose-RMSD verdicts flip with symmetry handling, bitwise-exact RMSD equality depends on atom order, and the public reference scores 0.0.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21481-exact-verifier-docking-rmsd-mismatc/verify_form_21481.py",
+  "spec_issue": {
+    "loophole": "FORM-21481 wraps an empirical docking-evaluation paper (D3R Grand Challenge 2015, shape-similarity pose prediction, doi 10.1007/s10822-016-9931-2) in tier1_formal with the exact_numeric_verifier adapter and the criterion 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. Four concrete defects are shown in the repro. (1) The pose-success metric (ligand RMSD vs crystal pose, usually 2 A) is not defined: for a palindromic 9-atom ligand, a physically identical pose with reversed labels gets naive RMSD 7.746 A (FAIL) but symmetry-corrected RMSD 0.0 (PASS), so the verdict depends on the unstated convention. (2) 'Zero approximation' is ill-posed for floating-point RMSD: with identical pose and reference, permuting atom order changes the float result in many of 200 random trials, so bitwise equality is order-dependent and no tolerance is given. (3) There is no hidden or held-out complex set and no prospective-prediction protocol or method-provenance check, with compute_runs_on=contributor_local. Submitting the public reference coordinates yields RMSD exactly 0.0. (4) The statement is a generic catalog template with no theorem, numeric target, dataset, or acceptance threshold. A vacuous Lean proof of True would literally satisfy the criteria, and an empirical benchmark cannot be adjudicated by a formal or exact tier.",
+    "proposed_fix": "Retier the problem to an empirical/benchmark tier with a statistical verifier, or replace it with a concrete formal statement. Define the metric precisely: heavy-atom, symmetry-corrected RMSD without re-alignment, with an explicit threshold and a numeric tolerance. Fix a deterministic summation order, such as math.fsum over canonically ordered atoms. Use a hidden holdout set of protein-ligand complexes not distributed to contributors. Require reporting of the method and training/template exclusion rules. Reject trivial submissions that copy the reference or template ligand, and state the exact theorem and Lean/Coq statement if the formal tier is kept."
+  },
+  "references": [
+    "https://doi.org/10.1007/s10822-016-9931-2"
+  ]
+}

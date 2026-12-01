@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21483",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21483 (macrocycle docking with Convex-PL, AutoDock Vina and RDKit in D3R Grand Challenge 4). The entry is an empirical molecular-docking benchmark but is labelled tier1_formal with an exact_numeric_verifier demanding zero-approximation proof. It also has no concrete problem statement, and the success metric is unspecified. A stdlib-only toy docking repro shows seed-dependent success rates, cherry-pickable fixed seeds, and RMSD-convention flips.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "FORM-21483 has a tier/verifier mismatch plus missing constraints. (1) The source (D3R GC4 macrocycle docking with Convex-PL, Vina, RDKit) is an empirical, stochastic, floating-point pose-prediction exercise, yet the entry is tier1_formal / exact_numeric_verifier with criteria 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. No theorem, exact identity or fixed numeric target exists to verify. (2) The statement is a generic template that names no concrete problem, target set, success metric, threshold or baseline. (3) Without a metric spec, a docking verifier can be gamed. The repro uses a toy 12-atom rigid ring with a Gaussian-well scoring function and a seeded hill-climb docker. Success rate differs between seed sets, so a stored seed that 'exactly reproduces' a success hides the failing seeds (fixed-seed cherry-picking). Symmetric ring poses pass under symmetry-corrected RMSD but fail under naive atom-index RMSD, so the verdict flips on an unstated convention, and a low docking score does not guarantee a correct pose (score and pose accuracy are conflated). The catalog entry does not fix RMSD definition, symmetry handling, success threshold, seed policy, number of independent runs, or held-out ligand/receptor set.",
+    "proposed_fix": "Re-tier to an empirical or statistical tier with an explicit empirical verifier, or replace the entry with a concrete formal sub-problem that has a decidable exact check. For the docking problem, fix the target set (e.g. the D3R GC4 macrocycle ligands with released crystal poses), define pose-RMSD with symmetry-corrected heavy-atom matching and a threshold such as 2.0 A, and require a seed-averaged success rate over at least 50 independent seeds with a confidence interval. Compare against stated baselines (Vina, Convex-PL), keep a held-out set, and report score and pose accuracy as separate observables."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21483-tier1-exact-vs-stochastic-docking/verify_form_21483.py",
+  "references": [
+    "https://doi.org/10.1007/s10822-019-00263-3"
+  ]
+}

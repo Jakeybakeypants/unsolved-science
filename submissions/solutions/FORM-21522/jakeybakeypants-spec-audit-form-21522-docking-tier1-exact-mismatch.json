@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21522",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21522 (docking-undocking combination, D3R Grand Challenge 2015): the entry is labelled tier1_formal with exact_numeric_verifier and a 'zero approximation' Lean/Coq criterion, but the source is an empirical computational-chemistry study. The repro (stdlib only) shows that exact float equality is ill-defined, that public reference data allows a trivial RMSD 0 answer, and that a seed search over random rankings inflates Spearman correlation.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21522-docking-tier1-exact-mismatch/verify_form_21522.py",
+  "spec_issue": {
+    "loophole": "FORM-21522 pairs an empirical molecular-docking paper (D3R Grand Challenge 2015, HSP90/MAP4K4 pose prediction and affinity ranking) with tier1_formal, exact_numeric_verifier and the criterion 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. Three defects follow, each demonstrated in the repro. (1) The statement is a generic template with no concrete claim, target set, observable, metric or threshold, so there is nothing to prove or compare exactly; docking outputs (pose RMSD, free-energy or affinity estimates, rankings) are floating-point and force-field dependent, and the repro shows the same pose gives dozens of distinct RMSD bit patterns under atom reordering, so 'zero approximation' either rejects honest reproductions or depends on an unspecified summation order. (2) No hidden holdout is defined and the D3R 2015 crystal structures and affinities are public, so copying reference coordinates gives RMSD exactly 0.0 and passes an exact check without any docking or undocking method. (3) Pose RMSD, affinity ranking (Spearman or Kendall) and free-energy error are conflated, and no compound set size or seed policy is fixed; best-of-N random rankings reach Spearman about 0.9 on 10 compounds and over 0.6 on 20, so a seed-searched random submission looks like skill. The tier1_formal label is a tier/verifier mismatch because the problem is not a Lean/Coq-checkable theorem.",
+    "proposed_fix": "Retier the problem to an empirical or statistical tier with a concrete verifier. Fix the exact D3R 2015 target and compound lists with checksums, and keep experimental poses and affinities as a hidden holdout. Define a single primary metric (for example heavy-atom symmetry-corrected pose RMSD, or Kendall tau with a specified tie rule) with an explicit numeric threshold and tolerance, and specify the canonical atom order and summation. Require predictions from a deterministic, versioned docking-undocking pipeline, with multiple seeds and bootstrap confidence intervals, compared against random and naive-docking baselines. Drop the 'zero approximation' and Lean/Coq language, or restate a genuinely formal sub-claim."
+  },
+  "references": [
+    "https://doi.org/10.1007/s10822-016-9979-z"
+  ]
+}

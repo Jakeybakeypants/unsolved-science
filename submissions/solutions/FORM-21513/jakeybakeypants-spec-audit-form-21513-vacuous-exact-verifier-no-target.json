@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21513",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21513 (IEEE CAS Society conferences' Grand Challenges and IEEE standards): the entry pairs a policy/standards-process magazine article with tier1_formal + exact_numeric_verifier and no formal statement, target quantity or threshold, so any trivial exact identity or vacuous Lean theorem satisfies the criteria.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21513-vacuous-exact-verifier-no-target/verify_form_21513.py",
+  "spec_issue": {
+    "loophole": "FORM-21513 is a catalog entry for an IEEE CAS Magazine article about open innovation, conference grand challenges and standards development. The article is a policy/process piece, not a formal or numeric claim. Despite that, the entry is assigned tier1_formal with adapter exact_numeric_verifier, and its criteria read 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. The statement is a generic template ('Ready for anti-loophole formalization...') that defines no theorem, instance, target quantity, expected value, threshold or comparator. The verifier directory is 'verifiers/pending/form-21513', so no problem-specific predicate exists. Under the literal criteria, a verifier can only check that a Lean file has no sorry or that some exact rational identity holds. The attached repro implements exactly that literal check. It accepts 4 of 4 unrelated trivial artifacts: 1+1=2, a telescoping sum equal to 99/100, 'theorem t : True := trivial', and '2+2=4 := rfl'. It rejects only the float control. None of these has anything to do with the source paper, and the spec has 0 of 8 problem-binding fields. This is a tier/verifier mismatch plus a vacuous-acceptance reward-hacking vector: a contributor could claim a 'verified' solution to an 'open frontier' with a trivial proof.",
+    "proposed_fix": "Either (a) reclassify the entry to a non-formal tier such as a literature/qualitative or expert-review tier and remove the exact_numeric_verifier adapter, or (b) replace the template statement with a concrete formalizable claim from the paper. That claim needs an explicit Lean/Coq theorem statement (fixed name and type, checked against a pinned reference file) or a fixed instance with a named target quantity, exact expected value, comparator and threshold. The verifier must check the submitted proof's statement against the pinned statement, reject trivial or unrelated theorems, and forbid sorry/axiom/native_decide. Until then, mark spec_audit as failed and do not accept solutions."
+  },
+  "references": [
+    "https://doi.org/10.1109/mcas.2024.3481391"
+  ]
+}

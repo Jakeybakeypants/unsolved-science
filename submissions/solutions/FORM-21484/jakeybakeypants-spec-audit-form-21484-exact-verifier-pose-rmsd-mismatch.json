@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21484",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21484 (Monte Carlo on the manifold and MD refinement for protein-ligand binding pose prediction, 2017 D3R Grand Challenge). The empirical docking/MD benchmark is paired with tier1_formal / exact_numeric_verifier ('zero approximation', Lean/Coq), which is a tier/verifier mismatch. No metric, dataset, atom mapping, symmetry rule or threshold is defined, and the criteria admit trivial exploits. The repro script demonstrates this quantitatively.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21484-exact-verifier-pose-rmsd-mismatch/verify_form_21484.py",
+  "spec_issue": {
+    "loophole": "FORM-21484 is an empirical, force-field-dependent protein-ligand pose-prediction benchmark (D3R 2017, Monte Carlo on the manifold plus MD refinement) classified as Formal Sciences, tier1_formal with exact_numeric_verifier and the criteria 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. There is no formal theorem to prove, and no exact numeric quantity exists for the verifier to check. The statement is a generic catalog template that defines no target complexes, reference structures, metric (ligand RMSD), pass threshold, atom-mapping or symmetry convention, or blind/held-out protocol. The repro shows: (1) a symmetry-equivalent ring-flipped ligand pose scores 1.4 A with index-matched RMSD but about 0 A with symmetry correction, so the verdict depends on an unspecified convention; (2) bit-exact equality of RMSD for an identical pose varies with atom or summation order (forward, reversed, interleaved, fsum), so 'zero approximation' is ill-defined in floating point; (3) a 2 A threshold flips pass/fail under a 1e-12 A perturbation; (4) submitting the public experimental reference pose yields RMSD exactly 0.0, an unearned perfect score, because nothing prevents leakage or requires a prediction method. A submitter can therefore pass or fail an 'exact' check by choices unrelated to the science.",
+    "proposed_fix": "Reclassify away from tier1_formal/exact_numeric_verifier to an empirical or statistical tier with a pinned benchmark. Specify the D3R complexes and held-out references, the metric (symmetry-corrected heavy-atom ligand RMSD with a named algorithm, e.g. graph-isomorphism minimum), the success threshold with tolerance (e.g. <=2.0 A with a stated margin), and the success-rate aggregate over complexes. Require blind predictions generated without access to the reference, with multiple seeds and confidence intervals, and replace bitwise equality with a stated numeric tolerance. Alternatively, restate a genuinely formal sub-problem (e.g. a provable property of MC sampling on the manifold) with a Lean/Coq statement."
+  },
+  "references": [
+    "https://doi.org/10.1007/s10822-018-0176-0"
+  ]
+}

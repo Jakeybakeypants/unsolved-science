@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21521",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "summary": "Spec audit of FORM-21521 (D3R Grand Challenge 4 SMILES deep-learning affinity prediction): the empirical regression task is paired with tier1_formal / exact_numeric_verifier ('zero approximation'). Repro (stdlib only) shows that this criterion rejects every noisy honest predictor, accepts a lookup-table memorizer of a fixed public test set, and leaves the metric unspecified so RMSE and rank metrics give opposite model orderings.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21521-d3r-affinity-exact-verifier-mismatc/verify_form_21521.py",
+  "spec_issue": {
+    "loophole": "FORM-21521 is an empirical machine-learning regression task (predict protein-ligand binding affinity from SMILES for D3R Grand Challenge 4; experimental labels with measurement noise), yet it is classed tier1_formal with adapter exact_numeric_verifier and criteria 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. Three defects, each demonstrated by the repro script. (1) Tier/verifier mismatch: no theorem exists to prove, and under a zero-tolerance equality check an honest predictor with a 0.8 pKd error fails on 100/100 ligands, so the problem cannot be solved legitimately. (2) Reward hacking: a lookup table keyed on the fixed public test ligand IDs or SMILES returns the labels exactly, passes the zero-approximation check with RMSE 0, and has no generalization (RMSE about 1.3 on fresh ligands versus 0.8 for the honest model). (3) Missing specification: the statement is a generic catalog template that gives no dataset, split, target (pKd, IC50, or ΔG), metric (RMSE, Pearson, Spearman, Kendall tau, or the GC4 ranking scores), threshold, or leakage rules. Rankings are not invariant to this choice: a perfectly rank-ordered but offset model (Spearman=1, RMSE about 3) beats a calibrated noisy model on Spearman and Kendall, but loses on RMSE.",
+    "proposed_fix": "Reclassify as an empirical/statistical tier with a held-out-benchmark verifier rather than tier1_formal exact verification. Pin the dataset (D3R GC4 target, such as the BACE or Cathepsin S subsets, or an explicit pinned file hash), the target quantity and units, a scaffold- or time-split with hidden test labels (or a server-side evaluation), and one primary metric (for example Spearman rho and RMSE with a stated threshold and bootstrap confidence intervals). Forbid test-label lookup by requiring that the submitted code and weights run on hidden fresh ligands, and report the metric with tolerance and uncertainty instead of exact equality. If a formal problem is wanted, replace it with a precisely stated mathematical claim."
+  },
+  "model_provider": "anthropic"
+}

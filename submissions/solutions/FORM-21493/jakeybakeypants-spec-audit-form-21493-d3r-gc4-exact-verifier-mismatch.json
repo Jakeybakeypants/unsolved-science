@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21493",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21493 (Benchmarking ensemble docking methods in D3R Grand Challenge 4). The entry pairs an empirical computational drug-discovery benchmark (pose RMSD, affinity ranking) with tier1_formal / exact_numeric_verifier / 'zero approximation' criteria and a generic template statement. Stdlib-only repro shows that RMSD is not bitwise reproducible, that exact RMSD is almost never rational, that reference-leaking oracle ensemble selection inflates pose success, and that best-of-N ranking search inflates Kendall tau on a small set.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21493-d3r-gc4-exact-verifier-mismatch/verify_form_21493.py",
+  "spec_issue": {
+    "loophole": "FORM-21493 has no concrete problem statement, only the catalog template 'Ready for anti-loophole formalization'. Its verification block is tier1_formal with exact_numeric_verifier and the criteria 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. The source paper benchmarks ensemble docking on D3R Grand Challenge 4, which is empirical. Its metrics are pose RMSD to crystal structures and affinity-ranking statistics such as Kendall tau or Spearman on a small set of BACE/CatS ligands. This causes four defects, each demonstrated in the repro. (1) Tier/verifier mismatch: no theorem exists to prove, and RMSD involves a square root. For integer-grid poses, exact RMSD was rational in only a tiny fraction of 2000 random pairs, so 'zero approximation' equality is ill-defined. (2) Non-reproducibility: the same pose gives many distinct bitwise float RMSD values depending on atom or summation order (300 orderings gave many distinct values), so an exact-equality verifier rejects honest results or must silently add a tolerance. (3) Reference leakage: no rule forbids using the crystal reference for ensemble member or pose selection. Best-of-50 oracle selection reaches roughly 80% success below 2 A against roughly 3% for an honest top-1 pick in the simulation. (4) Small-set overfitting: on n=20 items, best-of-5000 random rankings reaches Kendall tau around 0.5-0.6 on the scored set but about 0 on fresh data. The criteria specify no hidden or blind test split, ligand/protein set, receptor ensemble definition, RMSD protocol (symmetry, alignment), ranking metric, confidence intervals or baseline. The subfield and domain (Formal Sciences / Computer Science / AI & ML) also misclassify what is structure-based drug design and computational chemistry.",
+    "proposed_fix": "Replace the template with a concrete empirical task. Fix the D3R GC4 target set, receptor-ensemble construction rules, and the symmetry-corrected RMSD protocol. Use a blind hidden-label split evaluated by a server-side verifier, and forbid use of reference coordinates and affinities at prediction time. Pre-register the metrics (top-1 RMSD<2 A success rate, Kendall tau, Spearman) with bootstrap confidence intervals and a baseline such as single-receptor docking. Use an empirical tier with explicit tolerances, for example 1e-6 relative for deterministic recomputation, instead of 'zero approximation' exact verification. Reserve tier1_formal for statements with a Lean/Coq theorem, and reclassify the entry to Chemistry or Computational Biology (structure-based drug design)."
+  },
+  "references": [
+    "https://doi.org/10.1007/s10822-021-00433-2"
+  ]
+}

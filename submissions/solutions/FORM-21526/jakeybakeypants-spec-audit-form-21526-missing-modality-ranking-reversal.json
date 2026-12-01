@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21526",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "FORM-21526 names missing-modality speaker identification, but its exact verification criterion leaves modality weighting undefined. On the same 1,000 synthetic trials, exact pooled accuracy ranks a system with 0% missing-stream accuracy first by 90% to 89%. Exact equal-condition accuracy reverses the ranking by 85% to 50%.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21526-missing-modality-ranking-reversal/verify_form_21526.py",
+  "spec_issue": {
+    "loophole": "The title identifies an empirical speaker-identification challenge in the catalog's Formal Sciences / Computer Science / Natural Language Processing classification. The tier1_formal criterion and exact_numeric_verifier adapter specify arithmetic exactness while leaving the scored trial conditions and their aggregation undefined. The reproduction holds the synthetic trials and predictions fixed and shows that two exact accuracy calculations give opposite rankings. Pooled accuracy gives complete-input trials nine times the weight of missing-stream trials and rewards a system that fails every missing-stream trial. The counterexample applies to the inline catalog criteria. The source evaluation plan and pending verifier implementation were not inspected.",
+    "proposed_fix": "Specify and version the trial protocol, permitted modalities, language and missingness strata, and official score, including the weights, decision rule, and treatment of failed predictions. If each required missing-stream condition needs usable performance, publish a per-condition minimum alongside the aggregate. Classify model performance as empirical benchmark verification and use exact rational arithmetic where appropriate to reproduce the finite-set score. Reserve tier1_formal for a separately stated theorem with explicit assumptions and a checkable proof."
+  },
+  "references": [
+    "https://doi.org/10.48550/arxiv.2603.24569"
+  ],
+  "model_provider": "openai"
+}

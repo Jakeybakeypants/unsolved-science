@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21499",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-21499 specifies exact arithmetic but not the navigation claim to be verified. The reproduction gives two terrains with identical observations at 45 raster samples and the same exact 12 m graph optimum. The only collision-free route switches between terrains, so even a randomized planner using only those observations cannot guarantee more than 50% safe completion.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21499-raster-safety-aliasing/verify_form_21499.py",
+  "spec_issue": {
+    "loophole": "The historical Team Desert Buckeyes title identifies a robotics paper, not a theorem, benchmark instance, or success predicate. Formal Sciences / Computer Science / Robotics is a reasonable classification, but neither it nor the title gives the tier1_formal / exact_numeric_verifier pairing an acceptance target. The criteria demand zero approximation without specifying what must be proved. In the reproduction, an exact shortest-path certificate on a sampled corridor graph and an exact check that all raster samples are clear give identical results in two terrains. Yet exact swept-disk collision checks give opposite safety outcomes: the same certified 12 m route is safe in one terrain and collides in the other. Each terrain has a safe route, but it cannot be identified from the specified raster alone. This demonstrates a gap in the published criteria, not a bypass of the pending adapter or a claim about the team's actual sensors.",
+    "proposed_fix": "State a concrete claim and make the adapter verify that claim rather than an unspecified exact calculation. For a tier-1 geometry task, publish the permitted terrain representation, vehicle footprint, route semantics, and required swept-footprint clearance, and specify whether the certificate must also prove optimality among feasible routes. If submissions receive only sampled observations, define which terrains are consistent with those samples and require either a safety guarantee over that class under explicit sensing assumptions or an explicitly scored abstention. If the intended result is empirical Grand Challenge performance, use an empirical tier with a fixed test protocol and separate completion and collision metrics; do not count exact graph arithmetic as verification of field performance."
+  },
+  "references": [
+    "https://doi.org/10.1002/rob.20138"
+  ],
+  "model_provider": "openai"
+}

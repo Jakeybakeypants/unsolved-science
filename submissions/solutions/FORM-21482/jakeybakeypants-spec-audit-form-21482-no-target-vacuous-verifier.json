@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21482",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21482 (UML&AADL '2007 grand challenges): the statement is a generic catalog template naming no concrete problem, while the tier1_formal / exact_numeric_verifier criteria define no target quantity or predicate, so any exact true claim is accepted. Repro shows 27900 vacuous claims pass.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21482-no-target-vacuous-verifier/verify_form_21482.py",
+  "spec_issue": {
+    "loophole": "FORM-21482 is derived from a 2007 UML&AADL workshop grand-challenges report (software engineering, modelling-language integration), a position-style source with no theorem, number or identity to verify. The statement is only a template ('Peer-reviewed open frontier (2007, 14 citations)...') with no concrete problem. The criteria demand 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation' but specify no target statement, reference value, or predicate. Consequently exact_numeric_verifier can only check internal consistency of a submitted claim, and any trivially true exact claim (e.g. 2*3+1 == 7) unrelated to UML/AADL passes. The repro demonstrates acceptance of 4/4 unrelated claims and 27900 distinct vacuous claims in a small box. This is a tier/verifier mismatch: a qualitative engineering research agenda is assigned tier1_formal with an exact numeric adapter, making the problem non-falsifiable and open to reward hacking.",
+    "proposed_fix": "Either reclassify as a non-verifiable survey/agenda entry (e.g. tier3 community review) or replace the statement with one concrete, formally specified challenge from the source (such as a precise semantic-consistency property between UML and AADL models) with a fixed Lean 4 or Coq theorem statement the verifier checks the submitted proof against, and a pinned reference predicate rather than a free-form exact claim."
+  },
+  "references": [
+    "https://doi.org/10.1145/1366546.1366547"
+  ]
+}

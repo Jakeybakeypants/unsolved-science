@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21514",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-21514 ('Grand Challenges within IB: Conducting Qualitative Research in the Covid Environment'): identifies a domain/tier mismatch wrapping a qualitative International Business methodology paper under Formal Sciences / Statistics simulation, an unimplemented verifier (verifiers/pending/form-21514) with an unanchored fixed-seed local benchmark criterion susceptible to trivial seed memorization, and missing estimand/metric definitions.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21514-fixed-seed-qualitative-mismatch/verify_form_21514.py",
+  "spec_issue": {
+    "loophole": "FORM-21514 exhibits three concrete specification loopholes. First, domain/tier mismatch: the cited source (doi:10.46697/001c.25436) discusses qualitative field-research challenges in International Business during COVID-19 (remote interviews, rapport, access, ethics), yet the catalog assigns it to Formal Sciences > Statistics > Survey Methodology with tier2_simulation (docker_benchmark) and a generic boilerplate statement without formulating any quantitative or mathematical problem. Second, fixed-seed local reward hacking: verification.criteria accepts a 'fixed-seed benchmark container objectively beating the public baseline' with compute_runs_on='contributor_local' and a pending verifier (verifiers/pending/form-21514). As demonstrated quantitatively in verify_form_21514.py, an estimator that memorizes the fixed-seed draw achieves 0.0000 error (100% apparent improvement over the baseline) on the fixed seed while collapsing on 50 held-out seeds. Third, undefined estimand and baseline: neither a dataset/DGP, nor a pinned public baseline, nor statistical validity bounds (bias, RMSE, coverage) are specified, allowing trivial metric gaming such as predicting a constant with zero variance and massive bias.",
+    "proposed_fix": "1) Reclassify or withdraw the qualitative International Business commentary from Formal Sciences / tier2_simulation, or replace the generic catalog summary with a concrete quantitative Survey Methodology problem (e.g., non-response bias correction under pandemic interview-mode shifts) with an explicit estimand and DGP. 2) Implement verifiers/pending/form-21514 with a pinned public baseline and replace contributor-local fixed-seed evaluation with server-side multi-seed evaluation on hidden held-out seeds. 3) Enforce joint statistical validity criteria (e.g., upper bounds on bias and RMSE alongside nominal 95% confidence interval coverage) to block single-metric gaming."
+  },
+  "references": [
+    "https://doi.org/10.46697/001c.25436"
+  ]
+}

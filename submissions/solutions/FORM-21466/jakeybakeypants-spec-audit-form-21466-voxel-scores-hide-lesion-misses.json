@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21466",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python standard library"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "Demonstrates an exact metric ambiguity in the specification for the MICCAI 2008 3D MS lesion segmentation challenge. Two masks have identical voxel confusion counts, Dice, and IoU, yet detect 10 of 10 versus 1 of 10 reference lesions. The Formal Sciences / Computer Vision entry specifies exact arithmetic without defining the empirical endpoint the verifier must check.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21466-voxel-scores-hide-lesion-misses/verify_form_21466.py",
+  "spec_issue": {
+    "loophole": "The title identifies a clinical 3D MS lesion segmentation challenge, but tier1_formal and exact_numeric_verifier require only a formal proof or exact verification with zero approximation. The criteria specify neither a theorem to prove nor the images, reference masks, scoring rule, or threshold needed for a benchmark result. An exact voxel-only verifier consistent with those criteria cannot distinguish the two masks in the repro: both have (TP, FP, FN, TN) = (4096, 0, 9, 59895) and Dice = 8192/8201. With 6-connected reference components and a hit defined as one predicted component covering at least half of a reference lesion, one mask detects all 10 lesions and the other detects only 1. Exact arithmetic does not resolve the 90-percentage-point difference. This demonstrates ambiguity in the catalog criteria, not a bypass of the historical MICCAI scorer or of a deployed adapter.",
+    "proposed_fix": "Use an empirical benchmark tier for segmentation performance and pin the challenge dataset version, held-out split, reference masks, label conventions, and image grid or resampling policy. Pin the official scoring protocol if reproducing the historical challenge; otherwise explicitly version any replacement. Specify both voxel and lesion-level endpoints, including connectivity, overlap and split/merge matching rules, empty-case handling, patient-level aggregation, and acceptance thresholds. Add the paired masks as a scorer regression test so that identical voxel scores cannot hide the lesion-recall difference. Retain exact arithmetic for discrete score calculation where appropriate; reserve formal verification for a separately stated theorem."
+  },
+  "references": [
+    "https://doi.org/10.54294/0ypjxr"
+  ],
+  "model_provider": "openai"
+}

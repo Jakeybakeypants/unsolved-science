@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21510",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21510 (Grand Challenges for Predictive Modeling in Small Molecule Drug Discovery). The entry pairs an empirical ML and cheminformatics perspective paper with tier1_formal and exact_numeric_verifier, but defines no theorem, dataset, split, metric or payload schema. A stdlib-only repro shows that a trivial identity (2+2=4) passes as an exact verification, and that a lookup-table memorizer gets exact SSE 0 on a fixed benchmark while performing about 2x worse than a generalizing model on fresh molecules.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21510-tier1-exact-verifier-vacuous-memori/verify_form_21510.py",
+  "spec_issue": {
+    "loophole": "FORM-21510 has a tier/verifier mismatch and no concrete problem. The statement is a catalog template ('Ready for anti-loophole formalization') for a ChemRxiv perspective on predictive modeling in small-molecule drug discovery, which is an empirical ML/cheminformatics topic. Its criteria require 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation' under tier1_formal / exact_numeric_verifier. No theorem, target quantity, dataset, split, metric, or payload schema is specified. Consequences, demonstrated in the repro: (1) any true arithmetic identity such as 2+2=4 satisfies an exact-numeric check and is unrelated to the problem; (2) if a benchmark is defined as a fixed public dataset, a lookup-table memorizer reports exactly zero SSE on it, while its RMSE on fresh molecules is about 2x that of a model that captures the true structure-activity relation, so exact verification rewards leakage and memorization; (3) the zero-approximation rule rejects a perfect model whose outputs carry 1e-12 float noise, so exact equality cannot be applied to real model outputs and no tolerance rule is given. The domain is also misleading: a drug-discovery and cheminformatics problem is filed under Formal Sciences / Computer Science, with no formal object to prove.",
+    "proposed_fix": "Either retier the problem to an empirical tier and replace the template statement with one concrete task from the source paper. That task needs a named dataset with a hash, a scaffold or time-based split, a hidden held-out test set that is rotated or served by the verifier, a specified metric (e.g. RMSE or AUROC) with a tolerance and confidence interval, and a leakage and duplicate check. Or, if tier1_formal is kept, state a precise formal theorem or exact combinatorial claim and give the exact payload schema, so that trivially true identities cannot satisfy the verifier. Also reclassify the field to cheminformatics or computational drug discovery."
+  }
+}

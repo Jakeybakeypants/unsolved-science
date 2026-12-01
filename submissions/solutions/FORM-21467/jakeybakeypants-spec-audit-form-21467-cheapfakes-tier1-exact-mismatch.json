@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21467",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21467 (Grand Challenge On Detecting Cheapfakes, arXiv:2304.01328): the entry pairs an empirical computer-vision detection challenge with tier1_formal / exact_numeric_verifier 'zero approximation' criteria, and the statement is a generic template with no concrete formal claim, dataset, metric or threshold.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21467-cheapfakes-tier1-exact-mismatch/verify_form_21467.py",
+  "spec_issue": {
+    "loophole": "FORM-21467 is a catalog wrapper around the ACM MM 2023 Grand Challenge on Detecting Cheapfakes (out-of-context image/caption detection), an empirical machine-learning task. It is assigned tier1_formal with exact_numeric_verifier and criteria requiring a Lean/Coq proof or exact zero-approximation numeric verification. No formal statement exists to prove, and the statement text is a generic template naming no dataset, metric (accuracy/F1), split, threshold or target score. Any submitted result is a finite-sample statistic: the repro shows the same detector's accuracy varies across test splits (spread >0.05 at N=200), a threshold tuned on one fixed split inflates accuracy relative to fresh data, and a lookup table on public items scores 100% with no detection ability. So the tier/verifier is mismatched with the problem, and the verifier is gameable by fixed-split overfitting and memorization or is vacuous.",
+    "proposed_fix": "Either reclassify to an empirical tier (e.g. tier3 benchmark) with a named dataset, held-out hidden test split, fixed metric (e.g. F1 / accuracy with confidence interval), and a threshold to beat; or replace the entry with a concrete formal statement (e.g. a provable bound) and a real verifier. Remove the generic template statement and state a single measurable, falsifiable target."
+  },
+  "references": [
+    "https://doi.org/10.48550/arxiv.2304.01328"
+  ]
+}

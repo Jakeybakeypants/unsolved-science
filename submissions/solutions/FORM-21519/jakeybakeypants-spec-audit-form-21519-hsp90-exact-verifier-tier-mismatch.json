@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21519",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21519 (HSP90 residue-interaction scoring function, D3R Grand Challenge 2015). The entry is an empirical docking/scoring-function study, but it is labelled Formal Sciences, tier1_formal, with exact_numeric_verifier and a Lean/Coq or zero-approximation criterion. No formal statement exists, and the statement text is a generic template. A stdlib-only synthetic repro shows an exact-arithmetic rank-correlation check is gamed by a memorizing lookup table (rho exactly 1) and is ambiguous under tie-handling conventions.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21519-hsp90-exact-verifier-tier-mismatch/verify_form_21519.py",
+  "spec_issue": {
+    "loophole": "FORM-21519 is a 2016 computational-chemistry paper on using interactions with specific HSP90 residues as a docking scoring function, validated empirically on D3R Grand Challenge 2015 data. The catalog nevertheless assigns domain 'Formal Sciences' / Computer Science, verification.tier 'tier1_formal', adapter 'exact_numeric_verifier', and criteria 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. The scientific claim is statistical and empirical, so no theorem or exact numeric identity can be verified, and the statement text is only a generic template with no concrete target metric, dataset, residue set, or threshold. Any exact verifier must therefore be invented, and the repro shows three failure modes on a synthetic 180-ligand, 5-residue contact model. (1) Memorization: a lookup table keyed by ligand id achieves Spearman rho exactly 1 (verified with Fractions) and passes any 'exact' threshold with no residue-interaction information. On a fresh ligand set with the same ids its rho collapses to about 0, while the genuine contact-count scorer keeps its modest correlation. (2) Tie ambiguity: a residue-contact count has only a handful of distinct values across 180 ligands, so rank correlation depends on the tie convention. Average ranks, random ordinal tie-breaks, and label-leaking tie-breaks give different 'exact' rho values, and the leaking variant exceeds every random-ordinal value. (3) Fixed benchmark: with the evaluation set fixed and public, nothing prevents overfitting to it. The criteria specify no held-out set, no metric (Spearman, Kendall, RMSD, or enrichment), no required use of HSP90 residues, and no tolerance. 'Zero approximation' is meaningless for empirical docking metrics.",
+    "proposed_fix": "Reclassify the problem as an empirical or statistical benchmark (for example a tier2/empirical-metric adapter) in Chemistry or Computational Biology rather than tier1_formal. Define a concrete task: the exact D3R GC2015 HSP90 ligand set, a specified metric (for example Kendall tau-b with a stated tie rule, or pose RMSD under a fixed symmetry-corrected definition), and a pre-registered threshold against a stated baseline. Require a blinded held-out ligand set not shared with submitters, and require the scoring function to be an interpretable function of a declared HSP90 residue-contact feature set, with a ligand-id-free interface so lookup tables are impossible. Remove the Lean/Coq and zero-approximation wording, or replace it with a genuinely formal sub-claim."
+  },
+  "references": [
+    "https://doi.org/10.1007/s10822-016-9943-y"
+  ]
+}

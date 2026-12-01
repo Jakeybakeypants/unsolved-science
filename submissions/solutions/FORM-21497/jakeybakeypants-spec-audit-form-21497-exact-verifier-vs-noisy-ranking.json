@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21497",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21497 (D3R Grand Challenge 2 ranking-prediction workflows paper): the entry pairs an empirical docking/affinity-ranking benchmark with tier1_formal / exact_numeric_verifier and a 'zero approximation' Lean/Coq criterion. That is a tier/verifier mismatch, and the task has no stated objective, metric, tie handling, or held-out data. A stdlib-only repro quantifies the problem.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21497-exact-verifier-vs-noisy-ranking/verify_form_21497.py",
+  "spec_issue": {
+    "loophole": "FORM-21497 is a catalog wrapper around a 2017 empirical paper on ranking protein-ligand binding affinities (D3R GC2, FXR set of about 102 ligands). Its verification block demands 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation' under tier1_formal / exact_numeric_verifier, and verifier_repo is 'pending'. (1) Tier mismatch: the underlying quantity is a ranking correlation (Spearman/Kendall) against noisy experimental affinities, so there is no theorem to prove and no exact value to match. The repro simulates 300 trials with n=102 and sigma=0.4 log units of measurement error. A perfect predictor reaches a mean Spearman of only about 0.9, and two replicate measurements never give an identical ranking (0/300), so a zero-approximation criterion is unsatisfiable, or else needs an unstated tolerance. (2) Fixed-set memorisation: the compound set and labels are public and fixed, and no held-out split is specified. A lookup table of leaked labels scores Spearman = 1.000 exactly on the fixed set and about 0 on fresh compounds. An exact-match verifier would accept it as a solution. (3) Metric and tie ambiguity: the metric (Spearman, Kendall tau-a or tau-b, or the paper's other measures) is not specified, and neither is tie handling. An oracle that outputs 3 bins gets tau-a about 0.67 and tau-b about 0.8, so the same submission passes or fails depending on the implementation. A constant prediction gives NaN under Spearman and tau-b, and tau-a = 0, which naive code can coerce into a pass or fail. No identifiable target parameter, threshold, dataset hash, or scoring protocol is given.",
+    "proposed_fix": "Either reclassify the problem to an empirical or benchmark tier with a statistical verifier, or replace it with a genuinely exact formal sub-problem, such as a theorem on the properties of a named rank-correlation statistic. If kept empirical, specify: the dataset with a frozen hash; a blind held-out split of compounds never released to submitters; one primary metric (for example Kendall tau-b with defined tie handling) with bootstrap confidence intervals that account for experimental error (about 0.3-0.5 log units); a minimum-improvement threshold over a stated baseline; rejection of constant or NaN predictions; and a requirement to publish the method rather than a label lookup. Remove the 'zero approximation' wording for noisy observables and implement the pending verifier before the problem is listed as open."
+  }
+}

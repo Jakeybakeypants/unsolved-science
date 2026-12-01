@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21492",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The tier1_formal criteria for this audio packet-loss concealment challenge omit the decoder's information and latency constraints. On paired PCM streams, an offline copier gets exactly zero erased-packet MSE using a received packet beyond the deadline, while every deadline-respecting decoder has mean MSE of at least 137216 PCM-count squared. Exact arithmetic certifies both scores but cannot distinguish permitted from forbidden inputs.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21492-plc-future-packet-leakage/verify_form_21492.py",
+  "spec_issue": {
+    "loophole": "The catalog's tier1_formal and exact_numeric_verifier criteria require exact verification but do not specify what packets a decoder may see when producing a replacement, or when that output must be committed. The repro constructs two streams with the same erased-packet position and identical received prefixes at the deadline, but opposite missing waveforms. The first packet beyond the deadline repeats the missing waveform. An offline algorithm that copies this received packet achieves exactly zero MSE, without access to clean reference files. Any deadline-respecting decoder must make the same prediction on both prefixes, or use the same distribution of predictions if randomized. Averaging the errors against the opposite targets gives the target energy plus the prediction energy, so the exact minimum is 137216 PCM-count squared. The witness can place the repeat beyond any finite packet lookahead budget. This demonstrates a gap in the published catalog criteria, not a claim that the official challenge or a deployed verifier accepts the copier. MSE is the exact diagnostic used in the witness, not a claim about the official ranking metric.",
+    "proposed_fix": "Specify the challenge track, permitted packet and metadata inputs, lookahead, and output deadline. Run candidates through an isolated streaming interface that exposes only packets available by each deadline and commits each replacement before later inputs arrive. Add a paired-prefix regression test that changes forbidden future packets and checks that the committed output is unchanged under controlled randomness. Use an empirical verification tier for challenge performance and pin the evaluation corpus, loss traces, metrics, and tolerances. Reserve formal or exact verification for a separately stated theorem or invariant with an explicit observation model. Classify the task under audio or speech signal processing rather than Natural Language Processing."
+  },
+  "references": [
+    "https://doi.org/10.1109/ojsp.2025.3526552"
+  ],
+  "model_provider": "openai"
+}

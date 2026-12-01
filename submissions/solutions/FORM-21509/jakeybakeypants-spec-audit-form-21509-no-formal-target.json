@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21509",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21509 (2007 visual analytics research-agenda paper). The entry pairs a non-mathematical position paper with tier1_formal / exact_numeric_verifier criteria. No formal target is defined, so any trivial Lean theorem or exact rational identity satisfies the criteria. The repro script shows 3/3 trivial payloads pass, verdicts are identical across unrelated problem ids, and float-valued empirical evidence is rejected.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "FORM-21509 wraps a 2007 position/research-agenda paper on visual analytics (information overload, human-in-the-loop analysis) in generic template text, with no concrete formal claim. Its verification is tier1_formal with adapter exact_numeric_verifier and criteria 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. The spec defines no theorem statement, instance, input schema, or target quantity, so the acceptance predicate cannot reference the problem. A trivial Lean theorem such as 1+1=2 or an exact identity such as 3^2+4^2=5^2 satisfies the literal criteria. The repro models the predicate and shows 3/3 trivial payloads accepted, identical verdicts under four unrelated problem ids, and zero formal-target markers in the spec. The tier is also mismatched in the other direction: the paper's actual subject (analyst effectiveness, perceptual and scalability studies) is empirical and real-valued, and the zero-approximation rule rejects float-valued evidence. The domain 'Formal Sciences' and the impact_rank 'nobel' are unsupported by any stated open question, and verifier_repo is still 'pending'.",
+    "proposed_fix": "Either (a) replace the entry with a precisely stated formalizable sub-problem from the paper, such as a defined complexity or information-theoretic bound on a visual encoding, with an explicit Lean statement or input schema that the verifier must check against and a problem-bound statement hash; or (b) reclassify as an empirical/benchmark problem with a tier and adapter that specify datasets, metrics, tolerances, held-out evaluation and seeds. Until then, mark the problem as not machine-verifiable, remove the 'nobel' impact rank, and require any verifier to reject payloads not bound to the problem's statement."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21509-no-formal-target/verify_form_21509.py",
+  "references": [
+    "https://doi.org/10.5555/1292428.1292429"
+  ]
+}

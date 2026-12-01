@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21495",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21495 (Can an AI win Ghana's National Science and Maths Quiz?): the empirical, stochastic, opponent-dependent AI-education challenge is filed under Formal Sciences with tier1_formal and exact_numeric_verifier ('zero approximation'). No exact proof or numeric check can certify the target, and the spec lacks a held-out question set, seed protocol and opponent definition. A stdlib-only repro shows this.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21495-ghana-quiz-exact-verifier-mismatch/verify_form_21495.py",
+  "spec_issue": {
+    "loophole": "FORM-21495 asks whether an AI can win Ghana's National Science and Maths Quiz (arXiv:2301.13089), an empirical, stochastic, opponent-dependent benchmark. The catalog statement is a generic template with no concrete problem. The entry is nonetheless assigned tier1_formal with adapter exact_numeric_verifier and criteria 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. This mismatch is demonstrable in code. (1) In a toy 40-question round where the AI has per-question accuracy 0.6 and the human team 0.7, the exact win probability, computed with Fractions, is strictly between 0 and 1, so an exact verifier can neither prove nor refute 'the AI can win'. (2) Without a seed or trial protocol, a single fixed-seed run is gameable: in the repro the weaker AI beats the stronger team under a large share of seeds 0-1999, and a contributor can submit any winning seed. (3) With no held-out or fresh question set, a lookup-table memorizer scores 100% on a fixed public quiz and about 25% on fresh 4-option questions. The spec also lacks the question distribution, answer-grading rule (free-text vs MCQ), opponent definition, number of rounds, win criterion (rank vs score threshold), and any constraint against internet or retrieval access or human-in-the-loop answering.",
+    "proposed_fix": "Reclassify the problem from tier1_formal/exact_numeric_verifier to an empirical benchmark tier with a statistical adapter. Specify a sealed, rotating held-out question set of the actual quiz format, a fixed human-opponent baseline score distribution, the grading rule, and the win criterion (e.g. AI score exceeds the median winning-team score on at least k of n independent unseen rounds, with a one-sided binomial test at alpha=0.01). Require multiple seeds with a pre-registered number of trials, ban retrieval of the answer key, and require disclosure of the model and tool access. Alternatively, replace the Lean/exact criteria with a concrete formal sub-problem, such as a decidable scoring-rule property."
+  },
+  "references": [
+    "https://doi.org/10.48550/arxiv.2301.13089"
+  ]
+}

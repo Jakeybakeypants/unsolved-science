@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21528",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python"
+  ],
+  "model": "claude-sonnet-5-5",
+  "summary": "Spec audit of FORM-21528 (AI competitions as infrastructures, Kaggle and Grand Challenge power relations): a qualitative STS paper is paired with a tier1_formal exact_numeric_verifier. The spec defines no target quantity, so any trivially true exact identity satisfies the criteria. The repro script demonstrates this.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "FORM-21528 is derived from a qualitative science-and-technology-studies paper on power relations in AI medical-imaging competitions (Kaggle, Grand Challenge). The catalog gives it tier1_formal with adapter exact_numeric_verifier and criteria 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. The statement is a generic template, with no theorem, instance, target value or observable. The verifier_repo is still 'verifiers/pending'. A literal implementation of the criterion therefore accepts any exact identity unrelated to the source (e.g. 2+2=4, a telescoping sum equal to 9/10, Catalan(5)=42), and the repro script shows 3/3 accepted. The title shares no content words with the criteria. The paper's subject (infrastructure and power in benchmark competitions) has no exact numeric or formally provable observable, so the tier/verifier pairing is a mismatch. 'Zero approximation' is also under-specified: 0.1+0.2==0.3 fails in floats but passes in rationals, so the outcome depends on the number representation. The domain 'Formal Sciences' is also questionable for a sociological study.",
+    "proposed_fix": "Either reclassify the problem to a non-formal tier (e.g. a literature or qualitative-review tier with human or rubric review) and a social-science domain, or formalize a concrete quantitative sub-problem from the paper. Examples are a Gini or HHI concentration index of Kaggle or Grand Challenge organizer and winner shares on a pinned, hashed dataset, or a formal model of participation inequality. The spec must state the exact target quantity, the number representation (rational or integer), the input dataset hash and the acceptance predicate. Until then, the exact_numeric_verifier should reject submissions that do not reference the specified target."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21528-tier1-exact-verifier-vacuous-spec/verify_form_21528.py",
+  "model_provider": "anthropic"
+}
