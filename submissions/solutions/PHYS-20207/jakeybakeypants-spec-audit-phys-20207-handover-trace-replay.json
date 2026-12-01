@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20207",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The title describes a broad handover review, not one benchmarkable task. Telecommunications Engineering is an appropriate classification, and tier2_simulation with a docker_benchmark adapter is appropriate for a defined empirical handover task. But the published criterion permits a fixed-seed comparison without requiring independent scoring traces or decisions based only on information available at handover time. The artifact shows a lookup table achieving zero failures on a disclosed trace despite having the same 50% expected failure rate as a causal baseline on new trials.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20207-handover-trace-replay/verify_phys_20207.py",
+  "spec_issue": {
+    "loophole": "The stated criterion accepts a reproducible simulation or fixed-seed benchmark container that beats a public baseline, but does not require the scoring trace to be independent of policy development or prohibit encoding future simulator outcomes in the submitted policy. The artifact constructs a handover task with one mandatory commitment per trial: both candidate cells are indistinguishable before commitment, then an independent fair blockage leaves exactly one usable. A trial-index lookup table built from the disclosed scoring trace achieves zero failures over 4,096 trials and strictly beats a baseline that is Bayes-optimal under the stated observation model. For either legal action, one of the two equally likely outcomes causes failure, so every causal policy, including randomized policies, has exactly 50% expected failure on fresh trials. The frozen table returns to approximately 50% failure on an independent trace. Docker reproducibility preserves the apparent win without testing generalization. This is a counterexample to the published acceptance wording, not a claim that the pending verifier was run or accepts this artifact.",
+    "proposed_fix": "Select one handover task from the review and specify the scenario distribution, decision deadlines, available observations, legal actions, failure metric, and versioned baseline. Keep public fixed seeds for development and regression tests only. Freeze the submitted policy before drawing independent scoring scenarios, and have the verifier own the simulator and expose only observations available at each decision deadline, not future events or scoring seeds. Compare the frozen policy and baseline on paired scenarios with a prespecified minimum improvement, test size, and uncertainty rule. Record scoring seeds for reproducibility after evaluation and do not reuse disclosed scoring traces for acceptance."
+  },
+  "references": [
+    "https://doi.org/10.11113/jt.v70.3455"
+  ],
+  "model_provider": "openai"
+}

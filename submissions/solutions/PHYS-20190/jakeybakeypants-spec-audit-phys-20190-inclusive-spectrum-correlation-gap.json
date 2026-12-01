@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20190",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions.Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-20190 is correctly classified as Nuclear Physics, but its broad title and exact-verification criterion do not specify which neutron emission observable must be verified. The rational-arithmetic repro shows that exact agreement on multiplicity and one-neutron spectra, even conditional on multiplicity, leaves two-neutron coincidences and total-energy fluctuations undetermined.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20190-inclusive-spectrum-correlation-gap/verify_phys_20190.py",
+  "spec_issue": {
+    "loophole": "The title names a family of open problems, and the statement does not select a reaction, observable, or mathematical claim. The tier1_formal criterion specifies a proof method or zero-approximation arithmetic, while exact_numeric_verifier names an adapter without defining what it must compare. This leaves a concrete ambiguity: if exact agreement on multiplicity and one-neutron spectra is treated as evidence for an event-level emission law, the acceptance test cannot distinguish the two normalized synthetic laws in the repro. They agree exactly on multiplicity, the pooled spectrum, and the one-neutron spectrum within each multiplicity class. Yet for two-neutron events they assign high-bin coincidence probabilities of 0 and 1/2, and total-energy variances of 0 and 4 in squared toy units. This is an identifiability counterexample for a marginal-only acceptance rule, not a claim that the pending adapter was run or accepted either law.",
+    "proposed_fix": "Select one source-grounded question and define the reaction conditions, event selection, observable, units, and normalization before choosing the verifier. If the target is a one-neutron spectrum, state whether it is per emitted neutron or per fission and limit the accepted claim to that observable. If the target includes event-level correlations, require joint observables that distinguish candidate laws at the claimed resolution, such as a multiplicity-conditioned two-neutron energy histogram for the ambiguity shown here. Keep tier1_formal for an explicit theorem with stated assumptions or a defined exact comparison against exact reference objects. For agreement with measured data, use an empirical verification criterion with a specified dataset, uncertainty treatment, and acceptance threshold."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.phpro.2014.10.023"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20211",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions.Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "Exact arithmetic at sampled tangent directions does not certify that a candidate is a Finsler metric. The repro constructs a smooth, positive, reversible, degree-two energy that matches Euclidean energy, gradient, and Hessian on 16 sampled rays, yet has fundamental-tensor determinant -1692 on an unsampled ray.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20211-exact-samples-miss-convexity/verify_phys_20211.py",
+  "spec_issue": {
+    "loophole": "The title identifies a survey of open problems in Finsler geometry, but the catalog statement selects no conjecture, specifies no admissible class of metrics, and identifies no astrophysical or cosmological observable that would justify the assigned subfield. The tier1_formal criteria allow exact numeric verification as an alternative to formal proof, yet the pending exact_numeric_verifier has no published acceptance predicate here that distinguishes exact samples from a universal certificate. The repro exhibits the concrete consequence for metric admissibility: with R=x^2+y^2, the candidate energy is (R + product over k=1 through 8 of (x^2-k^2*y^2)^4 / R^31)/2. It is positive and smooth off the origin, reversible, and degree-two homogeneous. Fourth-order zeros hide the correction and its first two derivatives on all 16 sampled rays. The sampled fundamental tensors are exactly the identity, but at (1,0) the fundamental tensor is diag(2,-846). Thus an exact sample-based implementation can accept a candidate outside the class of strongly convex Finsler metrics, with no rounding or tolerance involved. This demonstrates a gap in the published criteria, not a bypass of a deployed verifier.",
+    "proposed_fix": "Select and quote a specific open problem from the source, give its hypotheses and quantifiers, and classify that problem as geometry unless its statement actually targets a cosmological or astrophysical claim. For any metric witness, specify the manifold, tangent domain, admissible representation, and required regularity and convexity. If strong convexity is required, verify positive definiteness of the fiber Hessian of half the squared norm at every admissible nonzero tangent vector, not just at sample points. Retain tier1_formal only for a kernel-checked proof of the published proposition or an exact certificate checked by an adapter with a stated soundness argument for that proposition. Report exact sample checks separately as diagnostics."
+  },
+  "references": [
+    "https://doi.org/10.1007/bf02900677"
+  ],
+  "model_provider": "openai"
+}

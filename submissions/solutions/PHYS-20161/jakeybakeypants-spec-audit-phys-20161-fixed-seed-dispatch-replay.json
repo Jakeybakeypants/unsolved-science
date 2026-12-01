@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20161",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python exhaustive enumeration"
+  ],
+  "model": "codex-cli",
+  "summary": "PHYS-20161 covers harmony search for power-system optimization in Energy Systems & Power Engineering. Its tier2_simulation docker_benchmark criterion permits a fixed-seed baseline comparison without requiring evaluation on unseen instances. On an illustrative economic-dispatch benchmark, a feasible lookup-table submission beats the baseline and matches the exact optimum on all 8 public cases, then improves on the baseline on 0 of 43 unseen demands. The exact optimizer beats the baseline on all 43.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20161-fixed-seed-dispatch-replay/verify_phys_20161.py",
+  "spec_issue": {
+    "loophole": "The published criterion allows a fixed-seed benchmark and omits any requirement to evaluate the committed container on instances withheld from contributors. When the scored cases are public or reconstructible before submission, a container can return precomputed feasible dispatches keyed by instance and invoke the public baseline on every other input. In the reproduction, a two-generator integer economic-dispatch model enforces demand balance and generator capacities. Lookup beats equal-split dispatch on all 8 public fixed-seed demands and matches the exact optimizer case by case. It ties the baseline on each of the other 43 demands in the same population, even though exact optimization strictly improves every one. Thus recomputing cost and checking feasibility on the exposed suite still cannot distinguish replay from a solver that optimizes unseen inputs. The pending verifier path means this reproduction demonstrates a gap in the written acceptance criterion using a representative benchmark.",
+    "proposed_fix": "Specify the dispatch or other power-system task, feasible set, objective, baseline implementation, and per-instance compute budget. Release development seeds and freeze the submitted container by digest before generating a separately seeded, maintainer-controlled test set of unseen feasible instances. Run the public baseline and submitted container on the same hidden inputs and compute objectives and feasibility independently. Prespecify the paired improvement threshold and aggregation rule, and retain the evaluation seed and instance manifest for reproducible audits. If the intended claim specifically concerns harmony search, state the required algorithmic evidence and review it alongside the held-out scores."
+  },
+  "model_provider": "openai"
+}

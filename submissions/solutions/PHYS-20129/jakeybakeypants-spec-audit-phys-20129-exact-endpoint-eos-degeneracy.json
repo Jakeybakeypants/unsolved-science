@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20129",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python exact rational arithmetic"
+  ],
+  "model": "codex-cli",
+  "summary": "PHYS-20129 gives an exact verification criterion without specifying a hydrodynamic claim or the inputs and observables needed to identify it. In boost-invariant ideal hydrodynamics, two causal equations of state with different initial energy densities satisfy the same exact conservation law and reach the same final energy density while predicting pressures that differ by a factor of two.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20129-exact-endpoint-eos-degeneracy/verify_phys_20129.py",
+  "spec_issue": {
+    "loophole": "The title covers multiple open problems in relativistic heavy-ion hydrodynamics, which fits the Particle & High-Energy Physics classification. The tier1_formal criterion and exact_numeric_verifier adapter specify the form of evidence but leave the theorem, physical inputs, and acceptance predicates undefined. For a concrete example, an exact check of boost-invariant energy conservation plus a final energy density of 1 at proper time 8 accepts both p=e/3 with e(1)=16 and p=2e/3 with e(1)=32. Both have identically zero conservation residual for all positive proper times. Their final pressures are 1/3 and 2/3. A contributor can therefore absorb a change in the equation of state into the initial energy density and satisfy the same exact endpoint check. The reproduction demonstrates this ambiguity in a candidate benchmark allowed by the published specification. The listed verifier is pending, so it does not establish acceptance by a deployed checker.",
+    "proposed_fix": "Split the umbrella entry into specific claims. For a formal hydrodynamic benchmark on this example, publish the equations, units, admissible constitutive laws, initial and boundary data, observables, and exact acceptance predicates. If the equation of state is the inference target, fix the initial energy density independently or require independent data that identify pressure or the cooling trajectory, and state the parameter class over which uniqueness must hold. Bind the formal or exact numeric verifier to those predicates. If the claim is about agreement with collision measurements, require a separate empirical protocol with declared uncertainties and a quantitative acceptance rule."
+  },
+  "references": [
+    "https://doi.org/10.1142/s0218301307006265"
+  ],
+  "model_provider": "openai"
+}

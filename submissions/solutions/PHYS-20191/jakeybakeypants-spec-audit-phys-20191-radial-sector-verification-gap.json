@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20191",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact polynomial arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-20191 requires exact verification but does not state the proposition or the domain over which it must hold. A polar-coordinate counterexample shows that exact agreement on an entire symmetry sector does not certify an operator identity outside that sector.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20191-radial-sector-verification-gap/verify_phys_20191.py",
+  "spec_issue": {
+    "loophole": "The title 'Non-Cartesian Systems : an Open Problem' and the Quantum Physics & Quantum Information classification do not identify a mathematical claim. The tier1_formal criterion allows either a formal proof or zero-approximation algebraic/numeric verification, but it does not bind either route to a stated proposition, domain, or quantifier. The exact_numeric_verifier adapter is listed at a pending path, so this audit does not claim acceptance by a deployed verifier. It demonstrates why the missing scope matters in a non-Cartesian quantum kinetic-operator example: on the punctured plane, write E = x*d/dx + y*d/dy and L = x*d/dy - y*d/dx. The full Laplacian is (E^2+L^2)/(x^2+y^2). Dropping L^2 agrees exactly with the full operator on every radial polynomial because L annihilates x^2+y^2. The script verifies 33 coefficient identities and then gives an exact counterexample: on x^2-y^2 at (3,4), the radial-only operator returns -28/25 and the full operator returns 0. This example is not a claim about the source paper's intended theorem. It shows that even an exact proof over an entire restricted sector cannot settle a full-domain claim, and the catalog provides no way to tell which scope is required.",
+    "proposed_fix": "Extract a specific proposition from the source and publish its quantified domain and assumptions. For an operator claim, state the coordinate chart, measure or inner product, operator domain and boundary conditions where relevant, and whether the result is for a symmetry sector or the full state space. Bind both verification routes to the same proposition. An exact adapter should check a certificate covering the stated domain, or use a finite test only with a proved completeness argument under explicit bounds. If the adapter checks only examples, label those results as benchmarks rather than tier1_formal verification of a universal claim."
+  },
+  "references": [
+    "https://openalex.org/W172859630"
+  ],
+  "model_provider": "openai"
+}

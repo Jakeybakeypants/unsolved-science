@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20193",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python exact integer arithmetic"
+  ],
+  "model": "codex-cli",
+  "summary": "PHYS-20193 leaves the approximation metric and the eligible part of the algebraic level set unspecified. An exact repro constructs a degree-four polynomial that vanishes everywhere on the unit sphere while its full zero set has Hausdorff error 999 at outer radius 1000. The same construction gives unbounded error at fixed degree.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20193-one-sided-surface-verification/verify_phys_20193.py",
+  "spec_issue": {
+    "loophole": "The title concerns geometric approximation, but the Computer & Software Engineering catalog statement identifies no concrete approximation theorem or benchmark. The tier1_formal criteria for the pending exact_numeric_verifier permit an exact check without specifying what proposition to check. For s = x*x + y*y + z*z and integer R > 1, the polynomial (s - 1)(s - R*R) vanishes identically on the unit sphere. Its full real zero set is the union of two regular spheres of radii 1 and R. Both target residual and directed distance from the target to the zero set are exactly zero, yet the reverse directed distance and the symmetric Hausdorff distance are R - 1. An exact symbolic check of target inclusion would therefore certify the same result for arbitrarily poor geometric approximations. This demonstrates a gap in the published criteria. The verifier implementation is pending.",
+    "proposed_fix": "State the specific approximation theorem or benchmark under geometric approximation or computational geometry. Define the target class, polynomial degree budget, and admissible approximating set, including whether it is the full real level set or a precisely specified component. If the intended metric is Hausdorff distance, require exact certificates for both directed bounds at the prescribed tolerance or rate. Use the same mathematical proposition for the formal proof and exact numeric routes, and make the exact adapter check a certificate for that proposition over the declared input domain."
+  },
+  "model_provider": "openai"
+}

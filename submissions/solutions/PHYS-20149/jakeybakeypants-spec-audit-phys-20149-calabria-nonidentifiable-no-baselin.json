@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20149",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-20149 (Calabria-Peloritani position before the Corsica-Sardinia rotation): the tier2_simulation/docker_benchmark criteria name no baseline, metric, observable or held-out seeds. The target (paleoposition) is not identifiable from paleomagnetic (I, D) data, and a fixed-seed benchmark can be beaten by a hard-coded constant. The repro uses only the Python stdlib.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "PHYS-20149 asks 'where did Calabria and Peloritani stay before the Corsica-Sardinia rotation', but its verification block (tier2_simulation, docker_benchmark, verifier_repo 'verifiers/pending/phys-20149') only says 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline'. No public baseline, scoring metric, target observable, rotation angle or age window, or held-out test set is defined, and the verifier is still 'pending'. (1) Non-identifiability: paleomagnetic inclination and declination for a geocentric axial dipole (tan I = 2 tan lat; D = block rotation) are independent of paleolongitude. The repro shows an exactly tied chi2 (spread 0.0) for candidate positions more than 3000 km apart, while latitude is identifiable. A misfit-based benchmark therefore cannot rank the paleolongitude the title asks for, and any 'beats baseline' claim on such data is arbitrary. (2) Fixed-seed overfitting: because the seed is fixed, the hidden truth is constant. A data-ignoring hard-coded constant obtained by replaying the generator gets zero error on that seed and beats the baseline, but is worse than the baseline on 2000 fresh seeds. (3) The topic is a qualitative reconstruction question (a 2011 review of boundary conditions and open problems), so a simulation tier with an empirical 'beat baseline' test conflates fit quality with the identifiability and validity of the tectonic model.",
+    "proposed_fix": "Specify a concrete measurable target, for example the Euler pole and angle, or the paleo-centroid of the Calabria-Peloritani terrane at a stated age with a stated uncertainty, together with the exact constraint set used (paleomagnetic poles, plate-circuit closure, geological piercing points, a published rotation angle for Corsica-Sardinia). Require the data to constrain longitude, for example through piercing points or kinematic closure, or restrict the target to latitude and vertical-axis rotation. Publish the baseline implementation and its score, a scoring metric with tolerance, and a hidden held-out scenario set with fresh seeds. Penalize data-independent outputs, report scores across many seeds, and until a verifier exists reclassify the problem to a literature or analytical tier."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20149-calabria-nonidentifiable-no-baselin/verify_phys_20149.py",
+  "references": [
+    "https://openalex.org/W2626525989"
+  ]
+}

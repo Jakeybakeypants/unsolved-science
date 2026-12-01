@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20139",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The asteroid-spin entry does not distinguish the measured-pole catalog from its parent population. An exact rational counterexample gives two identical catalog distributions, including missing-pole counts, with intrinsic prograde fractions of 90% and 10%. Exact arithmetic cannot verify which population inference is correct.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20139-spin-selection-nonidentifiability/verify_phys_20139.py",
+  "spec_issue": {
+    "loophole": "The title names a broad asteroid spin-vector statistics topic in Physical Sciences / Astrophysics & Cosmology, but the statement does not specify a population, observable, or theorem. In particular, the tier1_formal criterion and pending exact_numeric_verifier adapter do not distinguish the prograde fraction among asteroids with measured poles from the intrinsic prograde fraction (spin angular momentum dotted with the orbital normal is positive). The artifact models an enumerated set of targets with known orbit normals and perfect spin classification when a pole is recovered. Two models with intrinsic fractions 9/10 and 1/10 and different class-dependent recovery probabilities both give exactly (1/20, 1/20, 9/10) for prograde, retrograde, and no pole. They can also share the same measured pole-vector distributions conditional on each class. Thus even access to missing-pole counts and exact knowledge of overall completeness cannot distinguish the models at any sample size. Reporting the exactly correct catalog fraction of 1/2 as a population result would miss either model by 40 percentage points. This is a counterexample to identification under the published specification, not a claim about the source paper's selection function or a demonstrated bypass of deployed verifier code.",
+    "proposed_fix": "Name a single target estimand and define the parent sample, orbital reference frame, directed-pole convention, and treatment of unresolved poles and classification errors. For a descriptive catalog statistic, pin the catalog release and denominator, state explicitly that the estimate is conditional on pole recovery, and have the exact adapter check that named statistic only. For a population claim, require independently justified recovery probabilities by spin class and relevant covariates, or report a partial-identification interval under explicit selection bounds. Use empirical verification that accounts for selection uncertainty for population estimates. Retain tier1_formal only for a stated theorem or exact catalog computation with a specified input and acceptance predicate."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.pss.2012.02.017"
+  ],
+  "model_provider": "openai"
+}

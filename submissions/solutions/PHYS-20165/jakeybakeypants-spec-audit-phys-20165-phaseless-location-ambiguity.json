@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20165",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "PHYS-20165's amplitude-only microwave imaging title implies spatial reconstruction, but its tier2_simulation criterion leaves the measurement geometry and scoring metric open. A Born far-field counterexample uses 384 samples across three frequencies. A target shifted five reference wavelengths achieves near-zero amplitude RMSE, beating an illustrative baseline with 0.1 amplitude RMSE and exact localization.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20165-phaseless-location-ambiguity/verify_phys_20165.py",
+  "spec_issue": {
+    "loophole": "The Electrical & Electronics Engineering classification fits microwave inverse scattering. The tier2_simulation and docker_benchmark pair can test a specified numerical reconstruction task, but the published criterion only asks for a reproducible simulation or fixed-seed benchmark that beats a public baseline. It leaves the observable, acquisition geometry, and accuracy metric unspecified. For scattered-field magnitudes in the Born far field, translating a point scatterer multiplies its complex response at each transmitter, receiver, and frequency by a unit-modulus phase factor. The two target positions therefore have identical ideal amplitudes, even with new angles or frequencies. For two positions five reference wavelengths apart, any single position estimate from the common data must have at least 2.5 reference wavelengths of error for one of the truths by the triangle inequality. The reproduction shows that amplitude RMSE can favor a reconstruction displaced by five wavelengths over a correctly localized baseline whose contrast is underestimated by 10 percent. The comparison uses an illustrative baseline and demonstrates a scoring rule permitted by the published criterion. The supplied catalog entry provides no implemented scoring rule for the pending adapter.",
+    "proposed_fix": "Specify whether the target is absolute localization or reconstruction up to a stated equivalence. Pin the forward model, measured field component, acquisition geometry, admissible targets, calibration, noise model, scoring rule, and public baseline. For absolute localization, require measurements that break the translation ambiguity, such as an appropriate calibrated reference or near-field geometry, and check that target positions are distinguishable at the stated noise level and spatial tolerance. Require performance against held-out ground-truth positions or contrast maps at a prespecified spatial tolerance, with amplitude fit as a separate metric. If the measurement model retains exact translation symmetry, define a translation-invariant reconstruction metric and limit benchmark claims to that equivalence."
+  },
+  "model_provider": "openai"
+}

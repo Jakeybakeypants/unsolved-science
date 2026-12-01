@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20187",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-20187 (Safety Assurance for Automated Driving Systems review): the statement is a generic catalog template with no concrete claim, yet it is paired with tier1_formal / exact_numeric_verifier, which has nothing to verify exactly. A repro shows contradictory payloads both pass.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20187-tier1-formal-no-checkable-claim/verify_phys_20187.py",
+  "spec_issue": {
+    "loophole": "PHYS-20187 wraps a qualitative engineering review (automated driving safety assurance, open problems and lessons from other domains) in a boilerplate statement containing only a year and a citation count. No theorem, constant, bound, instance or reference value is defined, yet verification is tier1_formal with exact_numeric_verifier and criteria demanding a Lean 4/Coq proof or exact numeric verification with zero approximation. An exact verifier needs a reference target; with none, a payload can supply its own expected value. The repro shows a payload claiming safety is assured and a payload claiming the opposite both pass an exact Fraction comparison. This is a tier/verifier mismatch and the problem is not falsifiable as specified.",
+    "proposed_fix": "Replace the template with one concrete, formalizable question from the source paper (for example a precise statistical bound on miles or scenarios needed to demonstrate a target failure rate, with explicit assumptions), publish a fixed reference value or formal statement, and implement the verifier to check against it. Otherwise downgrade the tier to expert-review or non-formal and drop the exact_numeric_verifier adapter."
+  },
+  "references": [
+    "https://doi.org/10.4271/12-05-03-0017"
+  ]
+}

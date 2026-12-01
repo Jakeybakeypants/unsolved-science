@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20135",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions.Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "For the control-systems problem 'Open Problems Related to the Hurwitz Stability of Polynomials Segments', 1,001 exact rational Hurwitz checks, including both endpoints, miss an interior cubic with two unstable roots. A second segment passes the same checks but touches the imaginary axis at an unsampled point. Zero arithmetic approximation does not establish stability over a continuous segment.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20135-exact-grid-misses-instability/verify_phys_20135.py",
+  "spec_issue": {
+    "loophole": "The title and classification correctly point to a control-systems topic, but the catalog does not state which conjecture from the paper is being verified or what an exact numerical certificate must establish. The tier1_formal entry names an exact_numeric_verifier adapter at a pending path, and the criteria require zero approximation without requiring coverage of every segment parameter. For the segment-stability claim, let a(t)=b(t)=1+t and c(t)=1-q^2+2(1+q)t+epsilon in the monic cubic s^3+a(t)s^2+b(t)s+c(t), with q=1001/2000. All coefficients are positive on [0,1], and the decisive Hurwitz determinant is (t-q)^2-epsilon. With epsilon=1/8000000, the minimum over t=k/1000 is exactly 1/8000000, but at q it is -1/8000000 and the Routh column has two sign changes. With epsilon=0, the determinant is positive at every grid point but vanishes at q without a sign change, giving two imaginary-axis roots. The same construction works against any fixed finite rational grid by choosing q in a gap and epsilon smaller than the squared distance to the grid. This demonstrates a false positive under an exact pointwise interpretation of the published criteria, not an observed acceptance by a deployed verifier.",
+    "proposed_fix": "State each target theorem or counterexample task separately, including its coefficient domain, degree and leading-coefficient assumptions, and quantifiers. For an individual rational segment, require a certificate that the degree is preserved and all strict Hurwitz inequalities hold for every real t in [0,1], including both endpoints. An exact adapter can check endpoint positivity and use certified real-root counting to rule out all interior zeros of each Hurwitz determinant, including even-multiplicity zeros. Reject sample-only evidence for a universal segment claim. For a conjecture quantified over families of segments, require a proof of the full quantified statement or, where a refutation is allowed, an exact counterexample satisfying all the conjecture's hypotheses."
+  },
+  "references": [
+    "https://doi.org/10.1155/2018/2075903"
+  ],
+  "model_provider": "openai"
+}

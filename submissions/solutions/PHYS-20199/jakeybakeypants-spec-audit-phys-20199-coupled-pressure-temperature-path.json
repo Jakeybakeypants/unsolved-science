@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20199",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "The verification criteria for modelling SiO2 solubility over wide pressure and temperature conditions permit validation along a single coupled path. A deterministic synthetic example gives two smooth, positive, monotone models identical across 21 states, including 10 held-out states, yet 16-fold apart at an untested combination within the same pressure and temperature ranges.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20199-coupled-pressure-temperature-path/verify_phys_20199.py",
+  "spec_issue": {
+    "loophole": "The geology and geochemistry title calls for wide pressure and temperature coverage, but tier3_hybrid_lab with protocol_peer_review specifies only reproducible screening followed by lab confirmation or expert review. Neither stage requires validation states that vary pressure and temperature independently. A contributor can span both marginal ranges along one coupled path, fit a log-solubility model there, and confirm all held-out states on the same path. The synthetic reproduction shows that the two predictor columns then have rank one, so only the sum of their coefficients is identifiable. Both models have positive temperature and pressure coefficients and agree at every sampled state, yet predict a twofold versus a 32-fold increase under the same isothermal pressure change. This demonstrates an ambiguity in the written criteria. The numerical example uses synthetic data.",
+    "proposed_fix": "Define the equilibrium solubility observable, units, silica phase, fluid composition, and joint pressure and temperature domain for each benchmark. Require independent held-out measurements that include isothermal pressure contrasts and isobaric temperature contrasts within a shared phase and fluid regime. For claims about separate pressure and temperature effects, require an identifiability check under the actual design. Set uncertainty-aware acceptance thresholds in advance for each held-out regime and require the same evidence for lab confirmation and expert review. Limit claims to the sampled pressure and temperature path when the data support only path-specific validation."
+  },
+  "references": [
+    "https://doi.org/10.3301/rol.2023.36"
+  ],
+  "model_provider": "openai"
+}

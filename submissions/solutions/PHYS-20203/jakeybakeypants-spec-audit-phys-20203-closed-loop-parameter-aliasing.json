@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20203",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python fractions"
+  ],
+  "model": "codex-cli",
+  "summary": "Exact rational counterexample for PHYS-20203. Two scalar plants with opposite open-loop stability produce identical state and input trajectories under fixed feedback. Both satisfy every exact transition check, yet their step-eight predictions differ by 1673055/256 when feedback is removed.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20203-closed-loop-parameter-aliasing/verify_phys_20203.py",
+  "spec_issue": {
+    "loophole": "The survey title spans adaptive estimation and control, and the Physical Sciences / Engineering / Control Systems & Automation classification is consistent with that scope. The catalog supplies no specific theorem, plant class, observation protocol, or target quantity. Its tier1_formal and exact_numeric_verifier criteria specify exact arithmetic or formal proof but are compatible with a verifier that accepts exact transition fit as proof of plant recovery. For x[k+1] = a*x[k] + b*u[k] under u[k] = -x[k], the data identify only a-b. The plants (a,b) = (3/4,1/4) and (3/2,1) both have a-b = 1/2 and produce identical input and state traces for every initial state and horizon under this policy. The script checks exact zero residual and rank one of two, then shows that the same accepted fit admits opposite open-loop stability conclusions. This counterexample applies to the written acceptance criteria and a compatible exact-fit check. The listed adapter is pending, so its implementation was not tested. The script was supplied without execution.",
+    "proposed_fix": "Extract a specific claim from the survey and state its plant class, measured signals, admissible inputs, quantifiers, and target quantity. For a finite, noiseless scalar plant-identification benchmark, require verifier-controlled trajectories whose (state, input) regressors have full column rank, and compare the recovered parameters to the reference values with exact rational arithmetic. If the target is only the closed-loop pole under a fixed policy, explicitly verify that quantity and limit the accepted claim to that policy. For a general adaptive-control theorem, specify the exact formal proposition and use a proof-checking adapter."
+  },
+  "model_provider": "openai"
+}

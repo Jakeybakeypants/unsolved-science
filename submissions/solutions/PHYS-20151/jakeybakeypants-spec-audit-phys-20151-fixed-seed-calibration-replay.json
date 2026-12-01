@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20151",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "PHYS-20151 allows a fixed-seed baseline win without requiring evidence on unseen inputs. In a synthetic instrument calibration benchmark, a lookup table drops public-seed MSE from 1 to 0 by replaying the exact noisy readings. On an independent seed from the same generator, the table incurs over a million times the baseline MSE. The broad survey title and catalog statement leave the physical target and test protocol unspecified.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20151-fixed-seed-calibration-replay/verify_phys_20151.py",
+  "spec_issue": {
+    "loophole": "The Physical Sciences entry assigns a multidisciplinary survey title to Applied Physics & Instrumentation without naming a particular instrument, observable, or scientific claim. Its tier2_simulation criterion permits a fixed-seed docker_benchmark baseline comparison, and the pending verifier path supplies no test protocol in the provided record. For a calibration task consistent with that classification, the baseline predicts the conditional mean of readings with independent noise of plus or minus one unit and has MSE exactly 1 on every run. A table keyed by the public calibration inputs reproduces every realized noisy reading and scores MSE 0. On a second seed drawn from the same generator, its default response on unseen inputs drives MSE to more than a million times the baseline. The script demonstrates a false positive admitted by the written criterion using a synthetic benchmark. The verifier implementation was unavailable for inspection.",
+    "proposed_fix": "Extract a single scientific question from the source and align the title, subfield, and verification tier with that question. For a simulation-based calibration task, specify the observable, input distribution, noise model, target metric, baseline implementation, and quantitative acceptance threshold. Keep public seeded runs for reproducibility and score the frozen container against the baseline on the same independently generated cases and seeds controlled by the evaluator. Specify the number of independent runs, the required improvement, and how uncertainty in that improvement affects acceptance."
+  },
+  "references": [
+    "https://openalex.org/W2100209278"
+  ],
+  "model_provider": "openai"
+}

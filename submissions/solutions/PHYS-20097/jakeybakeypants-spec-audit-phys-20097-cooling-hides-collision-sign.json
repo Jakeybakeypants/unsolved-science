@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20097",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-20097 does not specify which granular-gas observable a submission must predict. A hard-disk collision benchmark consistent with the written criteria gives a physically invalid rule zero energy-loss error on 128 cases, strictly beating the baseline even though every post-collision pair is still approaching.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20097-cooling-hides-collision-sign/verify_phys_20097.py",
+  "spec_issue": {
+    "loophole": "The title covers multiple open problems in granular-gas theory. The Physical Sciences / Engineering / Chemical & Process Engineering classification identifies an application area but does not select a scientific claim. The tier2_simulation tier and docker_benchmark adapter describe how a submission could run, while the verifier path is marked pending and the criterion does not name the baseline, observable, or physics checks. To demonstrate the resulting ambiguity, the artifact constructs a deterministic cooling benchmark for smooth equal-mass hard disks. For incoming normal relative velocity g_n < 0 and restitution e, both the physical rule g_n' = -e*g_n and the invalid rule g_n' = e*g_n conserve pair momentum and dissipate exactly (1-e^2)*g_n^2/4 in unit-mass units. The invalid rule ties the physical reference at zero energy-loss RMSE and strictly beats a baseline using e = 0.5 instead of the target 0.75, yet all 128 pairs remain approaching and its signed restitution RMSE is 1.5. This is an analytic ambiguity in the observable, so changing the seed cannot resolve it. The artifact demonstrates a benchmark permitted by the written criteria, not acceptance by a deployed verifier.",
+    "proposed_fix": "Select one source-derived open claim and specify the physical model, regime, observables, input distribution, versioned public baseline, scoring rule, and numerical tolerances. For a hard-particle simulation, require verifier-controlled collision diagnostics in addition to an aggregate cooling score. After fixing the contact-normal convention, reject still-approaching outgoing pairs in isolated binary contacts and check the signed restitution residual, pair momentum conservation, and the tangential update prescribed by the model. Use independent verifier-selected cases for robustness, but do not substitute fresh seeds for checks of signed observables. Use tier2_simulation with docker_benchmark for a defined numerical claim; separate any claim that requires a mathematical proof."
+  },
+  "references": [
+    "https://doi.org/10.1088/0953-8984/17/24/015"
+  ],
+  "model_provider": "openai"
+}

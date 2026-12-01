@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20226",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions.Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-20226 specifies exact arithmetic but does not specify the nuclear-reaction observable to verify. The repro constructs two exactly symmetric, unitary three-channel scattering matrices with identical entrance elastic amplitude and inclusive reaction probability, but fixed-channel yields that differ by a factor greater than two.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20226-inclusive-channel-nonidentifiabilit/verify_phys_20226.py",
+  "spec_issue": {
+    "loophole": "The title 'Open problems in nuclear reaction theory' identifies a topic in the stated Physical Sciences / Nuclear Physics domain, not a specific claim. The catalog statement does not choose between inclusive and channel-resolved observables, and the tier1_formal criteria and pending exact_numeric_verifier specify how to check a result but not what must be checked. This distinction matters even with zero numerical error. For one partial wave at fixed energy in a flux-normalized three-channel model, the repro constructs two rational, symmetric, unitary S matrices with identical S00 = 3/5, identical reduced elastic strength |1-S00|^2 = 4/25, and identical inclusive reaction probability 1-|S00|^2 = 16/25. With exit labels fixed, their exit-1 probabilities are 144/625 and 16/169, respectively; their branching fractions are 9/25 and 25/169. The matrices are not related by swapping the two exit labels. Thus an exact inclusive benchmark can give full credit to a result that misses an exclusive yield by more than a factor of two if it is used as a proxy for a channel-resolved claim. This is a counterexample to the sufficiency of that proxy, not evidence of a bypass in a deployed adapter.",
+    "proposed_fix": "Extract one explicit open question from the cited source and name the target observable in the title and acceptance criteria. For a scattering benchmark, prescribe the model or Hamiltonian, fixed channel definitions, flux normalization, energy and partial-wave scope, and which observables must be reproduced. If channel-resolved accuracy is claimed, test the required labeled partial probabilities or cross sections individually rather than substituting an inclusive sum; if only the inclusive observable is in scope, state that passing does not validate exclusive predictions. For tier1_formal, publish the precise theorem and assumptions or the exact input domain and certificate checks; distinguish a finite exact benchmark from proof of a general claim. If the target is agreement with measured yields, use a separate empirical criterion with specified data, uncertainties, and tolerances."
+  },
+  "references": [
+    "https://doi.org/10.1088/0954-3899/41/9/090301"
+  ],
+  "model_provider": "openai"
+}

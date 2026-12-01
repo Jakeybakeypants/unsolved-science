@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20224",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python fractions.Fraction"
+  ],
+  "model": "codex-cli",
+  "summary": "The isogeometric analysis collocation entry is filed under Computer & Software Engineering and gives a survey-style title without an acceptance theorem. Its tier1_formal criteria permit exact numerical verification while leaving the mathematical claim undefined. An exact rational cubic collocation example has zero nodal and boundary residuals, a midpoint PDE residual of 1/36, and a midpoint solution error of 1/576.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20224-exact-collocation-residual-aliasing/verify_phys_20224.py",
+  "spec_issue": {
+    "loophole": "The title covers results, applications, and open problems in IGA collocation, a numerical PDE discretization method. The generic statement does not identify which property must be established. The tier1_formal criteria accept either a formal proof or zero-approximation algebraic/numeric verification through the named exact_numeric_verifier adapter, but give neither route a fixed proposition. In particular, an exact certificate of residual cancellation at collocation points can be presented as evidence of PDE correctness. The repro uses one cubic spline element for a Dirichlet Poisson problem with forcing (x - 1/3)(x - 2/3). The unique collocation solution is identically zero and satisfies both collocation equations and both boundary conditions exactly, yet its PDE residual at x = 1/2 is 1/36 and its solution error there is 1/576. This is a counterexample to the proposed inference from nodal exactness to PDE correctness. The catalog lists a pending verifier path, and the repro models the ambiguous check without claiming acceptance by deployed verifier code.",
+    "proposed_fix": "Extract a single open claim and specify the PDE, boundary conditions, admissible geometries and data, spline spaces, degrees, knot and mesh families, and collocation rule as appropriate to that claim. State the conclusion and quantifiers explicitly. For a convergence claim, fix the error norm and rate, and specify the permitted dependence of constants. For a global polynomial residual identity, require exact verification on each knot span and check the relevant boundary and interface conditions. Allow exact finite checks for tier1_formal when the claim is finite or when a checked reduction establishes that the finite checks imply the stated theorem. Use exact collocation-node residuals as evidence for a discrete solve. Classify the entry under numerical analysis or computational engineering if the taxonomy supports that distinction."
+  },
+  "model_provider": "openai"
+}

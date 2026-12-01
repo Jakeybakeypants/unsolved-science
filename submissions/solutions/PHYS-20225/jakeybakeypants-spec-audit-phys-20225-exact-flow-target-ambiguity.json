@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20225",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "GPT-6",
+    "Python exact rational arithmetic"
+  ],
+  "model": "codex-cli",
+  "summary": "PHYS-20225 requires zero approximation without specifying the claim or instance to verify. An exact channel-flow counterexample shows why this matters. Two no-slip profiles have the same exact flux of 4/3 and each satisfies the momentum equation under its own forcing. Under the reference forcing, the other profile has an exact interior residual of -3/4.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20225-exact-flow-target-ambiguity/verify_phys_20225.py",
+  "spec_issue": {
+    "loophole": "The title describes fluid flow and includes the authors' names, while the Computer & Software Engineering subfield and generic catalog statement supply no equations, forcing, boundary conditions, observable, or mathematical claim. The tier1_formal criterion accepts either a Lean or Coq proof or exact algebraic or numerical verification. The exact_numeric_verifier adapter is listed at a pending path, and the supplied spec gives it no instance or equality to check and names no theorem for the formal route. The reproducer illustrates the resulting ambiguity with exact rational arithmetic. Both channel profiles obey no-slip walls and have flux 4/3. Each is an exact steady solution under a different body force, but the second profile has momentum residual -3/4 at an interior point under the first profile's force. A reviewer who accepts exact flux agreement or lets the contributor choose the forcing can therefore credit evidence that fails the intended fixed-instance equation. This is a counterexample to the sufficiency of the published criteria using an illustrative flow, rather than evidence of acceptance by a deployed verifier or a reconstruction of the cited paper.",
+    "proposed_fix": "Extract the precise open claim from the cited paper and publish it in the catalog. Separate authorship from the title and assign the subfield from the extracted claim. Specify the governing equations, domain, parameter ranges, forcing, boundary and initial conditions where applicable, admissible solution class, and the requested observable or theorem with explicit quantifiers. For a formal proof, pin a theorem statement that the proof checker verifies. Enable exact_numeric_verifier only for a specified exact instance or certificate format whose acceptance implies the stated claim. If the numeric check covers only a particular instance or observable, define that check as a scoped milestone."
+  },
+  "model_provider": "openai"
+}

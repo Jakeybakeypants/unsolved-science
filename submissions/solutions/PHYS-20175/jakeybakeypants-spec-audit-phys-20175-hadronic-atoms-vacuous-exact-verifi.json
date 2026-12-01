@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20175",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-20175 (ECT* Workshop mini-proceedings on hadronic atoms and kaonic nuclei, arXiv:1003.2328): the entry wraps a multi-topic workshop report in a tier1_formal / exact_numeric_verifier spec with no concrete target theorem or quantity, so the exact-verification criterion can be satisfied by vacuous identities. Real observables in this field are not exact rationals.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20175-hadronic-atoms-vacuous-exact-verifi/verify_phys_20175.py",
+  "spec_issue": {
+    "loophole": "PHYS-20175 wraps a multi-topic workshop proceedings (arXiv:1003.2328, 'Solved Puzzles, Open Problems and Future Challenges') without stating one concrete problem. Its catalog statement is generic boilerplate. It is paired with tier1_formal / exact_numeric_verifier and the criteria 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. (1) No target statement, observable, input constants, or acceptance predicate is defined, so a literal exact-rational verifier accepts trivial payloads such as 1/2+1/2=1 that have no connection to hadronic atoms or kaonic nuclei. The repro demonstrates this. (2) The physical content (kaonic hydrogen/deuterium shifts and widths, K-bar N scattering lengths, kaonic nuclear binding) consists of measured or model-dependent quantities, not exact rational or algebraic ones. For example, the kaonic hydrogen 1s Coulomb energy alpha^2*mu/2 changes by a nonzero amount within the PDG uncertainty of m_K. So 'zero approximation' is unidentifiable without a pinned constants table. The tier is also mismatched: tier1_formal (Lean/Coq) is conflated with an empirical-number adapter. The result is that either everything trivial passes or nothing physical can pass.",
+    "proposed_fix": "Replace the workshop-summary wrapper with one concrete, self-contained problem from the proceedings, for example a specific analytic relation such as the Deser-Trueman formula with stated corrections, or a bound on a K-bar N scattering length. State the exact claim and a fixed constants table (alpha, m_K, m_p given as rationals). Define the payload schema and acceptance predicate. Either make the tier formal (a Lean statement to prove) or switch to an empirical tier with explicit tolerances and uncertainties, and add a rejection check that the payload addresses the stated claim."
+  },
+  "references": [
+    "https://doi.org/10.48550/arxiv.1003.2328"
+  ]
+}

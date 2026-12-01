@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20173",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python-fractions"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-20173 (random-matrix theory for nuclear reactions): the entry is a generic template with no concrete target claim, yet is tagged tier1_formal with exact_numeric_verifier and 'zero approximation' criteria. A stdlib-only exact-rational script shows that unrelated identities, including multichannel S-matrix unitarity for arbitrary non-random-matrix K, satisfy the criteria equally well.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20173-vacuous-exact-verifier-no-target/verify_phys_20173.py",
+  "spec_issue": {
+    "loophole": "PHYS-20173 states only a generic template ('Peer-reviewed open frontier ... Ready for anti-loophole formalization') and never formulates a concrete claim from the source paper (doi 10.1088/0954-3899/41/9/094010) on random-matrix theory for nuclear reactions. It has no ensemble (GOE/GUE/Gaussian-process), no observable (S-matrix correlation functions, cross-section fluctuations, Hauser-Feshbach limit), no N->infinity or mean-level-spacing limit, and no acceptance statement. The criteria ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation') are therefore vacuous: any true exact identity satisfies them. The attached script uses fractions.Fraction with zero approximation. It verifies that S=(1+iK)/(1-iK) is exactly unitary for hundreds of rational symmetric 2x2 K matrices, and also for deliberately non-random-matrix K (zero, diagonal, rank-one, huge entries). It further verifies a pure polynomial tautology and 0==0, all ACCEPTED, while a non-symmetric K control gives a nonzero residual. This shows the check does not depend on random-matrix statistics. There is also a tier/adapter mismatch: tier1_formal (Lean/Coq proof) is paired with a numeric adapter, and the physically relevant statements (ensemble-averaged S-matrix correlators in the large-N limit, with open problems such as the validity of the statistical model) are asymptotic or statistical and cannot be certified by a finite exact numeric check. The verifier_repo is also only 'verifiers/pending/phys-20173'.",
+    "proposed_fix": "Replace the template with one explicit theorem-level target extracted from the paper, for example: define the ensemble (e.g. GOE Hamiltonian H of dimension N coupled to M channels via fixed coupling matrix W, with S = 1 - 2i W^T (E - H + i W W^T/2)^-1 W), the observable (ensemble-averaged two-point S-matrix correlator), and the limit (N->infinity at fixed mean level spacing and transmission coefficients), and require a formal Lean/Coq proof or exact closed-form derivation of a stated identity or bound. Specify the adapter input schema (statement hash, proof file, checked theorem name) and reject generic identities such as unitarity of S. Alternatively, reclassify the problem to an empirical/statistical tier with a named reference dataset and tolerances, and drop 'exact' and 'zero approximation' language."
+  },
+  "references": [
+    "https://doi.org/10.1088/0954-3899/41/9/094010"
+  ]
+}

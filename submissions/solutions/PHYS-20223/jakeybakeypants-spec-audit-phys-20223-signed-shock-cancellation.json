@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20223",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "Exact Burgers shock calculations expose a missing definition in PHYS-20223: taking the absolute value after summing weighted speed changes makes every binary merger score zero, whereas summing the absolute changes gives 7/16 of initial TV squared on the same eight-shock evolution. A candidate coefficient of 1/4 passes one interpretation and fails the other.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20223-signed-shock-cancellation/verify_phys_20223.py",
+  "spec_issue": {
+    "loophole": "The title names a quadratic interaction estimate and several open problems, but the Aerospace Engineering catalog statement selects no theorem or observable. The tier1_formal criteria allow a proof or zero-approximation calculation and name a pending exact_numeric_verifier, yet specify neither what quantity to bound nor whether the claim is universal or instance-specific. This makes a concrete substitution possible at the specification level: for descending entropy shocks of Burgers' equation, let a and b be the incoming strengths and p and q their speeds. The outgoing Rankine–Hugoniot speed r satisfies (a+b)r = ap+bq. Thus abs(a(r-p)+b(r-q)) is exactly zero at every merger, although a abs(r-p)+b abs(r-q) equals ab. The rational event simulation accumulates both observables on identical evolutions. With initial TV = 1, the absolute-first score is 1/4 for two shocks and 7/16 for eight, while the net-first score is zero in both. An illustrative bound of TV squared divided by four therefore survives the two-shock check and the net-first definition, but fails the eight-shock absolute-first check. This is a specification-level disagreement, not a claim about acceptance by an implemented verifier or about the paper's stated constant.",
+    "proposed_fix": "Select and cite one precise open theorem from the source. Specify the admissible fluxes, solution or approximation class, wave strengths and tracing rules, interaction functional, order of absolute values and summation, normalization, quantifiers, and permitted dependence of constants. For a weighted absolute speed-change bound, add exact regression cases with nonzero expected scores and reject net-first substitutions. For a universal theorem, bind tier1_formal to a fixed formal proposition or to a checkable certificate with a proved soundness link; reserve finite exact tests for explicitly scoped benchmarks. Classify the problem under hyperbolic PDEs or mathematical analysis unless the selected theorem explicitly concerns an aerospace model."
+  },
+  "references": [
+    "https://doi.org/10.1007/s00574-016-0171-9"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20167",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-20167 (Physica Scripta 73, 2006, momentum-energy of the non-radiating EM field): the entry uses a generic template with no concrete target, yet is gated by tier1_formal / exact_numeric_verifier. Exact rational arithmetic shows that the classic 4/3 problem yields two incompatible exact answers (4/3 vs 1) for the same shell, both satisfying the criteria.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "PHYS-20167 has a generic catalog statement ('Ready for anti-loophole formalization') and a title ending in 'open problems?', with no single concrete claim, no defined observable and no expected value. It is paired with tier1_formal, adapter exact_numeric_verifier, and criteria 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. For the classic non-radiating-field momentum problem (the 4/3 problem), exact rational arithmetic on a charged shell gives p_EM = (4/3) U v/c^2 for the field alone, and p = U v/c^2 once the Poincare cohesive-stress contribution (-U/3) is included. Both claims are exactly verifiable and mutually contradictory, and the spec does not say which momentum definition (Abraham-Lorentz non-covariant vs covariant with stresses), model (shell, point charge, regularization) or frame applies. A verifier with no target therefore accepts either, or any other trivially true exact identity, so the 'zero approximation' criterion is satisfied vacuously. The tier is also mismatched: the topic is classified under Quantum Physics & Quantum Information, while the problem is classical electrodynamics, and the scientific question is conceptual and definitional rather than a formal theorem. The verifier_repo is 'pending' with no checker. The repro script uses exact Fractions to reproduce both results across several radii.",
+    "proposed_fix": "Replace the template with one precise, formalizable statement: fix the model (e.g. a rigid uniformly charged spherical shell of radius a at v << c), the observable (total momentum p and energy U), and the definition (EM field only versus field plus a stated stress or cohesive term). Give the exact target relation (e.g. p_EM = (4/3) U v/c^2 and p_total = U v/c^2 with the stress integral = -U/3), plus a machine-checkable schema. Require a verifier that compares the submitted claim to this fixed target in rational arithmetic across several hidden radii and rejects mismatched definitions. Reclassify the subfield to Classical Electrodynamics, and either supply a real verifier or lower the tier to a literature or analytical-review tier."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20167-no-target-4-3-ambiguity/verify_phys_20167.py",
+  "references": [
+    "https://doi.org/10.1088/0031-8949/73/6/015"
+  ]
+}

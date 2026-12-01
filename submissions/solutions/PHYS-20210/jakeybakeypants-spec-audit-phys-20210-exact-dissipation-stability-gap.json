@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20210",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions.Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-20210 requires exact verification but does not specify what control property must be verified. On the same unit-mass plant, two polynomial feedback laws have identical closed-loop Taylor coefficients through degree 8 and satisfy the same exact energy-dissipation test. Only one globally stabilizes the origin: the other leaves the initial state (1,0) exactly one unit from the target forever.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20210-exact-dissipation-stability-gap/verify_phys_20210.py",
+  "spec_issue": {
+    "loophole": "The title 'Open Problems in Nonlinear Control of Mechanical Systems' and the Physical Sciences / Engineering / Control Systems & Automation classification are consistent, but neither selects a theorem. The tier1_formal criteria allow either a Lean 4/Coq proof or a zero-approximation algebraic/numeric check, and the exact_numeric_verifier path is marked pending. Neither route is bound to a required conclusion. For a concrete stabilization interpretation, the repro checks two feedback laws for q'' = u. Both certify a coercive energy E >= (8/25)q^2 + v^2/2 with the exact identity dE/dt = -v^2, and their closed-loop Taylor coefficients agree through degree 8. For the force q(1+q^8)^2, the only trajectory that can remain in v=0 is the origin, so LaSalle gives global asymptotic stability. For q(1-q^8)^2, (1,0) is a second equilibrium. An exact checker of the energy certificate would therefore accept both certificates, although the second controller fails global attractivity. This demonstrates an ambiguity in the published criteria, not a bypass of a deployed verifier.",
+    "proposed_fix": "Extract a specific open problem from the cited source and publish the plant class, state space, admissible feedback, and quantified conclusion. If the task is global asymptotic stabilization, require forward completeness and convergence to the specified equilibrium from every admissible initial state, as well as Lyapunov stability. Bind both verification routes to that same conclusion. For a LaSalle certificate, require exact checks of compact forward-invariant sublevels covering the claimed region and proof that the largest invariant subset of the zero-dissipation set is the target. Otherwise, label the algebraic check as a certificate-only milestone rather than a tier1_formal solution."
+  },
+  "references": [
+    "https://openalex.org/W2564994557"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20137",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python 3.12"
+  ],
+  "model": "codex-cli",
+  "summary": "PHYS-20137 permits a fixed-seed public benchmark without requiring independent excitations or setup-cost accounting. A deterministic reproduction constructs an invertible rank-one right preconditioner that reduces the original-system relative residual from about 0.702 to zero in one GMRES iteration on a public right-hand side. On the same operator with an independent excitation, the candidate and baseline both leave a residual of about 0.707, and two untouched modes impose a condition-number lower bound of 1,048,576.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20137-fixed-rhs-preconditioner-overfit/verify_phys_20137.py",
+  "spec_issue": {
+    "loophole": "The title targets preconditioning large electromagnetic boundary-integral systems. The tier2_simulation and docker_benchmark criteria permit a reproducible fixed-seed win over a public baseline while leaving the excitation distribution, allowed preprocessing, and winning metric unspecified. For a known nonzero right-hand side b and a cached exact solution x, the rank-one map P = I + (x - b)b*/(b*b) sends b to x and fixes every direction orthogonal to b. When P is invertible, right-preconditioned GMRES can therefore solve the public system in one step without improving an invariant subspace orthogonal to b. The script exhibits this effect with a complex four-mode linear-algebra surrogate. It demonstrates a scoring rule allowed by the published criteria, with the actual pending adapter and electromagnetic discretization outside the reproduction.",
+    "proposed_fix": "Specify the electromagnetic formulation, discretizations, problem sizes, and excitation distribution. Freeze the candidate container before drawing independent hidden excitations for benchmark matrices. Require the container to construct its preconditioner from the operator before receiving those excitations for an operator-level claim. If excitation-dependent methods are in scope, allow that dependency explicitly and charge its full cost. Evaluate the original-system relative residual at a common tolerance, and publish a baseline comparison that includes setup and application time, peak memory, and any amortization over a specified number of right-hand sides."
+  },
+  "model_provider": "openai"
+}

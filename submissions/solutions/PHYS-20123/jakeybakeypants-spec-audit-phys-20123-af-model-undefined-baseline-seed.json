@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20123",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-20123 (Armstrong-Frederick model, mathematical analysis). The paper poses analytical open problems, but the entry is tier2_simulation/docker_benchmark with the generic criterion 'fixed-seed benchmark objectively beating the public baseline'. No baseline, metric, observable, load-history family or held-out seeds is defined. A stdlib-only repro shows that a memoriser scores zero error on the fixed seed and is far worse on held-out seeds, and that the pass/fail verdict flips with the unspecified baseline.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20123-af-model-undefined-baseline-seed/verify_phys_20123.py",
+  "spec_issue": {
+    "loophole": "PHYS-20123 is a mathematical-analysis problem (well-posedness, existence, uniqueness and stability of the Armstrong-Frederick inelastic model) but is paired with tier2_simulation / docker_benchmark and the criterion 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline'. (1) No public baseline, error metric, observable (stress, backstress or plastic strain), parameter set (E, sigma_y, C, gamma) or load-history distribution is defined, and the verifier_repo is 'pending'. (2) Fixed-seed overfitting: in a 1D AF return-map benchmark, a memoriser that returns the stored output for the fixed seed has plastic-strain RMSE exactly 0 on that seed, beating an Euler baseline, yet its held-out-seed RMSE is more than 5x worse than the same baseline. A fixed-seed score therefore certifies nothing. (3) Baseline non-identifiability: the same candidate (explicit Euler, 60 steps) beats baselines of 5 and 20 steps but loses to 400 steps, so 'beating the public baseline' flips with an unstated choice. (4) The reference solution is also unspecified: exact return-map references at different resolutions give different targets. (5) Any numerical score is unrelated to the actual open questions of the source paper (existence, uniqueness, stability, bounds such as |alpha| <= C/gamma), so tier and criterion are mismatched. Repro: verify_phys_20123.py.",
+    "proposed_fix": "Either reclassify the problem as a proof or formal-statement task (e.g. a Lean or proof-verified tier with a precise theorem from the paper), or define a concrete simulation benchmark. The benchmark must fix the constitutive equations and parameters, name the observable and the error norm, pin the baseline integrator and tolerance, specify an analytic or high-precision reference, and evaluate on a hidden, freshly seeded family of load histories with a required margin over the baseline. It should also check invariants such as |alpha| <= C/gamma and the dissipation inequality."
+  },
+  "references": [
+    "https://doi.org/10.1007/s00161-002-0112-2"
+  ]
+}

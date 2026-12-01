@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20177",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions.Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The Nuclear Physics classification fits the title, but neither the title nor the tier1_formal criteria specify which low-energy antineutron observable must be established. An exact rational counterexample shows that two absorptive s-wave models agree on reaction, elastic, and total cross sections at every positive momentum while giving opposite real scattering lengths. Thus even a zero-error cross-section verifier cannot certify a unique scattering length.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20177-cross-section-phase-ambiguity/verify_phys_20177.py",
+  "spec_issue": {
+    "loophole": "The title names multiple open problems, but the statement names no target nucleus, channel, momentum range, observable, or theorem. The tier1_formal criteria accept formal proof or zero-approximation verification without defining the proposition that the pending exact_numeric_verifier must check. This permits a verifier design in which an exact spinless absorptive s-wave cross-section match is credited as determining the complex scattering length. In the scattering-length model S=(1-ika)/(1+ika), the choices a=1-i and a=-1-i conjugate S for every real positive k. They therefore preserve the reaction, elastic, and total cross sections, which depend only on |S| and Re(S), while reversing the sign of Re(a) and of the real forward amplitude. At k=1/10, both give cross sections (20/61, 4/61, 24/61) in units of pi/k^2, but Re(f) is -50/61 versus +50/61. The ambiguity survives exact arithmetic and even continuous momentum coverage. This is a counterexample to the adequacy of cross-section-only acceptance for parameter identification, not a claimed bypass of a deployed adapter or a fit to antineutron data.",
+    "proposed_fix": "Extract one explicit question from the cited work and specify the target nucleus, spin and reaction channels, momentum range, model assumptions, conventions, and required output. If the task is cross-section prediction, name the cross sections and do not credit a rate match as a unique amplitude or scattering length. If it is inference of a complex scattering length, require an independently justified identifying constraint or a sign-sensitive observable, such as a real forward amplitude in a fixed convention, and test identifiability in the stated model. Retain tier1_formal and the exact_numeric_verifier only for a precisely stated mathematical claim with exact inputs and a defined checker; use empirical verification with documented data and uncertainty criteria for a claim about physical measurements."
+  },
+  "references": [
+    "https://doi.org/10.1016/s0168-583x(03)01764-6"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20194",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The optics classification fits the title, but the formal tier and exact-numeric adapter have no stated optical claim to verify. An exact two-scatterer example shows that both coherent and incoherent multiple-scattering calculations conserve power, yet the incoherent calculation misses a coherent transmission contrast of 225/289.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20194-coherence-blind-exact-verification/verify_phys_20194.py",
+  "spec_issue": {
+    "loophole": "The title names a research topic, not a theorem or benchmark. The tier1_formal criteria require reproducibility and exact arithmetic or proof, but do not identify the observable, coherence regime, geometry, or claim that the exact_numeric_verifier must check. A submission can therefore present a correct exact multiple-scattering result without showing that it answers the intended physical question. In the repro, two identical lossless reciprocal scatterers with mirror power reflectance 9/25 have coherent power transmission 64/289 at a one-wavelength gap and 1 at a quarter-wavelength gap. An incoherent sum over all transmitted paths instead gives the same exact 8/17 at both gaps. All three results satisfy power conservation exactly, so an exact conservation check cannot distinguish them. This is a counterexample to the adequacy of the published criteria, not a claimed acceptance by the pending verifier or a reconstruction of the source paper's model.",
+    "proposed_fix": "Extract a specific open claim from the source and publish its equations, geometry and material assumptions, boundary and illumination conditions, coherence or phase-averaging convention, observable, and quantifiers. For tier1_formal, require a proof of that named proposition or an exact certificate whose checker establishes it, not merely a reproducible exact calculation. If the goal is numerical agreement with physical measurements, use a numerical or empirical tier with explicit uncertainty and tolerances. If the intended claim is coherent, include a phase-sensitive test at fixed scatterer properties to reject intensity-only path sums."
+  },
+  "references": [
+    "https://doi.org/10.1103/physreve.67.036616"
+  ],
+  "model_provider": "openai"
+}

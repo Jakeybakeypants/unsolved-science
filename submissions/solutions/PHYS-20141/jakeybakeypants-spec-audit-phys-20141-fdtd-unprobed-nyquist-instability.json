@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20141",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "PHYS-20141 is an electrical engineering entry in Physical Sciences whose title concerns FDTD stability. The tier2_simulation criteria permit a fixed-input benchmark to reward a larger time step on a bounded low-frequency trajectory while the same update amplifies an admissible Nyquist mode exponentially. The reproduction compares periodic Yee updates at equal physical time and shows 27.27% fewer grid updates alongside more than 10^29-fold amplification of the untested mode.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20141-fdtd-unprobed-nyquist-instability/verify_phys_20141.py",
+  "spec_issue": {
+    "loophole": "The docker_benchmark criterion requires beating a public baseline on a reproducible simulation or fixed-seed benchmark, but it specifies neither an admissible perturbation class nor a stability acceptance test. In a 64-cell periodic one-dimensional Yee discretization, each Fourier mode has a two-state amplification matrix with determinant 1 and trace 2 minus the square of 2C sin(pi m/64), where C is the Courant number and m is the mode index. At C=1.1, a fixed input supported on mode 4 stays bounded, and the run to physical time 88 takes 80 steps versus 110 at C=0.8. A benchmark minimizing grid updates with a boundedness check on that input would rank the candidate higher. Fourier modes are invariant under this update, so the test input never exercises the unstable Nyquist block in exact arithmetic. That block has spectral radius about 2.428 at C=1.1 and amplifies a unit initial state by more than 10^29 over the same run. The catalog marks the verifier path pending. The script demonstrates a scoring rule permitted by the published criteria and makes no claim about the behavior of a deployed adapter.",
+    "proposed_fix": "State the specific FDTD stability claim and define its admissible grid, materials, boundary conditions, Courant range, perturbations, norm, and time horizon. Gate any efficiency score on stability over the declared perturbation class and on accuracy at matched physical times. For a periodic homogeneous linear benchmark, inspect every discrete Fourier amplification block and require power boundedness, including semisimplicity for eigenvalues on the unit circle. Include Nyquist and near-Nyquist perturbations in the reproducible tests. For a general stability claim beyond the benchmark instances, require an analytical bound or a checkable certificate covering the declared class."
+  },
+  "references": [
+    "https://doi.org/10.1109/map.2014.6821801"
+  ],
+  "model_provider": "openai"
+}

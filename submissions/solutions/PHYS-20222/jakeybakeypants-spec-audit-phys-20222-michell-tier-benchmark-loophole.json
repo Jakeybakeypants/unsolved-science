@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20222",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of PHYS-20222 ('Open Problems Concerning Michell Trusses', Notices of the AMS 2018): the catalog wraps a broad variational-mechanics literature survey in a generic template with a pending verifier and assigns tier2_simulation ('docker_benchmark', fixed-seed baseline comparison) under Civil & Structural Engineering, creating three concrete gaming and validity loopholes demonstrated in verify_phys_20222.py.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20222-michell-tier-benchmark-loophole/verify_phys_20222.py",
+  "spec_issue": {
+    "loophole": "PHYS-20222 has four coupled specification defects. (1) Unspecified problem and tier/verifier mismatch: the entry cites a 2018 Notices of the AMS survey ('Open Problems Concerning Michell Trusses') without formulating any specific open mathematical problem (e.g., 3D Michell truss existence, Hencky-Prandtl net regularity, or exact infimal volume bounds), yet specifies tier2_simulation (docker_benchmark, 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline') with verifier_repo set to verifiers/pending/phys-20222. (2) Coarse-baseline triangulation gaming: as verified in verify_phys_20222.py, standard textbook K-bay 45-degree X-braced triangulation (V_K = 2K^2 + 4K - 1) beats a 2-bar baseline (V_base = 4K^2 + 1) by 21.62% at L=6 (29.0 vs 37.0) and 40.40% at L=20 (239.0 vs 401.0) without addressing any open problem. (3) Fixed-seed overfitting to singular mechanisms: without a full-rank tangent stiffness requirement, a 3-bar, 4-DOF funicular mechanism passes fixed-seed equilibrium (residual < 1e-12) while having rank(K) = 3 < 4 and det(K) = 0, collapsing under a 1e-6 transverse perturbation along v_mech = (1, 6, 0, 0). (4) Unconstrained solver slack and domain conflict: per-node equilibrium slack eps=1e-3 across 50 chord stations leaks 10% of the tip load (2.1% fake volume drop, 20.7% at eps=1e-2), and unbuckled Michell plastic designs under Civil & Structural Engineering (steel E/sigma_0=800, P=1e-3) exceed Euler buckling loads by 2.55x (3-bay) to 19.4x (2-bar).",
+    "proposed_fix": "Replace the generic template with a specific, self-contained open problem extracted from doi:10.1090/noti1648 (distinguishing mathematical linear-plastic Michell layout problems from buckling-constrained Civil & Structural Engineering truss optimization). Pin an explicit verification suite requiring: (a) machine-precision global and nodal equilibrium (||Bq - f||_inf <= 1e-12) plus a dual virtual-displacement lower-bound certificate where applicable; (b) kinematic stability (full-rank tangent stiffness K under multi-directional perturbation loads, rejecting fixed-seed mechanisms); (c) explicit statement of buckling/slenderness constraints if classified under structural engineering; and (d) comparison against analytical continuum Michell bounds rather than an arbitrary coarse discrete baseline."
+  },
+  "references": [
+    "https://doi.org/10.1090/noti1648"
+  ],
+  "model_provider": "google"
+}

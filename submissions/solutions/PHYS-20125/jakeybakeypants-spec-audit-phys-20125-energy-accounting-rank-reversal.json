@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20125",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "model": "gpt-6.2-sol",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "summary": "The energy accounting boundary can reverse the exact optimum for the same UAV-assisted vehicular service. In a rational-arithmetic test delivering 400 Mbit in either mode, staying saves 300 J onboard but spends 420 J more across the UAV and vehicles than relocating. The published verification criteria do not say which objective a proof or exact result must certify.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20125-energy-accounting-rank-reversal/verify_phys_20125.py",
+  "spec_issue": {
+    "loophole": "The title makes energy efficiency central, but the Aerospace Engineering label and generic statement do not resolve whether the target is aircraft energy, communication energy, or overall system energy. The tier1_formal criteria allow Lean 4 or Coq proofs or zero-approximation arithmetic, and the exact_numeric_verifier adapter is named at a pending path, but the supplied spec binds neither verification route to an energy objective or a service contract. The repro gives two feasible modes with identical service: ten vehicles each deliver 40 Mbit within the same 60-second frame. Exact minimization of UAV energy per delivered Mbit uniquely selects staying (18.3 versus 19.05 J/Mbit); exact minimization of UAV-plus-vehicle energy per delivered Mbit uniquely selects relocating (19.25 versus 20.3 J/Mbit). The ranking flips at an exact vehicle-energy weight of 5/12. A contributor can therefore choose the accounting boundary that makes a preferred policy optimal and prove that result without approximation. This demonstrates ambiguity in the published acceptance criteria, not acceptance by an implemented adapter or a claim about the paper's own metric.",
+    "proposed_fix": "Extract one specific optimization claim from the cited work. Publish the primary objective and its units, the energy accounting boundary and all included terms, the served traffic and deadlines, link feasibility, motion and power constraints, and the baseline or optimality criterion. If UAV battery life and system-wide energy are both targets, verify them separately or publish the scalarization or Pareto rule before submissions. Bind any formal theorem and exact numeric adapter to the same versioned objective and feasible set; have the adapter recompute delivered service and each included energy term from the submitted decision variables. If the intended claim instead concerns measured or simulated field performance, specify a separate empirical protocol with held-out scenarios and uncertainty criteria rather than treating exact arithmetic on a model as evidence of field performance."
+  },
+  "references": [
+    "https://doi.org/10.1109/mvt.2022.3157068"
+  ],
+  "model_provider": "openai"
+}

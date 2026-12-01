@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20202",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-20202: the statement is a generic catalog template with no concrete theorem or target quantity, tier1_formal (Lean/Coq) is paired with a numeric adapter, and the verifier repo is pending. Any true exact rational identity satisfies the stated criteria, as the repro script shows.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20202-no-claim-exact-verifier-mismatch/verify_phys_20202.py",
+  "spec_issue": {
+    "loophole": "PHYS-20202 wraps a broad historical/review paper on the emergence of quantum theories from classical probability, but the statement is a generic template ('Ready for anti-loophole formalization') with no concrete formal claim. The criteria ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation') define only exact equality and name no target theorem, quantity, model class or acceptance predicate. Three defects follow. (1) Claim-agnostic acceptance: trivial exact identities (1+1=2, 1000 random rational distributivity checks, Born normalisation 9/25+16/25=1) satisfy the criteria. (2) Contradictory physical stances are both certified: classical additivity P=P1+P2 and the quantum two-path rule with nonzero interference (P=1 vs P1+P2=1/2) each pass the same exact check, so the verifier cannot tell whether classical probability yields quantum theory. (3) Tier/adapter mismatch: tier1_formal requires Lean/Coq proofs, but the adapter is exact_numeric_verifier, and verifier_repo is 'verifiers/pending/phys-20202', so no checker code defines what a valid submission is. Numeric exactness on finite rational examples also cannot establish a universal statement about emergence.",
+    "proposed_fix": "Replace the review-level entry with one specific formal theorem extracted from the source paper (for example, an explicit reconstruction statement with named axioms and a Lean 4 theorem signature that submissions must inhabit). Make the adapter a Lean/Coq proof checker consistent with tier1_formal, or lower the tier if a numeric verifier is intended. Specify the exact quantity, input schema and acceptance predicate, include negative controls, and ship the verifier code before listing the problem as open."
+  },
+  "references": [
+    "https://doi.org/10.31390/josa.1.4.09"
+  ]
+}

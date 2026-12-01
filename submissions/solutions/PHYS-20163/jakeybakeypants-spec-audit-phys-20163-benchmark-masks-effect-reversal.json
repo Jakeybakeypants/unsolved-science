@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20163",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12 standard library"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "A reproducible observational benchmark for a soil-education intervention can reduce prediction RMSE from 5 to 0 while remaining unable to distinguish a beneficial intervention from an equally harmful one. The written criterion does not specify whether baseline improvement verifies prediction or intervention efficacy.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20163-benchmark-masks-effect-reversal/verify_phys_20163.py",
+  "spec_issue": {
+    "loophole": "The title concerns soils in Portuguese education, but the Physical Sciences / Environmental Science / Sustainability Science classification and generic statement do not define a learner outcome or a scientific claim. The tier2_simulation criterion for the docker_benchmark adapter requires reproducible baseline improvement without specifying a target, metric, baseline, or assignment design. The artifact demonstrates a permissible but scientifically misleading instantiation: on a bounded soil-knowledge score, predicting a 10-point gain for participants and no gain for nonparticipants beats the best group-blind constant-gain baseline (RMSE 0 versus 5). Yet the same pre-scores, assignments, and post-scores occur in two worlds with true intervention effects of +10 and -10 points. In the harmful world, participants would have improved by 20 points without the intervention. The full observed records agree for any seed, so changing seeds cannot distinguish the worlds. This is a counterexample to the sufficiency of the written criterion for an efficacy claim, not a claim that the pending verifier accepts the artifact or that the source paper reports these data.",
+    "proposed_fix": "Choose one explicit task and make the verification criterion match the claim. For prediction, specify the learner population, score instrument, time horizon, permitted inputs, versioned baseline, held-out school splits, metric, and required improvement; state that passing does not establish intervention efficacy. For efficacy, define the intervention, comparator, follow-up outcome, and causal estimand. Require a study design that identifies the effect, such as school-level randomization with prespecified handling of clustering and attrition, and an uncertainty-based success criterion. A container can reproduce that analysis or check estimator behavior against known synthetic effects, but synthetic performance alone cannot establish efficacy in Portuguese schools."
+  },
+  "references": [
+    "https://doi.org/10.3390/educsci12100672"
+  ],
+  "model_provider": "openai"
+}

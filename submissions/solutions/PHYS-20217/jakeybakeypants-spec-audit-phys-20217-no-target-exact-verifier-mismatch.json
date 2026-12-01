@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20217",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-20217 (spin polarization in heavy ion collisions and relativistic spin hydrodynamics: some open problems). The entry is a generic template with no concrete formal target, yet it is paired with tier1_formal and exact_numeric_verifier ('zero approximation'). A runnable repro shows that vacuous tautologies and mutually incompatible polarization models all pass a literal implementation of the criterion, that the physical spin-1/2 polarization tanh(omega/2T) is irrational and so cannot be checked exactly, and that float versus exact semantics are unspecified.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20217-no-target-exact-verifier-mismatch/verify_phys_20217.py",
+  "spec_issue": {
+    "loophole": "PHYS-20217 wraps a review-style paper on Lambda/hyperon spin polarization and relativistic spin hydrodynamics (doi 10.1016/j.jspc.2025.100226) but states no single concrete problem. The statement is a catalog template with no target quantity, reference value, convention, input schema or pass/fail rule. It is paired with tier1_formal / exact_numeric_verifier and the criterion 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. Because nothing fixes what must be proven or computed, a literal verifier reduces to 'lhs == rhs' on submitter-supplied quantities. The repro shows that (1) tautologies such as 1=1 or 2+2=4, and self-defined identities for mutually incompatible polarization laws (linear P=omega/2T versus the cubic truncation), are all accepted; (2) the physical spin-1/2 polarization tanh(omega/2T) is irrational for rational inputs, so a 'zero approximation' exact check can only accept truncated series, which contradicts the criterion; (3) the exact-versus-float semantics and tolerance are undeclared, so the same identity (0.1+0.2=0.3) passes with Fractions and fails with floats; (4) the open physics (global vs local polarization sign puzzle, spin-hydrodynamic closure, spin-orbit and spin-vorticity coupling, measured polarizations with finite statistical and systematic errors) is empirical or model-dependent and cannot be settled by exact arithmetic. This is a tier/verifier mismatch with an unidentifiable target.",
+    "proposed_fix": "Replace the template statement with one or more precisely stated problems from the source paper, for example a derivation of a specific constitutive relation in spin hydrodynamics from a stated Lagrangian or density operator, with a fixed convention (pseudo-gauge, units, definition of thermal vorticity), a fixed reference value or symbolic identity, and a declared input schema. Use a symbolic or Lean-checkable target only for derivation-type questions. Reclassify the empirical polarization-puzzle questions to an empirical tier with a stated dataset, observable (global vs local, Lambda vs anti-Lambda), energy, centrality, tolerance and chi-square or sigma criterion. Declare whether numeric adapters use exact rationals or floats with an explicit tolerance."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.jspc.2025.100226"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20214",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "summary": "Spec audit of PHYS-20214 (systematic review of open problems in cryogenic propellant systems for launch vehicles): the entry pairs a qualitative literature-review topic with tier1_formal / exact_numeric_verifier / 'zero approximation' criteria, defining no target quantity, inputs, threshold or payload schema. A repro script shows that contradictory or vacuous claims pass an exact check, and that zero-tolerance float checks are ill-posed.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20214-cryogenic-review-exact-verifier-mis/verify_phys_20214.py",
+  "spec_issue": {
+    "loophole": "PHYS-20214 wraps a systematic review of technical gaps in cryogenic propellant systems (an empirical engineering survey) in tier1_formal with adapter exact_numeric_verifier and criteria 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. The statement is a generic template with no concrete claim, so (1) Tier/verifier mismatch: gaps such as boil-off, slosh, thermal stratification, and chilldown are empirical, model-dependent engineering questions and are not formally provable statements. (2) Unidentifiable target and vacuous acceptance: with no fixed quantity, input set, threshold or schema (verifier_repo is 'pending'), an exact check can only re-verify the submitter's own arithmetic. The repro shows two submissions with identical physics but insulation thickness differing 100x, one concluding the boil-off gap is closed and the other not closed, both exactly verified. A trivial 4=4 payload also passes. (3) 'Zero approximation' is ill-posed for physical quantities. Float summation of heat leaks is order dependent ((0.1+0.2)+0.3 != 0.1+(0.2+0.3)), Fraction(0.1) != 1/10 so decimal inputs are ambiguous, and Tsiolkovsky delta-v = ve*ln(m0/mf) is irrational for rational inputs, so no exact rational claim exists. Real empirical data, material properties and fluid-property correlations cannot meet the zero-approximation criterion either.",
+    "proposed_fix": "Re-tier the entry as non-formal/literature-review (or empirical/benchmark tier) and drop exact_numeric_verifier. Alternatively extract one concrete, self-contained problem from the source paper (doi:10.1016/j.cryogenics.2026.104414) and fix its governing equations, fluid properties (as exact rationals or a pinned table), input domain, objective and threshold, and a payload JSON schema. Require the verifier to recompute against the fixed spec, not submitter-supplied inputs. Specify rational or interval arithmetic with explicit tolerances for transcendental quantities, with a pinned evaluation order. Publish the verifier in verifiers/ with hidden held-out test instances."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.cryogenics.2026.104414"
+  ],
+  "model_provider": "anthropic"
+}

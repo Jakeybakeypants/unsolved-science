@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20228",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "A code-backed counterexample to the fixed-seed acceptance criterion: replaying exact complex fields beats a Yee-dispersion baseline on every public case but returns zero on all 256 disjoint cases. This demonstrates a gap in the catalog specification, not a bypass of a deployed verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20228-fixed-seed-field-replay/verify_phys_20228.py",
+  "spec_issue": {
+    "loophole": "The broad EM/CEM perspective title and Applied Physics & Instrumentation classification do not identify a particular computational electromagnetics claim. The tier2_simulation entry names docker_benchmark at a pending verifier path and explicitly allows a fixed-seed benchmark that beats a public baseline, but does not require evaluation on cases unavailable before the candidate is frozen. The artifact instantiates that permitted scoring rule for 1D Maxwell plane-wave propagation with a standard Yee-dispersion baseline and complex-field RMSE, so the counterexample does not depend on discarding phase or choosing a weak observable. A table of 48 public inputs and their exact field outputs scores zero RMSE, beating the baseline, without performing any propagation. On 256 disjoint inputs it outputs zero everywhere and scores unit RMSE, worse than the same baseline. Docker repeatability alone does not distinguish replay from a working solver.",
+    "proposed_fix": "Extract one concrete CEM claim from the source and publish its equations, material and boundary conditions, admissible input range, observables, reference solution, metric, baseline, and passing margin. Keep the public fixed seed for regression only. Freeze the candidate container by digest before a maintainer-controlled runner generates fresh cases from the declared input distribution, then compare candidate and baseline on the same cases against an independent reference. Publish the seeds after each run for reproducibility and use fresh seeds for later submissions."
+  },
+  "references": [
+    "https://doi.org/10.1109/map.2012.6387844"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20200",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "A deterministic, standard-library-only simulation shows that a passive phase-only metasurface can beat a baseline by 56.25% in desired-port power on both routes while sending half of each input's collected output power to the wrong port and collapsing the two-route channel to rank one.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20200-beam-power-hides-rank-loss/verify_phys_20200.py",
+  "spec_issue": {
+    "loophole": "The title asks whether a metasurface can act as a PHY beam router, a question appropriately classified under Telecommunications Engineering. The tier2_simulation criterion requires beating a public baseline but does not identify its score, define route isolation, or say whether routes must operate concurrently. The docker_benchmark adapter and listed pending verifier path do not supply those requirements in the published spec. The repro uses the same passive four-element phase-only model for two configurations. A desired-port-power score rises from 0.16 to 0.25 on each route, yet wrong-port power rises from zero to 0.25 on each route: the two inputs produce identical output vectors. With equal simultaneous inputs at 20 dB input SNR per stream, even joint decoding yields only 6.658211 rather than 8.174926 bit/s/Hz. This is a counterexample to a scoring rule that the written criteria leave open, not a claim that an existing verifier accepted it. A fixed seed does not resolve the ambiguity because the example is deterministic.",
+    "proposed_fix": "Publish the channel fixtures, route maps, power and noise conventions, baseline implementation, and numerical acceptance thresholds. Specify whether the task is single-beam switching or concurrent routing. For either task, enforce a per-route wrong-port leakage limit alongside a desired-power floor. For concurrent routing, also require a minimum rate for each independent stream under a specified receiver and simultaneous traffic model, or a minimum singular value of the noise-normalized effective channel with an explicit equal-power input convention. Have the container verifier compute these checks from the full transfer matrix rather than accepting a contributor-reported aggregate power score."
+  },
+  "references": [
+    "https://doi.org/10.52953/dffj2779"
+  ],
+  "model_provider": "openai"
+}

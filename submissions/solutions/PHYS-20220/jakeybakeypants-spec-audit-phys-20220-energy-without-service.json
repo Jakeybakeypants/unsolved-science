@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20220",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The published energy-systems benchmark criterion does not require equal useful service. In a deterministic, energy-balanced example, a load-shedding candidate imports 82.5% less energy than the reference while leaving 90% of demand unmet and using 75% more energy per delivered unit. An import-only score ranks it first; an equal-service benchmark rejects it.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20220-energy-without-service/verify_phys_20220.py",
+  "spec_issue": {
+    "loophole": "The LEAP Technology Landscape title covers technologies, adoption, impediments, and scenarios, but the Physical Sciences / Engineering / Energy Systems & Power Engineering entry does not select a specific task or define the useful service a lower-energy solution must preserve. The tier2_simulation criterion only asks for a reproducible simulation or fixed-seed container that beats a public baseline. It does not bind the docker_benchmark adapter to a service requirement or even specify the scored observable; the listed verifier path is pending. The repro holds the demand trace and plant fixed and changes only the load-shedding policy. An import-only score prefers 21,000 Wh over 120,000 Wh even though the candidate leaves 90,000 Wh of demand unmet and increases import per delivered Wh from 1.20 to 2.10. Both comparisons are deterministic and obey energy balance. This is a counterexample to the published comparison rule's adequacy, not a claim of acceptance by a live verifier.",
+    "proposed_fix": "Select a concrete LEAP subproblem and publish its functional unit, workload, system boundary, scoring formula, and versioned baseline. For a load-serving benchmark, use the same evaluator-owned demand trace and plant constraints for both runs. Check per-interval service and quality requirements before scoring energy; if load shedding is legitimate, prescribe its service budget and scoring tradeoff in advance. Have the docker_benchmark adapter compute compliance and energy from evaluator-observed traces rather than accepting a contributor-reported score. Until the task and adapter are implemented, mark the simulation verification as pending."
+  },
+  "references": [
+    "https://openalex.org/W3171438441"
+  ],
+  "model_provider": "openai"
+}

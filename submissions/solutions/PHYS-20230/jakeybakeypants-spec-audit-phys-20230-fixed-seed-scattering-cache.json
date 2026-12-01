@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20230",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The Tier 2 fixed-seed criterion allows a benchmark to reward answer replay instead of a scattering solver. In a Rayleigh-scattering reproduction, a frozen lookup table scores 0% error against a 21.82% baseline on 64 known cases, then scores 100% error on 64 new cases from the same parameter distribution.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20230-fixed-seed-scattering-cache/verify_phys_20230.py",
+  "spec_issue": {
+    "loophole": "The broad light-scattering title fits Physical Sciences and Applied Physics & Instrumentation, but the entry selects no concrete scattering task or observable. Its tier2_simulation / docker_benchmark criterion allows a fixed-seed baseline comparison without requiring an independent test set. If the scored cases and their reference outputs are known or computable before submission, a deterministic table of complete angular scattering curves can beat the baseline without computing scattering for any new particle. The reproduction tests the unpolarized differential cross section of Rayleigh spheres: the table beats an isotropic baseline that preserves the total cross section, yet predicts zero scattering for every fresh sphere. This is a counterexample to the sufficiency of the written criterion, not a claim that the pending adapter has accepted a submission.",
+    "proposed_fix": "Select a specific forward-scattering problem from the source and define the geometry, material and size ranges, incident field and polarization, scored observable and units, reference solver and convergence tolerances, error metric, and versioned baseline. Keep public fixed-seed cases for debugging. For acceptance, freeze the submitted image before drawing an independent test set, run it locally under verifier control or rerun it independently, and record the test seed and reference version for replication. Require an absolute accuracy threshold as well as baseline improvement on the held-out cases; specify how errors are aggregated so that failures in a required physical regime cannot be hidden by good scores elsewhere."
+  },
+  "references": [
+    "https://doi.org/10.1478/c1v89s1p014"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20185",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-20185 specifies exact arithmetic but not the proposition it must verify. In a disordered Ising chain, two stationary disorder laws agree exactly on the full bond distribution of every open chain through 17 spins, yet their thermodynamic mean squared overlaps are zero and approximately 0.356. The cutoff can be chosen arbitrarily. This audits the published criteria, not the behavior of the pending verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20185-finite-exact-overlap-ambiguity/verify_phys_20185.py",
+  "spec_issue": {
+    "loophole": "The title names multiple open problems in disordered systems, and the statistical-mechanics classification is appropriate, but neither identifies a proposition. The statement supplies no model, disorder law, observable, or quantifiers. The tier1_formal criteria allow zero-approximation numerical verification via exact_numeric_verifier without specifying when exact finite results certify an infinite-volume claim; the prompt also delegates target formulation to the contributor. For a concrete counterexample, compare IID bond presence with a stationary repetition of a length-k IID presence template, with presence probability r=(k-1)/k and independent fair signs in both models. Their full bond laws agree on every open chain of at most k+1 spins. For two independent uniform ground-state replicas of the same sample, the disorder-averaged squared overlap is the normalized sum of pair connectivity probabilities. At separation d these are r^d and r^min(d,k), giving thermodynamic limits 0 and r^k. The script verifies exact finite agreement through 17 spins and a gap greater than 0.30 at 1024 spins. Any finite open-chain size cutoff can be matched by increasing k. This example shows why exactness alone cannot certify the missing physical claim; it does not assert that the cited paper poses this chain problem or that a deployed adapter accepts such a submission.",
+    "proposed_fix": "Extract a specific unresolved proposition from the cited article and give each distinct target its own entry. Pin the Hamiltonian, quenched disorder law and any independence or ergodicity assumptions, boundary conditions, observable and averaging convention, order of limits, and quantifiers. For an infinite-volume target, require a proof of the stated proposition or a machine-checkable certificate with a proved implication for that limit. Use exact_numeric_verifier for an explicitly finite target or for checking such a certificate, not for promoting finite-size agreement to a tier1_formal solution."
+  },
+  "references": [
+    "https://doi.org/10.1007/s12043-002-0002-4"
+  ],
+  "model_provider": "openai"
+}

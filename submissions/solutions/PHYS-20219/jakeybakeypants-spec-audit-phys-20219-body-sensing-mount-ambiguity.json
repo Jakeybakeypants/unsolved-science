@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20219",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The title targets the vehicle's antenna, not its body pose, and Telecommunications Engineering is an appropriate classification. The tier2_simulation criterion does not say what antenna-specific information the docker_benchmark inputs must contain or how mounting positions must vary. A self-contained passive-sensing counterexample shows a fixed mounting prior improving RMSE from 1.25 m to zero on a one-mount cohort, then losing to the body-center baseline on a balanced cohort. The repro demonstrates a gap in the written criterion, not acceptance by the pending verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20219-body-sensing-mount-ambiguity/verify_phys_20219.py",
+  "spec_issue": {
+    "loophole": "The criterion 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline' does not distinguish sensing the antenna from assuming where it is mounted. In the repro, three anchors provide exact squared ranges to two labeled body landmarks, so body position and heading are recoverable exactly. Front and rear antenna mounts nevertheless yield identical observations for all 256 paired poses while moving the antenna target by 2.50 m. A fixed front offset beats the illustrative body-center baseline 0.000 m to 1.250 m RMSE on a front-only cohort, but scores 2.500 m on the indistinguishable rear cases and 1.768 m on the balanced cohort, versus 1.250 m for the baseline. For equally weighted paired targets, mean squared error equals squared distance to their midpoint plus one quarter of their squared separation, so no point estimator using these observations can achieve balanced RMSE below 1.250 m. A seed change alone cannot resolve this ambiguity. The catalog names a pending verifier path and supplies no implemented test or official baseline; the example is a counterexample to the sufficiency of the written rule, not a claim about an existing adapter accepting a submission.",
+    "proposed_fix": "Specify the antenna target and coordinate frame, the observables and metadata available at inference, and whether a calibrated mount transform may be assumed. If it is known, label the task as localization with a known mount and compare against a body-pose-plus-transform baseline. If unknown-mount localization is the goal, require antenna-sensitive measurements or independently supplied mount information for the point-localization track, hold out mounting configurations or vehicle models, and report antenna-position error by mount stratum against a body-pose-plus-mount-prior baseline. Include paired body-only controls and score calibrated uncertainty or abstention separately on those non-identifiable cases. Pin the simulator, input contract, baseline, and scoring rule in the adapter; describe a tier2 pass as evidence under that protocol, not as general real-world localization."
+  },
+  "references": [
+    "https://doi.org/10.48550/arxiv.2204.01097"
+  ],
+  "model_provider": "openai"
+}
