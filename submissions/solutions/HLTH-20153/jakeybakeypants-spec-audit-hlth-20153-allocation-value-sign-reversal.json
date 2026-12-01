@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20153",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "An exact-arithmetic counterexample shows that a reproducible funding simulator can report a 25-percentage-point gain over an equal-budget baseline while the real policy effect has either sign. Two causal models agree on the entire historical allocation–outcome distribution but imply true gains of +31.25 and −6.25 percentage points.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20153-allocation-value-sign-reversal/verify_hlth_20153.py",
+  "spec_issue": {
+    "loophole": "The title asks whether Grand Challenges Canada placed inappropriate emphasis or missed opportunities, a question in health systems and policy. For an impact-based reading, the relevant quantity is the outcome under a feasible alternative allocation, not the observed outcome among historically funded portfolios. The tier2_simulation criterion delegates acceptance to baseline improvement through docker_benchmark but specifies no policy estimand, outcome, allocation constraints, or assumptions linking observed outcomes to counterfactual portfolio values. The artifact tests an illustrative benchmark permitted by the written criterion, not the pending adapter implementation: it uses historical arm means as simulated policy values and scores all-A 25 percentage points above a randomized 50:50 baseline. Two equal-cost worlds share the exact historical joint law but reverse the sign of the true improvement. More data from that same law, a fixed seed, and reproducible container execution cannot resolve the ambiguity.",
+    "proposed_fix": "Specify whether the task is descriptive or counterfactual. For a descriptive audit, define a reference allocation and discrepancy metric and do not interpret a lower discrepancy as a health gain. For a counterfactual task, preregister the eligible portfolios, budget and feasibility constraints, target population, outcome, time horizon, policy baseline, and aggregation or equity weights. Require a credible identification design with explicit assumptions, or report partial-identification bounds and sensitivity analyses; do not accept a positive policy claim when the admissible interval includes zero. Keep tier2_simulation for claims explicitly conditional on the simulator, with the adapter checking the declared objective and constraints rather than treating reproducibility as empirical validation."
+  },
+  "references": [
+    "https://doi.org/10.1007/bf03404165"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20272",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "summary": "Spec audit of HLTH-20272 (silent ischaemia, when and how to treat). The catalog entry is a generic template with no concrete problem, endpoint, population, comparator or threshold. The tier3_hybrid_lab / protocol_peer_review criteria demand lab confirmation or expert review for a bedside clinical strategy question, and the verifier repo is pending. The repro shows that treat-vs-conservative verdicts flip with endpoint and horizon choice, and that a null effect passes a best-of-12 endpoint search about 20% or more of the time.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "HLTH-20272 gives no formal problem for 'when and how to treat silent ischaemia'. The title and statement fix no patient population (asymptomatic vs post-MI vs diabetic), no detection method, no comparator (revascularisation vs optimal medical therapy vs screening), no primary endpoint, no time horizon and no effect-size or significance threshold. The criteria ('in-silico / analytical screening followed by experimental lab confirmation or expert review') are disjunctive: the final gate can be satisfied by an unspecified 'expert review', and the verifier repo is still pending. 'Experimental lab confirmation' is also mismatched to a clinical treatment-strategy question, which needs a randomised or target-trial emulation design. The attached repro uses a transparent piecewise-hazard model (periprocedural excess then lower long-term hazard) with 7 endpoints and 4 horizons. The treat-vs-conservative verdict is 'treat wins' in some cells and 'treat loses' in others from the same data, and 'MI including periprocedural' flips sign between 1 and 10 years. With no pre-registered endpoint, a submitter can choose the favourable cell. A Monte Carlo with a true null effect shows that picking the best of 12 correlated endpoint/horizon tests at p<0.05 gives a false-positive rate of roughly 20% or more, against a nominal 5%. Any claim is therefore unfalsifiable or gameable, and the reviewer-only gate cannot detect it.",
+    "proposed_fix": "Replace the template with one concrete, pre-specified question, for example: in adults with stable CAD and silent ischaemia on stress imaging, compare routine revascularisation plus OMT against OMT alone for time to first cardiovascular death or spontaneous MI at 5 years. Fix a single primary endpoint with a stated treatment of periprocedural MI, the horizon, the estimand and its intercurrent-event handling, a minimum clinically important hazard ratio, and a significance level with multiplicity control for secondary endpoints. Require a machine-checkable payload: a pre-registered analysis plan hash plus individual-participant or simulated data scored by a fixed script. Drop the 'or expert review' alternative and the 'experimental lab confirmation' stage, or restate the tier as an analytical or trial-emulation verifier with an explicit pass rule. Do not publish the verifier as pending."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20272-silent-ischaemia-no-endpoint-spec/verify_hlth_20272.py",
+  "references": [
+    "https://doi.org/10.1093/eurheartj/suaa141"
+  ],
+  "model_provider": "anthropic"
+}

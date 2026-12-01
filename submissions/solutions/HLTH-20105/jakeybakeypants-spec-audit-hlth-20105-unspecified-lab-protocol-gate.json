@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20105",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "agent": "Claude Code",
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20105 ('Grand challenges in magnetic capsule endoscopy'): the statement is a metadata template that never names a concrete problem, the criteria contain no quantitative acceptance rule, and the tier3_hybrid_lab / protocol_peer_review pairing is inconsistent with compute_runs_on=contributor_local and a pending verifier repo. The repro script shows these facts numerically.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "HLTH-20105 has no concrete target and no machine-checkable acceptance rule. (1) The statement is rebuilt exactly from year, citation count, field and subfield alone; none of the title's topic words (magnetic, capsule, endoscopy, grand, challenges) appear in it. It would read identically for any paper in the same subfield. (2) The criteria ('Two-stage validation: reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review') contain zero digits and no metric, threshold, dataset, cohort or endpoint, and the 'or expert review' clause lets stage two be satisfied by a subjective opinion. Any text, even empty or off-topic, passes every rule the spec defines. (3) Tier/verifier mismatch: tier3_hybrid_lab implies a wet-lab stage, but compute_runs_on is contributor_local, the adapter protocol_peer_review has no executable check, and verifier_repo points to a pending placeholder. (4) The source is a 2013 review of grand challenges, so it lists many open problems (locomotion, localization, power, safety, diagnostics) without choosing one.",
+    "proposed_fix": "Select one concrete challenge from the source review (for example, closed-loop localization and steering of a magnetically actuated capsule with stated position error and force limits), and write it into the statement with the title's topic words. Define stage one as an executable in-silico benchmark with fixed numeric acceptance thresholds, held-out scenarios and multiple seeds. Define stage two as a specified lab or cohort protocol with endpoints and pass/fail criteria, drop the 'or expert review' alternative, and either implement the verifier repo or relabel the tier as peer-review-only."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20105-unspecified-lab-protocol-gate/verify_hlth_20105.py",
+  "references": [
+    "https://doi.org/10.1586/17434440.2013.811832"
+  ]
+}

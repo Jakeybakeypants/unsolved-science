@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20243",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20243 ('Unsolved problems in haemophilia'): the subfield is misclassified as Cardiology, the statement is a generic template with no problem content, and the tier3_hybrid_lab / protocol_peer_review verification has no measurable acceptance criteria. A literal implementation of the criteria accepts contradictory and off-topic claims.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20243-haemophilia-cardiology-misclass-no/verify_hlth_20243.py",
+  "spec_issue": {
+    "loophole": "(1) Domain misclassification: the title and source (DOI 10.1046/j.1365-2516.1998.440341.x, a Haemophilia-journal prefix) concern a hereditary bleeding/coagulation disorder (hematology), but the subfield is 'Cardiology & Cardiovascular Medicine'. The repro shows 1 hematology keyword hit and 0 cardiology hits in the title. (2) Empty statement: the text is a catalog template (year, citation count, field names) that renders identically for unrelated fields. It never names a concrete haemophilia question such as inhibitor development, gene therapy durability, or prophylaxis dosing, and it has no endpoint, population, or threshold. (3) Unfalsifiable verification: the criteria ('reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review') define no observable, dataset, effect size, or pass/fail threshold. A literal verifier can only check self-attested flags, so in the repro contradictory claims (inhibitors eliminated vs. increased) and an unrelated cardiology claim all pass. (4) Tier/verifier mismatch: tier3_hybrid_lab with adapter protocol_peer_review, verifier_repo 'verifiers/pending/hlth-20243' (no verifier exists) and compute_runs_on 'contributor_local' means the in-silico stage is self-run and unauditable. The 'or expert review' branch lets the lab stage be skipped, and no reviewer, rubric or artifact schema is specified.",
+    "proposed_fix": "Reclassify the subfield to Hematology (coagulation disorders). Replace the template with one concrete question from the source paper that includes population, intervention and a quantitative endpoint (e.g. inhibitor incidence per 100 previously untreated patients, with a pre-registered threshold and a named public dataset). Define the in-silico stage as a deterministic scripted check on a fixed, hidden holdout. Require the lab/expert stage to be a mandatory, separate stage with a defined rubric, a minimum number of independent reviewers, and a structured artifact schema. Ship the verifier in verifiers/ before marking the problem open for submissions."
+  },
+  "references": [
+    "https://doi.org/10.1046/j.1365-2516.1998.440341.x"
+  ]
+}

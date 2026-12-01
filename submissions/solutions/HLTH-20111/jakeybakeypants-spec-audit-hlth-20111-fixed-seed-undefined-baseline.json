@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20111",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python-stdlib"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20111: the tier2_simulation / docker_benchmark criteria ('fixed-seed benchmark container objectively beating the public baseline') define no simulator, metric, or baseline, and a fixed seed lets a seed-memorizing policy win while achieving only chance level on fresh seeds. Includes a stdlib-only repro.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20111-fixed-seed-undefined-baseline/verify_hlth_20111.py",
+  "spec_issue": {
+    "loophole": "HLTH-20111 (implementation monitoring in school prevention programs) has a catalog statement that is a generic template and names no concrete problem. Its verification criteria, 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline', have three defects. (1) No simulator, outcome metric, or 'public baseline' is defined (verifier_repo is 'pending'), so the pass condition is unidentifiable and any baseline can be picked. (2) A fixed seed makes the environment's random events deterministic, so a submission can replay the seed and pick exactly the audits that detect events. In the repro this detects near the maximum (150 of 150 possible audits at best) against about 30 for the random baseline on the fixed seed, but only about 30 (chance level) on 300 fresh seeds. The 'improvement' is pure leakage. (3) A simulation benchmark cannot establish a real-world efficient monitoring claim in school settings, so tier2_simulation does not match the Health Systems, Services & Policy scientific question.",
+    "proposed_fix": "Define the concrete problem, the simulator or dataset, the monitoring metric (e.g. detection rate per audit-hour), and the exact baseline policy in verifiers/. Evaluate on hidden, freshly drawn seeds (or held-out real implementation data), report mean and confidence interval over many seeds, require a statistically significant margin over the baseline, and forbid access to the seed or generator internals."
+  },
+  "references": [
+    "https://doi.org/10.1086/699153"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20245",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20245 (common vaccination strategy for tuberculosis and pertussis, 2008). The tier2_simulation/docker_benchmark criteria ('fixed-seed benchmark objectively beating the public baseline') name no model, baseline, metric, replicate count or significance test, and the contributor controls the seed. A stdlib-only repro shows a zero-effect placebo 'beats' the baseline by seed search while fresh-seed testing shows no difference.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "The statement is a generic catalog template with no concrete scientific question. The verification block (tier2_simulation, docker_benchmark, verifier_repo 'verifiers/pending/hlth-20245', compute_runs_on 'contributor_local') says only 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline'. It does not define (a) the epidemic model, TB vs pertussis, or how a single strategy covers two very different pathogens (TB: long latency, adult disease, BCG; pertussis: short generation time, waning acellular immunity, infant mortality); (b) what the 'public baseline' is (no vaccination, BCG, DTaP, or current schedules); (c) the metric (infections, deaths, DALYs, cost); (d) the number of replicates, confidence intervals or a significance rule; (e) who owns the seed and the container, which are contributor-local. Consequently a contributor can search seeds until a zero-effect placebo strategy scores lower than the baseline's fixed-seed score. The attached repro uses a Reed-Frost chain-binomial model (N=300, R0=1.3). A placebo identical to the baseline 'beats' the fixed-seed baseline on about half of 2000 candidate seeds, and the best seed claims a large improvement (over 20%). A 2000-replicate fresh-seed comparison shows the two strategies are statistically indistinguishable. The criterion therefore rewards seed selection and metric choice, not a better vaccination strategy, and it is not tied to the 2008 paper's actual question.",
+    "proposed_fix": "Replace the template criteria with a fully specified benchmark: a named age-structured transmission model for each pathogen with published parameter priors, one explicit baseline (for example current BCG plus DTaP schedules), one pre-registered primary metric such as DALYs averted per 100k over 20 years, and a verifier-owned seed set hidden from contributors. Require at least 1000 paired replicates with common random numbers and a one-sided test (for example a 95% CI lower bound on the improvement above 0 with a minimum effect size). Include a placebo-strategy negative control that must fail, and require the strategy to be evaluated on both TB and pertussis models."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20245-fixed-seed-undefined-baseline-gamin/verify_hlth_20245.py",
+  "references": [
+    "https://doi.org/10.1016/j.micinf.2008.07.008"
+  ]
+}

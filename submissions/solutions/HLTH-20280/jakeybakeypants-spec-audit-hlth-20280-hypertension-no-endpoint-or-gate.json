@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20280",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20280 (1998 review 'Unsolved problems in treating hypertension: Rationale for new approaches'): no concrete problem or endpoint is defined, the tier3_hybrid_lab criteria make the lab stage optional via 'or expert review', and the verifier is pending. A stdlib simulation shows a zero-effect drug passes ~25% of the time via endpoint choice.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20280-hypertension-no-endpoint-or-gate/verify_hlth_20280.py",
+  "spec_issue": {
+    "loophole": "HLTH-20280 wraps a 1998 narrative review (title is also malformed: 'hypertensionRationale' has a missing separator) in a generic catalog template. Neither the statement nor verification.criteria defines a measurable quantity: no primary endpoint (office/ambulatory SBP, DBP, MAP, responder rate, CV events), BP target, population, comparator, minimal clinically important difference, alpha, sample size, or multiplicity rule. The criteria read 'in-silico screening followed by experimental lab confirmation OR expert review', so the 'lab' stage of tier3_hybrid_lab is optional and expert opinion alone passes. The in-silico stage has no threshold, and adapter protocol_peer_review is non-computational with verifier_repo 'pending'. The repro (stdlib only) shows: (1) 12 of 12 required elements are absent; (2) the gate in-silico AND (lab OR expert) passes with zero lab data; (3) a drug with exactly zero effect is declared successful on at least one of 12 correlated BP endpoints in about 25% of simulated trials, versus 5% for one pre-specified endpoint; (4) a clinically trivial 0.2 mmHg SBP effect is significant at p~1e-5 with n=200000/arm because no MCID is set; (5) a drug that raises BP by 0.3 SD still shows a nominally favourable endpoint in over 15% of trials because the direction is unspecified.",
+    "proposed_fix": "Replace the review-level entry with one concrete, falsifiable sub-problem, e.g. a pre-registered RCT or public-cohort analysis with a single primary endpoint (24h ambulatory SBP change at 12 weeks vs active comparator), stated population, MCID (e.g. >=3 mmHg), one-sided direction, alpha, power and sample size, and a pre-declared multiplicity procedure for secondary endpoints. Make the lab/clinical-data stage mandatory (AND, not OR) with a machine-checkable payload schema. Replace the pending verifier with one that recomputes the statistics from submitted data and rejects post-hoc endpoint switching. Fix the title typo."
+  },
+  "references": [
+    "https://doi.org/10.1016/s0895-7061(98)00191-5"
+  ]
+}

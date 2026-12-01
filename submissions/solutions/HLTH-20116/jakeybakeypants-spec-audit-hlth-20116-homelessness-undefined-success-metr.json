@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20116",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20116 ('The grand challenge of ending homelessness'): the problem gives no measurable definition of 'ending' homelessness, and the tier3_hybrid_lab / protocol_peer_review criteria ask for lab confirmation that cannot apply to a social-policy outcome. A stdlib-only simulation shows one intervention scoring a >60% point-in-time success while annual prevalence rises >50%, and a count-night-only action gives a perfect PIT of 0.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20116-homelessness-undefined-success-metr/verify_hlth_20116.py",
+  "spec_issue": {
+    "loophole": "HLTH-20116 states only a catalog template ('Peer-reviewed open frontier... Ready for anti-loophole formalization') and names no observable for 'ending homelessness'. The criteria ('reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review') define no metric, threshold, population, geography, time horizon, or definition of homelessness (HUD literal vs. doubled-up vs. ETHOS). This conflates distinct observables: the point-in-time (PIT) stock, annual prevalence/flow, and recurrence. By Little's law, PIT = inflow x mean duration. In the attached simulation, baseline (1000 episodes/yr, 180-day mean) gives PIT of about 493. A churn policy (3000 episodes/yr, 20-day mean) cuts PIT by about 67% yet more than doubles annual episodes. Separately, a 'hotel voucher on count night' action drives PIT to exactly 0 with annual prevalence unchanged. Whichever metric a submitter picks, a policy that fails on the other metric can claim success. There is also a tier/verifier mismatch. Tier3 'experimental lab confirmation' has no meaning for a social-work policy outcome. The adapter protocol_peer_review is non-executable, and verifier_repo is 'verifiers/pending/hlth-20116', so no code verifies anything and acceptance reduces to unconstrained expert opinion.",
+    "proposed_fix": "Replace the template with a concrete formal problem. Define homelessness (e.g. HUD Category 1+2 literal homelessness) for a named jurisdiction. Require reporting of both PIT count and annual unduplicated prevalence, plus 12-month return-to-homelessness rate. Define 'ended' as a functional-zero criterion (e.g. inflow <= monthly housing exits for 3 consecutive months with a sustained-exit rate >= 90%). Require HMIS-based, pre-registered, out-of-sample evaluation with a fixed counterfactual baseline, and reject count-night-only measures. Reclassify the tier from tier3_hybrid_lab to an observational/policy-evaluation tier, or supply a real executable verifier that checks these metrics jointly."
+  },
+  "references": [
+    "https://openalex.org/W3040877543"
+  ]
+}

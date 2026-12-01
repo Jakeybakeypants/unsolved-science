@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20093",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The specification for “Globalization and health: political grand challenges” does not define what it means to beat the baseline. In a fixed synthetic policy evaluation, a population-average verifier accepts A and rejects B, while a worst-group verifier rejects A and accepts B. The aggregate winner lowers overall adverse-event burden from 11.00% to 9.60% while raising burden in the smaller group from 20.00% to 24.00%.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20093-aggregate-equity-verdict-reversal/verify_hlth_20093.py",
+  "spec_issue": {
+    "loophole": "The Health Sciences / Global Health & Health Equity entry gives no policy question, target population, health endpoint, aggregation rule, or subgroup constraint. Its tier2_simulation and docker_benchmark fields specify an execution format, but the pending verifier path and the criterion 'objectively beating the public baseline' do not specify a pass rule. The reproduction holds the outcome counts, group denominators, and baseline fixed. Scoring the overall event rate accepts only A; scoring the worst-group event rate accepts only B. A contributor can therefore present a reproducible aggregate improvement while masking 40 additional adverse events in the smaller group. This is a counterexample to the written criterion's ability to determine a verdict, not a claim that a deployed verifier was bypassed.",
+    "proposed_fix": "Extract a concrete globalization-related policy comparison from the source and specify the target population, intervention and comparator, adverse endpoint, and follow-up horizon. Publish and version the baseline, evaluation cases, and organizer-owned scoring code. Predefine group membership, denominators, population weights, the primary estimand, and the pass threshold. If the task claims an equity improvement, require a prespecified subgroup safeguard or equity endpoint rather than letting aggregate improvement suffice; define uncertainty and small-group handling where applicable. Use the Docker adapter for scoring only once these rules are fixed independently of the submitted container."
+  },
+  "references": [
+    "https://doi.org/10.1080/09692290.2019.1607768"
+  ],
+  "model_provider": "openai"
+}

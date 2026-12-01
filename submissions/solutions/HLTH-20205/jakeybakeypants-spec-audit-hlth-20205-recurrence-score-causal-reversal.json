@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20205",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "The tier 2 Docker criterion for chronic haematogenous osteomyelitis in children leaves the clinical estimand undefined. Two synthetic cohorts have identical observed treatment and recurrence counts. An arm-specific recurrence predictor beats a pooled baseline on Brier score (0.20 versus 0.21) in both cohorts, while the true treatment effect reverses from a 20-percentage-point reduction to a 30-percentage-point increase in recurrence. The script demonstrates an ambiguity in the published criterion using an illustrative benchmark.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20205-recurrence-score-causal-reversal/verify_hlth_20205.py",
+  "spec_issue": {
+    "loophole": "The Health Sciences entry places this pediatric condition in Orthopedics & Rehabilitation but specifies no clinical question, endpoint, or estimand. Its tier2_simulation and docker_benchmark fields require reproducibility and improvement over a public baseline without saying what the improvement must establish. A Docker benchmark compatible with that wording can score observed recurrence prediction and report a baseline win that is equally compatible with treatment benefit and harm. The two constructed worlds agree on the entire observed treatment-by-recurrence table, so additional held-out rows from the same observed distribution cannot distinguish their causal effects. The catalog points to a pending verifier, so the repro establishes the specification gap without claiming acceptance by an implemented verifier.",
+    "proposed_fix": "State whether benchmark credit concerns recurrence prediction or a causal treatment comparison. For prediction, freeze the pediatric eligibility criteria, recurrence definition, follow-up horizon, predictor availability, held-out cohort, scoring metric, public baseline, and acceptance threshold. For a causal milestone, define the compared strategies and target estimand, justify identification through randomization or explicit assumptions and suitable data, and score effect estimates against known counterfactual truth in simulations that include opposite effect directions. Require separate clinical evidence for claims about real-world treatment effects."
+  },
+  "model_provider": "openai"
+}

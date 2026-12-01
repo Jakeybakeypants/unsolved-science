@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20096",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "The published criterion leaves the response endpoint and time horizon unspecified. A deterministic example on a common cohort shows a candidate beating the baseline by 30 percentage points on early response while losing by 40 points on sustained response. A second candidate ties the early score and improves sustained response. The reproduction demonstrates ambiguity in the written criterion using synthetic outcomes.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20096-response-duration-rank-reversal/verify_hlth_20096.py",
+  "spec_issue": {
+    "loophole": "The title frames effectiveness of CAR T-cell therapy for pancreatic ductal adenocarcinoma, which fits the Health Sciences and Oncology classification. The catalog statement leaves effectiveness undefined. The tier2_simulation criterion for docker_benchmark requires reproducible improvement over a public baseline but supplies no endpoint or observation window. In the toy example, scoring week-4 response gives both candidates 90% versus the baseline's 60%. Scoring response sustained through week 24 gives 10% and 80%, respectively, versus a 50% baseline. Thus the same early score is compatible with opposite conclusions about improvement in sustained response. Docker packaging and deterministic execution preserve either ranking. This demonstrates a gap in the published criterion. Acceptance by the pending adapter is unverified.",
+    "proposed_fix": "State the precise simulation claim and freeze the simulator version, evaluation cohort, baseline, primary endpoint, observation window, and required improvement before evaluating submissions. If the claim concerns durable tumor control, define sustained response and prespecify how progression, death, and incomplete follow-up enter the denominator and score. Have the verifier compute the endpoint from standardized longitudinal outputs and compare it with the baseline on the same cases. Add a verifier regression check in which an early-response gain coupled with a sustained-response loss fails the durable-control criterion."
+  },
+  "model_provider": "openai"
+}

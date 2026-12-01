@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20227",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20227 (radiation cytogenetics review, HR vs NHEJ). The tier2_simulation / docker_benchmark criterion ('fixed-seed benchmark container objectively beating the public baseline') names no baseline, metric, observable or dataset, and the verifier is only a pending placeholder. A stdlib-only repro shows (a) the HR/NHEJ split is unidentifiable from aberration yield data, and (b) a memorising submission beats a fixed-seed baseline but loses on every fresh seed.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20227-undefined-baseline-fixed-seed-hr-nh/verify_hlth_20227.py",
+  "spec_issue": {
+    "loophole": "HLTH-20227 is a 2010 review of unresolved issues in radiation cytogenetics (roles of homologous recombination and non-homologous end joining). Its catalog entry has a generic statement, tier2_simulation, adapter docker_benchmark, and criteria 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline', with verifier_repo 'verifiers/pending/hlth-20227' and compute on contributor_local. (1) No public baseline, metric, observable (dicentric, translocation or ring yield, or chromatid exchanges), dose range, cell type or dataset is defined, so 'beating the baseline' is undefined. (2) A fixed-seed benchmark is trivially overfittable. In the attached repro, a model that stores the per-cell counts from the fixed seed gets lower MSE (about 0 vs about 0.2) than the true generating dose-response, yet loses on all 60 fresh seeds with roughly 2x the baseline error. (3) The scientific question (the relative roles of HR and NHEJ) is not identifiable from aberration yield vs dose: two parameter sets with opposite pathway attributions (NHEJ about 90% vs about 15% of misrepair) give identical yields to below 1e-12, so a simulation matching yield data cannot establish pathway roles. (4) Tier mismatch: the open question is about mechanism and mixed experimental evidence, but the check is an empirical self-run simulation with no ground truth, with a pending verifier on contributor-local compute, so scores are unauditable.",
+    "proposed_fix": "Replace the generic criterion with a concrete task. Specify a public dataset (for example dose-response aberration yields for HR- and NHEJ-deficient lines vs wild-type, with held-out doses and cell lines) and a named baseline (for example a linear-quadratic fit with published parameters). Fix the metric (held-out log-likelihood or RMSE with CIs) and require evaluation on hidden or randomised seeds and datasets. Require pathway-specific perturbation data (for example knockout or inhibitor arms) so HR and NHEJ contributions are identifiable. Ship a real verifier in place of 'pending' and run it on trusted compute instead of contributor_local."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.mrgentox.2010.03.003"
+  ]
+}

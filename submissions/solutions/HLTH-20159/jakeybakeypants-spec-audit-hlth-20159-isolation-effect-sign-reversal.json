@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20159",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python fractions"
+  ],
+  "model": "codex-cli",
+  "summary": "The published tier2_simulation criteria allow a reproducible baseline comparison without defining the causal effect of a social-isolation policy. An exact counterexample shows that an observational score can favor outreach by 14 percentage points while the policy increases isolation by 10 percentage points.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20159-isolation-effect-sign-reversal/verify_hlth_20159.py",
+  "spec_issue": {
+    "loophole": "For this Health Sciences policy brief on eradicating social isolation, the tier2_simulation criteria for docker_benchmark require reproducibility and a baseline win but leave the outcome, policy estimand, and assignment mechanism unspecified. A compatible benchmark could rank outreach to all against no outreach using observed isolation among recipients and nonrecipients. The exact reproduction constructs two populations with identical joint distributions of outreach and isolation. Both yield observed isolation rates of 28% among recipients and 42% among nonrecipients, so the same score awards outreach a 14 percentage point win. Under intervention, population isolation changes from 42% to 28% in the randomized population and from 30% to 40% in the confounded population. The latter has positive assignment probabilities for both arms and outreach increases isolation in both latent strata. A fixed seed cannot resolve the ambiguity because the entire observable distribution is identical. This counterexample concerns the published criteria. The adapter path is listed as pending.",
+    "proposed_fix": "Define the target population, outreach policy, baseline policy, isolation measure, and follow-up horizon. Require the Docker evaluator to score the difference in population isolation risk under the candidate and baseline interventions. In simulation, have the evaluator assign each policy directly to the same test population across evaluator-controlled scenarios, including cases where observational comparisons reverse the causal effect. For a real-world policy claim, specify the randomized evidence or causal identification assumptions and the uncertainty threshold required to support it."
+  },
+  "model_provider": "openai"
+}

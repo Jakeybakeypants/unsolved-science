@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20232",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The short-review title and Oncology classification do not select a clinical estimand. An exact synthetic counterexample shows that a benchmark can reward better prediction of observed progression while providing no evidence about even the direction of grade-based risk stratification without treatment.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20232-untreated-risk-rank-reversal/verify_hlth_20232.py",
+  "spec_issue": {
+    "loophole": "The tier2_simulation/docker_benchmark criterion asks only for a reproducible simulation or fixed-seed container beating a public baseline. It does not distinguish progression under observed care from progression under a defined no-treatment strategy. The repro constructs two synthetic clinical worlds with exactly the same joint distribution of grade, treatment and progression, positive treatment overlap even within latent strata, and treatment that never increases stratum-level progression risk. In both worlds the same observed-outcome predictor improves population Brier loss from 0.069375 to 0.068500 against a constant-prevalence baseline. Yet untreated risk is 12% for low grade in both worlds and 8% versus 17% for high grade, reversing the risk ranking. No sample size or choice of seed can tell these worlds apart using only the listed observables. The baseline is illustrative: this proves a gap in the published acceptance criterion, not a bypass of the pending verifier.",
+    "proposed_fix": "Replace the review-level entry with a concrete task that fixes the population, grading protocol, progression endpoint, follow-up horizon, and treatment strategy. If the task predicts progression under observed care, name that estimand and score a frozen model against a named baseline on an independent cohort under a specified care policy. If the task claims untreated progression risk, require a design that identifies that risk or prespecified sensitivity bounds that support the claimed ranking; an observed-outcome score is not sufficient. Keep tier2_simulation and docker_benchmark for explicitly scoped simulation claims with known ground truth and independently selected scenarios, not as standalone evidence of a clinical conclusion."
+  },
+  "references": [
+    "https://doi.org/10.1007/s12105-020-01149-9"
+  ],
+  "model_provider": "openai"
+}

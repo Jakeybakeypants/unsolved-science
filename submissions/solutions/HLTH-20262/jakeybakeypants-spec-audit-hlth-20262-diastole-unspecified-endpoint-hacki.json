@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20262",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20262 ('UNSOLVED PROBLEMS IN DIASTOLE'): the entry has no concrete problem, no diastolic endpoint, alpha, or multiplicity rule, and its tier3_hybrid_lab / protocol_peer_review criteria are generic. A stdlib-only script shows a pure-null effect passes in-silico screening in ~45% of trials via post-hoc endpoint choice, and can be made 'reproducible' by seed search.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "HLTH-20262 is a title-only catalog stub (a 2000 cardiology review of diastole) whose statement is a generic template with no concrete, falsifiable claim. Its verification block (tier3_hybrid_lab, adapter protocol_peer_review, verifier_repo 'verifiers/pending/hlth-20262', criteria 'reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review') defines no endpoint, cohort, effect size, alpha, multiplicity correction, seed policy, or acceptance rule, and the verifier does not exist yet. Diastolic function has many non-interchangeable observables: E/A, septal and lateral e', E/e', deceleration time, IVRT, LA volume index, TR velocity, invasive tau, LVEDP, and LV stiffness. Echo-derived indices are conflated with invasive measures. The accompanying repro script simulates a pure-null treatment effect with 12 such endpoints and n=40/arm over 1000 trials. A pre-specified endpoint reaches p<0.05 in about 5% of trials, but choosing the best of 12 endpoints post hoc reaches it in about 45%, matching the theoretical 1-0.95^12=0.46. Separately, scanning seeds on a single null endpoint quickly yields one with p<0.01, and that run reproduces exactly, so 'reproducible in-silico screening' is satisfied by overfitting a fixed seed. Because the lab or expert-review stage is unspecified and the adapter is human peer review, nothing mechanically rejects such a claim. The tier and adapter are also mismatched with a catalog that implies machine-checkable status ('compute_runs_on: contributor_local').",
+    "proposed_fix": "Replace the stub with one concrete, falsifiable diastology question, for example: 'In a named public cohort, does a specified intervention change invasively measured LVEDP or tau by at least X?' Fix a single primary endpoint, its measurement modality (echo vs catheter), population, effect size, alpha, and multiplicity correction (Bonferroni or Holm over any secondary endpoints) before any analysis. Require pre-registered analysis code, a held-out validation cohort or hidden seeds rather than a contributor-chosen seed, and report all endpoints tried. Specify objective acceptance thresholds for the lab or expert stage, and ship the verifier in verifiers/pending/hlth-20262 before the entry is marked verifiable. Otherwise downgrade the entry to a literature-review stub with no verification tier."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20262-diastole-unspecified-endpoint-hacki/verify_hlth_20262.py",
+  "references": [
+    "https://doi.org/10.1016/s0733-8651(05)70167-3"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20231",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "HLTH-20231 does not distinguish forecasting adverse outcomes in dialysis patients with COVID-19 from estimating the effect of a care strategy. In an exact synthetic counterexample, the same forecast beats a pooled baseline in two observationally indistinguishable worlds, although the intervention reduces risk by 20 percentage points in one and increases it by 16 in the other. This is a counterexample to the written criterion's sufficiency for a care-effect claim, not a bypass of a deployed verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20231-dialysis-care-effect-unidentified/verify_hlth_20231.py",
+  "spec_issue": {
+    "loophole": "The title names an umbrella clinical topic, and the Health Sciences / Nephrology & Urology classification is appropriate, but neither specifies a target estimand. The tier2_simulation criterion asks only for reproducibility and a baseline win; the docker_benchmark adapter can check a score but cannot establish that the score measures a clinical effect. Under a predictive benchmark consistent with the written criterion, a care-conditional forecast lowers population Brier loss from 0.210 to 0.200 against a pooled baseline in both synthetic worlds. The entire observed joint distribution of the care strategy and outcome is identical across worlds, with positive probabilities for both strategies at each latent severity level. Yet the intervention risk differences are -20 and +16 percentage points. Even with the exact observed distribution, a single effect estimate must miss by at least 18 percentage points in one world. No seed change can fix equality of the observed laws. The catalog lists a pending verifier path; the reproduction illustrates an admissible benchmark design and does not claim to use an official baseline.",
+    "proposed_fix": "Split the umbrella entry into specific tasks. For prognosis, define the eligible dialysis cohort, index time, prediction-time features, endpoint, horizon, and censoring rules; pin the data, baseline, proper scoring rule, improvement threshold, and held-out evaluation. State explicitly that a prognosis win does not identify a treatment effect. For a care-effect task, define both interventions and the target population and specify an identification design, such as random assignment, or explicit observational assumptions and sufficient measured covariates. If the task remains tier2_simulation, score estimates against intervention truth across prespecified scenarios, distinguish identified scenarios from those requiring bounds or abstention, and limit the verified claim to simulator performance rather than clinical efficacy."
+  },
+  "references": [
+    "https://doi.org/10.1681/asn.2020121766"
+  ],
+  "model_provider": "openai"
+}

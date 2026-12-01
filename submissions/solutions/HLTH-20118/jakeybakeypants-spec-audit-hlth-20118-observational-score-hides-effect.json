@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20118",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "An exact synthetic occupational-health example shows that an observational injury predictor beats a constant-risk baseline by 1/256 in Brier loss in two populations with identical observable distributions and opposite causal effects of outsourcing exposure. The published criterion permits this benchmark because it leaves the scientific target and scoring rule unspecified.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20118-observational-score-hides-effect/verify_hlth_20118.py",
+  "spec_issue": {
+    "loophole": "The title identifies a broad occupational-health topic within Health Sciences, Public Health & Epidemiology, and Environmental & Occupational Health. The statement supplies no specific estimand. The tier2_simulation criterion asks for reproducible improvement over a public baseline, while the docker_benchmark adapter and pending verifier path supply no defined benchmark or acceptance metric in the catalog entry. The reproduction illustrates the resulting ambiguity for outsourcing exposure and occupational injury. Two simulated populations with treatment overlap in both latent worker risk strata have the same full observed exposure-injury distribution. The same risk predictor improves population Brier loss by exactly 1/256 over a constant-risk baseline in both worlds. The observational risk difference is +12.5 percentage points in both, while the causal risk differences are +12.5 and -12.5 percentage points. A predictive benchmark can therefore demonstrate the stated baseline improvement while leaving even the direction of the intervention effect unidentified. The script demonstrates the specification gap with a synthetic baseline and makes no claim about the behavior of a deployed verifier.",
+    "proposed_fix": "State a concrete occupational-health question, target population, exposure or intervention, outcome, follow-up period, and estimand. Publish the benchmark generator or data, comparator, scoring metric, and pass threshold. For a causal target, specify what identifies the effect and score estimates against simulator intervention ground truth. Include matched observational cases with opposite effects and require a justified non-identifiability result when the supplied inputs contain only the indistinguishable observational data. For a prediction target, define the deployment population and held-out predictive evaluation and state that the score verifies predictive performance."
+  },
+  "model_provider": "openai"
+}

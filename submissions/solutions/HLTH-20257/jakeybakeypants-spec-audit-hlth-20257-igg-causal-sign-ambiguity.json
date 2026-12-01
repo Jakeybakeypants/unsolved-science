@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20257",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "An exact counterexample shows that an observational benchmark allowed by the written criteria cannot establish whether allergen-specific IgG raises or lowers immediate response risk. Two models have identical observable distributions within a fixed measured-IgE stratum, but their causal risk differences are +10 and −20 percentage points.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20257-igg-causal-sign-ambiguity/verify_hlth_20257.py",
+  "spec_issue": {
+    "loophole": "The title asks about the role of IgG in type-I allergy, but the catalog statement and Health Sciences / Medicine & Clinical Sciences / Pulmonary & Critical Care labels do not distinguish a predictive biomarker from a causal modifier or define a population and endpoint. The tier3_hybrid_lab criteria for protocol_peer_review allow reproducible analytical screening followed by expert review as an alternative to experimental confirmation, without specifying what evidence identifies a causal claim. The attached script constructs two models at fixed measured IgE and a fixed challenge. Both give the exact same joint distribution of high versus low allergen-specific IgG and immediate response, including observed risks of 60% versus 50%. In one model, setting IgG high instead of low raises risk by 10 percentage points; in the other, unmeasured baseline reactivity affects both IgG and response, and setting IgG high instead of low lowers risk by 20 points. Thus any likelihood or held-out prediction score based only on those observables is identical under the two models, even with unlimited data. The written criteria do not require a reviewer to reject a causal conclusion based on that evidence. This is an identifiability defect in the specification, not evidence that a particular reviewer or deployed verifier would accept such a claim.",
+    "proposed_fix": "Split predictive biomarker claims from causal mechanism claims. For the causal task, preregister a target population or assay system, allergen and challenge, the IgG fraction and intervention contrast, the IgE conditions, the immediate-response endpoint and time window, and the effect measure and uncertainty rule. Require evidence that identifies the contrast, such as a randomized selective IgG perturbation with a matched sham and controls for unintended changes in IgE or allergen exposure, or an explicitly justified alternative identification design. Specify that expert review evaluates identification and evidence quality and cannot substitute predictive fit for causal evidence. If confirmation is only in an assay, limit the claim to that assay rather than treating its readout as a clinical outcome."
+  },
+  "references": [
+    "https://openalex.org/W29168000"
+  ],
+  "model_provider": "openai"
+}

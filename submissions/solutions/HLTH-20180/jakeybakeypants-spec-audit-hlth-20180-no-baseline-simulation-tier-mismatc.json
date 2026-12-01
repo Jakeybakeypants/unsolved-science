@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20180",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20180 (J Exp Biol 2004 review on prostaglandins in non-insectan invertebrates): the tier2_simulation/docker_benchmark criterion 'beat the public baseline' defines no metric, dataset, baseline or seed policy, and the source is an empirical biochemistry review, not a simulation task. A repro shows a content-free predictor passes on a cherry-picked fixed seed.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "The verification criteria ('Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline') name no metric, dataset, baseline value or seed policy, and verifier_repo is only 'verifiers/pending/hlth-20180'. Because the seed is fixed and the baseline is unspecified, a content-free random predictor can be made to 'beat' an arbitrary baseline by selecting a favorable seed (repro: best of 2000 seeds reaches >=0.75 accuracy against a 0.5 baseline, while the mean over 2000 fresh seeds is ~0.50). Additionally, the source is a review of open empirical questions (prostaglandin biosynthesis, COX homologs, physiological roles in non-insect invertebrates), which a simulation benchmark cannot verify: a tier/verifier mismatch. The statement is a generic catalog template with no concrete problem.",
+    "proposed_fix": "Replace the template statement with a concrete, checkable problem from the paper (e.g. a specific sequence/phylogeny or assay-data classification task with a published held-out dataset), define the metric and baseline numerically, require hidden or multiple fresh seeds with a significance threshold, or reclassify to an empirical/wet-lab prediction tier rather than tier2_simulation."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20180-no-baseline-simulation-tier-mismatc/verify_hlth_20180.py",
+  "references": [
+    "https://doi.org/10.1242/jeb.01275"
+  ]
+}

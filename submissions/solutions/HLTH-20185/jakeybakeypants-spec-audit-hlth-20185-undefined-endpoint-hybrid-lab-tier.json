@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20185",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20185 (tooth sensitivity in vital bleaching, a systematic review): the tier3_hybrid_lab / protocol_peer_review criteria define no primary endpoint, analysis window (during vs after), alpha or multiplicity rule, and allow 'expert review' to replace lab confirmation. A stdlib-only null simulation shows endpoint shopping inflates false-positive rates well above the nominal 5%.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "HLTH-20185 wraps a 2015 systematic review (doi 10.3290/j.qi.a34700) and states no concrete problem. Its verification (tier3_hybrid_lab, adapter protocol_peer_review, verifier_repo verifiers/pending/hlth-20185, so no verifier exists yet) requires 'reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review'. It never fixes a primary outcome (incidence of any sensitivity vs moderate/severe vs peak VAS vs AUC vs duration), the analysis window (the title says 'during and after' bleaching), the pain scale, the significance level, a multiplicity correction, the sample size, or the comparator. The 'or expert review' clause makes the lab stage optional. A submitter can therefore compute many endpoints on the same data and report whichever clears p<0.05 as the screening stage. The attached script simulates a desensitizing agent with exactly zero true effect (n=30/arm, 3 windows x 3 metrics). A single pre-specified endpoint gives a false-positive rate near 5%, while the 'any endpoint passes' strategy the spec permits gives a markedly higher rate (the script asserts above 12%, i.e. more than 2x nominal). Because sensitivity is a subjective, zero-inflated patient-reported outcome, this forking-paths freedom is large and no pass/fail criterion is identifiable.",
+    "proposed_fix": "Replace the review abstract with one concrete, falsifiable question, for example: 'Does agent X reduce the proportion of patients reporting peak VAS >= 3 within 24 h of in-office 35% hydrogen peroxide bleaching, versus placebo, in a randomized double-blind trial?' Fix a single primary endpoint, scale, time window, alpha and sample-size or power rule, and require a multiplicity correction (Holm or Bonferroni) for any secondary endpoints. Require a pre-registered analysis plan hash and make the experimental or independent-replication stage mandatory rather than 'or expert review'. Add the pending verifier that recomputes the primary-endpoint test from submitted patient-level data."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20185-undefined-endpoint-hybrid-lab-tier/verify_hlth_20185.py",
+  "references": [
+    "https://doi.org/10.3290/j.qi.a34700"
+  ]
+}

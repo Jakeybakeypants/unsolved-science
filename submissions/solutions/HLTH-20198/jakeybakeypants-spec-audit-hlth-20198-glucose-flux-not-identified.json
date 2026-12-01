@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20198",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "HLTH-20198 is appropriately classified under Endocrinology & Metabolism, but its review-style title does not specify a single scientific target. A quantitative counterexample shows that a glucose-only benchmark can be beaten with zero concentration error by two mass-balanced fasting models whose endogenous glucose production trajectories differ. The artifact demonstrates a gap in the written criterion, not an acceptance result from the pending Docker adapter.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20198-glucose-flux-not-identified/verify_hlth_20198.py",
+  "spec_issue": {
+    "loophole": "The tier2_simulation criterion asks a reproducible simulation or fixed-seed Docker benchmark to beat a public baseline, but does not specify whether the target is blood glucose concentration or a disease-relevant flux such as whole-body endogenous glucose production. Concentration dynamics constrain production minus disposal, not production itself. The artifact constructs two positive, mass-balanced models with identical glucose curves at all times, not just at the scored time points. Both achieve zero glucose RMSE to numerical precision against an illustrative last-value baseline, yet their initial production rates are 1.360 and 3.520 mg/kg/min. By the triangle inequality, any single production trajectory inferred from their shared glucose data has RMSE at least half the separation of the true trajectories in at least one of the two worlds. A glucose-only win therefore cannot verify a production claim, regardless of seed choice or container reproducibility.",
+    "proposed_fix": "Select one source-grounded scientific question and name the estimand, units, observation window, baseline, metric, and acceptance threshold. If the target is endogenous glucose production, score production directly against hidden simulator truth for a strictly synthetic tier-2 task, or against independent tracer-derived estimates with a prespecified uncertainty and scoring protocol for an empirical claim. Do not treat a synthetic pass as clinical validation. If only glucose concentration is scored, limit verified claims to concentration prediction and explicitly exclude flux and mechanism recovery."
+  },
+  "references": [
+    "https://doi.org/10.1007/bf02679988"
+  ],
+  "model_provider": "openai"
+}

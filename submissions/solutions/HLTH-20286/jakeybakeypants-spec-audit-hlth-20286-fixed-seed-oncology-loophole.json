@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20286",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of HLTH-20286 ('LANGERHANS' CELL HISTIOCYTOSIS - STILL AN UNSOLVED PROBLEM'): the catalog entry pairs a generic 1999 clinical oncology stub with an unimplemented contributor-local fixed-seed docker_benchmark and no defined observables, cohort, or clinical safety metrics, enabling both fixed-seed overfitting and degenerate majority-class accuracy gaming.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20286-fixed-seed-oncology-loophole/verify_hlth_20286.py",
+  "spec_issue": {
+    "loophole": "HLTH-20286 has three severe specification and verification loopholes. First, verification.criteria ('Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline') combined with compute_runs_on='contributor_local' and a pending verifier ('verifiers/pending/hlth-20286') permits fixed-seed overfitting: as demonstrated in verify_hlth_20286.py, a model memorizing fixed-seed feature bins on seed=42 beats the calibrated clinical baseline on both accuracy and balanced accuracy on the fixed seed while collapsing on 50 unseen seeds (100 to 149). Second, the spec defines no concrete clinical observables, dataset, or imbalance-aware metric: in high-risk Langerhans' cell histiocytosis (~12-15% reactivation/mortality prevalence), a degenerate all-negative predictor beats a clinically sensible screening baseline on raw accuracy while exhibiting 0.0% sensitivity (100% false-negative rate on high-risk patients). Third, the 1999 OpenAlex paper addresses empirical clinical/pathobiological open questions (reactive vs. neoplastic etiology and risk-stratified therapy), making an unspecified tier2_simulation docker_benchmark mismatched to the domain.",
+    "proposed_fix": "Replace the generic 1999 OpenAlex stub with a concrete, self-contained clinical problem statement grounded in DOI 10.1080/088800199276750, specifying exact patient covariates and clinical endpoints (e.g., event-free survival or multisystem reactivation). Implement verifiers/pending/hlth-20286 with blinded multi-seed / held-out cohort evaluation (at least 50 unseen seeds or cross-validated clinical folds) run in a non-local or locked verifier environment. Mandate imbalance-aware, clinically safe metrics (AUROC, AUPRC, Brier score, and a minimum sensitivity floor for high-risk multisystem LCH) instead of raw accuracy or undefined baseline comparison, or reclassify empirical clinical hypotheses to prediction_card verification."
+  },
+  "references": [
+    "https://doi.org/10.1080/088800199276750"
+  ]
+}

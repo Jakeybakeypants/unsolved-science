@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20203",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20203 (HBV vaccination unsolved problems review): the entry names no concrete open problem, and its tier3_hybrid_lab / protocol_peer_review criteria define no endpoint, threshold or mandatory lab stage. A stdlib-only repro shows contradictory fixed-seed null-effect simulations and a content-free submission all satisfy the literal criteria.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20203-hbv-vaccine-unfalsifiable-protocol/verify_hlth_20203.py",
+  "spec_issue": {
+    "loophole": "HLTH-20203 wraps a broad 2015 review of hepatitis B vaccination (doi 10.3748/wjg.v21.i23.7074) in a generic template. The statement formulates no concrete problem (no population, no endpoint such as anti-HBs >= 10 mIU/mL, no estimand such as non-responder rate or booster durability). The criteria say 'reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review'. That has no numeric threshold or hypothesis, and the 'or' makes the lab stage optional, so one expert opinion suffices. verifier_repo is a 'pending' placeholder and compute runs on the contributor's machine. The repro script implements the only checkable content (the same script run twice gives the same output, plus lab OR expert flag). In a null world where both arms have a true 90% seroprotection rate, fixed-seed simulations pass the criteria while claiming opposite conclusions ('booster significantly better' and 'booster significantly worse'). About 5% of seeds yield a spurious one-sided significant 'improvement', so seed cherry-picking is trivial and 'reproducibility' cannot detect it. A constant function with a single 'expert ok' also passes. The tier/adapter therefore cannot distinguish real from spurious or empty claims, and no parameter (effect size, sample size, alpha, seed policy) is identifiable.",
+    "proposed_fix": "Replace the review-level entry with one concrete, quantified sub-problem (for example: a predictive model or intervention that raises seroprotection above 10 mIU/mL in non-responders to the standard 3-dose schedule in a named cohort). Specify the estimand, endpoint, pre-registered alpha and sample-size or power rules, held-out validation data, and multi-seed or hold-out evaluation instead of a single reproducible seed. Make wet-lab or clinical-cohort confirmation mandatory (replace 'or expert review' with 'and') with named acceptance thresholds. Publish a real verifier at verifiers/hlth-20203 instead of the pending placeholder, or downgrade the tier to an explicitly manual-review category."
+  },
+  "references": [
+    "https://doi.org/10.3748/wjg.v21.i23.7074"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20202",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20202 ('Fat in the heart. A feature unique to the human species?'). The catalog statement is a generic template that never defines the observable, species set or acceptance rule. The tier3_hybrid_lab / protocol_peer_review criteria are a boilerplate two-stage check whose lab-or-expert-review disjunction leaves the 'in-silico' stage empty, and the verifier repo is a pending placeholder. A stdlib-only script shows that a negative sampling result 'confirms' human uniqueness more than 55% of the time under plausible prevalence, and that the verdict flips with the undefined fat-quantity threshold.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "HLTH-20202 asks whether cardiac fat is 'unique to the human species', a universal negative over all non-human species. The statement only repeats a catalog template ('Ready for anti-loophole formalization...') and defines none of: (1) the observable (epicardial adipose tissue, intramyocardial lipid or steatosis, lipomatosis cordis, fatty RV infiltration, or epicardial fat mass fraction are different quantities); (2) a presence or amount cutoff; (3) the comparator species set or per-species sample size; (4) the error rate. The verification block (tier3_hybrid_lab, protocol_peer_review, verifier_repo 'verifiers/pending/hlth-20202') says 'reproducible in-silico / analytical screening followed by experimental lab confirmation OR expert review'. The 'or' makes the lab stage optional, no in-silico artifact is defined for a comparative-anatomy question, and the verifier is only a placeholder, so any narrative can be accepted. The repro script shows two defects. First, uniqueness can only be 'supported' by absence of evidence: if the true non-human prevalence is 5%, a 10-animal necropsy of one species finds zero cases with probability 0.95^10 = 0.60, so a submitter can 'confirm' uniqueness more than half the time, while about 298 animals per species are needed for 95% power at p = 0.01. Second, on synthetic species data the verdict 'unique' is True for thresholds in roughly (0.30, 0.45] and False below, so the answer is an artifact of the unspecified observable and cutoff. A single positive non-human species refutes the claim, but nothing specifies who searches or what counts as a valid finding.",
+    "proposed_fix": "Replace the title question with a falsifiable, quantitative statement, for example: 'Define F as epicardial adipose tissue mass divided by ventricular mass, measured by a stated protocol (necropsy or MRI). For a pre-registered list of at least 20 mammalian species with n >= 30 adult animals each, test H0: median F in species s is at least F_min (state F_min), reporting exact binomial or bootstrap confidence intervals.' Name the observable and units, the species list, the minimum n per species and a power requirement (for example, 95% power to detect prevalence >= 2%). Replace the 'or' with a mandatory machine-checkable dataset schema (species, n, measurement method, per-animal values, raw data hash) and a verifier that recomputes the intervals. State explicitly that absence of observed fat cannot support uniqueness without a stated detectable-prevalence bound, and retire the 'pending' verifier placeholder or downgrade the tier to an honest expert-review class."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20202-unfalsifiable-uniqueness-no-observa/verify_hlth_20202.py",
+  "references": [
+    "https://openalex.org/W40408600"
+  ]
+}

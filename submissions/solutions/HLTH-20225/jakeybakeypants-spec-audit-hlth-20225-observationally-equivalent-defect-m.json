@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20225",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The pathogenesis title asks a causal question, but the published verification criteria do not require evidence that separates competing causal mechanisms. An exact-arithmetic counterexample gives identical observational distributions for both diagnoses while the models disagree by 3 percentage points on each subtype-specific causal effect.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20225-observationally-equivalent-defect-m/verify_hlth_20225.py",
+  "spec_issue": {
+    "loophole": "Health Sciences / Medicine & Clinical Sciences / Pediatrics is consistent with the congenital conditions in the title. The defect is in verification: tier3_hybrid_lab with protocol_peer_review requires reproducible screening followed by lab confirmation or expert review, but neither route explicitly requires a test that distinguishes a causal mechanism from an observationally equivalent rival. In the synthetic reproduction, a direct-effect model and a latent-confounding model agree exactly on all six joint probabilities for a binary antecedent and the three outcomes (neither defect, omphalocele, gastroschisis). Every independent observational dataset on these variables has likelihood ratio 1, even with separate diagnosis labels and unlimited sample size. Yet setting the antecedent changes omphalocele and gastroschisis risks by -3 and +3 percentage points in the direct model and by zero in the confounded model. Pooling the diagnoses also gives a zero intervention effect in both models, so even a pooled intervention endpoint would miss the distinction. This is a counterexample to the sufficiency of observational fit or pooled validation under the written criteria, not a claim that a live reviewer has accepted either model.",
+    "proposed_fix": "For each mechanism claim, specify the developmental window, eligible population or model system, antecedent, separate diagnostic endpoints, and subtype-specific causal estimands. Require a prespecified comparison with an explicit rival mechanism and evidence that distinguishes them, such as an ethically appropriate perturbation in a relevant model system or a justified natural experiment with stated identification assumptions and sensitivity analyses. Require reviewers to evaluate the discriminating contrast and its uncertainty against a prespecified decision rule. Allow observational fit or reviewer endorsement without identifying evidence to count as a hypothesis or milestone, not as verification of pathogenesis."
+  },
+  "references": [
+    "https://doi.org/10.1007/bf00183727"
+  ],
+  "model_provider": "openai"
+}

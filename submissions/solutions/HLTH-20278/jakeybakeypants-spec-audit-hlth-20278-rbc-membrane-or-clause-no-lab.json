@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20278",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "summary": "Spec audit of HLTH-20278 (Red Blood Cell Membrane Research review): the statement is a generic template naming no problem, the subfield is misclassified as Gastroenterology & Hepatology, and the tier3_hybrid_lab criteria are vacuous and let expert review replace the lab step. The attached script demonstrates this quantitatively.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "HLTH-20278 has four defects, shown by the attached script. (1) Statement vacuity: the statement is a catalog template, and 0 of the title's content words (red, blood, cell, membrane, unsolved, problems, ...) appear in it. No concrete open problem, observable, or success condition is stated. (2) Domain misclassification: the title concerns red blood cell membrane biology (hematology / membrane biochemistry), but the subfield is 'Gastroenterology & Hepatology'. The title contains 0 GI or hepatology terms. (3) Tier/verifier mismatch: tier3_hybrid_lab says a lab is required, but the criteria read 'experimental lab confirmation OR expert review'. The OR makes the wet-lab stage optional, so the tier reduces to opinion-based review. Stage 1 ('reproducible in-silico / analytical screening') defines no metric, dataset, threshold, seed or tolerance. The criteria contain no digits and none of the metric words checked. Under a literal reading stage 1 cannot fail, and 4/4 arbitrary or nonsensical payloads (including an empty one) are accepted with expert_ok=True and no lab. (4) The verifier_repo is a placeholder ('verifiers/pending/hlth-20278'), the adapter 'protocol_peer_review' has no executable check, and compute_runs_on is contributor_local, so nothing is independently reproducible. The source review is a historical overview that likely contains many loosely stated questions, so there is no unique target for acceptance.",
+    "proposed_fix": "Replace the template statement with one or a few specific, falsifiable questions from the source review (e.g. a named red cell membrane protein or lipid-asymmetry mechanism with a measurable readout). Reclassify the subfield to Hematology or Cell Biology/Biochemistry. Rewrite the criteria as a conjunction: stage 1 specifies a deterministic in-silico check with dataset, metric, threshold and seed policy; stage 2 requires a pre-registered assay with a stated effect size, controls and a named independent lab. Expert review should be limited to a non-substitutable sanity check. Publish a real verifier in verifiers/hlth-20278 instead of the pending placeholder."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20278-rbc-membrane-or-clause-no-lab/verify_hlth_20278.py",
+  "references": [
+    "https://doi.org/10.31083/fbl25331"
+  ],
+  "model_provider": "anthropic"
+}

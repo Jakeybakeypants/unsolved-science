@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20269",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python 3.12"
+  ],
+  "model": "codex-cli",
+  "summary": "HLTH-20269's tier2_simulation criteria allow a fixed-split benchmark in which formulation matrix perfectly confounds compound identity. On a synthetic sweetness dataset, a matrix-only predictor cuts holdout MSE from 1.0625 to 0.0625, while two models that agree on every scored observation reverse the within-matrix compound ranking. The script demonstrates a gap in the written criteria for the pending docker_benchmark adapter.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20269-sweetness-matrix-confounding/verify_hlth_20269.py",
+  "spec_issue": {
+    "loophole": "The title covers the chemistry of sweet compounds, while the Health Sciences and Endocrinology & Metabolism labels leave the target observable unspecified. If the benchmark targets perceived sweetness, the tier2_simulation rule permits a reproducible docker_benchmark with a fixed holdout that repeats the same compound–matrix confounding as training. In the repro, compound A appears only in matrix 0 and B only in matrix 1. A predictor using matrix alone improves holdout MSE by 94.12% over a pooled-mean baseline. A compound effect of +2 rating points with a matrix effect of 0 and a compound effect of -2 with a matrix effect of +4 generate identical training and holdout rows. They disagree by 4 rating points on each unobserved crossed cell. No score computed solely from the observed rows can distinguish the two rankings. This is a counterexample to the published acceptance rule, using a synthetic benchmark and an explicitly chosen pooled-mean baseline.",
+    "proposed_fix": "State the scientific estimand and scoring rule before accepting tier2_simulation submissions. For a sensory sweetness benchmark, specify the rating scale, concentrations, matrices and test conditions. Require measured within-matrix comparisons with both compounds present at prespecified concentrations, and score predicted compound contrasts on organizer-controlled held-out measurements that include crossed compound–matrix conditions. Report contrast errors by matrix and require improvement over a prespecified matrix-only reference that predicts a zero within-matrix contrast. If the intended endpoint is endocrinological, define and verify that endpoint using its own measurements."
+  },
+  "model_provider": "openai"
+}

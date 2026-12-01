@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20223",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20223 (functional dyspepsia management, 2005 review): the statement is a generic template with no concrete problem, the tier3_hybrid_lab criteria make lab confirmation optional via an 'or expert review' disjunction, and no primary endpoint, comparator or multiplicity rule is defined. A stdlib simulation shows null-therapy acceptance rising from 5% to about 46% as endpoints grow from 1 to 12.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20223-unspecified-endpoint-hybrid-verifie/verify_hlth_20223.py",
+  "spec_issue": {
+    "loophole": "HLTH-20223 pairs tier3_hybrid_lab with the protocol_peer_review adapter (verifier_repo is 'verifiers/pending/hlth-20223', so no executable verifier exists). The criteria say 'in-silico / analytical screening followed by experimental lab confirmation or expert review'. (1) The disjunction lets a submission with no lab or clinical data pass on expert review alone, which contradicts the tier3 'hybrid lab' label (repro Part 1). (2) The statement is a generic template: it names no concrete open problem, patient population (Rome criteria, PDS vs EPS), intervention, comparator, primary endpoint, alpha, sample size or multiplicity correction. Functional dyspepsia has many symptom endpoints, so a screen that accepts any nominally significant endpoint accepts a zero-effect therapy with probability 1-0.95^k: about 5% at k=1, about 26% at k=6, and about 46% at k=12 (repro Part 2, simulated and analytic). (3) FD trials have high placebo response, around 30-40%. Without a mandated placebo or comparator and a pre-registered threshold, an inert single-arm therapy passes a naive 20% no-benefit threshold more than half the time (repro Part 3).",
+    "proposed_fix": "Replace the template with one concrete, source-derived question, for example 'Does intervention X beat placebo on pre-registered primary endpoint Y in Rome IV FD patients?'. Fix the population, comparator, single primary endpoint, alpha, power-based N and multiplicity control (Bonferroni or hierarchical gatekeeping). Change the criteria to 'lab or clinical confirmation AND independent expert review', with expert review alone never sufficient. Require a placebo-controlled, pre-registered design and ship a real verifier in place of the pending stub."
+  },
+  "references": [
+    "https://doi.org/10.3748/wjg.v11.i42.6577"
+  ]
+}

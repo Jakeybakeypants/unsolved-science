@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20210",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The title and Obstetrics & Gynecology classification fit the clinical topic, but the catalog does not specify what question about manual placental removal the tier2_simulation/docker_benchmark is meant to resolve. For a timing comparison, the exact repro gives two causal models with identical observed action–outcome distributions and opposite policy rankings. A simulator calibrated to those observations awards a 10-percentage-point improvement to a policy that increases event risk by 14.375 points in one compatible model. This demonstrates a gap in the published criterion, not a test of a deployed verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20210-placenta-policy-causal-reversal/verify_hlth_20210.py",
+  "spec_issue": {
+    "loophole": "The criterion, 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline,' does not distinguish observed outcome rates from outcomes under an intervention. In the repro, both actions occur in both latent risk strata, yet two causal models produce exactly the same joint distribution of recorded action and outcome. An illustrative simulator uses the observed event rates (20% for deferral and 30% for removal now) as policy scores, so deferral beats an illustrative removal-now baseline by 10 percentage points. In one compatible causal model, the intervention risks are instead 35% and 20.625%, respectively; deferral increases risk by 14.375 points. In the other model, the risks are 23% and 27%, so deferral decreases risk by 4 points. Even infinitely many held-out records of the same variables would not distinguish these worlds. The catalog lists a pending verifier path and does not name an implemented baseline; the witness shows what the written criterion fails to rule out.",
+    "proposed_fix": "State a specific clinical question before defining the benchmark. For a timing comparison, prespecify the eligible population and time zero, both treatment strategies including rescue rules, the endpoint and follow-up window, the causal risk contrast, and the baseline policy. Require randomized evidence or a justified observational identification strategy with measured confounders, overlap checks, and sensitivity analysis for residual confounding. If tier2_simulation and docker_benchmark are retained, publish a versioned simulator, baseline, scoring rule, and uncertainty requirements. Test whether the ranking reverses across observationally compatible causal models, and label simulator-only wins as conditional on simulator assumptions rather than verification of clinical superiority."
+  },
+  "references": [
+    "https://doi.org/10.1155/2014/274651"
+  ],
+  "model_provider": "openai"
+}

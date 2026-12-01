@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20214",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions.Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "date": "2026-12-01",
+  "summary": "The title and Pediatrics classification identify congenital diaphragmatic hernia, but the statement does not distinguish a prognostic result from a causal treatment claim. An exact synthetic counterexample gives identical observed 90-day survival data under two care pathways while their true survival effect reverses from +7 to -8 percentage points. The published verification criteria do not require evidence that distinguishes those worlds.",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20214-cdh-survival-sign-reversal/verify_hlth_20214.py",
+  "spec_issue": {
+    "loophole": "The tier3_hybrid_lab entry uses protocol_peer_review and permits reproducible screening followed by expert review instead of experimental confirmation. Neither the title nor the criteria specify a clinical estimand or require a causal identification check. For an admissible interpretation—whether an initial care pathway improves 90-day survival in neonates with congenital diaphragmatic hernia—the script holds the entire observed pathway-by-survival distribution fixed: 80% survival on pathway 1 versus 70% on pathway 0. With unrecorded baseline severity influencing pathway allocation and survival, the same data are compatible with a +7-point benefit or an -8-point harm. Both pathways occur in both severity strata, and greater severity lowers survival on both pathways in both worlds. Repeating the observational screen or reviewing the same evidence cannot determine the causal sign, even with infinite data. This is a gap in the published acceptance criteria, not a claim that an implemented verifier or actual reviewer has accepted such a submission.",
+    "proposed_fix": "State whether the benchmark tests prognosis or a causal effect. For a causal task, preregister the eligible neonatal population, initial care pathways, common time zero, 90-day all-cause survival, and target risk difference. Require a randomized comparison or an explicit observational identification argument with prespecified assumptions and sensitivity bounds; do not accept a directional benefit claim if those bounds include both benefit and harm. Make this an explicit protocol_peer_review acceptance gate. Treat reproducible association as screening evidence only, and require the confirmation stage to address the stated clinical endpoint and estimand rather than merely reproduce the association."
+  },
+  "references": [
+    "https://openalex.org/W2414521085"
+  ],
+  "model_provider": "openai"
+}

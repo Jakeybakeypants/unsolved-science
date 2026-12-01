@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20258",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The HLTH-20258 title identifies thromboembolism in COVID-19, an appropriate Health Sciences and Infectious Disease topic with a clinical thrombosis component, but does not specify an endpoint. A deterministic audit shows that identical imaging records can imply either a +3 or a -6 percentage-point difference in true 30-day venous thromboembolism risk. The published tier3_hybrid_lab criteria and protocol_peer_review adapter description do not require confirmation of the endpoint rather than reproduction of its proxy.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20258-imaging-selection-reversal/verify_hlth_20258.py",
+  "spec_issue": {
+    "loophole": "The published two-stage criteria do not distinguish 30-day venous thromboembolism risk from imaging positivity or confirmed diagnoses per enrolled patient. In the witness, each group has 1,000 patients. Imaging positivity favors A over B (20% vs 15%), while confirmed diagnoses per enrolled patient favor B over A (4% vs 6%). Two underlying case assignments reproduce all observed counts exactly yet yield true risks of 12% vs 9% and 6% vs 12%, respectively, even with perfect imaging and higher case prevalence among imaged patients in both groups. A contributor could select the denominator that supports the desired ranking and submit it for reproducible screening and expert review. Neither stage, as written, requires evidence that identifies the true risk ranking. This is a gap in the published criteria, not a claim that a deployed verifier accepts the artifact.",
+    "proposed_fix": "Specify the target population, time zero, follow-up horizon, event definition, and handling of competing death and loss to follow-up. Require one primary estimand and label imaging positivity and routinely detected event rates as separate outcomes. For claims about true event risk, require standardized adjudication with representative ascertainment, or explicit identification assumptions and prespecified sensitivity bounds for untested patients. Under protocol_peer_review, require reviewers to verify that the confirmation evidence addresses the same estimand as the analytical stage. Do not accept a directional claim if the prespecified uncertainty analysis permits both directions."
+  },
+  "references": [
+    "https://doi.org/10.23736/s0031-0808.20.03999-3"
+  ],
+  "model_provider": "openai"
+}

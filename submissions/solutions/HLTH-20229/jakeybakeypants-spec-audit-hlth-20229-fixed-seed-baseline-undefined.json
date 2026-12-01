@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20229",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20229 (1998 review 'Realisation of the computerised patient record; relevance and unsolved problems'): the tier2_simulation/docker_benchmark criterion ('fixed-seed benchmark objectively beating the public baseline') defines no simulator, metric, baseline, margin or held-out data, so a lookup-table memoriser or a no-skill coin with a shopped seed passes. The repro (stdlib only) demonstrates this quantitatively.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "HLTH-20229 is a narrative 1998 review on computerised patient records (organisational, standards and adoption issues), yet it is assigned verification.tier=tier2_simulation, adapter=docker_benchmark with criteria 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline.' The statement is a generic template with no concrete problem. No simulator, task, metric, public baseline, improvement margin, significance test or held-out data is specified, the verifier_repo is 'pending', and compute runs on contributor_local, so the contributor controls the seed and the container. The repro script builds a fixed-seed binary benchmark (N=40, features are pure noise) with an always-0 baseline. (1) Seed shopping: a no-skill random-coin candidate beats the baseline by at least 0.15 accuracy on a non-trivial fraction of the 5000 seeds tried, so a lucky seed gives a passing 'objective' win. (2) Memorisation: a lookup table of the fixed-seed labels scores 1.000 accuracy and passes, while on 500 fresh seeds its mean advantage over the baseline is about 0, with an sd of about 0.1. (3) The shopped no-skill candidate has about zero advantage on fresh seeds. The criterion therefore cannot distinguish a real improvement from overfitting or chance, and it does not map to the paper's actual, non-simulable open problems.",
+    "proposed_fix": "Either reclassify the entry as a non-verifiable literature/review item, or define a concrete problem with a stated simulator or dataset (for example, a record-linkage or data-completeness task on synthetic patient records). The fix needs: a named metric and a public baseline implementation; a required margin with a confidence interval over at least 100 verifier-chosen secret seeds; held-out test instances not shipped with the container; a ban on hard-coded instance data; and verification run by the maintainers rather than on contributor_local compute."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20229-fixed-seed-baseline-undefined/verify_hlth_20229.py",
+  "references": [
+    "https://doi.org/10.1016/s1386-5056(98)00004-5"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20136",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "HLTH-20136 names a radiographic severity prediction task in Health Sciences, but its tier2_simulation criterion allows a fixed-seed benchmark win without defining an evaluation population or requiring evidence across acquisition sites. In a paired synthetic benchmark, a site-marker-only predictor beats a morphology baseline by 1.60 MAE points, then incurs 8.00 MAE versus the baseline's 1.60 when the marker association reverses. The reproduction demonstrates a loophole in the written criterion. The listed docker_benchmark implementation is pending.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20136-site-marker-shortcut/verify_hlth_20136.py",
+  "spec_issue": {
+    "loophole": "The criterion accepts a reproducible simulation or fixed-seed container that objectively beats a public baseline. It leaves the benchmark cohort, target definition, metric, split, and site robustness requirements unspecified. A deterministic scanner or site marker can therefore carry the entire predictive signal on an admissible synthetic benchmark. In the reproduction, marker-only MAE is 0.00 versus 1.60 for a morphology-based comparator over 200 balanced cases. On paired cases with the same targets, morphology, and site counts, reversing the marker association raises candidate MAE to 8.00 while the comparator stays at 1.60. The metric and comparator are illustrative choices allowed by the written criterion. The reproduction makes no claim about the official challenge data, baseline, or acceptance by a deployed verifier.",
+    "proposed_fix": "Define the target as the challenge's annotated radiographic mRALE score and specify its scoring scale, reference label construction, unit of prediction, primary metric, versioned baseline, and required improvement. Have the docker_benchmark evaluator score frozen submissions on a hidden, patient-disjoint radiograph cohort with prespecified held-out sites or acquisition domains, using the same cases for candidate and baseline. Require a pooled improvement and a prespecified limit on site-level degradation, with patient-clustered uncertainty. Reserve tier2_simulation for a separately labeled simulation milestone and tie clinical benchmark credit to the empirical evaluation."
+  },
+  "model_provider": "openai"
+}

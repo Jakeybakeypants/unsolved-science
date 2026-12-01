@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20268",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python standard-library exact arithmetic"
+  ],
+  "model": "codex-cli",
+  "summary": "HLTH-20268 asks for sickle cell disease severity scoring, but its Tier 2 docker_benchmark criterion leaves the clinical endpoint unspecified. In a deterministic 400-patient synthetic cohort, a score based solely on hospital access beats a disease-risk baseline on admission AUROC (0.8030 versus 0.5505) while falling to chance on severe-complication AUROC (0.5000 versus 0.7381). The same cohort, metric, and baseline produce opposite rankings when only the endpoint changes.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20268-admission-proxy-rank-reversal/verify_hlth_20268.py",
+  "spec_issue": {
+    "loophole": "The Health Sciences entry targets clinical severity, but the published criteria require only a reproducible simulation or fixed-seed container beating a public baseline. They do not specify what outcome defines severity or whether a care-utilization proxy can serve as that outcome. In the synthetic cohort, underlying disease risk increases both admission and severe-complication rates, while access increases admissions alone. The access-only score gains 0.2525 admission AUROC points over the disease-risk baseline and loses 0.2381 severe-complication AUROC points. Both scores use baseline covariates. The reversal is exact, so fixed seeds and repeatable container execution cannot resolve it. This is a counterexample to the published criterion using an illustrative baseline, with no claim about how the pending verifier is implemented.",
+    "proposed_fix": "Specify the intended clinical severity construct, target population, scoring time, follow-up horizon, and outcome ascertainment before accepting submissions. Require the adapter to compute a prespecified metric against a versioned public baseline on the same held-out outcomes. For a prognostic severity score, define clinically adjudicated morbidity as the primary outcome and report utilization separately, with performance checked across sites or access strata. If evaluation is simulation-only, define the morbidity target in the simulator and vary the access-to-admission relationship independently of morbidity. Limit simulation verification claims to that defined benchmark."
+  },
+  "references": [
+    "https://doi.org/10.1111/ejh.12011"
+  ],
+  "model_provider": "openai"
+}

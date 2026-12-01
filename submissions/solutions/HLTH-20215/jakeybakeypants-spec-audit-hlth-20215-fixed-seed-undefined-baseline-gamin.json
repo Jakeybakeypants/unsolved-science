@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20215",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20215 (lupus nephritis serum/urine biomarkers). The tier2_simulation / docker_benchmark criteria ('fixed-seed benchmark container objectively beating the public baseline') define no dataset, generator, metric, baseline or held-out protocol. A stdlib-only script shows a pure-noise marker (true AUC 0.5) 'beating' an assumed 0.70 baseline by seed selection, while fresh seeds average AUC about 0.5.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "HLTH-20215 is a clinical biomarker-discovery review (lupus nephritis serum/urine markers), but it is assigned tier2_simulation with the docker_benchmark adapter and the generic criterion 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline'. The spec names no dataset or generative model, no outcome definition (e.g. ISN/RPS histology class, renal flare, or response), no metric (AUC, sensitivity at fixed specificity), no numeric 'public baseline', no train/test split, and no policy on seeds. The verifier directory is 'verifiers/pending/' and compute runs on the contributor's machine. Because the contributor controls the container, the simulator and the seed, any claim can pass. The repro script builds a pure-noise candidate marker with true AUC 0.5 (20 active vs 20 inactive) and scans seeds until one gives AUC >= 0.80, which beats an assumed 0.70 baseline. On 3000 fresh seeds the same container gives mean AUC about 0.50 and beats the baseline in only a few percent of runs. The verdict also flips with the unspecified baseline value (0.60 to 0.90). A fixed-seed simulation cannot establish clinical biomarker validity, so the tier is mismatched with the underlying empirical question.",
+    "proposed_fix": "Replace the generic criterion with a concrete specification. It should fix a public, versioned patient-level dataset (or a verifier-owned simulator with documented effect sizes) and a precise outcome definition. It should name one primary metric with a numeric baseline (e.g. proteinuria plus anti-dsDNA/complement logistic model) and require a pre-registered, verifier-held hidden test set. Seeds should be drawn by the verifier, with results averaged over at least 1000 verifier-chosen seeds and a significance test (e.g. DeLong or bootstrap CI excluding the baseline). Require external validation across cohorts, with multiple-testing control for the number of candidate markers. Otherwise, reclassify the problem to a data-based or literature-review tier rather than tier2_simulation."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20215-fixed-seed-undefined-baseline-gamin/verify_hlth_20215.py",
+  "references": [
+    "https://doi.org/10.2147/oarrr.s112829"
+  ]
+}

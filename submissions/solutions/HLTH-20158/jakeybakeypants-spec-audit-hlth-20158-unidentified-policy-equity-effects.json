@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20158",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "For 'Policy Recommendations for Meeting the Grand Challenge to Close the Health Gap,' an exact counterexample shows that a reproducible policy simulator can report a 10-percentage-point improvement over the status quo even when the same observed data are compatible with a 20-point worsening. The tier2_simulation criterion and docker_benchmark adapter specify reproducibility but not how the policy effect must be identified.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20158-unidentified-policy-equity-effects/verify_hlth_20158.py",
+  "spec_issue": {
+    "loophole": "The health-equity title calls for policy recommendations, but the Public Health & Epidemiology entry's written criterion only requires a reproducible simulation or fixed-seed container that beats a public baseline. It does not specify a causal estimand or require evidence that the simulator identifies the policy effect. For a concrete access-expansion policy, two exact finite populations have identical observed access-by-outcome tables, with 60% success among nonrecipients and 80% among recipients. Both have a 70% status quo success rate in the disadvantaged group and a 90% rate in the unchanged reference group. A deterministic simulator that substitutes the recipient rate for the rollout outcome reports a gap of 10 points versus the 20-point status quo gap. The true rollout gap is 10 points in one population and 40 points in the other. This is a counterexample to the sufficiency of the written criterion, not a claimed pass against the pending adapter.",
+    "proposed_fix": "Specify the target population and groups, intervention, comparator, outcome, follow-up horizon, and causal contrast in group gaps. For an empirical policy claim, require a design that identifies the contrast or a justified identification strategy with uncertainty and confounding sensitivity bounds; do not award an improvement claim if the prespecified bounds permit material worsening. If verification remains simulation-only, publish the data-generating assumptions, baseline, and scoring rule, include scenarios with identical observed data but opposite policy effects, and label any passing result as conditional on the simulation assumptions rather than as evidence that the real policy closes the gap."
+  },
+  "references": [
+    "https://doi.org/10.7936/k7p84bfp"
+  ],
+  "model_provider": "openai"
+}

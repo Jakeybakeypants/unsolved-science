@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20251",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20251 (root canal molecular contamination controls): the catalog gives only a template statement with no concrete problem, the tier3 protocol_peer_review adapter has a pending verifier and a criteria string with no thresholds, and a stdlib-only repro shows that cherry-picked single NTCs and asymmetric thresholds satisfy the literal criteria.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20251-root-canal-contamination-no-accepta/verify_hlth_20251.py",
+  "spec_issue": {
+    "loophole": "HLTH-20251 pairs a generic template statement (no concrete, quantitative open problem) with verification.tier=tier3_hybrid_lab, adapter=protocol_peer_review, verifier_repo=verifiers/pending/hlth-20251 and the generic criteria 'reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review'. For a low-biomass contamination-control problem this leaves every decisive parameter unspecified: limit of detection, number and type of negative controls (NTC, extraction blank, sampling-site swab), a shared detection threshold for controls and samples, a maximum tolerated contaminant fraction, and the reviewer count and agreement rule. The repro (stdlib only) shows: (A) the only mechanical reading of the criteria accepts rigorous, sloppy and vacuous protocols alike; (B) with reagent contaminant mean 3 copies/reaction, one NTC is clean with probability e^-3 = 0.05, so 20 unreported retries give a 'clean' NTC about 64% of the time for a contaminated workflow; (C) with unconstrained asymmetric thresholds (NTC called at >=1000 copies, sample at >=100), a contaminant-only canal at mean 300 copies is flagged by the NTC with probability <1e-6 yet reported positive with probability >0.999999; (D) at 300 contaminant copies, the contaminant share of signal is above 90% for true loads of 30 copies. Because the adapter has no executable pass/fail predicate, 'contamination controlled' is not identifiable and the criteria can be satisfied by non-controlled protocols. The title also conflates DNA detection with viable infection, which are distinct observables.",
+    "proposed_fix": "Replace the template statement with a concrete problem, for example: 'achieve a contaminant share of the 16S qPCR/sequencing signal below X% for root canal samples with a true load of at most N cells, with reagent-only and extraction blanks'. Require: a pre-registered protocol and all control runs reported (no discarded NTCs); at least 3 NTC and 3 extraction blanks per batch; one shared LOD/threshold for samples and controls; a stated maximum contaminant fraction with a decontamination method fixed in advance; a spike-in mock community for sensitivity; and a named reviewer count with an agreement rule. Ship a real verifier in verifiers/hlth-20251 that checks raw control counts and thresholds from a submitted JSON, and reclassify the entry from the generic tier3 template to a tier with machine-checkable acceptance criteria."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.joen.2016.04.015"
+  ]
+}

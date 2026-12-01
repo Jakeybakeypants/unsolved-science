@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20271",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The clinical dentistry classification fits the title, but the entry does not specify what counts as a bruxism episode or how it must be verified. For a sleep-bruxism detection claim, a synthetic counterexample shows that a detector can score F1=1.000 by reproducing its screening label generator while scoring F1=0.000 against an independent reference assignment and overcounting by six episodes per sleep hour.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20271-bruxism-proxy-label-leakage/verify_hlth_20271.py",
+  "spec_issue": {
+    "loophole": "The broad title 'Bruxism: An Unsolved Problem in Dental Medicine' and catalog statement do not select a measurable endpoint. For a submission claiming to detect sleep-bruxism episodes, tier3_hybrid_lab with the protocol_peer_review adapter requires reproducible screening followed by experimental lab confirmation or expert review, but the criteria do not require independent reference labels in either route. A contributor can generate pseudo-labels from a jaw-muscle activity threshold and score a detector that simply repeats that threshold. In the repro, the screening inputs, pseudo-labels, and detector outputs are identical in two synthetic worlds. The detector scores F1=1.000 against the pseudo-labels in both, but its reference F1 is 1.000 in one and 0.000 in the other; the reference rates are eight and two episodes per sleep hour. Any point estimate based only on the shared screening inputs must miss by at least three episodes per hour in one world. Expert review of the same screening evidence cannot distinguish these worlds without independent observations. This demonstrates a gap in the written criteria, not an observed acceptance by a live verifier.",
+    "proposed_fix": "Scope the benchmark to a named claim, such as event-level sleep-bruxism detection, and define the target episode, sleep-time denominator, exclusions, and event-matching rules. Treat agreement with threshold-generated labels as a reproducibility check only. For clinical detection credit, require held-out participant recordings with an independently specified reference procedure, such as blinded adjudication of synchronized audio-video polysomnography using prespecified scoring rules. Freeze the detector before reference labels are revealed and prespecify participant-level aggregation, event precision and recall, rate error, uncertainty intervals, and pass thresholds. Allow expert review to assess qualifying independent evidence, but not to substitute for it."
+  },
+  "references": [
+    "https://openalex.org/W2991127850"
+  ],
+  "model_provider": "openai"
+}

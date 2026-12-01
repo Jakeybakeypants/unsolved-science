@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20259",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "The title identifies pediatric hydatid cysts in developing countries, and the Health Sciences / Medicine & Clinical Sciences / Infectious Disease classification fits the topic. The catalog leaves the clinical objective open. For a diagnostic claim, the tier3_hybrid_lab criteria and protocol_peer_review adapter leave reference-test coverage unspecified. A synthetic example gives reviewers identical records for two cohorts with sensitivities of 90% and 10%.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20259-selective-diagnostic-reference-test/verify_hlth_20259.py",
+  "spec_issue": {
+    "loophole": "For a diagnostic screening submission, the published criteria permit reproducible analytical screening followed by confirmation or expert review without specifying which cases require a reference diagnosis. A contributor can submit all 1,000 screening results and confirm only the 100 screen-positive cases. Both synthetic cohorts then show 90 confirmed positives and 90% positive predictive value. The same review record is compatible with either 10 or 810 missed cases among the 900 unverified screen negatives. The resulting sensitivities of 90% and 10% fall on opposite sides of an illustrative 80% cutoff. Sensitivity is therefore unidentifiable from the evidence specified by the entry. The script demonstrates a gap in the published criteria. It makes no claim about the pending verifier's implementation or the source study.",
+    "proposed_fix": "State the clinical question, target pediatric population, intended use, and acceptance endpoint. For a diagnostic task, preregister the reference standard, decision threshold, target sensitivity and specificity, and confidence-bound requirements. Use independent, blinded reference adjudication across both screen-result groups, either for the full evaluation cohort or through a prespecified probability sample with known inclusion probabilities and appropriate weighted estimates and intervals. Require the protocol_peer_review adapter to check reference coverage and account for missing or indeterminate diagnoses before accepting accuracy claims under tier3_hybrid_lab."
+  },
+  "references": [
+    "https://doi.org/10.1007/s00383-021-04904-3"
+  ],
+  "model_provider": "openai"
+}

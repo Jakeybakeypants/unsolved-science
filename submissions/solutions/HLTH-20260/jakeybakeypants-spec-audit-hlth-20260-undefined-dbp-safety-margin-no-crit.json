@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20260",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20260 (isolated systolic hypertension with diastolic BP below the safety margin). The 'safety margin' and the SBP cutoff are never defined, no endpoint or acceptance test exists, and the entry uses a generic tier3_hybrid_lab/protocol_peer_review template with no verifier. A stdlib-only repro shows prevalence varying more than 10x across defensible cutoffs, and that a free DBP-threshold search inflates false positives on null data far above 5%.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "HLTH-20260 contains no concrete, checkable problem. The title refers to a diastolic BP 'safety margin' (J-curve threshold) and 'systolic hypertension' without giving the SBP cutoff (130/140/150/160), the DBP margin (60/65/70/80 mmHg, which differs by guideline, age and comorbidity), the population, the outcome (MACE, mortality, falls, renal events), or the effect measure. The statement is a generic template ('Ready for anti-loophole formalization') and the verification is tier3_hybrid_lab / protocol_peer_review with a 'pending' verifier and generic two-stage criteria ('in-silico screening followed by lab confirmation or expert review'). Hypertension-treatment J-curves are observational/clinical-trial questions, so a wet-lab tier is mismatched. Repro (verify_hlth_20260.py, stdlib only): (1) on a simulated 100k population, the prevalence of the target condition varies by more than 10x across the SBP/DBP cutoffs that are all consistent with the title. (2) With outcome independent of DBP (true null), searching 31 candidate DBP margins (50-80) and reporting the best one passes p<0.05 in a far larger share of simulations than the nominal 5% (about 4x inflation), versus about 5% for a single pre-declared margin. The 'expert review' adapter has no rule to reject post-hoc margin selection, so a spurious J-curve claim could be accepted. Because 'safety margin' is unidentifiable, any submission can pick the margin that makes its result look significant.",
+    "proposed_fix": "Replace the template with a concrete formal statement. Fix the SBP threshold and DBP margin (or require a pre-registered margin with a multiplicity-corrected or penalized changepoint test), the population and age strata, the primary endpoint and follow-up horizon, and the effect measure (for example the hazard ratio for DBP<X versus DBP>=X, adjusted for baseline risk, with a CI). Require reverse-causation controls such as lagged exposure and exclusion of early events. Provide a public fixed-hold-out dataset or a simulation-based verifier with randomized seeds. Reclassify the tier from tier3_hybrid_lab to an observational/clinical-data tier, since no lab assay is relevant, and replace the pending protocol_peer_review adapter with a machine-checkable statistical adapter."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20260-undefined-dbp-safety-margin-no-crit/verify_hlth_20260.py",
+  "references": [
+    "https://doi.org/10.1159/000508462"
+  ]
+}

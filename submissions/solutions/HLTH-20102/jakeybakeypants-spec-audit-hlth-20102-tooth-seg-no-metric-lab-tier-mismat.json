@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20102",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "summary": "Spec audit of HLTH-20102 (STS MICCAI 2023 semi-supervised tooth segmentation challenge): the verification block is a generic tier3_hybrid_lab / protocol_peer_review template that requires wet-lab confirmation for a purely computational image-segmentation benchmark, and it names no metric, dataset, split, threshold or semi-supervised provenance rule. A stdlib-only repro shows degenerate predictors and metric conventions can game it.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "HLTH-20102 pairs a computational 2D/3D semi-supervised tooth-segmentation challenge with tier3_hybrid_lab / protocol_peer_review and generic criteria ('reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review'). (1) Tier/verifier mismatch: segmentation of dental images has no wet-lab observable, so the lab stage is unsatisfiable, and 'expert review' is an unbounded, non-reproducible subjective gate. (2) Missing metric and acceptance constraints: no Dice/IoU/Hausdorff metric, no pass threshold, no named dataset or held-out split, and no 2D vs 3D separation. The repro (synthetic 100x200 mask, 12.8% foreground) shows an all-background predictor scores 0.872 pixel accuracy while Dice is 0. A merged bounding box scores Dice 0.81 with 1 connected tooth run instead of 16. On a 10-image set with 4 empty masks the all-background predictor gets macro Dice 0.4 under an empty=1 convention and 0.0 under empty=0, so the convention alone changes the outcome. (3) No semi-supervised provenance rule: a submission that copies hidden test labels yields Dice 1.0, identical to an ideal model, and nothing in the criteria forbids or detects it. A keyword audit confirms none of dice, iou, hausdorff, threshold, dataset, split, held-out or label appear in the criteria.",
+    "proposed_fix": "Reclassify to a computational tier with a deterministic adapter (hidden-test-set scorer) and drop the wet-lab requirement. Fix the dataset and version, a held-out split whose labels are not public, and separate 2D and 3D tracks. Specify the metrics (per-case foreground Dice, IoU, and surface distance such as HD95 or NSD, with a pinned empty-mask convention) and a numeric pass threshold. Require a labeled/unlabeled data manifest with hashes and a rule that test labels are never used for training. Evaluate on a private split, not a fixed public one."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20102-tooth-seg-no-metric-lab-tier-mismat/verify_hlth_20102.py",
+  "references": [
+    "https://doi.org/10.48550/arxiv.2407.13246"
+  ],
+  "model_provider": "anthropic"
+}

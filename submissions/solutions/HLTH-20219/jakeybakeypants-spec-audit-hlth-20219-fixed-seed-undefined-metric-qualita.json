@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20219",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20219 (1992 Social Science & Medicine paper on community participation in HIV/AIDS research in rural Uganda): a qualitative, ethics and social-science question is paired with tier2_simulation / docker_benchmark, but no simulator, metric, baseline or held-out seeds exist (verifier_repo is 'pending'). A stdlib repro shows a fixed-seed lookup table beating the baseline by over 0.5 on the fixed seed and gaining nothing on fresh seeds, and shows the ranking flipping between participation rate and coverage.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20219-fixed-seed-undefined-metric-qualita/verify_hlth_20219.py",
+  "spec_issue": {
+    "loophole": "HLTH-20219 is a 1992 qualitative discussion of community participation in an HIV/AIDS research programme in rural Uganda. It has no formal quantitative target. Its verification block nevertheless requires tier2_simulation / docker_benchmark with the criterion 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline.' Four things are unspecified: the simulator or generative model, the scoring metric, what the 'public baseline' is (verifier_repo is 'verifiers/pending/hlth-20219', so none exists), and whether held-out seeds are used. (1) Fixed-seed overfitting: the repro environment has 200 villages and 50 rounds. A lookup table of the realised outcomes of one published seed scores 1.00 participation on that seed against about 0.30 for the random baseline. On 100 fresh seeds it scores about 0.30, no better than baseline. Under 'fixed-seed benchmark beating the baseline' this memorizer passes while embodying no scientific content. (2) Metric ambiguity: 'community participation' can mean mean participation rate or coverage/equity of villages engaged. A policy that always engages the top-20 responsive villages gets about 0.57 participation against about 0.30 for baseline, but covers only about 10% of villages against about 99% for baseline. Whether it 'beats the baseline' depends on the unstated metric. (3) Tier/verifier mismatch: the source question concerns consent, governance and representation, which are not simulation outputs, and compute_runs_on is contributor_local, so the container and outputs cannot be trusted or audited. The problem is therefore not machine-gradable as specified.",
+    "proposed_fix": "Either re-tier the problem as a literature/reasoning problem without a docker_benchmark, or specify the benchmark fully. That means a published generative model of community engagement with explicit parameters, a single pre-registered primary metric (for example participation rate subject to a minimum coverage or Gini constraint), a versioned baseline implementation committed in verifier_repo, and evaluation on hidden held-out seeds, with a pass requiring a paired-difference confidence interval above zero over at least 100 seeds. The verifier should run in a maintainer-controlled sandbox rather than on contributor_local, and the submitted artifact should be a policy function, not precomputed outcomes."
+  }
+}

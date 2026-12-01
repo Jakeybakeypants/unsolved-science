@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20208",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python 3.12"
+  ],
+  "model": "codex-cli",
+  "summary": "For uveitic cystoid macular oedema, the written verification criteria leave the clinical endpoint unspecified. A synthetic controlled comparison gives identical OCT measurements and an identical 80 µm treatment-associated reduction in central retinal thickness in two scenarios. The treatment–control contrast in visual acuity is +10 ETDRS letters in one scenario and −10 in the other.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20208-oct-visual-endpoint-ambiguity/verify_hlth_20208.py",
+  "spec_issue": {
+    "loophole": "The title identifies an ophthalmic condition within Health Sciences. The catalog statement and the tier3_hybrid_lab criteria for protocol_peer_review specify a validation sequence and leave the outcome that must be validated open. A contributor can choose OCT central retinal thickness as the sole endpoint for the reproducible screen and present that same anatomical result for confirmation or expert review. The criteria name no functional endpoint that reviewers must check before accepting a clinical efficacy claim. The synthetic repro uses 40 observations per arm in each of two scenarios and holds every observed baseline and follow-up OCT measurement and every baseline acuity value fixed. Both scenarios have a treatment–control difference in mean OCT change of −80 µm, so every deterministic OCT-only scoring rule gives them identical scores. Their treatment–control differences in mean acuity change are +10 and −10 ETDRS letters. This is an identifiability failure in the written criteria. The example cutoff is illustrative, and the repro makes no assumption about the pending adapter's implementation.",
+    "proposed_fix": "Define the intended claim in the catalog entry and require both validation stages to assess that claim. For treatment efficacy, prespecify the uveitic cystoid macular oedema population, comparator, follow-up window, and treatment–control contrast in change in best-corrected visual acuity measured using ETDRS letters. Set a clinically justified effect threshold and a confidence-interval decision rule, and specify how to handle rescue treatment, missing follow-up, and correlation between fellow eyes. Use OCT as a separately defined anatomical endpoint and explicitly scope anatomy-only evidence to anatomical claims. Require confirmation or expert review of clinical efficacy to assess evidence that measures the prespecified functional endpoint."
+  },
+  "model_provider": "openai"
+}

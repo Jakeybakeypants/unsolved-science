@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20141",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python 3.12"
+  ],
+  "model": "codex-cli",
+  "summary": "For HLTH-20141, a synthetic health-food screening benchmark illustrates that a reproducible never-flag policy can beat a baseline on overall accuracy by 9 percentage points while reducing hazard detection from 90% to 0%. The published criterion leaves the scoring rule and hazard-detection requirements unspecified.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20141-aggregate-accuracy-masks-harm/verify_hlth_20141.py",
+  "spec_issue": {
+    "loophole": "The title concerns health-food regulation in India, while the Health Sciences entry is classified under Internal Medicine & General Practice and supplies no operational regulatory endpoint. The tier2_simulation criterion requires beating a public baseline, but gives no scoring function, hazard prevalence, or minimum hazard sensitivity. The docker_benchmark adapter describes how to run an evaluation and the listed verifier path is pending. Overall accuracy is therefore consistent with the written criterion. On the same synthetic set of 10,000 lots, including 100 hazardous lots, an assay-based baseline reaches 90% accuracy and detects 90 hazards. Clearing every lot reaches 99% accuracy and detects zero hazards. The candidate incurs higher loss whenever a missed hazard costs more than 11 false flags. This is a counterexample to the catalog criterion under a permissible scoring rule. The fixture and baseline are illustrative.",
+    "proposed_fix": "If lot screening is the intended task, define the regulated product population, hazard labels and their reference measurement, the decision per lot, and the inspection budget. Publish a baseline with the same inputs and budget, and implement a verifier that requires a prespecified minimum hazard recall for each designated hazard category before comparing a prespecified false-negative and false-positive loss against the baseline. Define minimum positive counts for each category and report uncertainty on held-out scenarios. Align the catalog classification with the chosen food-safety or regulatory endpoint."
+  },
+  "model_provider": "openai"
+}
