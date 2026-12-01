@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20517",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "SOC-20517 specifies a two-stage review process but does not require verification of why criminality was excluded. On 120 synthetic cases, two predictions agree on every conviction outcome and on the number of exclusions, yet score 100% versus 0% on the grounds for nonconviction.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20517-verdict-ground-conflation/verify_soc_20517.py",
+  "spec_issue": {
+    "loophole": "The title concerns substantive circumstances excluding criminality, a coherent Criminal Law & Criminology topic. But tier3_hybrid_lab and protocol_peer_review specify a process, not the legal finding to be checked. The criteria do not rule out reproducible screening against conviction outcomes followed by expert review of those same outcomes. An established substantive exclusion and a nonconviction for insufficient proof are not interchangeable: the latter does not itself establish an exclusion. The repro gives two candidate outputs with identical case-by-case verdict predictions, each predicting 40 exclusions. One gets every nonconviction ground right; the other swaps all 80 grounds and misses every established exclusion. Holding out more cases or changing the metric cannot separate identical verdict predictions if only the verdict is scored. This is an ambiguity in the written criteria, not a claimed bypass of a deployed verifier or a claim about the source paper's doctrine.",
+    "proposed_fix": "Define a concrete legal question and fix the jurisdiction, controlling authorities, and effective date. For a case-classification benchmark, require separate fields for disposition, whether an exclusion was established, and the legal ground and supporting authority. Include paired cases with identical dispositions but different grounds, distinguish unresolved records from findings of no exclusion, and require minimum performance on the grounds themselves. Make independent legal review of the grounds and cited authorities the required second stage for this task; use a tier and adapter description that reflects that review rather than suggesting that lab confirmation can substitute for it."
+  },
+  "references": [
+    "https://doi.org/10.52390/20715870_2021_10_21"
+  ],
+  "model_provider": "openai"
+}

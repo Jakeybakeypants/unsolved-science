@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21962",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "FORM-21962 allows a reproducible survey simulation to reward accuracy among people who leave comments while leaving population prevalence unidentified. A counterexample with 200 sampled people shows a baseline win on respondent prevalence and a ranking reversal on population prevalence.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21962-respondent-only-score-gaming/verify_form_21962.py",
+  "spec_issue": {
+    "loophole": "The title identifies uses of verbatim survey comments as a topic in Survey Methodology, but the statement specifies no estimand or treatment of item nonresponse. The tier2_simulation criterion for the docker_benchmark adapter requires reproducible baseline improvement while leaving both the evaluation population and scoring target unspecified. In the illustrative benchmark, 80 of 100 commenters exhibit a binary theme and 100 sampled people leave no comment. The commenter mean scores zero absolute error on commenter prevalence and beats a constant 0.50 baseline with error 0.30. If the target is the prevalence of the theme that all 200 would express if they answered, completing the missing outcomes with zeros gives true prevalence 0.40 and reverses the ranking. The candidate's error is 0.40 and the baseline's error is 0.10. Completing them with ones gives prevalence 0.90 with the same observed records and response indicators. By the triangle inequality, any point estimate based on those records has worst-case absolute error of at least 0.25 across the two completions. This demonstrates an ambiguity in the published criterion using an illustrative baseline and metric. The listed verifier path is pending.",
+    "proposed_fix": "Define the target population, theme outcome, and estimand before specifying the baseline. If the intended target is prevalence among commenters, score against that conditional target and label the result accordingly. If the intended target is population prevalence, score against simulated full-population ground truth while exposing only observed survey records to candidates. Prespecify the survey design, response mechanisms, identifying assumptions, metric, and baseline on that same target. For scenarios that permit observationally identical populations with different prevalences, evaluate coverage and width of identification intervals instead of requiring accurate point estimates."
+  },
+  "model_provider": "openai"
+}

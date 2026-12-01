@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20163",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "The tier1_formal criteria permit zero-approximation exact checks without specifying what makes those checks exhaustive. On the integer polynomial ring, an additive operator agrees with the ordinary derivative on every input and product in 15,625 exact Leibniz checks, yet its Leibniz residual at (x, x^4) is exactly 1.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20163-exact-probes-miss-leibniz/verify_form_20163.py",
+  "spec_issue": {
+    "loophole": "The Formal Sciences entry names a characterization of ring derivations of all orders, while its tier1_formal criteria allow exact algebraic or numeric verification without defining a ring, operator class, order convention, target theorem, or completeness condition. The repro isolates the gap for the first-order Leibniz identity. On Z[x], define T(f) = f' + [x^5]f, with the extracted coefficient added as a constant polynomial. T is additive and agrees with the ordinary derivative on every polynomial of degree at most four. Hence all 15,625 ordered pairs of degree-at-most-two polynomials with coefficients in {-2,-1,0,1,2} pass, since their products have degree at most four. For (x, x^4), the product has degree five and T(x^5) - T(x)x^4 - xT(x^4) = 1. More generally, for any finite set of polynomial pairs, choosing the hidden degree above every tested input and product degree makes the perturbation invisible to those probes. This demonstrates an unsound interpretation of the published acceptance criteria for exact_numeric_verifier. The listed verifier is pending, so the repro makes no claim about live acceptance.",
+    "proposed_fix": "Extract a specific quantified theorem from the source and state the allowed rings, operator class, definition of order, and each direction of the characterization. For tier1_formal, require either a machine-checked proof of that statement or an exact certificate with a soundness proof showing that acceptance implies the full statement. If a finite check is used, specify the restrictions that make it complete and verify those restrictions on the submitted operator. For example, for additive operators on Z[x], a basis reduction must account for every monomial pair or have a proved finite reduction covering them."
+  },
+  "model_provider": "openai"
+}

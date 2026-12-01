@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21964",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python exact rational arithmetic"
+  ],
+  "model": "codex-cli",
+  "summary": "A two-wave phone-survey counterexample shows that a reproducible simulation scored on respondent prevalence can give perfect credit to an estimator that increases population prevalence error from 10 to 40 percentage points. Two populations with identical observed panel records imply a 25-point worst-case error floor for any common point estimate.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21964-respondent-score-hides-bias/verify_form_21964.py",
+  "spec_issue": {
+    "loophole": "The title and Statistics / Survey Methodology classification identify a broad phone-survey topic. The tier2_simulation criterion and docker_benchmark adapter require a reproducible baseline win but leave the estimand, outcome used for scoring, and assumptions about follow-up nonresponse unspecified. The reproduction constructs two populations with identical baseline outcomes, follow-up response indicators, and observed follow-up answers. Forty of 50 respondents report the outcome in both worlds, while prevalence across all 100 panel members is 40% or 90%. A benchmark that scores absolute error against the respondent mean gives the complete-case estimator zero error versus 30 percentage points for a public last-wave baseline. At the 40% population truth, the candidate incurs 40 points of error versus 10 for the baseline. Since the observed inputs coincide, any common point estimate has at least 25 points of absolute error in one world. This is a counterexample to the published acceptance criterion using an admissible scoring rule. The listed verifier is pending.",
+    "proposed_fix": "Specify a concrete estimand such as follow-up prevalence among all baseline panel members, the estimator inputs, the baseline, and the metric and improvement threshold. Have the benchmark score against simulator-held complete outcomes across evaluator-controlled scenarios, with explicit assumptions on the response mechanism and positivity wherever point identification is required. For scenarios allowing unrestricted outcome-dependent nonresponse, require bounds and score coverage and width. In the reproduced panel the sharp prevalence interval under unrestricted nonresponse is 40% to 90%."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.foodpol.2021.102153"
+  ],
+  "model_provider": "openai"
+}

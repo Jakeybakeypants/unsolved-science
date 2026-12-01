@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20514",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of SOC-20514 ('Russian Cinema for Children and Adolescents. Unsolved Problems'): the entry is a humanities survey on youth cinema but is classified as Economics > International Trade and assigned tier1_formal with exact_numeric_verifier. No target quantity exists, so the criteria accept any exact rational claim.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "SOC-20514 has three defects. (1) Domain mismatch: the title concerns Russian cinema for children and adolescents (a VGIK film-studies article), yet it is filed under Economics > International Trade. The repro shows zero title tokens overlap a trade lexicon and several overlap a cinema/youth lexicon. (2) Tier/verifier mismatch: tier1_formal with exact_numeric_verifier ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation') presupposes a mathematical statement, but the statement is a generic catalog template with no theorem, quantity, objective or target value. (3) Resulting non-identifiability and gaming: a literal implementation of the criteria accepts any exact rational payload. The repro shows five mutually contradictory claims (0, 1, 22/7, -5/3, 123456789) all pass, so the acceptance set is all rationals and carries no information about the source paper.",
+    "proposed_fix": "Reclassify the entry to a humanities or media-studies subfield (for example Film & Media Studies) and use a non-formal tier with a rubric-based or literature-review verifier, or withdraw it from tier1_formal. If a quantitative variant is intended, state a concrete measurable target with a fixed dataset, an exact expected value, and a verifier that checks it against that target rather than only checking that the payload is exact."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20514-vacuous-exact-verifier-mismatch/verify_soc_20514.py",
+  "references": [
+    "https://doi.org/10.17816/vgik22148-156"
+  ]
+}

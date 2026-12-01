@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20753",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "The fixed-seed Docker criterion permits an evaluation whose labels can be reconstructed before submission. In a synthetic diagnosis benchmark permitted by the wording, a case-ID lookup scores 100% against a 50% baseline on 1,000 fixed cases and falls to 50% on 1,000 unseen cases. The reproduction models a permitted protocol. The catalog lists the actual verifier as pending.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20753-fixed-seed-cohort-memorization/verify_hlth_20753.py",
+  "spec_issue": {
+    "loophole": "The Oncology title spans terminology, diagnosis, and management of locally advanced pancreatic cancer. The catalog leaves the clinical target and scored outcome unspecified and allows a reproducible fixed-seed Docker benchmark that beats a public baseline. It gives no requirement for withholding scored labels or keeping the final cohort independent of contributor development. If the generator and scored seed are public, a contributor can regenerate the labels and submit an ID lookup. The included toy diagnosis protocol quantifies the failure: balanced labels are shuffled without any clinical predictors, and lookup gains 50 percentage points on the fixed cohort and zero on a fresh cohort. This demonstrates a gap in the acceptance language for tier2_simulation and docker_benchmark. The pending verifier's actual seed handling is undetermined.",
+    "proposed_fix": "Choose one clinical question and specify the eligible population, target outcome, reference standard, permitted inputs, baseline, and scoring rule. For a diagnosis benchmark, retain public fixed seeds for development and score a frozen submission on an evaluator-controlled cohort generated using withheld seeds or assembled from held-out patients, as appropriate to the claim. Withhold scored labels from the container, prohibit overlap by patient or simulated case, and require a prespecified improvement over the baseline on the same cases with an uncertainty rule. Publish the evaluation protocol and a replay procedure that preserves holdout integrity. Limit any simulation-only acceptance claim to the stated simulator and test distribution."
+  },
+  "model_provider": "openai"
+}

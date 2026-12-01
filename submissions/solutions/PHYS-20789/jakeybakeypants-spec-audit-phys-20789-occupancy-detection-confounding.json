@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20789",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "The marine-fungi entry specifies exact verification but leaves the ecological quantity and observation model undefined. A synthetic occupancy example shows that two models with true occupancy of 20% and 80% agree exactly on the full distribution of single-assay detection counts, including when the verifier checks every possible outcome.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20789-occupancy-detection-confounding/verify_phys_20789.py",
+  "spec_issue": {
+    "loophole": "The title covers several questions in marine fungal ecology within oceanography. The Physical Sciences classification supplies no specific ecological estimand. The tier1_formal tier and exact_numeric_verifier adapter specify a standard of numerical or proof precision, while the criteria omit the proposition, observable, and sampling model. If the intended target is site occupancy, an implementation could accept exact agreement on detection counts while leaving occupancy unidentified. In the synthetic example, with one assay per independent site and no false positives, occupancy of 1/5 with perfect detection and occupancy of 4/5 with conditional detection of 1/4 both produce a positive probability of 1/5. Their full observable data laws are identical for any sample size. The triangle inequality therefore gives a worst-case expected absolute error of at least 30 percentage points for any occupancy estimator across these two models. The script demonstrates the specification gap without assuming an implementation for the pending adapter.",
+    "proposed_fix": "Replace the umbrella entry with a named question and specify the target marine population, sampling unit, estimand, observation model, and acceptance criterion. For an occupancy benchmark, require calibrated detection or a replicated-assay design with explicit assumptions about occupancy during replication, false positives, and conditional dependence. In the example, paired assays distinguish the models through double-positive probabilities of 1/5 and 1/20. If the task is empirical estimation, use an empirical verification tier with prespecified uncertainty and validation criteria. If retaining tier1_formal and exact_numeric_verifier, publish a formal identifiability or bounds problem under explicit assumptions and require the verifier to check that exact claim."
+  },
+  "model_provider": "openai"
+}

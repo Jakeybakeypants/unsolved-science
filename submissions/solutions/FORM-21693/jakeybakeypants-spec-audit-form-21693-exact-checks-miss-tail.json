@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21693",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "FORM-21693 permits exact numerical verification under a formal tier without specifying the universal claim or requiring a certificate that covers every admissible start. The Python repro checks identical integer traces from 10,000 starts for two maps and exhibits an untested fixed point in one of them. It demonstrates the limits of bounded trace evidence using ordinary Collatz arithmetic as an illustrative model.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21693-exact-checks-miss-tail/verify_form_21693.py",
+  "spec_issue": {
+    "loophole": "The title names an autonomous Collatz variant and emphasizes freedom of choice, while the Mathematics and Dynamical Systems entry supplies no transition relation, permitted choices, target set, or quantifier over starts and choice sequences. The tier1_formal criterion accepts exact numerical verification with zero approximation, and the exact_numeric_verifier path is marked pending. The written criterion leaves room to submit bounded integer traces as evidence for universal reachability without a coverage theorem. The repro starts with ordinary Collatz and constructs a second map that agrees on every transition visited from starts 1 through 10,000, including excursions above 10,000. The second map has an absorbing fixed point at the first power of two strictly above the largest visited state, where the ordinary map reaches 1 by halving. The fixed point disproves universal reachability for the constructed map despite identical checked traces. This is a countermodel to the sufficiency of the trace evidence, with no claim about the source paper's specific rule or a live implementation.",
+    "proposed_fix": "State the autonomous transition relation, admissible starting states and choices, and the target set. Specify whether reachability must hold for some legal trajectory, every legal trajectory, or a single admissible strategy across all starts. Bind verification to that exact statement. For a universal tier1_formal claim, require a checked Lean or Coq proof, or an exact certificate paired with a checked proof that its finite obligations imply the quantified claim. If bounded trajectory verification is intended, publish its bound and score it as bounded evidence."
+  },
+  "model_provider": "openai"
+}

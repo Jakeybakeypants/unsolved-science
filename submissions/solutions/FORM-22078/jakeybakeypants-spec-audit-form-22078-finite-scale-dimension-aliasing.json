@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-22078",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python exact rational arithmetic"
+  ],
+  "model": "codex-cli",
+  "summary": "For FORM-22078, the exact numeric acceptance criterion leaves the scope of verification undefined. A union of 4,096 unit segments has exactly the same occupied voxel set as the solid cube at every dyadic level from 0 through 6, yet its box dimension is 1 and the cube's is 3. At level 16 its occupancy is exactly 1/1,048,576 of the cube's. The construction works for any finite cutoff. The supplied script uses exact rational arithmetic and was reviewed without execution.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-22078-finite-scale-dimension-aliasing/verify_form_22078.py",
+  "spec_issue": {
+    "loophole": "The title identifies a three-dimensional Kakeya problem in Mathematical Analysis, but the catalog supplies no theorem statement. The tier1_formal criteria permit zero-approximation numeric verification through an exact_numeric_verifier listed at a pending path, with no requirement to establish what happens at arbitrarily small scales. For a cutoff m, place a unit segment parallel to the x-axis at each pair of transverse cell centers in the dyadic grid of side 2^m. The union intersects every voxel at every checked dyadic level through m. At finer level k its occupancy is exactly 2^(2m+k), so the limiting box-counting exponent is 1. Adding a unit segment through the cube center for each direction on any finite test list preserves complete occupancy on the checked grids and preserves dimension 1, since the resulting union is still a finite union of segments. Thus exact finite-scale occupancy and any finite direction checklist can jointly match those of the cube while allowing a different limiting exponent. This is a counterexample to the sufficiency of those checks, with no claim about the behavior of an implemented adapter.",
+    "proposed_fix": "Publish the precise target theorem, including the admissible sets or tube families, direction quantifiers, dimension or volume observable, and scale and constant dependencies. For tier1_formal, require a checked proof of that theorem or an exact certificate whose verified soundness theorem entails the full quantified claim. If exact voxel or direction tests are offered as benchmark tasks, publish their finite scopes and score them as milestones with their own acceptance criteria."
+  },
+  "model_provider": "openai"
+}

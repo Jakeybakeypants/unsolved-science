@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21361",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python Fraction"
+  ],
+  "model": "codex-cli",
+  "summary": "FORM-21361 concerns drone-versus-bird detection in Computer Vision. Its tier1_formal and exact_numeric_verifier criteria require zero approximation but leave the evaluated prediction and matching rule unspecified. A synthetic counterexample with identical confidence scores shows exact frame-level drone-presence AP of 1 for both outputs, while localization AP at IoU 1/2 falls from 1 to 0 when every drone box is moved off target.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21361-presence-masks-localization-failure/verify_form_21361.py",
+  "spec_issue": {
+    "loophole": "The title identifies a detection challenge, but the statement specifies no prediction format, evaluation unit, or condition for a correct detection. A submission can demonstrate an exact perfect score for ranking drone-containing frames above bird-only frames even when all reported drone boxes miss their targets. On three drone frames and two bird-only frames, the reproduction holds scores fixed and replaces perfect boxes with a single disjoint box. Exact frame-level AP stays at 1, while localization AP and recall at IoU 1/2 both drop from 1 to 0. The two calculations use exact rational arithmetic, so the zero-approximation criterion cannot resolve the ambiguity. The reproduction demonstrates a gap in the published acceptance criteria. The pending adapter's behavior is unverified.",
+    "proposed_fix": "State whether the benchmark evaluates frame-level drone presence, spatial drone detection, or both. For spatial detection, require scored boxes and define the held-out annotated data, class treatment for birds, IoU convention and threshold, one-to-one matching, duplicate and ignored annotation handling, score ties, AP aggregation, and passing criterion. Use an empirical benchmark tier to verify performance on the specified data. Reserve formal verification for independently stated theorems, such as the correctness of the metric implementation."
+  },
+  "model_provider": "openai"
+}

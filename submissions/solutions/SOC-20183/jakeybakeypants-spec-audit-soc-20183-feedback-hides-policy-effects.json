@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20183",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python 3.12 stdlib"
+  ],
+  "model": "codex-cli",
+  "summary": "For the ESDMA entry in Strategic Management, an exact-arithmetic reproduction shows that two stable system dynamics models agree on all 60 historical state-action transitions yet predict opposite effects of the same policy intervention. The published two-stage criteria leave intervention identification unspecified.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20183-feedback-hides-policy-effects/verify_soc_20183.py",
+  "spec_issue": {
+    "loophole": "The ESDMA title describes a system dynamics approach, while the Strategic Management catalog statement leaves the decision problem and its outcomes unspecified. The tier3_hybrid_lab criteria allow expert review as the second stage through protocol_peer_review without requiring independent evidence about policy interventions. For example, under the historical feedback rule u_t = x_t, the model x_(t+1) = a*x_t + b*u_t identifies only a+b. Both parameter pairs (1/4, 1/4) and (3/4, -1/4) give x_(t+1) = x_t/2 for every historical initial state. The reproduction checks exact agreement over 60 transitions, including the observed actions. Starting from the same state of zero, setting u to 1 instead of 0 produces first-step effects of +1/4 and -1/4 respectively, and the signs remain opposite at step 12. A reproducible historical holdout and expert review based on the same feedback regime can therefore leave even the sign of the policy effect unresolved. This is a counterexample to the sufficiency of the published criteria using a synthetic model, with no claim about the source paper's model or an implemented verifier.",
+    "proposed_fix": "State a specific strategic-management decision, the admissible actions, the outcome and time horizon, and the policy contrast to estimate. Require the first stage to document identification assumptions and quantify uncertainty in that contrast. For the illustrated linear model, require independent variation in action conditional on state sufficient to make the state-action design full rank, together with a justified exogeneity assumption. Require the second stage to assess the predeclared contrast against independent intervention or credible quasi-experimental evidence and a specified acceptance rule. Expert review should evaluate those assumptions and evidence. If the available evidence leaves both signs compatible with the data, report the contrast as unidentified and withhold causal validation."
+  },
+  "model_provider": "openai"
+}

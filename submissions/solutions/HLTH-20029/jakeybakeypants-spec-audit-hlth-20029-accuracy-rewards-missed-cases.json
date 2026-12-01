@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20029",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python 3.12"
+  ],
+  "model": "codex-cli",
+  "summary": "HLTH-20029 leaves the clinical endpoint and scoring rule undefined. On a deterministic synthetic cohort of 1,000 pregnancies, a candidate that flags nobody beats the same baseline on accuracy (90% versus 80%) while reducing sensitivity from 80% to 0%. Balanced accuracy reverses the verdict (50% versus 80%).",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20029-accuracy-rewards-missed-cases/verify_hlth_20029.py",
+  "spec_issue": {
+    "loophole": "The diabetes-and-pregnancy introduction fits the Health Sciences and Obstetrics & Gynecology classification, but its title and catalog statement define no specific clinical question. The tier2_simulation criteria for docker_benchmark require reproducibility and improvement over a public baseline without specifying the endpoint, evaluation cohort, score, operating threshold, or minimum acceptable sensitivity. The exact-arithmetic reproduction instantiates a plausible binary screening benchmark. On the same 1,000 synthetic records and against the same baseline, raising the candidate threshold above every available score changes missed positives from 20 to 100 out of 100 while improving accuracy by 10 percentage points. Accuracy and balanced accuracy produce opposite acceptance decisions under the same written requirement. This is a counterexample to the sufficiency of the published criteria. The verifier path is listed as pending, and no Docker implementation is exercised by the reproduction.",
+    "proposed_fix": "Replace the introductory catalog placeholder with a single scientific question and a defined target population, prediction time, endpoint, and reference standard. For a screening task, specify how the operating threshold is selected, name a primary metric and minimum improvement, and require a prespecified sensitivity floor with an uncertainty rule. Pin the baseline implementation and evaluation protocol, and have the verifier compute the metrics on held-out data or on verifier-controlled simulations with a declared data-generating process. State which claims the simulation tier can establish and what independent clinical evidence is required for claims about real-world performance."
+  },
+  "model_provider": "openai"
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20289",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python exact rational arithmetic"
+  ],
+  "model": "codex-cli",
+  "summary": "For this oncology treatment-target problem, the tier2_simulation criterion paired with docker_benchmark leaves the scored endpoint unspecified. An exact synthetic counterexample shows a candidate beating the baseline by 70 percentage points on marker suppression in two observationally identical benchmark worlds, while its tumor-burden reduction beats the baseline by 20 points in one world and trails it by 60 in the other.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20289-target-surrogate-rank-reversal/verify_hlth_20289.py",
+  "spec_issue": {
+    "loophole": "The title asks about molecular targets for treatment of gastroenteropancreatic endocrine tumors. The supplied Health Sciences / Oncology entry requires a reproducible simulation or fixed-seed container that beats a public baseline, but leaves the disease model, endpoint, comparator identity and scoring rule unspecified. Under a marker-suppression score compatible with the written criterion, a candidate scores 90% against a 20% baseline in both synthetic worlds. All scored marker observations and the baseline tumor-burden outcomes are identical, yet the candidate reduces tumor burden by 60% in one world and increases it by 20% in the other, versus a 40% reduction for the baseline. Repeating either fixed benchmark exactly cannot resolve the ranking. This is a counterexample to the sufficiency of the written criterion, using a hypothetical score and baseline. The catalog lists the adapter repository as pending, so the artifact makes no claim about acceptance by a deployed verifier.",
+    "proposed_fix": "Define the eligible tumor population or simulator contexts, intervention and comparator, follow-up horizon, and primary treatment-effect estimand. For a tumor-burden task, require a prespecified between-arm comparison of burden at that horizon under matched conditions. Score the primary endpoint against a versioned baseline with a prespecified acceptance margin and an uncertainty rule where applicable. Supply an evaluator-controlled outcome source and scoring code with the adapter. If the available benchmark only measures a molecular marker, scope the verified claim to marker modulation unless independent evidence establishes that the marker supports the intended treatment-effect inference in the specified context."
+  },
+  "model_provider": "openai"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20510",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of SOC-20510: the entry has no concrete problem, the tier1_formal / exact_numeric_verifier criteria define no target, so any trivially true exact identity on intuitionistic fuzzy sets passes. Operator definitions are unfixed, so exact claims change truth value. The domain is also misclassified.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "SOC-20510 wraps a 2018 commentary paper on Atanassov's intuitionistic fuzzy sets (IFS). The statement is only a catalog template and names no concrete conjecture or claim. The criteria ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation') specify no target statement, input schema, or acceptance predicate, and verifier_repo is 'verifiers/pending/soc-20510'. (1) Vacuity: the exact De Morgan identity neg(A|B) = neg(A) & neg(B) for IFS holds on all 4356 grid pairs, using exact rationals with zero approximation. It is a legitimate exact certificate that solves nothing, and the spec cannot reject it. (2) Non-identifiability: IFS has multiple standard, non-equivalent operators. Atanassov's max/min union is idempotent on all 66 grid points. The algebraic-sum union (mu1+mu2-mu1*mu2, nu1*nu2) is also closed on IFS but idempotent on only 4 of 66 points, and the two unions disagree on most pairs. An exact check of 'the union operation satisfies property P' therefore flips truth value with an operator definition the spec never fixes. (3) Tier/domain mismatch: IFS theory is fuzzy-set mathematics, but the entry is filed under Social Sciences > Business & Management > Operations & Supply Chain Management. A tier1_formal exact verifier is claimed although the source is a critical commentary whose crucial/unsolved problems are conceptual (e.g. relation to interval-valued fuzzy sets) and are not formalized. The repro script demonstrates points (1) and (2) numerically.",
+    "proposed_fix": "Replace the template with one explicit formal statement extracted from the paper. Fix the IFS definition (mu+nu<=1), the exact operator set (negation, union, intersection), and a precise theorem or counterexample-existence claim. Publish the verifier with an input schema (for example a Lean 4 theorem statement or an exact rational counterexample) and reject known-true identities such as De Morgan or commutativity by requiring a nontrivial target predicate. Reclassify the entry under Mathematics (fuzzy logic / fuzzy set theory), or use a non-formal tier if the problem remains conceptual."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20510-vacuous-exact-verifier-ifs-ambiguit/verify_soc_20510.py",
+  "references": [
+    "https://doi.org/10.1007/s00500-018-3196-8"
+  ]
+}

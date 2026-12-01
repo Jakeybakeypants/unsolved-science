@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20707",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python fractions.Fraction"
+  ],
+  "model": "codex-cli",
+  "summary": "FORM-20707 leaves its two target inequalities unspecified and gives an exact numeric acceptance option without defining how it establishes a universally quantified result. The reproduction constructs a trigonometric and hyperbolic inequality that matches a true baseline exactly at all 64 check points and has value −1 at an unchecked interior point.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20707-exact-sampling-misses-counterexampl/verify_form_20707.py",
+  "spec_issue": {
+    "loophole": "The title identifies two inequalities and the Analysis & PDEs classification is consistent with the subject, but the entry gives neither formula, its quantified domain, nor an acceptance target for either result. The tier1_formal criterion permits exact numeric verification through exact_numeric_verifier without stating a requirement for domain-wide coverage. The reproduction uses exact rational identities for sine and hyperbolic tangent and subtracts a scaled square of a polynomial that vanishes at every check point. It passes all 64 exact sign checks and matches the true baseline at all 64 points, yet at t=1/2 the candidate is −1 and the baseline is 89/100. The construction extends to any prescribed finite set of rational samples in (0,1). This demonstrates a gap in the written criteria. It uses a constructed example because the catalog omits both source inequalities and lists the verifier as pending.",
+    "proposed_fix": "Publish both source inequalities as separate, canonical theorem statements with explicit quantifiers, parameter ranges, domain exclusions, and any required endpoint or equality claims. Require a machine-checked proof of each fixed statement for tier1_formal. If exact_numeric_verifier remains an option, require an independently checkable certificate and a sound reduction establishing that its finite checks imply the theorem over the full specified domain. Bind every certificate to the canonical theorem it verifies."
+  },
+  "references": [
+    "https://doi.org/10.56754/0719-0646.2603.431"
+  ],
+  "model_provider": "openai"
+}

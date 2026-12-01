@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21168",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python exact integer arithmetic"
+  ],
+  "model": "codex-cli",
+  "summary": "The title identifies primitive degree in applied mathematics, but FORM-21168 supplies no target theorem or witness predicate. An exact tensor pair demonstrates why the tier1_formal criteria and exact_numeric_verifier label must specify the observable. Both tensors have ordinary primitive degree 1 and identical majorization matrices, while only one is strongly primitive. At power 3 the tensors have 16 and 256 all-positive columns out of 256, respectively.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21168-majorization-hides-mixed-zeros/verify_form_21168.py",
+  "spec_issue": {
+    "loophole": "The criteria require exactness without specifying what must be proved or checked. For example, an exact majorization certificate can establish ordinary primitivity while providing insufficient evidence for any claim about full tensor-power positivity. For order-3 dimension-2 tensors, take A[i,j,k] = 1 if j = k and 0 otherwise, and B[i,j,k] = 1 everywhere. The entire majorization matrix is identical and positive for both, so their ordinary primitive degrees are both 1. B is itself positive. A has empty mixed columns at power 1, and any product column with an empty child column is empty, so no power of A is positive. In fact, A has only 2^(2^(r-1)) all-positive columns out of 2^(2^r) at power r. Thus exact verification based only on the majorization matrix cannot distinguish these full-positivity outcomes. The repro establishes a specification ambiguity for the pending adapter. It does not assert that a deployed verifier accepts either certificate.",
+    "proposed_fix": "State one precise source problem as a quantified theorem or counterexample target. Define the tensor product, tensor order and dimension, admissible entries and their exact representation, and the degree used by the target. For ordinary primitive degree d, require exact positivity of the majorization matrix at power d and an exact zero witness for each earlier power, or justify a reduced minimality check with a proved monotonicity lemma. If the target uses strong primitivity, apply these checks to full tensor powers and include mixed-index columns. For a universal claim at tier1_formal, require a proof of the stated theorem or an exact certificate with proved coverage of its full quantified domain."
+  },
+  "model_provider": "openai"
+}

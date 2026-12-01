@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20520",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "For SOC-20520, an exact counterexample shows that an observational benchmark for an income-choice claim can predict equally well in two populations where raising income has opposite effects. The joint data distributions are identical, but the causal effects are +16 and −20 percentage points.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20520-income-effect-sign-reversal/verify_soc_20520.py",
+  "spec_issue": {
+    "loophole": "The Income-Choice Approach title and Social Sciences / Clinical Psychology classification motivate an income-choice question, but the catalog never defines a specific claim or distinguishes prediction from causation. The tier3_hybrid_lab criteria allow reproducible analytical screening followed by expert review through protocol_peer_review without requiring evidence that identifies a causal effect. In the repro, A is a binary income level and Y is a binary clinically relevant choice. Both worlds have the same full joint distribution of (A,Y), the same observed risk difference of +0.16, and the same population Brier loss of 0.2436 for the optimal predictor based on A. Yet intervening on A changes the outcome probability by +0.16 in one world and −0.20 in the other. Both income levels occur in each latent stratum, so lack of overlap is not the cause. No amount of held-out data on (A,Y) can distinguish the worlds. The loophole is that the written criteria do not bar a submission from presenting observational predictive validation as evidence for a directional causal claim. The repro demonstrates non-identification under the specification, not automatic acceptance by a reviewer.",
+    "proposed_fix": "Extract one concrete claim from the source and specify the population, income exposure or intervention, clinical choice endpoint, follow-up window, and estimand. For causal claims, require experimental confirmation or expert review of a design with explicit identification assumptions. For example, randomize an income supplement against a defined control and preregister the intention-to-treat risk difference, a precision requirement, and a directional decision rule. The adapter should check that the evidence identifies the declared estimand; submissions supported only by observational prediction scores should be classified as predictive, not causal."
+  },
+  "references": [
+    "https://doi.org/10.4324/9780203773833-28"
+  ],
+  "model_provider": "openai"
+}
