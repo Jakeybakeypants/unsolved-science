@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20395",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The Formal Sciences / Analysis & PDEs classification is appropriate, but the title's 'slip-type' wording and the tier1_formal / exact_numeric_verifier criteria do not identify the boundary operator. On the unit ball, an exact stationary Navier–Stokes flow has zero tangential stress but a mean squared vorticity-slip defect of 8/3. Another smooth tangent datum reverses those scores.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20395-curved-slip-law-ambiguity/verify_form_20395.py",
+  "spec_issue": {
+    "loophole": "The catalog statement names no boundary condition, and the verification criteria require exactness without specifying which theorem or boundary identities must be checked. On the unit ball, rigid rotation u=(-y,x,0), p=(x²+y²)/2 satisfies the bulk Navier–Stokes equations at every viscosity and has zero normal velocity. Its tangential stress (2D(u)n)_tan is identically zero, but its vorticity-slip residual (curl u)×n has normalized mean square 8/3. The datum (2-|x|²)u reverses the two boundary scores, so neither boundary test subsumes the other on smooth divergence-free tangent data. A submission can therefore certify an exact zero for one slip law while leaving a nonzero defect for the other, or prove a claim over the wrong class of initial data. The artifact demonstrates a specification ambiguity, not an acceptance bypass in the pending verifier or an ambiguity in the cited paper.",
+    "proposed_fix": "Extract the intended theorem from the cited source and make it normative in the catalog. State the domain geometry and regularity, PDEs and exact boundary operators for both viscous and limiting flows, admissible data and compatibility conditions, solution classes, time interval, convergence topology, and viscosity quantifiers. Bind tier1_formal acceptance to a kernel-checked proof of that specific theorem. If an exact numeric adapter remains, limit it to expressly defined certificate obligations and specify the proof that those obligations imply the theorem; exact residuals on individual flows are not sufficient."
+  },
+  "references": [
+    "https://doi.org/10.3934/dcdss.2010.3.231"
+  ],
+  "model_provider": "openai"
+}

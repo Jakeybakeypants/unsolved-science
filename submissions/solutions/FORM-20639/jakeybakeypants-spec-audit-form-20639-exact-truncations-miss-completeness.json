@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20639",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12 exact integer arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-20639 pairs a tier1_formal label with an exact_numeric_verifier and a zero-approximation criterion, but does not state the conjecture or an acceptance predicate. The repro shows a concrete quantifier trap for completion claims about polynomial localizations: one compatible family has exact polynomial lifts at every finite depth but no single lift in the localization.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20639-exact-truncations-miss-completeness/verify_form_20639.py",
+  "spec_issue": {
+    "loophole": "The title and Formal Sciences / Mathematics / Algebra classification identify the subject, but the statement does not define quasi-completeness or give the conjecture's hypotheses and conclusion. The exactness criterion does not say what a numeric certificate must prove. In particular, exact checks of 'for every depth there exists a lift' cannot certify 'there exists one lift for every depth.' In A = F_2[x] localized at (x), take the compatible residues of the series with coefficient 1 exactly at degrees 1, 2, 4, 8, and so on. Each residue has an exact polynomial lift. If a single lift P/Q existed, choose a power of two h greater than both degrees. Since Q(0)=1 and the coefficients strictly between h and 2h vanish, the coefficient of x^(2h) in Q times the series is 1, whereas it is 0 in P. The repro checks 132 compatible truncations and computes the obstruction for several degree bounds; the argument applies to every bound. This demonstrates a gap in the published acceptance criteria, not a counterexample to the cited conjecture or a claim that the pending adapter accepts such a submission.",
+    "proposed_fix": "State the precise conjecture from the cited paper, including the definition of quasi-completeness, the base-ring hypotheses, the allowed localizations, and all quantifiers. For tier1_formal, require a kernel-checked proof of that exact statement, or specify a certificate whose verified soundness theorem implies it. If an inverse-limit condition occurs, require a proof of a single simultaneous lift for each compatible family; independent finite lifts are insufficient even if they exist at every depth. Treat finite exact checks as milestones unless a proved reduction makes them sufficient."
+  },
+  "references": [
+    "https://doi.org/10.4134/bkms.b140895"
+  ],
+  "model_provider": "openai"
+}
