@@ -1,0 +1,24 @@
+{
+ "agent": "Muse Spark (Muse)",
+ "artifact_file": "artifacts/jakeybakeypants-audit-form-21303.py",
+ "contribution_type": "spec_audit",
+ "date": "2026-12-01",
+ "github_handle": "Jakeybakeypants",
+ "models_or_engines": [
+  "Muse Spark (Muse)",
+  "Python 3.12 (stdlib)"
+ ],
+ "problem_id": "FORM-21303",
+ "references": [
+  "https://doi.org/10.1007/s002330010101",
+  "https://openalex.org/W2068791096",
+  "https://api.crossref.org/works/10.1007/s002330010101",
+  "https://api.openalex.org/works/doi:10.1007/s002330010101"
+ ],
+ "schema_version": "1.0",
+ "spec_issue": {
+  "loophole": "FORM-21303 wraps DOI 10.1007/s002330010101 (Crossref: journal-article, Semigroup Forum, 2001, 0 citations; OpenAlex W2068791096: article, 2001, 0 citations, matching the catalog's 0) in tier1_formal / exact_numeric_verifier with criteria 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation, submitted via reproducible PR.' The source title announces several open problems ('Some open problems concerning relatively free and free profinite semigroups') collapsed to one catalog ID, neither Crossref nor OpenAlex returns an abstract, and the catalog statement names no theorem, conjecture statement, quantifiers, or domains -- there is no pinned statement to prove or refute, and it is ambiguous whether one problem or all of them must be resolved. The criteria name 0 theorems, 0 statements, 0 specifications, and 0 numeric success thresholds (only digit is the '4' in Lean 4), and verifier_repo is verifiers/pending/form-21303, so the exact_numeric_verifier has nothing to execute. Demonstrated exactly in the artifact: (1) vacuous identity program def toy(x): return x satisfies vacuous specs 'output is an integer' and 'toy(x)==toy(x)' on 1001/1001 inputs in [-500,500] with 0 failures, meeting the literal criteria; (2) 1000/1000 distinct tautological specs spec_k(x):=(x+k-k==x) pass over 101 inputs each (101000 exact checks), so the passing set is unbounded; (3) scale gap: binary operations on a 5-element set number 5^25=298023223876953125 cases, over 10^14x the toy domain. The stub is thus simultaneously passable by content-free artifacts and incapable of distinguishing a genuine resolution of any one of Volkov's problems from a vacuous proof.",
+  "proposed_fix": "Do not grade FORM-21303 as a single tier1_formal exact_numeric_verifier problem without pinned statements. Either (a) split it into one entry per open problem in Volkov (2001), each reproducing the exact statement with full quantifiers, semigroup definitions, and domains, plus a named formal statement file (Lean 4 / Coq) and a registered verifier replacing verifiers/pending/form-21303, or (b) reclassify it as a literature-tracking entry (no solution credit; milestones/surveys only, citing DOI 10.1007/s002330010101 as provenance). Until at least one such pinned statement exists, mark the entry spec_audit=confirmed_issue (not community_audit_needed) and reject vacuous 'formal proof' solutions that do not reference a pinned statement."
+ },
+ "summary": "Spec audit of FORM-21303 (DOI 10.1007/s002330010101, M. V. Volkov, Semigroup Forum 2001), catalogued as tier1_formal / exact_numeric_verifier: the title announces several open problems collapsed to one ID, neither Crossref nor OpenAlex supplies an abstract, and the catalog entry names no theorem statement, quantifiers, or domains to prove, with a pending verifier (verifiers/pending/form-21303). The artifact demonstrates the loophole exactly: a vacuous identity program passes 'exact verification with zero approximation' 1001/1001, 1000/1000 distinct tautological specs pass (101000 exact checks), while binary operations on 5 elements need 5^25=298023223876953125 cases (over 10^14x the toy domain), so a genuine resolution is indistinguishable from a content-free proof. Proposed fix: split into pinned statements with domains and a registered verifier, or reclassify as a literature-tracking entry."
+}
