@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20541",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-20541 (Adaptive Constant-Step Stochastic Approximation): the statement is a generic template with no concrete claim, and tier1_formal / exact_numeric_verifier ('zero approximation') does not fit a stochastic-approximation problem. The stdlib-only repro shows that exact rational arithmetic never certifies constant-step convergence, that step size 1 passes trivially on a noiseless instance, and that seed cherry-picking gives about 100x smaller error than the typical run.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20541-no-claim-exact-vs-stochastic-sa/verify_form_20541.py",
+  "spec_issue": {
+    "loophole": "FORM-20541 gives only a template statement ('Peer-reviewed open frontier ... Ready for anti-loophole formalization') and names no theorem, conjecture, algorithm, step-size adaptation rule, noise model, or metric. Its verification pairs tier1_formal with exact_numeric_verifier and demands 'zero approximation', but constant-step stochastic approximation has a non-degenerate stationary distribution, with variance about alpha*sigma^2/(2-alpha), so exact numeric agreement is not a meaningful criterion. Three code-demonstrated consequences: (1) with exact rational arithmetic the noiseless iterate error is -3*(9/10)^n, nonzero for every n, so zero-approximation can never certify convergence; (2) with unconstrained alpha=1 the noiseless instance hits theta exactly in one step, so a trivial instance passes the exact check; (3) on a noisy instance, searching 5000 seeds finds a run with |error| below 1e-2 while the median is above 0.05 (a roughly 100x gap), so a fixed-seed submission overfits the metric. Nothing fixes the instance family, seeds, number of seeds, or the quantity being bounded (last iterate, averaged iterate, MSE, or high-probability bound), so distinct observables can be conflated.",
+    "proposed_fix": "Replace the template with a specific theorem extracted from doi:10.1287/stsy.2019.0046, with explicit assumptions (operator, noise moments, step-size rule). Formalize it in Lean 4 or Coq under a formal-proof adapter rather than exact_numeric_verifier. If an empirical check is kept, state the observable (e.g. E||x_n - x*||^2 or a high-probability bound), fix the instance family and noise model, require held-out random seeds drawn by the verifier, report the distribution over at least 1000 seeds, and set tolerances relative to the theoretical O(alpha) stationary error. Reject trivial parameter choices such as alpha=1 or zero noise."
+  },
+  "references": [
+    "https://doi.org/10.1287/stsy.2019.0046"
+  ]
+}

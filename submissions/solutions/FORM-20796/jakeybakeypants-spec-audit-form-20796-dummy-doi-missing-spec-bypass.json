@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20796",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of FORM-20796 ('A solution to the open problem OQ. 339 of Mihly Bencze'): the entry marks an already-published solution paper as open, relies on a non-resolving 10.5555 dummy DOI and generic template statement with no mathematical formulation of OQ. 339, points to a pending verifier, and permits exact numeric checks as an equivalent substitute for a tier1_formal proof.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20796-dummy-doi-missing-spec-bypass/verify_form_20796.py",
+  "spec_issue": {
+    "loophole": "FORM-20796 has four compounding specification defects. First, the catalog title ('A solution to the open problem OQ. 339 of Mihly Bencze', 2001) refers to a paper that already claims a solution to OQ. 339 rather than an open problem, yet status is set to 'open'. Second, the sole reference uses the non-resolving dummy DOI prefix 10.5555 (https://doi.org/10.5555/501655.501723), making primary-source verification impossible via DOI resolution. Third, the statement is an unpopulated generic template ('Peer-reviewed open frontier (2001, 1 citations) in Mathematics > Analysis & PDEs...') with zero equations, domains, or quantifiers defining OQ. 339, paired with an unimplemented verifier ('verifiers/pending/form-20796'). Fourth, verification.criteria allows 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation' under tier1_formal and adapter 'exact_numeric_verifier'; as shown quantitatively by the repro script using exact Fraction arithmetic, a candidate identity can achieve zero residual across 20 exact rational test points while diverging by 20! (= 2.43e18) at the very next point x = 21, so finite exact numeric evaluation cannot substitute for universal formal verification.",
+    "proposed_fix": "Verify whether OQ. 339 was already solved in the 2001 source publication (and close or mark FORM-20796 as already solved in literature if so); replace the dummy 10.5555 DOI with a resolvable bibliographic record; populate the statement with the exact self-contained mathematical formulation, domain, and quantifiers of OQ. 339; and remove the disjunctive 'or exact algebraic/numeric verification' clause so tier1_formal strictly requires a machine-checked Lean 4 / Coq proof against an implemented formal statement."
+  },
+  "references": [
+    "https://doi.org/10.5555/501655.501723"
+  ],
+  "model_provider": "google"
+}
