@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20653",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of SOC-20653 (2014 political-economy review of social movements): the statement is a catalog template with no concrete problem, and the tier2_simulation/docker_benchmark criteria name no model, metric, baseline, seed or threshold, so a null simulator can 'beat the baseline' by seed or metric choice.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20653-tier2-docker-no-baseline-or-metric/verify_soc_20653.py",
+  "spec_issue": {
+    "loophole": "SOC-20653 wraps a broad political-economy survey (DOI 10.13154/mts.50.2013.121-142) in a generic template. Its verification (tier2_simulation, adapter docker_benchmark, verifier_repo verifiers/pending/soc-20653) requires a simulation or fixed-seed container 'objectively beating the public baseline', but no public baseline, metric, dataset, seed policy, or significance threshold is defined, and the verifier is only 'pending'. The accompanying repro shows a zero-information random model is made to beat an arbitrary baseline by picking the seed (and by picking the metric), so the criterion is trivially satisfiable and unfalsifiable. It also never identifies what social-movement quantity is being modelled, so the tier-2 simulation is not tied to any empirical or theoretical claim from the source.",
+    "proposed_fix": "Select one concrete formal question from the source (e.g. a specific collective-action or participation model with stated payoffs), define the observable, a named public dataset or generative model, a fixed baseline implementation, and a metric. Require evaluation over many hidden seeds with a pre-registered statistical test (e.g. paired bootstrap, p<0.01, minimum effect size), reject results from seed selection, and publish the verifier before opening the problem."
+  },
+  "references": [
+    "https://doi.org/10.13154/mts.50.2013.121-142"
+  ]
+}

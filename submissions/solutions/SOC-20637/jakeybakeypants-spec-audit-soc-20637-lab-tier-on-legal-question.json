@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20637",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of SOC-20637 (aiding and abetting liability in ICTY/ICTR jurisprudence): the tier3_hybrid_lab / protocol_peer_review label and its generic in-silico plus lab-confirmation criteria do not fit a doctrinal legal question. The statement and criteria contain no legal content or numeric threshold, and contradictory legal answers score identically.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "SOC-20637 pairs a doctrinal international-criminal-law question (the elements of aiding and abetting liability in ICTY/ICTR case law, e.g. whether 'specific direction' is required, where Perisic 2013 and Sainovic 2014 conflict) with verification.tier=tier3_hybrid_lab, adapter=protocol_peer_review and the boilerplate criteria 'reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review'. (1) Tier/verifier mismatch: a legal-doctrine question has no in-silico screen and no lab experiment, so stage 1 and the lab arm are undefined. (2) The 'or expert review' alternative makes stage 2 optional, and verifier_repo is 'pending', so acceptance reduces to self-attested flags. (3) Neither the statement nor the criteria contain any legal term (aiding, abetting, mens rea, tribunal, or a named case), and the criteria contain zero numeric thresholds. The statement says only 'Peer-reviewed open frontier ... Ready for anti-loophole formalization', so no concrete question is posed. (4) The repro script shows a verdict computed only from the criteria accepts the two contradictory positions (specific direction required vs not required) and arbitrary unrelated text identically, so the acceptance criterion is unfalsifiable. The only requirement is a self-attested flag.",
+    "proposed_fix": "State a concrete, closed question from the source paper (e.g. 'Is specific direction an element of aiding and abetting under customary international law, per ICTY/ICTR Appeals Chamber holdings?'). Re-tier the problem to an expert-review or rubric-based tier and drop the in-silico/lab language. Define a rubric with required elements: a cited case list, an actus reus/mens rea analysis, and treatment of conflicting Appeals Chamber decisions. Require at least N independent reviewers with a numeric agreement threshold and a published reviewer protocol. Replace the 'pending' verifier_repo with a real adapter, and reject acceptance based on self-attested flags."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20637-lab-tier-on-legal-question/verify_soc_20637.py",
+  "references": [
+    "https://doi.org/10.1163/15718123-01604004"
+  ]
+}

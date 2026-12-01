@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20635",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The Unshell entry's analytical-screening and expert-review criteria do not distinguish correct implementation of the proposed reporting gateway from evidence that it detects abusive shell arrangements. The reproduction holds all screening inputs, gateway decisions, and expert labels for flagged firms fixed: precision is 90% in both scenarios, but population recall is 100% in one and 10% in the other.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20635-unshell-screening-coverage-gap/verify_soc_20635.py",
+  "spec_issue": {
+    "loophole": "The title points to multiple open questions on an EU tax directive proposal, while the Social Sciences / Finance & Accounting entry supplies no specific question or acceptance endpoint. In particular, the tier3_hybrid_lab tier and protocol_peer_review adapter permit analytical screening followed by expert review, but the stated criteria do not say what that review must establish. For a claim about screening effectiveness, a submission could reproduce the Article 6 gateway, review every flagged firm, and report 90% confirmed positives without reviewing a single nonflagged firm. The gateway selects firms for reporting; it does not define which firms use abusive shell arrangements. The artifact constructs two populations with identical gateway inputs and identical flagged-firm adjudications but 0 versus 810 missed positives. Recall is 100% versus 10%, and the sharp bounds from the shared review record are 1/11 to 1. This demonstrates non-identification under a review design the written criteria do not exclude, not a pass against an implemented verifier.",
+    "proposed_fix": "Split the paper's open questions into separately verifiable claims and pin the version of the legal text. For a gateway-conformance task, use versioned legal test cases that cover threshold boundaries, lookback periods, and exclusions; do not credit those tests as evidence of detection effectiveness. For an effectiveness task, specify the target population, unit, time window, and an independent adjudication standard for abusive arrangements. Require a census or probability sampling with known nonzero inclusion probabilities in both flagged and nonflagged strata, and prespecify weighted precision and recall, uncertainty intervals, and claim-specific acceptance thresholds. If nonflagged cases cannot be adjudicated, require bounds rather than a point claim about recall. Use a legal or empirical expert-review route for those claims instead of treating lab confirmation as an interchangeable endpoint."
+  },
+  "references": [
+    "https://doi.org/10.56461/spz_22402kj",
+    "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52021PC0565"
+  ],
+  "model_provider": "openai"
+}

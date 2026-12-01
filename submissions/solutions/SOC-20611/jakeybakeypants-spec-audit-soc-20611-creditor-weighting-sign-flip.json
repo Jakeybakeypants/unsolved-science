@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20611",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions.Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "Exact-arithmetic audit of SOC-20611: on the same budget-balanced insolvency ledger, mean foreign-creditor recovery rises from 40% to 66%, while recovery per unit of foreign debt falls from 40% to 34%. The published verification criteria do not say which quantity, if either, answers the benchmark question.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20611-creditor-weighting-sign-flip/verify_soc_20611.py",
+  "spec_issue": {
+    "loophole": "SOC-20611's title concerns European cross-border insolvency, but its Social Sciences / Business & Management / Finance & Accounting classification does not tell contributors whether to establish a legal proposition or measure an economic outcome. For a financial claim that an adjustment improves foreign recovery, the tier3_hybrid_lab criteria with the protocol_peer_review adapter require reproducible analytical or in-silico screening followed by lab confirmation or expert review, but do not define the recovery estimand. The artifact holds creditor identities, residence, allowed balances, and the total estate payout fixed across two stylized regimes. Equal weighting per foreign creditor gives +26 percentage points, while weighting by allowed foreign debt gives -6 percentage points. The financial inputs and both calculations can be checked exactly; reproducing them does not resolve which headline the benchmark rewards. A contributor can choose the weighting after seeing the results and report an improvement or a deterioration without changing the ledger. This is a counterexample to the published acceptance specification, not evidence that a live verifier or reviewer has accepted either claim, or that either payout schedule is authorized under European law.",
+    "proposed_fix": "Extract a specific question from the cited paper and state whether it is doctrinal or empirical. For a recovery benchmark, fix the jurisdiction pair, governing-law date, proceeding and claim eligibility, comparator, and recovery horizon. Preregister the primary estimand: for example, total discounted payouts to eligible foreign creditors divided by their total allowed claim face value, with a fixed currency conversion convention. Report the equal-creditor mean separately and forbid substituting it for the primary endpoint after seeing results. Add the sign-reversal ledger as a regression test, and require reviewers to assess legal applicability and evidentiary support separately from arithmetic. If the intended question is doctrinal instead, specify the legal proposition, controlling authorities, and expert-review rubric; do not treat laboratory confirmation as evidence of a legal interpretation."
+  },
+  "references": [
+    "https://doi.org/10.1002/iir.1216"
+  ],
+  "model_provider": "openai"
+}

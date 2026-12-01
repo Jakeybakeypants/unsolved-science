@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20619",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of SOC-20619 ('Relational Contracts: Recent Empirical Advancements and Open Questions'): the catalog entry pairs a generic literature-survey template with an unimplemented verifier (verifiers/pending/soc-20619) and a contributor-local fixed-seed simulation criterion that allows both fixed-seed overfitting and structurally non-identifiable relational-contract models to pass.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20619-fixed-seed-unidentified-spec/verify_soc_20619.py",
+  "spec_issue": {
+    "loophole": "SOC-20619 exhibits three concrete specification and verification flaws. First, verification.criteria explicitly accepts a 'fixed-seed benchmark container' with compute_runs_on='contributor_local' and an unimplemented verifier_repo ('verifiers/pending/soc-20619'). As demonstrated quantitatively in the attached simulation of a repeated stochastic relational contract, a policy that memorizes or overfits the fixed-seed shock realization outperforms the optimal stationary baseline on the fixed seed while significantly degrading out-of-sample expected surplus across 500 fresh seeds. Second, the problem wraps a broad empirical literature survey (DOI 10.1628/jite-2023-0048) without specifying a concrete empirical dataset, structural estimand, or identification condition. As shown in the structural non-identifiability proof, two distinct relational-contract models—a high-patience, weak-court regime (delta=0.85, gamma=0.10) and a low-patience, strong-court regime (delta=0.50, gamma=0.70)—generate identical equilibrium output and bonus distributions in normal times while diverging completely (100% survival vs. 0% collapse) under a counterfactual institutional shock. Third, tier2_simulation/docker_benchmark mismatches an empirical identification question in Political Economy without held-out counterfactual or out-of-sample test harnesses.",
+    "proposed_fix": "Replace the generic survey summary with a concrete open empirical or theoretical problem extracted from DOI 10.1628/jite-2023-0048 (specifying exact observables, structural parameters, and identification assumptions such as exogenous variation in outside options or formal court enforcement). Implement verifiers/pending/soc-20619 to run server-side evaluation on hidden, multi-seed out-of-sample test suites and counterfactual regime-shift splits rather than contributor-local fixed-seed runs, and require formal reporting of out-of-sample welfare and parameter-recovery error."
+  },
+  "references": [
+    "https://doi.org/10.1628/jite-2023-0048"
+  ]
+}

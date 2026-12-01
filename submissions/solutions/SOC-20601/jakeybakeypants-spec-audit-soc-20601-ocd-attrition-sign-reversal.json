@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20601",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python standard library"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "For an efficacy claim under SOC-20601, two synthetic treatment-resistant OCD trial completions yield identical observed records, balanced follow-up, and a nominally significant 20-point complete-case response advantage. Yet the all-randomized response contrasts are +32 and -20 percentage points. The published review criterion does not say how to distinguish these cases.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20601-ocd-attrition-sign-reversal/verify_soc_20601.py",
+  "spec_issue": {
+    "loophole": "The title names a broad treatment-resistant OCD research area in Clinical Psychology, but neither the title nor the statement selects a clinical question. For an efficacy claim, the tier3_hybrid_lab criterion and protocol_peer_review adapter require reproducible screening followed by lab confirmation or expert review, but do not define the target population, response estimand, or handling of missing outcomes. The script fixes eligibility by construction and uses an illustrative response definition of at least a 35% Y-BOCS reduction at a fixed follow-up. Among 200 randomized participants per arm, exactly 120 per arm have observed outcomes. Complete-case response is 72/120 versus 48/120, with nominal Fisher p below 0.01. Two completions agree on every observed record but give all-randomized response contrasts of +32 and -20 percentage points; the sharp missing-outcome bounds are -28 to +52 points. A submission can present the reproducible complete-case advantage as efficacy in the randomized population without violating any explicit missing-data rule. This demonstrates a gap in the published criteria, not that an actual reviewer would accept the claim or that the pending verifier was tested.",
+    "proposed_fix": "Split the umbrella entry into claim-specific tasks. For an efficacy task, prespecify treatment-resistance eligibility (including adequate prior treatment and adherence), the comparator, instrument, response threshold, follow-up, and the all-randomized estimand, including how discontinuation and rescue treatment are handled. Require arm-level outcome availability, prespecified missing-outcome assumptions, and sensitivity bounds or a tipping-point analysis; do not accept a complete-case p-value as evidence for the all-randomized claim. Make the acceptance rule explicit about the benefit threshold, uncertainty, and robustness required. Under protocol_peer_review, distinguish expert review of a protocol or analysis from clinical confirmation of efficacy; only qualifying clinical evidence should satisfy the latter."
+  },
+  "references": [
+    "https://openalex.org/W2619143113"
+  ],
+  "model_provider": "openai"
+}

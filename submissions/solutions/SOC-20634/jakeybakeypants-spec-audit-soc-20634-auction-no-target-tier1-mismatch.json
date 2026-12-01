@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20634",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of SOC-20634 (auction equilibria existence survey): the statement is a generic template with no concrete claim, tier1_formal/exact_numeric_verifier cannot decide existence over continuous strategy spaces, and the subfield is misclassified. A script shows exact grid checks pass for textbook results and give grid-dependent existence.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20634-auction-no-target-tier1-mismatch/verify_soc_20634.py",
+  "spec_issue": {
+    "loophole": "SOC-20634 wraps a 2011 survey on equilibrium existence and characterization in auctions, but the statement is only the generic template 'Peer-reviewed open frontier ... Ready for anti-loophole formalization'. It names no auction format, information structure (private, common or interdependent values), strategy space, tie-breaking rule, or target theorem. The criteria ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation') have no acceptance predicate, so there is nothing for exact_numeric_verifier to check. (1) Any trivially true exact computation satisfies the criteria. The repro verifies with Fractions that truthful bidding is weakly dominant in a second-price auction (a textbook result), and all checks pass. (2) Existence of equilibrium in auctions is a statement about continuous strategy spaces and depends on the tie-breaking rule, which is unspecified. In the repro's complete-information first-price auction (values 1 and 1/2) with random tie-breaking, exact enumeration finds pure Nash equilibria on every bid grid tested (1/4, 1/8, 1/16, 1/32). In the continuum game the limiting profile (1/2,1/2) is not an equilibrium, since deviating to 1/2+eps yields 1/2-eps > 1/4 for small eps. So exact finite-grid existence is a different observable from continuum existence, and the number of equilibria changes with the tie rule and the grid. A discretized exact check can be presented as an existence result for a different game. (3) A tier1_formal problem with an exact numeric adapter is a tier/verifier mismatch: the formal route needs a Lean/Coq statement that the spec never supplies, and the numeric route can only check finite instances. (4) The classification is questionable: auction equilibrium theory is microeconomic/game theory, not 'Operations & Supply Chain Management'. The only domain link is procurement and mechanism-design applications.",
+    "proposed_fix": "Replace the survey template with one precise theorem-level problem: fix the auction format, the value/signal distribution family, the strategy space, and the tie-breaking rule. State the target (existence of a pure-strategy Bayesian Nash equilibrium for a specified class, or a closed-form characterization) as a Lean 4 statement with a Mathlib-checkable skeleton. Alternatively, restrict the numeric adapter to a fixed finite instance with a declared grid and tie rule, and label the result as a finite-game certificate that does not resolve the continuum question. Exclude textbook results such as second-price truthfulness via a novelty check. Reclassify the subfield to Economics > Microeconomic Theory / Game Theory and Mechanism Design."
+  },
+  "references": [
+    "https://doi.org/10.1111/j.1467-6419.2011.00680.x"
+  ]
+}

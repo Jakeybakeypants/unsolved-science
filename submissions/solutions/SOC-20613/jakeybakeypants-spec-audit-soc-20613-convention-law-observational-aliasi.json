@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20613",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "SOC-20613's tier2_simulation criterion does not say whether a benchmark must predict property-rights outcomes or distinguish the effects of formal law and convention. The repro gives two mechanisms that agree on every observed outcome but imply legal-reform effects of 0 and +0.75. It also shows that a lookup table beats an oracle probability baseline on a public fixed-seed benchmark (Brier 0 versus 0.109375) and loses on fresh instances (0.25 versus 0.109375).",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20613-convention-law-observational-aliasi/verify_soc_20613.py",
+  "spec_issue": {
+    "loophole": "The title poses several historical questions about property rights and convention. Social Sciences / Economics / Political Economy is a reasonable classification, but the catalog statement selects no question or estimand. The tier2_simulation criterion requires only a reproducible simulation or fixed-seed benchmark that beats a public baseline; the docker_benchmark adapter and pending verifier path specify no scoring contract. In the synthetic repro, formal law and convention coincide in every observed case. An outcome driven by law and an outcome driven by convention then agree exactly for each case under shared shocks, even on fresh instances, yet changing law while holding convention fixed changes the outcome probability by 75 percentage points in one world and zero in the other. Thus no score based only on these observational inputs and labels can tell which reform effect is right. Separately, if a fixed-seed generator and its scored labels are reconstructible, an ID lookup beats the true conditional-probability baseline on that seed without learning either mechanism. This is a counterexample to the written acceptance criterion using an illustrative benchmark, not a claim about an implemented verifier or about European historical data.",
+    "proposed_fix": "Select one question from the source and define the unit, period, measured outcome, and target quantity. If the goal is historical causal attribution, specify what variation separates formal law from convention, the assumptions needed to use it, and what bounds or inconclusive result to report if those assumptions or support are inadequate. Score synthetic reform effects on verifier-controlled scenarios that vary law and convention independently, and state that those scores verify recovery under the generator, not a historical causal claim. If the goal is prediction instead, label it as such. For either task, publish the baseline and metric, keep final labels and instance seeds outside the contestant container, and set a minimum improvement on held-out instances before evaluation."
+  },
+  "references": [
+    "https://doi.org/10.12759/hsr.40.2015.1.78-93"
+  ],
+  "model_provider": "openai"
+}

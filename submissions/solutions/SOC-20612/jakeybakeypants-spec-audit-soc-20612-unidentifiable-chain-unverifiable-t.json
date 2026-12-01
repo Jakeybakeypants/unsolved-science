@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20612",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of SOC-20612 (continuum of aptitudes/abilities/professionally important qualities/competence, Organizational & Industrial Psychology). The entry is a generic catalog template with no concrete problem, a placeholder verifier, and an OR-weakened tier3_hybrid_lab criterion. A stdlib-only script shows that the latent chain is unidentifiable and that the in-silico stage can be gamed by seed selection.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "SOC-20612 has four verified defects. (1) No concrete problem: the statement is the generic template 'Ready for anti-loophole formalization...' and names no construct, instrument, estimand or hypothesis. The title is also garbled, since 'missiles' is probably a machine-translation artifact for 'inclinations/aptitudes'. (2) Tier/verifier mismatch: tier3_hybrid_lab with adapter protocol_peer_review points to verifiers/pending/soc-20612, a placeholder. The criterion 'in-silico/analytical screening followed by experimental lab confirmation OR expert review' lets an unconstrained human opinion replace the lab stage, and it contains no thresholds, sample sizes or effect sizes, so the lab branch is never required. (3) Non-identifiability: the repro shows that a linear-Gaussian chain aptitude->ability->PIQ->competence and its exact reverse (competence->PIQ->ability->aptitude) give identical covariance matrices (max difference ~1e-16), so the claimed 'continuum' ordering and direction cannot be determined from observational data. With only aptitude and competence observed, two parameterizations with different ability/PIQ loadings (0.8,0.5,0.6 vs 0.4,1.5,0.4) give identical Cov(X,C) and Var(C). (4) Metric gaming: the 'reproducible in-silico screening' stage has no pre-registration, seed policy or multiple-comparison control. On pure noise (n=50) the repro finds a seed with p<0.001 that reproduces bit-for-bit, and about 5% of seeds give p<0.05, so a fixed-seed run can pass stage 1 on null data.",
+    "proposed_fix": "Replace the template with a concrete, source-derived question that defines each construct (aptitude, ability, professionally important quality, competence) with a named instrument and a stated estimand, such as a specified path coefficient or a falsifiable ordering. Require identifying assumptions or interventional/longitudinal data that distinguish forward from reverse chains and pin down the mediators. Make the in-silico stage a pre-registered analysis on a held-out dataset with multiple-seed or permutation control and an explicit alpha and effect-size threshold. Change 'lab confirmation or expert review' to an AND with a rubric and at least two independent reviewers, or reclassify the problem as a conceptual or peer-review tier. Replace the pending verifier with a real one before the entry is listed as benchmarkable."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20612-unidentifiable-chain-unverifiable-t/verify_soc_20612.py",
+  "references": [
+    "https://doi.org/10.31857/s020595920010427-5"
+  ]
+}

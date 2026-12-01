@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20627",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "SOC-20627's Delphi verification criteria do not distinguish consensus among final-round respondents from consensus in the originally enrolled panel. A synthetic two-round example gives 88% respondent agreement even though nobody changes their view and original-panel agreement remains 60%. The same observed records allow original-panel final agreement anywhere from 44% to 94%.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20627-delphi-attrition-inflates-consensus/verify_soc_20627.py",
+  "spec_issue": {
+    "loophole": "For this Education / Assessment & Evaluation Delphi entry, tier3_hybrid_lab with protocol_peer_review requires reproducible analytical screening followed by lab confirmation or expert review, but does not require a consensus claim to name its denominator or account for attrition. In the synthetic repro, 30 of 50 initial panelists endorse an item. Of those 50, only 25 return, including 22 endorsers. No one needs to change their view for the reported endorsement to rise from 60% to 88%, clearing an illustrative 80% cutoff. Moreover, the identical participant-level first-round records and observed final responses are compatible with 22 to 47 final endorsers in the original panel. Reproducing the respondent score and reviewing the same records cannot establish which side of the cutoff the original panel falls on. This demonstrates a gap in the published criteria, not a finding about the source study or a tested verifier bypass.",
+    "proposed_fix": "Require a preregistered consensus rubric specifying the eligible panel, endorsement rule, round and stopping rule, denominator, threshold, and handling of missing ratings. Require per-round counts of eligible panelists, respondents, and endorsers. For a claim about the original panel, require the no-assumption lower bound (observed endorsers divided by the original panel size) to meet the threshold, or label any conclusion that relies on missingness assumptions as conditional and require a prespecified sensitivity analysis. Permit respondent-only consensus when explicitly labeled, but do not count it as original-panel consensus. Make these checks explicit in the analytical stage and give the expert-review stage the same rubric."
+  },
+  "references": [
+    "https://doi.org/10.2478/ristal-2022-0106"
+  ],
+  "model_provider": "openai"
+}

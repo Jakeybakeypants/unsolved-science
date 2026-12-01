@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20623",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "SOC-20623 does not specify whether a benchmark must predict on-chain control or legal title. The reproduction shows that a control-based candidate beats an illustrative baseline by 50 percentage points while achieving only 1% title accuracy in a world with identical ledger records. Across two equally weighted worlds with opposite authorization facts, no ledger-only predictor can exceed 50% title accuracy.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20623-ledger-control-title-confusion/verify_soc_20623.py",
+  "spec_issue": {
+    "loophole": "The title concerns cryptoassets in private law, but the Social Sciences entry is classified under Economics / Industrial Organization and names neither a specific legal question nor an economic outcome. The tier2_simulation criterion asks the docker_benchmark adapter for a reproducible baseline improvement without specifying an outcome, authoritative labels, or required inputs. It therefore gives no basis for rejecting a control score offered as evidence about legal title. The script stipulates a direct-transfer rule with no third-party exception: a signed transfer changes on-chain control, but conveys title only when authorized by the initial titleholder. It holds 10,000 signed ledger cases fixed and reverses the off-chain authorization facts. Predicting the recipient scores 100% on the control proxy against a 50% illustrative baseline in both worlds, but 99% versus 1% on title. Every ledger input has opposite title labels in the matched worlds, proving a 50% ceiling under equal weighting for any ledger-only title predictor. This demonstrates a gap in the published criteria, not acceptance by the pending verifier or a claim that the stipulated rule applies in every jurisdiction.",
+    "proposed_fix": "Select one concrete question and align the catalog classification with it. For a private-law title benchmark, specify the jurisdiction and applicable date or an explicit hypothetical rule, the legally relevant inputs, and independent title labels. Include matched cases with the same ledger records and different authorization facts, supply those facts for a title-classification task, and score title separately from control. If the task withholds dispositive facts, require an indeterminate output rather than a unique title label. Pin the dataset, baseline, metric, and improvement threshold in the adapter, and describe tier2_simulation as measuring performance on that defined task, not resolving the underlying legal doctrine."
+  },
+  "references": [
+    "https://doi.org/10.2139/ssrn.4206250"
+  ],
+  "model_provider": "openai"
+}

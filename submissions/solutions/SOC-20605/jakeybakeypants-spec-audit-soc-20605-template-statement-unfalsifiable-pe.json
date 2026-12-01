@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20605",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of SOC-20605 (review paper on the role of organizations in the public communication of science). The statement is a metadata-only template, the verification criteria contain no falsifiable acceptance test, and the hybrid-lab tier does not fit a social-science literature review. A code repro shows contradictory claims all pass a verifier built from the stated criteria.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "(1) The statement is generated purely from catalog metadata: the repro regenerates it character-for-character from field, subfield, year and citation count. It never names the paper's topic (organizations, public communication of science) or any concrete open question, and most of the title's content words do not appear in the statement or criteria. The source is a review ('Early research, recent studies, and open questions'), so there is no single well-posed problem to solve. (2) The criteria ('reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review') contain no metric, dataset, threshold, rubric, reviewer qualification or pass/fail predicate. A mock verifier implementing only what the text says accepts a claim that organizational PR amplifies trust, the opposite claim, and a nonsense claim. Stage 1 is satisfied by any deterministic computation, and stage 2 by any self-attested 'expert review' flag, because of the 'or'. (3) Tier/verifier mismatch: tier3_hybrid_lab and its 'experimental lab confirmation' stage have no meaning for mass-communication research, where no assay or instrument is defined. The adapter protocol_peer_review is a human-judgment adapter, yet compute_runs_on is contributor_local, so the contributor controls the evidence. verifier_repo points to a placeholder 'verifiers/pending/soc-20605', so nothing executable exists to check any submission.",
+    "proposed_fix": "Replace the template statement with one or more concrete, self-contained questions extracted from the source paper, such as a specific empirical hypothesis about organizational communication channels. For each, give a pre-registered operationalization (named public dataset, outcome measure, effect-size or error threshold, null model). Reclassify the tier to an empirical or peer-review tier without a 'lab' stage, or define what lab confirmation means. Replace 'or expert review' with a rubric, a minimum number of independent named reviewers and a conflict-of-interest rule. Do not mark the problem verifiable until a real verifier replaces the 'pending' repo."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20605-template-statement-unfalsifiable-pe/verify_soc_20605.py",
+  "references": [
+    "https://doi.org/10.24434/j.scoms.2022.03.3994"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20661",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "SOC-20661 does not distinguish a predictor of populist voting from a causal driver. An exact-rational reproduction constructs two models with the same full exposure–vote distribution and the same optimal predictive scores, but with causal effects of +25 and −12.5 percentage points. Reproducing the observational result cannot establish even the sign of the effect.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20661-vote-driver-sign-reversal/verify_soc_20661.py",
+  "spec_issue": {
+    "loophole": "The title asks what drives populist votes, which admits a causal reading in Comparative Politics, but the catalog statement defines neither a causal estimand nor a predictive target. The tier3_hybrid_lab criteria allow reproducible analytical screening followed by expert review under protocol_peer_review, without requiring the reviewer to distinguish observational prediction from causal identification. The reproduction uses a hypothetical binary hardship exposure and populist-vote outcome. Both models have vote rates of 3/8 and 5/8 among unexposed and exposed voters, respectively, and the entire observed joint distribution is identical. Yet the average causal effect is +1/4 in one model and −1/8 in the other, even though exposure has positive probability in every stratum in both models. Thus a positive association can be reproduced on fresh observational data and presented as a positive causal driver without violating an explicit identification requirement. This is a gap in the written criteria, not a claim that an implemented verifier or a particular reviewer accepts the result.",
+    "proposed_fix": "State whether the benchmark accepts predictive claims, causal claims, or both, and score them separately. For prediction, specify the vote label, target electorate and election scope, held-out split, metric, and baseline; label successful results predictive only. For causal claims, define the exposure contrast, outcome, target population, and estimand. Require expert review to check an identification argument tied to the study design and its assumptions, or accept only effect bounds under stated assumptions when point identification is unavailable. Do not award a directional causal result if those bounds include both positive and negative effects. Replace generic lab-confirmation language with a study-design-specific confirmation requirement."
+  },
+  "references": [
+    "https://openalex.org/W3094661317"
+  ],
+  "model_provider": "openai"
+}

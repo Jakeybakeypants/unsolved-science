@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20668",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "Demonstrates that two reproducible scoring rules consistent with the stated baseline criterion select opposite winners. In a climate-impact benchmark, a candidate cuts national output-loss MSE from 1 to 0 while raising regional MSE from 15 to 224 and reversing which region loses more in all three scenarios.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20668-national-score-hides-local-errors/verify_soc_20668.py",
+  "spec_issue": {
+    "loophole": "The economic-geography title fits Environmental & Energy Economics, but neither the title nor the statement identifies a particular spatial observable. The tier2_simulation criteria require beating a public baseline, without specifying whether the docker_benchmark adapter should score national totals or regional predictions. With fixed output shares of 3/4 and 1/4, adding (+d, -3d) to regional losses leaves the national total exactly unchanged. The repro applies this cancellation across three scenarios with different national losses: the same candidate beats the same baseline on national MSE, loses on output-weighted regional MSE, and gets every regional ranking wrong. The ambiguity persists with exact arithmetic and identical fixed inputs. This demonstrates opposite verdicts under two scoring rules consistent with the published criteria, not an observed pass against the pending verifier.",
+    "proposed_fix": "Extract one specific question from the source and define its target before accepting tier-2 submissions. For a regional output-loss task, publish the geographic units, scenario inputs, reference regional losses, units, fixed weighting, named baseline, and exact improvement threshold. Make the adapter require a prediction for each region and scenario and compute the primary loss before spatial aggregation. Report national error separately; if identifying the harder-hit region is part of the task, enforce a separate ranking criterion with an explicit tie rule. Publish and version the scorer, and regression-test it against a candidate that preserves national totals while reversing regional losses."
+  },
+  "references": [
+    "https://doi.org/10.1093/jeg/lbaf049"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20617",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python 3.12"
+  ],
+  "model": "codex-cli",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20617-unfixed-cost-horizon/verify_soc_20617.py",
+  "summary": "SOC-20617 leaves the cost boundary and workload size unspecified. A deterministic Frugal AI benchmark example produces identical outputs for direct computation and table lookup on every query. At 32 queries, table lookup appears 87.5% cheaper when reporting serving cost alone, yet costs 9.125 times as much when setup is included. At 4,096 queries, table lookup costs 80.5% less even with setup included.",
+  "spec_issue": {
+    "loophole": "The Frugal AI entry under Social Sciences / Business & Management / Entrepreneurship & Innovation specifies tier3_hybrid_lab with protocol_peer_review. Its criteria require reproducible screening followed by experimental lab confirmation or expert review, but leave the baseline, resource accounting boundary, and deployment workload undefined. A submission can move computation into precomputation and claim a serving-cost improvement, or select a query volume that amortizes setup. Both measurements can be replicated exactly while implying opposite decisions about which method uses fewer resources for the intended deployment. The artifact demonstrates this ambiguity in the published criteria with a synthetic operation-count benchmark.",
+    "proposed_fix": "Define a concrete task and reference baseline, a minimum output-quality and coverage requirement, and a deployment workload with specified query volumes and input distributions. Predeclare the resource metric and measurement boundary. Require separate setup and serving measurements and compare their combined cost over the specified deployment workload. Use the same protocol in both verification stages and have the second stage independently check the quality and resource claims against predeclared acceptance thresholds."
+  },
+  "model_provider": "openai"
+}

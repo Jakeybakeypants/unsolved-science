@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20618",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of SOC-20618 (Psychedelics and autobiographical memory, six open questions, DOI 10.1007/s00213-025-06771-5): the entry names six open questions but states none, the statement is a generic catalog template, and the tier3_hybrid_lab verification promises an in-silico stage that protocol_peer_review cannot execute (verifier_repo is pending). The reproduction script quantifies these gaps.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20618-unfalsifiable-peer-review-tier/verify_soc_20618.py",
+  "spec_issue": {
+    "loophole": "SOC-20618 has three verified defects. (1) Identifiability: the title promises six open questions but the statement is a generic template with no question, outcome measure, population, dose or effect-size threshold; the repro finds 0 measurable tokens, so a claimant can pick any of the 6 questions post hoc (about 2.58 bits of free choice). (2) Tier/adapter mismatch: tier3_hybrid_lab and its criteria promise 'reproducible in-silico / analytical screening' before lab confirmation, but the adapter is protocol_peer_review and verifier_repo is 'verifiers/pending/soc-20618', so no executable check exists for stage 1. (3) The acceptance rule 'lab confirmation or expert review' is a bare OR with no pass threshold: 3 of 4 outcome combinations accept, and a submission with no computation and one favourable reviewer is indistinguishable from a validated one. The source is a human-subjects psychopharmacology literature review, so the in-silico stage has no natural formalization.",
+    "proposed_fix": "Replace the template with one explicit, self-contained question from the source paper, specifying the memory outcome measure (e.g. a named autobiographical memory instrument), the substance and dose range, the comparator, the sample size and a pre-registered effect-size or confidence-interval threshold. Reclassify to a tier whose verifier matches, or drop the in-silico stage from the criteria. Require both a machine-checkable analysis (e.g. a pre-registered statistical script on a public dataset) and external review, rather than an OR, before the entry can be marked solved."
+  },
+  "references": [
+    "https://doi.org/10.1007/s00213-025-06771-5"
+  ]
+}

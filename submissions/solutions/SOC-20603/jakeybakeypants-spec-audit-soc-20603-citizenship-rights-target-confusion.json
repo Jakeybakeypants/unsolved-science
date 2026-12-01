@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20603",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "date": "2026-12-01",
+  "summary": "The SOC-20603 criteria do not distinguish legal Union citizenship from eligibility to exercise a particular citizenship right. An exact analytical counterexample shows that both rules score 3/3 on a screen compatible with the published criteria, but they give opposite answers for a Spanish national residing in Canada.",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20603-citizenship-rights-target-confusion/verify_soc_20603.py",
+  "spec_issue": {
+    "loophole": "The bilingual title names European citizenship, and Social Sciences / Law / Immigration Law provides a legal context, but neither the statement nor the criteria defines the legal proposition to verify. Under TFEU Article 20, Member State nationality confers Union citizenship regardless of residence. Under Article 22, the right at issue in the repro is voting in municipal elections in a Member State of residence of which the Union citizen is not a national, subject to applicable conditions. The two rules score identically on three explicit profiles with both positive and negative status labels. A fourth profile, a Spanish-only national residing in Canada, makes the Article 22 proxy fail an Article 20 status test. The tier3_hybrid_lab criteria permit expert review through protocol_peer_review, but do not require reviewers to fix the legal target or to test any profile that distinguishes the two rules. The repro demonstrates a gap in the published criteria, not a bypass of an implemented verifier or a claim that a particular reviewer would accept the proxy.",
+    "proposed_fix": "Extract one concrete legal question from the cited paper and state the controlling authorities, reference date, jurisdictions, assumptions, and exact legal outcome to verify. Use an authority-grounded expert review rubric rather than lab confirmation for a doctrinal claim. If the benchmark evaluates status or particular rights, label those outcomes separately and require distinguishing cases, including a Member State national living outside the EU. Reject a criterion that substitutes residence-dependent eligibility for Union citizenship status, even if it matches all labels on the initial screen."
+  },
+  "references": [
+    "https://doi.org/10.5944/trc.32.2013.11794",
+    "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12012E020",
+    "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12012E022"
+  ],
+  "model_provider": "openai"
+}

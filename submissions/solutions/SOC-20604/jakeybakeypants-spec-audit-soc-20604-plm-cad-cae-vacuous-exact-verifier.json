@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20604",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of SOC-20604 (PLM with CAD/CAE integration, Business & Management). The entry is a management/engineering-practice literature topic but is assigned tier1_formal with exact_numeric_verifier, a pending verifier repo, and a boilerplate statement that contains no concrete problem. The repro shows that the literal criteria accept tautologies and mutually contradictory claims.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20604-plm-cad-cae-vacuous-exact-verifier/verify_soc_20604.py",
+  "spec_issue": {
+    "loophole": "Tier/verifier mismatch plus a missing problem definition. SOC-20604 is an open-questions paper on Product Lifecycle Management with CAD/CAE integration (Operations & Supply Chain Management, Social Sciences). Its questions are organisational, empirical and engineering-practice questions with no formal or exact numeric content. Yet verification.tier is tier1_formal, the adapter is exact_numeric_verifier, and the criteria demand a Lean 4/Coq proof or exact algebraic/numeric verification with zero approximation. The statement is a catalog template ('Peer-reviewed open frontier (2013, 24 citations)...'). It contains no question, target quantity, reference value, dataset, units, payload schema or success threshold, and verifier_repo is 'verifiers/pending/soc-20604', so no reference answer exists. Under the literal criteria the submitter chooses both sides of any exact equality. The repro (verify_soc_20604.py) models this with Fraction equality and shows that a tautology (1=1), an invented 'design cycle reduced by 1/5', a contradictory 'reduced by 1/2' and 'no effect' (0=0) are all accepted, along with the sorry-free Lean theorem 'True := trivial'. Exactness is therefore vacuous and the entry can be 'solved' without addressing any PLM/CAD/CAE question.",
+    "proposed_fix": "Either (a) downgrade to an empirical or qualitative tier, with a reviewed-evidence or rubric adapter instead of exact_numeric_verifier, and remove the Lean/Coq 'zero approximation' criteria; or (b) formalize one concrete, self-contained sub-question from the source paper (doi 10.1007/s12008-013-0184-1), for example a precisely specified PLM-CAD-CAE data-exchange or consistency model with a stated target quantity. In case (b), publish the verifier's input schema, a hidden reference value or formal theorem statement the proof must match, and a pre-registered dataset and metric. Replace the boilerplate statement with that question, and do not mark the entry verifier-ready while verifier_repo is pending."
+  },
+  "references": [
+    "https://doi.org/10.1007/s12008-013-0184-1"
+  ]
+}

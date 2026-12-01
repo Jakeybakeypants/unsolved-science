@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20658",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python-stdlib"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of SOC-20658 (registered replication on cognitive rigidity and susceptibility to violent extremism): tier3_hybrid_lab with protocol_peer_review demands lab confirmation for a survey-based social-science question, the verifier is a pending placeholder, and the criteria fix no measures, effect size, alpha or pass rule. A stdlib simulation shows pure-noise data is 'corroborated' about 50% of the time via measure flexibility, versus a 5% nominal rate.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "The verification block for SOC-20658 is a generic template: tier3_hybrid_lab, adapter protocol_peer_review, verifier_repo verifiers/pending/soc-20658, and criteria 'reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review'. (1) Tier/problem mismatch: the source is a registered replication of a survey/psychometric association between cognitive rigidity and susceptibility to violent extremism. There is no wet lab and no in-silico model to screen, so stage one is undefined and stage two collapses to 'expert review'. (2) The 'or' makes the lab stage optional, so acceptance rests on subjective peer judgment with no machine-checkable rule, and the verifier is only a pending placeholder. (3) The spec names no rigidity instrument, no susceptibility outcome, no population, no minimum sample size or power, no effect-size target or equivalence margin, no alpha or multiplicity correction, and no definition of what counts as replicating or corroborating the original. The statement also lacks the problem itself and reads as a catalog template. The attached repro simulates null data (n=100, 5 rigidity operationalizations x 3 outcome operationalizations, 400 simulations). A single pre-specified pair gives about a 5% one-sided false-positive rate. Declaring replication when any pair is positive and significant passes on roughly half of the pure-noise datasets, about 10x inflation. A submitter can therefore claim corroboration by choosing the scale pair after seeing the data, and the spec has no rule to reject this. Fixed-seed overfitting is also possible because no held-out data or pre-registration is required.",
+    "proposed_fix": "Replace the template with a concrete, machine-checkable protocol: name the exact instruments (for example, a specific cognitive-rigidity scale and a specific extremism-susceptibility scale), the target population, and the original effect size with its CI. Require a pre-registered analysis plan with one primary hypothesis, a minimum n for at least 90% power to detect the smallest effect of interest, alpha, and a multiplicity correction for any secondary tests. Define replication success formally (same direction plus either the original effect inside the replication CI or a TOST equivalence test). Require submission of raw de-identified data plus analysis code that a verifier re-runs on a held-out sample. Change the tier and adapter to a statistical or data-replication verifier, and remove the 'experimental lab confirmation or expert review' disjunction."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20658-unfalsifiable-replication-hybrid-la/verify_soc_20658.py",
+  "references": [
+    "https://doi.org/10.1111/lcrp.12225"
+  ]
+}

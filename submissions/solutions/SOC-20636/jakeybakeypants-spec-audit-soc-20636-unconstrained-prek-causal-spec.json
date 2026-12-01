@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20636",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of SOC-20636 ('The benefits of prekindergarten programs: Strong findings and open questions'): the catalog entry pairs a generic template statement and a pending verifier with a mismatched tier3_hybrid_lab validation tier, while omitting causal identification, counterfactual care definitions, outcome horizons, and multiple-testing constraints—allowing spurious p < 0.001 'benefits' under true null or opposite conclusions from the same RCT.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20636-unconstrained-prek-causal-spec/verify_soc_20636.py",
+  "spec_issue": {
+    "loophole": "SOC-20636 has four concrete specification and verification loopholes verified in verify_soc_20636.py: (1) Template statement & missing verifier: the 153-character catalog statement names no target estimand, dataset, sample population, or pass/fail threshold, and points to an unimplemented verifier ('verifiers/pending/soc-20636'). (2) Tier/domain mismatch: verification.tier is set to 'tier3_hybrid_lab' ('experimental lab confirmation') for an Education / Early Childhood Education policy literature problem where wet-lab confirmation is inapplicable. (3) Unconstrained causal identification and endpoint shopping: without mandating randomized/quasi-experimental identification (e.g., lottery RCT or age-cutoff RDD), a pre-registered longitudinal horizon (kindergarten entry vs. Grade 3+ fade-out), and family-wise error control, an observational model under zero true effect (tau = 0.00 SD) yields spurious naive benefits (~+0.50 SD, p < 1e-15), while scanning 12 null outcomes/subgroups inflates the false-positive rate to ~46%. (4) Unspecified counterfactual care condition: without fixing the control-group substitution rate into alternative center-based care, the exact same Pre-K program's ITT estimate collapses from ~+0.36 SD (10% substitution) to ~+0.09 SD (80% substitution), making the target effect unidentifiable.",
+    "proposed_fix": "Reclassify verification.tier from 'tier3_hybrid_lab' to a social-science empirical/protocol review tier (e.g., 'tier2_statistical_benchmark' or 'tier3_expert_review') and replace the generic template statement with a concrete formalization derived from DOI 10.1177/00317217211051136: (1) fix the causal estimand (ITT and CACE/LATE) and explicit counterfactual baseline (home care vs. alternative center-based care distribution); (2) require randomized or quasi-experimental identification (lottery, RDD, or sensitivity bounds for unmeasured confounding); (3) mandate a pre-specified primary endpoint horizon (distinguishing immediate kindergarten readiness from Grade 3-8 academic fade-out and long-term attainment) with multiple-hypothesis adjustment (FWER/FDR); and (4) implement the verifier with explicit out-of-sample replication and placebo-check thresholds."
+  },
+  "references": [
+    "https://doi.org/10.1177/00317217211051136"
+  ]
+}

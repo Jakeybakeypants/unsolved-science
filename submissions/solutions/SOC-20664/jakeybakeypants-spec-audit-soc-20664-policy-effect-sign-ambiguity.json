@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20664",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "Two simultaneous-equation macroeconomic models have the same joint distribution of central-bank purchases and output. Both lower exact observational prediction MSE by 25% against an illustrative baseline, yet they imply opposite output effects (+0.40 and -0.40) for the same purchase intervention. The reproduction uses exact arithmetic and does not claim a pass against a live adapter.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20664-policy-effect-sign-ambiguity/verify_soc_20664.py",
+  "spec_issue": {
+    "loophole": "The lecture title is appropriately classified under Macroeconomics, but it names several open questions without selecting a policy instrument, outcome, or estimand. The tier2_simulation criterion asks only for reproducible baseline improvement, and the pending docker_benchmark specification defines neither the baseline nor what is scored. It therefore does not rule out accepting observational output prediction as evidence of a causal policy effect. The counterexample uses independent Gaussian shocks and two stable simultaneous-equation models in which the central bank increases purchases when output falls. Their full observational distributions are identical, not just their prediction scores, while their purchase intervention effects have opposite signs. Changing the test seed or adding observational holdouts cannot identify which effect is correct.",
+    "proposed_fix": "Split the lecture into explicit benchmark tasks and label observational forecasting separately from causal policy evaluation. For a causal simulation task, specify the purchase intervention, output measure, evaluation horizon, intervention effect, baseline, scoring rule, and pass threshold. Provide benchmark-owned identifying information, such as randomized policy shocks with a documented assignment mechanism, and score submitted effects against hidden intervention targets from the simulator, including cases that look identical observationally but respond differently to policy. Do not treat a simulation pass as evidence of a real-world effect without a separately specified empirical identification design."
+  },
+  "references": [
+    "https://openalex.org/W2130353768"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20606",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12 exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "For a pay-TV competition-policy question consistent with the catalog title, two market models have identical observable policy and price distributions but opposite causal price effects. The published criteria do not require the analytical screen or expert review to distinguish an observed price gap from an identified policy effect.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20606-pay-tv-price-sign-ambiguity/verify_soc_20606.py",
+  "spec_issue": {
+    "loophole": "The title 'The Commission Investigation into Pay TV Services: Open Questions' and the Social Sciences / Political Science / Public Administration & Policy classification do not specify whether the target is a legal conclusion, a descriptive market statistic, or a causal policy effect. For a concrete causal interpretation, consider the effect of lifting cross-border subscription restrictions on the average monthly posted price of a fixed pay-TV package across eligible markets. The artifact constructs two models with the same complete observable joint distribution of policy status and price. Both reproduce mean prices of 22 under observed retention and 18 under observed lifting. The first model has a causal effect of -4, but the second has a causal effect of +2 because adoption depends on unobserved market type. Each type has positive probability of either policy, so overlap alone does not fix the ambiguity. A submission could report the reproducible -4 association as a policy effect and validate its fit on arbitrarily large held-out samples of the same observables, even in the world where the sign is wrong. The tier3_hybrid_lab criteria require reproducible screening and then lab confirmation or expert review, but the protocol_peer_review criteria name no estimand, identifying evidence, or rejection rule for this substitution. This is an exact counterexample to identification under the published criteria, not a claim about historical prices or a demonstration that a particular reviewer would accept the claim.",
+    "proposed_fix": "Split the source into explicit legal or empirical tasks and state what counts as resolving each. If retaining the causal price task, define the policy intervention, fixed package, eligible markets, time horizon, market weights, and how cross-border spillovers enter the estimand. Require the analytical screen to state an identification design and its assumptions or report bounds rather than certify a direction. For example, require credible exogenous policy variation and prespecified untreated comparisons with a defensible spillover model, or accept the result as descriptive only. Have protocol_peer_review explicitly reject causal sign claims when the reported identification or sensitivity interval includes zero. Use policy-relevant field evidence or expert review of that evidence; a lab or simulation replication of observational fit alone cannot confirm the field effect."
+  },
+  "references": [
+    "https://doi.org/10.1093/jeclap/lpu083"
+  ],
+  "model_provider": "openai"
+}

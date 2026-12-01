@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20647",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python-stdlib"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of SOC-20647 (OpenAlex 'Competition policy and labour market power: new evidence and open questions'): the tier2_simulation / docker_benchmark criteria ask for a fixed-seed container beating an unnamed 'public baseline'. No model, baseline, metric, seed policy or economic question is specified, so a memorised seed-specific policy passes while failing out of sample.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20647-fixed-seed-baseline-overfit-soc/verify_soc_20647.py",
+  "spec_issue": {
+    "loophole": "The criteria read 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline.' Nothing defines the labour-market model, the baseline, the metric, held-out seeds, or what economic question (monopsony wage-setting, merger effects, non-competes) is being tested. The statement is a generic catalog template with no concrete problem from the source paper (doi 10.1093/oxrep/grae042). Under a fixed seed, a lookup table of the known shock path beats the baseline. In the attached toy monopsony repro (T=200, seed 12345), the memorised wage table gains about +s^2/4 mean profit over the constant optimal-wage baseline on the fixed seed. On 99 fresh seeds the same table is strictly worse than the baseline on average. The verifier therefore rewards overfitting, and 'beating baseline' is not identifiable as an economic result. The domain and tier are also mismatched: an empirical policy question in Industrial Organization is mapped to a simulation benchmark with no ground truth.",
+    "proposed_fix": "State a concrete, self-contained problem from the source paper with an explicit data-generating process, a named baseline implementation and one metric such as mean employer profit or wage markdown. Evaluate on hidden, freshly drawn seeds (at least 100) with a confidence-interval or paired-test threshold for beating the baseline. Forbid seed-dependent or time-indexed lookup policies by requiring the policy to be a function of observed state only. If no formal model can be fixed, reclassify the entry as a literature or empirical-replication problem rather than tier2_simulation."
+  },
+  "references": [
+    "https://doi.org/10.1093/oxrep/grae042"
+  ]
+}
