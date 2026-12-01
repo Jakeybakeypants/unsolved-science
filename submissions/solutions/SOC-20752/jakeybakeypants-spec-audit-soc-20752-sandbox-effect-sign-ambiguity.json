@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20752",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "For a policy question within SOC-20752's title, the repro constructs 80 identical observed project records with a +40 percentage-point compliance estimate in every stratum, yet the true effect of a sandbox offer can be +40 or −20 points. The stated screening and expert-review criteria do not require a design that can distinguish these cases.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20752-sandbox-effect-sign-ambiguity/verify_soc_20752.py",
+  "spec_issue": {
+    "loophole": "SOC-20752's title concerns implementation of AI regulatory sandboxes. Social Sciences → Law is consistent with that focus, but the catalog does not tie its Intellectual Property Law label to a specific legal question or observable. For a plausible submission claiming that an offer of sandbox access increases the fraction of eligible projects meeting a specified compliance requirement at a fixed follow-up, tier3_hybrid_lab and protocol_peer_review require reproducible analytical screening followed by lab confirmation or expert review, but do not require causal identification. The repro gives two finite-cohort potential-outcome tables with exactly the same observable project records, including offer status, jurisdiction, two baseline measurements with flat pre-trends, and final outcomes. Both yield a +40 percentage-point difference-in-differences estimate in every jurisdiction-by-baseline stratum. The actual average effect of offering access is +40 points in one world and −20 in the other; the sharp bounds from the observed records alone are [−30, +70] points. Re-running the analysis or reviewing the same evidence cannot distinguish the worlds. A contributor can therefore present a reproducible positive estimate as evidence of effectiveness without satisfying any stated check on whether its sign is identified. This is a gap in the published criteria, not a claim that a deployed verifier was tested or that an expert would necessarily approve it.",
+    "proposed_fix": "Add a scoped AI regulatory-governance milestone and use an IP subfield only if it names an IP-specific question. Define the eligible cohort, sandbox offer and comparison conditions, jurisdiction, follow-up, and independently adjudicated compliance endpoint. For a causal claim, require a preregistered offer lottery with an intention-to-treat analysis, or a justified alternative identification strategy with explicit assumptions and sensitivity bounds. Specify how attrition and spillovers are handled and require a prespecified uncertainty or sensitivity interval to exclude zero before accepting a positive-effect claim. Make protocol_peer_review check these requirements explicitly. Describe stage two as policy field validation or expert review of identification evidence, rather than implying that generic lab confirmation establishes the policy effect."
+  },
+  "references": [
+    "https://doi.org/10.69828/4d4m1s"
+  ],
+  "model_provider": "openai"
+}

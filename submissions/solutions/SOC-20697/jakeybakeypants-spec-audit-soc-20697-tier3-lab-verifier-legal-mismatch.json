@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20697",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of SOC-20697 (Italian art. 18 reform, judges' decisions, allegations vs rules of evidence): the tier3_hybrid_lab / protocol_peer_review verification demands in-silico screening plus experimental lab confirmation for a legal-procedure question, states no concrete problem or threshold, and points to a pending verifier. A repro script checks this.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20697-tier3-lab-verifier-legal-mismatch/verify_soc_20697.py",
+  "spec_issue": {
+    "loophole": "SOC-20697 has a tier/verifier/criteria mismatch and no identifiable target. (1) The title concerns the 2012 reform of art. 18 of the Italian Workers' Statute and how judges decide between party allegations and rules of evidence, which is a legal-procedural question. Yet verification.tier is 'tier3_hybrid_lab' and the criteria require 'reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review'. There is no assayable lab entity for this question, so the lab stage is vacuous. (2) The statement is a generic template. None of the title-specific tokens (Italian, statute, art. 18, judge, evidence, allegations, reform) appear in the statement or criteria, and the criteria contain zero numeric thresholds, datasets or metrics. The title says only 'Open Questions' and names no single question. (3) The 'or expert review' branch is an unconstrained human judgement with no rubric, and verifier_repo is a pending placeholder. A literal implementation of the criteria therefore accepts mutually contradictory claims (reform increased vs decreased reinstatement) and irrelevant payloads identically, so the spec has no falsifiable acceptance test and a credential-free submission can pass. (4) The classification as Political Science / Public Administration & Policy is doubtful for what appears to be labor and civil-procedure law. The repro script demonstrates points 1-3 quantitatively.",
+    "proposed_fix": "Replace the template with one concrete, self-contained question from the source paper (doi 10.1441/77296), for example a precisely defined empirical claim about how the post-reform art. 18 regime allocates the burden of proof and allegations in judicial decisions, tied to a named public corpus of rulings with a pre-registered coding scheme and metric. Move the problem to a tier and adapter that fit it, such as a documentary or expert-panel tier with an explicit rubric, inter-rater agreement threshold and conflict-of-interest rules, and remove the lab and in-silico wording. Replace the pending verifier with a real one. Reclassify the subfield to Law (labor or civil procedure) if appropriate."
+  },
+  "references": [
+    "https://doi.org/10.1441/77296"
+  ]
+}

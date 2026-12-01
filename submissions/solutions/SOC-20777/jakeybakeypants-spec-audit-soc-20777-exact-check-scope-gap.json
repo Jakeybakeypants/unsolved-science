@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20777",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python integer arithmetic"
+  ],
+  "model": "codex-cli",
+  "summary": "Demonstrates a scope ambiguity in the published tier1_formal criteria for SOC-20777. An inventory policy passes 100 of 100 exact optimality checks and is globally optimal with an order cap, yet costs 2,800 against an unrestricted optimum of 1,000 on a larger instance. The example uses a synthetic operations-management model to audit the published criteria.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20777-exact-check-scope-gap/verify_soc_20777.py",
+  "spec_issue": {
+    "loophole": "The title identifies a paper and the Social Sciences classification points to Operations & Supply Chain Management. The entry leaves the mathematical claim, feasible set, and scope of its quantifiers unspecified. The tier1_formal criteria permit exact numeric verification through the listed exact_numeric_verifier adapter, but give no rule specifying when exact instance checks establish the claim. The synthetic witness uses integer order cost q + 3 max(d - q, 0) and the policy q = min(d, C). Below demand, each extra unit reduces cost by 2, and above demand it increases cost by 1. Consequently, for any finite nonempty suite of nonnegative integer demands with positive maximum C, this policy exactly matches the unrestricted optimum on every checked demand and is universally optimal in the capacity-C model. At any demand d > C its unrestricted optimality gap is 2(d - C). The script enumerates exact optima for 100 matching instances and exhibits a gap of 1,800 at demand 1,000. This establishes ambiguity in the published acceptance criteria. The pending adapter's behavior is unverified.",
+    "proposed_fix": "State the source paper's precise conjecture or optimization claim in the entry. Specify the instance domain, decision variables, objective, feasible set, and quantifier order. Bind Lean 4 or Coq submissions to a canonical theorem statement. For a universal claim, require the exact adapter to check a certificate that covers the entire stated domain, such as exhaustive verification of a fully specified finite domain or a certified reduction to finitely many checks. If the intended deliverable is performance on a finite benchmark, publish the benchmark scope and label its results as instance-level verification."
+  },
+  "model_provider": "openai"
+}

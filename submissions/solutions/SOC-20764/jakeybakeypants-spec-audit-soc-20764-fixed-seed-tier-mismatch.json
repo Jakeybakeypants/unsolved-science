@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20764",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of SOC-20764 ('Börgers's Open Question Resolved', arXiv:2509.20790): identifies an already-resolved source/missing problem statement defect, a tier1-vs-tier2 formal proof vs simulation verifier mismatch, and concrete fixed-seed overfitting and seed-cherry-picking exploits under contributor-local benchmark criteria.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20764-fixed-seed-tier-mismatch/verify_soc_20764.py",
+  "spec_issue": {
+    "loophole": "SOC-20764 suffers from three compounding specification defects. (1) Missing concrete open problem / resolved source paradox: the catalog title 'Börgers's Open Question Resolved' (arXiv:2509.20790) refers to a 2025 paper that already resolves Börgers's open question in Microeconomic Theory, yet the problem is marked status='open' with only a generic template statement and no remaining open conjecture, objective metric, or public baseline specified. (2) Tier and verifier mismatch: microeconomic theory results require universal mathematical proof verification over continuous type/strategy spaces (tier1 formal theorem prover such as Lean4), not tier2_simulation ('docker_benchmark' with pending 'verifiers/pending/soc-20764'); as demonstrated quantitatively in verify_soc_20764.py, a localized incentive-compatibility violation on [0.49, 0.51]^2 passes N=100 finite-sample simulation checks >95% of the time (analytical 96.1%). (3) Fixed-seed and contributor-local reward hacking: the criteria explicitly allow a 'fixed-seed benchmark container' executed on 'contributor_local' compute, enabling both fixed-seed memorization (+60%+ apparent gain on seed=42 N=40 that collapses below baseline out-of-sample) and seed cherry-picking where a provably suboptimal mechanism beats the optimal baseline on a lucky fixed seed.",
+    "proposed_fix": "First, audit arXiv:2509.20790 to either close SOC-20764 if Börgers's open question is completely resolved, or extract a genuinely open follow-up conjecture from the paper with a self-contained mathematical statement. Second, reclassify the verification tier from tier2_simulation/docker_benchmark to tier1 formal verification (e.g., Lean4/Coq) for universal economic theorems, or—if a numerical mechanism-design benchmark is intended—replace fixed-seed contributor_local evaluation with an immutable verifier repository testing held-out randomized seeds plus exact algebraic/LP incentive-compatibility checks."
+  },
+  "references": [
+    "https://doi.org/10.48550/arxiv.2509.20790"
+  ]
+}

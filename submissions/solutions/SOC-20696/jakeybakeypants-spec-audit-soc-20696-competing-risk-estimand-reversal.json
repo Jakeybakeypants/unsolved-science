@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20696",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "SOC-20696 does not specify which measure of suicide mortality its verification must confirm. The same synthetic population model yields a Parkinson’s disease suicide-death hazard ratio of 1.20 but a 10-year cumulative-incidence ratio of about 0.84. Even cumulative incidence changes direction between years 1 and 10, so choosing the estimand or horizon after analysis can reverse the headline conclusion without changing the data.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20696-competing-risk-estimand-reversal/verify_soc_20696.py",
+  "spec_issue": {
+    "loophole": "The title poses a broad clinical question about suicide in Parkinson’s disease. The Social Sciences / Psychology / Clinical Psychology classification does not narrow it to a target estimand. The tier3_hybrid_lab and protocol_peer_review criteria require reproducible screening followed by lab confirmation or expert review, but do not require either stage to use a specified endpoint, estimand, follow-up horizon, or competing-event rule. Even fixing the endpoint to death by suicide, the reproduction shows that the cause-specific hazard among those still alive can be higher while the probability of dying by suicide within ten years is lower. The one-year and ten-year cumulative-incidence ratios also fall on opposite sides of one. Both calculations are exact under the same model. This permits an analyst to select an estimand or horizon that supports a preferred direction, or a validation stage to address a different quantity from the screening stage. The reproduction demonstrates ambiguity in the published criteria, not acceptance by the pending verifier or an empirical result about Parkinson’s disease.",
+    "proposed_fix": "Define a primary clinical question before accepting submissions. For a comparative suicide-mortality benchmark, preregister the target population and comparator, time zero, death-by-suicide case definition and ascertainment, primary horizon, adjustment target, and primary contrast, such as the 10-year cumulative-incidence difference with other-cause death treated as a competing event. Specify censoring rules, uncertainty reporting, and a quantitative acceptance rule. Require both screening and independent validation to address the same prespecified estimand using outcome data from a suitable cohort. Use expert review to assess protocol adherence and evidentiary quality; do not treat a laboratory proxy or a cause-specific hazard as confirmation of the cumulative-incidence claim. Report secondary estimands and horizons separately."
+  },
+  "references": [
+    "https://doi.org/10.4172/2329-6895.1000273"
+  ],
+  "model_provider": "openai"
+}

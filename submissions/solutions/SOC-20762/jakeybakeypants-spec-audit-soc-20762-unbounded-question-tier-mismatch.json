@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20762",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of SOC-20762 ('20 Open Questions to Prompt and Perpetuate Sustainability Culture'): identifies four structural specification loopholes—an uninstantiated pending verifier, a tier3_hybrid_lab mismatch for a Higher Education survey/conceptual paper, an unenumerated 20-question target without operationalization of 'Sustainability Culture', and unconstrained in-silico screening criteria that allow >60-90% false-positive pass rates and artificial effect sizes (d > 1.0) under pure zero-effect null data.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20762-unbounded-question-tier-mismatch/verify_soc_20762.py",
+  "spec_issue": {
+    "loophole": "SOC-20762 exhibits four concrete specification loopholes. First, its problem statement is a generic catalog placeholder ('Peer-reviewed open frontier (2025, 0 citations) in Education > Higher Education') referencing a paper titled '20 Open Questions to Prompt and Perpetuate Sustainability Culture' without specifying which of the 20 questions must be answered, how 'Sustainability Culture' is operationalized, or what primary empirical/theoretical observable is required. Second, verification.verifier_repo points to a non-existent placeholder ('verifiers/pending/soc-20762'). Third, verification.tier is set to 'tier3_hybrid_lab' ('experimental lab confirmation'), which is physically and methodologically mismatched to a Higher Education conceptual/institutional survey prompt. Fourth, the generic verification.criteria ('reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review') imposes no fixed primary endpoint, no minimum sample size, no multiple-testing correction across the 20 questions, and no out-of-sample or construct-validity constraint. As demonstrated in the accompanying pure-stdlib simulation under a strict zero-effect null hypothesis (N=60 per arm, 200 trials), selecting the best-scoring item among 20 unspecified questions inflates the apparent p < 0.05 screening pass rate from ~5% to ~64% (and >90% with 3 post-hoc cohort slices), while tuning composite weights over 20 null items yields spurious in-sample effect sizes d > 1.0 (p < 0.001) that collapse to ~0 out-of-sample.",
+    "proposed_fix": "1) Replace the generic catalog placeholder statement with an explicit, self-contained formulation targeting one specific, named open question (or pre-specified subset) from OpenAlex W7112837210, accompanied by a validated, pre-registered operational definition of 'Sustainability Culture' (e.g., fixed psychometric instrument items and scoring weights). 2) Reclassify verification.tier from 'tier3_hybrid_lab' to an appropriate social-science empirical/review tier (e.g., 'tier2_empirical_dataset' or 'tier3_expert_review') and implement an actual verifier in verifiers/soc-20762. 3) Update verification.criteria to mandate pre-registered primary endpoints, minimum statistical power / sample size, Holm-Bonferroni or FDR multiplicity correction if multiple questions are tested, and held-out cross-institutional validation to block composite-weight overfitting."
+  },
+  "references": [
+    "https://openalex.org/W7112837210"
+  ]
+}

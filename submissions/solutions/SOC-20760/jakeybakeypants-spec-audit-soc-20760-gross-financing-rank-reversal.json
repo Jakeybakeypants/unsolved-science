@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20760",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "For SOC-20760's U.S. foreign-wealth regularization and sovereign term-finance problem, the published verification criterion does not distinguish gross borrowing from net fiscal value. An exact five-year counterexample raises subscriptions by 50% without regularizing any additional accounts or collecting any additional tax, yet moves net fiscal present value from +20.00 to -44.94. This demonstrates a specification-level ranking reversal, not a pass against a deployed verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20760-gross-financing-rank-reversal/verify_soc_20760.py",
+  "spec_issue": {
+    "loophole": "Public Economics is an appropriate classification, but the title names both wealth regularization and sovereign term finance without specifying a policy objective that orders competing designs. The tier2_simulation criterion only asks for a reproducible simulation or fixed-seed benchmark that beats a public baseline. The docker_benchmark adapter and pending verifier path do not define what counts as beating it. A deterministic rule that maximizes gross subscriptions could reward a design that offers a more expensive coupon to attract funds while doing nothing more to regularize wealth. With the same accounts, 20 in incremental tax, five-year maturity and a 5% discount rate, a candidate issuing 150 at 15% beats an illustrative baseline issuing 100 at 5% on gross subscriptions, even though the present value of the candidate's debt service is 214.94 and its net fiscal present value is -44.94 versus +20.00. Fixed seeds and reproducibility do not resolve this disagreement because both scores are deterministic.",
+    "proposed_fix": "Publish a versioned baseline and scoring contract before accepting benchmark wins. Specify the policy counterfactual, the regularization endpoint, the financing objective and the comparison threshold. For a fiscal-value objective, score discounted incremental public cash flows, including issuance proceeds, incremental tax receipts, coupons, principal, administrative costs and any liabilities beyond the simulation horizon, using a verifier-defined discount curve. If gross financing volume is the objective instead, impose an explicit funding-cost or net-fiscal-value constraint and a minimum incremental regularization outcome. Add the supplied ranking-reversal case as a verifier regression test so that gross proceeds alone cannot certify an improvement."
+  },
+  "references": [
+    "https://doi.org/10.2139/ssrn.7304818"
+  ],
+  "model_provider": "openai"
+}

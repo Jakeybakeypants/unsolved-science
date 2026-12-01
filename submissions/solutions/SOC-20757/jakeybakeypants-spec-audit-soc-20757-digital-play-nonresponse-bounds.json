@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20757",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "For the prevalence question suggested by the title of SOC-20757, the published verification criteria leave the target population and treatment of nonresponse unspecified. A synthetic example gives the same reproducible 50% respondent estimate in two populations with true prevalence of 10% and 90%.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20757-digital-play-nonresponse-bounds/verify_soc_20757.py",
+  "spec_issue": {
+    "loophole": "The Social Sciences / Early Childhood Education title includes 'Numbers', making digital-play prevalence a plausible submission target. The tier3_hybrid_lab criteria permit reproducible analytical screening followed by expert review through protocol_peer_review, but specify no target denominator or requirement to establish what the data identify. A submission could present respondent prevalence as population prevalence and supply fully reproducible arithmetic for expert review. In the synthetic example, both possible populations have the same 1,000 eligible children, the same 200 respondents and the same 100 positive responses. The unobserved outcomes yield population prevalences of 10% and 90%. Even with the full eligibility roster and response indicators, any point estimate based on those records has a worst-case absolute error of at least 40 percentage points across the two populations. Expert review of the same records cannot distinguish them. This is a gap in the published criteria. The adapter implementation was not tested.",
+    "proposed_fix": "For prevalence submissions, require a prespecified target population, age range, geography, reference period, definition of digital play and denominator. Require reviewers to check the sampling frame, coverage, response rates and assumptions supporting population inference. When the observed data and justified assumptions only partially identify prevalence, require identification bounds or a sensitivity analysis with explicit assumptions. For a fully enumerated target with N eligible children, r observed responses and y positive responses, the assumption-free bounds are y/N and (y + N - r)/N. Label respondent-only estimates with their respondent denominator and require empirical evidence that addresses missingness when a narrower population claim depends on it."
+  },
+  "model_provider": "openai"
+}

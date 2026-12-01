@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20780",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12 exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "SOC-20780's published criteria do not distinguish a reproducible observed equity gap from a causal policy effect. The repro holds the entire observed table fixed across 400 synthetic records: the observed gap is 20 percentage points smaller under the policy, yet applying the policy to everyone can either close or widen the gap by 20 points.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20780-equity-effect-sign-reversal/verify_soc_20780.py",
+  "spec_issue": {
+    "loophole": "The title raises an equity question in a speech and antidiscrimination case, but the Social Sciences / Law entry gives no testable proposition and does not distinguish doctrinal analysis from an empirical policy claim. The tier3_hybrid_lab criteria for protocol_peer_review allow reproducible analytical screening followed by expert review without requiring causal identification when a causal claim is made. An empirical submission can therefore present an exactly reproducible observed disparity reduction as evidence that a policy caused it, without violating a stated identification requirement. The repro fixes one disparity metric and constructs two worlds with identical counts for every group, policy status, and outcome. Both show a 20-point smaller observed gap under the policy, but the causal gap reduction is +20 points in one world and -20 in the other. Reviewing the same observed data cannot resolve the sign. This demonstrates a gap in the published acceptance criteria, not that the pending adapter actually accepts such a submission.",
+    "proposed_fix": "State whether the task is doctrinal, descriptive, or causal, and specify a separate acceptance rubric if more than one track is intended. For doctrinal work, use expert review against a defined legal question, jurisdiction, authorities, and counterarguments. For descriptive work, pin the population, outcome, groups, and disparity metric, and prohibit causal conclusions from descriptive comparisons. For causal work, also pin the policy contrast and estimand, require a design and explicit identification assumptions, and require uncertainty and sensitivity or partial-identification bounds. Do not certify a directional effect when defensible bounds span zero. Align the tier and adapter with the selected task rather than treating generic second-stage review as sufficient."
+  },
+  "references": [
+    "https://openalex.org/W7235819574"
+  ],
+  "model_provider": "openai"
+}

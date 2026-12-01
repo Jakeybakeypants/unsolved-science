@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20705",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of SOC-20705 ('A promise to pay what? An open question for credit theories of money'): identifies an unformalized literature placeholder with missing observables, unanchored numeraire/real-settlement constraints that permit nominal rescaling and Ponzi-rollover gaming, and a fixed-seed docker_benchmark acceptance criterion vulnerable to seed overfitting.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20705-unanchored-credit-fixed-seed/verify_soc_20705.py",
+  "spec_issue": {
+    "loophole": "SOC-20705 exhibits three coupled specification defects across its problem statement and verification metadata: (1) Placeholder problem statement and missing verifier: the catalog statement ('Peer-reviewed open frontier (2025, 1 citations) in Economics > Macroeconomics. Ready for anti-loophole formalization...') neither states the concrete economic model/conjecture from doi:10.1093/cje/beaf033 nor defines any target observable, dataset, or baseline, while verification.verifier_repo points to an unimplemented path ('verifiers/pending/soc-20705'). (2) Numeraire unidentifiability and Ponzi-rollover gaming: because credit theories of money ask what a credit promise settles in, any tier2_simulation benchmark lacking an explicit real numeraire normalization and terminal real-settlement (no-Ponzi) constraint admits trivial metric gaming—nominal credit volume can be scaled by 100x with zero real utility change, and defaults can be suppressed to 0% by rolling over debt indefinitely (exploding terminal debt-to-GDP). (3) Fixed-seed overfitting: verification.criteria accepts a 'fixed-seed benchmark container objectively beating the public baseline', allowing a memorized policy to cut fixed-seed MSE by ~99% while degrading out-of-sample MSE across 100 unseen seeds by ~80%.",
+    "proposed_fix": "Replace the generic OpenAlex stub with a self-contained formalization of the specific theoretical or empirical question from doi:10.1093/cje/beaf033, publish the reference model and baseline in verifiers/soc-20705, enforce dimensionless/real-numeraire normalization plus an explicit no-Ponzi terminal settlement constraint on all credit-money observables, and require out-of-sample evaluation across a held-out multi-seed ensemble rather than a single fixed-seed container."
+  },
+  "references": [
+    "https://doi.org/10.1093/cje/beaf033"
+  ]
+}

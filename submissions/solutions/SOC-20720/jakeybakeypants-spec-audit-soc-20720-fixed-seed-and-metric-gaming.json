@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20720",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of SOC-20720 ('Ten Open Questions for Techno-Optimists'): demonstrates quantitatively that accepting a fixed-seed local benchmark without held-out multi-seed testing enables >99% apparent error reduction via shock memorization (which generalizes ~2x worse than baseline out-of-sample) and single-seed cherry-picking by zero-skill predictors, alongside an unformalized generic statement referencing an IEEE Micro essay.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20720-fixed-seed-and-metric-gaming/verify_soc_20720.py",
+  "spec_issue": {
+    "loophole": "SOC-20720 pairs a generic catalog placeholder statement ('Peer-reviewed open frontier (2016, 1 citations) in Economics > Development Economics') with verification.tier='tier2_simulation', adapter='docker_benchmark', verifier_repo='verifiers/pending/soc-20720', compute_runs_on='contributor_local', and criteria='Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline.' This admits three concrete loopholes: (1) Fixed-seed overfitting and local evaluation trust allow a solver to memorize or overfit the exact stochastic trajectory of a single fixed seed, achieving >99% apparent MSE reduction while generalizing ~2x worse than the public baseline across unseen seeds. (2) Without a required multi-seed sample size or statistical significance threshold, a strictly inferior zero-skill noisy predictor beats the baseline on single cherry-picked seeds by chance. (3) The underlying source (doi:10.1109/mm.2016.65, IEEE Micro, 'Ten Open Questions for Techno-Optimists') is a multi-question qualitative essay with no defined econometric observables, public baseline implementation, or evaluation metric.",
+    "proposed_fix": "Replace the placeholder statement with a single concrete, formal Development Economics problem defining exact state equations, empirical dataset, baseline implementation, and scalar evaluation metric (or reclassify/retire the entry if the IEEE Micro essay cannot support a quantitative benchmark). Implement verifiers/pending/soc-20720 to run deterministically in verifier-controlled CI rather than contributor_local, replace fixed-seed approval with a hidden multi-seed held-out evaluation suite (N >= 50 unseen seeds), and require statistically significant out-of-sample improvement (paired test p < 0.01) over the locked public baseline."
+  },
+  "references": [
+    "https://doi.org/10.1109/mm.2016.65"
+  ]
+}

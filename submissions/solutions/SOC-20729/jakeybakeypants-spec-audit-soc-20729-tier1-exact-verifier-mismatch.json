@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20729",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of SOC-20729 ('OPEN QUESTIONS ON SHANAHAN'S WORKSPACE', DOI 10.1142/s179384301100073x): the catalog pairs an unformalized Cognitive Psychology commentary stub with tier1_formal / exact_numeric_verifier requiring zero approximation and a pending verifier repo, enabling trivial exact-interpolation gaming, parameter unidentifiability, and rejection of noisy empirical psychology models.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20729-tier1-exact-verifier-mismatch/verify_soc_20729.py",
+  "spec_issue": {
+    "loophole": "SOC-20729 exhibits three coupled specification defects. First, its statement is a generic 160-character catalog placeholder ('Peer-reviewed open frontier (2011, 1 citations) in Psychology > Cognitive Psychology...') that extracts no concrete theorem, equation, model class, dataset, or observable from the source paper ('Open Questions on Shanahan's Workspace', DOI 10.1142/s179384301100073x). Second, despite being an empirical/conceptual Cognitive Psychology commentary, verification is assigned to tier1_formal with adapter 'exact_numeric_verifier', criteria demanding 'exact algebraic/numeric verification with zero approximation', and an unimplemented 'verifiers/pending/soc-20729' repo. Third, as demonstrated in the attached stdlib repro script, requiring zero approximation without fixing a target model family or dataset allows (a) arbitrary rescaled parameters (k*w, k*theta) to match exact discrete workspace outputs identically (unidentifiability) and (b) an overfitted exact rational interpolator to achieve SSE = 0.0 (passing zero-approximation checks while suffering 0.41 holdout error) while any realistic cognitive model on noisy empirical data yields SSE = 0.001 > 0 and fails.",
+    "proposed_fix": "Replace the placeholder statement with a concrete, self-contained formalization or empirical benchmark derived directly from DOI 10.1142/s179384301100073x (explicitly specifying state variables, workspace broadcast axioms or behavioral datasets, complexity/identifiability constraints, and held-out evaluation splits). Either re-tier the entry to an empirical/statistical benchmark tier with explicit noise-tolerant metrics and out-of-sample checks, or provide a fully specified Lean 4 / algebraic theorem in an implemented verifier repo before accepting submissions."
+  },
+  "references": [
+    "https://doi.org/10.1142/s179384301100073x"
+  ]
+}

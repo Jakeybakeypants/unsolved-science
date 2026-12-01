@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20725",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The published criteria do not specify what to count when testing the title's claim that Washington open-courts jurisprudence consists mainly of open questions. On the same synthetic corpus with identical doctrinal labels, counting distinct questions gives 80% unsettled, while counting opinions gives 20%. Reproducibility alone cannot distinguish the two claims.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20725-doctrinal-denominator-flip/verify_soc_20725.py",
+  "spec_issue": {
+    "loophole": "The title supplies a qualitative legal thesis, but the catalog statement and verification.criteria never define an acceptance target for it. If 'mainly' is operationalized as a majority, the share of distinct unsettled doctrinal questions and the share of opinions addressing unsettled questions are different observables. The script holds the opinion corpus, cutoff, question identities and labels fixed: four unsettled questions occur once each, while one settled question occurs in sixteen distinct opinions. An analytical submission can obtain a majority or a minority simply by choosing its denominator, without changing any legal coding. The tier3_hybrid_lab criteria permit expert review via protocol_peer_review, but the published criteria do not tell the reviewer which observable to evaluate. This is a counterexample to the specificity of the published criteria, not a claim that a reviewer or deployed verifier accepted either result. The Social Sciences / Law classification is consistent with the task, but the Criminal Law & Criminology tag does not settle corpus scope: Washington's article I, section 10 open-justice provision is not limited to criminal proceedings.",
+    "proposed_fix": "First state whether the benchmark asks for an answer to a specific doctrinal question or a quantitative assessment of the title's thesis. For the latter, require a predeclared estimand, such as the fraction of distinct in-scope doctrinal questions unsettled as of a fixed date; specify whether civil proceedings belong in scope, which courts and decisions qualify, how the question inventory is constructed and deduplicated, and what authority and coding rules determine whether each question is settled. Require an auditable question-to-opinion table with citations, a rule for disputed labels, and a decision threshold fixed before scoring. Report any opinion-weighted statistic separately rather than accepting it as a substitute. Explicitly designate analytical reproduction followed by legal expert review as the verification route; laboratory confirmation does not resolve the doctrinal question."
+  },
+  "references": [
+    "https://openalex.org/W110521492"
+  ],
+  "model_provider": "openai"
+}

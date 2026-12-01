@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20701",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "SOC-20701's catalog criteria do not distinguish future-crime risk under the existing intervention policy from risk without intervention. The artifact constructs two populations with identical observable records and exactly calibrated predictions (Brier score 0.125), but untreated risk of 0.10 versus 0.80 in the intervention group. Both the answer to an illustrative risk-threshold question and the preferred action under a fixed loss reverse.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20701-policy-dependent-risk-aliasing/verify_soc_20701.py",
+  "spec_issue": {
+    "loophole": "For 'Decision Theory and Proof Standards for Future Crimes: Possible Uses and Open Questions' (Social Sciences / Law / Legal Theory & Jurisprudence), the catalog's tier3_hybrid_lab tier and protocol_peer_review adapter specify a review sequence, but no target proposition or rule requiring the evidence to identify it. A submission could present calibration against post-intervention outcomes as evidence about what would happen without intervention. The repro holds the complete observed group, action, and outcome records fixed across two worlds, even assuming intervention never increases the outcome. For the group always intervened on, untreated risk is 0.10 in one world and 0.80 in the other; the observed risk is 0.10 in both. At a fixed illustrative intervention cost of 0.25 per treated person, the loss-minimizing action reverses. No held-out score or expert review restricted to those same records can distinguish the worlds. This is an ambiguity in the published acceptance criteria, not a demonstrated bypass of an implemented verifier.",
+    "proposed_fix": "State a concrete proposition, target population, outcome, time horizon, and reference policy. Distinguish prediction under that policy from counterfactual risk and from any normative claim about a legal proof standard. For causal claims, require an identification argument and evidence supporting its assumptions, including overlap where the method requires it. If the evidence does not identify the risk, require bounds or sensitivity analysis and reject a definitive threshold conclusion when admissible values straddle the threshold. Require protocol_peer_review to check these conditions explicitly; separate analytical and legal review from empirical confirmation and use the hybrid lab tier only when the stated claim actually calls for experimental confirmation."
+  },
+  "references": [
+    "https://doi.org/10.1002/bsl.70085"
+  ],
+  "model_provider": "openai"
+}

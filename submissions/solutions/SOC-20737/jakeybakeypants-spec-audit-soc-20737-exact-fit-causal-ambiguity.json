@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20737",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "SOC-20737's published exactness criterion cannot distinguish an exact association from an identified effect of a Savings and Investments Union measure. For an illustrative household participation endpoint, all 256 potential-outcome completions reproduce the same observed records and exact +1/2 participation gap, but the average causal effect ranges from -1/4 to +3/4. This is a specification counterexample, not a test of a deployed verifier or a claim about the cited paper's results.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20737-exact-fit-causal-ambiguity/verify_soc_20737.py",
+  "spec_issue": {
+    "loophole": "The title names a broad Savings and Investments Union policy topic in Social Sciences / Economics / Finance & Financial Economics, but the published statement selects no policy question, estimand, or identification assumptions. The tier1_formal criteria accept Lean 4 / Coq or exact algebraic/numeric verification, while the exact_numeric_verifier entry, whose repository is listed as pending, specifies neither a target proposition nor how either kind of result is to be checked against it. For a plausible formalization asking whether an SIU measure raises household capital-market participation, a submission can prove the observed exposed-minus-unexposed gap exactly and label it the causal effect. In the repro, participation is 3/4 among exposed households and 1/4 among unexposed households. Holding every observed row fixed, the sharp bounds on the eight-household average causal effect are -1/4 and +3/4. Thus even the effect's sign cannot be certified by exact arithmetic on those observations. The published criterion supplies no rule requiring a reviewer to reject the substitution of association for causation.",
+    "proposed_fix": "Select one question from the source and specify its intervention, comparator, population, outcome, follow-up, and estimand. If the question is causal, state the assignment or identification assumptions and specify how evidence for them will be reviewed; otherwise require sharp bounds rather than a point effect when the data do not identify one. Reserve tier1_formal for a named proposition under explicit assumptions. If both proof and exact numeric routes remain, specify which propositions each can certify, how Lean or Coq proofs are checked, and which exact inputs and certificates the numeric verifier accepts. If the intended result is empirical, use empirical verification with a prespecified design and uncertainty rule instead of treating zero approximation as evidence of identification."
+  },
+  "references": [
+    "https://doi.org/10.1515/ecfr-2026-0027"
+  ],
+  "model_provider": "openai"
+}

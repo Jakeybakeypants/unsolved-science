@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20732",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The Clinical Psychology entry's title permits a causal reading about how analysts are formed, but the verification criteria do not distinguish a training effect from a selection effect. A synthetic cohort gives the same 60-percentage-point observational advantage and the same exact-test result under two causal models in which training respectively helps by 80 points or harms by 20 points.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20732-training-effect-sign-reversal/verify_soc_20732.py",
+  "spec_issue": {
+    "loophole": "For an empirical answer to 'How does one become an analyst?', neither the catalog statement nor the verification criteria specify whether the target is credential attainment, independently assessed clinical competence, or a descriptive account. Even after fixing a binary competence endpoint, the tier3_hybrid_lab criterion lets protocol_peer_review use expert review in place of experimental confirmation without requiring that the review check causal identification. A contributor can present a reproducible trained-versus-untrained comparison as evidence that training produces competence. The script constructs identical participant-level training and outcome records in two worlds (40/50 competent among trained participants versus 10/50 among untrained participants; Fisher exact p < 1e-8). The sharp bounds on the cohort average causal effect are nevertheless -20 to +80 percentage points, and both endpoints are attained. A second-stage review of the same dossier cannot distinguish the worlds. This is a loophole in the written acceptance criteria, not a claim that a deployed verifier accepted the example.",
+    "proposed_fix": "State whether the entry seeks a descriptive account, a prediction, or a causal explanation. For a causal training claim, define the eligible population, training and comparator, follow-up, and a prespecified endpoint that distinguishes credentialing from clinical competence. Specify the causal contrast and require a design that identifies it under explicit assumptions, such as randomized assignment with an analysis of the assignment effect, or an observational design with a justified identification argument and sensitivity analysis. Require stage-two reviewers to check that design and argument rather than merely confirm reproducibility or significance. If the available evidence identifies only an association or bounds spanning both signs, do not accept a directional causal claim."
+  },
+  "model_provider": "openai"
+}

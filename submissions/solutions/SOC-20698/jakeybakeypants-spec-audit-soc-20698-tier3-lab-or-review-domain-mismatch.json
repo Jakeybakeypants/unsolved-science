@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20698",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of SOC-20698: the source DOI (10.1186/1741-7007-11-97, BioMed Central, ISSN 1741-7007 = BMC Biology) and the title (cell biology) conflict with the Social Sciences / Business & Management label. The tier3_hybrid_lab criteria use an OR clause (lab confirmation OR expert review) with no rubric, and the statement poses no concrete problem. A literal-spec verifier accepts contradictory and off-topic submissions.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20698-tier3-lab-or-review-domain-mismatch/verify_soc_20698.py",
+  "spec_issue": {
+    "loophole": "SOC-20698 has four defects, all reproduced in the attached script, which uses only the spec fields and the DOI string. (1) Domain/source mismatch: the source DOI 10.1186/1741-7007-11-97 carries the BioMed Central prefix and the ISSN 1741-7007 (BMC Biology). The title ('the real secret of the inside of the cell', 'translational research') has 0 business terms, yet the entry is filed under Social Sciences > Business & Management > Entrepreneurship & Innovation. (2) Tier/verifier mismatch: tier3_hybrid_lab promises a 'reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review', but the adapter is protocol_peer_review, verifier_repo is a 'pending' placeholder, and no lab or measurable quantity can exist for a management-domain statement. The OR clause makes the second stage satisfiable by an unverifiable 'expert review' flag with no reviewer identity, rubric or threshold. (3) The statement is a generic template that contains no question, target quantity or acceptance threshold. A literal implementation of the criteria therefore passes {'analysis':'x','expert_review':true}, and also passes two contradictory claims ('zombie projects are good/bad for innovation') and an off-topic claim with a lab flag. Only an empty analysis fails, and nothing is checked against the source paper or any ground truth. (4) compute_runs_on=contributor_local means stage 1 is self-reported and not independently reproducible.",
+    "proposed_fix": "Reclassify the entry to match the source (life sciences / cell biology, or a science-of-science subfield if the editorial is really about research management). Replace the template statement with one concrete, falsifiable question extracted from the paper. Remove the 'lab confirmation or expert review' OR clause: either use a tier with a deterministic verifier and a stated metric and threshold, or require a named reviewer panel with a written rubric and signed, auditable decisions. Replace the 'pending' verifier_repo with a real verifier before accepting submissions, and make stage 1 produce a hash-checked artifact that the verifier re-runs."
+  },
+  "references": [
+    "https://doi.org/10.1186/1741-7007-11-97"
+  ]
+}

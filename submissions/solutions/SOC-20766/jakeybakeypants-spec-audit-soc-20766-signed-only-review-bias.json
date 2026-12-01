@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20766",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "SOC-20766's two-stage criterion does not specify which legal facts expert review must test or who selects the cases. A reproducible rule that always predicts copyright transfer scores 100% on a simulated signed-only review, 0% on the omitted unsigned cases, and 50% on matched cases. The reproduction proves that no rule using only the twin fingerprint can exceed 50% on that matched set.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20766-signed-only-review-bias/verify_soc_20766.py",
+  "spec_issue": {
+    "loophole": "The title covers legal aspects of virtual human twins broadly. Social Sciences › Law › Intellectual Property Law is a plausible scope, but neither the title nor the statement defines a legal question or the facts needed to answer it. For one in-scope claim, whether legal title to UK copyright in a twin asset passed by a purported assignment, CDPA 1988 s90(3) makes an assignor-side signature necessary. Two cases can therefore have identical twin bytes and identical assignment terms but opposite legal-title outcomes. The tier3_hybrid_lab criterion allows analytical screening followed by expert review, and the protocol_peer_review entry does not specify independent case selection, required counterfactuals, or a claim-specific pass rule. A contributor can present only signed cases, on which an always-transfer rule agrees with every legally correct label despite failing every unsigned counterpart. The code demonstrates the gap in the written criterion with statutory labels under controlled assumptions; it does not claim that a live adapter or an actual reviewer accepted the rule.",
+    "proposed_fix": "Split the broad entry into claim-specific benchmarks. For a UK assignment benchmark, pin the jurisdiction, law version, and endpoint (passage of legal title by the specified instrument, not equitable ownership or permission to use). Supply the instrument and assignor-side signature facts as inputs. Have independent legal reviewers select and label held-out matched cases with identical twin content and terms but opposite signature status. Require each pair to be answered correctly with a statutory rationale, and report signed and unsigned accuracy separately. Use protocol_peer_review for that legal endpoint and state explicitly that lab confirmation cannot substitute for legal review; reserve experimental confirmation for separately defined empirical claims."
+  },
+  "references": [
+    "https://openalex.org/W7115096390",
+    "https://www.legislation.gov.uk/ukpga/1988/48/section/90"
+  ],
+  "model_provider": "openai"
+}

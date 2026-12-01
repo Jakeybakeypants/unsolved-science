@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20392",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "A paired synthetic counterexample for retinal AI oversight shows that two review protocols can both improve accuracy from 80% to 90% with a 10% override rate while rescuing 100% versus 0% of the AI's missed referrals. The published two-stage criteria leave the oversight endpoint unspecified.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20392-aggregate-masks-missed-referrals/verify_hlth_20392.py",
+  "spec_issue": {
+    "loophole": "The title identifies human oversight quality in retinal AI, which fits the catalog's Health Sciences and ophthalmology classification, but the narrative-review title and generic statement leave the clinical task and oversight estimand open. The tier3_hybrid_lab criteria and protocol_peer_review adapter describe screening followed by lab confirmation or expert review without requiring that either stage measure correction of missed referrals. On the same 200 synthetic cases with identical AI predictions and reference labels, two policies each make 20 beneficial overrides and reach 90% accuracy from an 80% baseline. One corrects all 20 missed referrals and has 100% sensitivity. The other corrects 20 false alarms, leaves all 20 missed referrals in place, and has 80% sensitivity. Under the written criteria, a reproducible aggregate accuracy gain could be reviewed and credited as evidence of effective oversight without demonstrating any recovery of AI misses. The example establishes ambiguity in the published criteria.",
+    "proposed_fix": "Specify the retinal referral indication, target population, reference standard, and paired AI-only and clinician-plus-AI decisions on the same held-out cases. For a claim of improved detection, prespecify a minimum rescue rate among reference-positive cases missed by AI and a maximum rate of new misses among reference-positive cases correctly flagged by AI. Prespecify acceptable false-referral changes, minimum endpoint denominators, and uncertainty bounds that account for reader and case clustering where applicable. Require protocol_peer_review to check these endpoints at screening and to verify independent paired clinical reader-study evidence at confirmation before crediting empirical oversight performance."
+  },
+  "model_provider": "openai"
+}

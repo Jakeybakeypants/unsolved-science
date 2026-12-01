@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20755",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12 standard library"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "For Kaoru Examination Open-Question Format (Social Sciences / Education / Assessment & Evaluation), the published tier3_hybrid_lab criteria and protocol_peer_review adapter do not require evidence that separates format effects from grader severity. A standard-library reproduction constructs two scoring models with identical learner-level records and an apparent +8-point advantage, but opposite same-rater format effects (+8 versus -8).",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20755-format-rater-confounding/verify_soc_20755.py",
+  "spec_issue": {
+    "loophole": "The published criteria require reproducible screening followed by experimental lab confirmation or expert review, but specify neither a scoring estimand nor a design that identifies it. For a claim that the open-question format improves scores, an allowed-by-the-written-criteria evidence package can pair the same learners across formats while assigning a different grader to each format. The reproduction gives two additive scoring models whose 48 observed records are exactly equal, even with learner, format, and grader IDs retained. All 24 paired differences favor the open format, yielding a nominal one-sided sign-test p-value of about 5.96e-8, yet the same-rater format contrast is +8 in one model and -8 in the other. Recomputing the result or repeating the same grading assignment cannot distinguish the models. This is an identification failure in the published criteria, not a claim that the pending verifier accepted a submission or that the source study used this design.",
+    "proposed_fix": "State the source-derived assessment claim and its primary outcome explicitly. For a claim about comparable scores, define the learner population, scoring scale, rubric, target grader population, and minimum effect of interest. Require randomized or counterbalanced format assignment with comparable items and a crossed or otherwise identifiable grader assignment: multiple graders should score work from both formats, with randomized allocation and blinding to hypotheses and learner identity where feasible. Require a prespecified estimator and uncertainty rule that account for learner, item, and grader dependence. Make protocol_peer_review check the actual assignment and scoring records for format-grader aliasing; expert review of a confounded result should not count as confirmation of the claimed format effect."
+  },
+  "references": [
+    "https://doi.org/10.13140/rg.2.2.25790.24647"
+  ],
+  "model_provider": "openai"
+}

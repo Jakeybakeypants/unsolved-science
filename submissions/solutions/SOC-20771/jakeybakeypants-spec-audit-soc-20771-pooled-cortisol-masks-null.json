@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20771",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "A synthetic 4,000-person cohort exposes an estimand loophole in SOC-20771: cortisol, neuroticism, and trauma all show positive pooled associations with PTSD after multiple-testing correction, yet the cortisol risk difference is exactly zero within every neuroticism-by-trauma stratum. The published criteria do not distinguish an answer about pooled association from one about association conditional on the other named variables.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20771-pooled-cortisol-masks-null/verify_soc_20771.py",
+  "spec_issue": {
+    "loophole": "The title asks whether cortisol levels, neuroticism, and traumatic events are associated with PTSD without specifying whether the claim concerns three marginal associations or an association for each variable conditional on the others. The Social Sciences / Clinical Psychology classification fits the PTSD question but does not resolve that distinction. In the synthetic cohort, a contributor reporting only pooled tests can claim positive associations for all three variables: the PTSD risk differences are +28, +40, and +20 percentage points, respectively, and all three Pearson tests reject after Bonferroni correction. Yet the cortisol contrast is exactly zero in each joint stratum, with both cortisol groups represented, so standardizing to any common distribution of those strata still gives zero. Both analyses are reproducible and answer distinct questions. The tier3_hybrid_lab criteria specify screening followed by lab confirmation or expert review, but give the protocol_peer_review adapter no rule for choosing the estimand. Repeating the same pooling in a confirmation study would not resolve the ambiguity. This demonstrates a gap in the published criteria, not acceptance by an implemented verifier or a result about real PTSD data.",
+    "proposed_fix": "State a primary estimand for each named variable and whether the overall claim requires all three associations. For a conditional cortisol claim, prespecify the cortisol contrast, the justified adjustment variables, the target population and standardization weights, the overlap requirement, and the uncertainty and multiplicity rules. For a marginal claim, explicitly label it marginal and do not treat it as evidence of an association conditional on the other variables. Prespecify the cortisol sampling schedule and PTSD assessment window. Require both validation stages, including expert review when used in place of lab confirmation, to evaluate the same registered estimands against explicit acceptance criteria."
+  },
+  "references": [
+    "https://doi.org/10.1111/pcn.13776"
+  ],
+  "model_provider": "openai"
+}

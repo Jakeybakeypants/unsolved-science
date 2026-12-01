@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20768",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of SOC-20768 (ECtHR Ukraine and the Netherlands v Russia, right to life, lex specialis vs harmonious interpretation): the tier3_hybrid_lab tier and 'experimental lab confirmation' criteria are mismatched with a legal-interpretation question, the verifier is a pending stub, and the statement has no problem-specific content. Repro script shows opposite legal conclusions score identically.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "SOC-20768 is a doctrinal international-law question (harmonious interpretation, lex specialis, IHL-compliance, right to life in an inter-state ECtHR case), but verification.tier is tier3_hybrid_lab with the generic criteria 'reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review'. No lab experiment or computable in-silico observable exists for this question, so stage 1 and stage 2 are undefined except for the 'expert review' escape clause. verifier_repo is 'verifiers/pending/soc-20768', so no executable checker exists. The statement is a catalog template that shares zero problem-specific keywords with the title and states no falsifiable proposition, such as which norm prevails or what test applies. The only deterministic gate is schema validity: the repro shows that two contradictory legal conclusions and a 25-character gibberish summary all receive identical scores. Acceptance therefore depends on unspecified reviewer discretion, which makes the entry gameable by any fluent text and impossible to benchmark.",
+    "proposed_fix": "Reclassify the verification tier as expert/rubric-based and drop the lab and in-silico language. State one concrete, decidable question, for example whether ECHR Art. 2 is to be interpreted in harmony with IHL or displaced by it under lex specialis in the Ukraine and the Netherlands v Russia facts. Fix the authoritative sources (judgment paragraphs, ICJ and ECtHR case law), and give an explicit rubric with required citations, a list of counter-arguments that must be addressed, and a multi-reviewer agreement threshold. Replace the pending verifier stub with that rubric or retire the machine-verified claim."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20768-legal-question-lab-tier-mismatch/verify_soc_20768.py"
+}

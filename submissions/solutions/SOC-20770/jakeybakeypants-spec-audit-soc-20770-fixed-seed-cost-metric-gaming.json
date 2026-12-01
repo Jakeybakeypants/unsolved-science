@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20770",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of SOC-20770 ('COSTS OF EXECUTIVE PROCEDURE: SOME OPEN QUESTION'): the problem omits the formal problem statement, defines no cost objective or trade-off weights between procedural delay and substantive error costs, points to an unimplemented pending verifier computed locally, and explicitly permits fixed-seed benchmark claims that can be gamed via fixed-seed overfitting or degenerate single-component cost minimization.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20770-fixed-seed-cost-metric-gaming/verify_soc_20770.py",
+  "spec_issue": {
+    "loophole": "SOC-20770 has three coupled specification and verification loopholes. First, its statement is a generic catalog placeholder ('Peer-reviewed open frontier (2024, 0 citations) in Economics > Political Economy') with no formal model, endogenous variables, or mathematical definition of 'costs of executive procedure' (e.g., whether costs measure administrative delay/compliance burden, substantive decision errors, or a weighted social-welfare composite). Second, verification.criteria explicitly rewards a 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline' while verification.verifier_repo is an unimplemented placeholder ('verifiers/pending/soc-20770') and compute_runs_on is 'contributor_local'. As demonstrated quantitatively in the attached pure-stdlib repro script, a policy memorized to a single fixed seed (seed=42) beats the interior baseline by over 40% on that fixed seed while degrading mean social cost by over 35% across 500 fresh out-of-sample seeds. Third, without specified trade-off weights between procedural burden and error/accountability costs, degenerate extremes (zero procedural review minimizing delay cost to 0.000, or maximal review minimizing error cost while exploding administrative burden) trivially 'beat the baseline' under selectively chosen cost metrics.",
+    "proposed_fix": "Replace the placeholder statement with a concrete, self-contained formalization extracted from OpenAlex W7220297546 specifying the institutional game/model, exogenous shock distribution, baseline policy, and explicit composite social-cost objective with fixed or Pareto-dominance evaluation across both administrative delay and decision-error dimensions. Update verification.criteria to require held-out multi-seed evaluation (e.g., >=500 independent test seeds unseen during policy tuning) executed by a deterministic, implemented verifier container rather than contributor-chosen fixed-seed benchmarks."
+  },
+  "references": [
+    "https://openalex.org/W7220297546"
+  ]
+}
