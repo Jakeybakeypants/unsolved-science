@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20677",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20677 (Letter on horizontal aorta in TAVR, EuroIntervention 2020). The entry has no concrete problem, never defines 'horizontal aorta' (angle cutoff, measurement method, endpoint), and pairs a source letter with tier3_hybrid_lab / protocol_peer_review criteria demanding in-silico screening plus lab confirmation. A stdlib simulation shows that the undefined cutoff lets pure-noise data pass as significant at a much higher rate than 5%.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "HLTH-20677 wraps a short 2020 letter ('several open questions') with a template statement and no concrete, testable problem. 'Horizontal aorta' is never defined: no aortic root angulation cutoff (the literature uses many, roughly 30-70 degrees), no imaging modality or measurement protocol (CT versus fluoroscopy, plane, landmark), no endpoint (paravalvular leak, pacemaker, device success, mortality), no cohort or sample size, and no statistical test or multiplicity rule. The verification block (tier3_hybrid_lab, adapter protocol_peer_review, verifier_repo verifiers/pending) has generic criteria ('reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review') that fit neither a clinical-anatomy question nor any numeric acceptance rule. There is also no wet-lab model for aortic angulation, and the verifier is pending, so acceptance rests on unspecified expert opinion. Because cutoff, outcome and test can all be chosen after seeing the data, a submitter can threshold-shop. The attached script simulates null cohorts (n=300, outcome independent of angle). A pre-specified 48 degree cutoff gives about 5% false positives, but picking the best of 31 cutoffs (35-65 degrees) gives several times more. The same cohort is also labelled 'horizontal' for anywhere from nearly all patients (30 degrees) to a small minority (70 degrees) depending on the cutoff. The criteria cannot reject such results.",
+    "proposed_fix": "Replace the template with a concrete problem. Fix the definition of horizontal aorta (modality, plane, landmarks, a single pre-registered angle cutoff or a continuous-angle analysis). Name one primary endpoint (for example moderate-or-greater paravalvular regurgitation per VARC-3 at 30 days) and a minimum cohort size or public dataset. Pre-register the statistical test with multiplicity correction (Bonferroni or Holm if several cutoffs are examined) and require an effect size with a confidence interval, plus an external-cohort replication. Drop the lab-confirmation stage or reclassify the tier to a clinical or observational-cohort verifier, with explicit numeric pass/fail thresholds instead of generic expert review."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20677-horizontal-aorta-undefined-threshol/verify_hlth_20677.py",
+  "references": [
+    "https://doi.org/10.4244/eij-d-19-00709l"
+  ]
+}

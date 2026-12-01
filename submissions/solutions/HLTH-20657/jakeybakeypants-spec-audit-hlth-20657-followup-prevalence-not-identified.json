@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20657",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "HLTH-20657 specifies a two-stage review process but does not distinguish prevalence among assessed patients from prevalence in the eligible cohort. A deterministic synthetic example gives reviewers identical records with 20% impairment among assessed survivors, yet the true cohort prevalence is 16% in one world and 44% in the other. The data alone identify only a 12%–52% interval.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20657-followup-prevalence-not-identified/verify_hlth_20657.py",
+  "spec_issue": {
+    "loophole": "The plural title 'Open Questions over the COVID-19 Pandemic' and the catalog statement set no single clinical endpoint or target population. Health Sciences / Medicine & Clinical Sciences / Infectious Disease is a reasonable classification, but it does not resolve those choices. For an illustrative question within that scope—day-90 functional impairment among eligible hospital survivors—the tier3_hybrid_lab criteria require reproducible screening followed by lab confirmation or expert review under protocol_peer_review, but do not require a denominator, a missing-outcome analysis, or independent outcome ascertainment when review substitutes for confirmation. A contributor could label 120/600 assessed survivors (20%) as the prevalence in all 1,000 eligible survivors. Both stages could reproduce the arithmetic from identical patient-level records, but completing the 400 missing outcomes in two different ways gives 16% or 44% cohort prevalence, reversing a decision at an illustrative 25% threshold. Expert review of the same records cannot distinguish those worlds. This demonstrates a gap in the written acceptance criteria, not an observed acceptance by the pending verifier or a claim about the cited paper.",
+    "proposed_fix": "Split the umbrella entry into scoped questions with separate acceptance criteria. For a follow-up prevalence question, predefine the eligible population, time origin, follow-up window, impairment instrument and cutoff, denominator, and missing-outcome decision rule. Require the report to distinguish assessed-patient prevalence from cohort prevalence and show sharp missing-outcome bounds unless independently ascertained outcomes or justified identifying assumptions support narrower inference. Require sensitivity analysis for assumption-based estimates. For a threshold claim, predefine how sampling uncertainty and missing outcomes enter the decision, and mark results inconclusive when the resulting uncertainty crosses the threshold. Specify that protocol peer review verifies this evidence and cannot substitute for missing outcome data; a laboratory readout is not required for this clinical endpoint."
+  },
+  "references": [
+    "https://doi.org/10.5005/jp-journals-11005-0027"
+  ],
+  "model_provider": "openai"
+}

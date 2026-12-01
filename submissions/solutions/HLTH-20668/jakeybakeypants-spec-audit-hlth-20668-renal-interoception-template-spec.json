@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20668",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20668 ('Renal interoception: form, function, and open questions'). The statement is a pure catalog template that never uses the title. The tier3 criteria have no endpoint, metric or threshold. The subfield (Cardiology) conflicts with the source journal (Current Opinion in Neurobiology, DOI code conb). The hybrid-lab tier does not fit a pending, peer-review-only adapter running on contributor_local. A repro script demonstrates each point.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "HLTH-20668 wraps a short review-style title ('form, function, and open questions') with no concrete problem. (1) The statement is generated only from (year, citations, field, subfield) and contains none of the title's topic words (renal, kidney, interoception). The repro regenerates it byte-for-byte from those four fields. (2) The criteria ('Two-stage validation: reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review') contain zero digits, endpoints, metrics, datasets or hypotheses. The target is therefore unidentifiable: a vacuous submission, a claim that renal afferents project centrally, and its direct negation all satisfy the only predicate derivable from the text. (3) Stage 2 is an OR, so 'expert review' alone satisfies it and no wet-lab confirmation is ever required, despite tier3_hybrid_lab. The adapter is a single protocol_peer_review, the verifier_repo is a 'pending' stub, and compute_runs_on is contributor_local, so no machine-checked stage 1 exists and the lab stage cannot run locally. (4) The DOI 10.1016/j.conb.2025.103067 is in Current Opinion in Neurobiology, and the topic is kidney-brain sensory signalling. The subfield 'Cardiology & Cardiovascular Medicine' is a misclassification, and neuroscience/nephrology/physiology would fit better.",
+    "proposed_fix": "Replace the template with one concrete, falsifiable question taken from the source review. An example is the identity and central projection of renal sensory afferent subtypes, stated with a named species, assay, effect-size threshold and required dataset. Make the criteria an explicit rubric: pre-registered endpoint, quantitative acceptance threshold, data or code artifact, and an AND (not OR) between the computational stage and independent lab replication. Ship a real verifier in verifiers/ instead of a 'pending' stub, and reclassify the subfield to Neuroscience (autonomic/sensory) or Nephrology/Physiology."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20668-renal-interoception-template-spec/verify_hlth_20668.py",
+  "references": [
+    "https://doi.org/10.1016/j.conb.2025.103067"
+  ]
+}

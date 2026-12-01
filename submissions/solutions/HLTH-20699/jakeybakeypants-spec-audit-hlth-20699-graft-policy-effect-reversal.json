@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20699",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "An exact counterexample shows that a reproducible benchmark can beat a public baseline at predicting observed outcomes while failing to identify whether selective graft engineering helps or harms patients. Two transplant-outcome models have identical observed treatment and outcome distributions, but their population-wide effects are opposite: a 10-percentage-point reduction versus a 10-percentage-point increase in failure risk.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20699-graft-policy-effect-reversal/verify_hlth_20699.py",
+  "spec_issue": {
+    "loophole": "The title and Health Sciences / Oncology classification give a clinical transplant context, but the statement names neither a specific open question nor a clinical estimand. The tier2_simulation tier and docker_benchmark adapter can test reproducibility; the published criterion requires only that a simulation or fixed-seed container beat a public baseline. It does not require the scored observable to identify comparative clinical benefit. In the repro, the same Bayes-optimal observed-outcome predictor scores 0.2075 against a prevalence-only baseline of 0.2100 in two worlds. Both show 35% failure after observed pan depletion and 25% after observed selective engineering. Yet switching the whole target population from pan to selective reduces risk by 10 percentage points in one world and raises it by 10 in the other. Exact equality of the observed joint laws means that fresh seeds or more samples of the same variables cannot resolve the reversal. This is a counterexample to the sufficiency of the published criterion, not a claim about the pending adapter's implementation or real clinical effects.",
+    "proposed_fix": "State which open question the benchmark addresses and what claim a pass supports. If the goal is comparative clinical benefit, define the target population, both intervention policies, a prespecified clinical endpoint and follow-up horizon, and the causal risk contrast. For tier2_simulation, have the verifier control held-out scenarios with known intervention outcomes, including observationally indistinguishable cases with opposite effects. If the supplied inputs do not identify the effect, require valid bounds or a declaration of non-identifiability rather than a forced point estimate. If the goal is only observed-outcome prediction, label it as such and do not treat a predictive score as evidence of treatment benefit."
+  },
+  "references": [
+    "https://doi.org/10.3390/jcm15218407"
+  ],
+  "model_provider": "openai"
+}

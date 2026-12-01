@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20701",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "For the Health Sciences / Oncology task of prioritizing referrals for advanced colorectal neoplasia in Thailand, a deterministic counterexample shows that beating a baseline on recorded diagnoses need not improve case capture. Two cohorts with identical recorded data and identical 6% true prevalence give the candidate the same 8-percentage-point advantage among verified referrals, but it captures 40 more true cases in one cohort and 40 fewer in the other at the same 1,000-slot capacity.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20701-hidden-outcome-yield-reversal/verify_hlth_20701.py",
+  "spec_issue": {
+    "loophole": "The tier2_simulation criterion for docker_benchmark requires a reproducible baseline win but does not define the clinical endpoint denominator or how disease status is ascertained for people without diagnostic workup. A fixed-seed benchmark can therefore count positivity only among worked-up referrals, rewarding a policy that captures fewer true cases at the same capacity. In the repro, the baseline has 16 positives among 200 worked-up referrals and the candidate has 32 among 200. With the same recorded data, the same overall prevalence, and the same 1,000 referrals per policy, the true case counts are 40 versus 80 in one admissible completion and 80 versus 40 in another. No score computed solely from the recorded cohort can distinguish those completions. This is a counterexample to the published criterion's sufficiency, not a claim about missingness in the source study or an implemented verifier in the pending repository.",
+    "proposed_fix": "Define the eligible Thai target population, reference-standard definition and ascertainment window for advanced colorectal neoplasia, and a common referral budget and tie rule. Require the candidate and a frozen public baseline to be scored on the same cohort by true cases captured per referral slot at that budget. For tier2_simulation, use evaluator-controlled outcomes for every simulated participant, including those without simulated workup, and label the result as simulator performance rather than clinical validation. If using clinical data, require complete reference ascertainment or a prespecified probability-sampled verification design with known nonzero inclusion probabilities and uncertainty estimates. When only selectively verified labels are available and yield is not identified, report sensitivity bounds rather than accepting a complete-case baseline win."
+  },
+  "model_provider": "openai"
+}

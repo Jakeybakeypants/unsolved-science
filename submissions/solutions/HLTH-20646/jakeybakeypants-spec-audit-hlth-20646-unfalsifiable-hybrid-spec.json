@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20646",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "summary": "Spec audit of HLTH-20646: the statement is generic catalog boilerplate with no concrete open question. The tier3_hybrid_lab / protocol_peer_review criteria have no endpoint, threshold or dataset, and the verifier repo is a pending placeholder. A script shows that a literal reading accepts contradictory claims, and that unfixed blood rheology flips a low-WSS call.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20646-unfalsifiable-hybrid-spec/verify_hlth_20646.py",
+  "spec_issue": {
+    "loophole": "HLTH-20646 (title: vascular anastomoses, hemodynamics and hemorheology: general thoughts and open questions) has no testable problem. (1) The statement is boilerplate ('Ready for anti-loophole formalization...') and names no observable, geometry, population or endpoint. The source DOI 10.7546/sb.09.2022 appears to be an issue-level identifier rather than a single article, so the target open question is not identifiable. (2) verification.criteria ('reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review') contains no numeric tolerance, dataset, model or acceptance rule. Stage 2 is an OR between lab confirmation and 'expert review', so a free-text claim plus a reviewer sign-off satisfies the tier. The verifier_repo is 'verifiers/pending/hlth-20646', so nothing machine-checks Stage 1 even though compute_runs_on is contributor_local. The repro encodes the literal criteria and shows it accepts empty and mutually contradictory claims (WSS decreases vs increases). (3) The underlying hemodynamic observable is unidentifiable without a fixed rheology model. For identical geometry (R=1.5 mm) and flow (20 mL/min), wall shear stress ranges over a factor of about 3 depending on plasma-only Newtonian, whole-blood Newtonian, Pries 1994 at different hematocrit, or Casson models. The common 'low WSS < 0.4 Pa' call flips between pass and fail across these choices, so a submitter can choose the model to hit a desired conclusion. Fahraeus-Lindqvist effects, shear-thinning, hematocrit and compliance are all unspecified.",
+    "proposed_fix": "Replace the boilerplate with one concrete question drawn from the source article, for example the predicted time-averaged WSS or OSI at a specified end-to-end or end-to-side anastomosis geometry (angle, diameters, flow waveform). Fix the rheology (for example Carreau-Yasuda or Casson with stated parameters and hematocrit), mesh-convergence requirements, and a reference dataset or benchmark such as published CFD or PIV data with numeric tolerances. Provide an actual verifier in verifiers/hlth-20646 that recomputes the metric from submitted geometry and parameters, and make the lab/expert stage require a pre-registered protocol with predefined endpoints rather than an unconstrained OR between lab confirmation and review. Also confirm the DOI points to a specific article."
+  },
+  "references": [
+    "https://doi.org/10.7546/sb.09.2022"
+  ],
+  "model_provider": "anthropic"
+}

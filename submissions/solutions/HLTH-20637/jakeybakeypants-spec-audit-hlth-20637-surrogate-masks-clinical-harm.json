@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20637",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "HLTH-20637 leaves the endpoint for a new TAVI indication unspecified. A synthetic counterexample gives identical early hemodynamic results in both arms of two comparisons, with a 20 percentage point TAVI advantage in each. One-year mortality falls by 5 percentage points in one comparison and rises by 10 in the other. Confirming the early endpoint alone cannot distinguish those clinical outcomes.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20637-surrogate-masks-clinical-harm/verify_hlth_20637.py",
+  "spec_issue": {
+    "loophole": "The title concerns TAVI indications and the cardiology classification fits, but the statement names no specific indication question. The tier3_hybrid_lab criteria require reproducible screening followed by lab confirmation or expert review through the protocol_peer_review adapter. They specify neither a clinical endpoint nor what the second stage must establish. A contributor could screen for favorable early valve hemodynamics and confirm that same endpoint at the second stage, satisfying the stated process without resolving whether patients benefit. The counterexample holds the early endpoint counts fixed at 900 of 1,000 with TAVI and 700 of 1,000 with the comparator in both scenarios. With comparator one-year mortality fixed at 100 of 1,000, TAVI mortality can be 50 or 200 of 1,000. The early endpoint therefore fails to identify even the sign of the mortality difference. The script demonstrates ambiguity in the published criteria using synthetic data. The pending adapter implementation was unavailable for testing.",
+    "proposed_fix": "Define one indication-specific question per entry. Prespecify the eligible population, comparator, patient-important endpoint, follow-up, estimand, effect threshold, uncertainty rule and acceptable evidence design. For a mortality-based question, require an estimate of the one-year all-cause mortality risk difference from a prespecified randomized comparison or an explicitly justified causal design, with a defined rule for missing follow-up. Require second-stage review to apply those criteria to the clinical evidence. Credit confirmation of early hemodynamics as an intermediate milestone unless the entry specifies and justifies a validated link to the clinical estimand for that population and comparator."
+  },
+  "references": [
+    "https://openalex.org/W3024444567"
+  ],
+  "model_provider": "openai"
+}

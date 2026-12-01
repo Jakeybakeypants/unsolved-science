@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20717",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "summary": "Spec audit of HLTH-20717 (psychodrama for smoking addiction, 'open question due to insufficient data'): the entry defines no primary endpoint, population, comparator, sample size, alpha or multiplicity rule, and pairs a behavioral-therapy question with a generic tier3_hybrid_lab / protocol_peer_review template that requires 'in-silico screening' and 'lab confirmation' that do not exist for psychodrama. A stdlib simulation shows endpoint shopping inflates null false positives, a fixed seed can 'confirm' a null effect, and small trials cannot separate no-effect from insufficient data.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "HLTH-20717's statement is a generic catalog template ('Ready for anti-loophole formalization') and never states a falsifiable claim. The title's conclusion is 'insufficient data', which is itself the unresolved state, so no acceptance condition is defined. verification.criteria ('reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review') does not fit a behavioral psychotherapy question: psychodrama has no in-silico model and no wet-lab assay, and 'expert review' via protocol_peer_review has no numeric pass/fail threshold. No primary endpoint is fixed (7-day point prevalence, continuous abstinence, CO-verified vs self-reported quit, cigarettes/day reduction), nor population, comparator (waiting list, CBT, NRT), sample size, alpha, multiplicity correction, or pre-registration. The repro simulates a NULL trial (n=30/arm, identical 15% quit rate, 5 correlated endpoint definitions). Choosing the best of 5 endpoints raises the false-positive rate well above the single pre-specified endpoint (over 1.5x, and above 5%), the verdict flips with endpoint choice in a sizeable share of trials, a fixed seed is found within a few dozen tries that gives p<0.05 for a null intervention, and a real 15% to 25% quit-rate effect is detected under 35% of the time at this size. A contributor can therefore claim either efficacy or 'no effect' with equal plausibility, and the criteria cannot distinguish genuine absence of effect from underpowered data. The subfield 'Pulmonary & Critical Care' is also a questionable fit for a psychotherapy/addiction-medicine question.",
+    "proposed_fix": "Replace the template statement with a concrete, pre-registered estimand: a single primary endpoint (e.g. CO-verified (<10 ppm) continuous abstinence weeks 9-26), a defined population, comparator and minimum clinically important difference (e.g. risk difference of 10 percentage points), a minimum sample size from a power calculation (e.g. 80% power at two-sided alpha 0.05), a multiplicity rule for secondary endpoints, and a requirement that raw trial-level data and an analysis script run with several seeds. Change the tier/adapter to a clinical-evidence (systematic review / meta-analysis) verifier with numeric acceptance thresholds, and reclassify the subfield to Psychiatry / Addiction Medicine or Tobacco Control."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20717-psychodrama-smoking-no-endpoint/verify_hlth_20717.py",
+  "references": [
+    "https://doi.org/10.53127/tblg-2025-a019"
+  ],
+  "model_provider": "anthropic"
+}

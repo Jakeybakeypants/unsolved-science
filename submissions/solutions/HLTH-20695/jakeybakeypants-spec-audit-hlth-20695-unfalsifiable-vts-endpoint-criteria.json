@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20695",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20695 (venous thoracic outlet syndrome surgery, EJVS 2026): the entry is a generic template with no concrete problem, the tier3_hybrid_lab / protocol_peer_review criteria are logically ambiguous and need no lab work for a clinical surgical question, 'favourable outcomes' has no defined endpoint or denominator, and the subfield is Neurology & Neurosurgery rather than vascular surgery. A stdlib-only script demonstrates both the parse ambiguity and a fixed cohort that is favourable or not depending on the endpoint chosen.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20695-unfalsifiable-vts-endpoint-criteria/verify_hlth_20695.py",
+  "spec_issue": {
+    "loophole": "(1) No concrete problem: the statement is a catalog template ('Ready for anti-loophole formalization') and never states an open question from the source paper (doi 10.1016/j.ejvs.2026.10.040), although the title says 'Favourable Outcomes, Open Questions'. (2) Unfalsifiable target: 'favourable outcomes' has no endpoint (venous patency, symptom resolution, QoL score, re-thrombosis), no denominator (per-protocol vs intention-to-treat, handling of loss to follow-up or unimaged patients), no follow-up horizon and no threshold. The repro takes one fixed hypothetical cohort (N=100, 10 lost, 15 unimaged, 60/75 patent, 63 symptom-free, 81 improved) and shows that seven defensible endpoint definitions give success rates from 60% to 90%, so the same data are both favourable and not favourable at an 80% threshold; the choice can be made post hoc. (3) Ambiguous criteria: 'Two-stage validation: in-silico/analytical screening followed by experimental lab confirmation or expert review' parses as (screen AND lab) OR expert, or as screen AND (lab OR expert). The two readings disagree on 2 of 8 input combinations, notably a submission with no screening and only an expert opinion. (4) Tier/adapter mismatch: tier3_hybrid_lab implies a wet lab, but this is a clinical surgical outcomes question where no lab assay applies. The 'or expert review' branch makes the lab stage optional, so protocol_peer_review reduces to an unspecified human opinion with no rubric, quorum or reproducible pass/fail. verifier_repo 'verifiers/pending/hlth-20695' is a placeholder, so nothing machine-checkable exists. (5) Misclassification: venous TOS is a vascular compression and thrombosis condition treated by vascular surgeons, published in the European Journal of Vascular and Endovascular Surgery, but the subfield is 'Neurology & Neurosurgery' (the neurogenic TOS topic).",
+    "proposed_fix": "Replace the template with one concrete question from the paper, e.g. 'Among adults undergoing first-rib resection plus venolysis for chronic venous TOS, what is the 12-month primary venous patency on duplex or venography?'. Pre-specify the endpoint using SVS reporting standards, the denominator (intention-to-treat, missing = failure, with a per-protocol sensitivity analysis), the follow-up horizon and a numeric non-inferiority or superiority threshold with a confidence-interval rule (e.g. Wilson lower bound >= X). Replace the criteria with an unambiguous formula, e.g. 'pass iff pre-registered analysis plan AND de-identified data re-analysis reproduces the estimate within tolerance AND at least 2 independent expert reviewers score >= rubric threshold'. Drop tier3_hybrid_lab in favour of a clinical-data tier, ship a real verifier in verifiers/hlth-20695 instead of the pending placeholder, and reclassify the subfield to Vascular Surgery / Cardiovascular Medicine."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.ejvs.2026.10.040"
+  ]
+}

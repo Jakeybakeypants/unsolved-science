@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20686",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "Exact synthetic counterexample for HLTH-20686: two policy worlds produce identical observed adult cannabis use disorder records and the same reproducible −2 percentage-point difference-in-differences estimate, yet legalization raises risk by 4 points in one world and lowers it by 4 points in the other. The published criteria do not require evidence that distinguishes these worlds before accepting a causal claim.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20686-legalization-effect-sign-reversal/verify_hlth_20686.py",
+  "spec_issue": {
+    "loophole": "The title asks about legalization broadly, while the Health Sciences / Psychiatry & Mental Health classification does not select an outcome or policy contrast. Even after narrowing the question to the first-year effect of adult-use retail legalization on adult cannabis use disorder in adopting jurisdictions, tier3_hybrid_lab and protocol_peer_review require reproducible screening followed by lab confirmation or expert review but specify no causal identification requirement. The script constructs two finite populations with identical observed individual outcome records: adopting risk falls from 12% to 10% and comparison risk stays at 12%. A reproducible analysis can report −2 percentage points as a policy benefit, but the adopting jurisdiction's unobserved risk without legalization is 6% in one world and 14% in the other, yielding true effects of +4 and −4 points. The gap in untreated trends is −6 points or +2 points, respectively. Reproducing the calculation or confirming a laboratory mechanism does not identify that gap. An expert could reject the causal claim, but the written criteria do not require reviewers to distinguish a reproducible association from an identified policy effect. This is a specification counterexample, not a claim about a live verifier or a real policy effect.",
+    "proposed_fix": "Narrow the title and statement to a registered policy contrast, such as opening licensed adult-use retail versus not opening it during the same period, and define eligibility, the target adult population, the diagnostic outcome and denominator, follow-up, and the causal estimand. For a policy-effect claim, make independent review of the empirical identification design mandatory: specify credible comparison jurisdictions, treatment timing, concurrent policy changes, potential spillover, and uncertainty at the level of policy assignment. For difference-in-differences, require an explicit justification for the counterfactual trend assumption and a prespecified sensitivity analysis for departures from it; if the supported effect interval includes both harm and benefit, do not accept a directional claim. Retain protocol_peer_review for this evidentiary check, but use a policy-evidence tier or make clear that lab confirmation alone cannot validate the jurisdiction-level effect."
+  },
+  "references": [
+    "https://doi.org/10.15354/si.14.ed001"
+  ],
+  "model_provider": "openai"
+}

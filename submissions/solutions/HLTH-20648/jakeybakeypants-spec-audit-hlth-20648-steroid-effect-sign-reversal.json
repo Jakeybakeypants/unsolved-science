@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20648",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "An exact counterexample shows that reproducible observational screening can report a 20-point reduction in pediatric wheeze treatment failure when the actual causal effect is a 4-point increase. The published review criteria do not require evidence that distinguishes these cases.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20648-steroid-effect-sign-reversal/verify_hlth_20648.py",
+  "spec_issue": {
+    "loophole": "The title asks a clinical treatment question in Health Sciences / Pulmonary & Critical Care, but the catalog statement and verification criteria do not distinguish predicting outcomes from estimating the effect of giving corticosteroids. The tier3_hybrid_lab criteria allow reproducible analytical screening followed by lab confirmation or expert review, and the protocol_peer_review adapter has no stated requirement to establish clinical causal identification. The artifact uses a hypothetical seven-day failure endpoint such as an unscheduled wheeze-related revisit or admission. Two worlds with treatment overlap in both baseline severity strata have exactly the same observable treatment-by-outcome distribution: 20% failure among treated children and 40% among untreated children. The same calibrated predictor has population Brier score 0.20 in both. Yet giving versus withholding the course changes risk by -20 percentage points in one world and +4 in the other. Held-out data with the same recorded variables cannot distinguish them, even with unlimited sample size. A reviewer could demand stronger evidence, but the published criteria do not require it. This is a specification-level counterexample, not a claim that a live verifier accepted a submission.",
+    "proposed_fix": "Define a target trial before scoring: eligibility and time zero, the corticosteroid regimen and comparator with background care, a patient-relevant endpoint and follow-up, and the target population and causal estimand. Require the protocol reviewer to check randomized clinical evidence or an explicit identification strategy that addresses confounding, overlap, and missing outcomes. Prespecify uncertainty and sensitivity analyses and the decision rule for benefit, harm, or inconclusive evidence. Credit reproducible screening or mechanistic lab findings as milestones, not as confirmation of clinical benefit; expert review should assess whether the evidence identifies the clinical effect, not substitute for that evidence."
+  },
+  "references": [
+    "https://doi.org/10.5603/arm.a2019.0035"
+  ],
+  "model_provider": "openai"
+}

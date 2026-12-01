@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20714",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20714 (SLE and Epstein-Barr virus review, Clinical Chemistry 2026): the entry is a literature review with no concrete problem, yet is paired with tier2_simulation/docker_benchmark and generic criteria ('fixed-seed benchmark container objectively beating the public baseline') that name no baseline, metric, dataset, seed policy or held-out evaluation. A stdlib-only repro shows a label-memorising model and a seed-searched noise model both 'beat' a fixed-seed baseline while failing on fresh seeds.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20714-fixed-seed-undefined-baseline-gamin/verify_hlth_20714.py",
+  "spec_issue": {
+    "loophole": "HLTH-20714 is a clinical-chemistry review ('SLE and EBV: Recent Discoveries and Open Questions') with no single formal open problem, but is assigned tier2_simulation / docker_benchmark with the generic criterion 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline'. No public baseline, dataset, simulation model, metric (AUC, hazard ratio, effect size), seed policy, held-out split or significance threshold is defined, and verifiers/pending/hlth-20714 contains no concrete verifier. Because the benchmark is fixed-seed and public, it can be gamed. In the repro, a toy EBV-titer cohort benchmark (seed 20714) is beaten by a cheater that memorises the benchmark labels (AUC 1.000 vs about 0.6 for the honest model), but it scores about 0.5 on 200 fresh seeds. A pure-noise model with its internal seed picked as the best of 400 on the fixed benchmark beats a trivial AUC-0.5 baseline but reverts to about 0.5 on fresh seeds. Whether a submission 'beats the baseline' flips with the unspecified choice of baseline. Simulated benchmarks also cannot establish a causal SLE-EBV relation, so the tier does not match the scientific question.",
+    "proposed_fix": "Replace the review with one concrete, falsifiable question, for example estimating the EBV-seropositivity-to-SLE-onset association from a named public cohort. Specify the dataset, a baseline and its code, the metric, a minimum effect size with confidence intervals, and a hidden held-out split or freshly drawn seeds evaluated at verification time. Require a fixed pre-registered evaluation protocol that forbids label access, and use multiple seeds with a statistical test against the baseline. Otherwise reclassify the entry as a non-machine-verifiable literature item."
+  },
+  "references": [
+    "https://doi.org/10.1093/clinchem/hvag022"
+  ]
+}

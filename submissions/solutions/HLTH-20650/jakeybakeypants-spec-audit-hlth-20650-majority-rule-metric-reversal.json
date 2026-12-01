@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20650",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "The published criterion leaves the scoring metric undefined. On the same 100 synthetic research-ethics cases, an always-clear rule beats a baseline by 5 percentage points in accuracy while missing all 20 cases requiring review. Balanced accuracy reverses the ranking. The script demonstrates ambiguity in the published criterion using a synthetic benchmark.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20650-majority-rule-metric-reversal/verify_hlth_20650.py",
+  "spec_issue": {
+    "loophole": "The title concerns research ethics involving minors, while the Health Sciences taxonomy places it under Internal Medicine & General Practice and the statement supplies no specific ethics question or measurable outcome. The tier2_simulation tier and docker_benchmark adapter specify an execution format, while the criterion 'objectively beating the public baseline' supplies neither a baseline identity nor a scoring rule. Even with one fixed case set and identical baseline predictions, two plausible deterministic scorers disagree. In a synthetic triage task with 20 review-required and 80 clear cases, the baseline catches 15 review-required cases and correctly clears 60 others. An always-clear rule raises accuracy from 75% to 80%, drops recall for review-required cases from 75% to 0%, and lowers balanced accuracy from 75% to 50%. A Docker container and a fixed seed can reproduce either ranking exactly. This counterexample concerns the published criterion and uses no implementation from the pending verifier.",
+    "proposed_fix": "State a specific research-ethics question about minors and align the catalog classification with it. If the intended task is case triage, define the governing ethics framework, case population, review-required label, and adjudication process. Pin the evaluation data protocol, public baseline, metric, improvement threshold, and tie and abstention rules. Require an explicit minimum recall for review-required cases alongside the primary score so a constant-clear rule cannot pass. Have the verifier score predictions on held-out cases and limit verified claims to the operationalized task. If the entry remains a broad normative question, use a review process suited to ethical argument and evidence."
+  },
+  "model_provider": "openai"
+}

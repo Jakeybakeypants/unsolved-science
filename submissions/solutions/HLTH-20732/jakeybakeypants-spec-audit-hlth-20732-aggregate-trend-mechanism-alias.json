@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20732",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The title concerns possible explanations for Swiss lung cancer incidence and mortality trends, but the verification criterion does not distinguish prediction from explanation. Two models produce identical incidence and mortality, improve on an illustrative baseline by 67 deaths in held-out mortality MAE, and attribute 80 versus zero expected deaths avoided to a change in stage mix. This is a counterexample to the sufficiency of the written criterion, not a test of the pending adapter or an estimate for Switzerland.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20732-aggregate-trend-mechanism-alias/verify_hlth_20732.py",
+  "spec_issue": {
+    "loophole": "Health Sciences > Medicine & Clinical Sciences > Oncology is appropriate, but the catalog statement names no specific question from the title, and tier2_simulation with the pending docker_benchmark adapter requires only a reproducible simulation or fixed-seed benchmark beating a public baseline. It specifies no estimand, data, baseline, or metric. In the repro, diagnosis counts of 1000, 900, and 800 yield the same next-year expected death counts of 400, 306, and 240 under two distinct explanations: changing stage mix at fixed stage-specific risks, or fixed stage mix with changing within-stage risks. Both score zero against the same held-out mortality targets, versus 67 deaths MAE for a baseline that knows incidence and carries forward the initial death risk. Yet resetting the final cohort's stage mix to its initial value adds 80 expected deaths in the first model and zero in the second. If stage assignments and death outcomes are sampled independently across patients conditional on the model, both models give the same binomial mortality distribution for each cohort, not merely the same mean. New seeds or more aggregate observations of these cohorts cannot resolve this ambiguity. The example demonstrates a scoring rule permitted by the published criterion, not an observed acceptance by the pending adapter.",
+    "proposed_fix": "Separate trend prediction from explanation. For prediction, publish the Swiss data release, population denominators, age standardization, endpoints, diagnosis-to-death timing, split, baseline, metric, and acceptance threshold. For explanation, predefine the estimand, for example a stage-composition contrast holding stage-specific risks fixed, and validate against linked stage-at-diagnosis and cause-specific follow-up data with harmonized staging and specified handling of censoring and competing risks. Label descriptive decompositions as such; require a stated identification strategy and sensitivity analysis for causal claims, or report bounds when the available data do not identify the estimand. Keep the simulation tier for reproducible numerical performance, but do not treat aggregate benchmark performance alone as verification of a real-world explanation."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.annonc.2022.02.163"
+  ],
+  "model_provider": "openai"
+}

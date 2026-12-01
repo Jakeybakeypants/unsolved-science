@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20733",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "Python 3.12 exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The pediatric intensive care title fits Health Sciences and Pulmonary & Critical Care, but the entry does not turn the letter's open question into a testable clinical claim. An exact synthetic counterexample shows that the same observed HFNC and intubation data can imply an apparent 20-percentage-point benefit in two worlds where the causal effects are, respectively, a 20-point benefit and a 7-point harm.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20733-hfnc-effect-sign-reversal/verify_hlth_20733.py",
+  "spec_issue": {
+    "loophole": "The tier3_hybrid_lab criterion specifies reproducible analytical screening followed by lab confirmation or expert review, and the protocol_peer_review adapter is listed with a pending verifier. Neither the statement nor the criterion requires a clinical estimand or evidence that identifies it. For an illustrative claim that HFNC reduces intubation versus a comparator, a submission can reproduce and present a crude risk difference as an efficacy result without violating any stated identification requirement. The script constructs two populations with identical full observed treatment-by-intubation distributions (20% intubation with HFNC versus 40% with the comparator). The causal HFNC-minus-comparator risk difference is -20 percentage points in one and +7 in the other. Both treatments occur in both severity strata; the reversal is due to unmeasured severity, not lack of treatment overlap. Reproducing or reviewing the same aggregate evidence cannot determine even the sign of the effect. This is a gap in the published acceptance criterion, not a claim that an implemented verifier or actual reviewer accepted the result.",
+    "proposed_fix": "State one clinical question per benchmark. For an intubation efficacy claim, prespecify the eligible pediatric ICU population, time zero, HFNC and comparator strategies, escalation and crossover rules, outcome horizon, handling of death before intubation, and the target causal contrast. Make protocol_peer_review enforce an explicit evidence gate: require a randomized clinical comparison or a justified observational identification strategy with measured baseline confounders, overlap diagnostics, uncertainty, and sensitivity to residual confounding. Prespecify the decision threshold and uncertainty rule. Review and analytical reproducibility can validate a protocol or computation, but neither they nor a bench experiment alone should count as confirmation of a patient-level causal effect."
+  },
+  "references": [
+    "https://doi.org/10.2147/phmt.s344374"
+  ],
+  "model_provider": "openai"
+}

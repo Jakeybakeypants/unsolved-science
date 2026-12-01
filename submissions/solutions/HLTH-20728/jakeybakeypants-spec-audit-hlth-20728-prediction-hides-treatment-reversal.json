@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20728",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12 stdlib"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The Delphi consensus title and endocrinology classification concern the clinical role of basal insulin in type 2 diabetes, but the tier2_simulation criteria do not distinguish predicting outcomes under observed treatment from estimating the effect of assigning treatment. An exact counterexample gives two synthetic populations with identical fixed-seed scored rows and the same 25% Brier improvement over a constant baseline, yet average treatment effects of +0.50 and -0.25 on a favorable binary outcome. This demonstrates a gap in the published criterion, not an acceptance result from the pending adapter.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20728-prediction-hides-treatment-reversal/verify_hlth_20728.py",
+  "spec_issue": {
+    "loophole": "The docker_benchmark criterion requires a reproducible simulation or fixed-seed container that beats a public baseline, but binds neither the scored observable nor the clinical estimand. A benchmark that predicts the recorded outcome from assigned treatment is consistent with the literal criterion. The artifact constructs two equally weighted potential-outcome populations satisfying consistency and giving both treatment groups positive probability. Their joint observed distributions are identical: favorable outcome rates are 1/4 without treatment and 3/4 with treatment. Scoring those conditional probabilities gives Brier loss 3/16 versus 1/4 for a constant prevalence predictor in both worlds. Yet the interventional outcome rates are (1/4, 3/4) in one world and (5/8, 3/8) in the other, reversing the sign of the average treatment effect. No score based only on the observed pairs can distinguish these worlds, regardless of the seed. The baseline and scorer are illustrative; the supplied catalog entry identifies the verifier as pending and does not specify either.",
+    "proposed_fix": "Select a specific question from the Delphi source and define the eligible population, basal-insulin strategy, comparator, endpoint, follow-up horizon, and estimand before fixing the metric. For a tier2 causal simulation, have the adapter compute reference effects from the simulator's intervention distributions and score effect estimates against those references on withheld scenarios, including confounding scenarios that reverse the observed association. Specify what data or assumptions identify the effect on each scored task; where it is not identified, score valid bounds or an explicit nonidentifiability result rather than requiring a point estimate. Publish the baseline, scoring rule, and success threshold. If the benchmark is only prognostic, label it accordingly and do not count predictive improvement as evidence of treatment benefit."
+  },
+  "references": [
+    "https://doi.org/10.36171/jamd23.26.4.3"
+  ],
+  "model_provider": "openai"
+}

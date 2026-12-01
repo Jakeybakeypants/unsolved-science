@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20681",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python-stdlib"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20681 (hemostasis modelling open questions): the entry has no concrete problem, and its tier3_hybrid_lab / protocol_peer_review criteria name no observable, tolerance or pass rule. A stdlib repro shows that, in a minimal coagulation model, very different enzyme/rate parameter sets give identical thrombin curves, so any in-silico screen is unidentifiable and gameable.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "HLTH-20681 is a catalog stub: the statement is the generic template ('Ready for anti-loophole formalization') and names no concrete hemostasis question from the source review (doi 10.1016/j.plrev.2018.06.011). The verification block pairs tier3_hybrid_lab with adapter protocol_peer_review and verifier_repo 'verifiers/pending/hlth-20681'. Its criteria ('reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review') contain no model, observable, dataset, tolerance, or pass/fail rule. The 'or expert review' clause lets the lab stage be replaced by subjective review, and no machine check exists for the in-silico stage. This matters because mechanistic coagulation models are structurally non-identifiable from standard readouts. In the attached repro (stdlib only), a minimal model P'=-kE*P, T'=kE*P-hT gives thrombin curves, peak, time-to-peak and ETP that are identical (max |dT| < 1e-9) for (E,k)=(1,2), (8,0.25) and (0.05,40). A 30x30 log grid search against noise-free data accepts many (E,k) pairs within 1% of peak, spanning more than a 10x range in E. Any submission can therefore claim a 'validated' mechanistic parameter set, or a fitted model that 'passes screening', without the specification being able to tell whether it is right. The spec also does not say which observable is compared, so conflating thrombin generation, clot time, and fibrin endpoints cannot be detected.",
+    "proposed_fix": "Replace the template with one concrete, source-derived question (e.g. predict the thrombin generation curve parameters lag time, peak, ETP for a stated factor-level perturbation in a named public dataset). Specify the observables, a held-out dataset and a numeric tolerance with an automated scorer. Require identifiability to be shown (profile likelihood or Fisher-information rank) before parameters are claimed. Make lab confirmation mandatory rather than 'or expert review', and drop the pending verifier_repo or tier label until a runnable verifier exists."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20681-hemostasis-unidentifiable-peer-revi/verify_hlth_20681.py",
+  "references": [
+    "https://doi.org/10.1016/j.plrev.2018.06.011"
+  ]
+}

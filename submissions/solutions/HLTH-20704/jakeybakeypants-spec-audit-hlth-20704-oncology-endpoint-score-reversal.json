@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20704",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "Python fractions"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The OlympiA olaparib entry is appropriately classified as Oncology, but its tier2_simulation criterion does not specify which clinical endpoint a docker_benchmark must score. An exact synthetic counterexample holds the patients, forecasts, baseline, follow-up horizon, and scoring rule fixed: the candidate lowers Brier loss by 0.00180 for invasive disease-free survival failure but raises it by 0.00105 for all-cause death. This demonstrates a specification-level ranking reversal, not a result from the pending verifier or a claim about OlympiA outcomes.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20704-oncology-endpoint-score-reversal/verify_hlth_20704.py",
+  "spec_issue": {
+    "loophole": "The title points to updated OlympiA results, but the criterion asks only for a reproducible simulation or fixed-seed container that objectively beats a public baseline. The supplied entry names neither the scored clinical endpoint nor how to resolve disagreement between endpoints. In a synthetic comparison of 1,000 patients per arm at four years with complete follow-up, invasive disease-free survival (IDFS) failure falls from 20% to 14%, while all-cause death rises from 5% to 7%. Death is included in IDFS failure. Against the same illustrative no-treatment-effect baseline, the same candidate improves the IDFS Brier score from 0.13780 to 0.13600 yet worsens the overall-survival death Brier score from 0.05650 to 0.05755. Both comparisons are deterministic and use the same patients, horizon, and scoring rule; choosing which endpoint to report changes whether the candidate beats the baseline. The forecast assigns 2% mortality to the treatment arm despite 7% observed mortality. The issue is not that IDFS is an invalid endpoint, but that the published criterion leaves the endpoint choice and therefore the scope and outcome of verification undefined. The repro makes no claim about what code in the pending verifier accepts.",
+    "proposed_fix": "Extract one concrete clinical question from the source and publish a versioned verifier contract before submissions. For a prediction task, fix the eligible population, treatment comparison, time origin, horizon, primary endpoint and event definition, censoring and intercurrent-event handling, baseline version, scoring rule, and minimum improvement. Require separate reporting of IDFS and overall survival if both are in scope, and state in advance whether overall survival is descriptive or an acceptance constraint. If the task instead concerns a treatment effect, define the causal estimand and score its estimation error rather than treating a prediction score as evidence of effect recovery. Use the container to enforce the chosen contract on verifier-controlled inputs, and label a tier2 simulation pass as performance on that benchmark, not clinical validation."
+  },
+  "model_provider": "openai"
+}

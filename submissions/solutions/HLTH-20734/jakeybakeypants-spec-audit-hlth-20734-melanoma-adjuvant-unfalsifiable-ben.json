@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20734",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20734 (adjuvant therapies in melanoma): the tier2_simulation / docker_benchmark criteria name no baseline, simulator, endpoint, metric, threshold or seed, so a fixed-seed 'win' over an arbitrary baseline is trivially achievable and unfalsifiable. The statement is also a generic catalog template with no concrete open question.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20734-melanoma-adjuvant-unfalsifiable-ben/verify_hlth_20734.py",
+  "spec_issue": {
+    "loophole": "The criteria 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline' define no public baseline, no simulation model, no clinical endpoint (RFS, DMFS, OS), no effect metric, no significance threshold, and no held-out seeds. The statement is a generic template ('Ready for anti-loophole formalization') and never poses a concrete open question from the 2021 source (doi 10.5826/dpc.11s1a165s) about adjuvant melanoma therapy (anti-PD-1, BRAF/MEK, neoadjuvant, stage II selection). The repro script shows (a) a simulator with an unconstrained effect parameter reports an arbitrary 'win', and (b) selecting among null candidates on a single fixed seed yields an apparent gain while the mean gain on fresh seeds is about zero. Tier2 simulation is also mismatched to a clinical question that needs trial or cohort data, and verifier_repo is only 'pending'.",
+    "proposed_fix": "Replace with a concrete question, such as predicting recurrence-free survival at a fixed horizon on a named public cohort or trial dataset (for example, published adjuvant trial reconstructed KM data) with a fixed pre-registered baseline (observation or anti-PD-1 hazard ratio), a stated metric (C-index or HR with CI), held-out data or many hidden seeds with a significance threshold, bounded parameter ranges tied to clinical evidence, and a published verifier in verifiers/."
+  }
+}

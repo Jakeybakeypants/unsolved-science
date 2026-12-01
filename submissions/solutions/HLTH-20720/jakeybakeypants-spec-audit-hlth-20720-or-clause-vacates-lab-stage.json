@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20720",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20720 (duodenal ablation, UEG Journal 2025). The criteria 'in-silico screening followed by experimental lab confirmation or expert review' has an OR clause that makes the lab stage optional under tier3_hybrid_lab. Stage 1 names no endpoint, dataset, threshold, or seed policy, so a stdlib-only repro shows a roughly 64% false-pass rate under a true null with 20 free endpoints, and a cherry-picked seed gives a reproducible p<0.001 on null data.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "The verification.criteria text for HLTH-20720 reads 'reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review.' (1) The 'or' makes the laboratory/clinical confirmation of tier3_hybrid_lab optional: screening plus an expert reviewer's sign-off satisfies the literal criteria, with no wet-lab or clinical data required. (2) The statement is the generic catalog template and names no concrete claim about duodenal ablation (e.g. duodenal mucosal resurfacing or its effect on HbA1c, insulin use, hepatic fat, or safety), no endpoint, dataset, effect-size threshold, alpha, or multiplicity correction, so the in-silico stage is unidentifiable. The repro simulates a true-null world with 20 selectable endpoints: free endpoint choice yields about a 64% false-pass rate against about 5% for a single pre-specified endpoint. (3) 'Reproducible' is satisfied by a fixed RNG seed. The repro finds a seed giving p<0.001 on a pure-null effect that reruns bit-identically, which is fixed-seed overfitting. (4) verifier_repo is 'verifiers/pending/hlth-20720', adapter protocol_peer_review has no executable check, and compute_runs_on is contributor_local, so pass/fail is reviewer discretion rather than an objective, verifiable outcome.",
+    "proposed_fix": "Replace the template statement with one concrete, falsifiable claim from doi:10.1002/ueg2.70010 (population, intervention, comparator, primary endpoint such as HbA1c change at 6 months, effect-size threshold, and safety endpoint). Change 'or' to 'and' so a lab/clinical or public-cohort confirmation (a named dataset or registered trial) is mandatory, with expert review only as an additional gate. Require pre-registration of the primary endpoint, alpha, and multiplicity correction, and a held-out dataset or multiple pre-declared seeds with the result required to hold across all of them. Ship a real verifier in verifiers/hlth-20720 instead of 'pending'."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20720-or-clause-vacates-lab-stage/verify_hlth_20720.py",
+  "references": [
+    "https://doi.org/10.1002/ueg2.70010"
+  ]
+}

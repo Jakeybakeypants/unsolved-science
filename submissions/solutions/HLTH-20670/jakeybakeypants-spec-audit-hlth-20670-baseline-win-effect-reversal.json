@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20670",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "HLTH-20670 does not distinguish predicting observed recovery from identifying a treatment effect. An exact synthetic counterexample gives the same 16% Brier-score improvement over a pooled baseline in two worlds where treatment changes recovery by +40 and -20 percentage points, respectively.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20670-baseline-win-effect-reversal/verify_hlth_20670.py",
+  "spec_issue": {
+    "loophole": "The title describes a Delphi study on open questions in lower urinary tract infections, and the Health Sciences / Nephrology & Urology classification is consistent with that topic. But neither the title nor the catalog statement specifies which question a solution must answer. The tier2_simulation / docker_benchmark criterion requires a reproducible baseline win without specifying a clinical estimand, score, or data design. If a treatment-effect question is selected, the criterion does not exclude scoring observed recovery prediction as if it verified treatment benefit. The artifact gives two exact synthetic populations with identical joint distributions of treatment and day-7 symptom resolution. An arm-rate predictor beats a pooled-rate baseline in both populations (Brier 0.21 versus 0.25), but the average causal risk differences are +40 and -20 percentage points. Even an arbitrarily large observational holdout of those variables cannot distinguish the worlds. This demonstrates a loophole in the written criterion, not a claimed bypass of a deployed verifier or a claim about any real treatment.",
+    "proposed_fix": "Select one explicit question and publish the population, intervention or predictor inputs, comparator, endpoint, time horizon, estimand, baseline implementation, scoring rule, and pass threshold. If the task is predictive, state that scope and do not credit it as evidence of treatment benefit. If the task is causal, require randomized evidence or state and justify an identification strategy. For a tier2 simulation, score error against known interventional effects on maintainer-controlled scenarios, including confounding cases with the same observational law. When inputs cannot distinguish opposite effects, require a valid uncertainty bound or an explicit non-identifiability result rather than a point estimate. Treat simulation performance as validation within the declared scenario class, not as clinical confirmation."
+  },
+  "references": [
+    "https://doi.org/10.1002/nau.25385"
+  ],
+  "model_provider": "openai"
+}

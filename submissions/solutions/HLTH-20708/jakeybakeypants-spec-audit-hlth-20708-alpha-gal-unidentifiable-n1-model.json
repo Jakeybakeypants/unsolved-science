@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20708",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20708: the catalog entry has no concrete testable problem. The tier3_hybrid_lab / protocol_peer_review pair has a pending verifier and a generic criteria string with no metric or threshold. The COMT Met/Met + HNMT Thr105Ile load-versus-capacity hypothesis comes from one documented case, so genotype effects are structurally unidentifiable. The repro shows that harmful, protective and null genotype effects all fit the case perfectly.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20708-alpha-gal-unidentifiable-n1-model/verify_hlth_20708.py",
+  "spec_issue": {
+    "loophole": "HLTH-20708 gives only a generic template statement and criteria ('reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review'). The adapter is protocol_peer_review and verifier_repo is 'pending', so there is no machine-checkable acceptance rule, no defined observable, no threshold and no held-out data. The source hypothesis is a state-dependent load-versus-capacity model (symptoms occur when load exceeds capacity) built on a single documented case (n=1) carrying COMT Met/Met and HNMT Thr105Ile. For one patient, both genotype indicators are constant in every observation, so the genotype terms are exactly collinear with the intercept and only c_eff = c0 - w_comt - w_hnmt is identifiable. The repro uses a fixed 14-event exposure history and a grid search. It finds that every perfect-fit parameter triple depends only on c_eff, and that the null model (no genotype effect), a harmful-genotype model and a protective-genotype model (opposite sign) all reach 100% accuracy and give identical predictions on 40 new exposures. The sensitivity (Fisher-type) matrix has determinant of about 0. Any in-silico screening stage can therefore be passed by a model asserting that COMT/HNMT variants lower capacity, raise it, or have no effect. Expert review of a hypothesis cannot be falsified by the case data, and a parameter-rich threshold model can fit a handful of episodes. The title also conflates distinct observables (genotype, enzyme activity, histamine clearance, and 'regulatory capacity') without defining any of them operationally.",
+    "proposed_fix": "Replace the generic criteria with a concrete, falsifiable, machine-checkable specification. (1) Require a cohort of at least N>=100 alpha-gal syndrome patients and matched controls with genotype data for COMT rs4680 and HNMT rs11558538, plus measured serum or plasma histamine, DAO and HNMT activity, and cofactor exposures. (2) Define observables operationally: symptom severity score, load (alpha-gal dose in mg and cofactor indicators) and capacity (a measurable biomarker). (3) Require pre-registered effect sizes (e.g. an odds ratio with a 95% CI excluding 1, or a likelihood-ratio test against the null model without genotype terms) evaluated on a held-out cohort. (4) Require reporting of a model-identifiability analysis (profile likelihood or Fisher rank). (5) Replace the pending protocol_peer_review adapter with a verifier that scores submitted predictions on hidden data, and reclassify the tier accordingly."
+  },
+  "references": [
+    "https://doi.org/10.21203/rs.3.rs-10593970/v1"
+  ]
+}

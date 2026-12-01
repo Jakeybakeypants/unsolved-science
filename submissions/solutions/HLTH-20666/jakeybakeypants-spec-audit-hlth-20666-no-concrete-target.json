@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20666",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20666 (German-language review on preventive therapy in tuberous sclerosis): the statement is a generic catalog template with no concrete open problem, the tier3 hybrid-lab / protocol_peer_review verification has only a pending verifier repo and non-measurable criteria, so opposite conclusions pass equally.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "HLTH-20666 wraps a German-language narrative review on preventive therapy in tuberous sclerosis complex but its statement is only the generic catalog template (year, citation count, subfield) and never names a concrete open question, such as which preventive intervention, which population (TSC1/TSC2, pre-symptomatic infants), which endpoint (seizure onset, epilepsy-free survival, neurodevelopmental score) or what effect size counts as success. The verification block is tier3_hybrid_lab with adapter protocol_peer_review, verifier_repo verifiers/pending/hlth-20666 (a placeholder), and criteria that only say 'two-stage validation: in-silico/analytical screening followed by lab confirmation or expert review'. There is no acceptance rule, so a vacuous submission and a submission reaching the opposite conclusion both satisfy the criteria, as the repro script demonstrates. The 'in-silico' stage and 'lab confirmation' also do not fit a clinical-evidence question, where the relevant evidence is a randomized trial or cohort, so the tier is mismatched. The statement also does not say that the source is non-English.",
+    "proposed_fix": "Replace the template with one concrete question from the source, e.g. 'Does presymptomatic treatment with vigabatrin or an mTOR inhibitor in infants with TSC reduce the incidence of epilepsy by 24 months?', and specify population, intervention, comparator, primary endpoint, and a quantitative acceptance rule (effect size, confidence interval, minimum sample size). Reclassify the verification as a clinical-evidence or meta-analysis protocol with a real verifier in place of the pending placeholder, or mark the problem as non-verifiable until then."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20666-no-concrete-target/verify_hlth_20666.py",
+  "references": [
+    "https://doi.org/10.1007/s10309-026-00834-z"
+  ]
+}

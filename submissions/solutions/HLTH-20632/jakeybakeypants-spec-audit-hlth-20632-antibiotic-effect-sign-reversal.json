@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20632",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions.Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "An exact counterexample shows why beating a reproducible prediction baseline cannot answer whether antibiotics improve outcomes after a first episode of acute perianal sepsis. Two synthetic populations have identical observed treatment and outcome distributions and the same Brier-score improvement from 0.2275 to 0.2175, but their causal risk differences are −20 and +10 percentage points.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20632-antibiotic-effect-sign-reversal/verify_hlth_20632.py",
+  "spec_issue": {
+    "loophole": "The title poses a clinical treatment question in Surgery & Surgical Specialties, but the tier2_simulation criteria and docker_benchmark adapter require only reproducibility and improvement over a public baseline. They do not specify a causal estimand or require the benchmark to distinguish observed outcome prediction from treatment-effect estimation. The artifact gives two data-generating processes with positive treatment probabilities in every modeled stratum and exactly the same observed joint distribution of antibiotic use and a binary adverse outcome. A treatment-conditioned predictor beats a pooled-risk baseline by 0.0100 Brier points in both, even though the causal risk difference reverses sign. No increase in test size or change of seed resolves this ambiguity from those observables alone. The Brier benchmark is an example permitted by the written criteria, not a claim about the behavior of a deployed verifier; the listed verifier path is pending.",
+    "proposed_fix": "Specify the eligible first-episode population, drainage and other standard care, antibiotic regimen and timing, comparator, outcome definition, follow-up, and target causal contrast. For tier2_simulation, publish the simulator assumptions, baseline, metric, and pass threshold. Score causal-effect estimates against evaluator-held interventional ground truth on cases where effects are identifiable from the supplied inputs. Include observationally indistinguishable sign-reversal cases to test whether submissions correctly report non-identifiability rather than force a directional answer. Treat a simulation pass as a methods milestone, not as clinical resolution; require appropriately designed clinical evidence for the treatment claim."
+  },
+  "references": [
+    "https://doi.org/10.3393/ac.2024.00472.0067"
+  ],
+  "model_provider": "openai"
+}

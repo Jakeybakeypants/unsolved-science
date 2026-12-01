@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20721",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20721 (esketamine, inflammatory cytokines, cortisol and anhedonia in TRD): the entry defines no primary endpoint, direction, timepoint or multiplicity rule, uses a generic tier3_hybrid_lab/protocol_peer_review template whose second stage may be met by 'expert review', and points to a pending verifier. A stdlib-only simulation of a drug with zero true effect shows the screening stage passes about 75% of the time.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "The statement is only a catalog template and the title ('how esketamine influences cytokines, cortisol and anhedonia ... is an open question') names three outcome families without a testable claim. Not specified: which cytokines (IL-6, TNF-a, IL-1b, CRP and others), which cortisol measure (serum, salivary, awakening response), which anhedonia instrument (SHAPS, MADRS item 8, DARS), timepoint, effect direction, population, sample size, or any multiplicity control. 'Influences' is not defined as mean change, correlation or mediation. The criteria ('reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review') define no pass threshold or dataset, and the verifier repo is 'pending'. Stage 2 is an 'or', so a purely subjective expert review can replace lab confirmation. The tier3_hybrid_lab label therefore overstates what is checked. Code-demonstrable exploit: with 14 outcomes x 2 timepoints = 28 endpoints (verify_hlth_20721.py), simulating esketamine with exactly zero effect, 'any nominally significant endpoint' passes stage 1 in roughly 75% of trials (analytical 1-0.95^28 = 0.762) under independence and well above 30% under strong between-endpoint correlation. Significant increases and significant decreases both occur in over 20% of the same null trials, so opposite claims can be 'supported' by pure noise. A Bonferroni rule over the same endpoints would hold this near 5%. The spec also gives no fixed dataset or seed protocol, so in-silico screening results can be selected after the fact.",
+    "proposed_fix": "Replace the template with one pre-registered claim: a single primary endpoint (e.g. change in SHAPS from baseline to week 4, or log serum IL-6 at 24h), a stated direction, population, minimum n and a mediation or correlation definition if 'influences' means that. Require a multiplicity-controlled analysis (Bonferroni/Holm or hierarchical gatekeeping) for any secondary endpoint, and a declared held-out dataset or pre-registered analysis plan with hashed code. Make stage 2 mandatory lab or cohort confirmation, not 'or expert review', define numeric pass thresholds, and provide the verifier in place of 'verifiers/pending/hlth-20721'."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20721-esketamine-no-primary-endpoint/verify_hlth_20721.py",
+  "references": [
+    "https://doi.org/10.1007/s00406-025-01960-x"
+  ]
+}

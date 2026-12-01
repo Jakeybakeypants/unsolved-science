@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20661",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of HLTH-20661 ('CD30+ lymphoproliferative disorders of the skin: still an open question'): exposes four concrete verification loopholes arising from a placeholder catalog statement paired with an unimplemented pending verifier (verifiers/pending/hlth-20661), local contributor execution, fixed-seed evaluation, and unconstrained synthetic simulation.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20661-unbounded-fixed-seed-sim/verify_hlth_20661.py",
+  "spec_issue": {
+    "loophole": "HLTH-20661 has four concrete, quantitatively demonstrable specification loopholes. First, the catalog statement is a generic 2-sentence metadata template ('Peer-reviewed open frontier (2012, 2 citations)...') with no clinical endpoint, cohort definition, observable, or falsifiable hypothesis extracted from OpenAlex W88279577 (which addresses the diagnostic/biological distinction and prognosis of primary cutaneous CD30+ lymphoproliferative disorders such as lymphomatoid papulosis vs primary cutaneous anaplastic large cell lymphoma). Second, verification.verifier_repo points to an unimplemented placeholder ('verifiers/pending/hlth-20661') with compute_runs_on='contributor_local' and tier='tier2_simulation', allowing a contributor to define their own synthetic data-generating process; as shown in verify_hlth_20661.py, increasing synthetic class separation from 0.25 to 2.50 inflates baseline accuracy from ~0.69 to 1.000 with zero scientific progress. Third, verification.criteria accepts a 'fixed-seed benchmark container objectively beating the public baseline'; a fixed-seed memorizer achieves 1.000 accuracy on the fixed seed while collapsing to ~0.500 on 100 unseen seeds, and cherry-picking a single seed across 500 candidates lets even a constant-0 predictor reach >=0.700 accuracy. Fourth, no evaluation metric or class-balance constraint is specified: under a realistic 10% minority subtype prevalence, a trivial majority-class predictor achieves ~0.900 accuracy with 0.000 sensitivity (0.500 balanced accuracy). Finally, tier2_simulation mismatches an empirical clinical dermatology / hematopathology problem requiring external clinical cohort or wet-lab validation (tier3_wetlab / held-out clinical test set).",
+    "proposed_fix": "1) Replace the generic catalog placeholder statement with a concrete, falsifiable problem extracted from OpenAlex W88279577 (e.g., predicting spontaneous regression vs progression to systemic involvement or distinguishing lymphomatoid papulosis from pcALCL using defined clinical, histopathologic, and molecular markers such as DUSP22/TP63 rearrangements). 2) Implement and freeze an external evaluator in verifiers/hlth-20661 with a pinned, non-contributor-controlled clinical cohort (or multi-seed out-of-distribution test suite of at least 100 unseen seeds) instead of contributor-local fixed-seed evaluation. 3) Specify exact prevalence-invariant metrics (e.g., macro-F1, AUROC, and sensitivity at fixed specificity >= 0.90) with minimum multi-seed confidence bounds over a frozen baseline. 4) Reclassify clinical diagnostic/prognostic biomarker claims to require held-out multi-center cohort or wet-lab confirmation (tier3_wetlab / Testable Prediction Card) rather than unconstrained local simulation."
+  },
+  "references": [
+    "https://openalex.org/W88279577"
+  ]
+}

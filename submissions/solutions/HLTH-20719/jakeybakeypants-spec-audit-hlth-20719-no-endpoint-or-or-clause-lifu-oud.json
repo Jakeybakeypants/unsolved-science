@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20719",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20719 (low-intensity focused ultrasound for opioid use disorder): the entry has no concrete problem, no primary endpoint, and a tier3_hybrid_lab criterion whose stage 2 is 'lab confirmation OR expert review'. A stdlib-only simulation shows a null effect passes via endpoint choice and seed selection.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20719-no-endpoint-or-or-clause-lifu-oud/verify_hlth_20719.py",
+  "spec_issue": {
+    "loophole": "HLTH-20719 pairs a generic catalog statement ('Peer-reviewed open frontier ... Ready for anti-loophole formalization') with tier3_hybrid_lab, adapter protocol_peer_review, and a template criterion ('Two-stage validation: reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review'). Nothing defines a primary endpoint (craving, urine toxicology, withdrawal, retention, relapse), population, sonication parameters (target such as nucleus accumbens/insula, frequency, intensity, duty cycle), sham control, effect size, alpha, multiplicity rule, power, or seed policy. The in-silico stage is also undefined: no model, no dataset, no null model. The repro simulates a LIFU-vs-sham comparison with zero true effect on K=12 candidate endpoints at n=50 per arm. Choosing the best endpoint gives a false-positive rate of about 0.46 against the nominal 0.05, matching 1-0.95^12 = 0.46. A seed search then finds a fixed seed where a null endpoint reaches p<0.001, and the rerun reproduces it exactly, so it passes the 'reproducible' requirement without any real effect. The acceptance logic 'lab confirmation OR expert review' also lets stage 2 be satisfied by expert sign-off with no experimental data, so the claimed hybrid-lab tier is not enforced. compute_runs_on=contributor_local and verifier_repo=verifiers/pending mean no independent verifier checks the seed or endpoint choice. The result is a tier/verifier mismatch: an exact-sounding 'reproducible' stage-1 check applied to a clinical question with no fixed estimand.",
+    "proposed_fix": "Replace the template with one concrete, pre-registered question, for example: 'Does a single session of LIFU to a specified target (frequency, intensity, duty cycle, duration) reduce cue-induced craving (VAS 0-100) versus sham at 60 min in adults with OUD on stable MOUD, with an effect size of at least d=0.5?' Fix the primary endpoint, population, sham design, alpha=0.05 with a stated multiplicity correction (Holm or a single primary), power of at least 0.8, and the analysis code and data hash. Require a held-out or externally seeded in-silico stage with a declared null model. Change stage 2 to 'lab or clinical confirmation AND independent expert review', with a named replication site, and move the verifier out of 'pending' with a deterministic checker that rejects results from unregistered endpoints."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.biopsych.2025.04.019"
+  ]
+}

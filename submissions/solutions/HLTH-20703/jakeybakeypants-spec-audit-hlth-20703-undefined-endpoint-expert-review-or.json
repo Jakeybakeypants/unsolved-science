@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20703",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python-stdlib"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20703 (rapid maxillary expansion, nasal breathing and aerobic development in young athletes): the entry has no concrete endpoint, effect size, population or alpha, and its tier3_hybrid_lab/protocol_peer_review criteria accept 'lab confirmation OR expert review'. A stdlib-only script shows endpoint forking inflates false positives from 5% to about 40% on a true-null trial, and that contradictory claims all pass the literal criteria.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20703-undefined-endpoint-expert-review-or/verify_hlth_20703.py",
+  "spec_issue": {
+    "loophole": "HLTH-20703 has no testable claim. The statement is a generic catalog template ('Peer-reviewed open frontier ... Ready for anti-loophole formalization'), and the verification criteria are the generic tier3 text: 'in-silico / analytical screening followed by experimental lab confirmation or expert review'. Four defects follow. (1) No primary endpoint, population, comparator, effect size, direction, sample size or alpha is defined. The title bundles distinct observables: airway volume, nasal resistance or breathing mode, VO2peak, relative VO2, ventilatory threshold, and peak power. A submitter can choose whichever is significant. The attached script simulates a true-null trial (30 per arm, 10 candidate endpoints, alpha 0.05). Reporting the best endpoint gives a false-positive rate of about 40% (analytic 1-0.95^10 = 0.401), versus 5% for a single pre-specified endpoint. It stays above 33% across seeds, and above 10% even with correlated endpoints (rho = 0.5). (2) The 'lab confirmation OR expert review' disjunction makes the experimental stage optional. The script encodes the literal criteria, and three mutually contradictory claims (RME raises, does not change, or lowers VO2peak) all pass with lab_confirmation=False. (3) The 'in-silico screening' stage has no defined model, data source or acceptance threshold, and for an exercise-physiology and orthodontic-intervention question no analytical computation can establish the result. The tier3_hybrid_lab label therefore does not match what the verifier can check. (4) verifier_repo is 'verifiers/pending/hlth-20703' and compute_runs_on is contributor_local, so the verifier is a placeholder and results are self-reported, with no blinding, pre-registration or exclusion rules.",
+    "proposed_fix": "Replace the template statement with one pre-registered, falsifiable question. For example: in children aged 8-14 with maxillary transverse deficiency, does RME versus untreated controls change absolute VO2peak (mL/kg/min, treadmill or cycle ergometry, same protocol) at 12 months, with a stated minimal clinically important difference, power, and alpha? Declare one primary endpoint and treat all others as secondary with multiplicity control (Holm or Bonferroni). Change 'or' to 'and' and require a lab or clinical-data stage with a named dataset or trial registry ID. Define the in-silico stage concretely (for example a power calculation or meta-analytic pooling script with fixed inputs). Replace the pending verifier with a schema-checked payload covering endpoint, n, effect estimate with CI, p-value, and registration ID. Require stated blinding of outcome assessment and sensitivity analyses across seeds or resamples."
+  },
+  "references": [
+    "https://doi.org/10.12775/qs.2026.76.75491"
+  ]
+}

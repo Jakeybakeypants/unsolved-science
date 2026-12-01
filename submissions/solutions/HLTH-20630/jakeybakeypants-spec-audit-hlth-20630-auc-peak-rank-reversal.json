@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20630",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The catalog criterion does not specify which pharmacokinetic endpoints determine whether a simulation beats the baseline. A deterministic example reverses the ranking of two same-dose profiles when peak concentration is added to an AUC-only score: the candidate matches reference AUC exactly but reaches only 25% of its peak.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20630-auc-peak-rank-reversal/verify_hlth_20630.py",
+  "spec_issue": {
+    "loophole": "The title asks about cholecalciferol bioequivalence, a pharmacokinetic question that fits Health Sciences and is not resolved by the Nutrition & Dietetics classification. The statement leaves the analyte and exposure endpoints undefined. The tier2_simulation criterion for docker_benchmark requires beating a public baseline, but does not identify a baseline artifact or scoring rule; the listed verifier path is pending. The repro holds the reference, illustrative baseline, and candidate fixed across two deterministic scoring rules. Candidate AUC and Cmax ratios are 1.00 and 0.25; baseline ratios are 0.90 and 0.90. The candidate wins on absolute AUC ratio error (0.00 versus 0.10) and loses on the maximum of AUC and Cmax ratio errors (0.75 versus 0.10). Reproducibility and fixed seeds cannot resolve that ranking reversal. This demonstrates ambiguity in the published criterion, not acceptance by an implemented adapter or a claim about measured cholecalciferol profiles.",
+    "proposed_fix": "Define the specific bioequivalence question before releasing the benchmark. Prespecify the formulation comparison, dose, analyte, sampling window, baseline correction if applicable, and the exposure endpoints relevant to the source question. Publish a versioned evaluator and baseline artifact, including the test cases, endpoint calculations, handling of failed fits, and a pass rule that prevents gains on one required endpoint from masking failure on another. If the target is statistical bioequivalence, also specify the study design, estimand, equivalence margins, confidence interval procedure, and acceptance rule. Keep tier2_simulation for a defined simulation claim and label it separately from evidence of human bioequivalence."
+  },
+  "references": [
+    "https://doi.org/10.4081/itjm.2013.156"
+  ],
+  "model_provider": "openai"
+}

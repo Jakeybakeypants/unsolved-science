@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20723",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20723 (documentary analysis of open-question data from the YourvieWS physiotherapy well-being survey). The entry is a qualitative text study but is tagged tier3_hybrid_lab with the generic two-stage in-silico plus lab-confirmation criteria and a pending protocol_peer_review stub. The criteria define no dataset, codebook, agreement metric or threshold. A stdlib repro shows the headline theme prevalence changes with the unstated codebook granularity, and that the literal criteria accept empty and contradictory claims.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20723-qualitative-study-tier3-lab-mismatc/verify_hlth_20723.py",
+  "spec_issue": {
+    "loophole": "HLTH-20723 is a documentary (qualitative thematic) analysis of free-text answers from the YourvieWS survey of physiotherapists, yet it is labelled tier3_hybrid_lab. The generic criteria require in-silico screening 'followed by experimental lab confirmation or expert review'. (1) Tier/verifier mismatch: no lab assay exists for a survey text analysis, and the adapter protocol_peer_review points to a pending stub (verifiers/pending/hlth-20723) with no executable check. The 'or expert review' branch makes the lab stage optional, so the criteria reduce to an unspecified human opinion. (2) The statement states no concrete question, dataset, sample size, codebook, coder-agreement metric (e.g. Cohen kappa) or acceptance threshold. The criteria text contains zero digits and none of the terms kappa, threshold, codebook, sample, seed, dataset, corpus or theme. (3) Unidentifiable result: with identical latent content, a coarse 3-theme codebook gives a top-theme prevalence near 75-80% while an 8-theme codebook gives about 35-40%. A 'Workload' theme defined narrowly versus broadly gives Cohen kappa of about 0.5 on the same responses. Any theme claim therefore passes or fails depending on a free choice the spec never fixes. (4) Reward hacking: the literal criteria accept a submission with an empty theme set, a coarse-codebook claim, or a fine-codebook claim equally, as long as stage flags are asserted. The repro script demonstrates points 1-4 with assertions. Secondary issue: classifying a physiotherapy workforce well-being survey under Psychiatry & Mental Health is a questionable fit for occupational or allied-health research.",
+    "proposed_fix": "Reclassify the entry to a tier and adapter that match a qualitative analysis, or replace the problem with a concrete verifiable task. For example, fix a public, versioned corpus of YourvieWS open-text responses and a pre-registered codebook. Require two independent coders, a Cohen kappa of at least 0.7 on a held-out sample of at least 100 responses, and a deterministic script that reproduces the theme prevalence table within a stated tolerance. Remove the lab-confirmation requirement, replace the pending verifier stub with a real checker, and consider moving the subfield to Occupational Health or Allied Health."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.physio.2024.04.317"
+  ]
+}

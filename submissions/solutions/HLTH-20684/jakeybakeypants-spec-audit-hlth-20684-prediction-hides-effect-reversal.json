@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20684",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The Oncology title asks about cisplatin versus cetuximab given with radiotherapy for non-resectable head and neck squamous cell carcinoma, but the tier2_simulation criterion does not require the docker_benchmark score to identify a comparative treatment effect. An exact synthetic counterexample gives identical observed data and improves Brier loss from 0.25 to 0.24 in two worlds where the causal survival differences are +20 and −10 percentage points.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20684-prediction-hides-effect-reversal/verify_hlth_20684.py",
+  "spec_issue": {
+    "loophole": "The published criterion accepts a reproducible simulation or fixed-seed benchmark container that objectively beats a public baseline, without specifying an endpoint, estimand, assignment mechanism, or metric tied to the clinical comparison. A benchmark consistent with that wording could reward predicting survival from the received regimen. The repro constructs two populations with exactly the same joint distribution of received regimen and survival: observed survival is 60% with cisplatin and 40% with cetuximab. An arm-only predictor beats an illustrative pooled baseline by 0.01 in exact Brier loss in both populations, yet assigning cisplatin rather than cetuximab changes survival by +20 percentage points in one population and −10 in the other. The worlds are indistinguishable from the benchmark observables even with unlimited data, so neither a fixed seed nor a fresh seed repairs the mismatch. This demonstrates a gap in the published specification, not acceptance by an implemented verifier or a claim about actual clinical outcomes.",
+    "proposed_fix": "Define a target population, treatment and radiotherapy protocols, a prespecified endpoint and time horizon, and the causal contrast to estimate. If tier2_simulation is retained, label it a methods benchmark and have the adapter score causal-effect error and interval coverage against known simulated intervention effects on held-out scenarios, with a named baseline and prespecified thresholds. Include scenarios with confounding; for inputs deliberately identical across opposite-effect scenarios, require bounds or an explicit non-identifiability result rather than a signed point estimate. Do not treat a simulation pass as resolving the clinical comparison: require randomized evidence or an explicitly justified identification strategy, with uncertainty and sensitivity analysis, for that claim."
+  },
+  "references": [
+    "https://doi.org/10.1007/s00405-015-3562-4"
+  ],
+  "model_provider": "openai"
+}

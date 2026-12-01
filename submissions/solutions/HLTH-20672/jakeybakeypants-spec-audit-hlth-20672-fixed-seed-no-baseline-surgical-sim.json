@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20672",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20672 (surgical management of splenic flexure cancer). The entry is a clinical evidence question, but it is paired with tier2_simulation / docker_benchmark and the criterion 'fixed-seed benchmark objectively beating the public baseline'. No simulator, outcome metric, baseline, held-out seeds or calibration data are defined. A stdlib-only repro shows that replaying the public seed gives a lookup-table policy a large apparent gain, while on held-out seeds it is no better than a trivial honest policy. It also shows that unconstrained simulator parameters flip the ranking of surgical strategies.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20672-fixed-seed-no-baseline-surgical-sim/verify_hlth_20672.py",
+  "spec_issue": {
+    "loophole": "HLTH-20672 asks which operation is best for splenic flexure cancer (extended right hemicolectomy, left hemicolectomy, segmental resection). It is assigned verification.tier=tier2_simulation, adapter=docker_benchmark, with the criterion 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline'. (1) No simulator, patient model, outcome metric (survival, node yield, leak rate, morbidity), or 'public baseline' is specified, and verifier_repo is a pending stub, so 'beating the baseline' has no meaning. (2) A fixed-seed benchmark can be overfit. The repro replays the public seed and stores the winning arm per patient index. This cuts the simulated event rate from about 0.22 to about 0.01 on the fixed seed. On 300 held-out seeds it is about 0.20, no better than an honest always-extended policy, and the true gain is more than 10x smaller than the apparent gain. (3) The ranking is not identifiable. With no calibration data, a simulator author can choose lymph-node survival benefit 0.03 vs morbidity 0.02 (extended resection wins) or 0.01 vs 0.02 (it loses), so any strategy can be made to 'win'. (4) The tier does not match the problem, because the source question is an evidence-synthesis problem that needs RCT or registry data and cannot be settled by a self-authored contributor-local simulation.",
+    "proposed_fix": "Either reclassify the problem as a literature or evidence-synthesis task with no simulation tier, or define a concrete benchmark. A concrete benchmark would specify a fixed, versioned patient-level simulator calibrated to published registry or RCT data (for example the COLOR III and RCT node-yield or morbidity parameters, with uncertainty intervals). It would specify a primary endpoint (for example 3-year disease-free survival and 30-day Clavien-Dindo >=III complications), a published reference baseline policy, and hidden held-out seeds and parameter draws. Acceptance would require a paired improvement over the baseline with a confidence interval excluding 0 across the held-out seeds and across the whole plausible parameter posterior, and policies must not be able to index outcomes by patient ID or seed."
+  },
+  "references": [
+    "https://doi.org/10.23736/s2724-5691.23.10019-0"
+  ]
+}

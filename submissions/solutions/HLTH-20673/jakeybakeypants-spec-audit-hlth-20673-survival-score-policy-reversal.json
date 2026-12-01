@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20673",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "HLTH-20673 asks an oncology treatment-duration question, but its Tier 2 Docker benchmark criterion does not require a causal measure of treatment benefit. A synthetic landmark example shows that an observational survival predictor beats a pooled Brier baseline (0.200 vs 0.210) in two worlds with identical observed data and opposite optimal duration policies. Following the predictor's ranking costs 20 percentage points of survival in one world.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20673-survival-score-policy-reversal/verify_hlth_20673.py",
+  "spec_issue": {
+    "loophole": "The title asks which checkpoint inhibitor duration is optimal in non-oncogene-addicted NSCLC. The tier2_simulation and docker_benchmark criterion requires only reproducible baseline improvement; it does not define the endpoint, target population at the decision point, or causal comparison. In the repro, eligible patients reach a common one-year landmark and either stop or continue to two years. Two synthetic worlds have identical recorded assignments and subsequent fixed-horizon survival, with complete follow-up and 100 patients per arm. A model that predicts survival from the observed action beats an illustrative pooled baseline, yet the same predictions favor stopping in both worlds. Causal survival under stop versus continue is 0.80 versus 0.60 in world A and 0.55 versus 0.75 in world B. Even exact reproducibility cannot distinguish these worlds from the recorded observables. This is a counterexample to the stated criterion, not a claim of acceptance by the pending adapter.",
+    "proposed_fix": "Prespecify landmark eligibility, the stop and continuation strategies including rules for progression and toxicity, the follow-up horizon, and a decision objective that defines how survival and harms are compared. For a clinical claim, require a policy-value contrast with uncertainty from a randomized landmark comparison or a justified observational identification design with explicit assumptions and sensitivity analysis. For a simulation-only track, publish the estimand and generator family, score interventional policy regret against a stated baseline on held-out scenarios with known policy values, and label success as simulation evidence rather than verification of the clinical optimum."
+  },
+  "references": [
+    "https://doi.org/10.1701/3710.37003"
+  ],
+  "model_provider": "openai"
+}

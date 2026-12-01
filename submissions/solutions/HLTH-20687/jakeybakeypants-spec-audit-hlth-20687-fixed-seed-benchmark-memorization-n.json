@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20687",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python-stdlib"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20687 (open questions in NLPHL management): the tier2_simulation/docker_benchmark criteria ('fixed-seed benchmark objectively beating the public baseline') define no simulator, endpoint, baseline or held-out seeds, so a memorising lookup table passes while failing on fresh seeds.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20687-fixed-seed-benchmark-memorization-n/verify_hlth_20687.py",
+  "spec_issue": {
+    "loophole": "HLTH-20687 is a 2014 clinical review of open questions in nodular lymphocyte predominant Hodgkin lymphoma (qualitative questions on staging, radiotherapy vs. observation, rituximab, transformation risk). It is assigned verification.tier=tier2_simulation, adapter=docker_benchmark, with criteria 'fixed-seed benchmark container objectively beating the public baseline'. No simulator, patient model, clinical endpoint, metric, or baseline is specified (the verifier_repo is a pending placeholder), and the seed is fixed. The attached script shows that a lookup table memorising the fixed-seed cohort reaches near-zero Brier score (claimed ~100% improvement over a prevalence baseline) with no clinical knowledge, yet is substantially worse than the baseline on held-out seeds. The review's questions are also clinical-trial questions that no simulation can settle, so the tier does not match the source problem, and 'beating a baseline' is unidentifiable without a defined endpoint.",
+    "proposed_fix": "Replace the generic template with a concrete, answerable question from the source (e.g. a specific endpoint such as 5-year progression-free survival under named treatment arms with a published reference dataset), or re-tier the problem as literature/clinical evidence rather than simulation. If a benchmark is kept, specify the simulator, endpoint, metric, and public baseline, and score on hidden, freshly drawn seeds with statistical significance thresholds so memorisation of any fixed seed cannot pass."
+  },
+  "references": [
+    "https://doi.org/10.1155/2014/427613"
+  ]
+}

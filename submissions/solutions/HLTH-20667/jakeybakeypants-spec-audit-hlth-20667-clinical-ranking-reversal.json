@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20667",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "For the Oncology entry on translating a blood RNA test to clinical practice in early-onset colorectal cancer, exact count tables show that a reproducible benchmark win does not identify the better test in the intended population. The same labeled benchmark, target prevalence, and unlabeled joint test calls permit opposite clinical rankings: the RNA test detects 90% or 10% of target cases and has 9% or 1% positive predictive value. This is a counterexample to the published criterion, not a claimed pass against the pending verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20667-clinical-ranking-reversal/verify_hlth_20667.py",
+  "spec_issue": {
+    "loophole": "The Health Sciences / Oncology classification fits the title, but the title asks about clinical translation while the tier2_simulation / docker_benchmark criterion asks only for reproducibility and a public-baseline win. It does not require an intended-use population, a disease reference standard, or a link between benchmark performance and target-population performance. In the synthetic screening example, at locked thresholds the RNA test beats the comparator on both sensitivity and specificity on the same labeled public benchmark (94.5% versus 89.0% balanced accuracy). Even if a verifier additionally knew the target prevalence and the full unlabeled joint distribution of both tests' calls, those inputs would be identical in two target populations with opposite rankings on sensitivity, specificity, and positive predictive value. The difference is which people within each test-call stratum actually have cancer. The RNA test misses 100 versus 900 of 1,000 cases. Reproducible scoring cannot recover those missing labels. The comparator and data are illustrative; the catalog lists a pending verifier and does not specify an implemented benchmark.",
+    "proposed_fix": "Define one intended use, such as screening an explicitly defined younger population or triaging symptomatic patients, and specify eligibility, the early-onset colorectal cancer endpoint, the diagnostic reference standard and ascertainment window, and how incomplete verification is handled. Prespecify a locked assay threshold, a named comparator, and acceptance margins with confidence bounds, such as sensitivity superiority subject to a minimum specificity, with positive predictive value estimated in the target population. For a clinical translation claim, require independently ascertained outcomes in a held-out intended-use cohort with a sampling design that supports those estimates. If verification remains simulation-only, specify the data-generating assumptions and robustness checks and label a container win as a simulation milestone, not evidence of clinical utility."
+  },
+  "references": [
+    "https://doi.org/10.1053/j.gastro.2026.02.039"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20636",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20636 (life satisfaction and burnout in anesthesiology): the tier3_hybrid_lab / protocol_peer_review criteria use a template whose second stage is 'lab confirmation OR expert review'. The first stage requires only 'reproducible' screening, with no outcome, instrument, alpha or multiplicity control. A stdlib-only repro shows pure-noise screens pass this gate.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "The verification block is a generic template with no problem-specific content. (1) The criteria read 'reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review'. Under a literal reading, stage 2 is satisfied by an unspecified 'expert review', so the lab stage is optional. The topic is an observational survey question (life satisfaction and burnout of anesthesiologists), so tier3_hybrid_lab and its wet-lab confirmation are a mismatch anyway. (2) Stage 1 requires only 'reproducible', meaning a fixed-seed rerun gives the same output. It does not require validity. The spec fixes no burnout instrument (MBI subscales vs other scales), no life-satisfaction scale, no population or sample size, no primary endpoint, no alpha, no multiplicity correction, and no pre-registration. The attached repro simulates pure-noise data with N=60 and 40 candidate predictors. The best-of-40 screen yields a nominal p<0.05 'discovery' in roughly 85-90% of null studies (theory 87%). Every such null result is bit-identical on rerun and passes the literal gate (stage 1 AND (lab OR expert)) with no lab work. Bonferroni correction cuts the hit rate to about 5%. Letting the outcome vary over 3 MBI-style subscales raises the null hit rate further. (3) The statement is the catalog boilerplate ('Ready for anti-loophole formalization'), so no concrete open question is defined. The adapter protocol_peer_review has no machine-checkable acceptance rule, and verifier_repo is still 'pending'.",
+    "proposed_fix": "Replace the template with a concrete, pre-registered question. Name the instruments (e.g. MBI-HSS emotional exhaustion and SWLS), the population, the primary endpoint, the minimum N or power analysis, and the alpha with family-wise or FDR control over all tested predictors and outcomes. Require a held-out or independent-cohort replication instead of seed-level reproducibility. Change 'or' to 'and' with a named, independent reviewer checklist, or drop the lab-confirmation language and move the problem to an observational or cohort-based tier. Do not mark the problem verifiable until the verifier repo exists."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20636-tier3-or-gate-null-screen-passes/verify_hlth_20636.py",
+  "references": [
+    "https://doi.org/10.23934/2223-9022-2019-8-3-266-273"
+  ]
+}

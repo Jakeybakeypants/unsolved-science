@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20679",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20679 (completion pneumonectomy, Oncology): the tier2_simulation/docker_benchmark criteria require beating an undefined public baseline on a fixed-seed benchmark. No simulator, endpoint, baseline or seed policy is given, so a null policy can win by seed selection. A stdlib-only repro demonstrates this.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20679-fixed-seed-undefined-baseline/verify_hlth_20679.py",
+  "spec_issue": {
+    "loophole": "HLTH-20679's statement is a generic template with no concrete problem from the source paper on completion pneumonectomy. Its verification (tier2_simulation, docker_benchmark, verifier_repo verifiers/pending) requires only a fixed-seed container that 'objectively beats the public baseline'. It defines no simulator or patient model, no clinical endpoint (mortality, bronchopleural fistula, survival), no baseline value, no cohort size, no seed policy and no significance test. The repro simulates two identical arms with 15% mortality and 60 patients each. Scanning 3000 seeds finds one where the null candidate shows a claimed mortality reduction of at least 10 percentage points. On 600 unseen seeds the mean gap is statistically indistinguishable from zero. A contributor-local fixed-seed benchmark is therefore gameable by seed search, and a pass says nothing about clinical benefit.",
+    "proposed_fix": "State a concrete problem with a specified simulator or public dataset, a named endpoint and a numeric baseline. Evaluate on hidden or verifier-chosen seeds, with a pre-registered number of replicates and a significance rule such as a one-sided test at a fixed alpha. Report confidence intervals. Also state the cohort size and the claimed effect size, and verify these on the maintainer side rather than contributor_local."
+  },
+  "references": [
+    "https://doi.org/10.21037/shc.2019.09.04"
+  ]
+}

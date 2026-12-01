@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20718",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12 exact arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The oncology title points to a neoadjuvant-versus-perioperative treatment decision, but the tier2_simulation/docker_benchmark criterion does not specify whether to compare whole regimens or isolate the postoperative contribution. An exact counterexample shows that the same observed outcomes and Brier improvement are compatible with a 25-point benefit or a 20-point harm from adding postoperative treatment at a fixed backbone.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20718-bundled-arms-hide-adjuvant-effect/verify_hlth_20718.py",
+  "spec_issue": {
+    "loophole": "The title is a response to a clinical question, and the oncology statement does not define a treatment estimand. The tier2_simulation/docker_benchmark criterion requires a reproducible simulation or fixed-seed baseline win but does not require the scored quantity to identify the incremental effect of postoperative treatment. The repro constructs two synthetic worlds with identical outcomes under the two observed bundles, which change both preoperative backbone and postoperative policy. An arm-specific forecast beats a pooled Brier baseline (0.230 vs. 0.240) in both worlds, yet holding the preoperative backbone fixed makes the postoperative policy beneficial by 25 percentage points in one world and harmful by 20 in the other. This is nonidentifiability even with exact observed-arm risks, not a finite-sample or fixed-seed artifact. The repro illustrates what the written criterion fails to rule out; it does not claim to pass the pending adapter or reproduce the source trials.",
+    "proposed_fix": "State whether the target is a comparison of specified whole regimens or the incremental effect of adding a postoperative policy to a fixed preoperative backbone. For the incremental target, prespecify the eligible population, time zero, endpoint and horizon, and how the policy handles patients who do not undergo resection or cannot start postoperative treatment. Require a design that varies the postoperative policy at the same backbone, or explicitly state the identifying assumptions and require bounds or sensitivity analysis when the relevant arms are absent. Make the adapter score the declared estimand or valid bounds, rather than observed-arm prediction alone. Label any simulator-only result as validation under the simulator's assumptions, not as evidence of clinical superiority."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.jtho.2025.06.029"
+  ],
+  "model_provider": "openai"
+}

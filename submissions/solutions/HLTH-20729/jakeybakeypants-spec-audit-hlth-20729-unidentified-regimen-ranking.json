@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20729",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "An exact synthetic counterexample for HLTH-20729 shows that two causal models with identical observed regimen assignments and outcomes rank neoadjuvant regimens in opposite orders. The same policy beats its comparator by 30 percentage points in one model and loses by 30 points in the other.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20729-unidentified-regimen-ranking/verify_hlth_20729.py",
+  "spec_issue": {
+    "loophole": "The Health Sciences entry asks which neoadjuvant chemotherapy regimen is optimal for muscle-invasive bladder cancer. Its tier2_simulation criterion and docker_benchmark adapter specify reproducible baseline improvement without defining a causal treatment objective or the evidence that must identify it. The reproduction gives two exact synthetic populations with identical joint counts of observed treatment and outcome. Both give regimen A an observed success rate of 80% versus 60% for B. When everyone is assigned each regimen in turn, the A-minus-B success-rate difference is +30 percentage points in one population and -30 in the other. Every potential-outcome type appears in both observed treatment groups in both populations. A benchmark that scores against the first simulator can therefore reproducibly reward A over B even though a second simulator fitting the same observed data equally well reverses the result. The reproduction demonstrates ambiguity in the stated criterion. The catalog lists the verifier as pending.",
+    "proposed_fix": "Define the eligible population, exact regimens, endpoint and follow-up horizon, handling of toxicity and treatment discontinuation, comparator, and causal estimand before scoring. Fix the data and identification strategy independently of submissions, using randomized evidence or explicitly justified causal assumptions with sensitivity analysis. If the supported assumptions allow the regimen ranking to reverse, require the result to report that uncertainty. For a simulation-only Docker benchmark, version the simulator and metric and scope acceptance to performance under those specified assumptions."
+  },
+  "model_provider": "openai"
+}

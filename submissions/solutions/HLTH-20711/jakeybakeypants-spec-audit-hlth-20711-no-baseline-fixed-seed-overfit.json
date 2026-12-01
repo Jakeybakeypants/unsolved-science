@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20711",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20711 (LGE and ICD decision-making): the tier2_simulation/docker_benchmark criteria ask for a fixed-seed container 'beating the public baseline', but no baseline, metric, cohort, endpoint or held-out split is defined. A stdlib repro shows a label-memorising predictor reaching AUC 1.0 on the fixed seed while scoring about chance on fresh seeds, below the genuine LGE-extent baseline.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "The verification block (tier2_simulation, adapter docker_benchmark, verifier_repo verifiers/pending/hlth-20711) says only 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline.' No public baseline is named, and no metric (AUC, net reclassification, event-rate calibration), endpoint (sustained VT/VF, appropriate ICD therapy, SCD), cohort, LGE quantification (extent vs. pattern vs. grey-zone, thresholding method) or train/test split is specified. The statement is a generic catalog template with no concrete problem extracted from the source paper, and the verifier is still pending. With a fixed seed, a predictor that memorises the seed's labels scores AUC 1.0 against a simulated LGE-extent baseline of about 0.7, yet on 20 fresh seeds it scores about 0.5, below the baseline. The repro (verify_hlth_20711.py) prints these numbers and asserts both directions. A simulation tier is also mismatched with a clinical-imaging question: any simulator generative model is chosen by the submitter, so the benchmark is self-referential and says nothing about real LGE-based ICD decisions.",
+    "proposed_fix": "Replace the template with a concrete task from the source paper: name the public dataset or published cohort, the LGE quantification method, the primary endpoint and the baseline (e.g. LVEF<=35% criterion with published AUC/C-index). Require a hidden held-out cohort or freshly drawn seeds at verification time, report a pre-specified metric with confidence intervals, forbid label lookup by index or ID, and require that the claimed improvement hold across many seeds. Alternatively move the problem to a retrospective-cohort or wet-lab prediction tier."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20711-no-baseline-fixed-seed-overfit/verify_hlth_20711.py",
+  "references": [
+    "https://doi.org/10.1016/j.rec.2026.03.008"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20674",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The published criteria do not identify what it means to beat the baseline for drug pauses and vaccine spacing. On one reproducible four-arm outcome table, the same combined policy improves antibody response by 24 percentage points, beats baseline by 4 weighted events per 100 under one clinical loss, and loses by 12 under another. The artifact proves a scoring ambiguity in the catalog specification, not an acceptance bypass in a deployed verifier or a clinical treatment effect.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20674-clinical-endpoint-rank-reversal/verify_hlth_20674.py",
+  "spec_issue": {
+    "loophole": "The title names two intervention choices, but the Health Sciences / Orthopedics & Rehabilitation entry never defines the patient population, comparator, outcome, or trade-off between preventing infection and avoiding a disease flare. For this rheumatology and vaccination decision, the tier2_simulation criterion 'objectively beating the public baseline' therefore has no specified ordering of policies. The listed docker_benchmark adapter points to a pending verifier path; neither containerization nor a fixed seed resolves the ambiguity. The artifact keeps all four policy arms and the reference arm fixed. Scoring antibody response rewards the combined policy by 24 percentage points. Scoring symptomatic infections plus 0.2 times disease flares makes that policy the unique winner, at 18 versus 22 weighted events per 100 at baseline. Giving flares unit weight makes the same policy worse than baseline, at 42 versus 30, and makes altered spacing without a pause the unique winner at 27. The combined and spacing-only policies tie at an exact flare weight of 0.25. This is a rank reversal with identical outcome data, not simulation noise.",
+    "proposed_fix": "Define the target population, continuation and pause schedules, vaccine timing alternatives, baseline policy, and follow-up horizon. Publish an executable scoring rule with explicit clinical endpoint definitions, a prespecified benefit-harm rule or flare noninferiority margin, and a minimum improvement threshold with an uncertainty rule. Report infection, flare, and immunogenicity separately; do not accept antibody response alone as evidence of clinical benefit. Have the adapter compute the score and run the baseline on the same evaluator-controlled scenarios, with held-out scenarios for any generalization claim. Label a tier-2 pass as improvement under the specified simulator, not evidence that a clinical scheduling policy works."
+  },
+  "references": [
+    "https://doi.org/10.1016/s2665-9913(21)00274-5"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20691",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20691 (safety concerns and weight-loss medication initiation in adolescents/young adults): the tier2_simulation/docker_benchmark criteria name no metric, no public baseline, no data-generating process and no causal identification assumptions. A stdlib-only repro shows two models with identical observational joints but causal effects of 0 vs -0.20, and a fixed-seed memorizer that beats a baseline.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20691-unidentifiable-effect-fixed-seed/verify_hlth_20691.py",
+  "spec_issue": {
+    "loophole": "HLTH-20691 asks a causal, observational-epidemiology question (does concern about long-term safety change medication initiation by adolescents and young adults?), but verification is tier2_simulation / docker_benchmark with criteria 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline'. (1) No public baseline, metric, dataset, cohort definition, age range, medication class or generator is defined (verifier_repo is 'pending'), so 'beating the baseline' is undefined. (2) The effect is unidentifiable: the attached repro builds Model A (hidden confounder U, zero causal effect) and Model B (direct effect, no confounding) with exactly equal joint P(concern, initiation) yet interventional effects 0 vs -0.20; naive risk differences from simulated cohorts match (~-0.20 in both). Any simulation or benchmark scoring observational fit cannot distinguish a null from a large causal effect. (3) A fixed-seed benchmark can be gamed: a memorizer that hard-codes the labels from the public seed scores 1.0 accuracy vs ~0.78 baseline, but falls below baseline on fresh seeds. (4) The simulation is author-chosen, so a contributor can pick the data-generating process that makes any claim 'beat' the baseline, and a simulated result says nothing about real adolescents. compute_runs_on=contributor_local makes the run unauditable.",
+    "proposed_fix": "Replace the criteria with a concrete, identifiable task: fix a named public dataset or survey with a pre-registered estimand (e.g. adjusted risk ratio of initiation by baseline safety-concern level, with a defined age range and medication class) and an explicit adjustment set, instrument or negative-control design. Specify the scoring metric and baseline in the verifier repo. Score on hidden held-out data or randomized seeds not published to submitters, require confidence intervals plus sensitivity analysis (e.g. E-values) for unmeasured confounding, and run verification on maintainer infrastructure rather than contributor_local."
+  }
+}

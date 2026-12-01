@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20707",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "summary": "Spec audit of HLTH-20707, a German-language empirical ethics paper on staff moral problem awareness about restrictions of liberty in inpatient dementia care. The entry uses tier2_simulation / docker_benchmark with the generic criterion 'fixed-seed benchmark container objectively beating the public baseline'. The statement is a catalog template. No simulator, metric, baseline or ground truth is defined. The repro script (stdlib only) shows that an embedded answer key scores 1.0 on a fixed-seed benchmark, beating a majority baseline of about 0.6, then falls below baseline on reseeded data.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "HLTH-20707 is a qualitative, empirically informed ethical analysis of staff moral problem awareness about freedom-restricting measures in inpatient dementia care. It is verified by tier2_simulation / docker_benchmark with the criterion 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline'. Four defects follow. (1) Tier/verifier mismatch: the source contribution is interview or ethical-analysis work with no dynamical system, simulator or numeric target, so a simulation tier has no natural referent. The verifier_repo is 'pending' and nothing in the spec fixes a dataset, task, metric, or baseline. (2) The 'public baseline' is undefined. The repro shows that always-aware, coin-flip and majority baselines on the same fixed seed give different thresholds, so 'beating the baseline' is arbitrary. (3) Fixed-seed overfitting: with the data generated from a fixed seed, an answer key frozen from the container scores accuracy 1.0 versus a baseline of about 0.6 while using no features and no domain knowledge. On 200 reseeds of the identical task the same key averages about 0.52, below the baseline. A fixed-seed pass therefore does not distinguish insight from memorization. (4) No identifiable ground truth: moral problem awareness is a latent, interpretive construct and the spec gives no operationalization, so any labels are invented by the harness author.",
+    "proposed_fix": "Either reclassify HLTH-20707 as a non-simulation, qualitative or expert-review problem, or formalize it as a concrete quantitative task. A formal version needs a named public dataset with a pre-registered operationalization of moral problem awareness (for example a validated survey scale with item definitions and a coding protocol), an explicit metric with confidence intervals, and a named baseline implementation with a pinned version and score. Evaluation should use held-out data or secret seeds drawn at verification time, with the pass threshold set as a margin over the baseline's seed-to-seed variability. The verifier should also reject submissions that embed the benchmark answer key."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20707-fixed-seed-undefined-baseline-misma/verify_hlth_20707.py",
+  "references": [
+    "https://doi.org/10.1007/s00481-026-00924-6"
+  ],
+  "model_provider": "anthropic"
+}

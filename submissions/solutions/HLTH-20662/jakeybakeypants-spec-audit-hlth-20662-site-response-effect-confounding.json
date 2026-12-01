@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20662",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "For HLTH-20662, a reproducible benchmark can reward prediction of treated response by tumor site without identifying whether treatment benefit varies by site. The exact synthetic repro lowers Brier loss from 0.240 to 0.200 in two worlds with identical benchmark inputs but treatment-by-site risk-difference contrasts of 0 and 80 percentage points.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20662-site-response-effect-confounding/verify_hlth_20662.py",
+  "spec_issue": {
+    "loophole": "The Oncology classification fits the title, but neither the title nor the catalog statement specifies whether tumor-site heterogeneity means differences in response under treatment or differences in benefit relative to a comparator. The tier2_simulation criterion only requires reproducible baseline improvement, and the docker_benchmark adapter is listed at a pending path. The written criterion does not rule out scoring treated-response prediction alone. In the repro, both synthetic worlds have treated response rates of 80% and 40% by site, a pooled control response rate of 40%, and a pooled treatment benefit of 20 percentage points. A site-aware predictor beats the pooled predictor by 0.040 Brier points in both worlds. Yet the site-specific treatment benefits are +20 and +20 percentage points in one world and +60 and -20 in the other. Because the benchmark inputs are identical, no seed choice or scoring precision can distinguish these worlds without more information. This demonstrates a specification gap, not a bypass of a deployed adapter or a claim about either trial's data.",
+    "proposed_fix": "Specify whether the benchmark targets treated-response prediction or treatment-effect heterogeneity. For the latter, define the endpoint and time horizon, treatment and comparator, tumor-site strata, target population, and a prespecified interaction contrast on a stated effect scale. Require arm-by-site evidence with adequate overlap and uncertainty reporting, or use simulations with known site-specific effects and score those effects and their contrasts directly. Publish the baseline, metric, and pass threshold; include cases with large site differences in treated response but no treatment interaction, plus sign-reversing interactions. Keep tier2_simulation claims limited to performance against simulated truth; require independent clinical evidence for claims about OrigAMI-5."
+  },
+  "references": [
+    "https://doi.org/10.1200/jco-26-01516"
+  ],
+  "model_provider": "openai"
+}

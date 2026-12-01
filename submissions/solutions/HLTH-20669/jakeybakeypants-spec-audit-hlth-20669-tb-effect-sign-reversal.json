@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20669",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "HLTH-20669 leaves the target of verification open between predicting tuberculosis incidence and estimating the causal effect of immune checkpoint inhibitor initiation. An exact synthetic counterexample gives identical observed tuberculosis risks of 4% without treatment and 9% with treatment in two worlds whose causal risk differences are +5 and −1 percentage points. In both worlds, an exposure-only forecast improves the population Brier score by 0.000625 over an illustrative pooled-risk baseline. The supplied tier2_simulation and docker_benchmark fields require a reproducible baseline win but leave the scientific estimand and acceptance metric unspecified.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20669-tb-effect-sign-reversal/verify_hlth_20669.py",
+  "spec_issue": {
+    "loophole": "Infectious Disease Epidemiology is an appropriate classification, but the title and generic statement leave both prediction and causal estimation open. The criterion permits scoring a reproducible simulator against a predictive baseline without testing any causal claim. The script computes the same full joint distribution of ICI initiation and fixed-horizon incident TB under randomized exposure and under an unobserved risk stratum with treatment probabilities of 20% and 80%. The exact causal risk differences have opposite signs. Any benchmark restricted to this observed pair receives the same population evidence in both worlds, and the exposure-only predictor beats an illustrative pooled-risk baseline in both. The calculation establishes ambiguity in the written criterion. The supplied record gives a pending verifier path and provides no executable acceptance logic or public baseline values.",
+    "proposed_fix": "State whether the benchmark targets prediction or a causal effect. For prediction, define the eligible population, time zero, TB endpoint, horizon, competing death and censoring rules, held-out data, scoring rule, baseline, and required improvement. For a causal benchmark, also specify the ICI initiation and comparator strategies, the target causal risk difference, and the information and assumptions that identify it. For the tier2 simulation, score effect estimates directly against simulator intervention risks across hidden scenarios, including confounding that changes the sign of the observed association. Include cases with unmeasured confounding where only bounds or a finding of non-identification are warranted. Publish the baseline and acceptance protocol with the Docker adapter."
+  },
+  "model_provider": "openai"
+}
