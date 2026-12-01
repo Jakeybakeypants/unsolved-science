@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20128",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of SOC-20128 ('Open problems of moral education'): the boilerplate statement defines no concrete pedagogical intervention, outcome construct, or statistical estimand, verifier_repo points to a non-executable pending path, and the unparameterized Stage 1 analytical screening admits deterministic false-positive inflation via classroom pseudo-replication, subscale shopping, and estimand flipping.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20128-null-screening-cluster-bypass/verify_soc_20128.py",
+  "spec_issue": {
+    "loophole": "SOC-20128 suffers from four concrete specification and verification flaws. First, the statement ('Peer-reviewed open frontier (2011, 0 citations) in Education > Curriculum & Instruction') is a generic catalog template that extracts zero concrete research questions, interventions, cohorts, instruments, or quantitative acceptance thresholds from the 2011 OpenAlex work (W2738698208). Second, verification.verifier_repo ('verifiers/pending/soc-20128') is unimplemented, and verification.tier ('tier3_hybrid_lab') paired with the disjunctive criterion ('experimental lab confirmation or expert review') allows an essay or post-hoc review to bypass experimental validation entirely. Third, Stage 1 ('reproducible in-silico / analytical screening') specifies no cluster structure, multiplicity adjustment, or causal estimand. As demonstrated quantitatively in verify_soc_20128.py under a strict null (ATE = 0): (a) analyzing student-level observations while ignoring realistic classroom clustering (10 classrooms/arm, 25 students/classroom, ICC = 0.15) inflates the false-positive screening pass rate from ~5% to ~47% with deterministic p < 1e-6 achievable via seed selection; (b) selecting the best of 10 un-preregistered moral-education subscales inflates cluster-valid Type I error to ~40%; and (c) leaving post-test vs. gain-score estimands unspecified yields opposite-signed statistically significant effects on identical null regression-to-the-mean data.",
+    "proposed_fix": "Replace the boilerplate statement with a concrete, falsifiable empirical problem extracted from W2738698208 specifying: (1) an exact moral-education intervention, target age/grade cohort, and validated outcome instrument (e.g., DIT-2 or pre-registered behavioral rubric) as a single primary endpoint; (2) mandatory cluster-level or mixed-effects inference accounting for classroom/school ICC and baseline-adjusted ANCOVA as the pre-registered primary estimand; (3) family-wise error or FDR correction across any secondary subscales and holdout-cohort cross-validation for Stage 1 screening; and (4) an implemented verifier replacing 'verifiers/pending/soc-20128' that requires empirical replication rather than allowing 'expert review' to substitute for Stage 2 validation."
+  },
+  "references": [
+    "https://openalex.org/W2738698208"
+  ]
+}

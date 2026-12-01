@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20181",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of SOC-20181 (Coordinated Exploration for Grand Challenges: advocacy groups in search consortia). The entry is a generic catalog template with no concrete problem, and it uses tier3_hybrid_lab with a protocol_peer_review adapter that demands lab confirmation for a management-science paper. A stdlib-only script shows the advocacy-group verdict flips sign on an unspecified overhead parameter.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20181-unspecified-problem-tier-mismatch/verify_soc_20181.py",
+  "spec_issue": {
+    "loophole": "SOC-20181 has three concrete defects. (1) No formal problem: the statement is the generic template 'Peer-reviewed open frontier ... Ready for anti-loophole formalization', and the title names no target quantity, model class, parameters, or acceptance threshold. The criteria text contains no numeric thresholds. (2) Tier/verifier mismatch: the entry is tier3_hybrid_lab with adapter protocol_peer_review and verifier_repo 'verifiers/pending/soc-20181'. Its criteria require 'experimental lab confirmation or expert review', but the domain is Social Sciences / Business & Management (Entrepreneurship & Innovation), where no wet-lab system exists. Stage 2 therefore reduces to an unspecified human judgment, and compute_runs_on=contributor_local means stage-1 results are self-reported. (3) Unidentifiable parameters: the repro uses a minimal exact closed-form search-consortium model with S sites, M members, T probes each, and one needle. Uncoordinated search samples with replacement, giving P=1-(1-1/S)^(MT). Coordinated search partitions the space with overhead o, giving P=MT(1-o)/S. With S=1000, M=10, T=10, the break-even overhead is about 0.048. With T=100 it is about 0.368. At the same landscape and consortium size, an overhead of 0 gives 'advocacy helps' and an overhead of 0.5 gives 'advocacy hurts'. Two mutually contradictory in-silico submissions both satisfy the stated stage-1 criterion, and nothing in the criteria or adapter can reject either.",
+    "proposed_fix": "Replace the template with a single formally stated problem extracted from the source paper (DOI 10.5465/amj.2015.0730): fix the model class (for example an NK landscape with stated N, K, consortium size, and advocacy-group coordination rule including its overhead cost), the observable (for example probability of reaching the global optimum within T periods, or mean best fitness), and a numeric acceptance threshold with pre-registered seeds and ensemble size. Move the entry to a machine-checkable tier with a real adapter (simulation replication or an analytical bound checker) and drop the lab-confirmation stage. If expert review is kept, define the rubric, the number of reviewers, and the pass criteria explicitly."
+  },
+  "references": [
+    "https://doi.org/10.5465/amj.2015.0730"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20094",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of SOC-20094 (Italian-language paper on jurists' archives, Library & Information Science). The entry pairs a Social Sciences/archival topic with tier3_hybrid_lab and a boilerplate lab-confirmation criterion, states no concrete problem, and relies on a pending verifier. A repro script shows a spec-faithful verifier accepts nonsense and contradictory submissions.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "SOC-20094 has four defects, each checked in the repro script. (1) Tier/domain mismatch: verification.tier is tier3_hybrid_lab and the criteria require 'experimental lab confirmation or expert review', but the topic is archival and legal-document management (Libraries, Archives & Information Services, Social Sciences). No wet-lab or physical experiment applies, and no wet-lab entity appears anywhere in the spec. (2) The statement is catalog boilerplate: it shares zero content words with the title (Gli archivi dei giuristi: problemi aperti e possibili soluzioni). It names no open problem, observable, dataset, or acceptance threshold, and the title is Italian while the statement is English. (3) The criteria contain zero numbers and no domain terms, so they are domain-independent template text. The 'or expert review' disjunction lets stage 2 be satisfied by a self-asserted flag, with no reviewer identity, rubric, quorum, or pass threshold. Stage 1 'reproducible' reduces to determinism of any script. A verifier built from the spec accepts a constant output, garbage text, and two mutually contradictory claims alike. (4) The adapter is protocol_peer_review with verifier_repo 'verifiers/pending/soc-20094', so no executable verifier exists and acceptance is unfalsifiable.",
+    "proposed_fix": "Reclassify verification to a tier suited to the humanities, such as an expert-review/rubric tier with no lab stage, or drop the lab clause. Replace the boilerplate statement with concrete open problems from the source paper (DOI 10.60923/issn.2240-3604/26932), such as specific questions on the preservation, access, and description of jurists' personal archives. For each, define a deliverable (for example a metadata schema or an archival-description conformance test against ISAD(G)/EAD with measurable coverage criteria). Specify a reviewer panel size, a scoring rubric, and a pass threshold, and make the 'or' branch of stage 2 non-bypassable. Publish the verifier before the problem is marked open."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20094-archives-jurists-lab-tier-mismatch/verify_soc_20094.py",
+  "references": [
+    "https://doi.org/10.60923/issn.2240-3604/26932"
+  ]
+}

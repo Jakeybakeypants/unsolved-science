@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20188",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of SOC-20188 (Health Care's Grand Challenge, Academy of Management Journal 2016, Health Economics). The tier2_simulation/docker_benchmark criteria ('fixed-seed benchmark beating the public baseline') name no simulator, baseline, metric or seed policy, and the source is a management/economics argument with no canonical simulation. A stdlib-only repro shows a zero-skill memorised-seed policy beats the baseline on the fixed seed while having no advantage on fresh seeds.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20188-fixed-seed-undefined-baseline/verify_soc_20188.py",
+  "spec_issue": {
+    "loophole": "SOC-20188 is tagged tier2_simulation / docker_benchmark with criteria 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline', but verifier_repo is 'pending', and no simulator, objective metric, public baseline, hidden-parameter model or seed policy is defined. The source paper is a conceptual argument about incentivising basic science on poverty-related diseases, with no canonical simulation. (1) Fixed-seed overfitting: in a null world where all portfolios have zero true benefit, a policy that replays the fixed seed and puts all budget on the luckiest disease beats the uniform baseline by about 1.9 reward units on that seed, while over 2000 fresh seeds its mean advantage is statistically zero (see repro). (2) Undefined baseline: the verdict flips between plausible baselines (uniform vs burden-weighted allocation), so 'beating the baseline' is not identifiable. (3) Tier mismatch: because the contributor authors the simulator, any author-chosen model can be made to pass without evidence about real health-economics incentives.",
+    "proposed_fix": "Either reclassify as a non-simulation tier (literature or manual review) with a concrete, checkable claim extracted from the paper, or define the benchmark fully: a published simulator with fixed code, a named baseline, an explicit metric (e.g. DALYs averted per dollar), hidden held-out seeds drawn at verification time, a minimum number of seeds with a significance test (e.g. paired z > 3), and a calibration against empirical data."
+  },
+  "references": [
+    "https://doi.org/10.5465/amj.2015.0641"
+  ]
+}

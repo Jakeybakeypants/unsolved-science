@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20117",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "SOC-20117 does not specify how an analytical screen must certify approximate equilibrium in a quitting game. An exact two-player example shows that the maximum gain from a one-stage deviation can tend to zero while the gain from a full unilateral deviation stays above 0.5.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20117-quit-residual-hides-regret/verify_soc_20117.py",
+  "spec_issue": {
+    "loophole": "The title identifies a note on multiple open problems in mathematical game theory, but the Social Sciences / Strategic Management entry does not select a conjecture or define an acceptance predicate. Its tier3_hybrid_lab / protocol_peer_review route permits analytical screening followed by expert review, but does not say what the screen must establish for an equilibrium claim. In particular, it does not distinguish a maximum one-stage deviation gain from regret over full unilateral strategies. In the reproduced undiscounted quitting game, joint continuation repeats play, perpetual play pays zero, and the three terminal payoff vectors are (1,2), (2,1), and (1,1). Under independent stationary quitting with probability p each round, a player's maximum gain from changing only the first action and then reverting is p/(2-p). Always continuing instead attains payoff 2: the opponent quits almost surely, and no possible outcome pays more. The resulting exact regret is 1/(2-p). At p=10^-6 the local gain is about 5e-7, below a 0.001 screening threshold, while exact regret exceeds 0.5. The ratio is 10^6 and grows without bound as p decreases. This is a counterexample to the sufficiency of a reproducible local screen, not a claim that a deployed verifier or an expert reviewer accepted it.",
+    "proposed_fix": "Split the source note into explicit conjecture-level entries and specify for each the game class, payoff convention including nontermination, admissible strategies, quantifiers, and target theorem or numerical bound. For an epsilon-equilibrium certificate, require an upper bound on the supremum payoff improvement over all admissible unilateral strategies for every player. Accept a local deviation residual only with a proved bound translating it into global regret for the stated game class and parameters. For a mathematical existence claim, use proof review or a formal verifier where available; keep computational examples as supporting evidence rather than treating a numerical screen or lab confirmation as a substitute for the theorem."
+  },
+  "references": [
+    "https://doi.org/10.1007/s10479-025-06854-8"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20130",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions.Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The title and the Finance & Financial Economics classification establish the subject but not a pricing target. An exact six-path counterexample shows why the missing target matters: two arbitrage-free models agree on every time-zero European option price at both expiries but price the same forward-start call at 1/16 and 3/16.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20130-vanilla-prices-hide-path-risk/verify_soc_20130.py",
+  "spec_issue": {
+    "loophole": "The tier1_formal criterion specifies exact arithmetic or formal proof but no payoff, admissible pricing laws, market inputs, or proposition to verify. For a concrete pricing ambiguity, take a zero-rate market with spot 2, date-1 stock values 1 and 3, and date-2 values 0, 2 and 4. The repro checks two strictly positive martingale laws on the same six paths. Their date-1 and date-2 marginals coincide exactly, so even calibration to all time-zero European calls and puts at both expiries cannot distinguish them. Yet the payoff max(S2-S1-1,0) has prices 1/16 and 3/16. Thus a contributor can select a coupling and certify its price with zero arithmetic error without establishing that the market inputs determine that price. The exact_numeric_verifier entry points to a pending path; this is a counterexample to the sufficiency of the published criteria, not a claim that a deployed verifier accepts either result.",
+    "proposed_fix": "Extract a single pricing question from the cited work and state the payoff and observation dates, numeraire, market inputs, admissible dynamics or pricing measures, and whether the output is a model-conditional price, a uniquely identified price, or sharp no-arbitrage bounds. If the inputs are only vanilla prices, do not accept a single calibrated law as proof of uniqueness. For a finite-state bounds problem, make the exact adapter check feasibility and exact optimality certificates, and specify whether endpoints are attained or only approached under strict positivity. If retaining a Lean or Coq route, publish the exact theorem and proof-checking entry point separately from the numeric certificate format."
+  },
+  "references": [
+    "https://openalex.org/W2604783653"
+  ],
+  "model_provider": "openai"
+}

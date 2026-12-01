@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20125",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of SOC-20125 ('Some Open Problems in Cooperative Games'): the problem uses a generic placeholder statement for a multi-problem survey without specifying a concrete game class, solution concept, or acceptance metric, and pairs an axiomatic cooperative game theory topic with a tier2_simulation fixed-seed docker_benchmark verifier that permits unconstrained excess gaming and fixed-seed memorization.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20125-fixed-seed-missing-coop-spec/verify_soc_20125.py",
+  "spec_issue": {
+    "loophole": "SOC-20125 has three coupled specification defects. First, the statement ('Peer-reviewed open frontier (2015, 0 citations) in Economics > Microeconomic Theory') wraps a broad 2015 survey ('Some Open Problems in Cooperative Games', doi:10.18276/frfu.2015.74/1-40) without stating any single concrete open problem, game class (TU vs NTU, superadditive, convex), player count, or target observable. Second, without explicit budget-efficiency (sum x_i = v(N)) and axiomatic constraints, an infeasible payoff solver allocating 1.25 * v(N) reduces worst-case coalition excess below 0 on 100% of 50 random 5-player superadditive games (beating both equal-split and Shapley baselines). Third, pairing cooperative game theory with verification.tier='tier2_simulation', adapter='docker_benchmark', verifier_repo='verifiers/pending/soc-20125', and criteria='Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline' creates a fixed-seed overfitting vector (0.0000 Shapley L1 error on 25 seed=42 games vs severe degradation on 200 unseen games) and mismatches exact axiomatic/universal mathematical verification (e.g., exact n=3 balanced counterexamples where Shapley exits a non-empty core).",
+    "proposed_fix": "Extract one concrete, self-contained open problem from doi:10.18276/frfu.2015.74/1-40 with an explicit cooperative game class, efficiency/individual-rationality constraints, and target observable. Reclassify analytical/existence/uniqueness problems to tier1_formal (or an exact symbolic/combinatorial verifier), or if empirical benchmarking of approximate coalition solvers is intended, replace fixed-seed criteria with held-out multi-seed evaluation, strict feasibility checks (sum x_i <= v(N)), and a published verifier repository."
+  },
+  "references": [
+    "https://doi.org/10.18276/frfu.2015.74/1-40"
+  ]
+}

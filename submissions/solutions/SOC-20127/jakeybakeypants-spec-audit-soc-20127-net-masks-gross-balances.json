@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20127",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "SOC-20127 leaves the reporting observable unspecified. On three synthetic reporting dates, a net-only submission matches every reference net balance exactly while understating both derivative asset and liability balances by up to 120 monetary units each. The script demonstrates the ambiguity in the published criteria.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20127-net-masks-gross-balances/verify_soc_20127.py",
+  "spec_issue": {
+    "loophole": "The title concerns IAS 39 derivative reporting in the Czech Republic, consistent with its Finance & Accounting classification. The statement gives no concrete reporting task, and the tier3_hybrid_lab criteria with protocol_peer_review specify a validation process without defining the quantities a submission must reproduce. A contributor can use exact agreement on net derivative balances as the analytical screen. In the supplied example, two recognized derivatives without offset eligibility have fair values of +120 and -120. The net-only method reports zero assets and zero liabilities and has zero net error, although the reference has 120 in assets and 120 in liabilities. Adding equal amounts to the positive and negative positions preserves the net and can increase both gross errors without bound. Reproducibility does not resolve this ambiguity, and the published criteria give the expert reviewer no explicit gross-balance acceptance test. The example models a screen allowed by the wording and makes no claim about the behavior of an implemented verifier.",
+    "proposed_fix": "State a bounded accounting task, the reporting period and applicable framework, the instrument inputs, and the treatment of offset eligibility. If balance-sheet presentation is the task, require separate derivative asset and liability totals for each reporting entity and date, with explicit tolerances for each total. Include cases with equal and opposite fair values that are ineligible for offset and cases where offset is permitted. Make the analytical screen mandatory and require the accounting reviewer to check the reference treatment and any eligibility assumptions. Describe this as analytical screening followed by expert accounting review and align the tier label with that workflow."
+  },
+  "model_provider": "openai"
+}

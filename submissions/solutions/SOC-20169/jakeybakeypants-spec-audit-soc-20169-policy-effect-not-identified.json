@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20169",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "An exact synthetic counterexample for SOC-20169 shows that two innovation-policy models have identical adoption and success data but intervention effects of 50 and 0 percentage points. The published two-stage criteria leave the causal estimand and the evidence needed to identify it unspecified.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20169-policy-effect-not-identified/verify_soc_20169.py",
+  "spec_issue": {
+    "loophole": "The broad science, technology, and public policy title and the Entrepreneurship & Innovation classification leave the intervention, population, and outcome undefined. For a causal policy claim within that scope, tier3_hybrid_lab with protocol_peer_review calls for reproducible screening followed by lab confirmation or expert review, but specifies no evidence that must distinguish an adoption association from an intervention effect. The script enumerates two equally weighted synthetic populations with the same full joint distribution of policy adoption and binary innovation success. Both show 75% success among adopters and 25% among non-adopters. In one population the policy raises success by 50 percentage points. In the other, latent readiness influences adoption and fully determines success, so the policy effect is zero. Any verification using only that joint distribution gives identical evidence for both worlds, regardless of sample size or reproducibility. This establishes a gap in the written criteria. Acceptance by an implemented verifier was not tested.",
+    "proposed_fix": "Write a concrete policy question and specify the eligible population, intervention, comparator, outcome, follow-up window, and target estimand. For a causal claim, require a documented identification design, such as randomized assignment or a justified quasi-experiment with explicit assumptions, and prespecify the uncertainty and acceptance rules. Have protocol_peer_review verify the design and evidence against those requirements. Define separate criteria for descriptive or predictive claims, and align the verification tier with the evidence the chosen question requires."
+  },
+  "model_provider": "openai"
+}

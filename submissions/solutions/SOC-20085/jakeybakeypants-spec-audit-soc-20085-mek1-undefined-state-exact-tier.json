@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20085",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "summary": "Spec audit of SOC-20085 (non-stationary M/E_k/1 queue state variable). The catalog statement is a generic template with no concrete problem. The tier1_formal / exact_numeric_verifier criteria demand zero-approximation proof, but the transient law lives on an infinite state space and any numeric check is truncated or approximated. The 'state variable', lambda(t), k, mu, the initial condition and the target quantity are all undefined. The attached stdlib-only script shows each ambiguity changes the answer.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "The statement is the generic template 'Peer-reviewed open frontier ... Ready for anti-loophole formalization' and defines no problem. Nothing fixes (a) what the 'state variable' is: the customer count N(t) is non-Markov for Erlang-k service, while the Markov state is the (n, phase) pair or the total remaining phases m, and E[N] differs from E[m]/k by more than 0.1 in the repro; (b) the arrival-rate function lambda(t), k, mu or the initial law: a constant-mean and a sinusoidal lambda(t) with the same period mean give E[N(2.5)] values that differ by more than 0.2; (c) the target quantity (transient distribution, moment, closed form, or approximation scheme). The tier1_formal criteria ask for Lean/Coq proof or 'exact algebraic/numeric verification with zero approximation', but the transient distribution of M/E_k/1 with time-varying lambda has infinite state space and no known finite closed form, and the exact_numeric_verifier has no defined input schema. Any numeric payload is a truncated approximation: in the repro, E[N(5)] under overload changes by more than 0.5 between truncation levels 20 and 200. A verifier cannot tell a genuine solution from a truncation-dependent float or a trivial stationary special case, and a contributor can choose whichever state definition or lambda(t) makes a claim pass.",
+    "proposed_fix": "Replace the template with a concrete formal statement. Fix k, mu, lambda(t) (an explicit function), the initial law, and the exact state process (n, phase) on a countable state space. Define the target as a specific object, such as P(N(t)=n) as a closed form or convergent series with a proven error bound at stated times. Change the tier to a certified-bound verifier (rational or interval arithmetic with a proven tail bound), or require a Lean/Coq theorem with a precise statement. Publish the verifier input schema and test vectors, including a non-stationary case. Reject constant-lambda submissions as stationary special cases."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20085-mek1-undefined-state-exact-tier/verify_soc_20085.py",
+  "references": [
+    "https://doi.org/10.36227/techrxiv.170792669.99660736/v1"
+  ],
+  "model_provider": "anthropic"
+}

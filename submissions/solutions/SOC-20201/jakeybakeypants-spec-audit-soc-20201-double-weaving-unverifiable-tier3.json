@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20201",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of SOC-20201 (Double Weaving, AMJ 2022): the statement is catalog boilerplate with no testable problem, and the tier3_hybrid_lab / protocol_peer_review criteria have no decision rule, a vacuous 'lab' stage (OR expert review) for a social-science construct, and a pending verifier. The repro script shows contradictory claims all pass.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "Four defects. (1) The statement is generic boilerplate: zero content tokens overlap with the title, and it names no concrete open question, variable, or target outcome from the source paper (doi 10.5465/amj.2019.1348), which describes a qualitative, process-oriented organizational framework. (2) The criteria ('reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review') contain no threshold, metric, rubric, dataset, seed, sample size or pass/fail rule. Stage 1 has no defined output. (3) Tier/verifier mismatch: tier3_hybrid_lab implies a lab stage, but the field is Business & Management > Organizational Behavior. The 'or expert review' disjunction makes the lab stage optional, so accept = stage1 AND (lab OR expert_review) is satisfied with no lab work. (4) verifier_repo is 'verifiers/pending/soc-20201', so there is no payload schema. A literal adapter can only use attestation flags, and submissions asserting that double weaving improves, worsens, or has no effect on grand-challenge mitigation, or an empty claim, all receive the same verdict. The attached script demonstrates all of this.",
+    "proposed_fix": "Replace the boilerplate with one concrete, falsifiable question from the paper, e.g. a measurable hypothesis on cross-scale/cross-location linkage and an outcome variable. Specify a public dataset or coding protocol, a pre-registered rubric with at least two independent raters, an inter-rater agreement threshold (e.g. Cohen's kappa >= 0.7), and an explicit effect-size or hypothesis-test criterion. Drop tier3_hybrid_lab in favor of a tier matching the evidence (e.g. a human-review or empirical-dataset tier) or define the lab stage as mandatory with a named protocol. Remove the 'or expert review' escape clause and publish the verifier with a payload schema before opening the problem."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20201-double-weaving-unverifiable-tier3/verify_soc_20201.py",
+  "references": [
+    "https://doi.org/10.5465/amj.2019.1348"
+  ]
+}

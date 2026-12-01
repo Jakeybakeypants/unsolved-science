@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20235",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "SOC-20235 does not distinguish predicting grand-challenge program success from identifying which cooperation policy improves it. The exact-arithmetic repro constructs two models with identical observational distributions and a shared observed success gap of +26 percentage points, but causal effects of +26 and −10 percentage points. The models recommend opposite policies.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20235-cooperation-effect-sign-reversal/verify_soc_20235.py",
+  "spec_issue": {
+    "loophole": "The title asks how to orient international science cooperation toward global grand challenges, a policy comparison in International Relations. The tier3_hybrid_lab entry uses protocol_peer_review and requires reproducible analytical or in-silico screening followed by lab confirmation or expert review. It neither distinguishes predictive from causal claims nor requires the reviewer to check identification before accepting a policy recommendation. A submission can present the observed success gap as a policy effect and reproduce it perfectly, including on any independent holdout from the same observational law. In the repro, one model assigns cooperation randomly; the other preferentially assigns it to programs with higher latent readiness, with nonzero assignment probabilities for both policies at each readiness level. All four observed cells match exactly, but adopting cooperation improves success by 26 percentage points in one model and reduces it by 10 in the other. The counterexample shows that perfect observational fit cannot validate the recommendation; it does not claim that a particular reviewer would accept it.",
+    "proposed_fix": "Specify a cooperation policy and comparator, target population, assignment unit, measurable grand-challenge outcome, follow-up horizon, and causal estimand. Require an interference assumption or a spillover estimand for cross-border effects. For a causal recommendation, require protocol peer reviewers to check identification under a credible assignment design with explicit assumptions, or require sensitivity or partial-identification bounds that support the claimed direction. If the bounds include both signs, do not certify a directional recommendation. Permit observational holdout performance to validate a separately labeled predictive task only. For this International Relations entry, make the second stage an explicit study-design and evidence review rather than an unspecified lab confirmation."
+  },
+  "references": [
+    "https://doi.org/10.1093/scipol/scs019"
+  ],
+  "model_provider": "openai"
+}

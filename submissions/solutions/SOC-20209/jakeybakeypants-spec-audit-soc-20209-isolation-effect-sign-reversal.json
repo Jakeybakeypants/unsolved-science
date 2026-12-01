@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20209",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The published criteria permit analytical screening followed by expert review without requiring identification of a claimed policy effect. For a social-work program addressing isolation, the artifact constructs two populations with exactly the same observed enrollment and outcome distribution but true effects of +50 and -10 percentage points. Even perfect calibration on held-out data from that distribution cannot resolve the sign.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20209-isolation-effect-sign-reversal/verify_soc_20209.py",
+  "spec_issue": {
+    "loophole": "The broad social-work agenda title and generic Public Administration & Policy statement do not select an intervention, endpoint, or estimand. For a policy-effect submission under that scope, tier3_hybrid_lab does not require independent experimental evidence: the protocol_peer_review criteria allow expert review as the second stage and do not say that review must distinguish predictive validity from causal identification. The exact counterexample uses enrollment in an isolation-reduction service and a binary follow-up outcome. Both worlds have non-isolation rates of 75% among enrollees and 25% among non-enrollees, identical full observed distributions, and identical held-out population Brier loss for the calibrated enrollment-based predictor. Yet the intervention reduces non-isolation by 10 percentage points in the confounded world and increases it by 50 in the randomized world. A submission can therefore present a fully reproducible favorable screen whose causal interpretation is false, with no explicit criterion requiring rejection on that basis. This is a gap in the published specification, not a claim that a reviewer or live verifier actually accepted the result.",
+    "proposed_fix": "Split the agenda into challenge-specific entries. For an isolation intervention, prespecify the target population, intervention and comparator, validated outcome measure, follow-up, and estimand. Require a causal claim to use a design that identifies that estimand, such as a randomized field evaluation of the offer for an intention-to-treat claim, or a justified observational identification strategy with sensitivity analysis. Prespecify uncertainty and acceptance thresholds and address attrition, noncompliance, and interference where relevant. Make the adapter check these requirements explicitly: expert review may assess the evidence but may not substitute for it. Route predictive-only results to a separate empirical criterion that makes no causal claim."
+  },
+  "references": [
+    "https://doi.org/10.1093/swr/svw007"
+  ],
+  "model_provider": "openai"
+}

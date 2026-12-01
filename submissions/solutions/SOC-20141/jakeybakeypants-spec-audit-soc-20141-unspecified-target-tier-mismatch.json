@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20141",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of SOC-20141 ('Grand challenges in global mental health', Collins et al. 2011): the catalog entry uses a generic placeholder statement with zero concrete endpoints, datasets, or statistical thresholds, points to an unimplemented verifier (verifiers/pending/soc-20141), misassigns tier3_hybrid_lab ('experimental lab confirmation') to a Delphi health-policy priority paper, and permits Stage-1 analytical screening reward-hacking via unconstrained outcome selection.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20141-unspecified-target-tier-mismatch/verify_soc_20141.py",
+  "spec_issue": {
+    "loophole": "SOC-20141 has three concrete specification loopholes. First, the statement ('Peer-reviewed open frontier (2011, 2,370 citations) in Psychology > Clinical Psychology...') is a generic catalog template that neither specifies which of the 25 Grand Challenges (or 6 goals) from Collins et al. (2011) is targeted nor fixes a dataset, population, endpoint, effect-size threshold, or multiplicity correction. Second, verification.verifier_repo points to a non-existent placeholder ('verifiers/pending/soc-20141') while compute_runs_on is 'contributor_local'; as demonstrated quantitatively in verify_soc_20141.py, screening M=25 challenges or M=100 challenge-subgroup pairs under pure null noise (N=52, 200 trials) produces a 100% reproducible Stage-1 analytical script that passes unadjusted p<0.05 in ~72% (M=25) to >99% (M=100) of runs by post-hoc outcome selection. Third, verification.tier is set to 'tier3_hybrid_lab' ('experimental lab confirmation'), which mismatches a global mental health Delphi priority-setting and health-systems policy commentary (Nature 475, 27-30).",
+    "proposed_fix": "Replace the generic placeholder statement with one or more concrete, falsifiable empirical tasks grounded in Collins et al. (2011)—such as a pre-registered multi-site implementation-science or epidemiological prediction benchmark—specifying an exact public dataset hash, primary clinical/implementation endpoint, out-of-sample evaluation split, minimum effect-size threshold, and family-wise error / FDR correction. Implement the verifier in verifiers/soc-20141 before accepting solutions, and reclassify verification.tier from 'tier3_hybrid_lab' to 'tier2_empirical' or a clinical/policy benchmark tier appropriate for observational or randomized field studies rather than wet-lab confirmation."
+  },
+  "references": [
+    "https://doi.org/10.1038/475027a"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20069",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python-stdlib"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "SOC-20069 has no concrete problem statement (generic template), and its tier1_formal / exact_numeric_verifier criteria do not fit a convergence-rate question. Stdlib-only repro: M/G/1/0 Erlang loss with mean-1 service has the same stationary P(busy)=1/2 (insensitivity), yet the spectral gap is 2 (exponential), 2.5 (Erlang-2), and tends to 0 for hyperexponential service. The rate is therefore unidentified without a fixed metric and service class.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "The catalog statement is only a boilerplate sentence ('Peer-reviewed open frontier ... Ready for anti-loophole formalization'), so no theorem, parameter regime, or target quantity is given. The title concerns the RATE of convergence in the Erlang-Sevastyanov loss model, whose stationary law is insensitive to the service distribution beyond its mean. The rate is not insensitive, and the spec does not fix the number of servers n, the service-time class, the initial distribution, or the convergence metric (spectral gap, total variation, or exponential rate). Exact CTMC computation in the repro (M/G/1/0, lambda=1, mean service 1) gives the same stationary P(busy)=0.5 for every law, but the spectral gap is 2.0 for exponential, 2.5 for Erlang-2 (eigenvalues -(5 +/- i sqrt7)/2), and about 0.0007 for hyperexponential with p=0.001. The gap goes to 0 along a fixed-mean family, and heavy-tailed service has no exponential rate at all. Separately, tier1_formal with exact_numeric_verifier ('zero approximation') is mismatched to a universally quantified rate or inequality over a class of distributions. A single exact instance such as 'Erlang-2 gap = 5/2' passes the numeric criterion without addressing the open question, and the verifier_repo is only a pending placeholder.",
+    "proposed_fix": "Replace the boilerplate with the exact conjecture from the source paper (doi:10.1007/s11134-022-09791-6): fix n, the service-time class (for example phase-type with mean 1/mu or a specified family), the initial law, and the metric (total variation with explicit bounds, or the spectral gap as a function of the service law). State the claim as a formal inequality or asymptotic statement and require a Lean 4 or Coq proof or a counterexample over the whole class, not a single numeric instance. Alternatively, reclassify to an empirical or numeric-bound tier with an explicit parameter grid and tolerance, and publish a real verifier in verifiers/soc-20069 that checks the submitted claim against the declared class."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20069-erlang-rate-unidentifiable-metric/verify_soc_20069.py",
+  "references": [
+    "https://doi.org/10.1007/s11134-022-09791-6"
+  ]
+}

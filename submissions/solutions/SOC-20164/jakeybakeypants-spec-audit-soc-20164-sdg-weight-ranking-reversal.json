@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20164",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "SOC-20164 leaves national SDG priority rankings dependent on unspecified indicator weights. An exact-arithmetic counterexample uses the same normalized shortfalls and scoring formula to make either of two national challenges the top priority by swapping two positive weights. The signed score margin moves from +0.64 to -0.64.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20164-sdg-weight-ranking-reversal/verify_soc_20164.py",
+  "spec_issue": {
+    "loophole": "The Gap Frame title frames a Strategic Management task in Social Sciences: translating SDGs into national priorities that can inform business opportunities. The tier3_hybrid_lab criteria call for reproducible analytical screening and lab confirmation or expert review through the protocol_peer_review adapter, but specify no admissible weights, independent weight elicitation, or check for rank robustness. A contributor can choose weights after seeing the scores to favor a desired challenge and still produce a fully reproducible screening. In the synthetic counterexample, swapping two strictly positive weights that sum to one reverses the top priority with a 0.64 winning margin in each direction. The specified expert-review route supplies no decision rule for adjudicating the reversal. The example establishes underdetermination in the published criteria and makes no claim about the paper's implementation or an actual review outcome.",
+    "proposed_fix": "Specify the country-year panel, indicator definitions and directions, normalization, and aggregation rule. Require weights or an admissible weight set to be established independently of the resulting rankings, with the provenance and rationale available to reviewers. If the task allows a range of weights, require reporting which rank claims hold throughout that range and mark a top priority as weight-dependent whenever another candidate can tie or outrank it. Define the expert-review acceptance rule to check those claims and require separate evidence for any inference from national shortfalls to business opportunities."
+  },
+  "model_provider": "openai"
+}

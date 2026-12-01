@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20197",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of SOC-20197 (qualitative textile-industry case study, Public Administration). The catalog entry has no concrete problem, a lab-tier verification mismatched to a qualitative social-science case study, a vacuously satisfiable stage 1, and an unparameterised expert-review rule. A stdlib-only script demonstrates these defects.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20197-vacuous-two-stage-peer-review-spec/verify_soc_20197.py",
+  "spec_issue": {
+    "loophole": "SOC-20197 pairs a generic template statement with tier3_hybrid_lab / protocol_peer_review and the criteria 'reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review'. (1) The statement defines no problem, observable, metric or threshold; the only numbers in it are the publication year (2020) and the citation count (88), which are bibliometric metadata. (2) Stage 1 has no machine-checkable predicate (0 of 14 candidate terms such as metric, threshold, dataset, seed, rubric or quorum appear in the criteria), and the verifier_repo is still 'pending'. A conjunction over an empty predicate set is vacuously true (all([]) is True), so any payload, including an empty string, passes the 'reproducible screening' stage. (3) The source is a qualitative case study of a cross-sectoral collaboration, so there is no lab-measurable system and the 'experimental lab confirmation' arm cannot apply. The 'or expert review' disjunction makes stage 2 reduce to unreproducible expert opinion, so the tier label overstates the rigor. (4) Panel size, scoring scale, quorum, aggregation rule and conflict-of-interest handling are not specified. Over all 3125 five-reviewer 1-5 score profiles, six equally plausible aggregation rules (any>=4, majority>=4, unanimous>=4, mean>=3, mean>=4, median>=3) disagree on the accept/reject verdict for most profiles. For example, the profile (1,1,1,1,5) is accepted by 'any reviewer >=4' and rejected by 'median>=3'. The outcome is therefore decided by the unstated rule, and a submitter can choose a favorable framing or panel. The repro script prints these counts.",
+    "proposed_fix": "Reclassify the entry to a qualitative/expert-review tier rather than tier3_hybrid_lab, and drop the lab and in-silico language. Replace the template statement with a concrete, falsifiable research question drawn from the paper (for example, which specific governance mechanisms are claimed to enable collaborative value creation, and what coded evidence from public documents would support or refute them). Specify a rubric with named criteria and a numeric scale, a fixed panel size (at least 3 independent reviewers with COI disclosure), a pre-registered aggregation rule (for example, median >= 4 on every criterion plus a minimum inter-rater agreement), and a required machine-checkable stage-1 artifact (a coded evidence table with source citations validated by a schema). The verifier must reject empty or non-conforming payloads."
+  },
+  "references": [
+    "https://doi.org/10.1177/0007650320930657"
+  ]
+}

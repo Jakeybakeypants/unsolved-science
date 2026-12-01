@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20124",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "SOC-20124's teacher-incentives verification criteria do not distinguish the effect of a partial-coverage pilot from the effect of school-wide rollout. Two causal models agree on every observable outcome in a randomized pilot with untreated control schools, yet imply full-rollout effects of +8 and -4 points.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20124-teacher-bonus-rollout-gap/verify_soc_20124.py",
+  "spec_issue": {
+    "loophole": "The title identifies a teacher-pay policy question in education, but the tier3_hybrid_lab criteria and protocol_peer_review adapter specify a review sequence without defining the policy contrast or requiring a design that identifies it. The repro constructs two bounded class-score models that agree on every outcome under the no-bonus assignment and all 70 possible half-coverage assignments. Both give a genuine randomized pilot gain of 4 points. Above half coverage, one model has negative within-school spillovers, so full rollout improves average scores by 8 points in one model and lowers them by 4 in the other. Analytical reproducibility, experimental confirmation at pilot coverage, and expert review of those data cannot distinguish the two worlds. The written criteria do not rule out presenting the pilot result as evidence of a beneficial school-wide rollout. This is a defect in the published acceptance criteria, not a claimed bypass of a deployed verifier.",
+    "proposed_fix": "Extract a concrete policy question from the source and require the protocol to name the eligible population, incentive rule, comparator, assignment unit, coverage levels, outcome, and follow-up period. If the target is the effect of offering bonuses to all eligible teachers versus none, require a design that identifies that contrast, such as randomizing schools to full coverage or no bonus with cluster-level inference and explicit assumptions about spillovers between schools. If the evidence only covers partial rollout, accept it only for the corresponding pilot estimand; any extrapolation must state and justify its identifying assumptions and report sensitivity to them. Make this an explicit acceptance check for protocol_peer_review regardless of whether the second stage is field confirmation or expert review."
+  },
+  "references": [
+    "https://openalex.org/W3187562556"
+  ],
+  "model_provider": "openai"
+}

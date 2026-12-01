@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20153",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "Demonstrates an identification gap in SOC-20153's verification criteria. Two regional clean-technology grant models yield exactly the same observable data and a 20-percentage-point adoption advantage for grant recipients in both regions, yet the grant raises adoption by 20 points in one model and lowers it by 10 points in the other. Reproducing the observational result cannot establish whether the policy helps or harms.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20153-regional-grant-effect-reversal/verify_soc_20153.py",
+  "spec_issue": {
+    "loophole": "The title identifies a research area rather than a testable claim. Social Sciences and Public Administration & Policy are compatible with the economic-geography framing, but neither the statement nor the criteria specify a policy estimand or an identification requirement. The tier3_hybrid_lab criteria allow reproducible screening followed by expert review through protocol_peer_review without requiring evidence that distinguishes a causal effect from selection. A submission could present a reproducible within-region grant-recipient adoption gap as evidence of policy effectiveness. The exact-arithmetic counterexample has zero total variation between the complete observable tables in both regions, with genuine treatment overlap even within latent readiness strata. The positive model has a 20-point causal benefit; the selection model has a 10-point causal harm. Independent replication on the same observables cannot resolve the sign. This is a gap in the written criteria, not a demonstrated pass against a deployed adapter.",
+    "proposed_fix": "For causal policy claims, require a preregistered intervention, comparison, target population and geography, outcome, horizon, and causal estimand. Make expert review an explicit identification gate: require a randomized or defensible quasi-experimental design and review its assumptions, including cross-region spillovers and treatment overlap where relevant. Without point identification, require sensitivity bounds and allow a directional effectiveness claim only if the resulting uncertainty interval excludes zero under the accepted assumptions. Otherwise label the result associational. Use reproducibility screening to check computation, not to substitute for identification; require any experimental confirmation to measure the specified policy outcome in a population relevant to the estimand."
+  },
+  "references": [
+    "https://doi.org/10.1111/gec3.12231"
+  ],
+  "model_provider": "openai"
+}

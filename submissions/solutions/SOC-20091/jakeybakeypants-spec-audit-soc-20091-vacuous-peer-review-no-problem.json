@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20091",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of SOC-20091 (IEEE SPM SP Forum perspective on signal processing challenges): the statement is a generic template with no problem content, the domain is misassigned to Business/Entrepreneurship, and the tier3 protocol_peer_review criteria have no measurable predicate, so contradictory and empty submissions all pass.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "Four defects, demonstrated in artifacts/verify_soc_20091.py. (1) The statement is a catalog template regenerable from (year, citations, field, subfield) alone; it shares zero topic words with the title (signal, processing, industry, government) and states no concrete open problem. (2) Domain mismatch: the title is about signal processing (an engineering topic), yet it is classified as Social Sciences / Business & Management / Entrepreneurship & Innovation (engineering keyword score 2 vs business 0). (3) The verification criteria ('reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review') contain no digits, thresholds, metrics, datasets, reviewer qualifications or ground truth. Stage 1 reduces to run-to-run determinism and stage 2 is a self-reported flag, because compute runs on contributor_local and the verifier repo is 'pending'. (4) The tier3_hybrid_lab tier requires lab confirmation, but the source is a magazine perspective article with no experiment, and the 'or expert review' branch makes the lab stage vacuous. In the repro, four submissions all pass the literal criteria: two mutually contradictory claims, a constant null output, and an empty output with only a lab-confirmation flag.",
+    "proposed_fix": "Replace the template with one concrete, self-contained open problem extracted from the SP Forum article (e.g. a specific signal-processing task with a defined dataset, metric and numeric threshold). Reclassify it under Engineering (Signal Processing / Electrical Engineering) rather than Business & Management. Drop tier3_hybrid_lab and use a tier whose adapter executes a deterministic checker, or define a protocol_peer_review rubric with named independent reviewers, a signed attestation and explicit accept/reject criteria. Require non-trivial, falsifiable claims and reject empty or constant outputs. Do not mark the problem as verifiable until the verifier repo exists."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20091-vacuous-peer-review-no-problem/verify_soc_20091.py",
+  "references": [
+    "https://doi.org/10.1109/msp.2018.2884869"
+  ]
+}

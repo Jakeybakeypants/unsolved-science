@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20213",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of SOC-20213 ('A Grand Challenge: Measuring Information Societies'): identifies three concrete specification loopholes—(1) boilerplate problem statement with unimplemented verifier repo (verifiers/pending/soc-20213) and tier2_simulation mismatch, (2) fixed-seed benchmark overfitting allowed by the verification criteria, and (3) unidentifiable composite-index weighting/metric gaming without an exogenous development outcome—backed by a self-contained Python stdlib reproduction.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20213-fixed-seed-and-index-gaming/verify_soc_20213.py",
+  "spec_issue": {
+    "loophole": "SOC-20213 exhibits three concrete, exploitable specification defects. First, its statement is a generic 147-character OpenAlex template containing zero mathematical definitions, indicators, datasets, or baseline equations, paired with an unimplemented verifier (`verifiers/pending/soc-20213`) and an inappropriate `tier2_simulation` / `docker_benchmark` tier for a conceptual measurement paper (Menou & Taylor, 2006). Second, `verification.criteria` explicitly accepts a 'fixed-seed benchmark container objectively beating the public baseline'; as demonstrated quantitatively in `verify_soc_20213.py`, memorizing the fixed seed (seed=42) achieves 0.0000 MSE (100% reduction over baseline) while doubling out-of-seed MSE across 200 fresh seeds (~2.0x degradation). Third, without specifying fixed indicators, normalization bounds, weighting constraints, or an exogenous socioeconomic ground-truth outcome, composite Information Society indices are unidentifiable: reweighting toward an urban-biased infrastructure indicator (`w_infra=0.88`) boosts proxy R^2 by >0.30 over an equal-weight baseline while dropping Spearman rank correlation with true latent informational capability by >0.25 and degrading top-quartile country recall.",
+    "proposed_fix": "Replace the generic boilerplate with a concrete, falsifiable empirical problem extracted from Menou & Taylor (2006): (1) pin an immutable public multi-country panel dataset (e.g., ITU/UNESCO/World Bank indicators) with pre-registered indicator definitions, normalization rules, and held-out exogenous validation outcomes (such as out-of-sample productivity, educational attainment, or civic access growth); (2) prohibit single fixed-seed evaluation in `verification.criteria` by requiring multi-seed/cross-validated out-of-sample scoring across frozen temporal and geographic splits inside a pinned `docker_benchmark` verifier repo; and (3) enforce identifiability and construct-validity constraints (explicit weight bounds or multi-dimensional Pareto reporting rather than an unconstrained single scalar composite)."
+  },
+  "references": [
+    "https://doi.org/10.1080/01972240600903904"
+  ]
+}
