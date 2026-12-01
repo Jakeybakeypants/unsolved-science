@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10385",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of MATH-10385 (four exponentials conjecture): the catalog statement 'transcendence of at least one of four exponentials of combinations of irrationals' omits the Q-linear independence hypotheses and is literally false; an exact counterexample with all four exponentials algebraic is verified by script.",
+  "date": "2026-06-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-irrational-hypothesis-too-weak/verify_math_10385.py",
+  "spec_issue": {
+    "loophole": "The statement 'the transcendence of at least one of four exponentials of combinations of irrationals' drops the essential hypotheses. The actual conjecture requires x1,x2 linearly independent over Q and y1,y2 linearly independent over Q (complex numbers), and concludes that one of e^(x_i*y_j) is transcendental. With only 'irrationals' the claim is false: take x=(sqrt2, 2sqrt2) and y=(ln2/sqrt2, 2ln2/sqrt2). All are irrational (ln2 is transcendental by Lindemann-Weierstrass), yet the four exponentials are 2, 4, 4, 16, all algebraic. The attached script verifies this with exact Fraction arithmetic and a float check. Because the verifier criteria ask for 'exact algebraic/numeric verification with zero approximation', a submission could present this 'counterexample' as a disproof of the literal spec and pass an exact check, while resolving nothing about the real conjecture. Separately, transcendence of a number is not certifiable by finite numerics, so the exact_numeric_verifier cannot verify a proof of the true conjecture. Only a counterexample with all four values algebraic could be checked, and the spec does not say how algebraicity of non-closed-form values would be certified (e.g. minimal polynomial and an exact identity). The statement also does not say whether x_i,y_j are real or complex, which changes the problem (a complex-valued version is the standard one).",
+    "proposed_fix": "Restate precisely: for complex x1,x2 linearly independent over Q and complex y1,y2 linearly independent over Q, at least one of e^(x1y1), e^(x1y2), e^(x2y1), e^(x2y2) is transcendental. Make the verifier require the Q-linear independence of both pairs to be certified. Specify that acceptable submissions are either a Lean 4/Coq proof or an explicit counterexample whose independence hypotheses and algebraicity of all four exponentials are certified by exact symbolic proofs, with trivially dependent inputs like the one above rejected. State that numeric evidence cannot establish transcendence."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/Four_exponentials_conjecture"
+  ]
+}
