@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "LIFE-20210",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of LIFE-20210 ('Unsolved problems with ENaC: From molecules to mammals'): identifies an unimplemented pending verifier paired with an unbounded multi-scale review statement, a disjunctive 'or expert review' bypass on tier3_hybrid_lab, and exact N*Po_max non-identifiability when macroscopic currents or steady-state renal Na+ balance are screened without noise or proteolytic cleavage constraints.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-life-20210-enac-unidentifiable-verifier-gap/verify_life_20210.py",
+  "spec_issue": {
+    "loophole": "LIFE-20210 has three coupled specification defects. First, its statement is a generic catalog placeholder ('Peer-reviewed open frontier (2026, 0 citations)...') wrapping a broad multi-scale physiology review (doi:10.1085/jgp.202614077) without extracting any single falsifiable question, target observable, or quantitative threshold. Second, verification.verifier_repo points to an unimplemented 'verifiers/pending/life-20210' while verification.tier ('tier3_hybrid_lab') and verification.criteria ('reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review') include an 'or expert review' disjunction that permits bypassing empirical wet-lab confirmation. Third, without specifying orthogonal perturbation observables, macroscopic ENaC current I_Na = N * Po([Na+]_o) * gamma * (V - E_Na) and steady-state renal Na+ reabsorption admit exact scaling degeneracy (N * Po_max = const): as demonstrated in verify_life_20210.py across 54 (V, [Na+]_o) conditions, a model with 75% error in channel density N and 300% error in maximal open probability Po_max achieves 0.0000e+00 pA RMSE on macroscopic I-V/self-inhibition curves and steady-state flux, yet diverges by >2x on non-stationary noise variance-to-mean ratio and 4x on trypsin proteolytic cleavage fold-activation.",
+    "proposed_fix": "1) Replace the generic catalog placeholder with one or more concrete, falsifiable ENaC mechanistic sub-problems extracted from doi:10.1085/jgp.202614077 (specifying exact molecular/physiological observables, units, and error tolerances). 2) Require multi-observable identifiability in Stage 1 analytical screening (e.g., pairing macroscopic I-V and [Na+]_o self-inhibition curves with at least one N-vs-Po breaking protocol such as non-stationary noise variance-to-mean ratio, single-channel patch-clamp unitary current, surface biotinylation N, or trypsin proteolytic activation fold-change). 3) Remove the 'or expert review' bypass from tier3_hybrid_lab criteria so formal lab confirmation requires a Testable Prediction Card and experimental falsification protocol, and implement verifiers/pending/life-20210."
+  },
+  "references": [
+    "https://doi.org/10.1085/jgp.202614077"
+  ],
+  "model_provider": "google"
+}

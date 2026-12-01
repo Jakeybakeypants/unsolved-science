@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10063",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of MATH-10063 ('What is the exact value of Landau's constants, including Bloch's constant?'): identifies target-constant ambiguity across distinct constants (Bloch's B, Landau's L, locally univalent A, and homonymous Landau constants G_n) and a tier1_formal vs exact_numeric_verifier mismatch where zero-approximation numeric verification is impossible for open transcendental constants without a formal proof oracle.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-math-10063-formal-numeric-verifier-mismatch/verify_math_10063.py",
+  "spec_issue": {
+    "loophole": "MATH-10063 has three concrete specification defects. First, the statement asks for 'Landau's constants, including Bloch's constant' without specifying which constants must be solved: Bloch's constant B (schlicht disks, bounded in (0.4332, 0.47186165]), Landau's constant L (arbitrary disks, bounded in (0.50000002, 0.54325897], strictly separated from B by >0.0281), the locally univalent constant A, and the unrelated homonymous Landau constants G_n = sum_{k=0}^n C(-1/2, k)^2 (exact rationals 1, 5/4, 89/64, ...). Second, verification.tier is 'tier1_formal' while verification.adapter is 'exact_numeric_verifier' and criteria allow 'exact algebraic/numeric verification with zero approximation'. Because B and L are conjectured to be transcendental Gamma-function expressions, IEEE-754 float64 or finite-precision decimal representations inevitably introduce nonzero truncation error (ULP ~5.55e-17 at B_upper, causing distinct rationals within 1e-18 to collide to the identical float) and cannot satisfy zero-approximation verification. Third, an exact_numeric_verifier cannot verify a solution to an open extremal infimum over all holomorphic f: D -> C with f'(0)=1: the verifier lacks a ground-truth numeric oracle (since the exact values are open) and finite test-function sampling can only certify upper bounds (like pi/4 for f(z)=0.5*log((1+z)/(1-z))), never the universal lower bound.",
+    "proposed_fix": "Split MATH-10063 into explicit, formal-statement subproblems for Bloch's constant B, Landau's constant L, and the locally univalent constant A with precise mathematical definitions (holomorphic f on the unit disk with f'(0)=1 and exact disk-radius inf-sup formulations). Align verification.tier='tier1_formal' with a formal proof verifier adapter (Lean 4 / Coq) rather than 'exact_numeric_verifier', and require a complete machine-checked proof establishing both the universal lower bound and extremal upper bound for a closed-form symbolic constant (removing the unverifiable 'exact numeric verification' clause)."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Analysis"
+  ]
+}

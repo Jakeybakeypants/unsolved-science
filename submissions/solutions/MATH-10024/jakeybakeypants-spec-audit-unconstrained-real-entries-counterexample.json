@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10024",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of MATH-10024 (Ryser's conjecture): the statement 'no real circulant Hadamard matrix has order greater than 4' omits the defining +/-1 entry constraint. Read literally, sqrt(n) times a cyclic permutation matrix is a real circulant with H H^T = nI at every order n, so the claim is trivially false and an exact_numeric_verifier would accept it. Repro: submissions/solutions/MATH-10024/artifacts/jakeybakeypants-spec-audit-unconstrained-real-entries-counterexample/verify_math_10024.py (stdlib only).",
+  "date": "2026-01-15",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-unconstrained-real-entries-counterexample/verify_math_10024.py",
+  "spec_issue": {
+    "loophole": "The catalog statement is 'no real circulant Hadamard matrix has order greater than 4.' It never states that the entries must lie in {+1,-1}. Ryser's conjecture concerns circulant matrices with entries +/-1 satisfying H H^T = nI. The word 'real' is not a substitute, because a real matrix with H H^T = nI is only a scaled real orthogonal matrix. For every n, H = sqrt(n) * P, where P is the n x n cyclic shift (circulant first row (sqrt(n),0,...,0)), is a real circulant with H H^T = nI. This is checked exactly with integer arithmetic by writing H = s*A with s^2 = n and A A^T = I over the integers. The literal statement is therefore false at every order (orders 5..200 are checked in the repro), and the tier1 'exact_numeric_verifier' with 'zero approximation' criteria, which does not fix the alphabet, would accept this trivial counterexample. The statement also does not say whether circulant means row-shift, does not say that order 1 and the order-4 example circ(-1,1,1,1) are the intended boundary cases, and does not mention that the conjecture is already proven for odd orders and for many n (e.g. n <= 10^11 except a few cases), so the 'open' scope is not delimited.",
+    "proposed_fix": "Restate precisely: 'There is no n x n circulant matrix with all entries in {+1,-1} satisfying H H^T = nI for any n > 4.' Equivalent form: no binary +/-1 sequence of length n>4 has all nontrivial periodic autocorrelations equal to 0. The verifier must (a) reject any entry not exactly +1 or -1, (b) check cyclic autocorrelation exactly over integers for all shifts 1..n-1, and (c) state the known partial results (the necessary condition that n = 4u^2) so that the open scope is clearly defined."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Algebra"
+  ]
+}

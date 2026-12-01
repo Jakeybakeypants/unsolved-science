@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10042",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of MATH-10042 (Andrews–Curtis conjecture): identifies a tier/adapter mismatch allowing bounded exact algebraic/numeric checks to substitute for a universal formal proof, demonstrates undecidability/proxy-bypass risks in trivial-group recognition via SL(2,5), and notes missing finiteness and stabilization constraints in the statement.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-math-10042-formal-vs-numeric-verifier-gap/verify_math_10042.py",
+  "spec_issue": {
+    "loophole": "MATH-10042 exhibits three concrete specification defects. First (tier/adapter/criteria mismatch): although tagged tier1_formal for a universally quantified conjecture over all finite balanced presentations of the trivial group, verification.adapter is set to exact_numeric_verifier (with verifier_repo pending and contributor_local execution) and verification.criteria accepts 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. That disjunctive 'or' permits exact bounded checks over short presentations—our repro shows bounded exact search (12,000 states, max length 14) trivializes AK(1) (total length 9) while failing to resolve or refute AK(3) (total length 13)—yielding false validation without proving the universal quantifier. Second (undecidable premise and algebraic-proxy bypass): recognizing whether a balanced presentation defines the trivial group is algorithmically undecidable in general (Adian–Rabin), and exact algebraic proxies fail—our repro shows P_ico = <r, s | r^2 s^-3, r^2 (s^-1 r)^-5> has det(M_ab) = 1 (trivial abelianization) and |Hom(P_ico, S_4)| = 1, yet admits a non-trivial homomorphism into A_5 (binary icosahedral group SL(2,5) of order 120). Third (statement ambiguity): the statement omits finiteness (n generators, n relators) and leaves 'a trivial presentation' undefined rather than fixing <x_1,...,x_n | x_1,...,x_n> without Tietze stabilization.",
+    "proposed_fix": "1) Restrict verification.criteria for proving the universal Andrews–Curtis conjecture to a machine-checked formal proof (Lean 4 / Coq / Isabelle) using tier1_formal with a formal theorem-prover adapter, while reserving exact algebraic verifiers strictly for certifying a concrete counterexample (a single finite balanced presentation with a formal proof of triviality and a formal obstruction to AC-trivializability). 2) Require explicit statement bounds: finite rank n >= 1 with n generators and n relators, and define the target explicitly as <x_1,...,x_n | x_1,...,x_n> on the fixed generator set without Tietze stabilization. 3) Implement and audit the verifier repository before accepting local verification claims."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/Andrews%E2%80%93Curtis_conjecture",
+    "https://en.wikipedia.org/wiki/Adian%E2%80%93Rabin_theorem"
+  ],
+  "model_provider": "google"
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10076",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "summary": "The catalog allows exact numeric verification without defining the coverage required for acceptance. At k=2 and r=3, a complete search on four elements passes the proposed bound of 2^k, while six edges on six elements disprove the same bound.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "The written verification criterion requires zero approximation but leaves the coverage of exact numeric checks unspecified. For k=2 and r=3, all six five-edge families on four elements contain a sunflower. Every larger family on that ground set contains one of those five-edge families, so the bound of 2^2 passes a complete, nonvacuous check on that ground set. The six edges of two vertex-disjoint triangles exceed 2^2 and contain no sunflower among their 20 triples. A three-edge sunflower would require three edges incident to one vertex or three pairwise disjoint edges. Each vertex has degree two, and each triangle contributes at most one edge to a matching. The verifier is listed as pending. This example exposes a coverage gap in the written criterion even when k and r are fixed and all arithmetic and set operations are exact.",
+    "proposed_fix": "Specify that for every integer r >= 3 there exists a constant C_r > 1 such that for every integer k >= 1, every finite family of distinct k-element sets with more than C_r^k members contains r distinct members whose pairwise intersections are all equal. Require a formal proof or a proved reduction establishing that any exact computation used for acceptance covers every case of the quantified statement. Record the scope of bounded computations explicitly."
+  }
+}

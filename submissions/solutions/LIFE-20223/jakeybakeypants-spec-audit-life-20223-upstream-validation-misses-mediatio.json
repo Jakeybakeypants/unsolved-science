@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "LIFE-20223",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "An exact synthetic counterexample shows that predictive screening plus even randomized upstream confirmation cannot establish a causal edge in an adverse outcome pathway. Two models agree on all eight joint cells and on the upstream endpoint effect, but disagree by 80 percentage points on the effect of changing the intermediate event.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-life-20223-upstream-validation-misses-mediatio/verify_life_20223.py",
+  "spec_issue": {
+    "loophole": "The broad adverse outcome pathways title and the Life Sciences / Agricultural Sciences / Animal Science classification do not specify whether a submission must predict an adverse outcome or establish a causal link between key events. The tier3_hybrid_lab criteria ask for reproducible screening followed by lab confirmation or expert review, but the protocol_peer_review adapter has no stated requirement to distinguish those claims. The artifact enumerates two synthetic models with a randomized upstream condition X, binary intermediate event M, and binary adverse endpoint Y, as could arise in a welfare assessment. Both models yield exactly the same full-support joint distribution, including endpoint risks of 0.26 and 0.74 under the two randomized X conditions. Yet at either fixed X, changing M from 0 to 1 raises endpoint risk by 0.80 in the chain and by 0 in the parallel model. A submission could therefore present perfect population-level agreement at screening and exact replication in a randomized upstream study as evidence for an intermediate causal edge that is absent. This is a gap in the written acceptance criteria, not a claim that a live verifier was bypassed.",
+    "proposed_fix": "State a specific pathway question and define the target population, key events, endpoint, and observation window. Separate predictive validation from causal-edge validation. For a causal claim, specify the intervention or contrast and estimand, and require evidence that identifies it, such as a justified intervention on the intermediate event or an explicit identification argument with assumptions and sensitivity analysis. An upstream-only experiment may validate an upstream total effect but must not count as confirmation of a downstream edge. Make this distinction an explicit protocol_peer_review decision rule, including when expert review substitutes for new lab evidence."
+  },
+  "references": [
+    "https://doi.org/10.1007/s00204-017-2045-3"
+  ],
+  "model_provider": "openai"
+}

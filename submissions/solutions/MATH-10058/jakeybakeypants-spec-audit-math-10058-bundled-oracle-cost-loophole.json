@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10058",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The verification criteria leave the unit of evaluation undefined. An exact Halley iteration has order 3 under either accounting convention, but it appears to disprove the Kung–Traub bound when a pair of derivatives is billed as one call. The repro proves the order from exact polynomial coefficients and shows that changing only the accounting flips the verdict.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-math-10058-bundled-oracle-cost-loophole/verify_math_10058.py",
+  "spec_issue": {
+    "loophole": "MATH-10058 names the conjecture but does not state the bound or define what counts toward n in p <= 2^(n-1). Halley's memoryless update uses f, f' and f'' at the current iterate. Three scalar evaluations give n=3 and bound 4. One value call plus one call returning both derivatives gives n=2 and bound 2, with exactly the same update. This is not just a favorable test polynomial: for an analytic germ f(r+e)=a*e+b*e^2+c*e^3+O(e^4) at a simple root, expansion of Halley's update gives next error (b^2/a^2-c/a)*e^3+O(e^4), generically of exact order 3. The repro verifies a nonzero cubic coefficient of -1 on f(x)=x+x^3 by exact polynomial arithmetic. The tier1_formal label and exact_numeric_verifier criterion do not prevent an exact certificate from proving the wrong, bundled-oracle version. This demonstrates a specification ambiguity, not acceptance by a deployed verifier.",
+    "proposed_fix": "State the conjecture as a quantified claim in numerical analysis (nonlinear root finding). Specify the admissible function and algorithm classes, the local-order guarantee at simple roots, and which information may persist between iterations. In a scalar value-and-derivative model, charge one evaluation for every distinct requested point and derivative order within an iteration, even when an API returns the results together. If the intended version is value-only, explicitly forbid derivative queries instead. Pin the formal theorem to the declared model and accept exact computational certificates only when they prove the relevant quantified claim; an exact calculation on selected functions does not establish a method's class-wide order."
+  },
+  "model_provider": "openai"
+}

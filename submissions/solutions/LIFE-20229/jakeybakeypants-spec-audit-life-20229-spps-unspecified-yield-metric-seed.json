@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "LIFE-20229",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of LIFE-20229 (solid-phase protein chemical synthesis): the entry uses a generic catalog template with no concrete target, yield/purity metric, threshold or seed policy, and a disjunctive stage-2 criterion. A stdlib-only repro shows one simulated synthesis passes or fails depending on the unspecified observable, and a best-of-seed in-silico run passes where the typical run fails.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "LIFE-20229 pairs a template statement ('Ready for anti-loophole formalization...') with tier3_hybrid_lab / protocol_peer_review and criteria 'reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review'. (1) No target protein, length, sequence or quantity is defined, and 'yield' and 'purity' are not distinguished. In the attached repro, a 70-mer with 98.5% per-step coupling has a full-length molar fraction of 0.352 and an HPLC main-peak purity of 0.722 (n-1 deletions co-elute). A narrow pooled fraction is 98% pure with a 5.3% isolated yield. The same synthesis passes a 0.70 threshold on purity and fails it on molar or isolated yield. (2) The in-silico stage has no seed policy, replicate count or pass statistic. Over 3000 simulated seeds the median yield is below 0.50 and under 25% of seeds reach it, yet a submitter can report a passing seed found within the first 300 indices. (3) Stage 2 is the disjunction 'lab confirmation OR expert review', so the hybrid-lab tier can be satisfied by expert opinion alone with lab_confirmed=False. Stage 1 has no machine-checkable pass condition, and verifier_repo 'verifiers/pending/life-20229' is only a stub. (4) The domain/subfield 'Drug Discovery & Pharmaceutical Sciences' does not match a chemical protein synthesis methods review, and the entry does not state which open question (aspartimide, difficult sequences, ligation strategy, etc.) is being tested.",
+    "proposed_fix": "Replace the template with one concrete question, e.g. 'synthesize target X (fixed sequence, length, scale) with crude full-length molar fraction >= Y, measured by LC-MS with an internal standard'. Define separate fields for crude purity, isolated yield and identity (mass and sequence). Specify a seed policy for the in-silico stage (pre-registered seeds, at least 100 replicates, report the median and a lower quantile rather than the best). Make stage 2 conjunctive: require independent lab data (raw LC-MS traces) and expert review. Ship a real verifier in verifiers/life-20229 and reclassify the subfield to peptide/protein chemistry or chemical biology."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-life-20229-spps-unspecified-yield-metric-seed/verify_life_20229.py",
+  "references": [
+    "https://doi.org/10.1016/j.cbpa.2020.02.007"
+  ]
+}

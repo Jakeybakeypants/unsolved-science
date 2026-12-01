@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10015",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of MATH-10015 (Farrell-Jones conjecture): the catalog statement reduces the conjecture to 'whether certain assembly maps are isomorphisms' without specifying the functor, subgroup family, group class, or coefficient rings, and pairs tier1_formal with a pending exact_numeric_verifier accepting finite algebraic/numeric checks.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-math-10015-ambiguous-assembly-verifier-gap/verify_math_10015.py",
+  "spec_issue": {
+    "loophole": "MATH-10015 has two concrete specification loopholes. First, the statement 'Farrell-Jones conjecture on whether certain assembly maps are isomorphisms' omits every quantifier needed to define an open problem: it does not specify the functor (algebraic K-theory vs L-theory vs A-theory), the family of subgroups (virtually cyclic VCyc vs finite Fin vs trivial {1}), the class of groups G (already proved for hyperbolic, CAT(0), solvable, and Lie-lattice groups, while open for arbitrary groups), or the coefficient rings/additive categories R. As demonstrated quantitatively in the repro script via exact unit computation in (F_2[eps]/(eps^2))[t, t^-1], even for G = Z the Fin-assembly map fails with an unbounded NK_1 cokernel of F_2-rank 2d at Laurent degree d, whereas switching to VCyc or regular R = Z makes the map an exact isomorphism; thus 'certain assembly maps' is trivially satisfied by already-settled or restricted instances. Second, verification.tier is 'tier1_formal' while verification.adapter is 'exact_numeric_verifier' (with missing verifier_repo 'verifiers/pending/math-10015') and verification.criteria permits 'exact algebraic/numeric verification with zero approximation'. Because the Farrell-Jones conjecture is universally quantified over all groups G, rings R, and degrees n, no finite algebraic or numeric check can establish it, allowing a solver to pass 100% of finite checks on tractable groups without touching the open conjecture.",
+    "proposed_fix": "Rewrite the statement to formulate the precise, universally quantified Farrell-Jones Conjecture (both the K-theoretic and L-theoretic assembly maps H_n^G(E_VCyc(G); K_R) -> K_n(R[G]) and H_n^G(E_VCyc(G); L_R^{-inf}) -> L_n^{-inf}(R[G]) for all groups G, all rings or additive G-categories R, and all integers n, or specify a concrete open target group family such as Thompson's group F or arbitrary finitely presented groups). Remove the 'exact_numeric_verifier' adapter and the 'or exact algebraic/numeric verification' clause from verification.criteria, requiring a formal proof in Lean 4 or Coq (tier1_formal) checked by a formal proof verifier."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Algebra",
+    "https://en.wikipedia.org/wiki/Farrell%E2%80%93Jones_conjecture"
+  ]
+}

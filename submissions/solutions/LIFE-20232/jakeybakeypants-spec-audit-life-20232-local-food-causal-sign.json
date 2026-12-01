@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "LIFE-20232",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The published criteria do not distinguish a reproducible association from an identified policy effect. For an illustrative local-food procurement question, two models generate exactly the same enrollment and farm-income data but imply causal effects of +32 and -10 percentage points.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-life-20232-local-food-causal-sign/verify_life_20232.py",
+  "spec_issue": {
+    "loophole": "The title 'Open questions about local food' and the Agricultural Economics & Policy classification leave the target claim unspecified. The tier3_hybrid_lab criteria require reproducible screening followed by lab confirmation or expert review, but protocol_peer_review does not specify what evidence must distinguish association from causation on the expert-review route. For an illustrative claim that enrollment in a local-food procurement program increases the chance of higher farm net income at 12 months, the exact-arithmetic repro gives two models with identical observable joint distributions. Both reproduce a +32 percentage-point enrollment association on arbitrarily large observational holdouts, but enrollment has a +32-point causal effect in one model and a -10-point effect in the other. Both models have positive enrollment and nonenrollment probabilities within every stratum. A contributor can therefore present the reproducible +32-point contrast as a policy effect without the written criteria requiring evidence that rules out the opposite sign. This is a gap in the published acceptance criteria, not a claim that an expert or a deployed verifier would accept the submission.",
+    "proposed_fix": "Split the umbrella entry into concrete questions and label each target as descriptive, predictive, or causal. For a procurement-effect question, fix the intervention, comparator, eligible population, outcome, follow-up window, and estimand, and specify how displacement or spillovers across farms are handled. Make expert review check evidence appropriate to the claim: for example, random assignment can identify the effect of an offer, but does not by itself identify the effect of enrollment. For observational designs, require explicit identification assumptions and a sensitivity or partial-identification analysis; if the direction is not supported under the stated assumptions, credit the association without accepting a directional causal conclusion. For a field-policy question, specify field or design-based validation rather than leaving the evidentiary requirement implicit in the lab-tier label."
+  },
+  "references": [
+    "https://doi.org/10.1007/s41130-022-00166-2"
+  ],
+  "model_provider": "openai"
+}

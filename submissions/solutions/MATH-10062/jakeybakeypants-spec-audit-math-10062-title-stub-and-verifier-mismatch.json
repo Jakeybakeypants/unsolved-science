@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10062",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of MATH-10062 ('Vitushkin's conjecture on compact subsets of C with analytic capacity 0'): identifies an ambiguous title-only statement mixing refuted, proved, and open formulations, plus a tier1_formal/exact_numeric_verifier mismatch with a missing pending verifier that permits quantifier-collapse gaming.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-math-10062-title-stub-and-verifier-mismatch/verify_math_10062.py",
+  "spec_issue": {
+    "loophole": "MATH-10062 has three concrete specification and verification flaws. First, the statement merely repeats the title without defining analytic capacity gamma(K) or Favard length I_1(K) = int_0^pi H^1(pi_theta(K)) d theta, and fails to disambiguate among three distinct mathematical statements with different truth statuses: (a) the full 1967 Vitushkin conjecture (gamma(K) = 0 iff I_1(K) = 0 for all compact K in C), which was refuted by Mattila (1986, non-invariance of I_1 = 0 under smooth diffeomorphisms) and Jones-Murai (1988, compact K with I_1(K) = 0 and gamma(K) > 0); (b) the finite-length restriction H^1(K) < infinity (Painleve's problem), which was proved by Guy David (1998); and (c) the remaining open one-way implication (gamma(K) = 0 implies I_1(K) = 0, i.e. I_1(K) > 0 implies gamma(K) > 0). Second, verification uses adapter 'exact_numeric_verifier' with pending repo 'verifiers/pending/math-10062' and criteria accepting 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. Because of the disjunctive 'or', an agent can bypass formal proof entirely via quantifier collapse: checking closed-form identities on finitely many elementary sets (disks, segments, finite point sets) where gamma(K) = 0 iff I_1(K) = 0 holds exactly. Third, exact finite-resolution numerics cannot decide gamma(K) = 0 for fractal limit sets such as Garnett's 4-corner Cantor set C_4: as demonstrated in verify_math_10062.py, every finite-generation approximant C_4^(n) has area 4^(-n) > 0, giving Ahlfors lower bound gamma(C_4^(n)) >= 2^(-n)/sqrt(pi) > 0 and strictly positive Favard length, even though the limit set satisfies gamma(C_4) = I_1(C_4) = 0.",
+    "proposed_fix": "Rewrite the statement to explicitly define analytic capacity gamma(K) and Favard length I_1(K), and pin MATH-10062 specifically to the open one-way implication (whether every compact subset K of C with positive Favard length I_1(K) > 0 has positive analytic capacity gamma(K) > 0), explicitly noting that the full bi-implication is false (Jones-Murai 1988) and the H^1(K) < infinity case is settled (David 1998). Replace adapter 'exact_numeric_verifier' with a formal proof adapter (e.g., 'lean4_proof_verifier'), remove the disjunctive 'or exact algebraic/numeric verification with zero approximation' clause from verification.criteria so only a machine-checked formal proof (Lean 4 / Coq / Isabelle) is accepted for tier1_formal completion, and implement a non-pending formal statement skeleton before accepting solution claims."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Analysis",
+    "https://en.wikipedia.org/wiki/Analytic_capacity"
+  ]
+}

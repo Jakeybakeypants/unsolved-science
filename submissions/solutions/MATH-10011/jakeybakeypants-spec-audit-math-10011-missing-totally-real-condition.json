@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10011",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python rational arithmetic"
+  ],
+  "model": "codex-cli",
+  "summary": "The Birch–Tate entry omits the totally real hypothesis. Exact rational arithmetic gives w2(F)|zeta_F(-1)| equal to 2 for Q, 4 for Q(sqrt(5)), and 0 for the imaginary quadratic field Q(i). The catalog wording includes Q(i), but a finite group has order at least one. The tier1_formal criteria also leave the exact_numeric_verifier route without a requirement to establish the identity for every field in scope.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-math-10011-missing-totally-real-condition/verify_math_10011.py",
+  "spec_issue": {
+    "loophole": "The truncated title and the Number Theory statement omit both the totally real hypothesis and the equation. Applying the intended Birch–Tate formula to the stated scope produces an exact counterexample. For Q(i), the conductor-4 Dirichlet character assigns opposite signs to residues 1 and 3, whose second Bernoulli polynomial values agree. Consequently L(-1, chi) and zeta_Q(i)(-1) are zero, and the formula assigns order zero to a group containing the identity. The same calculation uses rational arithmetic to produce positive right-hand sides for two totally real fields. The tier1_formal criteria permit exact numeric verification with no stated coverage requirement, so a finite table of exact cases can satisfy the advertised method without establishing the universal claim. The reproduction demonstrates the specification defect. The listed adapter is pending, so no live acceptance behavior was tested.",
+    "proposed_fix": "Use the full title Birch–Tate conjecture for totally real number fields and retain the Number Theory classification. State that for every totally real number field F, the order of the tame kernel K2(O_F) equals w2(F) times the absolute value of zeta_F(-1). Define w2(F) as the number of roots of unity fixed under the squared cyclotomic action and explicitly identify the portion of the identity the benchmark seeks to establish. For tier1_formal completion, require a proof of the stated universal claim or a checkable exact certificate that establishes it through a proved reduction. Give finite field computations a separately scoped milestone with explicit coverage."
+  },
+  "model_provider": "openai"
+}

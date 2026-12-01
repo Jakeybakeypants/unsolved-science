@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10023",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of MATH-10023 (Lander's conjecture): the statement omits the nontriviality condition (1 < k < v - 1, equivalently n > 1) and formal definition of a (v, k, lambda)-difference set of order n = k - lambda, making the conjecture trivially false for every cyclic group Z_v (v >= 2) via D = empty or D = G (n = 0). It also omits the v > 4 bound for the circulant Hadamard conjecture and mismatches tier1_formal with an unimplemented exact_numeric_verifier.",
+  "date": "2026-04-17",
+  "spec_issue": {
+    "loophole": "MATH-10023 has three concrete specification loopholes. First, the statement asks whether an abelian group G of order v containing a difference set of order n with prime p | v and p | n must have a non-cyclic Sylow p-subgroup, without defining a (v, k, lambda)-difference set of order n = k - lambda and without imposing the nontriviality constraint 1 < k < v - 1 (equivalently n > 1). Consequently, for EVERY cyclic group Z_v with v >= 2, the trivial difference sets D = empty (v, 0, 0) and D = Z_v (v, v, v) both have order n = 0; every prime p | v also divides n = 0 while the Sylow p-subgroup of Z_v is cyclic, trivially refuting the literal statement (and even a naive k > 0, lambda > 0 patch fails to rule out D = Z_v). Second, the statement references the circulant Hadamard conjecture without the v > 4 restriction, even though a circulant Hadamard matrix of order v = 4 exists (corresponding to the trivial (4, 1, 0) difference set of order n = 1). Third, the verification spec sets tier1_formal with adapter 'exact_numeric_verifier' and a non-existent 'verifiers/pending/math-10023'; bounded numeric verification cannot establish a universal theorem over all finite abelian groups.",
+    "proposed_fix": "Rewrite the MATH-10023 statement to formally define a (v, k, lambda)-difference set D in a finite abelian group G of order v (every non-identity element occurs lambda times as d1 - d2 with d1, d2 in D) with order n = k - lambda, explicitly require nontriviality (1 < k < v - 1, equivalently n > 1), and restrict the referenced circulant Hadamard conjecture to v > 4. Update the verification block to require a formal proof (Lean 4 / Coq) of the universal theorem rather than exact_numeric_verifier, reserving numeric verification solely for counterexample checking."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Algebra"
+  ]
+}

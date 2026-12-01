@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "LIFE-20205",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of LIFE-20205 (Sporadic legionellosis: an unsolved problem). The statement is a pure catalog template with no scientific content. The tier3_hybrid_lab criteria say 'lab confirmation or expert review', so no wet-lab data is needed to pass. Stage 1 has no metric or threshold, the verifier is pending, and the title is a trilingual concatenation.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-life-20205-legionellosis-or-clause-no-endpoint/verify_life_20205.py",
+  "spec_issue": {
+    "loophole": "Verified with the attached script. (1) The statement is regenerated character-for-character from metadata (year, citation count, field, subfield) and names no pathogen, endpoint, population, or question about sporadic legionellosis (for example, source attribution of non-outbreak cases). (2) The criteria 'reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review' contain no numbers, metrics, datasets, or pass rules. The slash in 'in-silico / analytical' is ambiguous. The 'or' in stage 2 gives pass = stage1 AND (lab OR expert), so 1 of the 3 passing truth-table outcomes has zero wet-lab evidence. A tier3_hybrid_lab problem can therefore be passed by expert opinion alone, which is the loophole. (3) The verifier_repo is 'verifiers/pending/life-20205', the adapter is human protocol_peer_review, and compute_runs_on is contributor_local, so stage-1 results are self-reported and cannot be reproduced by the platform. (4) The title concatenates Spanish, Portuguese and English versions of the same title (three copies), which breaks title matching and deduplication. (5) The subfield 'Virology & Medical Microbiology' is mismatched with Legionella, a bacterium, and the title mentions no virus.",
+    "proposed_fix": "Replace the template statement with a concrete, falsifiable question from the source paper (W1542348506), for example a defined estimand for the fraction of sporadic community-acquired Legionella cases attributable to a named environmental source class, with a specified dataset and the required precision. Make stage 2 a mandatory AND of an independent lab confirmation (for example culture or sequence-type matching of clinical and environmental isolates) and expert review. Specify stage-1 metrics, thresholds, and seed or data-split policy, and ship a real verifier instead of 'pending'. Use a single English title, and reclassify the subfield to Medical Microbiology or Infectious Disease Epidemiology."
+  },
+  "references": [
+    "https://openalex.org/W1542348506"
+  ]
+}

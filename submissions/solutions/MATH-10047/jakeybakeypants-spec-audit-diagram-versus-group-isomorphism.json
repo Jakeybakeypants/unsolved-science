@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10047",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The catalog does not state the predicate its exact verifier must certify. The reproduction gives two Coxeter presentations, A2 × A1 and I2(6), whose diagrams have different vertex counts but whose abstract groups are isomorphic. An exact diagram-isomorphism test therefore returns the wrong answer for the abstract group problem.",
+  "date": "2026-11-30",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-diagram-versus-group-isomorphism/verify_math_10047.py",
+  "spec_issue": {
+    "loophole": "The title names the problem, but the acceptance criterion specifies exactness without defining what must be proved. In particular, it never says whether an isomorphism must preserve the distinguished Coxeter generators. A solver could submit a formally correct graph-isomorphism algorithm on labeled Coxeter diagrams and claim that it decides the group problem. The two predicates disagree on A2 × A1 versus I2(6): their diagrams have 3 and 2 vertices, respectively, but both presentations define the same 12-element group. The script verifies the relator orders, generation, and all 144 products of an explicit isomorphism. This demonstrates a specification gap, not an observed bypass of the pending verifier.",
+    "proposed_fix": "Publish the input class and the formal acceptance theorem. If the intended task is the general finite-rank decision problem, quantify over all pairs of finite Coxeter matrices, specify the encoding of infinity entries, include presentations of infinite groups, and require a terminating procedure that returns YES if and only if the presented groups are isomorphic as abstract groups. Do not require an isomorphism to preserve the distinguished generators. Use A2 × A1 versus I2(6) as a mandatory YES regression case, and treat finite test results as regressions rather than a substitute for a proof of total correctness."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Group_theory"
+  ]
+}

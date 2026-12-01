@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10009",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python integer arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "MATH-10009 names an algebra problem collection but binds neither verification route to an individual conjecture or its quantifiers. The repro constructs a ring identity that holds in every ring up to a chosen size bound yet fails in a larger prime field. Even exhaustive, zero-approximation verification of the bounded claim cannot certify the unrestricted claim. This demonstrates a gap in the published specification, not acceptance by a deployed verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-math-10009-unbound-exact-ring-certificate/verify_math_10009.py",
+  "spec_issue": {
+    "loophole": "The truncated title and statement identify the Dniester Notebook as a collection, not an edition, numbered problem, or proposition. Formal Sciences / Mathematics / Algebra is a reasonable classification, but it does not identify a theorem. The tier1_formal criteria permit a Lean 4 or Coq proof or zero-approximation algebraic/numeric verification, yet provide neither a required theorem signature nor a rule connecting the exact_numeric_verifier's checks to that theorem. For a concrete scope counterexample, take N = lcm(1,...,B). Lagrange's theorem in the additive group proves N*x = 0 for every element of every ring of size at most B. In the prime field F_p for any prime p > B, N*1 is nonzero, since p divides none of the factors in the least common multiple. At B=64 the script checks all 2,080 residues across the cyclic rings of orders 1 through 64 and exhibits a counterexample in F_67. Thus a contributor can choose a bounded scope, supply a genuinely exact certificate, and satisfy the stated evidence properties without establishing any fixed notebook conjecture. The ring identity is a specification witness, not a claimed notebook entry or an observed verifier bypass.",
+    "proposed_fix": "Make the collection entry non-scorable and create a separate entry for each intended conjecture, titled and keyed by notebook edition and problem number. For each entry, pin the proposition, ring or module conventions, quantifiers, and admissible conclusion. For tier1_formal, check the submitted proof against that fixed proposition under an explicit axiom policy. Permit an exact numeric certificate only when a sound, checked reduction makes it sufficient for that proposition, such as a proved exhaustive finite reduction or an exact counterexample to a universal claim. Otherwise label finite checks as milestones, not solutions."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Notebooks"
+  ],
+  "model_provider": "openai"
+}

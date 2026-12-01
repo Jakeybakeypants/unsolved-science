@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "LIFE-20207",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of LIFE-20207 (343-patient Italian aCGH cohort, unsolved problems and genetic counselling difficulties). The statement is a generic catalog template with no concrete problem, metric or threshold. The tier3_hybrid_lab / protocol_peer_review verification is a pending stub whose stage 2 is 'lab confirmation OR expert review', so the lab arm is optional. Stage 1 'reproducible' can be passed by a constant script for a claim and its negation. A stdlib-only repro script demonstrates this.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-life-20207-unfalsifiable-hybrid-tier-acgh-coho/verify_life_20207.py",
+  "spec_issue": {
+    "loophole": "LIFE-20207 wraps a retrospective clinical cohort report (aCGH on 343 patients, doi 10.1111/jir.12867) in a generic template statement. The only numeric tokens are the publication year and citation count, so there is no formal target, metric, threshold, dataset pointer, variant-classification standard (ACMG/ClinGen version and date) or null model. The verification block is inconsistent with the problem. tier3_hybrid_lab promises experimental lab confirmation, but a retrospective cohort and counselling-difficulty topic has no wet-lab observable. The criteria text makes stage 2 a disjunction ('lab confirmation or expert review'), and the verifier_repo is the pending stub 'verifiers/pending/life-20207'. Stage 1 only demands that analysis be 'reproducible', and a constant script that ignores data passes it for a claim and its exact negation (repro Check 3). The remaining gate is an unspecified peer review with no rubric. Even if a quantity such as diagnostic yield were chosen, it is unidentifiable: with n=343 the 95% Wilson half-width is about 3.2-4.6 pp, and the definition (pathogenic only vs P+LP vs including VUS) shifts the number by more than 10 pp (repro Checks 4-5). Contradictory submissions are therefore both defensible.",
+    "proposed_fix": "Replace the template with one concrete, checkable problem derived from the paper, for example: given a fixed public or deposited per-patient CNV table (coordinates, genome build, size, inheritance, phenotype), reproduce the pathogenic/likely pathogenic/VUS counts under a named ACMG/ClinGen CNV scoring standard and date, with an explicit tolerance and a stated confidence-interval rule. Supply a deterministic verifier that recomputes the scores from the data, with held-out cases and a baseline or null model. Reclassify the tier to an exact/empirical computational tier, or, if lab confirmation is truly required, make it mandatory (conjunction, not 'or') and specify the assay, e.g. orthogonal confirmation by FISH, qPCR or MLPA, with a pass criterion. Remove the pending verifier stub or implement it."
+  },
+  "references": [
+    "https://doi.org/10.1111/jir.12867"
+  ]
+}

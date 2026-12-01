@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "LIFE-20218",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions.Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The LIFE-20218 criteria do not require a pressure history that identifies valve closing behavior. An exact synthetic counterexample matches all 21 ascending pressure-flow observations and the opening pressure, yet produces cyclic mean flows of 0.20 versus 0.35 mL/min under the same imposed waveform.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-life-20218-valve-closing-threshold-blindspot/verify_life_20218.py",
+  "spec_issue": {
+    "loophole": "The title describes an overview of in-vitro testing of 1318 hydrocephalus valves, but the Life Sciences entry labeled Systems Neuroscience does not select a device-performance claim or define the observable to be verified. The tier3_hybrid_lab tier with protocol_peer_review specifies two stages, but neither stage requires a descending pressure sweep, a cyclic waveform, or an independent measurement of the claimed endpoint. The repro gives two passive hysteresis models with the same 12 mmHg opening threshold and the same open-state flow law, but closing thresholds of 10 and 6 mmHg. They are indistinguishable at every point on an ascending sweep from closed. When pressure alternates between 14 and 8 mmHg, one closes during every low-pressure phase and the other stays open. Their mean flows differ by 75% and fall on opposite sides of an illustrative acceptance limit. Reproducing or reviewing only the ascending data cannot distinguish these outcomes. This demonstrates a gap in the written criteria, not a claim that any real valve behaves this way or that a deployed verifier accepted a submission.",
+    "proposed_fix": "Frame the entry as a biomedical-device bench-testing problem and identify a specific unresolved endpoint from the source. For a cyclic-flow claim, specify the differential pressure across the valve ports and the hydrostatic reference, initial valve state, fluid and temperature, waveform and timing, averaging window, and measurement tolerances. Require ascending and descending characterization plus blinded or independently held-out cyclic measurements, with predeclared acceptance thresholds and uncertainty rules. Expert review can assess protocol quality, but should not substitute for independent endpoint measurements when the claimed result is empirical; analytical-only results should be labeled separately."
+  },
+  "references": [
+    "https://doi.org/10.1186/1743-8454-1-s1-s3"
+  ],
+  "model_provider": "openai"
+}

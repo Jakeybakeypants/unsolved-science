@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10008",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12 exact integer arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "MATH-10008 names a semigroup problem collection but specifies no theorem or quantifier scope. The repro shows why exactness cannot substitute for checking the stated goal: at four cutoffs it exhaustively verifies a bounded semigroup identity, then refutes the same identity in a semigroup of size exactly one larger. At N=30, all 465 power-cycle cases pass, while the two powers of 1 are 5 and 10 modulo 31.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-math-10008-exact-proof-scope-substitution/verify_math_10008.py",
+  "spec_issue": {
+    "loophole": "The title is a truncated description of the Sverdlovsk Notebook, and the statement identifies a collection rather than an edition, numbered problem, or proposition. Formal Sciences / Mathematics is appropriate, but Analysis & PDEs misclassifies the semigroup theory topic. The tier1_formal criteria allow either a formal proof or zero-approximation verification, while the exact_numeric_verifier adapter points to a pending path and the spec supplies no target against which to check either route. This permits goal substitution at the specification level: a contributor can provide a correct exact certificate for a self-selected finite claim without addressing any designated notebook problem. The repro demonstrates the semantic gap, not acceptance by a deployed verifier. For L=lcm(1,...,N), it verifies x^L=x^(2L) for every element of every semigroup of size at most N by enumerating all possible first-repeat index and period pairs. At each tested cutoff, a cyclic group of order N+1 refutes the unrestricted identity. The identity is an audit witness, not a claim about the notebook's contents.",
+    "proposed_fix": "Keep the collection as a non-scoring index or split it into entries keyed by edition and problem number. Give each entry a descriptive title, classify it under Algebra / Semigroup Theory, and state its exact proposition, hypotheses, quantifiers, and any size bounds. For tier1_formal, bind the checker to a maintainer-pinned theorem statement and audit permitted axioms. Use an exact numeric adapter for a formal-tier result only when its certificate is checked against that same goal and any reduction to finite cases is proved. Otherwise record bounded computations as milestones with explicit scope, not as solutions."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Notebooks"
+  ],
+  "model_provider": "openai"
+}

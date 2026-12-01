@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10017",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python stdlib"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The verification criteria require exactness but do not state what an exact computation must establish to earn solution credit. Boolean lattices give a concrete test: for every carrier cutoff k >= 2, B_k has no representation below or at the cutoff but has one on k+1 points. The script checks four instances exactly, including the full congruence order of each witness.",
+  "date": "2026-11-30",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-bounded-search-false-negatives/verify_math_10017.py",
+  "spec_issue": {
+    "loophole": "The exact-verification clause does not explicitly distinguish exact bounded nonexistence from the unbounded nonexistence needed for a counterexample. This is a gap in the published acceptance criteria, not a claim that the pending verifier accepts such submissions. At any carrier cutoff k >= 2, the Boolean lattice B_k has a strict chain of k+1 elements, while a chain of partitions of an n-element set has at most n elements: each strict coarsening reduces the block count. Thus even a signature-independent exclusion of all algebras on at most k points is correct. Nevertheless, the (k+1)-point chain with min and max represents B_k: its congruences are exactly the interval partitions, obtained by independently merging adjacent points, and refinement is inclusion of the merged-edge sets. A bounded negative result can therefore be exact and conclusive within its scope while being false as a counterexample to the stated problem.",
+    "proposed_fix": "Require an exact certificate to establish one of the two full solution claims. For a positive solution, require a proof that every finite lattice has a finite representing algebra. For a negative solution, require a specified finite lattice and a proof ruling out every finite representing algebra, with no unproved restriction on carrier size, signature, or arity. Allow a bounded computation to discharge a solution proof only when a proved reduction makes that computation exhaustive for the claim. Otherwise label the result as bounded evidence, not a solution."
+  }
+}

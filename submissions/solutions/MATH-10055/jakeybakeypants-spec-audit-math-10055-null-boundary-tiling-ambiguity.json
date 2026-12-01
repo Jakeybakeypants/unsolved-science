@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10055",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "An exact one-dimensional witness shows why the truncated Fuglede catalog entry must distinguish almost-everywhere tiling from pointwise partitioning. A nonconvex open set is spectral and tiles almost everywhere but cannot partition the line by translation. The stated exact-numeric criterion does not specify which predicate to certify.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-math-10055-null-boundary-tiling-ambiguity/verify_math_10055.py",
+  "spec_issue": {
+    "loophole": "Formal Sciences / Mathematics / Analysis & PDEs is appropriate, but the truncated title and the statement leave 'tile by translation' undefined. Let E=(0,1) union (2,3), and let H=[0,1) union [2,3). Both have the same L2 space up to null sets and have spectrum Z union (Z+1/4): splitting functions over the two unit intervals gives orthogonal channels (1,1) and (1,-1), each with a complete shifted Fourier basis. The translations 4Z+{0,1} partition the line for H and cover E with multiplicity one almost everywhere. But no pointwise partition by translates of E exists: after normalizing any one translate to E, a translate covering its missing endpoint 0 would be open and overlap (0,1). The integer repro checks the full periodic cell pattern and counts 128 missing points for E versus zero for H on an exact 2,048-point grid; the endpoint argument rules out all other pointwise tilings of E. Thus a submission could present a genuine spectral witness and a correct nonexistence proof for the wrong tiling predicate, yielding a false counterexample to the standard conjecture with zero numerical error. Neither tier1_formal nor the pending exact_numeric_verifier prevents proving the wrong predicate; this is an ambiguity in the written criteria, not a claim that a deployed verifier accepts it.",
+    "proposed_fix": "Restore the full title and state the precise quantified set class in each dimension, including Lebesgue measurability and positive finite measure. Define spectrality as existence of a complete orthonormal basis of normalized exponentials in L2 of the set, and define translational tiling by a countable translation set T with sum over t in T of 1_E(x-t) equal to 1 for Lebesgue-almost every x. Bind formal proofs and any exact certificates to those definitions. Require a proof over the stated class for a positive resolution, or a certified admissible set satisfying exactly one predicate for a negative resolution; checking a Fourier Gram matrix or a finite tiling grid alone is not sufficient."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Analysis"
+  ],
+  "model_provider": "openai"
+}

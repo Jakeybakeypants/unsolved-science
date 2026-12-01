@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10052",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of MATH-10052 ('Demazure conjecture on representations of algebraic groups over the integers.'): identifies a tier1_formal vs exact_numeric_verifier mismatch with a disjunctive acceptance rule that enables bounded-domain reward hacking, an unformalized 9-word stub statement conflating distinct conjectures over Z, and a subfield misclassification under Number Theory instead of Representation Theory.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-math-10052-unbounded-z-torsion-verifier-gap/verify_math_10052.py",
+  "spec_issue": {
+    "loophole": "MATH-10052 contains three concrete specification defects demonstrated by verify_math_10052.py. First, tier/adapter mismatch and bounded-verification gaming: verification.tier is 'tier1_formal', but verification.adapter is 'exact_numeric_verifier' (with pending verifier_repo) and verification.criteria accepts 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. That disjunctive 'or' allows bypassing formal proof via finite exact integer checks. As demonstrated quantitatively for SL_2 and SL_3 integral Weyl modules V(lambda)_Z, exact integer Shapovalov calculations on fundamental weights {(1,0), (0,1)} (10/10 pass, det=1) or bounded primes p > a+b+1 (25/25 pass, 100.0%) show zero torsion while missing integral torsion on 27/80 (33.8%) of tested (a,b,p) cases—already appearing at the adjoint weight (1,1) with det=a*b*(a+b+1)=3 (mod-3 rank 1/2). Second, severe statement ambiguity: the 9-word statement 'Demazure conjecture on representations of algebraic groups over the integers.' omits quantifiers, group class, representation type, and conjectured claim, allowing an exact_numeric_verifier to trivially pass on already-proved results like the SL_3 Demazure character formula (25/25 exact matches). Third, subfield misclassification: it is tagged 'Number Theory' ('mathematics__number-theory') despite its own source anchoring '#Representation_theory'.",
+    "proposed_fix": "1) Replace the 9-word stub with a precise, self-contained mathematical statement specifying the exact group schemes over Z (e.g., split reductive group schemes), the representation class (integral Weyl/Demazure/rational modules), and the exact open claim and quantifiers (and confirm whether the target claim remains open or was resolved by Andersen/Joseph/Mathieu). 2) Enforce tier1_formal consistency by removing 'exact_numeric_verifier' and the disjunctive 'or exact algebraic/numeric verification' clause from verification.criteria, requiring a machine-checked Lean 4 or Coq proof with formal statement signatures. 3) Reclassify subfield from 'Number Theory' to 'Representation Theory' / 'Algebra' matching the source anchor."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Representation_theory"
+  ]
+}

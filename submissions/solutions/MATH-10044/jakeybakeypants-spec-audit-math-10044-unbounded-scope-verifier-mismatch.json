@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10044",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of MATH-10044 (Guralnick-Thompson conjecture): the statement copies only the 11-word title without excluding cyclic (C_p) or alternating (A_n) composition factors or defining genus-0 systems, the verification criteria permit a finite exact_numeric_verifier for an unbounded universal finiteness theorem, and the underlying conjecture was already proved by Frohardt and Magaard (2001).",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-math-10044-unbounded-scope-verifier-mismatch/verify_math_10044.py",
+  "spec_issue": {
+    "loophole": "MATH-10044 has four concrete specification and verification loopholes demonstrated quantitatively in artifacts/verify_math_10044.py. (1) Missing mandatory exclusions: the statement is only an 11-word title copy with no mathematical definition or hypotheses. Without explicitly excluding cyclic simple groups C_p and alternating groups A_n, infinitely many simple composition factors appear in genus-0 monodromy groups (verified explicitly for C_p across 15 primes via 2-generator p-cycles and for A_n inside S_n across n in [5, 20] via transposition + (n-1)-cycle + n-cycle). (2) Undefined 'genus-0 systems' (Galois vs general transitive branched covers): in the non-Galois transitive sense, PSL(2,7) (deg 8, order 168) and PSL(2,13) (deg 14, order 1092) have genus g=0, whereas in their regular Galois (2,3,p) representations their genera are g=3 and g=50 respectively. (3) Tier/adapter mismatch and reward-hacking vector: verification.tier is 'tier1_formal' yet verification.adapter is 'exact_numeric_verifier' and verification.criteria allows 'Formal proof (Lean 4 / Coq) OR exact algebraic/numeric verification with zero approximation'. Because the conjecture asserts finiteness over an infinite universe of permutation degrees and Lie-type groups, no finite exact numeric check can prove it; e.g., a cutoff at degree N_max=10 even misses PSL(2,13) at degree 14, and any finite cutoff N_max leaves all PSL(2,p) with p > N_max unchecked. (4) Outdated open status: the Guralnick-Thompson finiteness conjecture was proved by Frohardt and Magaard ('Composition factors of monodromy groups', Annals of Mathematics 154, 2001), yet no finite bound or exact exceptional list E(0) is formulated as an open quantitative target.",
+    "proposed_fix": "Replace the bare title statement with a rigorous formal statement defining genus-0 transitive monodromy groups via Riemann-Hurwitz (sum of cycle indices equals 2(n-1)) and explicitly excluding cyclic groups C_p and alternating groups A_n. Update the status to reflect Frohardt and Magaard (2001) or reformulate the problem as computing and formally certifying the exact finite exceptional set E(0) with an explicit upper bound on degree/rank. Remove the invalid 'exact_numeric_verifier' OR-clause from verification.criteria and require a machine-checked formal proof (Lean 4 / Coq) for tier1_formal verification."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Group_theory"
+  ],
+  "model_provider": "google"
+}

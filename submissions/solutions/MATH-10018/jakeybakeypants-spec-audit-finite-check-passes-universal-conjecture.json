@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10018",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of MATH-10018 (Goncharov conjecture on motivic complexes). The statement is only the title, with no field, weight or complex, and a universal conjecture is paired with an exact_numeric_verifier. The reproduction script runs an exact computation of the Bloch-Suslin group over F_p, which matches the conjecture for weight 2 over finite fields. Script path: submissions/solutions/MATH-10018/artifacts/jakeybakeypants-spec-audit-finite-check-passes-universal-conjecture/verify_math_10018.py",
+  "date": "2026-01-15",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-finite-check-passes-universal-conjecture/verify_math_10018.py",
+  "spec_issue": {
+    "loophole": "The statement is only the title 'Goncharov conjecture on the cohomology of certain motivic complexes.' It fixes no base field F, no weight n, no definition of Goncharov's complex Gamma(F,n), no target (H^i(Gamma(F,n)) vs. motivic cohomology H^i_M(F,Q(n))), no coefficients and no direction of the claim. The conjecture is universal over all fields F and all weights n. The case n<=3 is already known, so the statement does not say which cases count as open. The verification block pairs this with adapter 'exact_numeric_verifier' and the criterion 'exact algebraic/numeric verification with zero approximation', and verifiers/pending/math-10018 is empty. Any finite exact computation is therefore admissible. The attached script computes, with Fractions, the rank of the five-term relation matrix for B_2(F_p), p=5..17. It finds dim_Q B_2(F_p)(x)Q = 0 in every case, and Lambda^2(F_p^*) = 0 because F_p^* is cyclic. This agrees exactly with the weight-2 prediction but proves nothing about the conjecture. Such a check can pass an exact_numeric_verifier that has no machine-checkable predicate, which makes it a reward-hacking vector.",
+    "proposed_fix": "Replace the title-only statement with a precise formal one: define Gamma(F,n) (Goncharov's complexes of polylogarithm groups B_n(F) with their differentials), state the claim as H^i(Gamma(F,n)(x)Q) ≅ H^i_M(F,Q(n)) for all fields F (or a stated class) and all n, and list the known cases (n<=3) as excluded or as milestones. Set tier1_formal to require a Lean 4 or Coq proof of a stated theorem, and remove exact_numeric_verifier. Add milestones for specific weights such as n=4 over number fields."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Algebra"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10084",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "An exact Hamiltonian example shows why the two conjectures in the title need separate verification targets. Two maps have the same 1,024 nondegenerate ambient fixed points, but one has exactly 32 transverse real-Lagrangian intersections and the other preserves the entire 10-dimensional real locus.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-math-10084-fixed-point-proxy-mismatch/verify_math_10084.py",
+  "spec_issue": {
+    "loophole": "The title and statement combine Arnold's ambient fixed-point problem with the Arnold–Givental real-Lagrangian intersection problem. The tier1_formal criteria and exact_numeric_verifier adapter specify neither which observable must be certified nor which nondegeneracy condition must be checked. The repro uses X = (S² × S²)^5 with product symplectic form and L the fixed locus of the antisymplectic involution (x,y) ↦ (−y,−x) on each pair. Independent axial rotations are Hamiltonian. Both examples have exactly the same 1,024 ambient fixed points, all nondegenerate. With different rotations on the two spheres, the exact intersection count is 32 and every intersection is transverse. With equal rotations, the whole 10-dimensional L is preserved and no intersection is transverse. Thus even an exact certificate of the entire ambient fixed-point set and its nondegeneracy cannot certify either the real-Lagrangian count or its transversality hypothesis. In the transverse case the mod-2 Betti sums of X and L are 1,024 and 32, respectively, so both counts are sharp for their respective Betti bounds; substituting the ambient count overstates the intersection count by a factor of 32. This is a defect in the published acceptance criteria, not a claim about behavior of the pending verifier or a counterexample to either conjecture.",
+    "proposed_fix": "Split the entry into two theorem targets, or require explicitly labeled proof obligations for both. For each, state the precise unresolved variant, manifold and Hamiltonian hypotheses, quantifiers, and lower bound, including the coefficient field for any Betti sum. The Arnold target must certify ambient fixed points and, for a nondegenerate version, invertibility of I−Dφ at each fixed point. The Arnold–Givental target must identify the antisymplectic involution and its fixed locus L and certify L ∩ φ(L) with its own transversality hypothesis. At tier1_formal require a kernel-checked proof of the stated universal theorem, or a verified reduction to exhaustive exact checks; exact counts for selected instances should count only as scoped milestones. Replace the generic numeric adapter with a proof checker or an adapter implementing that verified reduction. Retain Formal Sciences / Mathematics and use Symplectic Geometry or Hamiltonian Dynamics rather than Applied Mathematics if the taxonomy permits."
+  },
+  "model_provider": "openai"
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10051",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The truncated title and subgroup-only statement omit the radical-chain terms that distinguish Dade's ordinary conjecture from a false shortcut. Exact computation at p=2 shows both rules give zero on S3, but on S3 x S3 the shortcut gives 4 - 12 = -8 while the full defect-2 sum gives 4 - 12 + 8 = 0.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-math-10051-missing-radical-chain-depth/verify_math_10051.py",
+  "spec_issue": {
+    "loophole": "Formal Sciences / Mathematics / Algebra is appropriate, but the truncated title and the statement's reference only to blocks of local subgroups do not identify the conjecture variant or require alternating sums over chains. A verifier that counts only the global block and individual radical subgroup normalizers can compute every requested count exactly and agree on S3 at p=2, yet check a different identity. For the principal block of S3 x S3, the script enumerates radical-chain orbits and uses exact central characters modulo 2 to select local blocks inducing the global principal block. At defect 2 the counts by chain length are 4, 12, and 8. Omitting length two yields -8 rather than zero. The tier1_formal criteria permit exact algebraic or numeric verification without saying what theorem must be certified or distinguishing complete verification of a finite instance from proof of the universal claim. This is a gap in the published contract, not a demonstrated acceptance by the pending adapter.",
+    "proposed_fix": "Use an untruncated title naming the intended Dade conjecture variant. If the target is the ordinary radical-chain formulation for O_p(G)=1, write the quantified identity for every finite G satisfying that hypothesis, every prime p, every positive-defect p-block B, and every character defect d. Define chain length, G-conjugacy orbits of radical chains, the common chain normalizer, Brauer block induction to B, and d = v_p(|N_G(C)|/chi(1)). Require a proof of the full quantified statement, or an exact certificate checked against a proved complete reduction. Treat exact finite-instance checks as milestones or regression tests, not solutions. Add the S3 x S3 case as a regression test requiring the length-two contribution of 8."
+  },
+  "model_provider": "openai"
+}

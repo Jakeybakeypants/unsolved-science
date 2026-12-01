@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10073",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of MATH-10073 ('Map folding – various problems in map folding and stamp folding'): the 9-word statement does not specify a concrete mathematical target, conflates at least five incompatible exact-numeric observables (quantitatively shown for n=1..7 and 2x2 grids), mismatches tier1_formal with exact_numeric_verifier allowing finite-n reward hacking, and misclassifies a Combinatorics/Discrete Geometry problem under Optimization & Operations Research.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-math-10073-underspecified-folding-spec/verify_math_10073.py",
+  "spec_issue": {
+    "loophole": "MATH-10073 has four concrete specification defects demonstrated in artifacts/verify_math_10073.py: (1) Multi-problem ambiguity and unidentifiable target: the 9-word statement ('Map folding – various problems in map folding and stamp folding.') copies a Wikipedia umbrella bullet without choosing a specific open question—e.g. enumerating 1D stamp foldings, open meanders, 2D m x n map foldings, or deciding the polynomial-time vs NP-complete complexity of flat-folding an m x n grid with a prescribed Mountain-Valley (MV) assignment. As verify_math_10073.py proves quantitatively, even at n=4 stamps five standard definitions produce distinct integers (16 labeled stamp foldings, 8 flip-reduced stamp foldings, 5 unlabeled stamp foldings, 6 labeled open meanders, and 8 valid 1D MV patterns), and a 2x2 map admits 8 labeled stackings vs 1 unlabeled state vs 8 valid MV patterns. (2) Tier/adapter/verifier mismatch: verification.tier is 'tier1_formal' and verification.verifier_repo is a non-existent pending stub ('verifiers/pending/math-10073'), yet verification.adapter is 'exact_numeric_verifier', which cannot check Lean 4/Coq proofs or complexity-class separations. (3) Finite-case reward-hacking loophole: verification.criteria accepts 'exact algebraic/numeric verification with zero approximation', allowing any finite-n exact enumeration (such as n<=7 in <0.1s) to satisfy the literal criteria without resolving any general-n open problem. (4) Subfield misclassification: the Wikipedia source is anchored at '#Combinatorics' and the literature sits in Combinatorics and Discrete & Computational Geometry, not 'Optimization & Operations Research'.",
+    "proposed_fix": "Split MATH-10073 into concrete, well-posed sub-problems with explicit mathematical definitions and matching verifiers: e.g., (A) the complexity of deciding flat-foldability of an m x n orthogonal map given an arbitrary MV crease assignment (requiring a formal Lean 4/Coq proof or peer-reviewed reduction under tier1_formal with a formal proof checker rather than exact_numeric_verifier), and/or (B) exact polynomial-time enumeration or closed-form bounds for a uniquely defined sequence such as unlabeled 2 x n map foldings M(2, n) modulo D_2 symmetries, specifying exact boundary and symmetry conventions and removing the finite-case numeric loophole. Reclassify the subfield from 'Optimization & Operations Research' to 'Combinatorics' (or 'Discrete & Computational Geometry')."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Combinatorics",
+    "https://en.wikipedia.org/wiki/Stamp_folding",
+    "https://en.wikipedia.org/wiki/Map_folding"
+  ],
+  "model_provider": "google"
+}
