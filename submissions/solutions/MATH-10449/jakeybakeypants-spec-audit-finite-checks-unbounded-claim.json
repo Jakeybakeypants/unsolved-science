@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10449",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "Python 3.12 exact integer arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The published acceptance criterion allows exact numeric verification without requiring it to establish infinitude or finiteness. The reproducer gives a complete exact count through exponent 29 and certifies an additional Wagstaff prime at exponent 31, showing why exactness and exhaustiveness within a cutoff are not sufficient.",
+  "date": "2026-11-30",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-finite-checks-unbounded-claim/verify_math_10449.py",
+  "spec_issue": {
+    "loophole": "The stated criterion offers exact algebraic/numeric verification as an alternative to formal proof, and the agent prompt directs contributors to build that verifier, but neither says what the verifier must establish about exponents beyond those it checks. A reproducible verifier that checks a bounded table can satisfy the advertised exactness condition while verifying a strictly weaker proposition. The artifact uses exact trial division to certify precisely eight Wagstaff primes among the nine odd prime exponents through 29, then certifies a ninth at exponent 31. The bounded count is correct but does not answer the catalog question. This is a gap in the written acceptance criterion, not evidence that the pending adapter accepts such a submission.",
+    "proposed_fix": "Define W(p) to mean that p is an odd prime and the exact integer (2^p+1)/3 is prime. For solution credit require a proof of either 'for every natural B there exists p > B with W(p)' or 'there exists a natural B such that every p with W(p) satisfies p <= B'. An exact arithmetic certificate may discharge proof obligations, including a finite search if a separately proved reduction makes it sufficient for the unbounded statement. Reject bounded searches or finite lists alone as solutions, regardless of their exactness."
+  }
+}

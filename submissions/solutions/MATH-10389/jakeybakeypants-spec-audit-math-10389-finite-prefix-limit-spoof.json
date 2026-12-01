@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10389",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python exact integer arithmetic"
+  ],
+  "model": "codex-cli",
+  "summary": "The criteria for MATH-10389 admit exact numeric verification without requiring a proof that its checks establish the classification in the title. The repro gives two quadratic irrationals with identical first 1,000 partial quotients and exactly certified prefix means between 2.684 and 2.686. Their limiting geometric means are 1 and 4. Every finite continued-fraction prefix admits both Khinchin-generic and non-generic irrational extensions.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-math-10389-finite-prefix-limit-spoof/verify_math_10389.py",
+  "spec_issue": {
+    "loophole": "The title asks which irrational inputs satisfy a limit over all positive-index simple continued-fraction partial quotients. The tier1_formal entry selects exact_numeric_verifier and allows exact algebraic or numeric verification with zero approximation, but supplies no requirement that the checked predicate imply the asymptotic claim. The repro certifies a shared 1,000-digit prefix with a geometric mean between 2.684 and 2.686 using integer inequalities. Appending constant tails of 1 and 4 gives two quadratic irrationals whose limiting means are exactly 1 and 4. The first is a certified nonmember because Khinchin's constant is greater than 17/16. More generally, every finite prefix defines an interval of positive length, so Khinchin's almost-everywhere theorem guarantees a member in that interval, and a constant-1 extension supplies a nonmember. Any verifier whose only observations of an input are finitely many partial quotients therefore has identical observations on some member and nonmember, even when its stopping rule is adaptive and every comparison is exact. The adapter repository is marked pending, so the repro establishes the specification gap without assuming an implemented acceptance rule. Formal Sciences and Mathematics fit the problem, with continued fractions and Diophantine approximation giving a more precise subfield than Algebra.",
+    "proposed_fix": "State the required classification deliverable and its scope. Define G_n(x) using the positive-index partial quotients a_1(x) through a_n(x), and specify whether credit requires a necessary-and-sufficient characterization for all irrational x or proof of membership for a designated input or class. For tier1_formal, require a machine-checked theorem covering the declared scope or an exact certificate checked by a verifier with a proved implication to the corresponding infinite-limit claim. Allow exact prefix calculations as evidence within a proof that also controls the tail. Index the problem under continued fractions and Diophantine approximation where the taxonomy permits."
+  },
+  "model_provider": "openai"
+}

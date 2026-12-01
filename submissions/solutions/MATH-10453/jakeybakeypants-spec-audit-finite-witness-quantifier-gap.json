@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10453",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The numeric verification criterion requires exact arithmetic but does not specify how a finite certificate must establish an unbounded claim. The repro checks 30 Woodall numbers exactly and shows that the resulting witness transcript passes every bound in a finite test suite while remaining compatible with both a finite and an infinite set of hits.",
+  "date": "2026-11-30",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-finite-witness-quantifier-gap/verify_math_10453.py",
+  "spec_issue": {
+    "loophole": "The specification lists exact algebraic/numeric verification as an alternative to formal proof but gives no numeric acceptance condition linking a checked certificate to the unbounded quantifier. A bounded witness test can accept every tested instance of 'there exists n > B with n*2^n-1 prime' without establishing that it holds for every B. The repro uses exact trial division to find hits at n=2,3,6,30, then passes all 30 tested bounds B=0 through 29 using those genuine hits. The same finite transcript has a finite extension and an infinite extension as abstract hit sets, proving that the observations alone cannot certify infinitude. These extensions are not alternative Woodall sequences, and the repro does not claim a bypass of the pending verifier.",
+    "proposed_fix": "Define W(n)=n*2^n-1 for positive integer n and state the two admissible solution claims explicitly: for every B there exists n>B with W(n) prime, or there exists B such that every n>B has W(n) nonprime. Require a checked proof of one claim. Permit a finite exact computation as part of a solution only when a checked theorem proves that its certificate implies the selected claim; otherwise classify finite scans and lists of certified primes as evidence, not solutions."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Prime_numbers"
+  ]
+}

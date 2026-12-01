@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10408",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The verification criteria offer exact numeric verification as an alternative to formal proof without specifying how a numeric certificate must cover the unbounded domain. The reproducer checks all 2,896 even inputs from 4210 through 10000 exactly and shows that the same checks are unchanged when witnesses are capped at 10000, even though that cap makes the universal claim false.",
+  "date": "2026-11-30",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-exactness-without-universal-coverage/verify_math_10408.py",
+  "spec_issue": {
+    "loophole": "The written criteria specify zero approximation but not universal coverage for the exact numeric route. A contributor could submit an exact table through a chosen cutoff as solution evidence without supplying an argument for any larger input. The reproducer shows why exactness does not close this gap: limiting eligible addends to twin primes at most 10000 preserves every result on the checked prefix, yet the limited witness set cannot represent 20016, which the actual twin primes 10007 and 10009 do represent. This is a countermodel to inferring universal coverage from the prefix checks, not a counterexample to Dubner's conjecture or a claim that the pending verifier accepts the table.",
+    "proposed_fix": "Require solution evidence to establish the statement for every even integer greater than 4208. Accept a finite exact computation as part of a solution only when an independently checkable proof reduces the entire unbounded claim to the checked cases or proves the tail above the cutoff. Treat standalone finite checks as bounded milestones with their cutoff recorded, not as solutions."
+  }
+}

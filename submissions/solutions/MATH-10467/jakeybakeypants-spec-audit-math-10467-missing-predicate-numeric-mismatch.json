@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10467",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "summary": "Spec audit of MATH-10467: the title and statement omit the relational predicate and upper bound ('< \\aleph_{\\omega_1}') after '2^{\\aleph_\\omega}', rendering the problem syntactically incomplete and untestable, while also assigning an impossible 'exact_numeric_verifier' adapter and 'numeric verification' criteria to a ZFC transfinite cardinal problem.",
+  "date": "2026-04-06",
+  "spec_issue": {
+    "loophole": "MATH-10467 has three concrete specification defects. First, both the title and statement are syntactically broken: 'If ℵω is a strong limit cardinal, is 2^{\\aleph_\\omega} (see Singular cardinals hypothesis)?' drops the comparison operator and right-hand side ('< \\aleph_{\\omega_1}', stripped as if '< \\aleph...' were an HTML tag). Without a relational predicate, there is no well-formed mathematical proposition to prove or refute, allowing trivial or arbitrary completions (e.g., proving 2^{\\aleph_\\omega} > \\aleph_\\omega). Second, Shelah's PCF bound '\\aleph_{\\omega_4}' is flattened into 'ℵω4', creating ambiguity between \\aleph_{\\omega_4}, \\aleph_{\\omega^4}, and \\aleph_\\omega \\cdot 4, while the axiomatic system (ZFC, where the claim is open/independent of large-cardinal-free fragments vs. Shelah's ZFC bound) is left unstated. Third, the verification spec assigns adapter='exact_numeric_verifier' pointing to a pending/nonexistent repo 'verifiers/pending/math-10467' and allows 'exact algebraic/numeric verification', which is mathematically impossible for transfinite cardinals >= \\aleph_\\omega.",
+    "proposed_fix": "Restore the missing comparison predicate and bound in both title and statement to: 'If \\aleph_\\omega is a strong limit cardinal, is 2^{\\aleph_\\omega} < \\aleph_{\\omega_1} (in ZFC)?' and restore proper LaTeX formatting for Shelah's ZFC PCF bound '\\aleph_{\\omega_4}'. Replace the 'exact_numeric_verifier' adapter and numeric criteria with a formal-proof-only verifier (e.g. Lean 4 / Coq over ZFC axioms) that explicitly checks the statement against the intended theorem/counterexample in ZFC."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Set_theory"
+  ]
+}

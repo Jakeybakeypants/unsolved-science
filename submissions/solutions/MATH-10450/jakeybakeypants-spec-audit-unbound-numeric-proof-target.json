@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10450",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact integer arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "MATH-10450 offers exact numeric verification without specifying how the adapter must bind its checks to the fixed-base, unbounded theorem. The reproduction contrasts an exhaustive base-2 scan with a perfect score on a finite prime set obtained by fitting a different base.",
+  "date": "2026-11-30",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-unbound-numeric-proof-target/verify_math_10450.py",
+  "spec_issue": {
+    "loophole": "The conventional question fixes base 2 and concerns infinitely many distinct primes, but the pending numeric adapter's criteria specify exact arithmetic without stating what proposition its certificate must establish. A bounded checker can correctly enumerate all 9,592 primes through 100,000 and find exactly 1093 and 3511 without settling either answer. If an adapter also lets a submission choose the base, an exact congruence score is gameable: for any nonempty finite set S of primes, the single base a = 1 + (product of S)^2 passes every check on S. The script shows 64/64 passes with that base versus 0/64 on the same primes at base 2. Allowing a separate base for each prime makes even the unbounded version trivial: a = 1+p^2 works for every prime. These examples expose underspecified acceptance criteria, not a demonstrated bypass of a deployed verifier.",
+    "proposed_fix": "Define W(p) as primality of p and 2^(p-1) congruent to 1 modulo p^2. For a solution, require a checked proof of either 'for every natural N there exists p > N with W(p)' or 'there exists a natural N such that no p > N satisfies W(p)'. The checker must bind the base to 2 and verify the chosen closed proposition. Exact computations may discharge bounded proof obligations, but bounded scans alone should be considered only for explicitly scoped milestones, not accepted as solutions."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Prime_numbers"
+  ]
+}

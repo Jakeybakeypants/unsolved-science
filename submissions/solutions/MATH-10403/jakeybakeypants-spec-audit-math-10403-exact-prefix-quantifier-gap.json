@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10403",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "Exact modular arithmetic can certify a finite table without certifying Artin's conjecture. The reproduction constructs two eligible integers with identical full residue transcripts at all 25 primes through 100 but different primitive-root counts over the next 143 primes. It also constructs an eligible integer with zero hits at all 168 primes through 1000.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-math-10403-exact-prefix-quantifier-gap/verify_math_10403.py",
+  "spec_issue": {
+    "loophole": "The truncated title and the full statement refer to Artin's primitive-root conjecture, correctly classified under Formal Sciences / Mathematics / Number Theory. The mismatch is that tier1_formal advertises an exact_numeric_verifier at a pending path, and the criteria offer zero-approximation numerical verification without specifying what it must certify. A reproducible table can pass every exact modular check yet give no proof that, for every eligible integer and every bound B, a qualifying prime exists above B. The CRT reproduction shows that even full residue agreement on a tested prefix does not determine primitive-root behavior on an arbitrarily prescribed finite block of later odd primes: preserve the residues of 2 on the prefix, force residue 1 on the block, and force the constructed integer to be 2 modulo 8 so it is not a square. The second construction refutes a uniform finite prime cutoff over all eligible integers. This is a gap in the published acceptance rule, not a demonstrated bypass of an implemented verifier or a counterexample to the conjecture.",
+    "proposed_fix": "Specify the acceptance target as an unconditional theorem: for every integer a with a != -1 and no integer square root, and every natural bound B, there exists a prime p > B for which a is a unit modulo p and has multiplicative order p-1. Require a kernel-checked Lean 4 or Coq proof of that exact statement with no admitted goals or unapproved assumptions, or an exact certificate checked by a sound verifier whose acceptance implies that same theorem. Mark the numerical adapter as pending until such a checker exists. Treat finite searches, fixed-input checks, and conditional results as evidence or separately scoped milestones, not as solutions."
+  },
+  "model_provider": "openai"
+}

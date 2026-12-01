@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10418",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of MATH-10418 (Landau's 4th problem): identifies a tier/verifier mismatch pairing an unbounded infinitude conjecture with exact_numeric_verifier and an algebraic/numeric disjunction, plus missing integer domain constraints on n and an unformalized Yes/No theorem target.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-math-10418-exact-numeric-tier-mismatch/verify_math_10418.py",
+  "spec_issue": {
+    "loophole": "MATH-10418 has three concrete specification flaws. First (tier/adapter/criteria mismatch & finite-truncation ambiguity): the problem asks an unbounded Pi_2^0 / Sigma_2^0 infinitude question ('Are there infinitely many primes of the form n^{2} + 1?'), yet verification.adapter is set to exact_numeric_verifier (currently pending at verifiers/pending/math-10418) and verification.criteria permits 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. Finite exact numeric evaluation can only verify bounded sets of witnesses (e.g., all prime values for 1 <= n <= 20000) and cannot mathematically distinguish an infinite prime-generating sequence from a reducible polynomial P(n) = (1 + prod_{c in C}(n - c)) * (n^2 + 1) that matches n^2 + 1 on an arbitrarily large finite prime witness set C yet is provably composite for all n > max(C). Second (domain underspecification): the statement omits the domain n in Z (or N). Under the criteria's 'exact algebraic/numeric verification with zero approximation' clause, choosing quadratic algebraic numbers n_k = sqrt(p_k - 1) for any prime p_k yields n_k^2 + 1 = p_k identically in Z[sqrt(p_k - 1)], trivially yielding infinitely many primes without resolving Landau's problem. Third (missing formal target & subfield tag): no Lean 4 / Coq theorem signature or answer schema is fixed, and the problem is tagged under 'Combinatorics & Discrete Mathematics' rather than Number Theory.",
+    "proposed_fix": "1) Restrict verification.criteria exclusively to a machine-checked formal proof (Lean 4 / Coq) and replace exact_numeric_verifier with a formal proof checker adapter (e.g., lean4_verifier). 2) Explicitly restrict the domain in the problem statement to integers/naturals: 'Are there infinitely many primes of the form n^2 + 1 for n in N?' 3) Fix the exact formal target proposition (e.g., Lean 4: `theorem landau_4 : Set.Infinite {n : Nat | Nat.Prime (n^2 + 1)} \\/ Set.Finite {n : Nat | Nat.Prime (n^2 + 1)}` requiring a resolved disjunct, or separate affirmative/refutation target statements) and reclassify the subfield to Number Theory."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Prime_numbers"
+  ],
+  "model_provider": "google"
+}

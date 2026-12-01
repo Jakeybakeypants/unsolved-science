@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10387",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of MATH-10387 ('Which transcendental numbers are (exponential) periods?'): the entry pairs an unformalized open-ended classification question conflating classical and exponential periods with an incompatible exact_numeric_verifier and a self-contradictory 'exact algebraic/numeric verification with zero approximation' acceptance criterion.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-math-10387-period-numeric-verifier-mismatch/verify_math_10387.py",
+  "spec_issue": {
+    "loophole": "MATH-10387 has four specification defects verified quantitatively in verify_math_10387.py. (1) Unformalized classification and conflated classes: the statement asks 'Which transcendental numbers are (exponential) periods?' without defining the formal predicate, ambient field (R vs C), or separating classical Kontsevich-Zagier periods P from exponential periods EP (for example, e = 1 + integral_0^1 exp(x) dx is provably in EP but conjectured not in P). Without a concrete decision predicate or target constant, a Lean 4 submission could trivially state a tautological set identity. (2) Tier/adapter mismatch: verification.tier is 'tier1_formal', but verification.adapter is 'exact_numeric_verifier' and criteria allows 'Formal proof (Lean 4 / Coq) OR exact algebraic/numeric verification with zero approximation', letting a contributor bypass formal proof via numeric checks. (3) Mathematical impossibility of 'exact algebraic/numeric verification with zero approximation': transcendental numbers by definition have no exact finite algebraic representation, and any finite base-2 or base-10 numeric value (such as IEEE-754 float64) is a rational approximation (not transcendental, with ~1.22e-16 error for pi). (4) Numeric undecidability and cardinality gap: verify_math_10387.py constructs explicit rationals q_n in Q, transcendental classical periods p_n in P \\ Q_bar, and transcendental exponential periods e_n in EP \\ Q_bar within 10^-60 of 1/pi (collapsing identically in float64 for n >= 30). Moreover, P and EP are countable (aleph_0) while transcendental numbers are uncountable (continuum), so numeric point verification can never verify a global characterization.",
+    "proposed_fix": "Remove the 'exact_numeric_verifier' adapter and the 'or exact algebraic/numeric verification with zero approximation' disjunction, restricting verification to 'tier1_formal' (Lean 4 / Coq) with a formal theorem statement. Replace the open-ended question with concrete, well-typed subproblems that distinguish classical periods P from exponential periods EP (e.g., prove or refute membership of specific canonical constants such as 1/pi not in P, Euler's e not in P, or Euler-Mascheroni gamma not in EP, or formalize an explicit computable non-period construction)."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Diophantine_approximation_and_transcendental_number_theory",
+    "https://en.wikipedia.org/wiki/Period_(algebraic_geometry)"
+  ],
+  "model_provider": "google"
+}

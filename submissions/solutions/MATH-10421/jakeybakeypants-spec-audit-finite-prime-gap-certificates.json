@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10421",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "Python 3.12",
+    "Exact Eratosthenes sieve"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "MATH-10421 allows exact numeric verification without specifying what a numeric certificate must prove. The reproduction verifies at least 100 distinct consecutive-prime gaps of every even size from 2 through 40, all starting above 100,000, and shows why this exact bounded success does not establish even the unbounded gap-2 case.",
+  "date": "2026-11-30",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-finite-prime-gap-certificates/verify_math_10421.py",
+  "spec_issue": {
+    "loophole": "The acceptance criteria offer 'exact algebraic/numeric verification with zero approximation' as an alternative to formal proof, but do not require the numeric route to establish the full quantified theorem. An implementation of the pending adapter could check genuine consecutive-prime witnesses against finite per-gap quotas and accept on that basis. The reproduction uses exact arithmetic to pass one such check for 20 gap sizes. The stored witness relation nevertheless has a largest gap-2 starting point, so it fails the requirement to supply a witness above every bound. This is a counterexample to the sufficiency of the bounded acceptance rule, not a counterexample involving the actual primes or a claim that the pending verifier already accepts it. Raising the cutoffs or quotas does not repair the logical gap.",
+    "proposed_fix": "For solution credit, require a checked proof that for every positive even integer d and every integer B >= 0 there exist consecutive primes p < q with p > B and q - p = d. Allow a finite computational certificate only when a checked soundness argument establishes that passing its checks implies this full statement. Label finite searches as bounded evidence, not solutions, and publish the checker and the exact theorem its acceptance establishes."
+  }
+}

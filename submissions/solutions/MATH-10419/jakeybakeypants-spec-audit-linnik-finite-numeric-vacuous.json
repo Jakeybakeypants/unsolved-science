@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10419",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of MATH-10419 ('Problems associated to Linnik's theorem'): the statement is only a title with no concrete problem, the exact_numeric_verifier cannot verify an asymptotic bound with an unspecified constant (a stdlib script shows exponents L=0 to 5 all pass the same finite check), and the subfield is misclassified. Repro: submissions/solutions/MATH-10419/artifacts/jakeybakeypants-spec-audit-linnik-finite-numeric-vacuous/verify_math_10419.py",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-linnik-finite-numeric-vacuous/verify_math_10419.py",
+  "spec_issue": {
+    "loophole": "MATH-10419 has three defects. (1) The statement is only the title 'Problems associated to Linnik's theorem'. It does not define the target quantity (the least prime p(a,d) in the progression a mod d for gcd(a,d)=1), the Linnik exponent L in p(a,d) << d^L, or any goal such as L=1+eps, p(a,d) < d^2, or a explicit-constant version. There is no acceptance threshold, so no submission can be judged to solve it. (2) The verification block requires 'exact algebraic/numeric verification with zero approximation' via exact_numeric_verifier. Every Linnik-type statement is an asymptotic claim over infinitely many moduli with an unspecified implied constant C. Any finite exact computation is consistent with every exponent. The attached stdlib script computes the exact worst-case least prime for all moduli 3..1200 and shows that pairs (L,C) with L in {0, 0.01, 0.1, 0.5, 1, 1.5, 2, 5} all pass the finite check with a suitable finite C, including L=0, which is asymptotically false. A numeric verifier therefore cannot distinguish a correct from an incorrect claim, and a trivial table can be submitted as a 'passing' verification. Only a formal proof can settle the problem, and the criteria give no formal statement to prove. (3) The subfield is 'Optimization & Operations Research'. Linnik's theorem is analytic number theory about primes in arithmetic progressions, and the source link points to the 'Prime numbers' section of Wikipedia's list, so the classification is wrong.",
+    "proposed_fix": "Replace the title-only statement with a precise formal target, e.g. 'Prove that for every eps>0 there exists C(eps) such that for all coprime a,d, the least prime p(a,d) <= C(eps) d^(1+eps)', or the current record exponent L=5 reduced to a lower explicit value, stated as a Lean 4 theorem with fixed quantifiers. Restrict acceptance to formal proof (drop exact_numeric_verifier, or allow it only for explicit-constant statements such as p(a,d) < d^2 for all d>=d0 with a proved d0 bound). Reclassify the subfield to Number Theory (analytic number theory)."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Prime_numbers",
+    "https://en.wikipedia.org/wiki/Linnik%27s_theorem"
+  ]
+}

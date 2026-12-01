@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10477",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact integer arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The catalog states only unmarked homeomorphism rigidity, omitting the standard Borel requirement that the homeomorphism realize the homotopy class of a specified homotopy equivalence. An exact torus computation demonstrates the difference between the two witness requirements.",
+  "date": "2026-11-30",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-unmarked-rigidity-target-mismatch/verify_math_10477.py",
+  "spec_issue": {
+    "loophole": "The statement asks whether a homeomorphism exists when the fundamental groups are isomorphic; it does not require the homeomorphism to realize the given isomorphism or homotopy equivalence. Thus a formal proof of the literal catalog statement could omit the realization obligation entirely and still meet the stated theorem target. On the closed aspherical 2-torus, the identity is a valid unmarked witness, but it is not homotopic to a prescribed shear f: their integral first homology actions differ by a nonzero entry k. With k = lcm(2,...,64), those actions even agree exactly modulo all 63 tested moduli. This illustrates why finite congruence agreement would not repair the missing witness check. It is not a counterexample to Borel, nor a claim that the pending verifier actually accepts such tests: f itself is a homeomorphism.",
+    "proposed_fix": "Pin the formal target to: for every pair of closed, connected, aspherical topological manifolds M and N and every homotopy equivalence f: M -> N, there exists a homeomorphism h: M -> N homotopic to f. Require a kernel-checked proof of that target, or a proof-producing procedure whose certificate is checked against it; finite exact tests alone do not discharge the universal claim. If only unmarked rigidity is intended, label it as the weak Borel statement and do not score it as a proof of the homotopy-realization formulation."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/Borel_conjecture"
+  ]
+}

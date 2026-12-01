@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10395",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of MATH-10395 (Fermat-Catalan conjecture): the catalog statement truncates the exponent constraint to '1/m + 1/n + 1/k .', dropping '< 1' and rendering the conjecture trivially false via infinite constructive families, alongside a non-decidable numeric verifier adapter and subfield misclassification.",
+  "date": "2026-04-17",
+  "spec_issue": {
+    "loophole": "MATH-10395 has three concrete specification defects. (1) Truth-inverting truncation: the statement reads '...satisfying 1/m + 1/n + 1/k .', omitting '< 1' (likely stripped as a malformed HTML tag during Wikipedia scraping). Without 1/m + 1/n + 1/k < 1, the universal finiteness claim is trivially false and can be disproved in Lean 4 or elementary algebra using infinite pairwise-coprime families such as (m,n,k)=(1,1,1) via 1^1 + t^1 = (t+1)^1, (m,n,k)=(2,2,2) via primitive Pythagorean triples, and even m,n,k >= 2 such as (m,n,k)=(2,2,3) via (u(u^2 - 3v^2))^2 + (v(3u^2 - v^2))^2 = (u^2 + v^2)^3. (2) Unverifiable adapter: 'verification.adapter' specifies 'exact_numeric_verifier', which can check finite examples but cannot verify or falsify an asymptotic finiteness statement over all integers. (3) Subfield misclassification: the problem is filed under 'Analysis & PDEs' ('mathematics__analysis-pdes') rather than Number Theory / Diophantine equations.",
+    "proposed_fix": "Restore the missing inequality '< 1' so the statement reads '1/m + 1/n + 1/k < 1', explicitly specify pairwise coprimality gcd(a,b)=gcd(b,c)=gcd(a,c)=1 (though equivalent to gcd(a,b,c)=1 for a^m + b^n = c^k), replace 'exact_numeric_verifier' with a formal proof verifier (e.g., Lean 4 / Coq theorem proving finiteness under a^m + b^n = c^k and 1/m + 1/n + 1/k < 1), and reclassify the subfield from 'Analysis & PDEs' to Number Theory."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Diophantine_equations"
+  ]
+}

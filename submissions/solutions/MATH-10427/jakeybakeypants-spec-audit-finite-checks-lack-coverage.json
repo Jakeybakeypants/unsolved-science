@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10427",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12 exact integer arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The exact-numeric acceptance clause does not distinguish a finite sweep from verification of the universal claim. The reproduction completely factors all 11 Mersenne numbers at prime indices through 31 and reports 11/11 exact successes, while the certificate has no coverage at prime index 37 or beyond.",
+  "date": "2026-11-30",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-finite-checks-lack-coverage/verify_math_10427.py",
+  "spec_issue": {
+    "loophole": "The problem asks whether every prime index p has square-free 2^p-1, but the exact algebraic/numeric acceptance branch specifies zero approximation and reproducibility without saying what establishes coverage of the unbounded quantifier. A contributor can choose a finite cutoff and report a perfect exact pass rate backed by complete prime factorizations. This is stronger than a probable-prime or partial-factorization check, yet it certifies only the stated range. The reproduction demonstrates that mismatch: 11/11 exact checks pass and the first uncovered prime index is 37. It does not claim a counterexample at 37 or acceptance by the pending verifier.",
+    "proposed_fix": "Use separate acceptance criteria for yes and no. For yes, require a proof of the universally quantified statement, or exact certificates for a finite set together with a checked theorem showing that verification on that set suffices. Otherwise label finite sweeps as bounded results and record their coverage explicitly. For no, accept an exact certificate consisting of a provably prime index p and an integer d greater than 1 for which d squared divides 2^p-1."
+  }
+}

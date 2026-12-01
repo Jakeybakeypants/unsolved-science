@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10429",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The exact-numeric verification criterion does not distinguish a bounded negative search from a proof of nonexistence. The reproducer checks all 168 primes through 1,000 and constructs a comparison base with identical exact residues throughout that range but a Wieferich prime at 1,009.",
+  "date": "2026-11-30",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-finite-search-scope-gap/verify_math_10429.py",
+  "spec_issue": {
+    "loophole": "The question quantifies over all primes, but the published criterion specifies numerical exactness without stating what a negative certificate must establish. A submission can exhaust a self-chosen cutoff using exact arithmetic and present zero hits as a negative resolution. The script demonstrates why exactness alone is insufficient: every bounded residue agrees between base 47 and a constructed comparison base that has a witness just beyond the tested range. This is a gap in the published acceptance criteria, not a claim that the pending adapter accepts such submissions or that 1,009 is a witness for base 47.",
+    "proposed_fix": "Define the target as the existence of a prime p such that 47^(p-1) is congruent to 1 modulo p^2. Accept a positive resolution only with certified primality and an exact congruence check. Accept a negative resolution only with a proof covering all primes, or with a proved finite reduction and exact verification of every case it leaves. Record bounded searches separately as progress, with the inclusive cutoff and coverage stated, and do not mark them as resolving the problem."
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10406",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of MATH-10406 (Catalan's Mersenne conjecture): the statement never defines the Catalan-Mersenne sequence, pairs an open existential claim with a trivially provable 'thus' clause, gives no certificate format for the exact_numeric_verifier, and is filed under Probability Theory. Repro code: submissions/solutions/MATH-10406/artifacts/jakeybakeypants-spec-audit-catalan-mersenne-undefined-sequence/verify_math_10406.py",
+  "date": "2026-06-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-catalan-mersenne-undefined-sequence/verify_math_10406.py",
+  "spec_issue": {
+    "loophole": "The catalog statement 'some Catalan-Mersenne number is composite and thus all Catalan-Mersenne numbers are composite after some point' has four defects, demonstrated in the repro script. (1) The sequence (c0=2, c_{n+1}=2^{c_n}-1) is never defined, and neither seed nor indexing is fixed. Under an unspecified seed such as c0=4, c1=15 is composite immediately and the literal existential is trivially satisfied, so a verifier cannot tell a genuine result from a re-parameterised one. (2) The 'thus all composite after some point' clause is a trivial theorem, since a composite exponent m=ab gives the proper divisor 2^a-1 of 2^m-1. The script checks this for 2,000+ exponents. The only open content is the existential part, but the statement fuses it with a redundant consequent, and the original problem is a question (are all terms prime?), not an assertion. (3) The verification block says 'exact_numeric_verifier' with 'zero approximation' but defines no certificate format. The only feasible exact witness is a proper factor q of c5=2^(2^127-1)-1, which can be checked by pow(2, c4, q)==1 in microseconds even though c5 has about 5e37 digits. Nothing requires 1<q<c5, and degenerate witnesses such as q=1 pass a naive divisibility check ((pow(2,p,1)-1)%1==0). Nothing fixes the exponent index either, and no search bound is stated. Primality of c1..c4 is also not specified as a baseline. (4) The subfield is 'Probability Theory' (mathematics__probability-theory), but the problem belongs to Number Theory / Prime numbers, so routing and verifier selection are wrong.",
+    "proposed_fix": "Rewrite the statement as: 'Let c0=2 and c_{n+1}=2^{c_n}-1. Is c_n prime for every n>=0? Known: c0..c4 prime; c5 is unresolved.' Make the machine-checkable target 'exhibit an integer q with 1<q<c5 and pow(2, c4, q)==1 (so q properly divides c5=2^(2^127-1)-1)', or a Lean 4 proof of the full claim. Fix the seed and indexing, drop the redundant 'thus' clause or state it as a proven lemma, require the proper-divisor bound explicitly, and reclassify the subfield to Number Theory."
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10416",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The verification criteria list exact numeric verification as an alternative to formal proof without requiring coverage of every positive integer. The reproduction certifies all 1,000 intervals in a finite prefix using exact primality tests, yet leaves n=1001 and every later index uncertified. This demonstrates a gap in the written acceptance criteria, not a bypass of a deployed verifier.",
+  "date": "2026-11-30",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-finite-prefix-proof-gap/verify_math_10416.py",
+  "spec_issue": {
+    "loophole": "The catalog offers 'exact algebraic/numeric verification with zero approximation' as an alternative to formal proof but does not say what must be verified on that route. Arithmetic exactness does not establish coverage of the universal quantifier. A contributor could present a reproducible check of a self-selected finite range as satisfying the numeric route, with no stated rule requiring rejection as a solution. The reproduction certifies 1/1 and 1000/1000 intervals in two exact runs; the latter never checks the interval (1002001, 1004004) for n=1001. The repository is marked pending, so the audit does not claim that any live verifier accepts these runs.",
+    "proposed_fix": "Award solution status only for a proof of the full statement with n ranging over all positive integers. Permit exact computation as proof evidence only if a checked mathematical reduction shows that the certified cases and any accompanying tail argument cover every positive integer. Treat stand-alone finite computations as bounded evidence and report the exact range checked; award milestone credit only under separately specified milestone criteria."
+  }
+}

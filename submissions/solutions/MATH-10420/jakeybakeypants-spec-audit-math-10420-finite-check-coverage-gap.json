@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10420",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "The exact numeric verification criterion specifies zero approximation and leaves domain coverage unstated. The reproduction checks all 10 positive odd exponents through 19 with zero violations and exercises all three antecedents. At p=31, two conditions hold and force a primality conclusion outside the checked range.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "The written acceptance criterion offers exact algebraic or numeric verification without explicitly requiring a proof of universal coverage. A bounded computation can be fully reproducible, use exact arithmetic, and exercise every implication while leaving applicable cases unchecked. The reproduction checks odd p from 1 through 19, then certifies that the omitted exponent p=31 has the required form and yields a prime Mersenne number. This leaves the primality of 715827883 as a concrete obligation outside the audited range. The verifier is listed as pending, so the finding concerns the written acceptance criterion.",
+    "proposed_fix": "Require a proof of the implication for every odd positive integer p. Accept a finite computation as solution evidence only when a proof establishes that the computed cases and any separately proved cases cover the entire domain. Record bounded checks as partial results with an explicit range and exact primality method."
+  }
+}

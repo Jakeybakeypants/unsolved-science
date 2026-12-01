@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10464",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "summary": "Spec audit of MATH-10464 (Woodin: GCH below a strongly compact implies GCH everywhere?). The entry pairs a set-theoretic yes/no question with tier1_formal/exact_numeric_verifier and an 'exact algebraic/numeric verification' alternative, but no formal statement, quantifier structure, theory, or answer format is fixed. A finite toy exponent-table model yields exact certificates for both TRUE (vacuous) and FALSE readings.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "The statement is an informal yes/no question about ZFC plus a strongly compact cardinal. It never fixes the base theory, whether kappa is the least, some, or every strongly compact cardinal, whether 'GCH below kappa' covers regular cardinals only or all cardinals, or whether 'everywhere' includes kappa itself. The adapter exact_numeric_verifier and the criteria 'or exact algebraic/numeric verification with zero approximation' have no meaningful object to check, since the claim concerns infinite cardinals and independence/consistency over ZFC. The attached repro encodes toy Easton-style exponent tables on aleph_0..aleph_5 (monotone, Koenig-compatible). Reading A (an arbitrary fixed kappa, no large-cardinal consequences) yields exact counterexamples to the implication. Reading B (quantify over strongly compact kappa inside the finite model) is vacuously true because no such kappa exists. Both pass a zero-approximation exact check, so a contributor can submit a 'verified' numeric artifact for either answer. The tier1_formal label does not require a Lean/Coq statement that is pinned in the repository, so the verifier has no canonical target theorem and no refutation/consistency format (a yes/no answer here could mean a ZFC proof, an independence proof, or a consistency result).",
+    "proposed_fix": "Remove the numeric alternative and the exact_numeric_verifier adapter. Pin a canonical Lean 4 statement (e.g. in a fixed ZFC/Mathlib set-theory formalization): 'For every strongly compact kappa, if for all cardinals lambda < kappa, 2^lambda = lambda^+, then for all infinite cardinals mu, 2^mu = mu^+'. State explicitly whether kappa is least or arbitrary and whether failure is allowed at kappa. Require the submission to supply a proof or a refutation or independence result in that exact theorem statement, checked by lake build against the pinned statement with an axiom allowlist, and reject vacuous or finite toy models."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-math-10464-quantifier-free-exact-verifier-mism/verify_math_10464.py",
+  "model_provider": "anthropic"
+}

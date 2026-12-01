@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10457",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "summary": "Spec audit of MATH-10457 (Lucas-Wieferich primes for (a,-1)): the statement never defines the term, the degenerate prime p=2 is trivially Lucas-Wieferich for every a divisible by 4 (U_2 = a) under the standard Kronecker convention, conventions at primes dividing a^2+4 are unspecified, and the exact_numeric_verifier tier cannot certify an infinitude claim. Reproduction script verify_math_10457.py is described in the spec_issue text.",
+  "date": "2026-01-15",
+  "spec_issue": {
+    "loophole": "(1) The statement never defines 'Lucas-Wieferich prime'; it only names the a=1 and a=2 special cases. The usual definition (p^2 divides U_{p-(D/p)}(a,-1), D=a^2+4) needs a convention for (D/p) when p=2 or p|D, and none is given. (2) Under the standard Kronecker convention, p=2 is trivially Lucas-Wieferich for every a ≡ 0 mod 4, because (D/2)=0, n=2, and U_2=a is divisible by 4. It is never Lucas-Wieferich for other a. Any verifier or claim that merely exhibits a Lucas-Wieferich prime for a given a is satisfied with no number-theoretic content for infinitely many a, and the spec does not say whether p=2 is excluded. (3) For odd p dividing D, the convention n=p gives provably no Lucas-Wieferich primes (U_p ≡ p*a^(p-1)/2^(p-1) mod p^2), while n=p±1 gives different sets, so the answer set depends on an unstated choice. (4) The quantifier 'for any given integer a>0' is ambiguous between 'for all a' and 'for a fixed a'. (5) The verification block (tier1_formal / exact_numeric_verifier, 'exact algebraic/numeric verification with zero approximation') cannot certify infinitude: a finite list of verified primes is exact but proves nothing, and no formal Lean/Coq statement of the target proposition is provided. The a=1 case (Wall-Sun-Sun primes) has no known examples at all. Reproduction script: verify_math_10457.py (submissions/solutions/MATH-10457/artifacts/jakeybakeypants-spec-audit-ambiguous-definition-trivial-p2/).",
+    "proposed_fix": "Add a formal definition: p is a Lucas-Wieferich prime for (a,-1) iff p is prime, p does not divide 2(a^2+4) (or explicitly state the convention for p=2 and p|D), and p^2 divides U_{p-(D/p)}(a,-1) with D=a^2+4 and (D/p) the Legendre symbol. Fix the quantifier explicitly (e.g. 'for every fixed a>0, the set is infinite'). Supply a Lean 4 statement of the target proposition. State that the numeric verifier only validates finite witness lists (a candidate prime plus its residue) and cannot settle the infinitude question."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Prime_numbers"
+  ]
+}

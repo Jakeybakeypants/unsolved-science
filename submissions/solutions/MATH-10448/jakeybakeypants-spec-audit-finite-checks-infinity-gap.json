@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10448",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The acceptance criteria offer exact numeric verification but do not require the verified claim to imply an unbounded result. The reproduction exhaustively counts genuine prime pairs up to fixed cutoffs and shows why even complete, error-free prefix data cannot decide infinitude on their own.",
+  "date": "2026-11-30",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-finite-checks-infinity-gap/verify_math_10448.py",
+  "spec_issue": {
+    "loophole": "The criteria list exact algebraic/numeric verification with zero approximation as an alternative to formal proof, without specifying what a numeric certificate must establish. A submission can provide a reproducible exact count and a long list of genuine Sophie Germain/safe prime pairs without establishing that a single pair exists beyond its final cutoff. The script demonstrates this with exhaustive counts and two membership extensions that agree at every checked input but have opposite finiteness properties. The extensions are not alternative models of primality; they show the limitation of the finite observations alone. This is a gap in the written acceptance criteria, not a demonstrated bypass of deployed code: the verifier is listed as pending.",
+    "proposed_fix": "State the intended target explicitly. For infinitude of the two classes separately, require a checked proof or disproof of: for every natural number B there is a p > B such that p and 2p+1 are prime. The map p to 2p+1 is a bijection from Sophie Germain primes to safe primes. Allow a finite computational certificate only when a checked theorem shows that the certificate implies the unbounded statement or its negation. Reject bounded counts, witness lists, and fixed-threshold checks as standalone solution evidence."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Prime_numbers"
+  ]
+}

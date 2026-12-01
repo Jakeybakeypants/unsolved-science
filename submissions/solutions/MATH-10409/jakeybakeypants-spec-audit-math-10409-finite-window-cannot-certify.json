@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10409",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "MATH-10409 pairs a universal asymptotic conjecture in analytic number theory with a tier1_formal exact_numeric_verifier and no required reduction to finite checks. An exact rational repro fits the optimal constant on a complete finite window for one exponent pair, then exhibits two continuations of the same prime-indicator prefix whose normalized errors respectively vanish and diverge.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-math-10409-finite-window-cannot-certify/verify_math_10409.py",
+  "spec_issue": {
+    "loophole": "The title identifies the Elliott–Halberstam conjecture, but the statement does not spell out its quantifiers, and the criteria allow exact numeric verification without requiring a proof that the numerical checks imply the asymptotic claim. The repro uses the prime-count discrepancy summed over q <= x^(3/4), maximizing over reduced residues and centering by pi(x)/phi(q). It fits the smallest constant for every integer x from 2 through 256 with normalization bit_length(x)^2/x, which is equivalent up to constants to (log x)^2/x. Such a fit exists on any finite window. To show what those checks cannot establish, the script holds the actual prime indicator fixed on the whole window and considers two synthetic continuations: stopping all events gives a sum bounded by pi(256) times x^(3/4), while adding every subsequent integer congruent to 1 mod 3 gives a q=3 discrepancy of at least x/12 for sufficiently large x. The first normalized score tends to zero; the second diverges. These are not alternative prime sequences or counterexamples to Elliott–Halberstam; they show that even exhaustive exact prefix checks do not certify the tail. The listed verifier path is pending, so this is a defect in the published acceptance criteria, not a claim of a live verifier bypass. Formal Sciences and Mathematics are appropriate, but Probability Theory is not the primary subfield.",
+    "proposed_fix": "Classify the problem under Number Theory, preferably Analytic Number Theory. Pin a precise theorem: for every real 0 < theta < 1 and A > 0 there exist C > 0 and x0 >= 2 such that for all real x >= x0, the sum over positive integers q <= x^theta of the maximum over reduced residue classes a mod q of |psi(x;q,a) - x/phi(q)| is at most C*x/(log x)^A. Define psi(x;q,a) as the sum of the von Mangoldt function over positive integers n <= x with n congruent to a mod q. Keep tier1_formal and use a Lean or Coq proof adapter that checks the pinned theorem without unapproved axioms or admitted goals. Accept exact computation only as part of a checked proof that its finite certificate implies the full quantified theorem; finite-window evidence alone must not confer solved status."
+  },
+  "model_provider": "openai"
+}

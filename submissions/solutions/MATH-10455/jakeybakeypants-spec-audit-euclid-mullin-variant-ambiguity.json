@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10455",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of MATH-10455: the statement says 'the Euclid-Mullin sequence' without defining it. The standard sequence takes the smallest prime factor of the product plus 1, and its completeness is open. The second sequence takes the largest prime factor, and it is known (Cox-van der Poorten; Booker) to omit infinitely many primes. The two diverge at a5 (13 vs 139). Reproducer: submissions/solutions/MATH-10455/artifacts/jakeybakeypants-spec-audit-euclid-mullin-variant-ambiguity/verify_math_10455.py",
+  "date": "2026-01-15",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-euclid-mullin-variant-ambiguity/verify_math_10455.py",
+  "spec_issue": {
+    "loophole": "The statement 'Does every prime number appear in the Euclid-Mullin sequence?' never defines the sequence, its starting term, or the selection rule. The standard sequence (a1=2, a_{n+1} = smallest prime factor of a1...an + 1) has an open completeness question. The second Euclid-Mullin sequence (largest prime factor) shares the same name family and the first four terms 2,3,7,43. It diverges at a5 (13 vs 139), and 5, 13 and infinitely many other primes are provably omitted (Cox & van der Poorten 2008, Booker 2012). A submission can settle the 'no' answer for the largest-prime-factor variant and plausibly be accepted as a resolution of the catalog problem. The attached script computes both sequences exactly (9 and 8 terms), shows the divergence, and shows 5 and 13 appearing in one but not the other. Second, the verification block (adapter exact_numeric_verifier, 'exact algebraic/numeric verification with zero approximation') admits finite computations. A finite prefix, such as the roughly 50 known terms, can never decide a universal statement about all primes. The spec also gives no payload schema, no required statement of the yes/no answer, and no requirement that a proof target the fixed smallest-prime-factor definition.",
+    "proposed_fix": "State the definition explicitly: a1=2, a_{n+1} = least prime factor of (a1*...*an)+1, and say that the largest-prime-factor 'second' sequence is a different problem and out of scope. Restate the target as the precise formal proposition (for every prime p there exists n with a_n = p, or its negation). Require a Lean 4 / Coq proof of that proposition, and state that finite computations of initial terms do not count as verification."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/Euclid%E2%80%93Mullin_sequence",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Prime_numbers"
+  ]
+}

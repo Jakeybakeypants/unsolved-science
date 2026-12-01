@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10456",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "MATH-10456 does not define the comparison function for its first-crossing problem. An exact rational certificate shows that the offset logarithmic integral gives the trivial minimum 2 on x >= 2, while the principal-value logarithmic integral rules out every x in [2, 3).",
+  "date": "2026-11-30",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-logarithmic-integral-normalization-gap/verify_math_10456.py",
+  "spec_issue": {
+    "loophole": "The statement and verification criteria do not specify a formula for the crossing predicate. Under the offset convention Li(x) = integral from 2 to x of dt/log(t), pi(2) = 1 > Li(2) = 0, so an exact proof that the least crossing on x >= 2 is 2 is immediate. This is not a solution for the classical target using the principal-value integral li: the artifact certifies li(2) > 103/100 using only rational inequalities, and monotonicity then excludes all crossings on [2, 3). Exact arithmetic alone does not distinguish a proof about the offset target from a proof about the intended target. This is an underspecification of the proof obligation, not a claim of acceptance by a deployed verifier.",
+    "proposed_fix": "Define the answer as the least integer N >= 2 with pi(N) > li(N), where pi(N) counts primes <= N and li is the Cauchy principal-value integral from 0 to N of dt/log(t), not the offset integral from 2. Require a proof of both the strict inequality at N and pi(n) <= li(n) for every integer 2 <= n < N. Allow rigorously certified rational enclosures as proof of inequalities, but do not accept a crossing witness or upper bound without a minimality proof."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/Skewes%27s_number",
+    "https://en.wikipedia.org/wiki/Logarithmic_integral_function"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10439",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "summary": "Spec audit of MATH-10439 identifying three specification defects: an impossible/gamable exact_numeric_verifier acceptance criterion for an unbounded existential infinitude theorem, a mathematical conflation between qualitative infinitude and the quantitative Lenstra-Pomerance-Wagstaff conjecture, and a subfield misclassification under Analysis & PDEs instead of Number Theory.",
+  "date": "2026-04-16",
+  "spec_issue": {
+    "loophole": "MATH-10439 has three concrete specification loopholes. First, its verification block pairs tier1_formal with adapter 'exact_numeric_verifier' (pending verifier_repo 'verifiers/pending/math-10439') and allows 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. Because the problem asks a universally quantified infinitude question ('are there infinitely many...'), no finite zero-approximation numeric computation can distinguish an infinite set of Mersenne primes from a finite set exceeding any computational bound (e.g., an exact Lucas-Lehmer search up to p <= 2300 produces the exact same 17 witness exponents under both hypotheses), creating a trivial metric-gaming vector if an exact numeric verifier accepts finite witness lists or heuristic asymptotics, while leaving no decidable machine-verifiable specification. Second, the statement conflates two strictly non-equivalent claims: qualitative infinitude of Mersenne primes (equivalent to infinitely many even perfect numbers by Euclid-Euler) versus the Lenstra-Pomerance-Wagstaff (LPW) conjecture, which asserts the specific asymptotic density pi_M(x) ~ (e^gamma / ln 2) * ln(x) (~ 2.5695 * ln x) for exponents p <= x; a counting function such as sqrt(ln x) diverges to infinity while having vanishing ratio relative to the LPW density. Third, the catalog misclassifies this prime-number problem (Wikipedia fragment #Prime_numbers) under 'Analysis & PDEs' (mathematics__analysis-pdes) rather than Number Theory.",
+    "proposed_fix": "Remove 'or exact algebraic/numeric verification' from MATH-10439's acceptance criteria and replace the 'exact_numeric_verifier' adapter with a formal theorem-proving verifier (Lean 4 / Coq / Isabelle) requiring a machine-checked proof of either Set.Infinite {p : Nat | Nat.Prime p /∀? ... -> Nat.Prime (2^p - 1)} (or its negation) in Mathlib. Split the qualitative infinitude question from the quantitative Lenstra-Pomerance-Wagstaff asymptotic conjecture (pi_M(x) ~ (e^gamma / ln 2) * ln(x)) into separate problem entries or explicitly clarify which claim is required. Finally, reclassify the subfield from 'Analysis & PDEs' (mathematics__analysis-pdes) to 'Number Theory'."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Prime_numbers"
+  ]
+}

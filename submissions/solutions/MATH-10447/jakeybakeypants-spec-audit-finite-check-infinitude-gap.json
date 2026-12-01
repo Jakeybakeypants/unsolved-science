@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10447",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The exact-numeric acceptance option does not distinguish a finite prime-pair computation from a proof of infinitude. The reproducer performs an exact sweep through one million lower endpoints and shows that even the complete results of that sweep do not establish the required unbounded claim.",
+  "date": "2026-11-30",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-finite-check-infinitude-gap/verify_math_10447.py",
+  "spec_issue": {
+    "loophole": "The entry offers 'exact algebraic/numeric verification with zero approximation' as an alternative to a formal proof and names an exact_numeric_verifier, but it does not say what proposition that adapter must certify or rule out a finite search as a solution. A contributor could present a large, fully reproducible prime-pair count as satisfying the stated exactness criterion while proving only a finite lower bound. The reproducer checks p <= 1,000,000 exactly and constructs a finite relation that agrees with every scanned decision but lacks witnesses above its maximum. That relation is not a counterexample about the actual primes; it demonstrates that the finite evidence alone does not certify unboundedness. The verifier path is marked pending, so this is an acceptance-specification gap, not a demonstrated bypass of a deployed verifier.",
+    "proposed_fix": "Define P(p) as Nat.Prime p and Nat.Prime (p + 6). Require a checked proof of 'for every natural B there exists a natural p > B with P(p)' for a yes answer, or a checked proof of its negation for a no answer. Allow exact computation only when a checked argument connects its certificate to the full quantified proposition, for example by proving a sound reduction to a finite check. Explicitly reject finite searches, large examples, and finite pair counts as solution evidence on their own."
+  }
+}
