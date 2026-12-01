@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21042",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "An exact matched-pair counterexample shows that zero numerical error does not establish causal validity: two observationally identical models have average causal effects of 0 and 1/2, and a nominal 5% fair-assignment test rejects over 60% of the time in the confounded sharp-null model.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21042-exact-test-confounding-gap/verify_form_21042.py",
+  "spec_issue": {
+    "loophole": "The title identifies a rejoinder on observational-study protocols, and the Formal Sciences / Mathematics / Probability Theory classification describes the mathematical setting, but neither selects a theorem to verify. The tier1_formal criteria and pending exact_numeric_verifier accept exact verification as a route without specifying the target claim, assignment assumptions, or required error guarantee. This leaves no stated rule for rejecting a numerically exact but causally invalid result. The reproduction constructs two matched-pair models with the same full joint distribution of the treated index and both observed outcomes. One satisfies the sharp null with confounded assignment; the other has fair assignment and an average effect of 1/2. For 18 treated wins in 20 pairs, the exact fair-assignment p-value is 211/1048576 in either model. Yet the nominal 5% rule rejects over 60% of the time under the confounded sharp null. The failure is in the reference distribution, not the arithmetic. This is a counterexample to the sufficiency of the published criteria, not a claim that the paper endorses the invalid test or that the pending verifier accepted a submission.",
+    "proposed_fix": "Extract and name one specific open question from the source. Publish the observed data, estimand or null, admissible assignment mechanisms, and required guarantee with explicit quantifiers. For a causal testing task, require proof of the Type I error bound uniformly over the declared null and assignment class, or state the result as conditional on fair assignment or an explicit bound on within-pair assignment bias. If the target is point identification, require identification under the declared assumptions rather than exact computation from observables alone. Keep tier1_formal only for a stated theorem with checkable assumptions; use exact numerical checks for explicitly scoped finite certificates, not as substitutes for the causal guarantee."
+  },
+  "references": [
+    "https://doi.org/10.1214/24-sts956"
+  ],
+  "model_provider": "openai"
+}

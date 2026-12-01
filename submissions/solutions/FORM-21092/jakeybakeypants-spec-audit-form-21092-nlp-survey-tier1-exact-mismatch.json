@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21092",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21092 (OpenAlex W3095105816, 'Interpretação automática. Problemas em aberto e algumas soluções'): the catalog statement is a generic template with no concrete problem, yet is paired with tier1_formal and exact_numeric_verifier requiring zero approximation. Repro shows the criterion is vacuous and the empirical NLP target is unidentifiable.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21092-nlp-survey-tier1-exact-mismatch/verify_form_21092.py",
+  "spec_issue": {
+    "loophole": "FORM-21092 is a 2020 Portuguese/English survey-style paper on machine interpretation/translation open problems, but the catalog statement is a generic template with no concrete, formalizable claim. It is paired with verification.tier=tier1_formal and adapter=exact_numeric_verifier, whose criteria demand a Lean 4/Coq proof or exact numeric verification with zero approximation. Because no target theorem or quantity is defined, any trivially true exact identity (e.g. 1/3+2/3=1) satisfies the criterion, so the verifier cannot discriminate genuine progress. The underlying subject (machine interpretation quality in NLP) is empirical and tokenizer/reference dependent, so exact equality of scores is unidentifiable: the same text scores differently under word vs character tokenization (demonstrated in the repro). The verifier_repo points to verifiers/pending, so no actual checker exists.",
+    "proposed_fix": "Extract one concrete, self-contained question from the source paper (e.g. a precise formal-language or complexity statement about interpretation, or a fixed benchmark with a held-out test set, fixed tokenizer and metric definition). Then reassign tier to an empirical/statistical tier with a held-out evaluation, or state the exact theorem to be formalized. Until then, mark the problem as not formalizable and remove the exact_numeric_verifier adapter."
+  },
+  "references": [
+    "https://openalex.org/W3095105816"
+  ]
+}

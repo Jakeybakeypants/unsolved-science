@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21088",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21088 ('Some Open Problems in Supercomputing I/O', OpenAlex W4297577477): the statement is a generic catalog template with no concrete problem, yet it is paired with tier1_formal / exact_numeric_verifier requiring zero-approximation proofs. A repro script shows no checkable target exists and a vacuous self-consistent payload passes.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "FORM-21088 wraps a survey of open problems in supercomputing I/O (a systems-engineering topic whose quantities, such as bandwidth and latency, are hardware-dependent and empirical) in a generic template statement that contains no concrete theorem, quantity, bound or acceptance predicate. It is nevertheless assigned tier1_formal with the exact_numeric_verifier adapter and criteria demanding a Lean 4/Coq proof or zero-approximation numeric verification. With no target predicate, an exact verifier can only check self-consistency, so any arbitrary claimed-equals-recomputed payload is accepted (vacuous pass). Where I/O measurements are intended, zero-approximation equality is unsatisfiable across machines. The tier, adapter and domain (Formal Sciences) therefore mismatch the empirical systems content.",
+    "proposed_fix": "Replace the template with one concrete, formalizable sub-problem from the source paper (for example a precise scheduling or striping optimality bound with explicit model assumptions), define the exact predicate the verifier checks, and either reclassify to an empirical tier with tolerance-based, multi-system benchmarks or keep tier1_formal only for a stated theorem."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21088-io-survey-tier1-formal-mismatch/verify_form_21088.py",
+  "references": [
+    "https://openalex.org/W4297577477"
+  ]
+}

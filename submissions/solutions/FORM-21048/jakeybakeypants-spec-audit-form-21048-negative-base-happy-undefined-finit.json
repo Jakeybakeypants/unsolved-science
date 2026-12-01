@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21048",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21048 (negative base happy numbers): the statement is a generic template naming no concrete open problem, while the tier1_formal / exact_numeric_verifier criteria accept any exact finite numeric check. A bounded check of a universal claim passes below its first counterexample.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21048-negative-base-happy-undefined-finit/verify_form_21048.py",
+  "spec_issue": {
+    "loophole": "FORM-21048 gives only a catalog template ('Peer-reviewed open frontier... Ready for anti-loophole formalization') and no concrete claim about negative-base happy numbers. It does not fix the digit set, the treatment of negative n, or whether the goal is a finiteness, density, cycle-structure or fixed-point result. The criteria ('Lean 4/Coq proof OR exact numeric verification') let a finite exact computation stand in for a universal statement. The repro shows that happy sets in base -b differ from base +b, and that a claim such as 'happy(-10) == happy(10)' verifies exactly up to its first counterexample, so a bounded sweep with a chosen N passes. Whether it counts as a solution depends on an unspecified definition and bound. The tier1_formal tier also conflicts with the numeric adapter: there is no machine-checkable Lean statement to compare against.",
+    "proposed_fix": "State one concrete theorem or conjecture from the source paper (DOI 10.1080/00150517.2024.12427365) with a fixed definition (negative base -b, digit set 0..b-1, domain of n, and map). Require a Lean 4 statement that the verifier type-checks, or for existential claims a certificate (explicit n and the iteration trace) checked exactly. Reject finite sweeps as evidence for universal claims, and set verifier_repo to a real verifier rather than pending."
+  },
+  "references": [
+    "https://doi.org/10.1080/00150517.2024.12427365"
+  ]
+}
