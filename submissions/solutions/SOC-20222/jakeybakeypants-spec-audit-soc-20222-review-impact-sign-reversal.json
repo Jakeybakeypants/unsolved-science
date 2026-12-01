@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20222",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "The published criteria for SOC-20222 permit reproducible screening followed by expert review without specifying what evidence identifies a causal benefit from using review articles. In the synthetic policy-team example, the same 200 team-level observations yield a +20 percentage-point association under two causal models with true average effects of +60 and −40 percentage points.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20222-review-impact-sign-reversal/verify_soc_20222.py",
+  "spec_issue": {
+    "loophole": "The Strategic Management title leaves 'address' undefined, and the statement supplies no endpoint or estimand. The tier3_hybrid_lab criterion delegates to protocol_peer_review and explicitly allows expert review as the second stage. Its published wording does not require reviewers to check how a claimed causal effect is identified. For example, a contributor could reproducibly show 60% successful decisions among policy teams that chose review access versus 40% among teams that did not, then present that association as evidence of benefit. The script constructs two binary potential-outcome models with identical access and outcome records for every team and opposite average causal effects. Any expert restricted to those records has the same evidence in both worlds. This is a gap in the published acceptance criteria, with no claim about whether an implementation would accept a specific submission.",
+    "proposed_fix": "State whether acceptance requires a causal improvement or a descriptive result. For a causal benchmark, specify the population, review-based intervention, comparator, scoring rubric, follow-up window, estimand, minimum meaningful effect, and uncertainty criterion before evaluation. Require randomized assignment at the appropriate unit or a defensible identification strategy with explicit assumptions and sensitivity analysis. Make protocol_peer_review explicitly check these requirements. If expert review is the intended verification route, use a tier description that makes clear when expert review is sufficient and what evidence reviewers must assess."
+  },
+  "model_provider": "openai"
+}
