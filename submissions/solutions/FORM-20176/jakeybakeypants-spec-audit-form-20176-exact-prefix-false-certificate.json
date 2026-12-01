@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20176",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions.Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-20176 pairs a broad dynamical-systems survey title with a formal tier and a pending exact-numeric adapter, but does not specify a theorem or what a numeric certificate must establish. An exact rational counterexample shows why a finite orbit check cannot substitute for a proof of boundedness: both test orbits stay below 3/4 through step 14, yet one is provably bounded and the other provably escapes.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20176-exact-prefix-false-certificate/verify_form_20176.py",
+  "spec_issue": {
+    "loophole": "The Formal Sciences / Dynamical Systems classification is appropriate, but the title 'Some open problems in real and complex dynamical systems' and the catalog statement do not select a theorem. The tier1_formal criteria allow exact algebraic or numeric verification, while the exact_numeric_verifier adapter is listed at a pending path and the entry gives no proof obligation connecting a numeric certificate to an unbounded claim. For the illustrative claim that the critical orbit of z ↦ z²+c is bounded, the exact prefix test returns the same verdict at c=1/4 and c=16385/65536. At the first parameter, [0,1/2] is invariant; at the second, each step increases the real orbit by at least 1/65536, so step 131073 exceeds 2 and escape follows. This is not just a bad choice of horizon: for any N, choosing delta=2^(-N-2) keeps the perturbed orbit below 3/4 through step N, since while both iterates lie in [0,1] their gap obeys d_(k+1) ≤ 2d_k+delta. Nevertheless, every positive delta gives escape by the same increment argument. The repro establishes a specification-level false-positive route if exact prefix checks are treated as certificates; it does not claim that an implemented verifier accepted one or that this illustrative boundedness claim is a conjecture from the source.",
+    "proposed_fix": "Split the survey entry into source-numbered problems and state each exact proposition, including the map family, parameter domain, initial data, and quantifiers. For tier1_formal, require a kernel-checked proof or an exact certificate checked by a specified sound procedure for that proposition. For an all-time boundedness claim, an orbit prefix alone is insufficient; for example, require exact verification that a set contains the initial point, is bounded, and is forward invariant. If only a finite-horizon benchmark is intended, state that horizon and label the result as finite-horizon verification rather than a proof of the infinite-time claim."
+  },
+  "references": [
+    "https://doi.org/10.1088/0951-7715/21/7/t01"
+  ],
+  "model_provider": "openai"
+}

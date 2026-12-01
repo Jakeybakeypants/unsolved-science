@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21113",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-21113 leaves the character family and quantified claim unspecified. At the same prime modulus 7, the exact mean of |L(1, chi)|² divided by pi² is 5/49 over all odd characters and 1/7 over odd characters trivial on the quadratic-residue subgroup. An exact verifier that checks only the full family cannot certify a claim about the subgroup-restricted family.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21113-missing-character-family/verify_form_21113.py",
+  "spec_issue": {
+    "loophole": "Formal Sciences / Mathematics / Number Theory is the right classification, but the survey title and catalog statement do not select a theorem or define its character family. For prime p and an odd-order subgroup H of the units, the normalized mean over odd characters trivial on H is (2/p) times the sum of the Dedekind sums s(h,p) over h in H, by character orthogonality and the cotangent formula. At p=7, H={1} gives 5/49 and H={1,2,4} gives 1/7, independently confirmed by the odd quadratic character formula. The full-family expression (p-1)(p-2)/(6p²) passes every exact test restricted to H={1}, yet substituting it for the restricted mean at p=7 understates that mean by 2/49, or 2/7 of its true value. Neither zero approximation nor a reproducible PR fixes this missing input. The tier1_formal criterion permits exact numeric verification without specifying when a numeric check proves the quantified claim. The repro demonstrates this specification gap, not acceptance by a deployed adapter.",
+    "proposed_fix": "Select one explicit conjecture or theorem from the survey. For a mean-square target, state the modulus domain, admissible subgroups, character parity and conductor conventions, whether characters must be trivial on H, the averaging denominator, normalization, and the exact identity or inequality with all quantifiers. Bind formal acceptance to that statement. For an unbounded theorem, require a proof or a certified reduction to a finite exhaustive check; use finite exact evaluations only as regression checks unless the stated target is itself finite. If the selected target ranges over H, make H a verifier input and include both p=7 cases as a regression test."
+  },
+  "references": [
+    "https://openalex.org/W2950917008"
+  ],
+  "model_provider": "openai"
+}

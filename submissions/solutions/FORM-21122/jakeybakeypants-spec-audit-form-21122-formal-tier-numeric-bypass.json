@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21122",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-21122 ('On a result of Zhang and Xu concerning their open problem'): the catalog entry gives a 148-character boilerplate statement with zero mathematical content, leaves the verifier pending and contributor-local, and pairs tier1_formal with exact_numeric_verifier via an OR-clause bypass that is both unsound on finite rational test sets and impossible for transcendental Analysis & PDEs constants.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21122-formal-tier-numeric-bypass/verify_form_21122.py",
+  "spec_issue": {
+    "loophole": "FORM-21122 exhibits three concrete specification loopholes. First, tier/adapter/criteria mismatch: verification.tier is 'tier1_formal', yet verification.adapter is 'exact_numeric_verifier' and verification.criteria uses an 'or' disjunction ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'), allowing submissions to bypass formal proof completely. Second, exact numeric verification is fundamentally mismatched to Analysis & PDEs: as demonstrated quantitatively in verify_form_21122.py, for any finite set of N exact rational collocation/test nodes on [0, 1], a Hermite perturbation vanishing to order 3 at every node achieves exact Fraction(0, 1) pointwise error and exact Fraction(0, 1) second-order PDE residual at all N verifier nodes while incurring continuous L2 error >= 10^3 and continuous L2 PDE residual > 10^4. Conversely, for transcendental Analysis & PDE constants such as lambda_1 = pi^2 in the 1D Dirichlet Laplacian, zero-approximation numeric verification is impossible (float64 |sin(pi)| ~ 1.22e-16 > 0, and best rational approximations with q <= 10^6 have error ~ 2.4e-13 > 0). Third, the problem is unidentifiable as written: the title uses an unresolved anaphoric reference ('their open problem'), the statement is a 148-character boilerplate template with 0 mathematical symbols or constraints, verifier_repo is 'verifiers/pending/form-21122', and compute_runs_on is 'contributor_local'.",
+    "proposed_fix": "Extract the exact open conjecture, domain, hypotheses, and conclusion from https://doi.org/10.5817/am2018-2-65 into a self-contained mathematical statement (or close FORM-21122 if the 2018 paper already resolves Zhang and Xu's problem). Remove the 'or exact algebraic/numeric verification' bypass from tier1_formal criteria, replace 'exact_numeric_verifier' with a formal proof checker (e.g., Lean 4 / Coq) matching the target subfield, and implement a non-pending CI verifier before accepting solutions."
+  },
+  "references": [
+    "https://doi.org/10.5817/am2018-2-65"
+  ]
+}

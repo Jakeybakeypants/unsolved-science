@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21125",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python integer arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-21125 requires exact verification but does not bind a certificate to a specific theorem. An exhaustive integer-geometry repro shows that changing one quantifier turns a false claim into a perfect exact result on the same inputs.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21125-unbound-geometric-claim/verify_form_21125.py",
+  "spec_issue": {
+    "loophole": "The collection title 'Open Problems from CCCG 2017.' and the Formal Sciences / Algorithms & Theory of Computation classification identify a research area, not a theorem. The prompt delegates statement extraction to the contributor, but the tier1_formal criteria do not name a source subproblem or require that the extracted statement preserve its hypotheses and quantifiers. The exact_numeric_verifier adapter is listed at a pending path with no published target or certificate contract in the supplied spec. The repro isolates the consequence using a computational-geometry fixture, not a claim attributed to the paper: it exhaustively enumerates general-position five-point subsets of a 4-by-4 integer grid. Every eligible set has some convex four-point subset, but not every four-point subset is convex. Both checks use the same inputs and exact integer determinants. The script prints a shared input, a convex subset, and a nonconvex subset with an explicit interior-point certificate. Thus an exact success result for a weakened quantifier is not evidence for the stronger claim. This demonstrates a specification gap, not a bypass of a deployed verifier.",
+    "proposed_fix": "Assign each source subproblem its own stable identifier and maintainer-approved statement. Freeze the input domain, degeneracy conventions, quantifiers, and required conclusion, and state whether solving one subproblem or all of them earns credit. Check Lean or Coq submissions against the frozen theorem type. For the exact numeric route, publish a certificate format and checker bound to the same claim; for an unbounded claim, require a checked reduction proving that any finite checks suffice. Otherwise label the result a finite-instance milestone rather than a tier1_formal solution."
+  },
+  "references": [
+    "https://openalex.org/W2915798478"
+  ],
+  "model_provider": "openai"
+}
