@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21280",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of FORM-21280 ('On the open problem OQ.780'): the problem statement contains zero mathematical predicates or quantifiers, the sole source uses a synthetic 10.5555 placeholder DOI, the verifier is pending and contributor-local, and the tier1_formal criteria allow a finite exact_numeric_verifier bypass.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21280-missing-spec-and-tier-mismatch/verify_form_21280.py",
+  "spec_issue": {
+    "loophole": "FORM-21280 suffers from three compounding specification defects. (1) Unidentifiable problem statement and synthetic source: the statement ('Peer-reviewed open frontier (2002, 0 citations)...', 159 chars) is generic template boilerplate containing zero mathematical symbols, domains, or quantifiers, while the title ('On the open problem OQ.780') does not state OQ.780 and the sole source URL uses the synthetic placeholder DOI prefix 10.5555 (https://doi.org/10.5555/607048.607156). (2) Pending local verifier: verification.verifier_repo is 'verifiers/pending/form-21280' with compute_runs_on='contributor_local', leaving no canonical problem predicate or server-side enforcement. (3) Tier-1 formal vs. exact-numeric downgrade loophole: verification.tier is 'tier1_formal', yet verification.adapter is 'exact_numeric_verifier' and verification.criteria uses a disjunctive 'or' ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'). As demonstrated in verify_form_21280.py using exact rational arithmetic (Fraction, zero floating-point error), finite exact verification cannot establish universal mathematical truth—e.g., Moser's false circle-region conjecture 2^(n-1) passes 5/5 checks with exact error 0 before failing at n=6, and forged identities agree with exact error 0 on any K=20 chosen inputs while diverging by 20! = 2432902008176640000 out-of-sample.",
+    "proposed_fix": "1. Replace the boilerplate statement with the exact, self-contained mathematical statement of OQ.780 (including all domain assumptions, variables, and quantifiers) sourced from a verified archival citation rather than the synthetic 10.5555 placeholder DOI, and confirm whether its true subfield is Geometry & Topology. 2. Remove the disjunctive 'or exact algebraic/numeric verification' clause from tier1_formal criteria: require a machine-checked Lean 4 or Coq proof artifact for tier1_formal (with adapter updated from exact_numeric_verifier to a formal proof checker), or move finite computational sub-checks to an explicit milestone. 3. Implement and pin a canonical verifier under verifiers/ before accepting solution claims."
+  },
+  "references": [
+    "https://doi.org/10.5555/607048.607156"
+  ],
+  "model_provider": "google"
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21275",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-21275 specifies exactness but does not bind a theorem or its model class. The repro checks 50,069 finite interpretations of a foundations sentence with no countermodels and gives an exact infinite countermodel. Thus changing only the model class can turn a false validity claim into a provable one, even without approximation or a finite cutoff.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21275-finite-validity-scope-gap/verify_form_21275.py",
+  "spec_issue": {
+    "loophole": "The title names multiple programs and open problems, while the Formal Sciences / Mathematical Logic & Foundations classification and the catalog statement identify no particular theorem, axioms, or model class. The prompt asks contributors to extract a statement, but the tier1_formal criterion accepts either a Lean/Coq proof or zero-approximation computation without naming the proposition that either route must establish. This leaves the criteria unable to distinguish a proof of a weakened finite-model claim from a proof of an unrestricted one. As a witness, take the first-order sentence 'if f is injective then f is surjective' in a signature with one unary function. All 50,069 interpretations on labeled domains of sizes 1 through 6 satisfy it, and an exact cardinality argument proves it on every finite domain, so removing the size cutoff does not fix the scope error. On the naturals, successor refutes the very same sentence. This demonstrates a specification ambiguity, not acceptance by the pending adapter, and the witness is not asserted to be a conjecture from the source.",
+    "proposed_fix": "Split the source into one catalog entry per explicitly identified conjecture. For each entry publish a canonical formal proposition, allowed axioms and imports, the intended model class, and all quantifier scopes and bounds. Require the formal route to check a proof against that exact proposition with no unapproved assumptions. Retain exact_numeric_verifier only if the specification includes a justified reduction from the canonical proposition to the certificate the adapter checks; a finite instance check must not count as a solution to an unrestricted claim. Until those are supplied, mark the entry as awaiting formalization rather than offering tier1_formal solution verification."
+  },
+  "references": [
+    "https://doi.org/10.1017/s1079898600004534"
+  ],
+  "model_provider": "openai"
+}

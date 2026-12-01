@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21268",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21268 (bounded arithmetic / propositional proof complexity open-problem list): the entry has no concrete problem, and its exact_numeric_verifier is mismatched with asymptotic, universally quantified claims. The repro shows a zero-error finite check accepting a false polynomial bound.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21268-finite-exact-check-open-problem/verify_form_21268.py",
+  "spec_issue": {
+    "loophole": "FORM-21268 wraps a 2005 research-proposal paper listing several open problems in bounded arithmetic and propositional proof complexity (e.g. superpolynomial Frege lower bounds, separations of the theories S2^i and T2^i). The statement is a generic template with no concrete problem, so there is nothing to verify. The verification block pairs tier1_formal with adapter exact_numeric_verifier, and its criteria say 'Formal proof (Lean 4 / Coq) OR exact algebraic/numeric verification with zero approximation'. The 'OR' lets a submitter satisfy the criteria with finite exact computation, yet every problem in this area is a statement over all n (proof-size lower bounds, independence or separation results). Finite exact data cannot decide such a statement. The repro computes exact tree-like resolution refutation sizes of PHP_n for small n. A polynomial then reproduces all of them with zero error under Fraction arithmetic, although the true growth is exponential (Haken, 1985). It also builds a family t(n)=max(n^2, 2^(n-30)) that passes an exact integer check of t(n)<=n^2 for all n<=40 and then violates the bound (t(60)=2^30 against 3600). The verifier is also 'pending' (verifiers/pending/form-21268) with no defined input schema, so there is no acceptance predicate and no way to tell a genuine result from a finite-range artefact. The domain and subfield are also loosely assigned, because bounded arithmetic is mathematical logic and proof complexity, not generic 'Algorithms & Theory of Computation'.",
+    "proposed_fix": "Replace the template statement with one concrete, formally stated problem from the paper, for example 'prove in Lean 4 that no polynomial-size Frege proofs exist for family F' or 'separate theories T and U'. Remove the 'exact numeric' alternative and set the adapter to a proof-checker (Lean 4 kernel check of a fixed theorem statement, with axioms restricted to the standard set). Require the formal statement to quantify over all n, and reject finite-range, bounded-n or sampled evidence. Publish the verifier input schema in verifiers/ before the entry is marked open, and reclassify the subfield to Mathematical Logic / Proof Complexity."
+  },
+  "references": [
+    "https://openalex.org/W2583357408"
+  ]
+}

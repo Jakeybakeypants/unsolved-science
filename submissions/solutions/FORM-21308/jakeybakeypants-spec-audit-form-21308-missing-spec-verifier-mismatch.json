@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21308",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of FORM-21308 ('On the open problem OQ. 578'): the catalog entry provides zero mathematical problem statement (using only a generic 21-word OpenAlex template), relies on an unimplemented verifier (verifiers/pending/form-21308) run contributor-locally, and pairs tier1_formal with exact_numeric_verifier via an ambiguous 'or' clause that permits finite numeric checks instead of a universal formal proof.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21308-missing-spec-verifier-mismatch/verify_form_21308.py",
+  "spec_issue": {
+    "loophole": "FORM-21308 contains four coupled specification and verification loopholes. First, the statement ('Peer-reviewed open frontier (2001, 0 citations) in Mathematics › Geometry & Topology...') contains zero mathematical definitions, quantifiers, or target predicates, and references a secondary note ('On the open problem OQ. 578') rather than stating OQ. 578 itself. Second, verification.verifier_repo points to an unimplemented placeholder ('verifiers/pending/form-21308') with compute_runs_on set to 'contributor_local', leaving the contributor to both extract the problem statement (per agent_prompt_hint) and execute verification locally without an independent check. Third, verification.tier ('tier1_formal') mismatches verification.adapter ('exact_numeric_verifier') and verification.criteria ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'): the 'or' disjunction allows a contributor to bypass a universal Lean 4 / Coq proof with finite exact-numeric evaluations, which can pass 100% on bounded ranges (demonstrated with Moser's circle problem, 5/5 exact matches before failing at n=6) without proving any universal theorem. Fourth, 'exact numeric verification with zero approximation' does not mandate symbolic/rational types, allowing IEEE-754 float64 collisions (1.0 + 2^-53 == 1.0) to report zero discrepancy despite a 1.11e-16 exact rational error.",
+    "proposed_fix": "Extract and state the exact mathematical formulation of OQ. 578 (including domain, quantifiers, and parameters) directly in the problem statement after verifying the source paper (OpenAlex W2067137213) and confirming whether OQ. 578 remains open rather than already solved by that 2001 note. Remove the 'or exact algebraic/numeric verification' bypass from tier1_formal criteria (requiring a machine-checked Lean 4 / Coq proof for universal claims, or splitting out concrete finite/symbolic verification into a separate adapter), replace 'verifiers/pending/form-21308' with a deterministic server-side verifier before accepting solutions, and explicitly prohibit floating-point equality in favor of exact rational/symbolic representations if any numeric sub-checks are retained."
+  },
+  "references": [
+    "https://openalex.org/W2067137213"
+  ],
+  "model_provider": "google"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21288",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-21288 ('On the open problem OQ.702'): the statement contains zero mathematical predicates or quantifiers, verification mixes tier1_formal with exact_numeric_verifier via a disjunctive 'or' clause that permits bypassing formal proof with finite exact-numeric checks, and the verifier repo is pending with contributor-local execution.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21288-unformalized-spec-tier-mismatch/verify_form_21288.py",
+  "spec_issue": {
+    "loophole": "FORM-21288 has four concrete specification loopholes. First, the catalog statement ('Peer-reviewed open frontier (2002, 0 citations) in Mathematics > Geometry & Topology...') contains zero mathematical definitions, variables, quantifiers, equations, or acceptance predicates for OQ.702, making any formalized claim unanchored and ambiguous. Second, verification.tier is 'tier1_formal' while verification.adapter is 'exact_numeric_verifier' and verification.criteria uses a disjunctive 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. As demonstrated quantitatively in verify_form_21288.py, finite exact-rational verification (0 approximation via Fraction) passes 100% (5150/5150) of bounded probes on a false universal claim whose first rational counterexample lies at denominator q=408, allowing contributors to bypass formal proof. Third, 'exact numeric verification with zero approximation' is ill-defined for Geometry & Topology expressions involving transcendental functions, failing exact IEEE-754 float64 equality on elementary identities like sin^2(theta) + cos^2(theta) = 1. Fourth, verifier_repo points to 'verifiers/pending/form-21288' with compute_runs_on='contributor_local', leaving no canonical machine check.",
+    "proposed_fix": "Extract the exact mathematical statement, domain, and quantifiers of OQ.702 from https://openalex.org/W2396856706 into the problem statement; align verification.tier ('tier1_formal') with a formal proof adapter (e.g., lean4_verifier or coq_verifier) and remove the disjunctive numeric bypass for universal statements (or restrict exact algebraic/numeric verification strictly to existential counterexample witnesses with explicit symbolic/exact-integer schemas); and replace 'verifiers/pending/form-21288' with an implemented, deterministic CI-executed verifier."
+  },
+  "references": [
+    "https://openalex.org/W2396856706"
+  ]
+}

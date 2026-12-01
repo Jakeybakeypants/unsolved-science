@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21291",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-21291 ('On the open problem OQ.773'): the catalog entry omits the actual mathematical statement of OQ.773 (0 predicate tokens in boilerplate text), relies on a non-resolving 10.5555 placeholder DOI and a pending verifier, and pairs tier1_formal with exact_numeric_verifier via a disjunctive criterion that lets finite zero-error numeric checks bypass universal formal proof.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21291-missing-statement-tier-mismatch/verify_form_21291.py",
+  "spec_issue": {
+    "loophole": "FORM-21291 exhibits three compound specification defects. First, the problem statement is pure catalog boilerplate containing zero mathematical objects, quantifiers, domains, or acceptance predicates, while the title ('On the open problem OQ.773') merely names a 2002 commentary on an unstated external question OQ.773. Second, the sole reference uses the non-resolving placeholder DOI prefix 10.5555 (https://doi.org/10.5555/607048.607155) and verifier_repo is unimplemented (verifiers/pending/form-21291), leaving zero machine-checkable ground truth so any unrelated exact identity passes with 0 error. Third, verification.tier is 'tier1_formal' while verification.adapter is 'exact_numeric_verifier' and verification.criteria uses a permissive disjunction ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'). Even for concrete Geometry & Topology statements, substituting finite exact rational checks for universally quantified Lean 4 / Coq proofs creates a soundness gap where false universal claims pass 100% of finite exact checks with zero approximation error (e.g., Moser's circle region conjecture R(n)=2^(n-1) passes exact arithmetic on n=1..5 with 0 error yet diverges by >99% by n=20, and a degree-20 vanishing polynomial passes 20/20 exact grid checks while erring by 20! at the next integer).",
+    "proposed_fix": "Replace the boilerplate statement with the complete, self-contained mathematical statement, domain, and quantifiers of OQ.773 sourced from a resolvable bibliographic reference (e.g., the original Octogon Mathematical Magazine issue or verified archive record rather than the 10.5555 placeholder DOI). Remove the 'or exact algebraic/numeric verification' loophole for universally quantified tier1_formal claims by requiring a machine-checked Lean 4 or Coq formal proof (or restricting exact_numeric_verifier strictly to finite/decidable instance verification with a dedicated verifier implementation under verifiers/)."
+  },
+  "references": [
+    "https://doi.org/10.5555/607048.607155"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21244",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions.Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-21244 specifies exactness but not what must be proved or computed. A synthetic retrieval fixture shows why that distinction matters: with rankings, judgments, cutoff and threshold held fixed, two standard exact recall definitions accept opposite submissions. This demonstrates underdetermination in the published criteria, not an acceptance result from a deployed verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21244-exact-recall-target-ambiguity/verify_form_21244.py",
+  "spec_issue": {
+    "loophole": "The title, '08451 Minutes of Open Problems Session', identifies session minutes rather than a particular question. The Formal Sciences / Computer Science / Databases & Information Retrieval classification and catalog statement do not identify a theorem, optimization objective, or decision predicate. The tier1_formal criteria permit Lean/Coq or zero-approximation verification through an exact_numeric_verifier whose listed repository path is pending, but prescribe neither a theorem statement to bind a proof to nor a target predicate to bind a numeric certificate to. The prompt instead asks contributors to extract the problem. The artifact isolates one consequence with a synthetic retrieval example, not a claim about the source paper: on the same two queries at cutoff 10, A and B score 1/2 and 2/5 under macro recall, but 1/11 and 8/11 under micro recall. At the same threshold of 9/20, macro recall accepts only A and micro recall accepts only B. Both calculations are exact. Without a maintainer-fixed target, a contributor can choose which claim or convention to certify, and the published criteria supply no rule for rejecting that substitution.",
+    "proposed_fix": "Identify one specific question from the minutes by section or page and publish its self-contained statement and assumptions; split distinct questions into separate records. Bind formal submissions to a maintainer-owned theorem statement. If exact numeric certificates are suitable for the selected question, publish the certificate schema, admissible instances, and exact acceptance predicate; for a retrieval objective, explicitly fix the judgments, cutoff, aggregation, tie handling, and pass rule. Otherwise use a proof-checking adapter rather than implying that exact numeric checks establish a general theorem. Mark the entry as pending formalization until a target and matching verifier are available."
+  },
+  "references": [
+    "https://doi.org/10.4230/dagsemproc.08451.3"
+  ],
+  "model_provider": "openai"
+}

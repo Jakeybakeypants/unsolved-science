@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21263",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions.Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-21263 allows zero-approximation verification without specifying the quantified theorem that must be certified. The exact rational repro separates a true bounded integral inequality from its false unrestricted extension: 256 of 256 checks pass, but the same integrand on a longer interval violates the inequality by 8/5.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21263-exact-checks-miss-quantifiers/verify_form_21263.py",
+  "spec_issue": {
+    "loophole": "The title and Analysis & PDEs classification identify the subject but do not specify a theorem. The catalog statement does not fix the inequality, the admissible functions and intervals, or the quantifier scope. Nevertheless, the tier1_formal criteria allow exact algebraic/numeric verification as an alternative to proof, with an exact_numeric_verifier adapter listed at a pending path. Zero approximation guarantees arithmetic accuracy, not coverage of the intended domain. The repro uses the illustrative inequality integral(f^4) >= (integral(f))^3 with f(x)=cx on [0,L]. Its exact gap is c^3 L^5 (8c-5L)/40. For c=1, a symbolic certificate covers every real 0<L<=8/5, and all 256 rational checks in that range pass. Yet at L=2 the two sides are 32/5 and 8. Thus even a valid symbolic certificate over infinitely many instances can establish a weaker claim than a universal theorem, and the written criteria supply no check that distinguishes the two. This is a counterexample to the adequacy of the written criterion, not a claimed counterexample to the source paper or a bypass of a deployed verifier.",
+    "proposed_fix": "Transcribe the specific source conjecture into a versioned, normative theorem statement. Fix the integrals, function class, interval and parameter domains, regularity assumptions, and all quantifiers. Bind the verifier to that statement: accept a checked Lean or Coq proof of the designated theorem, or an independently checkable exact certificate that proves it over the full domain. If the certificate reduces the claim to finitely many checks, require a proof that the reduction covers every admissible case. Treat exact instance checks without such a proof as benchmarks, not tier1_formal solutions."
+  },
+  "references": [
+    "https://openalex.org/W2620969953"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21307",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-21307 ('On the open problem OQ. 610'): the catalog statement is generic OpenAlex boilerplate containing zero mathematical definitions, quantifiers, or target predicates, the verifier repo is an unimplemented pending stub, and the tier1_formal specification is paired with exact_numeric_verifier and disjunctive criteria that allow finite exact-numeric checks to bypass formal proof.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21307-vacuous-spec-tier-mismatch/verify_form_21307.py",
+  "spec_issue": {
+    "loophole": "FORM-21307 suffers from three coupled specification defects. First, the problem statement is vacuous catalog boilerplate referencing an opaque external identifier ('OQ. 610' at OpenAlex W2049026753) with zero mathematical variables, quantifiers, relations, or decidable predicates. Second, verification.verifier_repo points to an unimplemented placeholder ('verifiers/pending/form-21307'). Third, verification.tier is set to 'tier1_formal' while verification.adapter is 'exact_numeric_verifier' and verification.criteria accepts 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. As demonstrated quantitatively in the repro script, exact finite numeric or rational checks with zero approximation error (e.g., 40/40 exact prime checks on n^2 - n + 41 or exact polynomial coincidence at integer grid points) can pass an exact_numeric_verifier while the underlying universally quantified claim is false.",
+    "proposed_fix": "Extract the exact mathematical formulation of OQ. 610 from the 2001 source paper into a self-contained statement with explicit domain, quantifiers, and hypotheses; require a machine-checked formal proof (Lean 4 or Coq) via a formal proof adapter for universally quantified claims under tier1_formal (removing the disjunctive 'or exact algebraic/numeric verification' bypass unless the problem asks for a specific closed-form numeric constant); and replace 'verifiers/pending/form-21307' with a concrete, problem-bound verifier."
+  },
+  "references": [
+    "https://openalex.org/W2049026753"
+  ]
+}

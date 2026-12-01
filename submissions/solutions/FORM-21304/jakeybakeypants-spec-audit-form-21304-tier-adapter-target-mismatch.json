@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21304",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of FORM-21304 ('On the open problem OQ. 560 a problem of M. Bencze'): identifies a tier1_formal vs exact_numeric_verifier mismatch allowing finite zero-approximation numerical checks to falsely certify universally quantified Analysis & PDEs statements, combined with an empty mathematical statement, pending verifier repo, and contributor-local self-extracted target.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21304-tier-adapter-target-mismatch/verify_form_21304.py",
+  "spec_issue": {
+    "loophole": "FORM-21304 exhibits two coupled specification loopholes. First, verification.tier is 'tier1_formal', yet verification.adapter is 'exact_numeric_verifier' and verification.criteria permits 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. In Analysis & PDEs, universally quantified inequalities or identities over R, (0, 1), or N cannot be established by finite zero-approximation numeric checks: as demonstrated in artifacts/verify_form_21304.py, exact Fraction evaluation passes 100% of all 12,231 reduced rationals in (0, 1) with denominator q <= 200 on f(x) = (2x^2 - 1)^2 - 1e-10 while failing at x = 408/577 and x = 1/sqrt(2), and exact integer evaluation passes 20,000/20,000 bounded checks on g(n) = (n - 50000)^2 - 1 while failing at n = 50000; furthermore, exact rational arithmetic cannot even represent transcendental/PDE observables without approximation. Second, the statement contains no mathematical content specifying M. Bencze's OQ. 560, verifier_repo is 'verifiers/pending/form-21304' with compute_runs_on='contributor_local', and agent_prompt_hint delegates problem extraction to the contributor, allowing any trivial tautology or partial corollary to satisfy the criteria.",
+    "proposed_fix": "1) Extract and publish the exact mathematical proposition of OQ. 560 from the cited 2001 paper (https://openalex.org/W1690663308) in the problem statement, including domain, quantifiers, and parameters. 2) Remove the 'or exact algebraic/numeric verification' clause from tier1_formal criteria (or replace exact_numeric_verifier with a Lean 4 / Coq proof-checker adapter) so finite numeric sampling cannot substitute for a formal proof of a universally quantified Analysis & PDEs theorem. 3) Implement and pin a concrete verifier inside verifiers/ before accepting solution claims."
+  },
+  "references": [
+    "https://openalex.org/W1690663308"
+  ],
+  "model_provider": "google"
+}

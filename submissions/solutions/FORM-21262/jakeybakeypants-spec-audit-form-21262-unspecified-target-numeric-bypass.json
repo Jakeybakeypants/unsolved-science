@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21262",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-21262 ('Open Problems for 2006 Hanoi Conference Proceedings'): the entry lacks any concrete algebraic statement, pairs a plural conference proceedings collection with a pending local-only verifier, and creates a formal soundness loophole by allowing exact numeric verification (exact_numeric_verifier) to substitute for a Lean 4 / Coq proof under tier1_formal.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21262-unspecified-target-numeric-bypass/verify_form_21262.py",
+  "spec_issue": {
+    "loophole": "FORM-21262 has three compounding specification defects. First, the catalog entry ingests an entire plural proceedings item ('Open Problems for 2006 Hanoi Conference Proceedings') with a generic template statement containing zero mathematical constraints, variables, equations, or quantifiers, while delegating problem selection to the solver via agent_prompt_hint—allowing cherry-picking of a trivial or already-resolved claim. Second, verification.verifier_repo points to a non-existent placeholder ('verifiers/pending/form-21262') with compute_runs_on set to 'contributor_local', leaving no independent machine-verifiable oracle. Third, verification.tier is 'tier1_formal' yet verification.adapter is 'exact_numeric_verifier' and criteria explicitly permit 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. As demonstrated quantitatively in the repro script, exact rational/integer verification with zero approximation can achieve a 100.0% pass rate (0 residual across all finite probes, e.g., 11/11 rational grid probes or 40/40 consecutive integer checks for n^2 + n + 41) on statements that are universally false.",
+    "proposed_fix": "Decompose OpenAlex W2567391574 into single, self-contained open problems from the 2006 Hanoi Conference Proceedings with explicit algebraic definitions, domains, and quantifiers. Require a committed Lean 4 or Coq formalization verifier (e.g., lean4_verifier) for tier1_formal universal statements, remove the disjunctive 'or exact algebraic/numeric verification' clause from tier1_formal criteria, and replace 'verifiers/pending/form-21262' with a deterministic CI-executed verifier."
+  },
+  "references": [
+    "https://openalex.org/W2567391574"
+  ]
+}

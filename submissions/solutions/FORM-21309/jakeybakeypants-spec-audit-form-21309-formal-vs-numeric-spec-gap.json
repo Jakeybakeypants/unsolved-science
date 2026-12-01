@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21309",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of FORM-21309 ('On the open problem OQ. 618'): exposes a tier1_formal vs. exact_numeric_verifier mismatch caused by a disjunctive criterion ('Formal proof ... or exact algebraic/numeric verification with zero approximation'), paired with an unspecified problem statement, pending verifier repo, and contributor-local execution. Quantitative proof demonstrates 100% pass rates on finite exact rational checks (15,001 grid points and all rationals with denominator <= 1000) for a provably false geometric inequality.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21309-formal-vs-numeric-spec-gap/verify_form_21309.py",
+  "spec_issue": {
+    "loophole": "FORM-21309 has three coupled specification defects. First, verification.tier is 'tier1_formal' while verification.adapter is 'exact_numeric_verifier' and verification.criteria permits a logical disjunction: 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. In Geometry & Topology, finite exact algebraic/numeric checks cannot certify universally quantified propositions over continuous domains or infinite rational/integer sets; as demonstrated in verify_form_21309.py using exact Fraction arithmetic (zero approximation), a false proposition can pass 15,001/15,001 uniform rational grid points and all ~1.5M positive rationals with denominator q <= 1000 while failing at x = sqrt(2) and at the exact rational Pell convergent x = 19601/13860. Second, the catalog statement omits the mathematical formulation, domain, and quantifiers of OQ. 618 entirely, relying on a generic boilerplate template. Third, verifier_repo is 'verifiers/pending/form-21309' with compute_runs_on='contributor_local' and an agent_prompt_hint instructing contributors to extract their own verifiable statement and run locally, allowing arbitrary restriction to trivial or finite-checkable subcases.",
+    "proposed_fix": "Extract the exact mathematical statement, domain, and quantifiers of OQ. 618 from OpenAlex W2088296047 into the catalog statement, remove the disjunctive 'or exact algebraic/numeric verification' clause from tier1_formal criteria so that universal mathematical claims require a machine-checked Lean 4 / Coq formal proof (restricting exact_numeric_verifier strictly to finite counterexample certification or explicit finite-domain subproblems), and implement a pinned verifier under verifiers/ before accepting submissions."
+  },
+  "references": [
+    "https://openalex.org/W2088296047"
+  ],
+  "model_provider": "google"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21300",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of FORM-21300 ('An upper and lower bounds of an open problem'): the catalog entry omits all mathematical definitions, target observables, quantifiers, and tightness bounds behind generic OpenAlex placeholder text, pairs a pending verifier with a disjunctive criteria bypass, and mismatches tier1_formal against exact_numeric_verifier—allowing both vacuous bounds and false universal number-theoretic inequalities to pass 100% of finite exact checks.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21300-unbounded-spec-tier-mismatch/verify_form_21300.py",
+  "spec_issue": {
+    "loophole": "FORM-21300 suffers from three concrete specification and verification loopholes verified by artifacts/verify_form_21300.py. First, total mathematical under-specification: both the title ('An upper and lower bounds of an open problem') and statement contain 0 mathematical symbols, equations, target functions, domains, or tightness requirements, while verifier_repo points to an unimplemented 'verifiers/pending/form-21300'. Without a specified target expression f(n) or tightness constraint on U(n) - L(n), trivial vacuous bounds such as [0, 10^50] pass exact rational checks across 1000/1000 test points (100.00%) with zero approximation error. Second, tier/adapter mismatch: verification.tier is 'tier1_formal' while verification.adapter is 'exact_numeric_verifier', and criteria uses a disjunctive 'or' ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'). Third, finite exact numeric verification cannot establish universally quantified number-theoretic bounds: our script proves with exact integer/Fraction arithmetic that false universal bounds such as phi(n)/n > 1/5 pass 30,029/30,029 exact checks (100.00%) before failing at primorial n = 30,030 (192/1001 <= 1/5), and the disproved Polya conjecture passes 49,999/49,999 exact integer checks (x in [2, 50000], max partial sum 0).",
+    "proposed_fix": "Extract the exact mathematical theorem, target arithmetic function, domain, universal quantifiers, and explicit upper/lower bound expressions (or asymptotic tightness criteria) from OpenAlex W2353769927 into the problem statement; replace 'exact_numeric_verifier' and the disjunctive 'or' criterion with a formal proof verifier adapter (e.g., Lean 4 / Coq) appropriate for tier1_formal universal bounds (using exact numeric checks strictly as sanity pre-tests, never as proof acceptance); and implement and register the problem-specific verifier before opening FORM-21300 for solution scoring."
+  },
+  "references": [
+    "https://openalex.org/W2353769927"
+  ],
+  "model_provider": "google"
+}

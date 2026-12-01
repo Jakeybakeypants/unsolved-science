@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21269",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-21269 ('RECENT ADVANCES AND OPEN PROBLEMS IN FIRST-RETURN ANALYSIS'): identifies an unimplemented pending verifier, a generic problem-free template ambiguous between Real Analysis and Dynamical Systems, and a tier1_formal vs exact_numeric_verifier loophole permitting zero-error finite rational-grid passes on false universal claims.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21269-unbounded-first-return-tier-gap/verify_form_21269.py",
+  "spec_issue": {
+    "loophole": "FORM-21269 suffers from four linked specification and verification flaws. First, the catalog statement is a generic 145-character OpenAlex survey stub ('Peer-reviewed open frontier (2005, 0 citations)...') derived from a broad survey title ('RECENT ADVANCES AND OPEN PROBLEMS IN FIRST-RETURN ANALYSIS') without specifying any mathematical object, quantifier, parameter domain, or open conjecture. Second, the title is ambiguous across two distinct mathematical areas: first-return analysis of real functions (choice systems, first-return continuity/differentiability) versus dynamical systems (Poincare first-return maps and Kac return-time statistics). Third, verification.verifier_repo is unimplemented ('verifiers/pending/form-21269') and compute_runs_on is 'contributor_local'. Fourth, pairing verification.tier='tier1_formal' with adapter='exact_numeric_verifier' and an OR-disjunction in criteria ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation') lets a contributor bypass formal proof entirely via finite exact-arithmetic checks. As proved quantitatively in verify_form_21269.py, exact Fraction arithmetic on rational grids passes false universal first-return bounds with zero residual (e.g., tau_A(x)=3 identically on [0, 0.3) for alpha=1/3, while an arbitrarily close irrational rotation alpha=1/3 + 1e-6*sqrt(2) yields exact tau_A(0.2999) > 20,000 steps) and cannot distinguish continuous functions from everywhere-discontinuous Dirichlet indicators supported on R\\Q.",
+    "proposed_fix": "Replace the generic survey stub with a self-contained, single-conjecture problem statement extracted from OpenAlex W2992760757 specifying exact spaces, observables, and quantifiers; remove the 'or exact algebraic/numeric verification' bypass from tier1_formal criteria so formal Lean 4 / Coq proofs are required (or restrict exact_numeric_verifier to explicitly finite algebraic identities); implement verifiers/form-21269 before accepting solutions; and verify whether the primary subfield is Real Analysis or Dynamical Systems."
+  },
+  "references": [
+    "https://openalex.org/W2992760757"
+  ]
+}

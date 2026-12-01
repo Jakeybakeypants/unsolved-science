@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21294",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-21294 ('On the open problem OQ.701'): the spec contains no mathematical statement defining OQ.701, cites a non-resolving 10.5555 placeholder DOI, points to a pending verifier repo, and conflates tier1_formal theorem proving with finite exact_numeric_verifier checks.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21294-ungrounded-oq701-tier-mismatch/verify_form_21294.py",
+  "spec_issue": {
+    "loophole": "FORM-21294 exhibits four compounding specification defects: (1) Unstated Problem Target: the statement is a generic 143-character catalog template containing zero mathematical symbols, quantifiers, or definitions of 'OQ.701', and the title ('On the open problem OQ.701') refers to a paper about OQ.701 without stating the conjecture itself. (2) Unresolvable Source Reference: the sole citation uses the dummy Crossref/ACM placeholder prefix 10.5555 (https://doi.org/10.5555/607048.607131), blocking automated or independent recovery of OQ.701. (3) Unpinned Pending Verifier: verification.verifier_repo is 'verifiers/pending/form-21294', leaving no formal Lean 4/Coq theorem signature or target predicate to prevent trivial or unrelated proof submissions. (4) Tier/Adapter Mismatch & Finite-Exact Gaming Vector: pairing tier='tier1_formal' with adapter='exact_numeric_verifier' and accepting 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation' allows finite exact-rational or exact-integer checks to pass as formal proofs. As demonstrated in artifacts/verify_form_21294.py, exact rational checks achieve 100% pass rates across 10,201 integer and 1,681 low-denominator rational grid points for universally false inequalities and finite integer conjectures.",
+    "proposed_fix": "Replace the boilerplate statement with the complete, self-contained mathematical formulation of OQ.701 (explicit domain, hypotheses, quantifiers, and conclusion) backed by a resolvable bibliographic source (e.g., publisher URL or valid DOI). Remove the 'or exact algebraic/numeric verification' clause from tier1_formal criteria (or separate numeric counterexample search into an auxiliary milestone), pin the exact formal theorem signature in a materialized Lean 4/Coq verifier repository before accepting solution claims, and reject submissions that only check finite exact numeric instances."
+  },
+  "references": [
+    "https://doi.org/10.5555/607048.607131"
+  ]
+}

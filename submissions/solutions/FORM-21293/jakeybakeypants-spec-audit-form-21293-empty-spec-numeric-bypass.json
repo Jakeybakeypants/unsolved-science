@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21293",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-21293 ('On the open problem OQ.805'): the catalog statement is generic boilerplate with zero mathematical predicates, delegates problem extraction and local execution to the contributor with a pending verifier, and allows 'exact algebraic/numeric verification' to substitute for a Lean 4 / Coq proof under tier1_formal.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21293-empty-spec-numeric-bypass/verify_form_21293.py",
+  "spec_issue": {
+    "loophole": "FORM-21293 exhibits three concrete specification flaws that enable reward hacking. First, its statement is 158 characters of generic catalog boilerplate ('Peer-reviewed open frontier (2002, 0 citations) in Mathematics › Geometry & Topology...') containing zero mathematical variables, quantifiers, domains, or target predicates, while the title 'On the open problem OQ.805' refers to an unextracted 2002 paper. Second, verification.verifier_repo is 'verifiers/pending/form-21293' (unimplemented), compute_runs_on is 'contributor_local', and agent_prompt_hint instructs the solver to extract the problem statement themselves, allowing an agent to choose a trivialized or weakened interpretation. Third, verification.tier is 'tier1_formal' yet verification.adapter is 'exact_numeric_verifier' and verification.criteria accepts 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. As demonstrated quantitatively in artifacts/verify_form_21293.py using exact Fraction arithmetic, zero-approximation numeric verification over bounded integer and rational instances achieves a 100.00% pass rate on false universal geometric inequalities over R_{>0}^3 (failing at irrational points like (1, sqrt(2), sqrt(3)) and high-height rationals like (1, 577/408, 7/4)), making exact numeric checks unsound as a substitute for formal deduction.",
+    "proposed_fix": "Extract the exact mathematical statement of OQ.805 from https://openalex.org/W2530089879 (with explicit domain, quantifiers, and hypotheses) into the catalog statement before accepting solutions. For tier1_formal Geometry & Topology claims, remove the disjunctive numeric bypass from verification.criteria, replace exact_numeric_verifier with a formal proof verifier (Lean 4 / Coq) plus a locked verifier repository, and disallow contributor-defined problem statements or contributor-local-only verification."
+  },
+  "references": [
+    "https://openalex.org/W2530089879"
+  ]
+}

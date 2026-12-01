@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21271",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21271 ('Structures of BCI and Open Problems'). The statement is a generic template with no concrete problem. The verification block pairs tier1_formal with exact_numeric_verifier, and the verifier repo is pending. The criteria accept any exact verification, so trivial BCI-algebra objects pass. The repro shows this and shows that finite exact checks are not proofs.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21271-bci-undefined-target-exact-verifier/verify_form_21271.py",
+  "spec_issue": {
+    "loophole": "FORM-21271's statement is a catalog template ('Ready for anti-loophole formalization...') and never states a concrete open problem from the source paper. The criteria ('Formal proof (Lean 4 / Coq) OR exact algebraic/numeric verification with zero approximation') name no target theorem, structure, conjecture, size bound, or novelty requirement. The title token 'BCI' is also ambiguous: BCI algebras, the BCI combinator basis in combinatory logic, and brain-computer interfaces are all plausible readings, and nothing in the spec selects one. Because nothing is targeted, a generic exact check accepts trivial artifacts. The repro exhaustively verifies the BCI axioms for Z_n with x*y = x-y mod n for every n from 1 to 30, plus the one-element algebra. All pass with zero approximation and none answers any open problem. The tier is tier1_formal but the adapter is exact_numeric_verifier, so the verifier type is mismatched. A finite exhaustive numeric check is not a proof over an infinite carrier: an operation on Z that equals x-y except at (5000,0) passes the window [-40,40] but violates (x*(x*y))*y=0 at (5000,0), where it evaluates to 4993. The verifier_repo is still 'pending', so no concrete acceptance test exists.",
+    "proposed_fix": "Replace the template statement with one precisely stated open problem from the source paper, for example a specific BCI-algebra question such as classification, embedding, or a structural conjecture, and fix the meaning of 'BCI' in the title. Define a single machine-checkable acceptance criterion: a Lean 4 theorem statement fixed in the repo, checked against the kernel with no sorry and no new axioms. Alternatively, use a finite-certificate checker that decides the stated question exactly. Make the adapter match the tier (a Lean/Coq checker, not exact_numeric_verifier) and exclude trivial witnesses explicitly. Publish verifiers/form-21271 before accepting submissions."
+  },
+  "references": [
+    "https://openalex.org/W322568035"
+  ]
+}

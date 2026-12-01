@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21305",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-21305 ('On the open problem OQ. 669'): identifies an unspecified mathematical statement paired with a pending verifier, plus a tier1_formal vs. exact_numeric_verifier mismatch whose disjunctive criteria allow finite exact-arithmetic checks to bypass formal proof on universally quantified Geometry & Topology claims.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21305-tier1-exact-verifier-mismatch/verify_form_21305.py",
+  "spec_issue": {
+    "loophole": "FORM-21305 exhibits two compounded specification and verification-tier defects. First, the catalog entry omits the mathematical problem entirely: the title ('On the open problem OQ. 669') only references an external numbered question, the statement is a generic 146-character placeholder containing zero mathematical predicates, domains, or quantifiers, and verifier_repo points to an unimplemented placeholder ('verifiers/pending/form-21305'). Second, even once a Geometry & Topology theorem is supplied, verification.tier is set to 'tier1_formal' while verification.adapter is 'exact_numeric_verifier' and verification.criteria uses a disjunctive 'or' clause ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'). Because exact algebraic/numeric verification operates on finite test instances or rational grids rather than universally quantified proof terms, a solver can achieve 0 approximation error and 100% pass rate on statements that are universally false—as demonstrated quantitatively in artifacts/verify_form_21305.py across rational-dense blindness (f(x)=(x^2-2)^2 > 0 passes 100% of reduced rationals with q <= 120 yet vanishes at x=sqrt(2)), small-n discrete-geometry false positives (Moser's circle formula 2^(n-1) matches with 0 error for n <= 5 then fails at n=6 and diverges to >99% error by n=20), and finite-suite exact interpolation bypasses (g(x)=prod(x-i) yields exact Fraction(0) on all k verifier points while being non-zero everywhere else).",
+    "proposed_fix": "1) Extract the exact self-contained mathematical statement, ambient space, quantifiers, and boundary conditions of OQ. 669 from OpenAlex W198369971 (and confirm whether OQ. 669 is still open rather than already solved by the 2001 note 'On the open problem OQ. 669', and whether its subfield is genuinely Geometry & Topology). 2) Resolve the tier/adapter mismatch: for 'tier1_formal', replace adapter 'exact_numeric_verifier' with a formal proof checker (Lean 4 / Coq) and remove the disjunctive 'or exact algebraic/numeric verification' bypass from verification.criteria so finite exact checks can only serve as a counterexample finder or preliminary milestone, never as a formal solve."
+  },
+  "references": [
+    "https://openalex.org/W1983699771"
+  ]
+}

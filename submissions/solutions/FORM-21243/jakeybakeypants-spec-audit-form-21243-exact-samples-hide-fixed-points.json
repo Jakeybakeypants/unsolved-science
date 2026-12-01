@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21243",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "FORM-21243 is titled as a Banach-space fixed-point problem, but its statement gives no theorem and its tier1_formal criteria allow exact numerical verification without specifying a proof obligation. An exact rational reproduction gives two nonexpansive, weakly inward nonself maps with identical outputs on all 65 sampled points. One has a unique fixed point and the other has a global squared fixed-point residual of at least 1.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21243-exact-samples-hide-fixed-points/verify_form_21243.py",
+  "spec_issue": {
+    "loophole": "The title places the problem in functional analysis and fixed-point theory, while the catalog labels it Computer Science › Algorithms & Theory of Computation and supplies no mathematical statement. The tier1_formal criteria allow zero-approximation checks through exact_numeric_verifier without requiring that the checked certificate imply the intended theorem. On the closed convex quadrant C of the Euclidean plane, a 2-uniformly smooth Banach space, consider U(x,y)=(x+1,-y) and V(x,y)=(min(x+1,M),-y). Both are nonexpansive because truncation and reflection are 1-Lipschitz in their respective coordinates. Both leave C for y>0, and the midpoint of each input and image lies in C, which implies weak inwardness. Given any finite transcript of point queries to U, choose M more than 1 above every queried x-coordinate. V then has the same transcript, including for adaptive queries. V has the unique fixed point (M,0), while U has squared residual 1+4y² at every input. The script checks 65 exact queries with M=18 and squared residuals 0 and 1 at (18,0). This establishes the insufficiency of finite point checks for deciding fixed-point existence over this class. The catalog does not specify whether the pending adapter would use such checks or whether the source theorem restricts the class further.",
+    "proposed_fix": "Classify the entry under functional analysis or fixed-point theory and replace the catalog summary with the precise source conjecture. State the allowed p range and smoothness inequality, the domain and mapping hypotheses including any boundedness or inwardness assumptions, and the exact quantified conclusion. For tier1_formal, require a kernel-checked proof of that statement or an exact symbolic certificate whose checker establishes that acceptance implies the statement under those hypotheses. If the numerical adapter evaluates finite instances, define a separate benchmark with instance-specific claims and acceptance criteria."
+  },
+  "model_provider": "openai"
+}

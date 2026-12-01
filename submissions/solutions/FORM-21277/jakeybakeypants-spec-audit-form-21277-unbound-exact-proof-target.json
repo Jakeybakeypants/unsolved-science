@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21277",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact integer arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-21277 specifies how evidence must be checked but never states what it must prove. The reproducer checks an exact algebraic certificate with zero coefficient residual that proves monotonicity on a restricted domain, then exhibits an exact violation of -3 on the full domain. This demonstrates a gap in the written acceptance criteria, not a bypass of a deployed verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21277-unbound-exact-proof-target/verify_form_21277.py",
+  "spec_issue": {
+    "loophole": "The title names a paper about an answer to an open problem and an application, but the catalog does not say whether the target is the original question, the paper's answer, or the application. The Formal Sciences / Computer Science / Algorithms & Theory of Computation classification does not resolve that ambiguity. The tier1_formal criteria specify proof methods, and exact_numeric_verifier points to a pending path, but neither binds evidence to a proposition with fixed definitions, domains, hypotheses, and quantifiers. Consequently, the stated zero-approximation requirement cannot distinguish a proof of the intended result from a proof of a weakened result. The reproducer isolates this failure mode with an illustrative operator claim, not an attribution to the cited paper: the same factorization is exact coefficient by coefficient, proves monotonicity of x squared on the nonnegative half-line, and leaves a monotonicity violation of -3 on the full real line.",
+    "proposed_fix": "Extract and cite the exact question or theorem from the source, state separately whether the application is in scope, and verify the subject classification against that extracted target. Publish the target with its definitions, domains, hypotheses, and quantifiers. For Lean or Coq, pin the target declaration and dependency environment and check submitted proofs against that declaration without unapproved axioms or admitted obligations. For exact_numeric_verifier, specify a certificate format and a sound checking rule that discharges the same target; exact arithmetic on examples or on a restricted domain must not count as a formal solution to a broader claim."
+  },
+  "references": [
+    "https://openalex.org/W2363108469"
+  ],
+  "model_provider": "openai"
+}

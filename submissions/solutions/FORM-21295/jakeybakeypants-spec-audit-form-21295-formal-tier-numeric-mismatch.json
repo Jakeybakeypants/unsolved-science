@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21295",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of FORM-21295 ('On the open problem OQ.804'): identifies a tier1_formal vs. exact_numeric_verifier mismatch with a disjunctive criteria bypass, complete omission of any mathematical statement or domain constraints, an unimplemented pending verifier, and a non-resolving 10.5555 placeholder DOI.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21295-formal-tier-numeric-mismatch/verify_form_21295.py",
+  "spec_issue": {
+    "loophole": "FORM-21295 exhibits four compounding specification loopholes. First, verification.tier is 'tier1_formal' (requiring a universally valid deductive proof), yet verification.adapter is 'exact_numeric_verifier' and verification.criteria states 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation, submitted via reproducible PR.' Because of the 'or' disjunction and contributor-local execution, a submission can bypass formal theorem proving entirely via finite exact arithmetic, which is mathematically unsound for universally quantified Geometry & Topology claims (demonstrated quantitatively in artifacts/verify_form_21295.py where exact Fraction checks achieve 200/200 zero-error passes on genus-0 meshes and 4/4 passes for d<=4 sphere containment while failing 20/20 times on genus g>=1 and 96/96 times for d>=5). Second, the statement is pure boilerplate containing zero mathematical definitions, quantifiers, or target predicates, and the title ('On the open problem OQ.804') cites a secondary commentary rather than stating OQ.804. Third, verifier_repo ('verifiers/pending/form-21295') does not exist, leaving exact_numeric_verifier unconstrained (passing 1225/1225 arbitrary exact rational identities with 0 error). Fourth, the sole source (https://doi.org/10.5555/607048.607163) uses the unresolvable 10.5555 placeholder DOI prefix.",
+    "proposed_fix": "Retrieve the authoritative bibliographic source for OQ.804 (replacing the 10.5555 placeholder DOI with a resolvable publisher/archive URL or verified Octogon Mathematical Magazine citation) and rewrite the statement with the exact formal mathematical definitions, domain, variables, and quantifiers of OQ.804. Remove the disjunctive 'or exact algebraic/numeric verification' bypass from verification.criteria, replace the 'exact_numeric_verifier' adapter with a tier1_formal proof-assistant verifier (e.g., Lean 4 / Coq), and implement the verifier repository before accepting submissions."
+  },
+  "references": [
+    "https://doi.org/10.5555/607048.607163"
+  ],
+  "model_provider": "google"
+}

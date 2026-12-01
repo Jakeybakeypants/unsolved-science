@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21257",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-21257 ('Approximation on the Open Problem with Critical Sobolev Exponent'): the catalog entry uses a generic boilerplate statement without specifying the PDE, domain, dimension, or approximation norm, leaves verifier_repo pending, and pairs tier1_formal with exact_numeric_verifier ('zero approximation') despite critical Sobolev problems involving non-dyadic/irrational exponents, transcendental Sobolev constants, and concentration-compactness degeneracies.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21257-sobolev-exact-verifier-mismatch/verify_form_21257.py",
+  "spec_issue": {
+    "loophole": "FORM-21257 has three concrete specification and verification flaws. First, the statement ('Peer-reviewed open frontier (2007, 0 citations) in Mathematics > Analysis & PDEs...') is an empty template omitting all mathematical objects from the source paper: the PDE operator, domain Omega subset R^N, dimension N, boundary conditions, critical Sobolev exponent 2* = 2N/(N-2), and the definition/norm of 'Approximation', while verification.verifier_repo points to an unimplemented placeholder ('verifiers/pending/form-21257'). Second, verification.adapter ('exact_numeric_verifier') and criteria ('exact algebraic/numeric verification with zero approximation') are mathematically incompatible with critical Sobolev PDEs: for N=5, 2* = 10/3 has nonzero IEEE-754 binary64 rounding error (approx 1.48e-16) and irrational nonlinearity u^(7/3) on rational inputs, while the optimal Sobolev constant S_N = pi*N*(N-2)*(Gamma(N/2)/Gamma(N))^(2/N) is transcendental. Third, any finite-grid exact_numeric_verifier lacks compactness/global-uniqueness checks: on the canonical critical PDE -Delta u = u^5 on the unit ball B_1 in R^3 with u|_{dB_1}=0 (where Pohozaev's identity forces u=0), boundary-exact Talenti bubbles u_tilde(r) = U_eps(r) - U_eps(1) satisfy u_tilde(1)=0 identically and drive pointwise residuals on r >= 0.05 below 2.8e-4 at eps=1e-4 while retaining H^1 energy near S_3^(3/2) approx 12.821.",
+    "proposed_fix": "Replace the generic template statement with the exact theorem, PDE, domain, dimension N, boundary conditions, and convergence/approximation metric extracted from https://openalex.org/W2359774951. Restrict tier1_formal verification strictly to machine-checked formal proof assistants (Lean 4 / Coq) rather than exact_numeric_verifier, or if a numeric approximation benchmark is intended, downgrade to an appropriate empirical/numeric tier with an implemented verifier specifying explicit Sobolev norms, domain discretization, and anti-concentration/non-triviality invariants."
+  },
+  "references": [
+    "https://openalex.org/W2359774951"
+  ]
+}

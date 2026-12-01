@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21285",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-21285 ('On the open problem OQ.806', Geometry & Topology): identifies a tier/verifier mismatch (tier1_formal paired with exact_numeric_verifier and disjunctive criteria allowing finite exact-numeric checks to bypass Lean 4 / Coq proof), an unidentifiable problem statement (149-char boilerplate with zero mathematical predicates), and a pending local-only verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21285-tier1-numeric-verifier-mismatch/verify_form_21285.py",
+  "spec_issue": {
+    "loophole": "FORM-21285 suffers from three coupled specification defects. First, verification.tier is 'tier1_formal' in Mathematics > Geometry & Topology, yet verification.adapter is 'exact_numeric_verifier' and verification.criteria uses a disjunctive escape clause ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'), running on 'contributor_local' with an unimplemented 'verifiers/pending/form-21285' repo. As the accompanying exact-Fraction script demonstrates quantitatively, even zero-approximation rational arithmetic cannot certify universally quantified geometric claims over R^2 or R^3: (a) 10,000/10,000 (100.00%) rational-coordinate triangles pass a false strict Weitzenbock inequality because no equilateral triangle embeds in Q^2, and (b) 2,500/2,500 (100.00%) rational triangles (1, p/q, 1) with denominator q <= 50 pass a false bound (b^2 - 2)^2 >= 1/6,250,000 that fails at the real right triangle (1, sqrt(2), 1). Second, the catalog statement is a 149-character generic summary with zero mathematical operators, variables, quantifiers, or domain constraints, making the target proposition unidentifiable. Third, the title ('On the open problem OQ.806') names a secondary 2002 note rather than the original conjecture OQ.806 or whether the note already resolved it.",
+    "proposed_fix": "Extract the exact mathematical statement, quantifiers, variable domains, and resolution status of OQ.806 from OpenAlex W2286130510 into the problem statement (or retire the entry if W2286130510 already solved OQ.806). For tier1_formal Geometry & Topology problems, remove the disjunctive numeric-verification escape clause, switch the adapter from exact_numeric_verifier to a formal proof checker (lean4/coq) or symbolic/exact algebraic prover over the full quantified domain, and implement a canonical server-side verifier before accepting solution claims."
+  },
+  "references": [
+    "https://openalex.org/W2286130510"
+  ]
+}

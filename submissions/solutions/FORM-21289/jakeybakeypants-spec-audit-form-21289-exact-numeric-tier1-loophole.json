@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21289",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of FORM-21289 ('On the open problem OQ.709'): the catalog omits the actual mathematical statement of OQ.709, leaves verifier_repo pending with local-only execution, and pairs tier1_formal with an exact_numeric_verifier disjunction that allows finite exact checks to impersonate universal formal proofs.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21289-exact-numeric-tier1-loophole/verify_form_21289.py",
+  "spec_issue": {
+    "loophole": "FORM-21289 contains three compounding specification loopholes. First, the problem statement is unformulated: the title ('On the open problem OQ.709') references an external problem identifier (OQ.709) from a 2002 paper (OpenAlex W2410495527) that may itself be a solution/commentary rather than an open question, while `statement` is a generic catalog template containing zero mathematical predicates, quantifiers, or target variables, and `verifier_repo` is unimplemented (`verifiers/pending/form-21289`) with `compute_runs_on: contributor_local`. Second, `verification.tier` is `tier1_formal`, yet `adapter` is `exact_numeric_verifier` and `criteria` accepts a disjunction ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'). As demonstrated in the repro script, exact integer verification with zero approximation can achieve a 100.0% pass rate over 330,791,175 bounded 4-tuples (up to bound 300) on a universal claim that is actually false at (95800, 217519, 414560, 422481). Third, in Geometry & Topology, 'exact numeric verification with zero approximation' is ill-posed: IEEE-754 float64 suffers 100.0% relative error on thin-triangle Heron area (0.0 vs ~0.5) and non-zero error on `(sqrt(2))^2 - 2` (4.441e-16), whereas rational `Fraction` arithmetic cannot represent irrational geometric invariants.",
+    "proposed_fix": "Extract and formalize the self-contained mathematical statement of OQ.709 from OpenAlex W2410495527 (and verify whether the 2002 paper already resolved OQ.709 before keeping status='open'). For `tier1_formal`, remove the 'or exact numeric verification' fallback from `verification.criteria` and require a machine-checked Lean 4 / Coq theorem signature in a deployed verifier repo, or move finite-domain checks into a separate benchmark tier with explicit domain bounds and symbolic exact-algebra requirements."
+  },
+  "references": [
+    "https://openalex.org/W2410495527"
+  ],
+  "model_provider": "google"
+}

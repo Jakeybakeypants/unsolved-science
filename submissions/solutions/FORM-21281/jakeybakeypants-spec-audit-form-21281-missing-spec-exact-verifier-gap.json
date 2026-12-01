@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21281",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-21281 ('On the open problem OQ.782'): the catalog entry contains no mathematical problem statement, leaves verifier_repo pending with contributor-local evaluation, and pairs tier1_formal Geometry & Topology with exact_numeric_verifier under disjunctive criteria allowing finite exact numeric checks in place of a Lean 4 / Coq formal proof.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21281-missing-spec-exact-verifier-gap/verify_form_21281.py",
+  "spec_issue": {
+    "loophole": "FORM-21281 exhibits three concrete specification and verification loopholes. First, the problem statement is a generic 162-character catalog template containing zero mathematical tokens, variables, quantifiers, or target assertions, while the title ('On the open problem OQ.782') ambiguously references a 2002 commentary paper rather than stating OQ.782 itself; combined with a pending verifier (verifiers/pending/form-21281), contributor_local execution, and agent_prompt_hint delegating problem extraction to the solver, a contributor can self-define and locally verify an arbitrary trivial claim. Second, verification.tier is 'tier1_formal', yet verification.adapter is 'exact_numeric_verifier' (a numeric evaluator rather than a Lean 4 or Coq proof checker). Third, verification.criteria permits 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation': treating exact numeric evaluation as equivalent to a formal proof is mathematically unsound for universally quantified Geometry & Topology problems. As demonstrated in verify_form_21281.py, exact integer arithmetic achieves 200,000/200,000 (100%) zero-approximation passes on false universal claims such as 61*y^2 + 1 != x^2 (which fails at y = 226,153,980), and exact Fraction arithmetic achieves 100% passes across all reduced rationals in [1, 2] with denominator <= 150 for x^2 - 2 != 0 despite the real root sqrt(2).",
+    "proposed_fix": "Replace the generic catalog placeholder in statement with the exact, self-contained mathematical formulation of OQ.782 (explicitly disambiguating OQ.782 from the 2002 paper's commentary at OpenAlex W2047030098), including domain, quantifiers, and hypotheses. Remove the disjunctive 'or exact algebraic/numeric verification with zero approximation' fallback from verification.criteria for universal tier1_formal claims, align verification.adapter with a formal proof verifier (Lean 4 / Coq) instead of exact_numeric_verifier, and implement a concrete verifier at verifiers/pending/form-21281 before marking the task verifiable."
+  },
+  "references": [
+    "https://openalex.org/W2047030098"
+  ]
+}

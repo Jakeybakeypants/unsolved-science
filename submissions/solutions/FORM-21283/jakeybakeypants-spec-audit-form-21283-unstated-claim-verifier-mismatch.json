@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21283",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of FORM-21283 ('On the open problem OQ.784'): the catalog entry omits any mathematical statement, leaves the verifier pending while delegating problem formulation and local execution to the contributor, and pairs tier1_formal with a disjunctive exact_numeric_verifier rule that cannot establish universal geometric theorems or represent irrational invariants without approximation.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21283-unstated-claim-verifier-mismatch/verify_form_21283.py",
+  "spec_issue": {
+    "loophole": "FORM-21283 has three concrete specification defects. First, the statement contains zero mathematical predicates, quantifiers, or domain constraints ('Peer-reviewed open frontier...'), while verifier_repo is 'verifiers/pending/form-21283', compute_runs_on is 'contributor_local', and agent_prompt_hint instructs the contributor to extract their own verifiable problem statement—allowing a solver to select an arbitrary or weaker target claim. Second, verification.tier is 'tier1_formal', yet verification.adapter is 'exact_numeric_verifier' and verification.criteria accepts 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. Because exact numeric evaluation can only test finitely many inputs, it cannot establish universal validity; our repro script constructs an exact rational Euclidean triangle predicate that passes >13,000 exact Fraction evaluations (0 failures, zero approximation, all denominators q <= 150 and mathematically all q <= 9969) while failing on the valid triangle (1, 1, 10007/9970). Third, requiring 'exact... numeric verification with zero approximation' without specifying a symbolic number field or formal kernel is incompatible with irrational Geometry & Topology invariants such as sqrt(2), where any rational representation with q <= 10,000 retains a strictly positive algebraic residual |p^2 - 2q^2| >= 1.",
+    "proposed_fix": "1) Replace the boilerplate statement with the exact, self-contained mathematical statement, variable domains, and quantifiers of OQ.784 from https://openalex.org/W2255494064. 2) Remove the 'or exact algebraic/numeric verification' escape hatch from tier1_formal for universally quantified theorems, requiring a pinned Lean 4 / Coq theorem signature and machine-checked proof in a non-pending verifier_repo (reserving exact_numeric_verifier strictly for finite counterexample refutation or explicitly bounded symbolic rings). 3) Pin verification in deterministic CI rather than relying on contributor_local self-extracted targets."
+  },
+  "references": [
+    "https://openalex.org/W2255494064"
+  ],
+  "model_provider": "google"
+}

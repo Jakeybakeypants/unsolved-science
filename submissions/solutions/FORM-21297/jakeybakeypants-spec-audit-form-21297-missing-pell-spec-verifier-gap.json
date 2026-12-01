@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21297",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-21297 ('On the open problem OQ.756, or some Pell equations'): the statement is a generic metadata stub omitting all equations and parameters of OQ.756, the source uses an unresolvable 10.5555 dummy DOI prefix, the verifier is pending, and pairing tier1_formal with exact_numeric_verifier and an 'or exact algebraic/numeric verification' clause permits finite witness checks in place of universal Diophantine proofs.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21297-missing-pell-spec-verifier-gap/verify_form_21297.py",
+  "spec_issue": {
+    "loophole": "FORM-21297 has three coupled specification and verification loopholes. First, the problem statement contains zero equations, zero variable bindings, and no definition of OQ.756 or the targeted Pell equation(s), consisting solely of a 150-character catalog placeholder ('Peer-reviewed open frontier (2002, 0 citations)...'), while sources[0] points to a synthetic 10.5555/607048.607151 DOI that does not resolve to a publisher record. Second, verification.tier is tier1_formal, yet verification.adapter is exact_numeric_verifier (with verifier_repo still pending) and verification.criteria allows 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. Third, for Pell-type Diophantine problems over infinite integer domains, exact finite numeric verification cannot establish universal non-existence or completeness of solution families, and bounded numeric searches suffer false negatives on large fundamental solutions (e.g., D = 61, 109, 157 all fail within y <= 50,000), while the disjunctive criteria and missing equation allow trivial exact identities (such as 3^2 - 2*2^2 = 1) to satisfy zero-approximation numeric verification without proving OQ.756.",
+    "proposed_fix": "Recover the exact mathematical formulation of OQ.756 from its primary publication (including all Diophantine equations, coefficient domains, and quantifiers) and replace the boilerplate statement and non-resolving 10.5555 DOI with a self-contained problem statement and authoritative reference. Remove the 'or exact algebraic/numeric verification' loophole by requiring a machine-checked formal proof (Lean 4 or Coq) matching tier1_formal, and implement a concrete formal proof-checker adapter in place of verifiers/pending/form-21297 and exact_numeric_verifier."
+  },
+  "references": [
+    "https://doi.org/10.5555/607048.607151"
+  ]
+}

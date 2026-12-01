@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21282",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-21282 ('On the open problem OQ.792'): the entry provides zero mathematical problem statement, relies on a non-resolving 10.5555 surrogate DOI and pending verifier, and pairs tier1_formal with exact_numeric_verifier via an OR-disjunction that allows finite zero-approximation numeric checks to substitute for formal proof.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21282-formal-numeric-tier-mismatch/verify_form_21282.py",
+  "spec_issue": {
+    "loophole": "FORM-21282 exhibits three coupled specification loopholes. First, verification.tier is 'tier1_formal' (Mathematics > Geometry & Topology), yet verification.adapter is 'exact_numeric_verifier' and verification.criteria accepts 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. Substituting finite exact numeric verification for a formal proof is mathematically unsound: our repro demonstrates that a false universal geometric formula (claiming 2^(n-1) regions for n points on a circle) passes 5/5 (100%) exact zero-approximation integer checks on n=1..5 while failing at n=6 (31 vs 32) and diverging by 1013.80% at n=15 (1471 vs 16384); conversely, continuous geometric invariants (pi, sqrt(2)) cannot be represented in IEEE-754 floating-point with zero approximation (errors ~1.22e-16 and ~4.44e-16). Second, the statement is a 163-character generic boilerplate string containing 0 mathematical symbols, variables, or assertions, and verifier_repo points to an unimplemented 'verifiers/pending/form-21282', leaving no bound predicate so arbitrary exact identities (e.g., 5/5 Euler characteristic checks on Platonic solids) satisfy the literal numeric criterion. Third, the sole source URL uses the 10.5555 prefix (a non-resolving ACM/DBLP surrogate placeholder prefix not registered in the global DOI system), making the mathematical text of OQ.792 inaccessible from the catalog spec.",
+    "proposed_fix": "1) Replace the generic boilerplate statement with the complete, self-contained mathematical formulation of OQ.792 (explicit geometric domain, hypotheses, quantifiers, and target proposition) backed by a verified primary citation or archived problem statement instead of the non-resolving 10.5555 surrogate DOI. 2) Remove the 'or exact algebraic/numeric verification' loophole and replace the 'exact_numeric_verifier' adapter with a formal theorem-prover adapter (Lean 4 / Coq) matching 'tier1_formal', or—if a specific decidable/scalar subproblem is intended—implement a concrete problem-bound verifier in verifiers/ that fixes the exact target predicate and rational/symbolic representation."
+  },
+  "references": [
+    "https://doi.org/10.5555/607048.607160"
+  ]
+}

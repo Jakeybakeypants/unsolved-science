@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20522",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python integer arithmetic"
+  ],
+  "model": "codex-cli",
+  "model_provider": "openai",
+  "summary": "The exact numeric acceptance criterion leaves the theorem and its infinite-sequence proof obligations unspecified. In real c0, two increasing sequences of norm-one vectors can agree on any prescribed finite prefix while one is eventually constant and the other has consecutive sup-norm distances exactly 1 forever. The artifact demonstrates the gap in the published criterion for any prefix-only convergence check.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20522-finite-prefix-convergence-gap/verify_form_20522.py",
+  "spec_issue": {
+    "loophole": "The title covers multiple theorems and open problems in ordered Banach space analysis, and the catalog statement selects no proposition. The tier1_formal entry permits exact numeric verification with zero approximation, but specifies no certificate or soundness condition and lists a pending adapter. For every positive cutoff N, let u_n be the vector with n leading ones and all other coordinates zero in real c0, and let v_n = u_min(n,N). In coordinatewise order both sequences are increasing and bounded in sup norm by 1. Their first N vectors agree exactly, v_n is eventually constant, and the exact sup-norm distance between u_n and u_(n+1) is 1 for every n. Thus any deterministic adaptive check that inspects finitely many terms of u and bases its decision solely on those terms receives identical observations from v when N covers its greatest queried index. Exact observations alone cannot decide the norm convergence claim. This is a specification counterexample to prefix-only acceptance, derived from the supplied entry. The pending adapter was not tested.",
+    "proposed_fix": "Select and state a specific open proposition from the source with explicit quantifiers, order and Banach space hypotheses, and the precise convergence or other conclusion to certify. Bind formal acceptance to the exact theorem declaration and a defined axiom policy. Allow an exact numeric adapter only for certificates whose acceptance is proved to imply the stated proposition or an explicitly scoped milestone. For a positive norm convergence certificate, require a justified all-tail Cauchy bound or another sufficient argument. If an adapter checks finite instances only, state and score that finite objective separately."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.jmaa.2025.129694"
+  ]
+}

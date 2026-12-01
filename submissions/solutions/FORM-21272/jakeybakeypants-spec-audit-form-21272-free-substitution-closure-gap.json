@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21272",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python 3.12"
+  ],
+  "model": "codex-cli",
+  "summary": "The catalog leaves the semantics of free substitutions unspecified. An integer scoring model gives a global alignment optimum of 32 and a repeated-edit optimum of zero on the same length-32 sequence pair.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21272-free-substitution-closure-gap/verify_form_21272.py",
+  "spec_issue": {
+    "loophole": "The title identifies a sequence-alignment problem and the Algorithms & Theory of Computation classification fits, but the statement never defines a legal alignment, a free substitution, or the objective. In particular, exact scoring leaves open whether an aligned pair pays its direct column cost or whether one symbol can undergo multiple substitutions through intermediate symbols. With unit gap costs, symmetric free A–B and B–C substitutions, and direct A–C cost one, every source symbol in A repeated n times incurs a cost of one in any global column alignment to C repeated n times. Pairing all positions attains n. A sequence of edits that changes each A to B and then each B to C attains zero, which is optimal by nonnegativity. Thus replacing direct costs by their shortest-path closure can return an exact but wrong alignment score, with an error of n. The tier1_formal criteria allow exact numeric verification but specify neither which quantity exactness applies to nor the scope a certificate must establish. The repro demonstrates the ambiguity in the supplied criteria. The pending exact_numeric_verifier implementation was not tested.",
+    "proposed_fix": "State the source problem as a self-contained mathematical claim with its input domain, objective, quantifiers, gap model, and the conditions under which substitutions are free. Define whether costs apply directly to alignment columns or whether intermediate substitutions are legal. If both formulations are relevant, specify and justify any assumptions under which their objectives coincide. Bind the Lean or Coq theorem and the exact numeric adapter to the same claim. For a universal claim, require a proof or an exact certificate with a proved reduction covering every admissible input. Add the repro case as a regression test for the chosen semantics if its scoring model lies in the stated domain."
+  },
+  "model_provider": "openai"
+}

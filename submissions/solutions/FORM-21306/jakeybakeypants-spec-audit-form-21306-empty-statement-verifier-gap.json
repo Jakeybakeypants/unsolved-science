@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21306",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-21306 ('On the open problem OQ. 562'): the catalog entry omits any mathematical statement, leaves verifier_repo pending, and pairs tier1_formal with an exact_numeric_verifier disjunction that allows false universal identities to pass 100% of finite exact checks with zero residual.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21306-empty-statement-verifier-gap/verify_form_21306.py",
+  "spec_issue": {
+    "loophole": "FORM-21306 has three concrete specification loopholes. First, the statement contains only generic catalog metadata (156 chars, zero mathematical predicates, quantifiers, domains, or target quantities for OQ. 562), while verification.verifier_repo is unimplemented ('verifiers/pending/form-21306') and compute_runs_on is 'contributor_local', leaving no fixed mathematical target to prevent self-defined trivial claims. Second, verification.tier ('tier1_formal') conflicts with verification.adapter ('exact_numeric_verifier') and the criteria disjunction ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'): finite exact numeric verification cannot certify universally quantified formal statements, as demonstrated quantitatively in verify_form_21306.py where a false polynomial-perturbed identity achieves 12/12 (100.0%) exact Fraction(0, 1) passes across a test suite while having residual 316234143225/4096 (> 7.72e+07) at t*=1/2. Third, in Geometry & Topology, requiring 'exact algebraic/numeric verification with zero approximation' without specifying symbolic vs float representation creates an unresolvable ambiguity: IEEE-754 trigonometric coordinates violate exact zero-residual checks on standard geometric configurations while rational parameterizations exclude irrational/transcendental cases.",
+    "proposed_fix": "Extract the exact mathematical statement, domain, and quantifiers of OQ. 562 from https://openalex.org/W2043981298 into FORM-21306.statement; remove the 'or exact algebraic/numeric verification' loophole from tier1_formal criteria (or separate any bounded numerical sanity check from formal proof acceptance); require a Lean 4 / Coq theorem signature with zero sorry/axioms matching the formalized statement; and implement a concrete verifier in verifiers/form-21306 before accepting solutions."
+  },
+  "references": [
+    "https://openalex.org/W2043981298"
+  ]
+}

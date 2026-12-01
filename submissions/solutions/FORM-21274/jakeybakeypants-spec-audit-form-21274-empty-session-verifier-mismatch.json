@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21274",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of FORM-21274 ('Open Problems Session', DOI 10.1142/s0218127403007813): the entry wraps a generic conference session title with a boilerplate empty statement and pending verifier, while pairing Dynamical Systems with an ungrounded exact_numeric_verifier criterion that admits both vacuous degenerate witnesses and exponential bit-length/chaotic-divergence infeasibility.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21274-empty-session-verifier-mismatch/verify_form_21274.py",
+  "spec_issue": {
+    "loophole": "FORM-21274 has three concrete specification defects. First, the title is literally 'Open Problems Session' (a generic 2003 International Journal of Bifurcation and Chaos session heading with 0 citations, DOI 10.1142/s0218127403007813) rather than a single well-defined problem, and the catalog statement is an empty template containing zero mathematical objects, equations, domain constraints, or falsifiable claims while verifier_repo points to an unimplemented placeholder ('verifiers/pending/form-21274'). Second, because no target claim or non-degeneracy requirement is defined, the criterion ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation') can be vacuously satisfied by any trivial exact identity or degenerate fixed point (e.g., x0=3/4 under 4x(1-x) yields 0 residual and 2-bit denominator across 1000 steps). Third, pairing Dynamical Systems with adapter 'exact_numeric_verifier' and 'zero approximation' creates a tier/verifier mismatch: on a canonical chaotic map f(x)=4x(1-x) at x0=1/7, exact rational verification blows up exponentially to 91,991 denominator bits by n=15 (~3.16e15 bits extrapolated at n=50), whereas float64 diverges by >0.5 on [0,1] around n=54 (Lyapunov exponent ln 2), making exact numeric verification inapplicable to generic long-time dynamical behavior.",
+    "proposed_fix": "Replace the generic 'Open Problems Session' placeholder with a specific, self-contained open conjecture extracted from DOI 10.1142/s0218127403007813 (stating exact governing equations, state space, parameters, and quantifiers). Remove the ambiguous 'or exact algebraic/numeric verification' bypass for universal dynamical-systems claims under tier1_formal, requiring either a machine-checked formal proof in Lean 4/Coq or—if a finite algebraic subproblem is isolated—an explicit input/output schema and implemented verifier repository specifying exact symbolic/interval-arithmetic bounds and non-degeneracy constraints."
+  },
+  "references": [
+    "https://doi.org/10.1142/s0218127403007813"
+  ],
+  "model_provider": "google"
+}

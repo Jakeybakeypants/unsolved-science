@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21253",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21253 ('A Short Note on some open problems in the geometry of operator ideals', arXiv:0711.4132): the catalog statement is a generic template naming no concrete open problem, and the tier1_formal / exact_numeric_verifier criteria are an unbound disjunction that a trivial exact identity or trivial Lean theorem satisfies for any problem id.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21253-vacuous-exact-verifier-operator-ide/verify_form_21253.py",
+  "spec_issue": {
+    "loophole": "The statement for FORM-21253 is a catalog template ('Peer-reviewed open frontier ... Ready for anti-loophole formalization') and contains zero mathematical content: no operator ideal, norm, space, question, or target quantity. The verification criteria ('Formal proof (Lean 4 / Coq) OR exact algebraic/numeric verification with zero approximation') pin no theorem statement, no input schema, and no expected output, and the verifier_repo is 'verifiers/pending/form-21253', so no verifier exists. As written, a Lean proof of 1+1=2, or an exact rational identity such as 1/2+1/3=5/6, satisfies the criteria; the attached script shows the same payload is accepted for any problem id, with zero problem-specific terms in the statement and criteria. There is also a tier/adapter mismatch: tier1_formal is paired with a numeric adapter, and the 'or' lets the weaker numeric branch substitute for a formal proof of an open analysis question.",
+    "proposed_fix": "Extract one or more concrete questions from the source note (arXiv:0711.4132) and state each as a pinned Lean 4 theorem statement (fixed signature, fixed namespace) that submissions must prove verbatim, checked by a lake build with axiom auditing (no sorry, only standard axioms). Drop the 'or exact numeric' branch, or define a specific numeric schema (named quantity, parameters, expected exact value) bound to the problem id, and replace the pending verifier_repo with a working verifier."
+  },
+  "references": [
+    "https://doi.org/10.48550/arxiv.0711.4132"
+  ]
+}

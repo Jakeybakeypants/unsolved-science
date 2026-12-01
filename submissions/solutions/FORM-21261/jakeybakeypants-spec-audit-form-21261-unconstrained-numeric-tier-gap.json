@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21261",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-21261 ('SOLVING AN OPEN PROBLEM FOR INEQUALITIES'): the catalog entry omits any mathematical inequality, domain, or quantifiers, leaves its verifier pending and contributor-local, and pairs tier1_formal with exact_numeric_verifier via an 'or' clause that permits finite point-sampling to masquerade as universal analytic proof.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21261-unconstrained-numeric-tier-gap/verify_form_21261.py",
+  "spec_issue": {
+    "loophole": "FORM-21261 has three compounding specification and verification loopholes. First, the statement is a generic OpenAlex catalog placeholder ('Peer-reviewed open frontier (2006, 0 citations) in Mathematics > Analysis & PDEs') containing zero mathematical expressions, variables, domains, or quantifiers, while verifier_repo points to an unimplemented 'verifiers/pending/form-21261' with compute_runs_on set to 'contributor_local'. Second, verification.tier is 'tier1_formal' yet verification.adapter is 'exact_numeric_verifier' and criteria allows 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. Because analytical inequalities in Analysis & PDEs are universally quantified over infinite or continuous domains, finite exact-numeric evaluation cannot establish universal truth: our repro demonstrates that the false polynomial P(x) = (x - 10001/20000)^2 - (1/4e8)^2 >= 0 passes 100% of 10,001 uniform decimal rationals and 100% of the reduced Farey sequence F_150 under exact Fraction arithmetic while being strictly negative at x* = 10001/20000. Third, if numeric verification uses IEEE-754 floating point, catastrophic cancellation causes even the true inequality (x - 1)^6 >= 0 in expanded form to fail spuriously near x = 1.",
+    "proposed_fix": "Extract the exact open inequality, variable domains, parameter constraints, and universal quantifiers from OpenAlex W2378988246 into the problem statement; replace the disjunctive 'or exact numeric verification' criterion and 'exact_numeric_verifier' adapter with a formal proof checker (Lean 4 / Coq / Isabelle) or a verified symbolic/interval-arithmetic proof checker for tier1_formal; and implement a concrete, non-pending verifier in verifiers/form-21261 before accepting solutions."
+  },
+  "references": [
+    "https://openalex.org/W2378988246"
+  ]
+}

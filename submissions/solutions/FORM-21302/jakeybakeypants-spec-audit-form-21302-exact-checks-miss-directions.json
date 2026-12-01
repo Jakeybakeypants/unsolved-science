@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21302",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12 exact integers"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-21302 names several matrix problems and inequalities but does not state which proposition the tier1_formal exact_numeric_verifier must certify. The reproduction gives an integer symmetric matrix that passes all 40,400 exact positivity tests in a bounded integer box, with minimum 1, yet gives -1 at the positive integer direction (101, 1). This is a counterexample to inferring universal matrix positivity from exact bounded tests, not a claim that the pending verifier accepts the matrix or that the source paper poses this particular inequality.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21302-exact-checks-miss-directions/verify_form_21302.py",
+  "spec_issue": {
+    "loophole": "The title refers to multiple matrix problems and inequalities without selecting one. The Formal Sciences / Mathematics / Analysis & PDEs labels and catalog statement supply neither the definition of subpositive definite nor the domain, hypotheses, or quantifiers of a target inequality. The tier1_formal criterion permits exact algebraic or numeric verification with zero approximation, but the exact_numeric_verifier is listed at a pending path and the specification gives no completeness requirement for a numeric certificate. A submission could present exact finite checks as evidence for a universal claim without the catalog specifying how to distinguish the two. Quantitatively, for any integer box bound B >= 1, q(x,y) = 2(x - (B+1)y)^2 - y^2 is strictly positive on all nonzero integer vectors in the box: for y != 0, the absolute value of x - (B+1)y is at least |y|; for y = 0, q = 2x^2. Yet q(B+1,1) = -1. Increasing the cutoff does not fix this class of false positives.",
+    "proposed_fix": "Select one source conjecture per entry and state it as a self-contained proposition, defining subpositive definiteness, the scalar field, dimensions, matrix hypotheses, and every quantified domain. For tier1_formal, pin the Lean or Coq theorem statement or publish an exact certificate format with a soundness argument linking acceptance to that proposition. If the task is genuinely finite, publish the finite domain and require exhaustive coverage; otherwise bounded exact checks are evidence only and must not count as a proof."
+  },
+  "references": [
+    "https://openalex.org/W2391202446"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21242",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python exact integer arithmetic"
+  ],
+  "model": "codex-cli",
+  "summary": "The catalog gives no theorem or quantifier scope for its tier1_formal exact_numeric_verifier. The reproduction uses a claim about congruence kernels that holds exactly on every completely regular semigroup of size at most 32 and fails on 36 of 37 elements of a cyclic group of order 37.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21242-bounded-congruence-kernel-check/verify_form_21242.py",
+  "spec_issue": {
+    "loophole": "The title names an open problem in abstract semigroup theory within Formal Sciences, while the Algorithms & Theory of Computation listing and generic statement provide no mathematical target. The tier1_formal criteria allow zero-approximation numerical verification through a pending exact_numeric_verifier without specifying the proposition, its quantified class, or what gives finite checks universal coverage. For a concrete scope counterexample, let M = lcm(1, ..., 32) and consider the claim that the kernel of every congruence on every completely regular semigroup contains every M-th power. A congruence kernel here is the set of elements congruent to an idempotent. On every completely regular semigroup of size at most 32, each element belongs to a subgroup and its order divides M, so every M-th power is idempotent. On the cyclic group of order 37 with the equality congruence, the kernel is {0} and multiplication by M permutes the residues, so only 1 of 37 elements satisfies the claim. The script demonstrates the logical gap in the published criteria. The claim is a test case constructed for this audit, and the listed adapter is pending.",
+    "proposed_fix": "State the source problem as an explicit proposition with the semigroup class, quantifiers, congruence-pair definitions, and intended conclusion. Use a semigroup theory or abstract algebra classification if available. Bind tier1_formal acceptance to a fixed formal statement or to a checkable exact certificate with a proved soundness and coverage argument for that statement. If a finite reduction is used, require a proof that the checked cases cover the full quantified class. Give bounded checks an explicit size limit and report their results as bounded milestones."
+  },
+  "model_provider": "openai"
+}

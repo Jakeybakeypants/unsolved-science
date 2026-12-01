@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21287",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of FORM-21287 ('A note on open problem OQ.511'): identifies an undefined problem statement with a pending verifier and self-extraction prompt, plus a critical tier1_formal vs. exact_numeric_verifier mismatch allowing finite exact-rational checks to pass false universal claims.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21287-open-spec-and-verifier-mismatch/verify_form_21287.py",
+  "spec_issue": {
+    "loophole": "FORM-21287 suffers from three coupled specification defects. First, the catalog statement is an empty 198-character template containing zero mathematical formulas, quantifiers, parameters, or definition of OQ.511 (note also the source is 'A note on open problem OQ.511', not OQ.511 itself), while verification.verifier_repo is 'verifiers/pending/form-21287', verification.compute_runs_on is 'contributor_local', and agent_prompt_hint delegates extracting a verifiable statement to the contributor—allowing trivial tautologies or self-chosen statements to satisfy the spec. Second, verification.tier ('tier1_formal') contradicts verification.adapter ('exact_numeric_verifier') and verification.criteria ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'). Because the disjunctive 'or' accepts numeric verification in place of a formal proof, an attacker can pass exact rational evaluation (zero approximation via fractions.Fraction) over thousands of points—e.g., 6,897 reduced Farey rationals (q <= 150) plus 5,001 grid points on [0,1] for P(x) = (x - 1/10007)^2 - 10^(-16) >= 0, achieving 100% pass rate—even though the universal statement is false at x* = 1/10007 (P(x*) = -10^(-16)). Third, for Geometry & Topology invariants involving irrationals (e.g., sqrt(2)), IEEE-754 float evaluation yields |sqrt(2)^2 - 2| = 4.44e-16 != 0, contradicting 'zero approximation'.",
+    "proposed_fix": "1) Replace the generic catalog placeholder with the exact, self-contained mathematical statement, domain, and quantifiers of OQ.511 (or the specific theorem/remark in OpenAlex W23193076) and verify whether the 2002 note already resolves OQ.511 and whether its subfield belongs in Geometry & Topology. 2) Remove the disjunctive numeric bypass from tier1_formal: require a machine-checked Lean 4 / Coq formal proof (with adapter 'lean4_verifier' or 'coq_verifier') for universal claims, or restrict exact_numeric_verifier strictly to finite/existential witness verification with an implemented, CI-executed verifier under verifiers/ instead of a pending contributor-local placeholder."
+  },
+  "references": [
+    "https://openalex.org/W23193076"
+  ],
+  "model_provider": "google"
+}

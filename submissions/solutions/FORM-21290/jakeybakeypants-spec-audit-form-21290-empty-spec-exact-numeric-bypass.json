@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21290",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-21290 ('On the open problem OQ.803'): the catalog entry contains zero mathematical problem content, relies on an unimplemented pending verifier (verifiers/pending/form-21290), delegates problem extraction to the solver, and pairs tier1_formal with an exact_numeric_verifier disjunction that allows false universal geometric statements and float64 rounding errors to pass.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21290-empty-spec-exact-numeric-bypass/verify_form_21290.py",
+  "spec_issue": {
+    "loophole": "FORM-21290 exhibits four compounding specification defects. First, the statement contains 0 mathematical predicates, variables, domains, or definitions of OQ.803 (only a 149-character boilerplate catalog template), leaving no falsifiable target. Second, verification.verifier_repo points to an unimplemented placeholder ('verifiers/pending/form-21290'), while agent_prompt_hint instructs the solver to extract its own verifiable problem statement and run attempts locally—allowing a solver to author a trivial or cherry-picked special case. Third, there is a tier/adapter mismatch: verification.tier is 'tier1_formal' (Geometry & Topology), yet verification.adapter is 'exact_numeric_verifier' and verification.criteria permits 'Formal proof (Lean 4 / Coq) OR exact algebraic/numeric verification with zero approximation'. As demonstrated quantitatively on Moser's circle problem in Geometry & Topology, a false universally quantified conjecture passes 5/5 (100%) exact integer checks before failing at n=6 (31 vs 32) and diverging by >1000% at n=15. Fourth, 'exact numeric verification with zero approximation' lacks a specified arithmetic domain: IEEE-754 float64 produces spurious exact equalities such as ((1 + 2^-53) - 1) == 0.0 (True), while exact rationals (Fraction) cannot represent geometric irrationals like sqrt(2) or pi without non-zero error.",
+    "proposed_fix": "Extract the exact mathematical statement of OQ.803 (including its domain, quantifiers, and status—verifying whether the 2002 paper 'On the open problem OQ.803' already resolves it) into a self-contained formal statement. Remove the solver-extracted statement hint and implement a concrete verifier in verifiers/form-21290. For universally quantified Geometry & Topology theorems under tier1_formal, require machine-checked formal proofs (Lean 4 / Coq) rather than permitting finite exact_numeric_verifier substitution, or restrict exact numeric checks to explicitly specified closed-form integer/rational targets with defined exact-arithmetic types (e.g. arbitrary-precision integers/rationals or interval/symbolic verification)."
+  },
+  "references": [
+    "https://openalex.org/W2416170940"
+  ]
+}

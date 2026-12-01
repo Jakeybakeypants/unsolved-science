@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21286",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of FORM-21286 ('On the open problem OQ.695'): identifies a tier/adapter soundness mismatch between tier1_formal and exact_numeric_verifier, an ungrounded template statement containing zero mathematical predicates or quantifiers for OQ.695, and a pending local-only verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21286-formal-exact-verifier-mismatch/verify_form_21286.py",
+  "spec_issue": {
+    "loophole": "FORM-21286 suffers from three compounding specification defects. First, verification.tier is 'tier1_formal', yet verification.adapter is 'exact_numeric_verifier' and verification.criteria accepts a logical disjunction ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'). For Geometry & Topology claims over infinite domains (R^n or Z), finite exact-numeric verification cannot establish universal statements: as proven in verify_form_21286.py, exact Fraction arithmetic passes 100% of 4,411 rational points around sqrt(2) (and provably all rationals with denominator q <= 10,000) on (x^2 - 2)^2 - 10^-18 >= 0 while failing on a positive-measure interval around sqrt(2), and exact integer evaluation passes 100% of 1 <= n <= 100,000 on 61*n^2 + 1 != m^2 while failing at n = 226,153,980. Second, the statement is a 19-word generic OpenAlex template containing zero mathematical variables, quantifiers, or predicates defining OQ.695 (and the title 'On the open problem OQ.695' does not clarify whether the 2002 paper poses or already resolves OQ.695). Third, verifier_repo is 'verifiers/pending/form-21286' with compute_runs_on='contributor_local', leaving no canonical machine check to prevent trivial or self-chosen local verification.",
+    "proposed_fix": "1) Retrieve OpenAlex W2309751483 and replace the generic template statement with the exact, self-contained mathematical formulation of OQ.695 (including domain, quantifiers, and status confirmation that OQ.695 remains open). 2) Resolve the tier1_formal mismatch by removing 'or exact algebraic/numeric verification' from criteria, requiring a machine-checked Lean 4 or Coq proof adapter instead of exact_numeric_verifier (unless OQ.695 is strictly a finite decidable computation). 3) Implement and activate a deterministic CI verifier in verifiers/pending/form-21286 rather than relying on contributor_local execution."
+  },
+  "references": [
+    "https://openalex.org/W2309751483"
+  ],
+  "model_provider": "google"
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21298",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-21298 specifies a verification method but does not identify the theorem statements it must verify. The repro supplies three exact, exhaustive checks of restricted logic claims: all 28,672 checks pass, yet each corresponding unrestricted claim has an explicit counterexample. This demonstrates a gap in the published acceptance contract, not a bypass of a deployed verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21298-unchecked-formal-theorem-identity/verify_form_21298.py",
+  "spec_issue": {
+    "loophole": "The Formal Sciences classification and Mathematical Logic & Foundations subfield fit the title, but the title names two open problems and a conjecture while the catalog states none of their propositions, hypotheses, or quantifier domains. It also does not say whether resolving one item is enough. The tier1_formal criteria permit Lean/Coq or zero-approximation algebraic/numeric verification, but do not require the checked conclusion to match a fixed target; the exact_numeric_verifier path is listed as pending. Exactness therefore does not prevent goal substitution: the repro gives three guarded theorem statements with Lean proof terms and independently checks all inputs satisfying their guards using Python integers. All 28,672 checks succeed, but deleting each guard gives a false universal proposition with first counterexample at 4096, 8192, or 16384. The examples are synthetic and do not attribute these propositions to the paper. They show why proof validity, exhaustiveness on a restricted domain, and matching the intended theorem are separate checks.",
+    "proposed_fix": "Give each source problem and conjecture a stable target ID and publish its full statement, hypotheses, quantifier domains, and accepted resolution types. Define whether per-target verification earns milestone credit and which targets must be resolved to close the entry. Bind the formal verifier to maintainer-owned theorem declarations and a fixed dependency environment; check the exact required conclusion and reject admitted proofs or unapproved axioms. Use the exact numeric adapter only for a specified finite target or with a checked reduction proving that its exact computations imply the fixed target. Until those bindings exist, label verification as pending."
+  },
+  "references": [
+    "https://openalex.org/W2118304204"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21252",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact integer arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-21252 specifies exact arithmetic or formal proof but does not state a theorem or define the real-zero property to verify. The repro certifies two monic degree-202 polynomials with identical distinct real zeros and identical signs on the entire real line, yet one has 202 real roots counted with multiplicity and the other has only 2.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21252-exact-root-target-ambiguity/verify_form_21252.py",
+  "spec_issue": {
+    "loophole": "The broad title and generic statement do not name the polynomial family, quantify its parameters, or specify the required real-zero property. The Formal Sciences / Mathematics / Combinatorics classification is compatible with the topic but supplies none of those constraints. The tier1_formal criteria permit a Lean/Coq proof or exact algebraic/numeric verification, but neither route is bound to a statement, and the exact_numeric_verifier path is marked pending. Zero approximation cannot close this gap: for odd m, (x^2-1)^m and (x^2-1)(x^2+1)^(m-1) have the same degree, leading coefficient, exact distinct real zeros, and signs at every real input. For m=101 their real-root counts with multiplicity are 202 and 2, so only the first is real-rooted. A distinct-zero certificate can therefore be entirely correct without certifying real-rootedness. This is a counterexample to the sufficiency of those exact observables, not a claim that the cited paper conflates them or that a deployed adapter accepts the artifact.",
+    "proposed_fix": "Extract a specific conjecture from the cited source and publish the polynomial definition, coefficient domain, admissible parameters, quantifiers, and exact conclusion. State whether the target concerns distinct zeros, multiplicity, simplicity, real-rootedness, or another explicitly defined property. Pin the theorem statement for Lean/Coq and require any exact adapter to check certificates for that same proposition. If the conjecture ranges over an infinite family, require a certificate that covers the full parameter range rather than exact checks on selected instances. Keep the exact adapter pending until its certificate contract is implemented."
+  },
+  "references": [
+    "https://openalex.org/W2377017091"
+  ],
+  "model_provider": "openai"
+}

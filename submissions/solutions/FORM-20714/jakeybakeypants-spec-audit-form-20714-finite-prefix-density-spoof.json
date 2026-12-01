@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20714",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "For the prescribed-density additive-complement question in Number Theory, an exact finite-prefix check can report density 1/2 and match every tested sumset membership while the submitted construction has asymptotic density zero. The reproduction establishes a gap in the published acceptance criteria. The verifier path is marked pending.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20714-finite-prefix-density-spoof/verify_form_20714.py",
+  "spec_issue": {
+    "loophole": "The title identifies a prescribed-density additive-complement problem, but the statement supplies no theorem, quantifiers, density definition, or sparseness requirement. For the natural-density interpretation, take B to be zero together with all powers of two starting at two. For any even verification cutoff K, compare A equal to all nonnegative evens with A_K equal to the evens through K together with all powers of two starting at two. Both sumsets agree pointwise through K and have exact prefix density 1/2 on the positive integers there. The same B is used in both constructions and has logarithmic counting growth. The reference sumset consists of all evens. For fixed K, the candidate sumset has at most O_K(log^2 N) elements through N by the product bound on the operand counts, so its natural density is zero. The same construction covers any finite collection of tested prefixes by choosing an even K at least as large as the largest cutoff. The tier1_formal criteria allow exact numeric verification with zero approximation, and the exact_numeric_verifier adapter has no stated obligation to certify the infinite tail. Exact arithmetic alone therefore leaves the density claim uncertified. This is a counterexample to finite-prefix verification as evidence of the limit, with no claim about acceptance by a deployed verifier or satisfaction of additional source-paper hypotheses.",
+    "proposed_fix": "State the source theorem explicitly, including the ambient set, which sets and densities are prescribed, allowed density values, the exact sparseness condition, and all quantifier dependencies. Require a kernel-checked proof of the full theorem or an exact certificate checked by a verifier with a soundness argument for that theorem. For natural density, the certificate must establish that for every positive epsilon there is a threshold beyond which the normalized sumset count stays within epsilon of the prescribed density for every cutoff. Exact finite checks may support the proof through a justified reduction to finitely many obligations."
+  },
+  "model_provider": "openai"
+}

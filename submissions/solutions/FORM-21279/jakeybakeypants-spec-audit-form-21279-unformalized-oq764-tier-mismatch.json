@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21279",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-21279 ('On the open problem OQ.764'): the catalog statement contains zero mathematical definitions or predicates, relies on a non-resolving 10.5555 placeholder DOI and pending local verifier, and pairs tier1_formal with exact_numeric_verifier under a disjunctive 'or exact numeric verification' criterion that lets false universal geometric claims pass 100% of finite exact-rational tests.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21279-unformalized-oq764-tier-mismatch/verify_form_21279.py",
+  "spec_issue": {
+    "loophole": "FORM-21279 has four concrete specification defects. (1) Unspecified theorem: the statement ('Peer-reviewed open frontier (2002, 0 citations) in Mathematics › Geometry & Topology...') contains zero mathematical symbols, quantifiers, or predicates, and the title cites only an opaque identifier ('OQ.764') via a non-resolving Crossref/ACM placeholder DOI (10.5555/607048.607154). (2) Self-defined extraction loophole: verifier_repo is 'verifiers/pending/form-21279' with compute_runs_on='contributor_local', and agent_prompt_hint instructs contributors to extract their own verifiable statement locally, enabling trivial or cherry-picked reformulations. (3) Tier/adapter mismatch: verification.tier is 'tier1_formal' (requiring a machine-checked formal proof), yet verification.adapter is 'exact_numeric_verifier'. (4) Disjunctive verification gaming: criteria allow 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. As verify_form_21279.py demonstrates with exact Fraction arithmetic (zero approximation error), a false universal geometric inequality (a 1/100 asymmetry perturbation of Hadwiger-Finsler) passes 100.00% of all integer triangles with sides <= 20 before failing at (27, 27, 1) with squared margin -811/125 (-6.4896), proving exact finite numeric checks cannot certify a tier1_formal universal claim.",
+    "proposed_fix": "Replace the boilerplate statement with the exact, self-contained mathematical statement of OQ.764 (including domain, quantifiers, and any resolved source citation replacing the 10.5555 placeholder DOI), confirm that the problem remains genuinely open rather than already settled in the 2002 note 'On the open problem OQ.764', bind verification.adapter to a formal proof kernel (Lean 4 / Coq) matching tier1_formal instead of exact_numeric_verifier, remove the 'or exact algebraic/numeric verification' fallback from verification.criteria for universal claims, and publish a pinned verifier repository before accepting solution submissions."
+  },
+  "references": [
+    "https://doi.org/10.5555/607048.607154"
+  ]
+}

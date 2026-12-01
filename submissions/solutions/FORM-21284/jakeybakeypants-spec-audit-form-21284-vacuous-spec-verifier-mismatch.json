@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21284",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-21284 ('On the open problem O.Q.650'): the catalog statement contains zero mathematical predicates or definitions of O.Q.650, the verifier is unimplemented (verifiers/pending/form-21284) and contributor-local, and pairing tier1_formal with exact_numeric_verifier via a disjunctive 'or' criterion allows bypassing Lean 4 / Coq formal proof with finite exact-rational checks that score 100% on false real geometric claims.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21284-vacuous-spec-verifier-mismatch/verify_form_21284.py",
+  "spec_issue": {
+    "loophole": "FORM-21284 has three concrete specification loopholes verified in artifacts/verify_form_21284.py. First, the statement ('Peer-reviewed open frontier (2002, 0 citations) in Mathematics > Geometry & Topology...') is a 151-character boilerplate containing zero mathematical predicates, variables, quantifiers, or the actual statement of O.Q.650, while agent_prompt_hint delegates problem extraction to the contributor, enabling moving-goalpost selection of trivial or already-resolved special cases. Second, verification.tier ('tier1_formal') is paired with verification.adapter ('exact_numeric_verifier') and a disjunctive criterion ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'). Because finite exact rational evaluation cannot prove universally quantified statements in Geometry & Topology over R, an adversary can bypass Lean 4 / Coq formalization and achieve a 100.00% zero-approximation pass rate on mathematically false real inequalities (demonstrated across all 6,089 reduced rationals p/q in [0, 2] with q <= 100 for ((x^2 - 2)^2 - 1/(2*100^4)) > 0, which passes every exact Fraction check >= 1/200000000 yet fails at x = sqrt(2) with value -1/200000000). Third, verifier_repo is 'verifiers/pending/form-21284' with compute_runs_on='contributor_local', leaving no implemented server-side verifier or fixed problem-specific test oracle.",
+    "proposed_fix": "Replace the boilerplate statement with the exact, self-contained mathematical formulation of O.Q.650 (explicit variables, domains, and quantifiers) extracted and maintainer-verified from https://openalex.org/W2255999346 (verifying first whether the 2002 paper itself already solved O.Q.650). For tier1_formal, remove the disjunctive 'or exact algebraic/numeric verification' bypass and require a machine-checked formal proof (Lean 4 / Coq) against a non-pending verifier in verifiers/ checking the exact theorem signature without sorry/axioms, reserving exact_numeric_verifier strictly for bounded counterexample search or milestone checks rather than tier1_formal solution credit."
+  },
+  "references": [
+    "https://openalex.org/W2255999346"
+  ]
+}
