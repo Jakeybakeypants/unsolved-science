@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "NEURO-10033",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "summary": "The published expert-review route does not require causal identification. Two exact models yield identical observable genotype, exposure, and outcome distributions, with an adjusted exposure coefficient of 1 and R² of 5/6 in both, but their environmental intervention effects are 1 and 0.",
+  "date": "2026-11-30",
+  "payload": {
+    "intended_repro_path": "submissions/solutions/NEURO-10033/artifacts/jakeybakeypants-spec-audit-neuro-10033-causal-attribution-not-identified/verify_neuro_10033.py",
+    "repro_code": "from fractions import Fraction\nfrom itertools import product\n\ndraws = list(product((-1, 1), repeat=3))\n\ndef mean(values):\n    return Fraction(sum(values), len(values))\n\ndef model_a(g, e, u, v):\n    return g + e + v\n\ndef model_b(g, e, u, v):\n    return 2*g + u + v\n\ndef observed(model):\n    return [(g, g + u, model(g, g + u, u, v)) for g, u, v in draws]\n\nrows = observed(model_a)\nassert rows == observed(model_b)\nassert all(mean(list(column)) == 0 for column in zip(*rows))\n\ndef moment(i, j):\n    return mean([row[i]*row[j] for row in rows])\n\ngg, ge, ee = moment(0, 0), moment(0, 1), moment(1, 1)\ngy, ey, yy = moment(0, 2), moment(1, 2), moment(2, 2)\nbeta_e = (gg*ey - ge*gy) / (gg*ee - ge**2)\nbeta_g = (ee*gy - ge*ey) / (gg*ee - ge**2)\nr2 = (beta_g*gy + beta_e*ey) / yy\n\ndef intervention_effect(model):\n    return mean([model(g, 1, u, v) - model(g, 0, u, v) for g, u, v in draws])\n\na, b = intervention_effect(model_a), intervention_effect(model_b)\nassert (beta_e, r2, a, b) == (1, Fraction(5, 6), 1, 0)\nprint(f'Identical observable triples on all {len(rows)} equally likely draws.')\nprint(f'Both models: adjusted exposure coefficient = {beta_e}; R^2 = {r2}.')\nprint(f'Mean outcome change under do(E=1) versus do(E=0): A = {a}; B = {b}.')\n"
+  },
+  "spec_issue": {
+    "loophole": "The published criteria permit reproducible analytical screening followed by expert review without defining whether a contribution is predictive or causal. With exposure E = G + U, the models Y = G + E + V and Y = 2G + U + V agree pointwise on all observables. Both give an adjusted exposure coefficient of 1 and R² of 5/6, but setting E to 1 instead of 0 changes the mean outcome by 1 in the first model and by 0 in the second. Replicating the observational fit therefore cannot establish the causal attribution. This is a gap in the written acceptance criteria, not evidence that a particular reviewer or verifier would accept the claim.",
+    "proposed_fix": "Define the brain-function outcome, target population, developmental window, and genetic or environmental contrast. Distinguish prediction, variance explained, and causal effects in the acceptance criteria. For causal claims, require a specified intervention and estimand, including whether the effect is total or direct, plus an experimental design or a defensible identification argument. If the effect is not point-identified, accept justified bounds or a non-identification result as such, not a regression coefficient relabeled as a causal effect."
+  }
+}

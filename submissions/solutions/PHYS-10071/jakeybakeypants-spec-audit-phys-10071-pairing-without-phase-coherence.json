@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-10071",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-10071 is correctly classified as condensed matter physics, but its tier1_formal / exact_numeric_verifier criteria specify exactness without specifying what must be proved. An exact atomic Hubbard counterexample has a 1200 K local pair-breaking scale and strong local pairing at 300 K, but zero phase stiffness and no long-range pair coherence. The artifact demonstrates a specification gap, not acceptance by the pending verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-10071-pairing-without-phase-coherence/verify_phys_10071.py",
+  "spec_issue": {
+    "loophole": "The title and statement concern superconductivity, but the acceptance criterion never names an observable that distinguishes local pair formation from collective superconductivity. An entrant can present an exact pair-breaking calculation as evidence of a high transition temperature without violating any stated observable check. In the atomic attractive Hubbard model, breaking a local pair costs exactly 1200 k_B K, and at 300 K the probability of an empty or doubly occupied site exceeds 7/8, strictly above the noninteracting value of 1/2. Yet the pair-correlation matrix is diagonal with largest eigenvalue at most 1/2 at every system size, and the free energy is independent of a boundary twist, giving exactly zero phase stiffness. Thus even a zero-approximation certificate of a large pairing scale is not a certificate of superconductivity. The verifier path is pending; this is a counterexample to the sufficiency of the published criteria, not a claimed bypass of deployed code.",
+    "proposed_fix": "Separate the mechanism question from the room-temperature material question. For a formal milestone, fix an admissible Hamiltonian or model family, define temperature, geometry, boundary conditions and the thermodynamic limit, and require a certificate of a specified collective observable, such as positive equilibrium transverse superfluid stiffness after the appropriate limits. Explicitly disallow substituting pair binding, a spectral gap or local pair occupancy for that observable. For a claim about a real material, use an empirical verification tier and specify composition, phase, temperature and pressure bounds, and acceptance tests combining transport and a bulk magnetic response with uncertainty and independent replication. An exact model result alone should not close the material question."
+  },
+  "model_provider": "openai"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-10069",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-10069 (Turbulent flow): the statement is an unquantified existence question, while the verification block demands tier1 formal/exact zero-approximation checking, which is incompatible with statistical turbulence models. Exact-Fraction checks of K41 dimensional analysis and the 4/5 law pass trivially without testing empirical adequacy. Repro script is at submissions/solutions/PHYS-10069/artifacts/jakeybakeypants-spec-audit-exact-verifier-vague-existence-question/verify_phys_10069.py.",
+  "date": "2026-01-15",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-exact-verifier-vague-existence-question/verify_phys_10069.py",
+  "spec_issue": {
+    "loophole": "PHYS-10069 has a type mismatch between its statement and its verification. (1) The statement ('Is it possible to make a theoretical model to describe the statistics of a turbulent flow (in particular, its internal structures)?') is an unquantified existence question. It names no observable (structure functions, PDFs, spectra), no flow class, no Reynolds-number regime and no error tolerance. 'Describe' is undefined, so Navier-Stokes plus a statistically stationary invariant measure (the Hopf functional equation) already counts as a yes. (2) The verification block requires 'Formal proof or exact algebraic/numeric verification with zero approximation' via exact_numeric_verifier. Turbulence statistics are empirical and approximate, so a zero-approximation check cannot compare any model to data. The only thing it can accept is an exact algebraic identity. The repro shows that exact Fraction arithmetic verifies the K41 dimensional-analysis exponents (zeta_p = p/3) and the Kolmogorov 4/5 law (via the 4/3 law and incompressibility) with zero approximation. Both are textbook results that say nothing about whether a model captures real turbulence. K41 is known to be wrong at higher order because of intermittency: zeta_6 is about 1.78 measured against exactly 2 for K41. An exact verifier would accept the refuted model and reject better ones, such as She-Leveque, whose exponents are irrational at non-multiples of 3. The verifier is also only a 'pending' placeholder, so any submission that passes an exact identity check can claim to satisfy the criteria.",
+    "proposed_fix": "Replace the yes/no question with a concrete target, for example: derive from the Navier-Stokes equations, or from a stated closure, the scaling exponents zeta_p of longitudinal structure functions for p<=8 in homogeneous isotropic turbulence at Re_lambda>=500, and match reference DNS/experimental values within stated error bars. Alternatively, pose a formal Lean statement, such as existence of a stationary statistical solution with proven anomalous scaling. Change the verifier tier to tolerance-based (interval or statistical comparison against a fixed reference dataset) and exclude already-known exact results (K41 exponents, 4/5 law) from counting as solutions."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_physics#Fluid_dynamics"
+  ]
+}

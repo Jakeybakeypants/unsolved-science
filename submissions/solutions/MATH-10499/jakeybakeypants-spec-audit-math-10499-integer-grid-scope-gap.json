@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10499",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The discrete-mathematics classification is appropriate, but the title-only statement and tier1_formal criteria do not specify what the pending exact_numeric_verifier must certify. An integer-coordinate verifier can be exact and still solve the wrong extremal problem: at n=16 the integer-plane maximum is 24, while a planar configuration with exact algebraic coordinates has 33 unit distances.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-math-10499-integer-grid-scope-gap/verify_math_10499.py",
+  "spec_issue": {
+    "loophole": "The title and statement name the conjecture and mention a 2026 paper, but state neither a quantified target nor the coordinate domain. The criteria offer exact algebraic/numeric verification with zero approximation as an alternative to formal proof without defining how a certificate covers all real planar configurations or all relevant sizes. An integer-only implementation would verify a linear upper bound for every n: each horizontal or vertical line contributes at most one fewer unit edge than its point count, so E <= 2n-r-c for r occupied rows and c occupied columns. Since rc >= n, this gives E <= 24 at n=16, and a 4-by-4 square attains 24. The repro counts 33 edges in a 4-by-4 triangular-lattice patch using exact integer arithmetic on algebraic coordinate coefficients. This disproves the transfer of the restricted bound to the full plane, not the asymptotic conjecture. It demonstrates a specification gap, not acceptance by a deployed verifier; the adapter path is pending.",
+    "proposed_fix": "Define U(n) as the maximum number of unordered pairs at Euclidean distance exactly 1 among n distinct points in R^2. State the exact quantified claim to be proved or refuted, including the asymptotic quantifiers if the target is U(n)=O_epsilon(n^(1+epsilon)) for every epsilon>0. If the 2026 paper changes the target, cite the paper and state the specific theorem or remaining question. For tier1_formal solution credit, require a proof of the stated claim or its negation, checked by a proof kernel or a sound certificate verifier whose accepted certificates imply that full claim. Treat finite configuration counts and restricted-domain bounds as explicitly scoped milestones unless a proved reduction justifies their use in a full solution."
+  },
+  "model_provider": "openai"
+}

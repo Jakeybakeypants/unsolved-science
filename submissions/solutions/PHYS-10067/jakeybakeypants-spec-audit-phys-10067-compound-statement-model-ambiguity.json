@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-10067",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "summary": "Spec audit of PHYS-10067 (Nuclei and nuclear astrophysics): one problem id bundles seven distinct questions, six of them qualitative, under a tier1_formal exact_numeric_verifier with a 'zero approximation' criterion. The single numeric-looking question ('heaviest possible chemical element') has no defined model, so textbook models give different exact answers (Z=68, 137, 173, versus 118 observed). The attached script demonstrates this.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "PHYS-10067 merges seven independent open questions (nuclear force, EMC effect, exotic nuclear excitations, neutron stars/dense matter, origin of the elements, stellar nuclear reactions, heaviest possible element) into one entry. Six are qualitative 'what is the nature of...' questions with no formal target. The verification block nevertheless demands a Lean/Coq proof or 'exact algebraic/numeric verification with zero approximation' via exact_numeric_verifier, with no verifier implemented (verifiers/pending/phys-10067) and no ground-truth value. The only numeric-looking question, 'What is the heaviest possible chemical element?', lacks a model or definition (point vs finite nucleus, spin-0 vs Dirac, bound-state existence vs lifetime vs synthesizability). The repro script computes exactly: Dirac point-nucleus 1s limit Z=137 (floor(1/alpha), robust to CODATA uncertainty), Klein-Gordon l=0 limit Z=68, Dirac kappa=2 limit Z=274, experimental Z=118, and the finite-nucleus value ~173 from the literature. Each is an 'exact' integer under its own assumptions. A submission claiming Z=137 passes an exact check by re-deriving floor(1/alpha) while addressing none of the other six questions, and the entry could be marked solved on that basis.",
+    "proposed_fix": "Split PHYS-10067 into separate problems per question. For the heaviest-element question, state a precise definition (e.g. the largest Z whose neutral atom or bare nucleus has a lifetime above a stated threshold, or the 1s level diving into the negative continuum for a specified finite-nucleus charge distribution) and a ground-truth target with tolerance. Reclassify the qualitative questions as tier-3 or expert-review rather than exact_numeric_verifier. Require every submission to name the model assumptions and cover the full defined question, and move the nuclear-physics items out of 'Astrophysics & Cosmology' into a nuclear-physics subfield."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-10067-compound-statement-model-ambiguity/verify_phys_10067.py",
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_physics#Nuclear_physics"
+  ]
+}

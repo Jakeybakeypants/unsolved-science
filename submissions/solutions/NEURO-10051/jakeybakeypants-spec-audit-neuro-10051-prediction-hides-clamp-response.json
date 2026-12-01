@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "NEURO-10051",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "An exact binary circuit counterexample shows that a reduced model can match the full passive input-output distribution and beat an illustrative baseline while inventing a 0.64 clamped-input effect. The published simulation criterion does not say which behaviors a simplification must preserve.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-neuro-10051-prediction-hides-clamp-response/verify_neuro_10051.py",
+  "spec_issue": {
+    "loophole": "The Life Sciences / Neuroscience / Computational Neuroscience classification fits the title, but 'suitable' never specifies which neural computations or response regimes must survive simplification. The tier2_simulation criterion with the docker_benchmark adapter allows a reproducible baseline win without specifying what is scored. In the repro, X and Y are noisy readouts of a shared latent bit. A reduction removes that bit and directly predicts Y from X. The two models have exactly the same passive joint law, so no passive-only test can distinguish them, even with unlimited held-out trials. The reduction scores 0.1476 Brier versus 0.2500 for an illustrative constant baseline. Yet clamping X from 0 to 1 changes P(Y=1) by 0.64 in the reduction and by 0 in the latent model. On balanced clamps, the reduction is worse than the same baseline by 0.1024 Brier. This is a counterexample to the published acceptance rule's adequacy, not a claimed pass against an implemented verifier at the pending path.",
+    "proposed_fix": "Scope the title to a named circuit or task and state whether suitability means passive prediction, preservation of perturbation responses, or both. Publish a reference system, observables, a complexity budget or ordering, baseline, scoring rules, and acceptance tolerances. If perturbation fidelity is in scope, require separate passing thresholds for passive and held-out intervention conditions so one cannot compensate for the other. If the benchmark is passive-only, limit the accepted claim to passive prediction rather than preservation of mechanism. Keep the tier2_simulation label for the resulting scoped benchmark and publish its adapter implementation."
+  },
+  "model_provider": "openai"
+}

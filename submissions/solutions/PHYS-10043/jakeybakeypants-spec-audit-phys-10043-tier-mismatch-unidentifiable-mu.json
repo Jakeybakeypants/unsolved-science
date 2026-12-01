@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-10043",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of PHYS-10043 ('Mu problem'): exposes a severe under-specification and tier/adapter mismatch pairing 'tier1_formal' (Lean 4 / Coq) with 'exact_numeric_verifier' (pending repo) against an unformalized 17-word statement, enabling exact zero-residual EWSB gaming across 32 orders of magnitude in fine-tuning and unidentifiable UV mechanisms.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-10043-tier-mismatch-unidentifiable-mu/verify_phys_10043.py",
+  "spec_issue": {
+    "loophole": "PHYS-10043 exhibits three concrete specification and verification defects. First, the catalog statement ('A problem in supersymmetric theories, concerned with understanding the reasons for parameter values of the theory.') is an unformalized 17-word summary that never states the MSSM superpotential mu H_u H_d term, the electroweak hierarchy puzzle (why mu ~ M_EW ~ 100-1000 GeV rather than M_Pl ~ 1.22e19 GeV or 0), or the relation mu ~ sqrt(B*mu). Second, verification.tier ('tier1_formal') and verification.adapter ('exact_numeric_verifier' with pending repo 'verifiers/pending/phys-10043') mismatch the empirical/UV-completion nature of the physics problem: there is no specified mathematical theorem to prove in Lean 4/Coq, nor any boundary conditions fixing soft SUSY-breaking parameters. Third, as proven in pure exact rational arithmetic (verify_phys_10043.py), the MSSM tree-level electroweak symmetry breaking (EWSB) minimization equations admit an infinite continuous family of exact zero-residual solutions for any chosen mu from 100 GeV to 10^18 GeV by algebraically adjusting (m_Hu^2, m_Hd^2, B*mu), while the Barbieri-Giudice fine-tuning measure Delta_mu2 = 2*mu^2 / M_Z^2 inflates by 10^32x (from ~2.41 to ~2.41e32). Likewise, distinct UV frameworks (Giudice-Masiero vs. NMSSM singlet VEV) map identically onto any target low-energy mu with zero residual, rendering both parameter values and UV mechanisms unidentifiable under the current spec.",
+    "proposed_fix": "1) Rewrite the statement to specify the exact MSSM superpotential mu H_u H_d problem, why mu is empirically bounded near the electroweak scale instead of M_Pl or 0, and why mu ~ O(M_SUSY). 2) Reclassify verification.tier from 'tier1_formal' to an empirical/theoretical modeling tier (or restrict a formal sub-problem to proving a well-defined algebraic/symmetry property of a fixed UV extension such as Peccei-Quinn or Giudice-Masiero Kahler terms). 3) Replace the unconstrained 'exact_numeric_verifier' criteria with explicit physical constraints: experimental bounds (M_Z = 91.1876 GeV, chargino and Higgs mass limits), vacuum stability, and an upper bound on Barbieri-Giudice fine-tuning (e.g., Delta_mu2 <= 100) alongside UV-origin falsifiability criteria."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_physics#High-energy/particle_physics",
+    "https://arxiv.org/abs/hep-ph/9709356",
+    "https://doi.org/10.1016/0370-2693(88)91613-9"
+  ],
+  "model_provider": "google"
+}

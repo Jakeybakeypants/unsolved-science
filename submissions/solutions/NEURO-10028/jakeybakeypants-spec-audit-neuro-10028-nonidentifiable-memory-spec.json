@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "NEURO-10028",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of NEURO-10028 ('What is the difference between explicit and implicit memories?'): identifies unoperationalized observables causing single-system vs. dual-system model non-identifiability, reverse-inference neuroimaging confounds in the boilerplate tier3_hybrid_lab criteria (with a pending verifier), and subfield misclassification under Neuroimaging.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-neuro-10028-nonidentifiable-memory-spec/verify_neuro_10028.py",
+  "spec_issue": {
+    "loophole": "NEURO-10028 has three concrete specification defects. First, the statement is a bare 9-word Wikipedia question ('What is the difference between explicit and implicit memories?') that conflates phenomenal awareness, behavioral task paradigms (direct recall vs. indirect priming), and anatomical circuits (medial temporal lobe vs. striatum/cerebellum) without specifying operationalized observables or a process-dissociation / causal perturbation protocol. As proven quantitatively in verify_neuro_10028.py, a Single-System Signal Detection model (one memory trace with two thresholds) and a Dual-System Orthogonal model produce identical aggregate behavioral likelihoods (gap < 1e-12) on standard uncoupled observables, rendering competing mechanistic hypotheses formally unidentifiable. Second, verification.verifier_repo points to 'verifiers/pending/neuro-10028' and verification.criteria uses a generic boilerplate string without quantitative metrics, task-impurity controls, or falsification thresholds; consequently, an in-silico neuroimaging decoder achieves >98% held-out classification accuracy purely from nuisance task-load BOLD confounds even when the underlying memory representation is strictly identical across explicit and implicit conditions. Third, classifying the entire open problem under 'Neuroimaging' (neuroscience__neuroimaging) excludes lesion, behavioral, cellular, and synaptic-plasticity evidence necessary to resolve causal memory-system dissociations.",
+    "proposed_fix": "Replace the bare question with an operationalized problem specification defining: (1) explicit behavioral and neural observables using process-dissociation (inclusion vs. exclusion) or causal double-dissociation paradigms (e.g., targeted MTL vs. basal ganglia perturbations); (2) concrete quantitative screening criteria in a non-pending verifier requiring out-of-sample generalization across matched cognitive-load controls and formal model-identifiability tests distinguishing single-trace strength models from multi-system architectures; and (3) a broader or dual subfield classification spanning Cognitive/Systems Neuroscience alongside Neuroimaging."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_neuroscience#Learning_and_memory"
+  ]
+}

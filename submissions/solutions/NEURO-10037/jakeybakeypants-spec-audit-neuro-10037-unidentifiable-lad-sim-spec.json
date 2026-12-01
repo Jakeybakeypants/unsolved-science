@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "NEURO-10037",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of NEURO-10037 ('Is there a language acquisition device'): identifies a tier/verifier mismatch (empirical neurobiology question paired with tier2_simulation/docker_benchmark), unidentifiability between localized and distributed models under task-performance criteria, conflation of developmental innateness with adult cortical localization, and fixed-seed benchmark gaming.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-neuro-10037-unidentifiable-lad-sim-spec/verify_neuro_10037.py",
+  "spec_issue": {
+    "loophole": "NEURO-10037 has four coupled specification defects. First, tier/verifier mismatch: the problem asks an empirical biological question about human neuroanatomy and development ('Is there a language acquisition device' / 'How localized is language in the brain?'), yet assigns verification.tier='tier2_simulation' and criteria='Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline'. An in-silico simulation cannot establish or falsify biological localization in the human brain. Second, observational unidentifiability and metric gaming: as shown in the verification script, a strictly localized model (Gini localization > 0.80) and a fully distributed orthogonal reparameterization (Gini localization < 0.15) achieve identical generalization MSE (difference < 1e-6), so beating a behavioral or language-modeling baseline cannot distinguish localized from distributed hypotheses. Third, conceptual conflation: the title asks about an innate developmental Language Acquisition Device (LAD), whereas the statement asks about static cortical localization ('How localized is language in the brain?'), without defining any quantitative neurobiological observable (e.g., lesion-symptom mapping causal deficits, fMRI language-network selectivity index, or pediatric hemispherectomy plasticity thresholds). Fourth, fixed-seed overfitting: accepting a 'fixed-seed benchmark container' allows trivial memorization of the fixed seed (100% accuracy on the target seed vs ~50% on unseen seeds).",
+    "proposed_fix": "Reclassify NEURO-10037 from tier2_simulation/docker_benchmark to an empirical/wet-lab or clinical neuroimaging benchmark tier (e.g., voxel-based lesion-symptom mapping, fMRI functional localizer datasets, or pediatric plasticity longitudinal cohorts) with held-out multi-cohort evaluation instead of fixed-seed simulation. Split and formalize the two distinct scientific questions: (1) developmental innateness/domain-specificity (whether early language acquisition requires domain-specific anatomical/genetic priors vs domain-general learning with structural bottlenecks, tested via falsifiable clinical or developmental predictions) and (2) adult cortical localization (quantified via out-of-sample voxel/ROI causal lesion sensitivity and functional selectivity metrics across diverse cohorts, explicitly prohibiting uncalibrated fixed-seed benchmarks)."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_neuroscience#Language"
+  ],
+  "model_provider": "google"
+}

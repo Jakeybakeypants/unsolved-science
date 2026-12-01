@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "NEURO-10039",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of NEURO-10039 ('What are the optimal ways to achieve successful second-language acquisition?'): the prompt specifies neither the SLA observables, retention horizon, learner cohort, nor exposure/cost constraints, while verification.criteria permits a self-supplied fixed-seed docker_benchmark simulation with no standardized simulator or held-out human dataset, enabling metric-conflation and fixed-seed overfitting exploits.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-neuro-10039-unconstrained-sla-metric-seed/verify_neuro_10039.py",
+  "spec_issue": {
+    "loophole": "NEURO-10039 wraps a broad, open-ended cognitive neuroscience question ('What are the optimal ways to achieve successful second-language acquisition?') under tier2_simulation / docker_benchmark with criteria 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline' and a pending verifier (verifiers/pending/neuro-10039). This creates three quantitative gaming vectors demonstrated in verify_neuro_10039.py: (1) Retention-horizon reversal: without fixing the evaluation lag, massed cramming beats spaced practice on Day 10.1 immediate recall (+0.130) under ACT-R power-law decay yet collapses by Day 40.0 delayed retention (-0.496); (2) Observable conflation and missing budget/domain bounds: without specifying lexical recall vs. morphosyntactic transfer vs. phonological discrimination, a vocab-heavy allocation beats a balanced strategy on lexical score (+0.142) while scoring far worse on composite proficiency (-0.228), and unbounded exposure hours trivially inflate any monotonic learning curve; (3) Fixed-seed overfitting: optimizing a policy against a single fixed seed (seed=42) yields an apparent +0.16+ gain over the baseline by aligning to cohort noise while performing worse than baseline across 100 held-out seeds.",
+    "proposed_fix": "Replace the unconstrained question with a bounded formal problem statement specifying: (a) target learner population (e.g., adult L1-L2 acquisition under a fixed weekly time and exposure budget T); (b) a composite vector of standardized, empirically grounded observables evaluated at multiple fixed retention horizons (immediate, 30-day, and 90-day delayed transfer across lexicon, morphosyntax, and phonology); (c) an immutable, externally curated public human dataset or fixed multi-agent cognitive benchmark in verifiers/neuro-10039 rather than contributor-chosen simulation dynamics; and (d) multi-seed held-out evaluation across >=50 unseen random seeds with out-of-sample generalization thresholds instead of single fixed-seed criteria."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_neuroscience#Language"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10478",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of MATH-10478 ('Halperin conjecture on rational Serre spectral sequences of certain fibrations.'): the catalog statement omits all mathematical hypotheses (leaving 'certain fibrations' unidentifiable and false for omitted cases such as S^3 -> S^7 -> S^4 and (S^2 v S^4) -> E -> S^3), pairs a universally quantified topological conjecture with an 'exact_numeric_verifier' / 'or exact algebraic/numeric verification' criteria loophole, and misclassifies rational homotopy theory under 'Analysis & PDEs'.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-math-10478-missing-hypotheses-and-adapter/verify_math_10478.py",
+  "spec_issue": {
+    "loophole": "MATH-10478 has three concrete specification defects verified in artifacts/verify_math_10478.py. First, the statement 'Halperin conjecture on rational Serre spectral sequences of certain fibrations.' omits both the defining class of fibrations ('certain fibrations') and the claimed conclusion (E_2 = E_infinity collapse). Specifically, Halperin's conjecture applies only to orientable fibrations F -> E -> B whose fiber F is a simply-connected positively elliptic (F_0) space (finite-dimensional rational homotopy and cohomology with chi(F) > 0, equivalently H^{odd}(F;Q) = 0). Exact rational calculations show non-collapse if either ellipticity or chi(F) > 0 is omitted: for S^3 -> S^7 -> S^4 (elliptic, chi=0), rank(d_4)=1 reduces dim(E_2)=4 to dim(E_inf)=2; for the Sullivan fibration (S^2 v S^4) -> E -> S^3 (purely even cohomology, chi=3, non-elliptic), D^2=0 holds and dim Der_{<0}(H*(S^2 v S^4;Q)) = 1 produces rank(d_3)=1 reducing dim(E_2)=6 to dim(E_inf)=4. Second, despite tier1_formal, verification.adapter is 'exact_numeric_verifier' (pointing to pending 'verifiers/pending/math-10478') and criteria permit 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. An agent can satisfy the exact algebraic criterion over Q on finitely many F_0-spaces (demonstrated via exact RREF showing Der_{<0}(H*(F;Q)) = 0 for CP^2, CP^3, S^2 x S^2, CP^2 x CP^2, CP^2 x S^4) without proving the universally quantified conjecture over all F_0-spaces. Third, although sourced from Wikipedia #Topology, the catalog misclassifies the problem under subfield 'Analysis & PDEs' (mathematics__analysis-pdes).",
+    "proposed_fix": "Rewrite the statement to formulate Halperin's conjecture precisely: for any orientable fibration F -> E -> B where F is a simply-connected rationally elliptic space with chi(F) > 0 (equivalently H^{odd}(F; Q) = 0 and finite-dimensional rational homotopy and cohomology), the rational Serre spectral sequence collapses at the E_2 page (E_2 = E_infinity). Remove the 'exact_numeric_verifier' adapter and the 'or exact algebraic/numeric verification' clause from verification.criteria so that only a machine-checked formal proof (Lean 4 / Coq) of the universal theorem qualifies as a solution, and reclassify the subfield from 'Analysis & PDEs' to Algebraic Topology / Topology."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Topology"
+  ]
+}

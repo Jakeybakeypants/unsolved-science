@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10480",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "On CP^2 × T^4, two classifying maps give exactly equal ordinary signatures (0 and 0) but different degree-four higher signatures (+1 and −1). This demonstrates two omissions in the published criterion: it does not specify which cohomology classes must be tested or how the classifying maps must be matched.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-math-10480-ordinary-signature-blind-spot/verify_math_10480.py",
+  "spec_issue": {
+    "loophole": "The truncated title and catalog statement do not define the observable, and the tier1_formal criteria offer exact algebraic/numeric verification without specifying a universal certificate or even the cohomology classes to compare. The exact_numeric_verifier adapter is listed at a pending path, so this is a specification-level false-pass witness, not a claim about deployed code. On the same oriented manifold M = CP^2 × T^4, take the projection to BZ^4 = T^4 and its composition with a reflection of one torus coordinate. Both maps classify the universal cover, and the identity on M is an orientation-preserving homotopy equivalence. The unit-class pairing is exactly zero for both, while pairing the L-class with the pullback of a fixed degree-four generator gives +1 and −1. Thus an exact check restricted to ordinary signatures can miss the distinction altogether. Conversely, requiring equality for arbitrary independently chosen classifying maps would incorrectly reject the intended theorem: the identity does not intertwine these two markings. Neither issue is a matter of numerical precision.",
+    "proposed_fix": "Keep the Formal Sciences / Mathematics / Geometry & Topology classification and use the full title 'Novikov conjecture: homotopy invariance of higher signatures'. Specify the universal statement: for every discrete group G, closed oriented smooth manifolds M and N, orientation-preserving homotopy equivalence h: M → N, map f: N → BG, and rational cohomology class a on BG, the top-degree pairings of L(TM) with (f ∘ h)*a and L(TN) with f*a are equal. Keep tier1_formal only with an adapter that checks a proof of this precise statement, or an exact certificate with a formally justified implication to it. Finite exact checks should count only toward explicitly scoped milestones, not as verification of the conjecture."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/Novikov_conjecture"
+  ],
+  "model_provider": "openai"
+}

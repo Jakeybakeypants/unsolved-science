@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "NEURO-10050",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "A deterministic circuit counterexample exposes two gaps in the written tier2 criterion: trial-index replay beats the public baseline without reading any stimulus, and held-out readout accuracy cannot distinguish recurrent processing from a stateless shortcut. A paired internal intervention separates them on every test trial.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-neuro-10050-fixed-seed-mechanism-blindness/verify_neuro_10050.py",
+  "spec_issue": {
+    "loophole": "The title asks how collective neuronal dynamics process information. Life Sciences / Neuroscience / Computational Neuroscience is an appropriate classification, but the tier2_simulation criterion for docker_benchmark only calls for reproducibility or a fixed-seed benchmark that beats a public baseline. It does not define a neural observable, require evaluation on verifier-controlled inputs, or specify evidence that distinguishes mechanisms. The reproduction constructs a 16-unit recurrent XOR ring whose readout after 15 updates equals stimulus parity. An input-blind table keyed by public trial index scores 100%, beating the public majority baseline by more than 45 percentage points, then scores near chance on 4,096 disjoint stimuli. A stateless parity readout still scores 100% on both unperturbed sets, yet scores 0% when an internal state bit is flipped immediately before the final update: the circuit readout reverses on every paired trial. Thus a private split addresses replay but does not, by itself, identify the dynamics. This is a counterexample to the written acceptance criterion, not a claim that an implemented verifier accepted either submission; the listed verifier path is pending.",
+    "proposed_fix": "Scope the title and tier2 claim to a defined circuit, stimulus ensemble, neural observable, and falsifiable dynamical hypothesis. Ship an organizer-controlled docker_benchmark runner that freezes the candidate before issuing hidden, shuffled trials and computes metrics outside the container. Require separate, prespecified thresholds for held-out stimulus predictions and paired responses to interventions on defined units and times, with matched sham trials and uncertainty evaluated at the independent trial or circuit level. Compare against both a simple predictive baseline and a shortcut matched on unperturbed readout; design the intervention set to distinguish the candidate mechanisms before scoring. If only unperturbed outputs are available, label the result a predictive benchmark milestone rather than verification of a mechanism."
+  },
+  "model_provider": "openai"
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10509",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "MATH-10509's Tier 1 criteria specify neither a canonical theorem nor an axiom policy. A target-independent Lean witness shows how an unrestricted axiom can make even False type-check. The script quantifies the same gap with exact truth tables; it does not claim acceptance by the pending adapter.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-math-10509-untrusted-axiom-proof-bypass/verify_math_10509.py",
+  "spec_issue": {
+    "loophole": "The Formal Sciences / Mathematics / Analysis & PDEs record names Talagrand's convexity conjecture in a truncated title, but the statement supplies no proposition, definitions, quantifiers, or hypotheses. Even after a reviewer independently identifies the intended proposition, the published tier1_formal criterion does not require checking the transitive axiom dependencies of a Lean or Coq proof. Lean can type-check a theorem of any supplied proposition P relative to an extra axiom of type (P : Prop) → P, including a theorem of False. A check that only rebuilds the PR and confirms the theorem's type therefore cannot distinguish this certificate from a proof in the intended foundations. The script emits the Lean witness and separately checks the logical gap exhaustively: 15 of 16 oracle-certified finite universal claims have counterexamples. The adapter is labeled exact_numeric_verifier and its repository path is pending; this is a defect in the published acceptance contract, not a demonstrated bypass of a deployed verifier.",
+    "proposed_fix": "Replace the title fragment and attribution-only statement with a source-linked, fully quantified conjecture and pin a maintainer-owned formal target. Use a formal-proof adapter for Tier 1: check the artifact against that target in a pinned environment, inspect transitive theorem dependencies, and reject unapproved axioms and admitted proofs, including those imported through dependencies. Allow exact computation as a full solution only if a checked proof establishes that its certificate entails the entire pinned statement. Otherwise treat exact instance checks as milestone evidence, not Tier 1 verification."
+  },
+  "model_provider": "openai"
+}

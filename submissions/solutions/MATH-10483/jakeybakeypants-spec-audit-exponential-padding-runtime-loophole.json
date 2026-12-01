@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10483",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The posted specification does not bind polynomial runtime to the length of a standard knot-diagram encoding. Exponential padding lets a known exact recognizer satisfy a polynomial bound in the inflated input length without resolving the standard problem. The reproduction checks the framing and quantifies the size gap with exact integers.",
+  "date": "2026-11-30",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-exponential-padding-runtime-loophole/verify_math_10483.py",
+  "spec_issue": {
+    "loophole": "The statement asks whether unknots can be recognized in polynomial time, but the posted acceptance criteria do not specify the input encoding, the size parameter, or which preprocessing costs count. Let x be an ordinary explicit knot-diagram encoding of bit length n, with at most n crossings. Encode the same diagram as 1^n 0 x followed by exactly 2^(n^3) zero bits. This is a uniquely decodable encoding with polynomial-time validation in its own length L. A known deterministic exact unknot recognizer has a conservative time bound of 2^(O(n^2)) on the core, which is polynomial in L because L >= 2^(n^3). The resulting algorithm is exact on every padded diagram, not merely on a test set. But constructing the padded representation already costs at least 2^(n^3) bit writes, so this proof does not give a polynomial-time algorithm on ordinary knot diagrams. This is a gap in the stated acceptance criteria, not a claim that the pending verifier has accepted a submission.",
+    "proposed_fix": "Fix a standard explicit knot-diagram encoding, or require polynomial-time translations in both directions between any proposed encoding and the standard one. State the decision problem as accepting exactly the diagrams of the unknot, over all valid diagram inputs. For an affirmative solution, require a proof of correctness and a uniform worst-case deterministic polynomial bit-time bound measured in the original input length, including all conversions and preprocessing. Exact computations may support that proof but finite exact checks alone do not establish either universal correctness or the asymptotic bound."
+  },
+  "references": [
+    "https://arxiv.org/abs/math/9807016"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-10063",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-10063, ‘Fast radio bursts (FRBs),’ is correctly classified under Astrophysics & Cosmology, but its tier1_formal and exact_numeric_verifier pairing does not distinguish an exact fit to observed burst histories from an explanation of intrinsic repetition. The artifact constructs two populations with exactly the same finite-follow-up timestamp law but intrinsic repetition fractions of 25% and 100%.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-10063-finite-followup-hides-repeaters/verify_phys_10063.py",
+  "spec_issue": {
+    "loophole": "The statement does not distinguish ‘no repeat was detected’ from ‘the source never repeats,’ and the verification criteria prescribe exactness without defining any observable, observation protocol, or model-discrimination requirement. Consider a cohort monitored perfectly from its first burst through slot 12. In both populations, one quarter of sources repeat rapidly with the same randomized gap law. The remaining three quarters are permanently terminal in one population and have repeat gaps of 13 or 24 slots in the other. Exact rational enumeration gives total variation zero for the full censored timestamp histories, not just for repeat counts. Both models therefore give the same likelihood for every independently sampled cohort history under this protocol, although their ever-repeat fractions differ by 75 percentage points. For any finite horizon the slow gaps can be placed beyond it. An exact history-fit check cannot resolve the distinction, and the published criteria say nothing that would require it to do so. This is a counterexample to the sufficiency of the specification, not a claim that the pending verifier accepts a submission.",
+    "proposed_fix": "Separate the empirical cause and population questions from formal results about explicitly stated models. For the empirical repetition task, specify the trigger and source-selection policy, exposure windows, detection efficiency, censoring, target estimand, and an uncertainty-aware acceptance rule on held-out observations. Use the probability of a detected repeat within a declared exposure as the endpoint unless an intrinsic ever-repeat fraction is identifiable under a justified and explicit waiting-time tail restriction or independent physical evidence. If retaining tier1_formal and exact_numeric_verifier, define a narrower theorem or exact predicate, such as identifiability under stated assumptions, and do not count its verification as establishing an astrophysical cause."
+  },
+  "model_provider": "openai"
+}

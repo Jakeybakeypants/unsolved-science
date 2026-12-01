@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "NEURO-10027",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of NEURO-10027 ('Where do our memories get stored and how are they retrieved again?'): identifies a tier/verifier mismatch (empirical biological localization reduced to an unpinned contributor_local docker simulation), complete non-identifiability of storage locus from retrieval accuracy, and a fixed-seed memorization exploit.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-neuro-10027-unidentifiable-memory-benchmark/verify_neuro_10027.py",
+  "spec_issue": {
+    "loophole": "NEURO-10027 has three concrete specification loopholes. First, tier/verifier mismatch: the problem asks an empirical neurobiological localization and mechanism question ('Where do our memories get stored and how are they retrieved again?'), yet verification is assigned to tier2_simulation (adapter: docker_benchmark, verifier_repo: verifiers/pending/neuro-10027, compute_runs_on: contributor_local) with criteria requiring only 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline' and no biological ground-truth dataset, anatomical localization observable, or causal perturbation test. Second, mechanistic non-identifiability: retrieval performance alone cannot distinguish incompatible storage architectures. As demonstrated quantitatively in verify_neuro_10027.py, a strictly localized slot store (ablation footprint = 1/K = 0.0625 of weights) and a globally distributed Hadamard-mixed associative matrix (ablation footprint = 1.000 of weights) both beat the Hebbian baseline and achieve identical 1.0000 exact retrieval accuracy despite maximally opposite storage localization. Third, fixed-seed local gaming: permitting a contributor_local fixed-seed benchmark without held-out evaluation seeds allows a zero-generalization lookup table to score 1.0000 exact recall on the fixed seed (beating the baseline) while collapsing to near-zero accuracy on unseen seeds.",
+    "proposed_fix": "Reclassify NEURO-10027 away from standalone tier2_simulation/docker_benchmark (or decompose it into empirical subproblems grounded in causal perturbation / engram-labeling datasets such as optogenetic activation/silencing, multi-region Neuropixels recordings, and lesion-dissociation benchmarks). Require any computational model submitted under a simulation milestone to: (1) be evaluated by an automated held-out multi-seed harness rather than contributor-local fixed seeds; (2) predict falsifiable biological observables beyond retrieval accuracy (such as anatomical distribution of engram cells, synaptic weight turnover, and graded degradation under targeted ablation); and (3) pin a concrete verifier repository before accepting submissions."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_neuroscience#Learning_and_memory"
+  ]
+}

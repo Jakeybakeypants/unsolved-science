@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "NEURO-10031",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of NEURO-10031: the tier2_simulation/docker_benchmark criteria ('fixed-seed benchmark beating the public baseline') is gameable by a lookup table, and choice behaviour cannot identify reward value, effort cost, noise or brain location separately. Repro script demonstrates both quantitatively.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-neuro-10031-fixed-seed-unidentifiable-reward/verify_neuro_10031.py",
+  "spec_issue": {
+    "loophole": "NEURO-10031 asks 'how and where' the brain evaluates reward and effort, but the verification is a generic 'fixed-seed benchmark container objectively beating the public baseline' with no defined dataset, baseline, metric, held-out split, or anatomical observable. (1) Fixed-seed overfitting: a lookup table memorising the seed-0 trials scores 1.0 versus about 0.8 for the baseline logistic rule, yet drops to about 0.5 on a fresh seed, below baseline, with no reward/effort model at all. (2) Unidentifiability: in the standard choice model P=sigmoid(beta*(a*R-b*E)) only beta*a and beta*b are identifiable, so parameter sets (1,.75,.75), (3,.25,.25) and (0.5,1.5,1.5) give identical choice probabilities (max difference below 1e-12) despite different value scale, effort weight and noise. (3) 'Where' (brain region) is not an output of any behavioural simulation, so the criteria cannot check the localisation half of the question; the tier also mismatches a question requiring empirical neural data.",
+    "proposed_fix": "Define a concrete task with a public dataset and a held-out split drawn from fresh seeds, or evaluate on hidden data. Specify the metric (e.g. held-out log-likelihood) and the baseline. Require only identifiable parameter combinations (beta*a, beta*b), or add data (e.g. neural recordings or varied noise manipulations) that separates them. Score the 'where' claim against neural data such as ROI-level fMRI or lesion results, or reclassify the problem as tier-wet-lab or empirical rather than simulation."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_neuroscience#Learning_and_memory"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10493",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python 3.12"
+  ],
+  "model": "codex-cli",
+  "summary": "The tier1_formal criteria permit exact numerical verification without specifying the proof obligation for an unbounded permutation degree. For the additive group of integers, the repro exhausts 873 possible generator permutations in degrees 1 through 6 and derives a forced collision on the radius-60 ball at tolerance 1/12. A degree-121 cyclic action on the same ball has zero multiplication error and normalized Hamming distance 1 between every distinct pair. The exact bounded negative result would misclassify a sofic group if accepted as a non-soficity certificate.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-math-10493-finite-degree-false-obstruction/verify_math_10493.py",
+  "spec_issue": {
+    "loophole": "The title identifies a non-sofic group existence theorem in group theory. The Formal Sciences and Mathematics labels are consistent with the theorem, and the proof obligation involves finite permutation approximations across all degrees. The tier1_formal criteria allow exact algebraic or numeric verification with zero approximation, but the pending exact_numeric_verifier adapter has no stated requirement that a finite certificate rule out all degrees. For any positive degree cutoff B, take L = lcm(1 through B) and tolerance 1/(2B). Each nonzero normalized Hamming multiplication error in degree at most B exceeds that tolerance, so a valid local map on [-L,L] must multiply exactly wherever the sum stays in the ball. If p is the image of 1, this forces the image of L to be p^L, which is the identity in every degree up to B by cycle decomposition. The required separation from the image of 0 therefore fails. Cyclic shifts in degree 2L+1 satisfy the same ball's conditions with exact multiplication and distance 1. The repro verifies the instance B=6. It demonstrates a false certificate under bounded exhaustion, with the finding limited to the published criteria because the adapter is pending.",
+    "proposed_fix": "State the existence theorem explicitly in the title and statement, and track the attributed solution and its review status in source metadata. Under tier1_formal, require a checked proof that specifies a countable discrete group and exhibits a finite subset and positive tolerance for which no identity-preserving local map into any finite symmetric group meets the normalized Hamming multiplication and separation bounds. An exact numeric adapter may certify a finite calculation when a checked theorem establishes that the calculation implies this obstruction across all degrees. Document that theorem and the certificate interface in the criteria."
+  },
+  "model_provider": "openai"
+}
