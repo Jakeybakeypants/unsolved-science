@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXC-30185",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of ARXC-30185 (arXiv:2607.04129v1, autonomous driving analytical model and system software). The entry is a position/survey paper with a truncated statement, but it is paired with tier1_formal / exact_numeric_verifier and a generic 'Lean/Coq or exact numeric' criterion. No theorem, model or acceptance target is defined, so the verifier is under-determined. A repro shows that per-task checks (C<=D) pass while end-to-end data age is 101 ms against a 10 ms consumer deadline. The age also varies (92 vs 101 ms) across offsets with identical (T,C,D).",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-arxc-30185-chain-latency-vs-task-deadline-gap/verify_arxc_30185.py",
+  "spec_issue": {
+    "loophole": "ARXC-30185 is a research-directions paper whose statement is truncated mid-sentence. It is assigned tier1_formal with adapter exact_numeric_verifier and the generic criterion 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. The verifier_repo is 'pending'. (1) Unidentified target: no theorem, system model, chain semantics (implicit vs LET vs explicit communication), or quantity to be bounded is specified. Any trivially true exact identity, e.g. Fraction(1,2)+Fraction(1,3)==Fraction(5,6), satisfies the criterion as written. (2) Conflated observables: the source text says temporal correctness cannot be captured by individual task execution time or deadline, but the only exact checks a task-level verifier can run are of that kind. In the repro, a slow stage (T=100, C=1) feeds a fast stage (T=10, C=1). Every task satisfies C<=D with utilization 0.11, yet the exact end-to-end max data age is 101 ms, over 10x the consumer deadline and above every individual deadline, violating any chain requirement below 100 ms. (3) Non-identifiability: with identical (T,C,D) for all tasks, changing only the release offset of the actuator task changes the exact max data age from 101 ms (offset 0) to 92 ms (offset 1). The task-level tuple therefore does not determine the chain-level observable, and a submission could pick favorable offsets or semantics to pass. (4) Tier/problem mismatch: an open-ended survey of research directions has no single formally verifiable claim, so tier1_formal with zero-approximation numeric verification cannot meaningfully score it.",
+    "proposed_fix": "Replace the survey abstract with one or more concrete, self-contained problems, for example 'give a tight exact upper bound on worst-case data age/reaction time for a cause-effect chain of periodic tasks (T_i, C_i, offsets phi_i, communication semantics X) over all offsets'. State the system model and communication semantics explicitly, and require the verifier to take the full chain (periods, execution times, offsets, semantics) as input and to compute the end-to-end metric by exact rational or integer arithmetic over the hyperperiod. Reject task-only deadline checks as evidence. Alternatively require a Lean/Coq proof of a stated theorem. Publish the verifier in verifiers/arxc-30185 with hidden test chains instead of 'pending', and fix the truncated statement."
+  },
+  "references": [
+    "http://arxiv.org/abs/2607.04129v1"
+  ]
+}

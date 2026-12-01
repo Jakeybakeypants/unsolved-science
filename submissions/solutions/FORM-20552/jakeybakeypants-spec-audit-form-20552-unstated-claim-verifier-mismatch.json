@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20552",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-20552 ('On an open problem of Guo-Skiba'): the catalog contains no formal mathematical statement, links to a pending verifier (verifiers/pending/form-20552), and pairs tier1_formal with exact_numeric_verifier plus a disjunctive acceptance rule allowing exact numeric/algebraic checks in place of a formal proof, which cannot verify universal algebraic statements.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20552-unstated-claim-verifier-mismatch/verify_form_20552.py",
+  "spec_issue": {
+    "loophole": "FORM-20552 exhibits three coupled specification defects. First, the statement field ('Peer-reviewed open frontier (2016, 3 citations) in Mathematics > Algebra. Ready for anti-loophole formalization, benchmarking, or verifiable breakthroughs.') is an uninformative 144-character catalog template containing zero mathematical definitions, quantifiers, or target predicates, while the title ('On an open problem of Guo-Skiba', DOI 10.1007/s11464-016-0572-5) omits which open problem or theorem in finite group theory is targeted. Second, verification.verifier_repo points to a non-deployed placeholder ('verifiers/pending/form-20552'), leaving no machine check binding a submission to any concrete predicate. Third, verification.tier ('tier1_formal') contradicts verification.adapter ('exact_numeric_verifier') and verification.criteria ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'), creating a disjunctive escape hatch where bounded exact numeric/algebraic verification substitutes for a universal formal proof. Our repro script demonstrates quantitatively that exact zero-approximation verification passes 100.00% on false universal claims in algebra—both on 4,096 exact 2x2 integer matrix triples for [[A,B]^2, C] = 0 (failing at 3x3 with residual norm^2 = 1) and across all 41 composite finite-group orders from 4 to 59 (failing at |A_5| = 60).",
+    "proposed_fix": "Extract the exact open mathematical statement (universal theorem, conjecture, or counterexample search) from DOI 10.1007/s11464-016-0572-5 into problem.statement with explicit domains, hypotheses, and quantifiers; remove the 'or exact algebraic/numeric verification' escape hatch and 'exact_numeric_verifier' adapter from tier1_formal so universal algebraic claims strictly require a machine-checked Lean 4 / Coq proof against a pinned formal statement; and deploy a concrete verifier replacing 'verifiers/pending/form-20552'."
+  },
+  "references": [
+    "https://doi.org/10.1007/s11464-016-0572-5"
+  ]
+}

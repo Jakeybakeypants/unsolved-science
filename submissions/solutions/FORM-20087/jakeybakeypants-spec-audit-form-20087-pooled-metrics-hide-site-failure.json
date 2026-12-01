@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20087",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "An exact two-hospital counterexample shows why FORM-20087 must define its scoring unit: two global predictors have identical pooled confusion matrices and 99% pooled accuracy, yet their worst-hospital accuracies are 98/99 and 0. This demonstrates an ambiguity in the published specification, not a bypass of the pending adapter.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20087-pooled-metrics-hide-site-failure/verify_form_20087.py",
+  "spec_issue": {
+    "loophole": "The broad title 'Open problems in medical federated learning' does not select a claim. The Formal Sciences / Computer Science / Cybersecurity & Cryptography classification does not say whether the target is predictive utility, privacy, or another property. The tier1_formal criterion specifies proof or zero-approximation calculation, but the exact_numeric_verifier entry names no proposition, evaluation unit, or aggregation rule. The repro shows the consequence for a medical FL utility benchmark: on the same class-balanced two-site evaluation set, two fixed global predictors have identical pooled confusion counts (495, 5, 5, 495), while one gets every prediction wrong at the smaller hospital. An illustrative exact 98% threshold passes both under pooled accuracy but only one under worst-site accuracy. Growing the large site raises the common pooled score to 99.9% without improving the failing hospital. No 98% threshold or live acceptance behavior is attributed to the catalog; the counterexample shows that exact arithmetic cannot recover site performance from pooled counts.",
+    "proposed_fix": "Select one source-backed open question and state the exact claim before assigning a verifier. For a finite utility benchmark, bind the evaluation split, site membership, and reference labels to a versioned fixture; have the adapter derive per-site confusion counts from predictions; and specify eligible sites, the aggregation rule, and exact thresholds. If the claim promises utility at every eligible hospital, require the per-site threshold rather than substituting a pooled score. Label the result as an exact certificate for that fixture, not a generalization theorem. Reserve formal verification of a broader claim for a fixed theorem with explicit assumptions and an appropriate proof checker; if privacy is the intended target, state the threat model and privacy guarantee instead."
+  },
+  "references": [
+    "https://doi.org/10.1108/ijwis-04-2022-0080"
+  ],
+  "model_provider": "openai"
+}
