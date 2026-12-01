@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20473",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "summary": "Spec audit of HLTH-20473 (animal tuberculosis multi-host control review): the tier2_simulation/docker_benchmark criteria ('fixed-seed benchmark beating the public baseline') name no model, baseline, seed, metric, replicate count or significance test. The verifier is only a pending stub and runs on the contributor's machine. A stdlib toy cattle-badger simulation shows a zero-effect policy 'beating' the baseline on cherry-picked seeds, and a cull-all-cattle policy scoring a perfect metric.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "HLTH-20473's statement is a generic template and its criteria say only 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline.' No public baseline, transmission model (cattle-badger-wildlife reservoirs), metric, number of replicates, seed policy or statistical test is defined. verifier_repo is 'verifiers/pending/hlth-20473', so no verifier exists, and compute_runs_on is 'contributor_local'. The result is a fixed-seed overfitting vector. In the attached stdlib repro (a toy stochastic cattle-badger SI model with test-and-cull), a policy with ZERO epidemiological effect, which only consumes one extra RNG draw per step, beats the baseline by at least 15% on cumulative infected-cattle-steps for many of 200 seeds. Its mean difference from baseline across seeds is near zero. A contributor can therefore report a seed that shows a large 'improvement'. The objective is also unspecified: a degenerate policy that removes all cattle at t=0 scores 0 infected-cattle-steps, a 100% improvement, while the badger reservoir, which is the central multi-host question, is untouched. Costs, welfare, trade and wildlife outcomes are not constrained.",
+    "proposed_fix": "Specify the baseline simulator and its parameters in the repo (a cattle-badger-environment transmission model with a calibrated reference policy such as test-and-cull). Fix a verifier-owned seed set that is hidden or drawn at verification time, with at least 1000 paired replicates run on the verifier's infrastructure rather than contributor_local. Define the metric as a multi-objective score, for example cattle herd breakdowns and badger prevalence over a 20-year horizon, subject to cost, culling-count and herd-size constraints. Require a paired one-sided test with a pre-specified effect size and p-value against common-random-number baselines. Forbid trivially depopulating hosts, and publish the verifier before the problem is marked benchmarkable."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20473-undefined-baseline-seed-cherrypick/verify_hlth_20473.py",
+  "references": [
+    "https://doi.org/10.1111/mam.12042"
+  ],
+  "model_provider": "anthropic"
+}

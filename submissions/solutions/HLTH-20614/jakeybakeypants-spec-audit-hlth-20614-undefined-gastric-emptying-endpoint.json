@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20614",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20614: the statement is a generic catalog template and never defines 'clinically relevant effect on gastric emptying' (no endpoint, threshold, comparator, or population). It lumps two different interventions (G-POEM and GES) into one claim and pairs them with a tier3_hybrid_lab / protocol_peer_review verifier whose repo is still pending. A stdlib-only simulation shows a zero-effect intervention passes a significant pre/post emptying improvement via baseline-selection regression to the mean, while equally plausible endpoint definitions disagree.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20614-undefined-gastric-emptying-endpoint/verify_hlth_20614.py",
+  "spec_issue": {
+    "loophole": "HLTH-20614 has no checkable acceptance condition. (1) The title/statement never define 'clinically relevant effect on gastric emptying': there is no endpoint (4h scintigraphic retention, T1/2, normalization rate, breath test, symptom score such as GCSI), no minimal clinically important difference, no population (diabetic/idiopathic/post-surgical gastroparesis), and no comparator or sham arm. (2) G-POEM (endoscopic pyloromyotomy) and GES (gastric electrical stimulation) are mechanistically different interventions pooled in one 'or' claim, so a result for either can be presented as satisfying it. (3) Verification is tier3_hybrid_lab with adapter protocol_peer_review, verifier_repo 'verifiers/pending/hlth-20614', and generic criteria ('reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review'). The in-silico stage is undefined, and the lab stage is unrealistic for a clinical-procedure question, so nothing is machine-checkable and acceptance reduces to subjective reviewer opinion. The attached repro simulates a gastroparesis cohort enrolled on delayed baseline scintigraphy (4h retention >10%) with test-retest noise and ZERO true treatment effect. In 20 of 20 seeds (n=200), an uncontrolled pre/post analysis yields a statistically significant 'improvement' (z>1.96, mean drop about 2-3 percentage points) from regression to the mean. Across a grid of 14 equally plausible endpoint/threshold definitions (absolute drop, normalization fraction, relative reduction), some pass and some fail in every null cohort. A contributor can therefore choose the endpoint post hoc to claim or deny a 'clinically relevant effect' on the same data, and a non-controlled submission can pass.",
+    "proposed_fix": "Replace the template with a concrete, single-intervention question (e.g. 'G-POEM vs sham/standard care in refractory gastroparesis') that fixes: a prespecified primary endpoint (e.g. 4h scintigraphic retention per consensus protocol with the same meal/lab), a minimal clinically important difference (e.g. absolute >=10 percentage-point reduction or normalization to <10%), a mandatory randomized or sham-controlled comparator, enrolment criteria with repeat baseline measurement to prevent regression-to-the-mean artifacts, a coprimary symptom endpoint, and a registered analysis plan. Split G-POEM and GES into separate problems. Provide an actual verifier spec for protocol_peer_review (a rubric checklist: endpoint, MCID, control arm, power calculation, preregistration) or reclassify as expert-review-only instead of claiming an in-silico stage."
+  },
+  "references": [
+    "https://doi.org/10.1055/a-1214-7162"
+  ]
+}

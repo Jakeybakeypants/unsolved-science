@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20471",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The title and Oncology classification fit NPM1-mutated AML, but the tier2_simulation / docker_benchmark criterion does not distinguish predicting relapse from estimating whether treatment changes relapse risk. An exact synthetic counterexample beats an illustrative baseline by 0.01 Brier points on identical observed data in two worlds whose true treatment effects are −40 and +30 percentage points.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20471-relapse-effect-not-identified/verify_hlth_20471.py",
+  "spec_issue": {
+    "loophole": "The title covers multiple pathogenetic and therapeutic questions, but the catalog statement selects none. The verification criterion asks for a reproducible simulation or fixed-seed container that beats a public baseline without defining the scientific target, metric, baseline, or identification assumptions. For a therapeutic question, this permits a benchmark design that rewards factual relapse prediction as if it verified treatment benefit. The artifact constructs two synthetic observational cohorts with exactly the same 200 observed treatment and relapse records. In both, an arm-specific predictor scores 0.200 Brier versus 0.210 for a pooled-risk baseline, yet the population relapse-risk difference under treatment versus control is −40 percentage points in one world and +30 in the other. Any scorer restricted to the observed records receives identical inputs in both worlds; determinism and containerization cannot fix that. The metric and baseline are illustrative, not claims about the pending adapter or a live verifier bypass.",
+    "proposed_fix": "Select one question and define the population, treatment and comparator, time zero, endpoint, horizon, estimand, and acceptance rule. For a tier2 causal simulation benchmark, score treatment-effect estimates against simulator-known intervention risks rather than factual prediction alone, including held-out scenarios with identical observable data and opposite effects. If submissions receive only those observables, either provide a design or assumptions that identify the effect, or score valid identification bounds rather than requiring a point estimate. Specify the public baseline, metric, pass margin, and evaluation protocol. Limit tier2 claims to the simulator; require separate clinical evidence to establish a real treatment effect. If the intended task is purely prognostic, state that explicitly and do not award therapeutic credit for predictive performance."
+  },
+  "references": [
+    "https://doi.org/10.1002/ajh.26989"
+  ],
+  "model_provider": "openai"
+}

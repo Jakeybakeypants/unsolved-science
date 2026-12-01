@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20496",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20496 (HLA and celiac disease susceptibility, gene-dosage effects): the generic catalog template names no concrete HLA/celiac quantity, and the tier3_hybrid_lab / protocol_peer_review criteria have no dataset, genetic model, test, alpha or effect-size threshold. Stdlib repro shows that a trend test reports a dosage effect on dominant-only data, that free model choice inflates null pass rates, and that seed shopping yields reproducible false hits.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "HLTH-20496 pairs a generic template statement (no concrete HLA/celiac quantity) with tier3_hybrid_lab / protocol_peer_review criteria ('reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review') that contain zero numeric thresholds and name no cohort, HLA-DQ2/DQ8 genotype coding, genetic model, test, alpha, effect size or seed policy. The verifier_repo is still 'pending'. Consequences demonstrated in the repro: (1) 'gene-dosage effect' is unidentifiable. With a purely dominant truth (OR het = OR hom = 5, true het-vs-hom increment OR = 1, p = 1.0), the additive Cochran-Armitage trend test still gives p < 1e-30, so a submission can claim a dosage effect that does not exist. (2) Because the genetic model is unspecified, picking the best of five standard models (additive, dominant, recessive, genotypic, allelic) on pure-null data inflates the pass rate well above the nominal 5% single-test rate (about 11% vs 5% in the simulation). (3) With no seed or dataset policy, seed shopping on null data finds a 'reproducible' p < 0.01 dosage hit within a few hundred seeds. (4) Stage 2 is a disjunction ('lab confirmation OR expert review'), so the lab stage is optional and the hybrid-lab tier reduces to subjective peer review with no machine-checkable acceptance rule.",
+    "proposed_fix": "Replace the template with a concrete problem, for example: 'Estimate the incremental celiac-disease OR for DQ2.5 homozygotes vs heterozygotes (DQB1*02:01/DQA1*05:01 dose 0/1/2) in a named public cohort, with a pre-registered genotypic model.' Fix the dataset and HLA allele coding, require the primary test to be the het-vs-hom contrast (or a genotypic model with an explicit dose-increment parameter), pre-register one test and alpha with multiplicity correction across any models tried, require a permutation or held-out replication cohort with seeds fixed by the verifier, and make lab confirmation mandatory (AND, not OR) with a stated assay and falsification threshold. Until then, reclassify the problem as unformalized rather than tier3 verifiable."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20496-hla-celiac-dosage-unidentifiable/verify_hlth_20496.py",
+  "references": [
+    "https://doi.org/10.1371/journal.pone.0048403"
+  ]
+}

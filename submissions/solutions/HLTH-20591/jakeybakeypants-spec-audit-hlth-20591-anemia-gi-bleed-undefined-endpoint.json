@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20591",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20591 (anemia in GI bleeding, review article): the entry has no concrete problem, no anemia or iron-deficiency definition, no endpoint, and a template tier3_hybrid_lab / protocol_peer_review criterion with a pending verifier. A stdlib-only simulation shows that prevalence swings by tens of points with the definition used, and that a null treatment passes a best-of-9 endpoint test several times more often than a prespecified one.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20591-anemia-gi-bleed-undefined-endpoint/verify_hlth_20591.py",
+  "spec_issue": {
+    "loophole": "HLTH-20591 wraps a clinical review ('Open questions and misconceptions in the diagnosis and management of anemia in patients with GI bleeding') in a generic template and states no single testable problem. Nothing fixes the anemia definition (WHO sex-specific vs uniform Hb cutoffs), the iron-deficiency definition (ferritin <15/30/45/100 ug/L, inflammation-adjusted or not), the population (acute vs occult/chronic GI bleeding), the intervention, the primary endpoint, the timepoint, or the analysis plan. The criteria text ('in-silico / analytical screening followed by experimental lab confirmation or expert review') has an 'or' that lets pure unstructured expert review pass with no quantitative check. The adapter protocol_peer_review has a pending verifier repo and no acceptance threshold. Tier3_hybrid_lab also mismatches a clinical-management question, because there is no wet-lab assay and the natural evidence is a cohort or trial. The repro simulates one cohort: anemia prevalence moves by more than 25 percentage points and iron-deficiency prevalence by more than 30 points depending on the unstated definition. It also simulates a true-null iron-therapy trial: a single prespecified endpoint gives about 5% false positives, but reporting the best of 9 admissible endpoints (3 timepoints x 3 responder thresholds) gives several times that. A submission could therefore claim a 'validated' finding by choosing definitions or endpoints after the fact, and the spec offers no basis to reject it.",
+    "proposed_fix": "Replace the review title with one concrete, falsifiable question, for example: 'In adults admitted with overt upper-GI bleeding and Hb below the WHO sex-specific threshold, does IV iron vs oral iron raise Hb by at least 1.5 g/dL at 8 weeks?'. Fix the anemia and iron-deficiency definitions (WHO Hb cutoffs; ferritin <30 ug/L, or <100 with TSAT <20% when inflammation is present), the population, a single primary endpoint and timepoint, the analysis plan, and the multiplicity control. Remove the 'or expert review' alternative. Reclassify the tier to a clinical or cohort-data tier with a concrete dataset and verifier, and publish the verifier code in place of 'pending'."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.gastre.2017.10.001"
+  ]
+}

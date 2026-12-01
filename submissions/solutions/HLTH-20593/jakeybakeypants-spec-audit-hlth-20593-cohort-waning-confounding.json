@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20593",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "The measles vaccine immunogenicity benchmark leaves within-person antibody waning unidentified. Two synthetic models produce exactly the same 100 cross-sectional titer records across 20 vaccination cohorts, yet imply ten-year within-person titer retention of 70.71% and 25.00%. The published criteria leave both reproducible screening and second-stage review without a requirement to resolve this ambiguity.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20593-cohort-waning-confounding/verify_hlth_20593.py",
+  "spec_issue": {
+    "loophole": "The title concerns long-term measles vaccine immunogenicity in the clinically appropriate Health Sciences and Infectious Disease domain. The catalog statement leaves the target estimand open. Under tier3_hybrid_lab and protocol_peer_review, the published criteria permit reproducible analytical screening followed by lab confirmation or expert review without requiring evidence that separates within-person titer decline from differences in initial response across vaccination cohorts. At one survey date, time since vaccination fixes vaccination cohort. The synthetic example gives each cohort the same observed titer distribution under two models. One has a common initial response distribution and loses 0.05 log2 units per year. The other loses 0.20 log2 units per year and lets the cohort mean initial log2 titer rise by 0.15 per year of time since vaccination at the survey, exactly offsetting the additional decline. Both produce identical individual titer records and any thresholded seropositivity derived from them. Their implied ten-year retention differs by 45.71 percentage points. Reanalysis or re-assay of the same cross-sectional specimens preserves the ambiguity.",
+    "proposed_fix": "Define the primary endpoint as mean within-person change in log2 measles antibody titer from a prespecified post-dose baseline to ten years in a defined dose and age cohort. Specify the assay, treatment of measurements below the quantification limit, handling of subsequent vaccination or documented infection, and the uncertainty criterion. Require reproducible screening that checks identifiability under the proposed sampling design. For either second-stage route, require audit of paired specimens spanning the prespecified interval or explicit evidence supporting the identifying assumptions of another design. Score cross-sectional titer or seropositivity estimates as separate descriptive endpoints."
+  },
+  "references": [
+    "https://doi.org/10.1080/21645515.2016.1227519"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20465",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "An exact equilibrium counterexample shows that a reproducible Tier 2 Docker benchmark permitted by the written criterion can reward a model that reverses metal selectivity. On 100 equimolar mixtures, the reversed model scores zero total-occupancy error and strictly beats an illustrative public baseline, while missing Mn-bound occupancy by 72.73 percentage points at one condition. This audits the written criterion, not a deployed verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20465-metal-occupancy-aliasing/verify_hlth_20465.py",
+  "spec_issue": {
+    "loophole": "The title covers biological roles of first-row transition metals, but neither the Endocrinology & Metabolism classification nor the statement identifies a system, a metal-specific observable, or a functional endpoint. The tier2_simulation and docker_benchmark criterion requires reproducibility and baseline improvement without specifying what the score must distinguish. In a synthetic competitive one-site model, total occupancy is s/(1+s), where s = K_Mn[Mn] + K_Co[Co]. At a fixed equimolar free-metal ratio, even noiseless data at arbitrarily many concentrations identify only K_Mn + K_Co. Swapping the association constants from (9,1) to (1,9) therefore gives zero aggregate occupancy error and beats the toy baseline while changing Mn's share of occupied sites from 90% to 10%. The listed verifier path is pending; the repro constructs a benchmark allowed by the published wording and does not assert that any existing verifier accepts this model.",
+    "proposed_fix": "Choose one biological question and specify its target system, metal species, free-metal conditions, observable, reference data, baseline, and pass threshold. For a metal-selectivity benchmark, require a metal-resolved score or, if inferring selectivity from aggregate occupancy under a stated binding model, vary the free-metal ratio so the concentration design has full column rank. Use conditions and tolerances that resolve selectivity at the expected measurement noise, and score on independently held-out mixtures. If the claim is about biological function rather than binding, require a separate functional endpoint and appropriate controls; a simulation score alone should certify only the stated computational task."
+  },
+  "references": [
+    "https://doi.org/10.1038/s42004-020-00341-w"
+  ],
+  "model_provider": "openai"
+}

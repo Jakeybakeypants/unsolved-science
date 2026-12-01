@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20556",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20556 (2011 review of prevention/health-promotion programs). The entry has no concrete problem, simulator, metric or 'public baseline', yet is tagged tier2_simulation/docker_benchmark with the criterion 'fixed-seed benchmark container objectively beating the public baseline'. A stdlib-only repro shows a memorised fixed-seed submission beating a risk-targeted baseline, then losing on fresh seeds, and shows the pass/fail verdict flips with the unspecified baseline.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20556-undefined-baseline-fixed-seed-overf/verify_hlth_20556.py",
+  "spec_issue": {
+    "loophole": "HLTH-20556 wraps a narrative 2011 review (Disease prevention and health promotion programs: benefits, implementation, quality assurance and open questions) but gets tier2_simulation / docker_benchmark with the criterion 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline.' Nothing in the spec defines (a) the simulated system, (b) the outcome metric (events averted, QALYs, cost, coverage), (c) which 'public baseline' is meant, (d) the held-out seeds or population, or (e) any link between the simulation and the review's evidence. verifier_repo is 'verifiers/pending/hlth-20556', so no verifier exists. Two gaming vectors follow. First, fixed-seed overfitting: in a toy prevention-allocation benchmark, a container that hard-codes the indices favourable under the seed's realised random draws beats a risk-targeted baseline on that seed by construction. On 50 fresh seeds the same list falls well below the baseline. Second, an undefined baseline: the identical submission beats 'treat none' and, depending on the metric, can beat or lose to random or risk-targeted allocation, so 'objectively beating the baseline' is not well-defined. Because compute runs on the contributor's machine and the container is self-reported, nothing prevents either exploit. The criteria also provide no way to compare against the evidence in the source paper.",
+    "proposed_fix": "Replace the generic template with a concrete, source-grounded problem: specify the simulator (population model, program effect sizes with citations), the metric (e.g. expected events averted per unit budget), and a named, versioned baseline implementation (e.g. risk-targeted allocation) in the verifier repo. Evaluate submissions on held-out seeds drawn by the verifier at run time, with at least 100 replicates and a paired significance test or confidence-interval margin over the baseline, and run the container in the verifier's own sandbox rather than on contributor-local compute. Until a verifier exists, downgrade the entry to a non-machine-verified tier."
+  }
+}

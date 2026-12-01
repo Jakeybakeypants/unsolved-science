@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20589",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python fractions"
+  ],
+  "model": "codex-cli",
+  "summary": "The Tier 2 criterion permits an observational prediction benchmark that cannot resolve the causal cancer-prevention question in the title. An exact rational counterexample gives two models with identical observed data and identical Brier score improvements, while supplementation lowers cancer risk by 2 percentage points in one model and raises it by 1 percentage point in the other.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20589-prediction-masks-causal-reversal/verify_hlth_20589.py",
+  "spec_issue": {
+    "loophole": "In Health Sciences, a claim that vitamin D supplementation protects against colorectal cancer concerns the effect of an intervention. The tier2_simulation criterion for docker_benchmark requires only reproducibility and improvement over a public baseline. It leaves the causal estimand, identifying assumptions, and scored outcome unspecified. The synthetic repro gives both models exactly the same joint distribution of supplementation and cancer, with positive treatment probabilities in every stratum. In both models, observed risks are 5% without supplementation and 3% with supplementation. A predictor using supplementation status beats an intercept-only Brier baseline from 0.0384 to 0.0383 in both worlds, even though their true causal risk differences are −2 and +1 percentage points. Any verifier that sees only these observed variables receives the same data distribution in both worlds, even with unlimited samples. This counterexample concerns a benchmark allowed by the written criterion. The catalog lists the verifier as pending.",
+    "proposed_fix": "Define the target population, supplementation regimen, comparator, follow-up horizon, colorectal cancer incidence endpoint, and causal estimand. If Tier 2 is retained, specify a causal estimation benchmark with simulator-known intervention risks under declared identification assumptions. Score causal risk difference error on held-out scenarios with a preregistered baseline and threshold. Include protective, null, and harmful scenarios, plus observationally indistinguishable cases where the correct output is a bound or a statement of nonidentification. Require empirical causal evidence for any claim that resolves the question in humans."
+  },
+  "model_provider": "openai"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20600",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "summary": "Spec audit of HLTH-20600 (ADEM vs multiple sclerosis differential diagnosis, single clinical case): the catalog statement is a generic template with no concrete problem, the tier3_hybrid_lab/protocol_peer_review criteria contain no metric, threshold or dataset, the 'or expert review' clause lets the lab stage be skipped, and the n=1 case makes any diagnostic rule statistically indistinguishable from chance.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20600-adem-ms-single-case-no-metric/verify_hlth_20600.py",
+  "spec_issue": {
+    "loophole": "HLTH-20600 is derived from a 2012 single clinical case report on ADEM vs multiple sclerosis differential diagnosis, but the catalog entry states no concrete problem (the statement is a boilerplate sentence). Its verification block (tier3_hybrid_lab, adapter protocol_peer_review, verifier_repo verifiers/pending/hlth-20600) has criteria with zero numeric content: 'reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review'. (1) Tier/verifier mismatch: a clinical differential-diagnosis question has no wet-lab assay, and the 'or expert review' branch makes the logic stage1 AND (lab OR expert), so a submission passes with no experiment and only subjective review; stage 1 has no defined observable, so any script qualifies. (2) Identifiability: the target is a single case (n=1). The exact 95% Clopper-Pearson interval for 1/1 correct is [0.025, 1.0], so a coin-flip rule passes with probability 0.5 and a constant always-ADEM or always-MS rule scores 100% or 0% depending only on the case label; the two constant rules both have 50% accuracy on a balanced population. (3) Missing constraints: no case cohort, ground-truth source (MRI criteria, CSF oligoclonal bands, follow-up relapse status), metric (sensitivity, specificity, AUC), threshold, sample size, or held-out split is specified. The repro script shows that 6 consecutive correct cases are the minimum for the CI lower bound to exceed 0.5, and that about n=10 cases are needed to detect 85% accuracy vs chance with 80% power, so a single-case benchmark cannot support any claim.",
+    "proposed_fix": "Replace the template statement with a concrete, self-contained task, for example classification of ADEM vs MS at first demyelinating event on a specified public or consented cohort (MRI lesion features, CSF findings, age, prodrome) with ground truth defined as 2017 McDonald criteria conversion or monophasic course at at least 2 years of follow-up. Specify a pre-registered held-out test set of at least 30 cases per class, a primary metric (AUC or balanced accuracy) with a lower-confidence-bound threshold, and a null baseline (majority class and a prevalence-matched random rule). Make the lab or expert stage mandatory with at least 2 blinded neurologists and a reported inter-rater kappa, drop the 'or' clause, and downgrade the tier to a retrospective-clinical-data or expert-review tier if no wet-lab assay applies."
+  },
+  "references": [
+    "https://openalex.org/W2408202467"
+  ],
+  "model_provider": "anthropic"
+}

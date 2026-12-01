@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20604",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The title names a broad clinical question but does not specify which outcome or denominator defines a COVID-19 disparity. The repro constructs two populations with identical detected-case records, complete death counts, and the same total infection burden. A detected-case predictor beats an illustrative pooled baseline in both, yet the infection-fatality risk difference reverses sign: −2.50 versus +8.75 percentage points.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20604-case-ascertainment-reverses-risk/verify_hlth_20604.py",
+  "spec_issue": {
+    "loophole": "For this Health Sciences entry, 'Gender differences in covid-19: Some open questions' and its generic statement do not distinguish death risk among detected cases, death risk among all infected people, and population mortality. The tier2_simulation criterion permits a reproducible baseline win without naming an estimand, specifying case ascertainment, or tying the score to the clinical quantity. The pending docker_benchmark adapter supplies no public metric or baseline in the provided spec. In the repro, all deaths are detected, observed counts match by group, and total infections match across worlds. A fixed two-group predictor improves detected-case Brier loss from 0.1275 to 0.1250 in both worlds, while the true infection-fatality disparity changes sign. A score based only on those shared observations cannot distinguish the worlds. This is a counterexample to the sufficiency of the published criterion, not a claimed pass against a deployed verifier.",
+    "proposed_fix": "Narrow the title and statement to one clinical estimand. Define the measured sex or gender variable, eligible cohort, outcome, follow-up, denominator, and contrast. If the target is detected-case prognosis, state explicitly that the benchmark does not establish infection-fatality disparities. If the target is infection-fatality risk, require representative group-specific infection ascertainment or a justified observation model with uncertainty and sensitivity bounds; do not accept a directional claim if defensible bounds span zero. Publish the adapter input contract, metric, baseline, and pass rule. Keep the simulation tier for recovery of known targets under stated assumptions, and require empirical evidence separately for a real-population claim."
+  },
+  "references": [
+    "https://doi.org/10.1723/3351.33219"
+  ],
+  "model_provider": "openai"
+}

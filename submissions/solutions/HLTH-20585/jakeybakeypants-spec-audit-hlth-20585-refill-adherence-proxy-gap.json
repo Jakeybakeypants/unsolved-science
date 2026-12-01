@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20585",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python exact rational arithmetic"
+  ],
+  "model": "codex-cli",
+  "summary": "HLTH-20585 leaves the adherence endpoint unspecified. An exact synthetic counterexample gives a dispensing-coverage predictor a Brier score of 0.00 against a 0.25 baseline in two populations with identical dispensing records. Mean doses taken are 90% and 10%, and the predictor's Brier score for taking at least 80% of prescribed doses changes from 0.00 to 1.00.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20585-refill-adherence-proxy-gap/verify_hlth_20585.py",
+  "spec_issue": {
+    "loophole": "The title identifies osteoporosis treatment adherence, but the Health Sciences entry leaves the clinical estimand, target variable, and scoring rule undefined. Its tier2_simulation criteria require reproducible improvement over a public baseline, and the docker_benchmark adapter points to a pending verifier path. The written criteria permit a simulated benchmark to score whether a dispensing record supplies enough doses for the observation window. A predictor can then achieve perfect proxy scores by predicting coverage directly from dispensing while claiming progress on doses taken. The reproduction constructs identical observed records with two feasible dose-taking histories and shows that the same proxy improvement accompanies opposite rankings against the illustrative baseline on the dose-taking endpoint. This is an ambiguity in the written acceptance criteria demonstrated with a synthetic benchmark, with no claim about the behavior of a deployed verifier.",
+    "proposed_fix": "Specify the eligible population, regimen, observation window, and primary adherence estimand. If the target is dose-taking implementation, define the prescribed-dose denominator and handling of discontinuation and missing observations. Publish the adapter's input, label, split, metric, baseline, and acceptance rules. Require simulated dose-taking labels to be generated separately from dispensing, include held-out cases with equivalent dispensing and different dose-taking patterns, and score against the specified dose-taking labels. With dispensing-only data, state the identification assumptions or report bounds for dose-taking, and scope any directly verified claim to dispensing coverage."
+  },
+  "model_provider": "openai"
+}

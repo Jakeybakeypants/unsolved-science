@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20594",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20594 (a J Thorac Oncol commentary on neoadjuvant vs perioperative chemoimmunotherapy in resectable NSCLC): the entry uses a generic tier2_simulation/docker_benchmark template with no defined baseline, endpoint, or seed policy, so a null-effect simulation passes by seed selection.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "HLTH-20594 wraps a commentary/letter (Marinelli et al. comments, J Thorac Oncol 2025) whose open question is clinical (neoadjuvant vs perioperative chemoimmunotherapy in resectable NSCLC), yet is assigned tier2_simulation with the docker_benchmark adapter and criteria 'fixed-seed benchmark container objectively beating the public baseline'. No public baseline, endpoint (pCR, EFS, OS), estimand, population, data source, or seed policy is specified, and the verifier repo is 'pending'. The attached repro shows a simulation with true hazard/event ratio 1.0 (no effect) has mean log ratio about 0 across 2000 seeds, yet a contributor-chosen fixed seed yields a large apparent event reduction (>40%) and 'beats' any arbitrary baseline. Fixed seeds enable overfitting, and the undefined baseline makes the criterion vacuous. A simulation also cannot answer a comparative clinical-trial question, so the tier does not match the problem.",
+    "proposed_fix": "Reclassify as an evidence-synthesis/literature problem, or define a concrete task: a specified public dataset (e.g. published trial-level data from CheckMate 816, KEYNOTE-671, AEGEAN, NADIM II) with a fixed endpoint such as EFS HR, a pre-registered network meta-analysis estimand, and a stated baseline value. Evaluate on hidden seeds or many seeds with confidence intervals, forbid contributor-chosen seeds, and require the verifier to recompute results from the raw inputs."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20594-no-baseline-fixed-seed/verify_hlth_20594.py",
+  "references": [
+    "https://doi.org/10.1016/j.jtho.2025.05.007"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20541",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "HLTH-20541 names an oncology diagnostic problem, but its tier2_simulation criterion leaves the diagnostic endpoint undefined. A deterministic synthetic panel shows how a bulk-marker predictor can beat an illustrative abundance baseline by 50 percentage points while scoring only 50% on the distinction between same-cell and separate-cell signals.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20541-bulk-marker-proxy-gaming/verify_hlth_20541.py",
+  "spec_issue": {
+    "loophole": "The Oncology title names MiNEN, amphicrine carcinomas, and conventional carcinomas with neuroendocrine differentiation. The catalog statement specifies no diagnostic target. The tier2_simulation criterion requires reproducibility or a fixed-seed container and improvement over a public baseline, but it leaves the endpoint, reference labels, and metric unspecified. The docker_benchmark adapter points to a pending verifier, and the supplied entry gives no benchmark contract that binds the score to the distinctions named in the title. The repro constructs pairs with identical slide-level totals for two phenotype signals. Each pair contains a case with both signals in the same cells and a case with the signals in separate cells. A bulk threshold achieves 100% on a high-versus-low abundance proxy against an illustrative 50% constant baseline, yet achieves 50% on the cellular distinction. Every bulk-count-only rule has a 50% ceiling on the paired panel. The example establishes an endpoint-substitution loophole in the written criterion using synthetic signals. It does not assign clinical diagnoses or claim a pass against an implemented verifier.",
+    "proposed_fix": "Define the diagnostic output, specimen scope, annotation rules, scoring metric, and public baseline in the benchmark specification. For an all-three-category task, define how expert reference annotations distinguish same-cell coexpression, distinct tumor components, and neuroendocrine differentiation in conventional carcinoma. Require a prespecified minimum on each category and score a held-out challenge subset with matched bulk marker totals and different cellular or component-level reference labels. Run the submission and baseline through the same scoring code on the same cases. If tier2_simulation is retained, state which claims the synthetic benchmark verifies and specify the additional pathology evidence required for clinical diagnostic claims."
+  },
+  "model_provider": "openai"
+}

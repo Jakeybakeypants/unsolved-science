@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20580",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20580 (third-dose COVID-19 vaccine co-administered with influenza vaccine, doi:10.1080/21645515.2022.2094653): the entry has no primary endpoint, non-inferiority margin, population or antigen direction, and its tier3_hybrid_lab / protocol_peer_review verifier is 'pending' with generic text. A stdlib-only simulation shows the same data yields opposite verdicts by endpoint and that endpoint shopping inflates false-pass rates.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20580-unspecified-endpoint-flexibility/verify_hlth_20580.py",
+  "spec_issue": {
+    "loophole": "HLTH-20580 is a clinical-immunology question (does co-administering an influenza vaccine with a third anti-SARS-CoV-2 dose change immunogenicity?) but the spec defines no estimand: no primary endpoint (GMT ratio vs seroresponse vs neutralization titer), no non-inferiority margin (e.g. 0.67 vs 0.50 GMT ratio, -10% vs -20% seroresponse difference), no population/age/prior-infection stratum, no vaccine platform, and no direction (anti-spike response vs influenza HAI response). The verification block (tier3_hybrid_lab, adapter protocol_peer_review, verifier_repo 'verifiers/pending/hlth-20580', compute_runs_on contributor_local) uses generic 'in-silico screening followed by lab confirmation' text, yet the question is answered by a clinical trial or cohort, not a wet-lab assay or in-silico screen, and no executable acceptance rule exists. The attached repro (stdlib only) simulates n=100 per arm: (A) one dataset with true GMT ratio 0.85 is judged inferior at the 0.67 margin but non-inferior at the 0.50 margin and at a -20% seroresponse margin, so a submitter can legitimately claim either result; (B) when co-administration is truly inferior (true ratio 0.60), the pre-specified 0.67 GMT criterion falsely passes in well under 1-2% of trials while best-of-5 endpoint/margin shopping falsely passes in roughly 20% of trials, an order-of-magnitude inflation; (C) with no pinned seed or dataset, a lucky seed that falsely passes the standard criterion is found quickly. Because the adapter is peer-review with no pinned data, any claim cannot be reproducibly scored, and the 'nobel' impact_rank with $0 bounty is unsupported.",
+    "proposed_fix": "Pre-register one estimand in the spec: antigen (anti-spike IgG and influenza HAI, each reported separately), population and age strata, timepoint (e.g. 28 days post-dose), primary endpoint as the two-sided 95% CI of the GMT ratio (co-administered / separate) with a single margin of 0.67 plus a stated seroresponse co-endpoint, and a multiplicity rule. Replace the generic tier3_hybrid_lab text with a machine-checkable adapter that takes a pinned, public individual-level dataset (or a fixed simulation seed set) and computes the pre-specified statistics, rejecting submissions that vary endpoint or margin. Reclassify the tier as clinical-data analysis rather than in-silico plus wet lab, and lower or justify the impact_rank."
+  },
+  "references": [
+    "https://doi.org/10.1080/21645515.2022.2094653"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20485",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions.Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "HLTH-20485's title names both T-lymphocyte expansion and function for therapy, but its Oncology benchmark does not define which outcome must beat the baseline. An exact-arithmetic counterexample doubles total recovery while reducing functional output by one third in every matched case. The same results pass or fail depending on the scoring rule.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20485-yield-potency-score-reversal/verify_hlth_20485.py",
+  "spec_issue": {
+    "loophole": "The Oncology classification is consistent with the therapeutic topic, but neither it nor the review-style title specifies an acceptance endpoint. The tier2_simulation criterion for the docker_benchmark adapter asks for reproducible baseline improvement without naming the observable or fixing how expansion and function are weighed. On eight synthetic matched cases, with equal inputs and a common readout time, the candidate doubles total recovered cells but reduces the number meeting a fixed functional endpoint to two thirds of baseline in every case. A yield-only score passes it; a functional-output-only score fails it. Even scoring both does not resolve the ambiguity: a weighted mean of the two baseline-normalized endpoints strictly beats baseline exactly when the yield weight exceeds one quarter. This is a counterexample to the written criterion, not a claim that the pending adapter was run or that the synthetic counts are biological measurements.",
+    "proposed_fix": "Turn the review topic into one benchmark question with a fixed population, input normalization, readout time, functional endpoint, and versioned model, test cases, and baseline. Define total recovery separately from functional output. For an expansion objective, require a prespecified gain in recovery and a prespecified limit on loss of functional output; for a trade-off objective, publish the score and weights before accepting submissions. Specify aggregation, tolerances, and any uncertainty rule, and have the adapter enforce them on evaluator-controlled cases. Describe a tier2 pass as improvement on the specified simulation benchmark, not as evidence of therapeutic efficacy."
+  },
+  "references": [
+    "https://doi.org/10.3389/fbioe.2022.886637"
+  ],
+  "model_provider": "openai"
+}

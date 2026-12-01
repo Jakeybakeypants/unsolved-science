@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20562",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "HLTH-20562's tier2_simulation criterion permits a Docker benchmark that awards a 50-percentage-point gain for memorizing labels on a replayable public cohort. The same submission improves accuracy by zero percentage points on 1,000 unseen cases from the same synthetic setup. The artifact demonstrates a benchmark design allowed by the written criterion. The catalog lists the verifier as pending.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20562-fixed-seed-label-memorization/verify_hlth_20562.py",
+  "spec_issue": {
+    "loophole": "The title concerns the ethics of medical digital twins, and the Health Sciences classification is consistent with that scope. The narrower Radiology & Medical Imaging tag supplies no imaging task or endpoint, and the statement supplies no testable ethics question. The tier2_simulation and docker_benchmark pairing requires reproducibility and a score above a public baseline but leaves held-out evaluation unspecified. A permitted implementation can expose or deterministically regenerate all scored labels from a public seed. A case-ID lookup then scores 100% versus 50% for the baseline on 1,000 public cases and exactly matches the baseline at 50% on 1,000 disjoint cases. Docker makes the comparison repeatable while the measured gain depends entirely on prior access to the scored labels.",
+    "proposed_fix": "State a specific digital-twin ethics question, the population and use case, the observable harm or benefit, and the acceptance threshold. If the Radiology & Medical Imaging tag is retained, specify how imaging enters the task. Define the simulator, information available at prediction time, metric, baseline, and uncertainty procedure before submissions. Keep public fixed seeds for development and reproducibility. Freeze the submitted container before final evaluation, have the verifier supply disjoint patient or scenario inputs with hidden labels and unreleased seeds, and score outputs externally against the baseline on the same cases. If the selected question remains normative, use an evidence-review criterion suited to that question."
+  },
+  "model_provider": "openai"
+}

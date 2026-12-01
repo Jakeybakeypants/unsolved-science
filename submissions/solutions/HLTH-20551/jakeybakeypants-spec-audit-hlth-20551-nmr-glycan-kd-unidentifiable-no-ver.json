@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20551",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20551 (NMR data on glycan binding to SARS-CoV-2 spike). The entry has only a generic template statement and a tier3_hybrid_lab / protocol_peer_review verifier with no machine-checkable criteria. A pure-stdlib repro shows that Kd and Smax are not separately identifiable for a sub-Kd NMR titration: Kd values from 30 mM to over 5 M fit equally well within noise.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "HLTH-20551 never states a concrete problem, observable, concentration regime, or numeric tolerance. The statement is a generic template, and verification.criteria ('reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review') has no defined in-silico stage and no pass/fail threshold, while the adapter protocol_peer_review has no pending verifier code. For the paper's topic (glycan affinity, selectivity and binding site by NMR), weak binding (mM Kd) means titrations stay below Kd. The STD amplification factor or CSP follows S = Smax*L/(Kd+L), where only Smax/Kd is identifiable. The repro uses a noise-free curve (Kd = 30 mM, Smax = 1.5, sigma = 0.02, L = 0.1-4 mM). Profile-likelihood scanning shows every Kd from about the true value up to the 10 M grid edge gives delta-chi2 <= 4, a spread of more than 100x. Kd = 300 mM and Kd = 10 M fits both have chi2 < 4 on 6 points. Two glycans with a 10x Kd difference but equal Smax/Kd are indistinguishable (chi2 difference < 4), so any affinity or selectivity claim passes the stated criteria equally well. No rule requires saturation coverage (L reaching about Kd), protein concentration or saturation-time control, an independent orthogonal Kd (ITC/SPR), or Kd confidence intervals.",
+    "proposed_fix": "Replace the template with a concrete, checkable target, for example 'report Kd with a 95% profile-likelihood interval for each glycan on spike (specify construct/variant, temperature, buffer, protein concentration) from a titration reaching at least 0.5-1x Kd, and a selectivity ratio with propagated uncertainty'. Require raw titration data (concentrations, STD/CSP values, errors) in the payload and a deterministic verifier that refits Kd and Smax, rejects any submission whose Kd interval spans more than a stated factor (e.g. 3x) or whose top concentration is below 0.3 Kd, and tests selectivity claims against the fitted intervals. Define the in-silico stage (such as docking or MD) with a fixed benchmark and metric, or drop it from the criteria."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20551-nmr-glycan-kd-unidentifiable-no-ver/verify_hlth_20551.py",
+  "references": [
+    "https://doi.org/10.1002/chem.202202614"
+  ]
+}

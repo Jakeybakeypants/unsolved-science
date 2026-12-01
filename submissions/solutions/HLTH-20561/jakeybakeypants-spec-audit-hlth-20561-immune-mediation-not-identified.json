@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20561",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "Two causal models exactly agree on randomized radiotherapy assignment, an immune marker, and tumor response. Both beat an illustrative treatment-only Brier baseline by 0.1024, but intervening on the marker changes response probability by 0.80 in one model and 0 in the other. Baseline improvement alone cannot verify immune-mediated benefit.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20561-immune-mediation-not-identified/verify_hlth_20561.py",
+  "spec_issue": {
+    "loophole": "The Oncology classification fits the title, but the title leaves open whether immune-oriented means using immune measurements to guide treatment or achieving benefit through an immune mechanism. The tier2_simulation criterion for docker_benchmark requires reproducible baseline improvement without specifying which claim or estimand the score must test. The exact counterexample uses randomized treatment A, immune marker M, and binary tumor response Y. In one world M mediates all treatment benefit; in the other a latent variable affects both M and Y, and M has no causal effect on Y. Both worlds have the same full-support joint distribution of A, M, and Y and the same randomized treatment effect of +0.48. A marker-based predictor reduces Brier loss from 0.1924 to 0.0900 in both, yet the controlled marker effect is +0.80 versus 0. The worlds even generate identical observable rows when run with the same exogenous draws, so resetting or rotating seeds cannot resolve the ambiguity. The baseline and score are illustrative, not claims about the pending verifier implementation; they show why the written criterion can reward prediction without distinguishing the mechanisms.",
+    "proposed_fix": "State whether the benchmark tests prediction, treatment selection using immune measurements, or causal immune mediation. For prediction or treatment selection, specify the population, decision time, available inputs, comparator, outcome, metric, and acceptance threshold, and do not label a score gain as mechanistic evidence. For a mediation task, specify the mediator intervention and causal estimand. In simulation, score recovery of the estimand against hidden interventional ground truth and include observationally indistinguishable positive- and zero-mediation cases; provide intervention data or require an explicit non-identifiability result when only observational inputs are available. Keep Tier 2 simulation recovery distinct from a clinical claim, which requires independent empirical evidence and explicit identification assumptions."
+  },
+  "references": [
+    "https://doi.org/10.1515/oncologie-2024-0040"
+  ],
+  "model_provider": "openai"
+}

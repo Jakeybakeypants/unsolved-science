@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20481",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python 3.12 standard library"
+  ],
+  "model": "codex-cli",
+  "summary": "HLTH-20481 names acute disseminated encephalomyelitis (ADEM) and fits the neurology domain, but it specifies no clinical endpoint or reference standard. For a diagnostic claim, a synthetic exact-arithmetic counterexample shows that perfect sensitivity and specificity against circular labels can coexist with chance-level performance against an independently defined target. The counterexample addresses the published criteria and makes no claim about a running verifier or real patients.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20481-circular-diagnostic-reference/verify_hlth_20481.py",
+  "spec_issue": {
+    "loophole": "The ADEM title identifies a condition, while the catalog statement leaves the open question unspecified. An entrant could choose diagnostic discrimination, copy a binary proxy available to the predictor into the reference labels, and report perfect results on untouched held-out cases. The tier3_hybrid_lab criteria let expert review serve as the second stage, and the protocol_peer_review specification does not require independent case adjudication or require reviewers to check label provenance. On 200 balanced synthetic held-out cases, identical submitted predictions and labels score 1.00 sensitivity, specificity, and balanced accuracy in two worlds. Independently defined target labels yield either 1.00 or 0.50 on all three metrics at the same target prevalence. Reproducing the reported scores cannot distinguish those worlds, and a held-out split alone does not fix the circularity.",
+    "proposed_fix": "State a specific ADEM question and define its target population, prediction time, endpoint, reference standard, and acceptance thresholds before evaluation. For a diagnostic task, require patient-level held-out evaluation against separately adjudicated outcomes, document what evidence adjudicators may use, and blind them to model outputs. If evaluation inputs also contribute to outcome adjudication, specify that overlap and require an independent assessment of its effect before crediting the diagnostic claim. Define expert review as verification of documented evidence, including label provenance and adjudication, and specify what independent empirical evidence is needed for confirmation."
+  },
+  "model_provider": "openai"
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20498",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "HLTH-20498 does not distinguish predicting incident rheumatoid arthritis from identifying a causal effect of infection. An exact counterexample shows that an exposure-only predictor beats an illustrative prevalence baseline (Brier loss 0.200 versus 0.210) in two observationally identical populations whose true causal risk differences have opposite signs: +20 and -4 percentage points. This demonstrates a loophole in the stated acceptance criterion, not a pass against the pending verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20498-infection-effect-not-identified/verify_hlth_20498.py",
+  "spec_issue": {
+    "loophole": "The title leaves open whether the target is association, prediction, or causation. Health Sciences is consistent with the clinical question, but the Orthopedics & Rehabilitation label does not define an endpoint or disentangle a rheumatology and clinical epidemiology question from a prediction task. The tier2_simulation criterion, paired with docker_benchmark, asks for reproducibility and baseline improvement without requiring the score to measure the scientific claim. The exact repro constructs two latent-stratum models with identical joint distributions for recorded infection and subsequent incident RA, but causal risk differences of +20 and -4 percentage points. The same exposure-only predictor improves population Brier loss from 0.210 to 0.200 in both. Reporting its +20-point observational risk gap as causal gives the wrong sign and a 24-point error in the confounded world. Any benchmark restricted to these two observed variables sees the same data law, even with fresh seeds or arbitrarily large samples. The published entry does not identify the baseline, metric, or test data, and lists the verifier as pending; the Brier baseline is illustrative, not a claim about deployed behavior.",
+    "proposed_fix": "Pick an explicit target. For a causal task, specify the population, infection exposure or intervention and comparator, time zero, incident RA definition, follow-up horizon, and effect measure. Publish an identification strategy and assumptions, including how confounding, positivity, and censoring are handled where applicable. For simulation verification, score estimates against known interventional effects on held-out generating models; include observationally equivalent cases and require a valid identified set or a non-identifiability result when the supplied inputs cannot distinguish them. Scope a simulation pass to the stated model family rather than treating it as clinical evidence. If the intended task is prediction, state that explicitly and publish a fixed cohort protocol, baseline, scoring rule, and test split; do not count predictive improvement as causal evidence."
+  },
+  "references": [
+    "https://doi.org/10.1097/bor.0b013e3283477b7b"
+  ],
+  "model_provider": "openai"
+}

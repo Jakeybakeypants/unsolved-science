@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20615",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of HLTH-20615 ('Industrial Pollutants and Nasopharyngeal Cancer: An Open Question'): identifies a tier/verifier mismatch (epidemiological causal etiology assigned to a local tier2_simulation fixed-seed docker_benchmark with pending verifier), unidentifiable causal confounding (naive predictive models beat baselines via EBV/smoking/urbanization proxies even when pollutant effect is zero), and fixed-seed overfitting.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20615-causal-fixed-seed-tier-mismatch/verify_hlth_20615.py",
+  "spec_issue": {
+    "loophole": "HLTH-20615 asks an open epidemiological etiology question ('Industrial Pollutants and Nasopharyngeal Cancer: An Open Question'), yet its verification block assigns tier2_simulation / docker_benchmark with compute_runs_on: contributor_local, a placeholder verifier_repo (verifiers/pending/hlth-20615), and criteria requiring only a 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline.' This specification admits three concrete flaws: (1) Tier and domain mismatch—real-world carcinogenic causality in oncology cannot be verified by an unspecified local simulation container without prospective/case-control cohort data, exposure dosimetry, and wet-lab or epidemiological validation; (2) Causal unidentifiability and confounder-proxying reward hacking—without causal estimand definitions, confounder adjustment (EBV, smoking, dietary nitrosamines), or negative-control checks, an unadjusted pollutant classifier achieves substantial AUC/log-loss gains over a baseline purely by proxying correlated confounders even when the true direct causal effect of the pollutant is zero; (3) Fixed-seed overfitting—optimizing against a single fixed-seed benchmark on contributor_local allows null-signal rule selection to beat the baseline in-seed while collapsing to chance out-of-seed.",
+    "proposed_fix": "Reclassify HLTH-20615 out of local tier2_simulation/fixed-seed docker_benchmark into an empirical/epidemiological verification tier (or formulate a concrete, falsifiable wet-lab/epidemiological prediction problem tied to specific cohorts and pollutant biomarkers). Require: (a) explicit causal estimands (e.g., adjusted hazard/odds ratios controlling for EBV, tobacco, occupational dust, and nitrosamines) plus sensitivity/E-value bounds or negative-control outcomes rather than raw predictive AUC over a baseline; (b) a concrete, non-pending verifier specification with public cohort schema and reference baseline; and (c) multi-seed/multi-cohort out-of-distribution evaluation executed on trusted/blinded splits rather than contributor-local fixed seeds."
+  },
+  "references": [
+    "https://openalex.org/W2984208094"
+  ]
+}

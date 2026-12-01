@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20606",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20606 (GCIG gynecologic cancer consensus review, Cells 2019): the tier2_simulation / docker_benchmark criterion ('fixed-seed benchmark beating the public baseline') defines no simulator, metric, baseline or held-out seeds. A pure-stdlib repro shows a seed-memorizing lookup table gets AUC 1.0 on the fixed seed versus about 0.5 on held-out seeds, and a mediocre model's pass/fail verdict flips with the choice of baseline.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "HLTH-20606 wraps a 2019 narrative consensus review (Gynecologic Cancer InterGroup, Cells 8(3):200) but assigns tier2_simulation with the docker_benchmark adapter and the criterion 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline'. Nothing in the spec defines the simulated system, the outcome metric, the 'public baseline', the number of seeds, or any held-out evaluation set (verifier_repo is only 'pending'). (1) Fixed-seed overfitting: with a single published seed, a submission can embed a lookup table of that seed's generated data and labels. In the repro this gets AUC 1.0 on the fixed seed, beating the baseline (about 0.66), but only 0.5 across 50 held-out seeds, where the baseline wins. (2) Undefined baseline: a deliberately noisy model beats a random-score baseline but loses to a risk-score baseline, so pass/fail depends on which 'public baseline' is meant. (3) Tier/source mismatch: a consensus/harmonization review has no simulable ground truth, so any simulator is contributor-invented and 'objectively beating' has no clinical meaning (compute_runs_on is contributor_local, so results are self-reported).",
+    "proposed_fix": "Either reclassify the problem to a literature/consensus tier with a human-reviewed criterion, or define a concrete benchmark: a named public dataset or a specified simulator with fixed parameters, a precise metric (e.g. AUC or concordance index with a confidence interval), a pinned baseline implementation with its version and hash, and a verifier-held set of secret seeds or held-out cohorts. Require the container to run without access to the evaluation data or seeds, and require improvement over the baseline with a pre-specified significance threshold across at least 30 independent seeds."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20606-fixed-seed-undefined-baseline-gamin/verify_hlth_20606.py",
+  "references": [
+    "https://doi.org/10.3390/cells8030200"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20578",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python-stdlib"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20578 (in vivo CAR T cell engineering): the tier2_simulation/docker_benchmark criterion ('fixed-seed benchmark ... beating the public baseline') names no simulator, metric, baseline, or held-out seeds, and the verifier is pending. A stdlib repro shows a seed-memorizing submission beats the baseline on the fixed seed but loses on fresh seeds.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20578-fixed-seed-baseline-overfit/verify_hlth_20578.py",
+  "spec_issue": {
+    "loophole": "HLTH-20578's statement is a generic catalog template for a 2026 review on in vivo CAR T design principles and contains no concrete problem. The verification block (tier2_simulation, docker_benchmark, verifier_repo 'verifiers/pending/hlth-20578') requires only a 'fixed-seed benchmark container objectively beating the public baseline'. It defines no simulator, observable (tumor burden, CAR T expansion, cytokine release, off-target transduction), public baseline, success margin, or held-out seeds. Because the seed is fixed and the container is contributor-supplied (compute_runs_on: contributor_local), a submission can memorize the seed's realized noise or cohort and win without any design principle. The attached repro builds a toy cohort: a policy hard-coding the fixed-seed per-patient optima gains a large margin over the population-dose baseline on the fixed seed, but scores below baseline averaged over 50 fresh seeds. The criterion also conflates distinct objectives (efficacy vs. safety/toxicity) in one unspecified score.",
+    "proposed_fix": "Replace the template with a concrete problem drawn from the source paper, specifying the simulator version, one primary metric with a safety constraint, and a pinned public baseline with its published score. Evaluate on hidden seeds drawn at verification time (or many seeds with a confidence-interval criterion, e.g. paired improvement over baseline with p<0.01), run the verifier in a trusted environment rather than contributor-local, and reject policies that read the seed or cohort generator."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.trecan.2026.01.007"
+  ]
+}

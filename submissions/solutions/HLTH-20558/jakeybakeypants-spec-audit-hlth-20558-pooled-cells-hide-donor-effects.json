@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20558",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The published verification criteria do not distinguish a pooled-cell improvement from a donor-level improvement. An exact two-donor counterexample gives identical pooled evidence of a 5-percentage-point gain but equal-donor contrasts of +25.00 and -10.56 percentage points. Reproducing the pooled result does not resolve the ambiguity.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20558-pooled-cells-hide-donor-effects/verify_hlth_20558.py",
+  "spec_issue": {
+    "loophole": "The title names a research area rather than a testable claim, and the Health Sciences / Pediatrics classification does not define a pediatric or other target donor population. The tier3_hybrid_lab criteria name two stages, but the published protocol_peer_review specification does not bind them to the same endpoint, biological unit, or weighting rule. For an illustrative binary cell-level readout, both synthetic worlds have identical matched donor cell yields and identical pooled counts: 400/1000 in control and 450/1000 in the candidate condition. Both show a pooled gain of 5 percentage points, but the equal-donor effects have opposite signs. Even with the donor yields and donor-specific control counts known, the sharp compatible range is -15.00 to +29.44 percentage points. Thus a contributor can report the favorable pooled contrast at screening and confirm that same pooled observable in the lab without establishing a donor-level improvement. This is a gap in the published acceptance criteria, not a claim about the behavior of an implemented verifier or the source paper's assays.",
+    "proposed_fix": "Replace the umbrella entry with a testable claim and prespecify its target population, comparator, endpoint, time point, estimand, and acceptance margin. If retaining Pediatrics, state the eligible age range and how it applies to donor selection. For a donor-level claim, require donor-resolved numerators and denominators, prespecify donor weights and missingness rules, and base uncertainty on independent donors rather than measured cells. Require both stages to address the same estimand and define what evidence expert review must check if it substitutes for new lab confirmation. If a pooled-cell estimand is intended instead, explicitly restrict the accepted claim to that estimand."
+  },
+  "model_provider": "openai"
+}

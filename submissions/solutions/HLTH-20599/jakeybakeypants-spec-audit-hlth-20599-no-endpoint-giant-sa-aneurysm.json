@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20599",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20599 (transcatheter embolization for giant splenic artery aneurysms). The entry defines no endpoint, no 'giant' size cutoff, no comparator and no sample size. Its tier3_hybrid_lab / protocol_peer_review criteria are generic template text. A stdlib-only simulation of a true null shows that free choice of endpoint and cutoff inflates the false-positive rate several-fold above 5%.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20599-no-endpoint-giant-sa-aneurysm/verify_hlth_20599.py",
+  "spec_issue": {
+    "loophole": "HLTH-20599 is a title-only catalog entry (OpenAlex 2012 case-series-style paper, 8 citations). Its statement is the generic template 'Peer-reviewed open frontier ... Ready for anti-loophole formalization'. It states no testable claim. Not defined: (a) the primary endpoint (technical success, rupture, mortality, reintervention, infarction or complications); (b) the size threshold for 'giant' (the literature uses cutoffs from 2 cm to 5 cm); (c) the comparator (open surgery, observation or other endovascular techniques); (d) sample size, follow-up or a pre-registered analysis plan. The criteria text ('reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review') also mismatches the problem. There is no in-silico model and no lab assay for a clinical procedure comparison, and the verifier_repo is 'pending'. The adapter protocol_peer_review is a human-judgement path with no machine-checkable acceptance rule. Reproduction (stdlib-only Python, three seeds, 1500 simulated trials each): both arms have the same 15% event rate on 6 endpoints, so the null is true. A contributor who may choose among 6 endpoints and 4 'giant' cutoffs (24 analyses) after seeing the data gets p<0.05 in roughly 30-40% of null trials. A single prespecified Fisher test stays at or below 5%. So any 'embolization is superior or inferior' claim can be produced under a true null, and the criteria cannot reject it.",
+    "proposed_fix": "Replace the template with a concrete, pre-registered problem. Fix one primary endpoint (for example 12-month aneurysm-related rupture or death, or freedom from reintervention). Fix the giant threshold (for example maximum diameter >= 5 cm on CT angiography) and the comparator (open or laparoscopic splenic artery ligation/resection). Specify the eligible population, minimum n or a power calculation with a fixed alpha, and the analysis (for example a Fisher exact test or a risk-difference CI against a stated non-inferiority margin). Require multiplicity control (Bonferroni or Holm) for any secondary endpoints or subgroup cutoffs, and a public dataset or pooled case-series extraction template that a verifier script can score. Otherwise reclassify the problem away from tier3_hybrid_lab (no lab stage applies) to a literature-synthesis tier with an explicit rubric, and fill in verifier_repo."
+  },
+  "references": [
+    "https://doi.org/10.1155/2012/652469"
+  ]
+}

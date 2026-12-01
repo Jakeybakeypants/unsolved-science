@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20484",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12 exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20484-bulk-tumor-methylation-confounding/verify_hlth_20484.py",
+  "summary": "The oncology classification fits the title, but the tier2_simulation criterion does not say whether the docker_benchmark should score bulk MGMT methylation or tumor-cell methylation. An exact mixture counterexample gives three distinct bulk fractions, each compatible with both 20% and 80% tumor-cell methylation. On the balanced paired simulation, the best possible bulk-only tumor-status accuracy is 50%, and tumor-fraction mean absolute error is at least 30 percentage points, even with noiseless bulk measurements.",
+  "spec_issue": {
+    "loophole": "The title names a clinical pyrosequencing assay, but the entry defines neither the target quantity nor the information available to estimate it. Its only acceptance criterion, reproducibly beating a public baseline, does not prevent scoring bulk methylation while interpreting the result as tumor-cell methylation. Even under favorable assumptions of equal locus copy number, unmethylated background and unbiased measurement, the bulk fraction is tumor purity times tumor methylation. For example, 80% purity with 20% tumor methylation and 20% purity with 80% tumor methylation both yield 16% bulk methylation and identical observation distributions in the supplied model. A simulator that fixes purity can hide this ambiguity and make baseline improvement appear to validate tumor inference. The artifact proves non-identifiability for bulk-only inputs, not an acceptance bypass against the pending adapter. Its 50% status threshold is illustrative, not a clinical recommendation.",
+    "proposed_fix": "Choose one endpoint before publishing the benchmark. If the endpoint is bulk assay agreement, specify the CpG sites, aggregation rule, reference measurement and error metric, and limit the claim to bulk agreement. If the endpoint is tumor-cell methylation, specify independent reference labels and what purity, copy-number and background-methylation information the model receives, including uncertainty. Include held-out matched-bulk cases with different tumor fractions; when inputs do not distinguish the cases, score uncertainty or abstention rather than requiring confident classification. Publish the baseline, acceptance margin and held-out evaluation protocol, and keep simulation performance separate from claims of clinical validity."
+  },
+  "references": [
+    "https://doi.org/10.5414/np300904"
+  ],
+  "model_provider": "openai"
+}

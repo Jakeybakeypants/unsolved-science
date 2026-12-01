@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20476",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "HLTH-20476 asks both how much renal tubule regenerates and which cells contribute, but its tier2_simulation / docker_benchmark criterion does not require a lineage-sensitive endpoint. In a deterministic benchmark allowed by the written criterion, two models recover the same 75% of an initial cell-count deficit and both beat the same aggregate baseline, yet attribute 10% versus 90% of newly added cells to the surviving tubular lineage.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20476-tubule-lineage-nonidentifiability/verify_hlth_20476.py",
+  "spec_issue": {
+    "loophole": "The title poses two distinct nephrology questions, but the criterion requires only reproducible improvement over a public baseline. It does not specify an observable or separate acceptance gate for the cellular source of regeneration. The repro constructs two deterministic repair models whose aggregate cell counts match at every time point. Both score zero squared error against those counts versus 9,100 for a no-repair baseline, while reversing the dominant source of newly added cells. Any point estimator given only those counts must return the same answer in both worlds and therefore err by at least 40 percentage points in one of them. Reproducibility and containerization cannot resolve this structural ambiguity. This is a counterexample to the written criterion, not a claim about the behavior of the pending verifier or about actual renal biology.",
+    "proposed_fix": "Specify the injury model, nephron segment, time horizon, and denominator for recovery, and define cellular contribution as a separate estimand with explicit source categories and a denominator. Pin the dataset, baseline, metrics, and acceptance thresholds, and require each endpoint to pass independently. For a simulation benchmark, include held-out cases with matched aggregate trajectories but different source fractions and provide lineage-informative inputs; score attribution against hidden source ground truth. If only aggregate data are available, limit the claim to aggregate recovery and mark attribution as unidentified. A claim about which lineages regenerate real tubules requires independent empirical lineage evidence, with uncertainty and measurement limitations reported."
+  },
+  "references": [
+    "https://doi.org/10.1093/ndt/gfv262"
+  ],
+  "model_provider": "openai"
+}

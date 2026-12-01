@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20569",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "An exact 1,000-case simulation shows that a hip megaprosthesis candidate can cut observed failure before death from 9% to 6% while doubling mechanical failure risk. Holding competing mortality fixed reverses the ranking: 18% versus 9%.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20569-competing-death-reverses-ranking/verify_hlth_20569.py",
+  "spec_issue": {
+    "loophole": "The title identifies oncologic hip megaprostheses and the Health Sciences / Orthopedics & Rehabilitation classification is consistent with it, but neither specifies what a benchmark win measures. The tier2_simulation criterion requires objectively beating a public baseline without fixing the estimand or requiring the same competing mortality for both arms in a durability comparison. On a score that minimizes cumulative mechanical failure incidence by a common horizon, increasing early mortality from 10% to 70% alone improves the score from 9% to 3% because patients who die cannot experience later failure. A candidate can then double mechanical failure risk from 10% to 20% and still score 6%, beating the 9% baseline while reducing the fraction alive with an intact implant from 81% to 24%. At baseline mortality the candidate scores 18%. Failure incidence before death is a valid patient outcome, but a reduction in it is not evidence of improved implant durability. The exact enumeration demonstrates a counterexample to the published acceptance criterion, not acceptance by an implemented verifier: the docker_benchmark adapter points to a pending verifier, and containerization or a fixed seed cannot resolve the estimand mismatch.",
+    "proposed_fix": "State whether the task concerns implant durability or patient outcomes, and publish the cohort, baseline, event definitions, horizon, and pass rule. For a simulation-based durability claim, make the verifier own and share the case mix and competing-death process across arms; score failure under that fixed process and report death and survival with an intact implant separately. For a patient-outcome claim, prespecify a joint decision rule or explicit mortality guardrail so lower failure incidence alone cannot offset excess deaths. Bind the Docker adapter to those checks before awarding tier2_simulation credit, and describe a pass as simulation evidence rather than clinical validation."
+  },
+  "references": [
+    "https://openalex.org/W2980988621"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20588",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The published criterion allows an observational replay benchmark to stand in for evidence about surgical management. An exact synthetic counterexample gives two worlds with identical logged treatment and outcome data: the same candidate beats the replay baseline by 10 percentage points in both, yet lowers the adverse-event rate under intervention by 10 points in one and raises it by 10 in the other.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20588-surgical-effect-sign-reversal/verify_hlth_20588.py",
+  "spec_issue": {
+    "loophole": "The title identifies a set of surgical controversies in lung neuroendocrine oncology, but the statement selects no specific comparison, patient population, endpoint, or estimand. The tier2_simulation tier and docker_benchmark adapter require reproducible baseline improvement, not that the score identify the effect of choosing a surgical strategy. The artifact constructs a compatible observational replay benchmark with positive treatment overlap in both latent strata. The candidate scores 10% adverse events against 20% for the baseline in both worlds, even though its true intervention effect is a 10-point benefit in one and a 10-point harm in the other. The entire observed treatment–outcome distribution is identical, so fresh held-out records of the same variables cannot resolve the ambiguity. This is a counterexample to the published criterion, not a claim that the pending verifier implements replay or that the synthetic rates describe patients.",
+    "proposed_fix": "Choose one surgical comparison and specify eligibility, treatment definitions, endpoint, follow-up horizon, and the target causal contrast. Define the baseline, score, uncertainty rule, and pass threshold before accepting submissions. For a simulation benchmark, score against simulator-computed intervention outcomes on sealed scenarios, including confounding scenarios where observational and interventional rankings differ. Label a tier2 pass as evidence about the declared simulator only; require a separate clinical evidence standard for claims about patients."
+  },
+  "model_provider": "openai"
+}

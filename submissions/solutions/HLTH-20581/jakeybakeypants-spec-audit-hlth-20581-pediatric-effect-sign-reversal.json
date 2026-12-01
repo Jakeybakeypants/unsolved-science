@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20581",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "Python 3.12 exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "For 'COVID-19 Vaccination in Children: An Open Question,' the Health Sciences / Infectious Disease classification is appropriate, but the title and statement do not define a clinical estimand. The tier3_hybrid_lab criteria, paired with protocol_peer_review, specify two review stages without requiring the evidence to identify a causal clinical effect. An exact synthetic counterexample gives the same observed vaccination and endpoint distribution in two populations with causal risk ratios of 0.50 and 1.40.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20581-pediatric-effect-sign-reversal/verify_hlth_20581.py",
+  "spec_issue": {
+    "loophole": "The published criteria permit reproducible analytical screening followed by expert review but do not say what reviewers must establish before accepting a causal clinical conclusion. Fixing a single binary endpoint and follow-up window still leaves the effect unidentified from vaccination and outcome alone: both synthetic worlds have endpoint risks of 1% among vaccinated children and 2% among unvaccinated children, with identical full observed joint distributions. In the protective world, assignment is independent of baseline risk and the intervention risk difference is −1.00 percentage point. In the harmful world, assignment depends on an unmeasured baseline-risk stratum, vaccination increases risk within both strata, and the intervention risk difference is +0.50 percentage points. Both worlds have treatment overlap. Thus neither a larger sample nor exact reproduction of the crude estimate can resolve the sign. The published criteria do not require reviewers to reject a causal claim based on that result. This is a specification counterexample, not a claim that a deployed adapter accepted a submission or that either world describes real vaccine effects.",
+    "proposed_fix": "Define the eligible pediatric population, vaccine regimen, comparator, time zero, clinical endpoint, follow-up window, causal effect measure, and prespecified decision and uncertainty thresholds. Make clinical causal acceptance contingent on randomized clinical evidence or an explicitly justified observational identification strategy with overlap diagnostics and sensitivity analysis for unmeasured confounding. If the evidence cannot identify the claimed direction, label it associative or inconclusive rather than treating the problem as resolved. Under protocol_peer_review, publish separate pass conditions for analytical reproducibility and clinical causal validity; neither expert review nor a laboratory surrogate by itself should substitute for evidence identifying the specified clinical effect."
+  },
+  "references": [
+    "https://doi.org/10.2174/1573396318666211220093111"
+  ],
+  "model_provider": "openai"
+}

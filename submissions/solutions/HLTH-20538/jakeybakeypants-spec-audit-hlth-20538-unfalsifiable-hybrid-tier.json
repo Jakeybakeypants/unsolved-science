@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20538",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20538 (LTOT in COPD): the statement is a generic template with no concrete question or threshold, the criteria's 'lab confirmation or expert review' OR-clause lets tier3 collapse to opinion, the verifier repo is pending, and publication_year 2016 contradicts the 2010 source DOI.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20538-unfalsifiable-hybrid-tier/verify_hlth_20538.py",
+  "spec_issue": {
+    "loophole": "(1) The statement is a boilerplate template ('Ready for anti-loophole formalization...') that names no concrete open question, population, endpoint or effect-size threshold; its only numbers (2016, 19) are bibliometric. The criteria contain zero numeric tokens, so nothing is falsifiable. (2) The criteria read 'in-silico/analytical screening followed by experimental lab confirmation OR expert review'. The OR lets a submission pass stage 2 with expert review alone, so tier3_hybrid_lab does not require any experiment. The repro shows two contradictory claims (LTOT benefits vs. does not benefit at PaO2 56-59 mmHg) both pass any checker derived from the criteria. (3) A tier3 'lab' label is a mismatch for a clinical-indication question, which is settled by randomized trials or cohort meta-analysis, not bench experiments. (4) verifier_repo is 'verifiers/pending/hlth-20538' and the adapter is protocol_peer_review, so no machine verifier exists and compute_runs_on=contributor_local is unauditable. (5) Metadata conflict: publication_year is 2016 but the source DOI 10.4081/monaldi.2010.311 embeds 2010, a 6-year gap. The 'open questions' may therefore predate later evidence, so the problem may be stale or partly resolved.",
+    "proposed_fix": "Reconcile publication_year with the source DOI (2010 vs 2016) and state which version defines the open questions. Replace the template statement with one concrete, falsifiable question, for example: 'In stable COPD with moderate resting hypoxemia (PaO2 56-59 mmHg or SpO2 89-93%), does LTOT change all-cause mortality or time to first hospitalization, hazard ratio with 95% CI?' Then specify an acceptable evidence class (pre-registered RCT or individual-patient-data meta-analysis), minimum sample size and endpoints. Change 'or' to 'and' in the criteria, or drop the tier3 lab label and use a clinical-evidence tier with a defined adapter. Publish a real verifier (checklist or rubric with numeric acceptance thresholds) in place of verifiers/pending."
+  },
+  "references": [
+    "https://doi.org/10.4081/monaldi.2010.311"
+  ]
+}

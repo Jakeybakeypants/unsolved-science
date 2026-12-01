@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20618",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "summary": "Spec audit of HLTH-20618 (P-selectin and platelet-monocyte interaction in inflammation): the tier3_hybrid_lab / protocol_peer_review criteria use an 'experimental lab confirmation or expert review' OR gate, so the wet-lab stage is optional. No observable, effect size, alpha or multiplicity control is defined, and the verifier is only a pending placeholder. A stdlib-only script shows lab-free passes and a ~26% to 64% null false-positive rate.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "The verification criteria read 'reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review'. Encoded literally as stage1 AND (lab OR expert), a claim passes with zero experimental data on a single expert sign-off, so the 'tier3_hybrid_lab' label is not enforced. The statement is a generic catalog template and defines no concrete observable. Surface CD62P, soluble sP-selectin, platelet-monocyte aggregate percentage, monocyte-subset PMA and cytokine readouts are distinct quantities and any one may be reported. There is also no effect size, alpha, sample size, multiplicity correction, pre-registration or held-out dataset. The attached repro simulates pure null data: with K=6 candidate readouts, about 26% of null studies show at least one p<0.05, and with K=20 about 64%. The 'reproducible' requirement is met by a fixed-seed cherry-picked noise result, which is bit-identical on re-run. The verifier_repo is 'verifiers/pending/hlth-20618', so no machine check exists, and protocol_peer_review has no objective acceptance rule.",
+    "proposed_fix": "Replace the OR with AND: require both a pre-registered in-silico or analytical stage and independent wet-lab or public-cohort confirmation. Name one primary observable, for example PMA as a percentage of CD14+ monocytes by flow cytometry, with a defined comparison, minimum effect size, sample size, alpha and multiplicity control (Bonferroni or FDR over all tested readouts). Require pre-registration of the hypothesis and analysis plan, held-out or independent-replication data, and re-running with fresh seeds rather than a fixed seed. Provide a real verifier in place of the pending placeholder and a concrete falsification criterion."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20618-unfalsifiable-or-gate-no-observable/verify_hlth_20618.py",
+  "references": [
+    "https://doi.org/10.2147/jir.s556871"
+  ],
+  "model_provider": "anthropic"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20489",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20489 (narrative review on diet and haemodialysis): tier2_simulation/docker_benchmark criteria ('fixed-seed benchmark beating the public baseline') name no simulator, metric, baseline, or hold-out seeds. A stdlib repro shows a memoriser gets ~100% in-seed gain and is far worse than baseline on fresh seeds.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20489-fixed-seed-no-baseline-dialysis-die/verify_hlth_20489.py",
+  "spec_issue": {
+    "loophole": "HLTH-20489 wraps a qualitative narrative review (Nutrients 2017, 9(4):372: three eras, four open questions, four paradoxes of diet in haemodialysis) in verification tier2_simulation / adapter docker_benchmark with criteria 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline.' The spec defines no simulator or patient model, no outcome metric (serum K/phosphate, interdialytic weight gain, nutritional status, hospitalisation, mortality), no definition or location of the 'public baseline', and no held-out seeds. verifier_repo is 'verifiers/pending/hlth-20489' and compute runs on contributor_local, so the seed is visible and the container is contributor-controlled. The attached repro builds a fixed-seed virtual dialysis cohort. A lookup-table policy keyed on patient index and built from that seed reaches zero error (100% improvement over baseline) in-seed. On 50 fresh seeds it is well over 1.5x worse than the one-size-fits-all baseline, while a genuine covariate-based policy beats the baseline on both. The unspecified metric also decides the winner: a mean-error versus worst-case-error choice can reorder two policies. The review's central point is that the paradoxes (reverse epidemiology, obesity paradox, phosphate/protein trade-offs) flip the sign of an effect depending on the endpoint, so an unspecified endpoint makes 'beating the baseline' ambiguous. The tier is also mismatched: the source is an evidence synthesis with no formal verifiable target, so a simulation tier rewards benchmark gaming rather than clinical or scientific progress.",
+    "proposed_fix": "Replace the generic criterion with a concrete verifier: (1) specify a versioned simulator or public dataset with a documented patient model, and a single pre-registered primary endpoint with units; (2) pin the baseline (named guideline policy, e.g. KDOQI/ESPEN dietary recommendations, with code and hash) and require a minimum effect size with confidence interval; (3) evaluate on hidden, freshly generated seeds held by the verifier, with at least 100 seeds and a significance threshold, and forbid access to patient index or seed in the policy interface; (4) report all candidate endpoints so metric-switching cannot flip the result; (5) alternatively reclassify to a literature or analysis tier with a human-reviewed rubric, since the source is a narrative review."
+  },
+  "references": [
+    "https://doi.org/10.3390/nu9040372"
+  ]
+}

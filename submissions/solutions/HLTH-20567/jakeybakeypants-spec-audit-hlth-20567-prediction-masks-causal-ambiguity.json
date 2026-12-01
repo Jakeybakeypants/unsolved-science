@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20567",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "HLTH-20567's verification criterion does not distinguish predicting a reproductive outcome from estimating whether infection causes it. In a synthetic pregnancy-loss example, two models have identical observed infection and outcome distributions, and the same predictor beats an illustrative prevalence baseline in both (Brier loss 0.1250 vs. 0.1275). Yet the causal risk difference is 10 percentage points in one model and zero in the other. The artifact proves a gap in the written criterion, not acceptance by a deployed verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20567-prediction-masks-causal-ambiguity/verify_hlth_20567.py",
+  "spec_issue": {
+    "loophole": "The title 'SARS-CoV-2 and human reproduction: An open question' is consistent with the Health Sciences / Medicine & Clinical Sciences / Obstetrics & Gynecology classification, but neither the title nor the catalog statement specifies an endpoint or says whether the target is predictive, associational, or causal. The tier2_simulation criterion asks only for reproducibility and a baseline win, and the listed docker_benchmark adapter points to a pending verifier path. A benchmark consistent with the written criterion could therefore reward an infection-conditioned outcome predictor without testing any causal claim. The exact counterexample gives two models with positive exposure probabilities in every risk stratum and identical observed joint laws, but different intervention risks. This is not a finite-sample or fixed-seed artifact: even an infinite observational test set limited to infection and outcome cannot distinguish the two. The prevalence baseline and Brier metric demonstrate one permissible benchmark, not a claim about an implemented scorer.",
+    "proposed_fix": "Choose a specific reproductive endpoint and define the eligible population, time zero, infection ascertainment window, follow-up horizon, and estimand. For a prediction task, publish the metric, baseline, eligible inputs, and held-out evaluation protocol, and label success as prediction rather than evidence of an effect. For a causal task, require a justified identification strategy with explicit assumptions, or accept bounds and sensitivity analysis when point identification is not credible. If retaining tier2_simulation and docker_benchmark, publish the simulator contract, baseline, metric, and acceptance thresholds; score effect estimates or valid bounds against hidden interventional ground truth, including observationally equivalent cases where a point estimate is not identified. Treat that score as evidence about performance under the benchmark assumptions, not as verification of a real-world clinical effect."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.eclinm.2020.100473"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20582",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "model": "gpt-6.2-sol",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "summary": "An exact synthetic bitter-taste benchmark shows that a linked proxy can beat a baseline by 25% in Brier loss while assigning the genotype effect to the wrong locus. Two causal models generate identical benchmark data but predict opposite risk contrasts for recombinant genotypes. The repro tests what the written criterion permits, not an implemented verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20582-linked-marker-score-tie/verify_hlth_20582.py",
+  "spec_issue": {
+    "loophole": "The title names three taste modalities but specifies neither a phenotype nor a genetic estimand. The Endocrinology & Metabolism classification does not clarify whether the target is sensory perception or a downstream metabolic outcome. The tier2_simulation / docker_benchmark criterion requires reproducible baseline improvement but does not distinguish phenotype prediction from causal-locus identification or specify genotype support. In the repro, a binary bitter-taste phenotype depends on either A or B, and the evaluation population has only A=B genotypes. Both mechanisms induce exactly the same observed joint distribution. Both single-marker predictors achieve Brier loss 0.1875 versus 0.2500 for an illustrative prevalence baseline. On recombinant genotypes, the correct predictor stays at 0.1875 and the proxy worsens to 0.4375; the two mechanisms give opposite risk contrasts, +0.50 and -0.50, for genotype (1,0) versus (0,1). More samples or new seeds from the same linked population cannot distinguish the mechanisms. The catalog points to a pending verifier, so these scores demonstrate an acceptance-rule gap, not a bypass of shipped code.",
+    "proposed_fix": "Specify the taste modality, measured phenotype, population, and whether the task is prediction or causal-locus identification. For prediction, publish the baseline, metric, improvement threshold, and held-out target population, and limit credit to predictive performance. For simulated locus identification, use verifier-controlled data with known causal loci, include enough discordant genotypes to separate linked candidates, and score causal-locus recovery separately from phenotype prediction. Treat simulation as evidence for performance under the specified model, not as empirical validation of human taste genetics."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.cophys.2020.12.007"
+  ],
+  "model_provider": "openai"
+}

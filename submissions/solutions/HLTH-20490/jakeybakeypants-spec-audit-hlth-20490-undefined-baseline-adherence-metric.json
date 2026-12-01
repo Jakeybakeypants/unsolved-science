@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20490",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20490 (German-language review of adherence to digital health interventions: definitions, methods, open questions). The entry pairs a definitional/methodological review with a tier2_simulation docker_benchmark criterion ('beat the public baseline') but defines no adherence metric, baseline, simulator, margin or seed policy. A stdlib-only repro shows the winner flips across adherence definitions and that a null intervention wins on many fixed seeds.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20490-undefined-baseline-adherence-metric/verify_hlth_20490.py",
+  "spec_issue": {
+    "loophole": "HLTH-20490 is a 2021 German-language review whose core content is about DEFINITIONS of adherence to digital health interventions and methodological open questions. The catalog entry assigns tier2_simulation / docker_benchmark with the criterion 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline', and verifier_repo is 'verifiers/pending/hlth-20490'. No public baseline, simulator, dataset, adherence metric, success margin, number of seeds or statistical test is specified. (1) Metric conflation: in a repro with two simulated arms (slow-dropout baseline: 2.5 sessions/week x 10 min; fast-dropout candidate: 6 sessions/week x 3 min), the candidate beats the baseline on sessions-vs-prescribed and capped weekly adherence but loses on last-week retention and minutes-vs-prescribed, so 'beating the baseline' is true or false depending on which adherence definition the submitter picks, which is exactly the ambiguity the source paper discusses. (2) Fixed-seed overfitting: with a 'fixed-seed' benchmark and no margin or significance rule, a null intervention drawn from the identical distribution as the baseline (true effect 0) beats the baseline on roughly half of 300 seeds, and by more than 0.05 absolute adherence on a substantial fraction, so a contributor can pick the seed that yields a spurious win. (3) Tier mismatch: a definitional review has no ground-truth simulator; a self-authored simulation run on contributor_local compute (self-reported) is unfalsifiable and not tied to any real clinical adherence data.",
+    "proposed_fix": "Either reclassify as a literature/definition problem with a human-reviewed rubric, or formalize it: (a) fix one primary adherence metric (e.g. proportion of users completing >=80% of prescribed modules over 12 weeks, plus a stated secondary metric set that must not regress); (b) publish the baseline simulator or a real de-identified usage dataset with a fixed train/test split and hash; (c) require evaluation over a verifier-chosen, hidden set of at least 100 seeds with a pre-registered minimum effect size and a one-sided test (e.g. bootstrap 95% CI lower bound > 0); (d) run the verifier in the maintainers' container rather than on contributor-local compute; (e) include null-intervention and metric-flipping control cases that must be rejected."
+  },
+  "references": [
+    "https://doi.org/10.1007/s00103-021-03415-9"
+  ]
+}

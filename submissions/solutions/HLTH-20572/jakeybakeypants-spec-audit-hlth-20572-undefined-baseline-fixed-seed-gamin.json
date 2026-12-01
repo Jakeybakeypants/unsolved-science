@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20572",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20572 (AIHA review, Front. Immunol. 2025): the tier2_simulation/docker_benchmark criterion 'beat the public baseline' names no simulator, metric, baseline or held-out protocol. A stdlib-only repro shows a fixed-seed lookup table gets a perfect score yet loses to a prevalence baseline on fresh seeds, and one submission passes or fails depending on which baseline is assumed.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "HLTH-20572 wraps a narrative review of autoimmune hemolytic anemia (pathogenetic networks, therapies, open questions) but is assigned tier2_simulation with adapter docker_benchmark and the generic criterion 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline.' No simulator, dataset, scoring metric, public baseline, held-out split or seed policy is specified, and verifier_repo points to 'verifiers/pending/hlth-20572', so no verifier exists. Two code-demonstrated consequences follow. (1) Fixed-seed overfitting: on a toy fixed-seed treatment-response benchmark scored by Brier score, a lookup table keyed on the seed's inputs scores 0.0000, beating every candidate baseline. On fresh seeds it scores about 0.25, worse than the prevalence baseline and the reference logistic model. (2) Unidentifiable baseline: one modest submission beats a constant-0.5 baseline but loses to a reference logistic baseline, so pass/fail depends on which 'public baseline' is assumed. Because compute runs on the contributor's machine, a fixed seed also lets contributors tune against the exact evaluation data. The review also states no single quantitative, simulable AIHA question, so a simulation tier does not fit the source.",
+    "proposed_fix": "Either reclassify the entry as a literature/curation item with no machine tier, or replace it with one concrete quantitative problem drawn from the paper. For example, specify a published AIHA cohort or a mechanistic model (complement or autoantibody-mediated hemolysis ODEs) with stated parameters. Then fix the metric (e.g. Brier or AUROC with confidence intervals), commit the baseline's code and hash, and require evaluation on hidden seeds or a held-out cohort the contributor never sees. Require the baseline and submission to use the same data splits, and report scores averaged over at least 20 fresh seeds with a pre-specified significance margin."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20572-undefined-baseline-fixed-seed-gamin/verify_hlth_20572.py",
+  "references": [
+    "https://doi.org/10.3389/fimmu.2025.1624667"
+  ]
+}

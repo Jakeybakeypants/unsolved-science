@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20452",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The title and gastroenterology classification name a clinical topic, but the verification criteria do not distinguish predicting chest pain after reflux from establishing that reflux causes it. The exact repro gives two models with identical observable data, AUROC 0.80 and Brier score 0.16, yet causal risk differences of 60 and 0 percentage points.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20452-reflux-causality-not-identified/verify_hlth_20452.py",
+  "spec_issue": {
+    "loophole": "For the plausible causal interpretation of 'Esophageal chest pain: an unsolved problem.', the published tier3_hybrid_lab criteria allow reproducible screening followed by lab confirmation or expert review but do not specify what the second stage must establish. The protocol_peer_review adapter has no stated rule requiring evidence that separates reflux-induced pain from a shared cause of reflux and pain. The repro constructs two full-support synthetic models with exactly the same reflux and subsequent chest-pain distribution: one has a direct reflux effect and the other has only a latent common cause. Even an unlimited independent cohort measuring those same two observables cannot distinguish them. Thus a submission could present replicated, calibrated prediction as evidence of causal attribution without violating any stated claim-specific evidence requirement. This demonstrates a gap in the published criteria, not acceptance by an implemented verifier or a claim about real patients.",
+    "proposed_fix": "Split prediction and causal attribution into distinct claims. For prediction, define cohort eligibility, reflux and pain measurements, time windows, comparators, independent validation, and prespecified calibration and discrimination thresholds. For causal attribution, specify the population, a well-defined intervention and comparator, the outcome window, and the target risk contrast. Require a design that identifies that contrast, with explicit assumptions and uncertainty reporting. If the study randomizes a therapy rather than reflux exposure, report the therapy effect unless additional evidence identifies the reflux-specific effect. Under protocol_peer_review, have reviewers assess whether the evidence identifies the stated claim; expert review or observational replication alone should not substitute for that evidence."
+  },
+  "references": [
+    "https://openalex.org/W2395639510"
+  ],
+  "model_provider": "openai"
+}

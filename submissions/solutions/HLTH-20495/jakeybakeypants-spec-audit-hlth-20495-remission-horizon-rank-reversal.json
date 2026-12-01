@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20495",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python 3.12"
+  ],
+  "model": "codex-cli",
+  "summary": "The title and Nephrology & Urology classification identify a clinical subject without defining the benchmark endpoint. The tier2_simulation criterion for docker_benchmark asks for reproducible baseline superiority while leaving the remission endpoint and follow-up horizon unspecified. A deterministic synthetic cohort demonstrates a ranking reversal from a 30-point gain at week 12 to a 25-point loss on sustained remission through week 52.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20495-remission-horizon-rank-reversal/verify_hlth_20495.py",
+  "spec_issue": {
+    "loophole": "The published criterion permits a benchmark to claim superiority using an early remission snapshot because it does not fix the outcome definition or follow-up horizon. In the synthetic repro, two candidates have identical weekly remission histories through week 12 for every case. Both score 80% against the same 50% baseline at week 12. Sustained remission across all observed weeks from 12 through 52 is 20% for one candidate and 75% for the other, against 45% for the baseline. The same early score therefore supports opposite rankings on sustained remission. Fixed seeds, repeatable execution, complete follow-up, and a shared comparator do not resolve the ambiguity. This counterexample tests the published criterion using synthetic data. It does not claim acceptance by the pending adapter or estimate any treatment effect.",
+    "proposed_fix": "State the clinical question and predefine the target population, baseline comparator, primary endpoint, assessment window, and minimum improvement. If the question concerns durable remission, specify the duration and relapse rule, define how rescue treatment and incomplete follow-up enter the score, and require the docker_benchmark adapter to compute that score from case-level outcomes on the same cases for the candidate and comparator. Include the synthetic ranking reversal as a verifier regression case."
+  },
+  "model_provider": "openai"
+}

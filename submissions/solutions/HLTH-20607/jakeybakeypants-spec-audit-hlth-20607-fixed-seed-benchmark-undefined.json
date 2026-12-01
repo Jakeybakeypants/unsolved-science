@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20607",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20607 (telemedicine legal regulation, Internal Medicine). The tier2_simulation / docker_benchmark criterion ('fixed-seed benchmark container objectively beating the public baseline') names no simulator, metric, baseline or held-out seeds, and the source is a legal/regulatory paper that has no natural simulation. A stdlib repro shows a seed-memorizing table beats a baseline on the fixed seed but is over 3x worse on fresh seeds, and that the baseline verdict flips with the unspecified metric.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20607-fixed-seed-benchmark-undefined/verify_hlth_20607.py",
+  "spec_issue": {
+    "loophole": "HLTH-20607 pairs a legal/regulatory-policy source (doi 10.17116/profmed2019220315, telemedicine legal regulation and open questions) with verification tier2_simulation, adapter docker_benchmark and criteria 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline'. (1) Tier/problem mismatch: the open questions are legal and organizational, so no physical or clinical simulator, dataset or ground truth is defined. verifier_repo is 'pending' and the statement is a generic catalog template. (2) The 'public baseline' is not identified, so 'beating' has no referent. (3) The metric is unspecified. The repro shows that one candidate (always in-person) beats a threshold baseline on missed-need rate but loses on a visit-capacity cost, so any claimed win can be metric-shopped. (4) A fixed seed is explicitly allowed with no held-out or hidden seeds. The repro shows a lookup table of the fixed-seed labels, with no model of telemedicine, scores cost 0 versus baseline cost greater than 0 on seed 12345, yet is over 3x worse than the baseline on 30 fresh seeds. A contributor can therefore satisfy the criterion without any scientific content.",
+    "proposed_fix": "Either reclassify the problem as a non-simulation (literature or policy-analysis) item with a rubric-based or human-reviewed tier, or formalize a concrete telemedicine task, for example triage or disposition on a specified public dataset or simulator. The fix must state (a) the exact baseline implementation and version, (b) one primary metric with its formula and a pre-registered cost ratio, (c) hidden held-out seeds or data drawn by the verifier at run time, with a minimum margin and confidence interval over at least 30 seeds, and (d) a ban on embedding seed-specific tables or labels, enforced by evaluating on seeds not disclosed to the contributor."
+  },
+  "references": [
+    "https://doi.org/10.17116/profmed2019220315"
+  ]
+}

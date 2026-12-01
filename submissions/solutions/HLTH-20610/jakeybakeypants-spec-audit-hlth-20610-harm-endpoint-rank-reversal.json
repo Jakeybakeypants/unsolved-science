@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20610",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "The published baseline-beating criterion for Minimal Risk Remains an Open Question leaves the harm endpoint unspecified. Two exact synthetic cohorts per policy show that a candidate can score 25% better on mean event count while raising the share of participants experiencing harm from 8% to 12%. Holding each policy's event-specific rates fixed and changing only within-participant co-occurrence reverses the participant-level ranking while preserving the benchmark score.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20610-harm-endpoint-rank-reversal/verify_hlth_20610.py",
+  "spec_issue": {
+    "loophole": "The Health Sciences entry is titled Minimal Risk Remains an Open Question. Its tier2_simulation and docker_benchmark criterion requires a reproducible simulation or fixed-seed container that beats a public baseline, but the published text leaves the unit of harm, aggregation rule, and minimal-risk threshold undefined. A count-based benchmark compatible with that wording scores the candidate at 0.12 events per participant against 0.16 for the baseline in both synthetic worlds. In the first world, the candidate harms 12% of participants versus 8% for the baseline. In the second it harms 6% versus 16%, with identical event-specific marginals for each policy across worlds. Thus even an exact, reproducible count score cannot identify the direction of change in participant-level harm. The reproduction demonstrates an ambiguity in the published criterion using a hypothetical benchmark, with no claim about the behavior of the pending adapter implementation.",
+    "proposed_fix": "Specify the exposure, target population, follow-up window, harm definitions, and primary risk estimand. If the endpoint is the probability of any qualifying harm, require joint participant-level outcomes and score the fraction of participants with at least one qualifying event. Publish the baseline, scoring rule, and uncertainty procedure for that endpoint. If the entry is intended to establish minimal risk, also define and justify the absolute threshold or reference-risk comparator and require the evidence to satisfy it. Bound any simulation-only conclusion to the modeled population and assumptions."
+  },
+  "model_provider": "openai"
+}

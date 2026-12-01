@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20595",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "HLTH-20595 assigns a tier-2 Docker benchmark to a title spanning seven questions about the futures of human genome editing, while the statement identifies no specific question or scored outcome. A synthetic fixed-seed benchmark illustrates the resulting acceptance gap. A lookup table gains 50 percentage points on public cases and zero on disjoint cases.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20595-public-seed-score-memorization/verify_hlth_20595.py",
+  "spec_issue": {
+    "loophole": "The Health Sciences entry is categorized under Internal Medicine & General Practice, but that classification and the broad title leave the scientific endpoint unspecified. The tier2_simulation criterion permits a fixed-seed benchmark that beats a public baseline without specifying which of the seven questions is scored, who controls the evaluation cases, or whether those cases must be unseen. A reproducible Docker container can therefore satisfy a literal implementation of the criterion by memorizing public case labels and using the baseline on every other case. In the illustrative benchmark, accuracy rises from 50% to 100% on 1,024 public cases and stays at 50% on 1,024 disjoint cases, where the submission makes exactly the same predictions as the baseline. The listed verifier path is pending. The demonstration establishes a gap in the written acceptance rule, with actual adapter behavior unverified.",
+    "proposed_fix": "Select one question and state the specific claim, observable outcome, target population or scenario set, and conditions under which it can be tested. For an empirical claim, use a tier-2 benchmark only after defining a maintainer-controlled scorer, a versioned baseline, a quantitative acceptance threshold, and the sampling and uncertainty rules for evaluating improvement. Freeze submissions before evaluating them on cases whose inputs and labels were unavailable during development. Keep public fixed-seed cases for reproducibility checks. Route questions without a defensible quantitative endpoint to a review process suited to the claim."
+  },
+  "model_provider": "openai"
+}

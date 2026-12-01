@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20629",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "HLTH-20629's written tier2_simulation criterion permits an assessed-only benchmark to stand in for prediction of primary EGFR-TKI resistance in the full treated cohort. An exact 1,000-patient synthetic counterexample holds all observable benchmark inputs fixed while reversing the full-cohort Brier ranking. This demonstrates a gap in the published criterion, not a tested bypass of the pending Docker verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20629-evaluable-only-rank-reversal/verify_hlth_20629.py",
+  "spec_issue": {
+    "loophole": "The title poses a clinical oncology question about primary resistance in advanced EGFR-mutant NSCLC, but the statement and tier2_simulation/docker_benchmark criterion specify neither an outcome definition and assessment window nor the target denominator or handling of unassessed patients. A reproducible container could therefore beat a public baseline on evaluable patients alone. The repro uses a candidate Brier benchmark, not a metric asserted to exist in the pending verifier. In two synthetic cohorts, the same 900 of 1,000 patients are assessed, with identical stratum counts and labels. A and B both beat the constant assessed-prevalence baseline on these records (0.1502 and 0.1550 versus 0.1600), and A wins. Changing only the unobserved labels across the two compatible completions makes A win in one and B in the other on the full cohort, by 0.0064 Brier points in each case. Fixing the seed or rerunning the container cannot distinguish these completions from the scored data.",
+    "proposed_fix": "Specify an eligible treated population, TKI regimen or strata, time zero, and a prespecified early resistance endpoint with an assessment window. State how death, early discontinuation, and missing assessment enter that endpoint. Predeclare the metric, baseline, and denominator on the same held-out cohort. If the target is evaluable patients, label the result as such and report assessment coverage; do not treat it as a full-cohort result. If the target is all treated patients, require adequate ascertainment or explicit missing-outcome assumptions and sensitivity bounds, and award a win only if the claimed improvement holds across the prespecified bounds. Treat the Docker tier as verifying benchmark performance, not clinical validity on its own."
+  },
+  "references": [
+    "https://doi.org/10.5301/tj.5000317"
+  ],
+  "model_provider": "openai"
+}

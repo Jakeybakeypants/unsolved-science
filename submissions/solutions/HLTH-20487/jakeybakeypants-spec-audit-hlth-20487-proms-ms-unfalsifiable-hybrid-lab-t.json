@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20487",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20487 (MS PROMs initiative agenda). The catalog entry has no concrete problem, and its tier3_hybrid_lab / protocol_peer_review criteria are generic boilerplate with no PROM-, MS- or measurement-specific acceptance rule. Stage 2 is a disjunction ('lab confirmation or expert review'), so no experiment is required. Stage 1 'screening' has no pre-specified endpoint or multiplicity control, and a stdlib-only simulation shows null noise data passes about 64% of the time when the best of 20 endpoints is reported.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20487-proms-ms-unfalsifiable-hybrid-lab-t/verify_hlth_20487.py",
+  "spec_issue": {
+    "loophole": "HLTH-20487 wraps a consensus/agenda paper on patient-reported outcome measures (PROMs) in multiple sclerosis, but the catalog statement formulates no concrete, falsifiable problem. It is paired with the generic template tier3_hybrid_lab / protocol_peer_review whose criteria read 'reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review'. (1) Tier/problem mismatch: PROMs are psychometric and clinical instruments, and there is no wet-lab assay to confirm, so a 'hybrid lab' tier is meaningless. (2) The stage-2 clause is a disjunction, so subjective 'expert review' can replace any experiment, and the verifier_repo is still 'pending' so nothing objective exists. (3) Stage 1 specifies no dataset, instrument, endpoint, statistic, threshold, sample size or multiplicity control. The repro script shows that none of 20 problem-specific or quantitative terms (EDSS, validity, reliability, MCID, threshold, alpha and so on) appear in the criteria. It also simulates pure-noise PROM and outcome data (N=50): a single pre-specified endpoint gives about 5% false positives, but reporting the best of 20 unconstrained endpoints gives P(min p<0.05) of about 0.64 and P(min p<0.01) of about 0.18, so a null 'screening' result can satisfy the criteria.",
+    "proposed_fix": "Replace the review-agenda statement with one concrete, measurable question, for example 'Does PROM instrument X show measurement invariance across language groups in a named public MS cohort, with COSMIN-based thresholds for reliability, construct validity and responsiveness?'. Change the tier to an analytical or empirical-data tier and drop the 'lab confirmation' wording. Specify the dataset, a pre-registered primary endpoint, the statistic and acceptance thresholds, multiplicity control (Bonferroni/FDR) and a held-out cohort. Make 'expert review' an additional gate rather than an alternative to objective checks, and ship a real verifier in verifiers/ instead of the pending placeholder."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.msard.2022.103757"
+  ]
+}

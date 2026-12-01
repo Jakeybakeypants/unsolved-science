@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20534",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20534 (glucocorticoid treatment in inflammatory rheumatic diseases). The entry pairs a clinical review topic with a tier2_simulation / docker_benchmark verifier whose only criterion is 'fixed-seed benchmark beating the public baseline'. No simulator, baseline, metric or margin is defined, and the fixed seed can be memorised. The stdlib-only repro shows a seed-replay policy beating the baseline by about 30% on the fixed seed and giving no gain on fresh seeds.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20534-undefined-baseline-fixed-seed-gamin/verify_hlth_20534.py",
+  "spec_issue": {
+    "loophole": "HLTH-20534 pairs a clinical review topic (glucocorticoid practice in inflammatory rheumatic diseases, Lancet Rheumatology DOI 10.1016/s2665-9913(26)00072-x) with verification tier2_simulation, adapter docker_benchmark and the criterion 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline'. (1) No simulator, cohort, action space, outcome metric or 'public baseline' is specified, and verifier_repo is only 'verifiers/pending/hlth-20534'. (2) A fixed-seed benchmark can be gamed by seed replay. In a toy flare-versus-toxicity taper simulator, a policy that regenerates the known seed and memorises per-patient best actions cuts mean cost from 4.0 to about 2.8 (about 30%) on the fixed seed, but gives no gain on 100 fresh seeds (about 4.07 vs 4.0). (3) 'Beating' has no metric or margin: slow taper wins on flare rate (0.15 vs 0.30) but loses on composite cost (4.5 vs 4.0), so the verdict depends on an unstated choice. (4) A simulation benchmark does not test clinical claims about steroid tapering, and the subfield 'Orthopedics & Rehabilitation' does not match a rheumatology topic.",
+    "proposed_fix": "Define the simulator (code, version and parameter provenance from published trial data), the exact baseline policy, and a single pre-registered metric such as flare-free survival at 24 weeks together with cumulative prednisone-equivalent dose. Require evaluation on hidden, freshly drawn seeds (at least 100) with a confidence-interval criterion (lower CI bound above baseline by a stated margin), and forbid policies that take the seed or patient index as input. Alternatively, re-tier the problem as an empirical or clinical-data benchmark with held-out data, and reclassify the subfield to Rheumatology."
+  },
+  "references": [
+    "https://doi.org/10.1016/s2665-9913(26)00072-x"
+  ]
+}

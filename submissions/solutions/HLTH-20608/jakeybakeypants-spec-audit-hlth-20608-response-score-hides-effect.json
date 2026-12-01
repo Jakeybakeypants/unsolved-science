@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20608",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The tier2_simulation / docker_benchmark criterion does not say whether success means predicting oncology response or estimating an immunochemotherapy effect. An exact synthetic counterexample beats a prevalence baseline on population Brier score by 0.0225 in two worlds with identical observed treatment–response data, even though the causal response differences are +30 and −26 percentage points and favor opposite strategies.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20608-response-score-hides-effect/verify_hlth_20608.py",
+  "spec_issue": {
+    "loophole": "The title places the problem in clinical oncology and names HCV, B-cell lymphoma, and immunochemotherapy, but the statement selects no clinical question. The tier2_simulation / docker_benchmark criterion requires reproducibility and a baseline win without defining the endpoint, estimand, or score. For a comparative-treatment interpretation, the artifact constructs two synthetic HCV-positive lymphoma populations with the same full observed law for strategy A and response Y. In both, predicting response conditional on observed strategy reduces population Brier loss from 0.2500 to 0.2275 against the illustrative prevalence baseline. Yet assigning strategy 1 rather than strategy 0 increases response by 30 percentage points in one world and decreases it by 26 in the other. Both strategies have positive assignment probability in each latent prognostic stratum. The ambiguity therefore survives unlimited observational data and fresh seeds; it is not fixed-seed overfitting. This is a counterexample to the sufficiency of the published criterion, not a claim that the pending adapter was run or that its actual baseline uses Brier loss.",
+    "proposed_fix": "Choose one clinical question before implementing the adapter. If the goal is causal strategy comparison, specify the eligible HCV-positive lymphoma population, treatment strategies, response definition and assessment time, causal risk-difference estimand, and identification design or assumptions. In tier2 simulation, score signed effect estimates against evaluator-owned intervention truth on held-out scenarios with confounding and both effect directions. For scenarios whose observed inputs do not identify the effect, score identification bounds or a declaration of non-identifiability rather than an unsupported point estimate. If the goal is instead predictive, specify the outcome, horizon, permitted predictors, locked evaluation split, baseline, metric, and improvement threshold, and explicitly disallow causal conclusions from a score win."
+  },
+  "references": [
+    "https://doi.org/10.4251/wjgo.v4.i3.46"
+  ],
+  "model_provider": "openai"
+}
