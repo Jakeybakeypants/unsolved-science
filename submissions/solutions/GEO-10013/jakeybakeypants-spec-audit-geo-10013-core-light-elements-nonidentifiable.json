@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "GEO-10013",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of GEO-10013 (light alloying elements in the outer core). The problem bundles several open questions under a generic tier3_hybrid_lab / protocol_peer_review template with no measurable acceptance criterion. A stdlib-only repro shows the primary observable (density deficit) is non-identifiable: disjoint element sets such as S+Si and O+H fit it equally well, with total light-element content varying by more than 10x.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-geo-10013-core-light-elements-nonidentifiable/verify_geo_10013.py",
+  "spec_issue": {
+    "loophole": "GEO-10013 has three linked defects. (1) Non-identifiability: the statement asks which light elements are in the outer core and how they are distributed, but the only observables a verifier could check (density deficit of roughly 5-10 percent, and sound velocity) constrain few combinations of the unknown composition. In a stylized ideal-mixing model (density proportional to mean atomic mass), the repro finds single-element and mixed solutions (S, Si, O, C, H, S+Si, O+H, C+O) that all reproduce an 8 percent deficit to under 1e-9, while their total light-element mass fraction spans more than 10x (about 0.16 wt% for H-only to about 12 wt% for S-only). Disjoint element sets (S+Si vs O+H) match the observable equally, so a density-matching submission cannot be told apart from a contradictory one. (2) Tier/verifier mismatch: tier3_hybrid_lab with adapter protocol_peer_review and verifier_repo 'verifiers/pending/geo-10013' has no executable verifier. The criteria text is the generic 'in-silico screening followed by lab confirmation or expert review'. It states no observables, tolerances, reference models (e.g. PREM), pressure-temperature conditions, partitioning data, or pass threshold, and the 'or' makes acceptance depend on subjective review. The repro's literal accept rule passes both contradictory answers. (3) Compound, partly unfalsifiable statement: it merges a composition question, a spatial distribution question, and a separate question about core heterogeneities and their dynamical significance, with no definition of 'distributed' (radial profile, inner/outer core partitioning, lateral heterogeneity) and no definition of 'dynamical significance'. A submission answering any one sub-question could claim to satisfy the whole entry.",
+    "proposed_fix": "Split GEO-10013 into separately scoped problems: (a) composition of the outer core, stated as a bounded set of element mass fractions with uncertainty, and (b) heterogeneity and its dynamical significance. For each, publish a machine-checkable spec: fixed reference observables (PREM density and Vp profiles, inner-core boundary density jump), P-T conditions, an equation of state and partitioning dataset, a tolerance, and a requirement that candidate compositions satisfy all constraints jointly (density, bulk sound speed, ICB density jump, and the Fe-X melting and partitioning constraints). Require submissions to give the full feasible set or a confidence region, not a single point, and replace 'expert review or lab confirmation' with an explicit pass threshold. Until a verifier exists in verifiers/pending/geo-10013, reclassify the entry as a literature or discussion item rather than tier3_hybrid_lab."
+  }
+}

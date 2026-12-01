@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-22036",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-22036 ('On the Ramanujan conjecture over number fields'): identifies a tier/verifier mismatch and disjunction loophole ('Formal proof OR exact algebraic/numeric verification' under tier1_formal with exact_numeric_verifier), an unstated problem formulation that omits the reductive group GL_n, cuspidality, and unitary normalization (admitting cuspidal counterexamples such as Saito-Kurokawa lifts on GSp_4), and exact-arithmetic impossibility for non-algebraic Maass form eigenvalues.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-22036-numeric-or-formal-tier-loophole/verify_form_22036.py",
+  "spec_issue": {
+    "loophole": "FORM-22036 has three concrete specification defects demonstrated in verify_form_22036.py. First, tier/verifier disjunction loophole: verification.tier is 'tier1_formal', yet verification.adapter is 'exact_numeric_verifier' (with an unimplemented pending verifier repo) and criteria accept 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. Because the Ramanujan conjecture over number fields is universally quantified over all number fields F, ranks n, cuspidal automorphic representations pi, and unramified places v, finite exact integer verification of already-solved subcases (such as Deligne's theorem for Ramanujan's tau function or CM elliptic curves over Q(i), verified with 0 approximation error across all 25 primes <= 100) satisfies 'exact numeric verification with zero approximation' without addressing the open conjecture (e.g., Maass forms over number fields where Blomer-Brumley 2011 only gives theta_2 = 7/64, theta_3 = 5/14, theta_4 = 9/22). Second, missing mathematical specification: the catalog statement is a generic 2011 OpenAlex placeholder that never specifies the group GL_n, cuspidality, genericity, or unitary normalization; for general reductive groups like GSp_4, cuspidal Saito-Kurokawa CAP representations have unitary Satake parameters {p^(1/2), p^(-1/2), alpha_p, alpha_p^(-1)} that violate |beta_v| = 1 at every prime p (reaching sqrt(97) = 9.8489 at p = 97). Third, exact-arithmetic impossibility: for non-holomorphic Maass cusp forms, Laplace eigenvalues lambda = 1/4 + t^2 and Hecke eigenvalues are generically transcendental, making 'exact algebraic/numeric verification with zero approximation' infeasible even as a sanity check.",
+    "proposed_fix": "1) Replace the generic OpenAlex template statement with a precise formal statement of the generalized Ramanujan-Petersson conjecture for unitary cuspidal automorphic representations pi of GL_n(A_F) over an arbitrary number field F (requiring temperedness at all unramified finite and archimedean places, or explicitly targeting an improvement on Blomer-Brumley 2011 bounds theta_2 = 7/64, theta_3 = 5/14, theta_4 = 9/22). 2) Remove the 'or exact algebraic/numeric verification' disjunction and the exact_numeric_verifier adapter from tier1_formal, requiring a machine-checked formal proof in Lean 4 or Coq with all universal quantifiers and automorphic definitions checked against a fixed mathematical specification."
+  },
+  "references": [
+    "https://doi.org/10.4007/annals.2011.174.1.18"
+  ]
+}

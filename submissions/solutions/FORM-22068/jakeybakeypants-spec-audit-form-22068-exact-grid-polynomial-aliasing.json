@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-22068",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "FORM-22068 permits exact numeric verification without specifying when finite checks certify a polynomial identity. The reproduction matches both Schur coefficients of the n=2, k=1 Delta Conjecture case at all nine exact grid points, yet changes one coefficient by 20,736 at another exact point.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-22068-exact-grid-polynomial-aliasing/verify_form_22068.py",
+  "spec_issue": {
+    "loophole": "The title and combinatorics classification identify the subject, but the statement omits the identity and its quantifiers. The tier1_formal criteria allow exact numeric verification and specify neither degree bounds nor a completeness condition for the exact_numeric_verifier adapter. At n=2, k=1, Delta_e1(e2) has Schur coordinates (1, 1+q+t). Adding the square of the product of (q-a)(t-a) over a=0,1,2 to the second coefficient preserves symmetry in q,t and the symmetric-function degree in x. The altered vector matches every coefficient exactly at all nine grid points and gives 20,744 instead of 8 at (3,4). The same construction works for any predetermined finite grid by including its coordinate values among the roots. The reproduction demonstrates a loophole in a finite-specialization implementation permitted by the written criteria. The catalog lists a pending verifier, so the reproduction makes no claim about deployed verifier behavior.",
+    "proposed_fix": "State the exact Delta identity and combinatorial variant being verified, the coefficient ring, and the full admissible n,k range. Require a proof covering all admissible n,k for tier1_formal completion, permitting exact algebraic computation when its certificate establishes that quantified claim. For finite-instance milestones, compare complete symbolic coefficient vectors or require independently checked degree bounds on both sides and an exact evaluation set that uniquely determines polynomials within those bounds. Record the validated n,k range with each finite-instance result."
+  },
+  "model_provider": "openai"
+}

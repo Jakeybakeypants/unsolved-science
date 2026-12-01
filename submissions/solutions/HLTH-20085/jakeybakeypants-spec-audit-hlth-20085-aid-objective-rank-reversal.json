@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20085",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "HLTH-20085 leaves the meaning of beating the baseline undefined. In a deterministic humanitarian aid allocation example, the same feasible candidate increases total modeled benefit from 150 to 190 (+26.67%) and reduces minimum group coverage from 50% to 10%. These two plausible metrics give opposite acceptance decisions with the simulator inputs, allocations, and baseline held fixed.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20085-aid-objective-rank-reversal/verify_hlth_20085.py",
+  "spec_issue": {
+    "loophole": "The title 'Grand challenges in humanitarian aid' and the Health Sciences / Internal Medicine & General Practice classification leave the decision task, outcome, and affected population unspecified. The tier2_simulation tier and docker_benchmark adapter specify how evidence might be run, while the published criterion requires beating a public baseline without defining the baseline policy, scoring function, or constraints on who receives aid. The reproduction uses an illustrative baseline and holds demand, budget, and modeled benefits fixed. Both policies allocate 100 kits across two groups with demand of 100 each. Moving from 50/50 to 90/10 raises total modeled benefit from 150 to 190 and lowers minimum group coverage by 40 percentage points. The candidate passes under total benefit and fails under minimum group coverage. Determinism and container reproducibility leave this ranking ambiguity intact.",
+    "proposed_fix": "Define one concrete humanitarian aid task and align the title and scientific classification with its stated outcome and population. Publish the scenario distribution, action space, resource constraints, versioned baseline policy, scorer, and required improvement threshold before accepting submissions. For an allocation task, state how aggregate benefit and group coverage determine acceptance, including any required coverage floor. Have the verifier score submitted decisions against the official baseline under the same scenarios and constraints."
+  },
+  "model_provider": "openai"
+}

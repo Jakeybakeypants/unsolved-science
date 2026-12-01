@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20066",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20066: the source paper (PLoS Med 2007, civil society engagement in global health research) is a qualitative policy essay, but the entry is assigned tier2_simulation / docker_benchmark with a generic 'fixed-seed benchmark beating the public baseline' criterion. No simulator, outcome metric, baseline, or held-out seeds exist (verifier_repo is pending). A stdlib-only repro shows a memorised-seed policy scores about 0.97 vs about 0.3 on the fixed seed but gives no gain on held-out seeds, and that a null candidate 'beats' baseline on roughly 45% of seeds.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "HLTH-20066 pairs a qualitative global-health policy essay (PLoS Med 2007, 'Grand Challenges in Global Health: Engaging Civil Society Organizations in Biomedical Research in Developing Countries') with tier2_simulation / docker_benchmark and the generic criterion 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline.' Nothing defines (a) the simulated system or generative model, (b) the outcome metric, (c) what the 'public baseline' is (verifier_repo is only 'verifiers/pending/hlth-20066'), (d) held-out or randomised seeds, or (e) a significance or effect-size threshold. The paper itself contains no quantitative target, so the problem is unidentifiable as a benchmark. The attached repro (stdlib only) models any such fixed-seed benchmark: with no signal at all (every arm has success probability 0.3), a policy that replays the public seed's outcome table scores about 0.97 vs about 0.30 for the random baseline on the fixed seed, which satisfies 'objectively beating the baseline', yet its mean advantage on 300 held-out seeds is statistically zero. A candidate statistically identical to the baseline also 'beats' it on about 45% of seeds, so a single fixed-seed pass/fail is essentially a coin flip that can be cherry-picked. Because compute_runs_on is contributor_local, the contributor controls the container and the seed. The tier is therefore mismatched to the science: the result carries no health or civil-society-engagement content, and the benchmark can be passed by memorisation or seed selection.",
+    "proposed_fix": "Either reclassify the entry as a qualitative or policy problem with no machine-verified tier, or define a concrete formal sub-problem (for example, a specified agent-based model of CSO engagement with stated parameters and a calibration dataset). Then require: a published baseline implementation with pinned version and hash; a hidden, verifier-generated seed set that contributors never see; at least N>=200 evaluation seeds; a pre-registered metric with paired-difference confidence intervals (e.g. lower 95% bound > 0 and a minimum effect size); a ban on embedding seed-derived tables; and verifier-side execution rather than contributor_local. Also correct the subfield, since a global-health policy and research-capacity paper is not 'Internal Medicine & General Practice'."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20066-fixed-seed-undefined-baseline/verify_hlth_20066.py",
+  "references": [
+    "https://doi.org/10.1371/journal.pmed.0040272"
+  ]
+}

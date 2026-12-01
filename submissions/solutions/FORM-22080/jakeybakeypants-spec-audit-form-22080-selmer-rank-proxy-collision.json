@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-22080",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-22080 is correctly classified as Number Theory, but its title names three subjects without selecting a theorem, and its tier1_formal criterion specifies exactness without specifying what must be verified. The repro gives two quadratic twists with the same exact pure 2-Selmer order (4) but different algebraic ranks (0 and 2).",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-22080-selmer-rank-proxy-collision/verify_form_22080.py",
+  "spec_issue": {
+    "loophole": "The exact_numeric_verifier criterion does not distinguish a finite 2-Selmer computation from a rank claim, a 2-infinity Selmer statement, or a Goldfeld density theorem. The repro shows why this matters: the twists y^2 = x^3 - n^2 x for n=17 and n=34 have identical pure 2-Selmer order 4 (and identical full 2-Selmer order 16). For n=17, the exact Tunnell counts give 2A=8 and B=16, ruling out positive algebraic rank. For n=34, two explicit rational points and the rational 2-torsion generate a Kummer image of order 16, which forces rank 2 by the matching Selmer upper bound. Thus a submission can report an exact, reproducible invariant relevant to the title while leaving even the individual algebraic ranks undetermined by that invariant, let alone a limiting rank distribution. This is a gap in the published acceptance criteria, not a claim that the pending adapter accepts a payload.",
+    "proposed_fix": "Choose a single theorem and state it explicitly. For a Goldfeld target, specify the base curve or quantifier over curves, twist family, counting convention, ordering, algebraic versus analytic rank, and the exact limiting proportions. At tier1_formal, bind acceptance to a proof of that statement or a certificate checked by a verifier whose soundness theorem implies it. Treat finite Selmer, class-group, or twist-rank computations as separate milestones with explicit observables and input ranges; do not count exact finite data as proof of the limit."
+  },
+  "references": [
+    "https://doi.org/10.48550/arxiv.1702.02325"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20048",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20048 (poor quality drugs: high-throughput detection, countrywide sampling, forensics). The statement is a generic catalog template, the criteria contain no numeric thresholds and allow an expert-review-only pass, and sampling and detection metrics are undefined. A stdlib-only simulation shows a null detector and a biased urban-only sample both satisfy the spec as written.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20048-unfalsifiable-drug-quality-template/verify_hlth_20048.py",
+  "spec_issue": {
+    "loophole": "HLTH-20048 pairs a generic template statement (no concrete problem) with tier3_hybrid_lab / protocol_peer_review, verifier_repo 'verifiers/pending/hlth-20048', and criteria 'in-silico / analytical screening followed by experimental lab confirmation or expert review'. (1) The criteria contain zero numeric thresholds: no sensitivity, specificity, limit of detection, sample size, prevalence tolerance or sampling frame. (2) The 'or expert review' branch makes the second stage satisfiable with no lab work, so tier3 'hybrid lab' is not enforced. (3) 'Poor quality' conflates substandard API content, falsified products with no API, and dissolution or degradation failures. In the simulation (prevalence about 0.16), an always-pass 'detector' scores 0.84 accuracy with 0 sensitivity, and a perfect API-only assay scores 0.93 accuracy but only about 0.58 sensitivity. (4) 'Countrywide sampling' is unconstrained: an urban-only convenience sample (n=300) has 95% CI coverage of the true national prevalence near 0%, versus about 94% for random national sampling, while n=30 gives a half-width over 0.10. All of these satisfy the written criteria. The pending verifier and contributor_local compute also make results unreproducible.",
+    "proposed_fix": "Replace the template with a concrete, measurable task from the source paper (doi:10.1039/c0an00627k). Define 'poor quality' as separate observables (API % label claim with tolerance, dissolution, falsification via excipient or packaging forensics). Require reporting of sensitivity, specificity and LOD against a held-out, blinded reference panel with minimum prevalence-stratified sizes, and a stated sampling frame (stratified random by region and outlet type, minimum n, target CI half-width, bias-corrected estimator). Make the lab-confirmation branch mandatory with named assay protocols and a pre-registered threshold, rather than 'or expert review', and ship the verifier code before the problem is marked verifiable."
+  },
+  "references": [
+    "https://doi.org/10.1039/c0an00627k"
+  ]
+}

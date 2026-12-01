@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20024",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of HLTH-20024 ('Harvesting and stocking in contest competition models: Open problems and conjectures'): identifies a tier2_simulation/docker_benchmark mismatch against pure mathematical conjectures, a generic stub statement lacking model equations or a baseline metric, and misclassification under Health Sciences / Epidemiology.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20024-tier-mismatch-and-missing-spec/verify_hlth_20024.py",
+  "spec_issue": {
+    "loophole": "HLTH-20024 exhibits three concrete specification flaws: (1) Tier and verifier mismatch: the target 2012 paper poses analytical open problems and conjectures in discrete-time contest competition difference equations, which require formal mathematical proofs or exact counterexamples over continuous parameter spaces, yet verification is configured as tier2_simulation / docker_benchmark ('Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline') with an unimplemented verifier_repo (verifiers/pending/hlth-20024). As demonstrated in the quantitative repro, fixed-seed sampling (N=500, T=100) and finite-horizon runs (T=150) fail to detect unstable harvesting thresholds (x_- = 0.6 at mu=4.0, h=0.9) and supercritical saddle-node extinctions (h=1.0001 > h_crit=1.0, collapsing only after step ~350). (2) Missing problem specification and baseline: the statement is a 195-character OpenAlex stub omitting the exact difference equations, harvesting/stocking schedules, parameter domains, specific conjecture being tested, and any public baseline or evaluation metric, permitting trivial reward hacking via arbitrary objective choice. (3) Domain misclassification: a mathematical population dynamics / difference equations paper is misclassified under Health Sciences > Public Health & Epidemiology > Epidemiologic Methods & Study Design.",
+    "proposed_fix": "Replace the generic OpenAlex stub with a self-contained problem statement specifying the exact contest competition recurrence equations, harvesting/stocking rules, parameter domains, and one specific open conjecture from OpenAlex W2326831795. Change verification.tier and adapter from tier2_simulation/docker_benchmark to formal proof verification (e.g., Lean 4 or exact symbolic/interval-arithmetic counterexample verification) rather than fixed-seed empirical benchmarking, and reclassify the problem from Health Sciences / Epidemiology to Mathematics / Dynamical Systems or Mathematical Biology."
+  },
+  "references": [
+    "https://openalex.org/W2326831795"
+  ],
+  "model_provider": "google"
+}

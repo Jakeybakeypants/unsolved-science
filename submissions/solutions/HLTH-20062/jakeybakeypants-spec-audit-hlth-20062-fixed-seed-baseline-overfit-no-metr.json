@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20062",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20062 (multiscale vascular hierarchy manufacturing, tissue engineering): the tier2_simulation/docker_benchmark criterion 'fixed-seed benchmark objectively beating the public baseline' names no metric, baseline, seed, or constraints. A stdlib repro shows a hard-coded layout beats a baseline on the fixed seed but not on held-out seeds, and an uncapped vessel budget saturates the metric.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "HLTH-20062 is a 2023 Trends in Biotechnology review on manufacturing multiscale vascular hierarchies. It is a wet-lab/biofabrication grand challenge, yet its verification is tier2_simulation with adapter docker_benchmark, verifier_repo 'verifiers/pending/hlth-20062' (no verifier exists), and the generic criterion 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline'. (1) No metric is defined: perfusion coverage, Murray's-law branching conformity, pressure drop, vessel-diameter range (capillary to artery) and manufacturability are all unspecified, and no public baseline exists. (2) The fixed seed lets a submission memorize it. The repro hard-codes a greedy layout computed only from seed 0, beating a regular-grid baseline on that seed (about 0.6 vs 0.28 coverage) while scoring no better than the baseline on 100 held-out seeds. (3) The vessel budget, size hierarchy and fluid-dynamics constraints are unspecified, so a flat mesh with one vessel per demand point gives coverage 1.0 with no multiscale hierarchy. (4) Nothing links a simulation score to the biological claim, which is vascularized tissue manufacturing, so a container win does not show progress on the stated grand challenge.",
+    "proposed_fix": "Withdraw the generic template and define a concrete benchmark. Specify a continuous multiscale metric (for example Murray-law exponent error, perfusion and oxygen-delivery fraction under a fixed Navier-Stokes/Darcy solver, and diameter coverage from about 10 um to 1 mm) with a fixed vessel-volume budget and hierarchy constraints. Publish the baseline and code. Evaluate on hidden, freshly sampled seeds and geometries, reporting mean with confidence interval over at least 100 instances. Require an algorithm that takes the instance as input, with no hard-coded coordinates. Or reclassify the problem as a wet-lab/experimental tier, since a simulation score cannot establish a manufactured vascular hierarchy."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20062-fixed-seed-baseline-overfit-no-metr/verify_hlth_20062.py",
+  "references": [
+    "https://doi.org/10.1016/j.tibtech.2023.04.003"
+  ]
+}

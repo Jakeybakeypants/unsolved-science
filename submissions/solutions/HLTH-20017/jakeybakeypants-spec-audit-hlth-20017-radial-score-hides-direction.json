@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20017",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "The Tier 2 Docker criterion leaves the scored diffusion observable unspecified. A reproducible radial benchmark can award a perfect score to a diffusion that rotates the preferred movement axis by 90 degrees and performs worse than an isotropic baseline on directional accuracy.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20017-radial-score-hides-direction/verify_hlth_20017.py",
+  "spec_issue": {
+    "loophole": "The title concerns diffusion in forest ecology, while the domain and statement describe epidemiologic study design and supply no forest diffusion target. The tier2_simulation and docker_benchmark fields specify a verification mechanism, but the published criterion leaves the observable, reference process, and baseline undefined. In an illustrative fixed-seed benchmark consistent with that criterion, a reference Gaussian diffusion with unit-time covariance diag(4,1) and a candidate with covariance diag(1,4) have identical squared radial displacement on every paired sample. The candidate scores zero radial MSE against an isotropic baseline with expected MSE 27. Yet the directional moment E[X^2 - Y^2] is +3 for the reference, -3 for the candidate, and 0 for the baseline, so the radial winner doubles the baseline's directional error. Rotation preserves the entire radial law from the origin at every time, so adding samples, seeds, or radial observation times cannot identify the preferred axis. The script demonstrates an admissible scoring failure in the published specification. The listed adapter is pending.",
+    "proposed_fix": "Align the catalog classification and statement with the selected forest-ecology diffusion problem. Define the reference process, spatial frame, observation times, start and boundary conditions, baseline implementation, and numerical acceptance thresholds. For a task that claims to recover directional diffusion, require agreement with direction-sensitive transition statistics in the fixed frame, such as the full displacement covariance tensor including its off-diagonal entry in the Gaussian test case. Require the directional check independently of any radial score, and add the rotated candidate as a verifier regression case."
+  },
+  "model_provider": "openai"
+}

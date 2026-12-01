@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20063",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python 3.12"
+  ],
+  "model": "codex-cli",
+  "summary": "The Health Sciences entry covers limb regeneration and other challenges, while its tier2_simulation criteria leave the endpoint and scoring rule unspecified. In a simulated segmental defect, a disconnected candidate raises tissue fill from 45% to 50% and ties a connected control despite leaving a ten-slice gap. The script demonstrates a scoring rule permitted by the published criteria. The listed docker_benchmark adapter points to a pending verifier, so the result concerns the specification.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20063-disconnected-tissue-volume-gaming/verify_hlth_20063.py",
+  "spec_issue": {
+    "loophole": "For a segmental limb defect, the written criterion permits a deterministic benchmark that scores only the fraction of defect volume occupied by simulated tissue. In a 500-voxel defect, a 250-voxel candidate with tissue at both ends and a ten-slice gap beats a 225-voxel baseline by 5 percentage points. It ties a 250-voxel control with a face-connected path between the defect boundaries. Reproducibility and baseline improvement therefore allow a disconnected candidate to score as well as a bridge-forming candidate. The catalog supplies no endpoint or connectivity gate that would exclude this scoring rule.",
+    "proposed_fix": "Define a separate benchmark for a named tissue and defect model, with fixed geometry, boundary masks, voxel resolution, and a specified baseline. For a segmental bridging claim, require a single face-connected component of the prescribed tissue class to contact both boundary masks before scoring tissue fill. Publish the evaluator and include equal-volume connected and disconnected fixtures with explicitly different expected acceptance results. Define separate endpoints and tests for any functional recovery claim."
+  },
+  "model_provider": "openai"
+}

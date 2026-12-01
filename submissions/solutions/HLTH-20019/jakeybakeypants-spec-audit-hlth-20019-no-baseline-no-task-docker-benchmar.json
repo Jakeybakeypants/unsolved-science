@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20019",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20019 (doi:10.1155/2010/578309): the entry is a catalog template over a 2010 review-style paper. tier2_simulation/docker_benchmark criteria reference a 'public baseline' and 'fixed-seed benchmark' that are never defined, so the check is gameable by seed memorization and self-chosen metric/baseline.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "HLTH-20019 pairs a generic template statement with tier2_simulation / docker_benchmark criteria ('fixed-seed benchmark container objectively beating the public baseline'), but specifies no dataset, task, metric, baseline, or held-out evaluation. The source is a 2010 review ('Lessons Learnt, Open Problems, and the Road Ahead') with no single quantitative target. The verifier_repo is 'pending'. A submitter can choose a weak baseline and a self-made task, and memorize a fixed seed, to 'beat' it with zero scientific content. The repro shows a seed-regenerating predictor reaches MSE 0 on seed 1234 versus 26+ for a constant baseline, yet scores about 2.0 on fresh seeds. Additionally, the subfield Radiology & Medical Imaging mismatches the title's Neuroscience and Systems Biology focus.",
+    "proposed_fix": "Replace the template with one concrete problem from the paper, naming a public dataset, a fixed metric, and a pinned reference baseline implementation. Require evaluation on hidden held-out data or multiple unseen seeds with a confidence-interval margin, and reclassify the subfield to Neuroscience / Computational Systems Biology."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20019-no-baseline-no-task-docker-benchmar/verify_hlth_20019.py",
+  "references": [
+    "https://doi.org/10.1155/2010/578309"
+  ]
+}

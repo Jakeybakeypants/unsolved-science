@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20091",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20091 (Grand Challenges in Global Health: ethical, social and cultural issues, key informant perspectives). The paper is a qualitative key-informant study, yet the entry is tier2_simulation / docker_benchmark with the criterion 'fixed-seed benchmark beating the public baseline'. No benchmark, metric, baseline value or seed policy exists, and compute runs on contributor_local. The repro shows a zero-skill coin-flip model passing by contributor-chosen seed search, while held-out performance is at chance.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20091-qualitative-study-fixed-seed-gaming/verify_hlth_20091.py",
+  "spec_issue": {
+    "loophole": "HLTH-20091 pairs a qualitative key-informant interview study (ethical, social and cultural issues in global health, DOI 10.1371/journal.pmed.0040268) with verification.tier=tier2_simulation, adapter=docker_benchmark and criteria 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline'. There is no public baseline, no dataset, no metric, no ground truth and no seed policy; the verifier_repo is only 'verifiers/pending/hlth-20091'; and compute_runs_on is contributor_local. Any contributor can therefore define a synthetic benchmark and choose the fixed seed. The attached repro uses a zero-information coin-flip predictor on 200 synthetic items (true accuracy 0.5). Searching seeds finds one that 'beats' baselines of 0.55, 0.60 and 0.62 within a few hundred to a few thousand tries, while held-out seeds average about 0.50. The criterion thus rewards seed selection and an arbitrary baseline choice rather than any result about the source problem, and a simulation score has no identifiable link to the qualitative findings. The tier is mismatched to the problem type.",
+    "proposed_fix": "Either reclassify HLTH-20091 as a non-machine-verifiable or literature/expert-review entry, or formalize a concrete quantitative problem (for example, coding of the published interview themes against a released codebook with an inter-rater agreement metric). The verifier must ship a fixed public dataset and baseline value, a specified metric with a confidence interval or significance test over many held-out seeds (with the seed chosen by the verifier, not the contributor), and a rule that results must hold across seeds. Run the verifier on maintainer-controlled compute with hidden test data, and remove the generic 'objectively beating the public baseline' template."
+  },
+  "references": [
+    "https://doi.org/10.1371/journal.pmed.0040268"
+  ]
+}

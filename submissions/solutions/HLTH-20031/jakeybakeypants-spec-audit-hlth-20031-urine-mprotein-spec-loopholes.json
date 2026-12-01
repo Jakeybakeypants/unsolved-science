@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20031",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of HLTH-20031 ('The Estimation of the Urinary Monoclonal Proteins: Still an Open Problem'): identifies unidentifiable clinical assay observables, missing verifier/baseline infrastructure (verifiers/pending/hlth-20031), and a fixed-seed contributor-local simulation loophole that permits 90%+ synthetic RMSE gains without clinical validity.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20031-urine-mprotein-spec-loopholes/verify_hlth_20031.py",
+  "spec_issue": {
+    "loophole": "HLTH-20031 exhibits three severe specification loopholes. First, the catalog entry omits a mathematical problem statement and fails to define the target clinical observable (e.g., 24-hour urinary M-protein excretion in mg/24h vs. spot M-spike concentration vs. free light chain immunoassays), assay modality, and physical confounders (polyclonal background overlap in UPEP densitometry, non-linear Coomassie/Ponceau dye saturation, and 24-hour urine volume variance). As shown in the repro script, two patients with identical total urine protein (0.830000 g/L) and identical perpendicular-drop UPEP M-window fraction (matching to <1e-12) can differ by 2.93x in true 24-hour M-protein burden (120 mg/24h vs. 352 mg/24h), crossing the IMWG 200 mg/24h measurable-disease threshold. Second, verification.verifier_repo points to a non-existent 'verifiers/pending/hlth-20031' while verification.compute_runs_on is 'contributor_local' and verification.criteria accepts a 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline.' Because neither a public clinical dataset nor a fixed generative model is specified, a contributor can overfit an OLS/parametric estimator to their own narrow fixed-seed synthetic generator—achieving large synthetic RMSE reductions over a naive baseline—while degrading catastrophically (multi-fold RMSE spike and high IMWG misclassification) under realistic nephrotic albuminuria, polyclonal gammopathy, variable 24h urine volume, and dye saturation. Third, the statement wraps a 2015 0-citation OpenAlex record without extracting any concrete analytical question.",
+    "proposed_fix": "Replace the generic literature stub with a concrete, physically grounded formulation extracted from OpenAlex W2509619812 explicitly defining: (1) the exact target quantity (e.g., 24h urinary M-protein excretion in mg/24h) and required input observables (raw UPEP densitometric curve, total urine protein, and measured 24h urine volume or creatinine normalization); (2) explicit physical confounders including polyclonal beta/gamma background overlap, albuminuria, and dye-binding saturation; and (3) a server-verified, held-out real-world clinical/biophysical evaluation suite in verifiers/hlth-20031 (eliminating contributor_local fixed-seed self-authored benchmarks) with out-of-distribution stress cohorts and IMWG clinical decision accuracy metrics."
+  },
+  "references": [
+    "https://openalex.org/W2509619812"
+  ]
+}

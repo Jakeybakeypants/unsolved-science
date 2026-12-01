@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20087",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20087 (Grand Challenge to End Homelessness / National Homelessness Social Work Initiative). The entry uses a generic template with no concrete problem, is assigned tier3_hybrid_lab with a pending protocol_peer_review adapter although the source is a social-work policy paper with no in-silico or lab stage, and has a disjunctive 'lab confirmation or expert review' stage with no quorum or threshold. A stdlib-only script demonstrates each point.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20087-tier3-lab-no-concrete-problem/verify_hlth_20087.py",
+  "spec_issue": {
+    "loophole": "HLTH-20087 wraps a 2016 Families in Society paper about a social-work initiative responding to the Grand Challenge to End Homelessness. The statement is the generic catalog template ('Ready for anti-loophole formalization...') and names no concrete, falsifiable problem. Five defects follow. (1) Tier/verifier mismatch: the tier is tier3_hybrid_lab, but the source is a policy and workforce initiative with no in-silico screening and no lab assay. The adapter is protocol_peer_review with verifier_repo 'verifiers/pending/hlth-20087', so there is no executable check. (2) Disjunctive stage 2: 'experimental lab confirmation or expert review' lets the lab stage be skipped. The repro's truth table shows 3 of 4 combinations pass, including the one with no experimental work, so stage 1 only needs a trivially 'reproducible' script. (3) Unidentifiable acceptance rule: reviewer count, quorum, rubric and approval threshold are unspecified. For n=5 reviewers and per-reviewer approval p=0.5 of a vacuous title-restating submission, the pass probability ranges from 0.03125 (unanimity) to 0.96875 (any single approval), a spread of 0.9375, so the outcome is set by an undeclared parameter. (4) Undefined success observable: 'end homelessness' is not operationalised (zero count, functional zero, or inflow <= outflow; literal homeless versus doubled-up or at-risk; point-in-time versus annual counts; time horizon). In the illustrative stock model the goal is met in year 7 under the narrow definition and never under the broad one. Redefining the population alone cuts the headline count by 40% at year 0 with nobody housed, which is metric gaming. (5) The 'Psychiatry & Mental Health' subfield, the 'nobel' impact_rank and the $0 bounty do not match a housing and social-work workforce paper, so the entry gives no reliable basis for ranking or review assignment.",
+    "proposed_fix": "Replace the template statement with one concrete, falsifiable question from the paper, for example a stated reduction in HUD point-in-time unsheltered plus sheltered homelessness in a named cohort or jurisdiction over a fixed horizon. Specify the population definition (literal, doubled-up, at-risk), the count source, the baseline year, the numeric threshold and the comparison group. If no machine check is feasible, re-tier to a literature or policy-evaluation tier and require the rubric, reviewer count and quorum (for example at least 3 independent reviewers, at least 2/3 approval) in the criteria. Replace 'or' in stage 2 with an explicit conjunction, or drop the lab claim. Reclassify the subfield to Social Work or Public Health and remove the 'nobel' impact rank unless justified."
+  },
+  "references": [
+    "https://doi.org/10.1606/1044-3894.2016.97.31"
+  ]
+}

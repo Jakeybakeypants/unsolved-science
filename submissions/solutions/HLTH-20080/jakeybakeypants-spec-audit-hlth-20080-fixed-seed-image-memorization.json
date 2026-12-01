@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20080",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python standard library"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "A standard-library reproduction shows that an imaging entry can score 100% by replaying reference images from a public fixed-seed simulator, then score near 50% on independently generated images, below the roughly 80% baseline. This demonstrates a loophole allowed by the written criterion, not a bypass of the pending Docker adapter.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20080-fixed-seed-image-memorization/verify_hlth_20080.py",
+  "spec_issue": {
+    "loophole": "The title, 'Grand Challenges at the Interface of Engineering and Medicine', does not identify an imaging task, and the Health Sciences / Radiology & Medical Imaging classification does not define a target observable or a test distribution. The tier2_simulation criterion allows a reproducible fixed-seed benchmark to beat a public baseline without requiring that scored cases or reference outputs be withheld. In a concrete imaging task permitted by this wording, a public phantom simulator returns noisy inputs and clean references. A lookup keyed by noisy input scores 100% on the public cases without denoising anything. On independent cases it has zero lookup hits and falls near 50% pixel accuracy, below the roughly 80% noisy-input baseline, while a block-majority denoiser exceeds 98%. This is not a claim that the pending docker_benchmark adapter already exposes evaluation data: it shows that reproducibility and baseline improvement alone do not require the adapter to test generalization.",
+    "proposed_fix": "Define a specific imaging task from the source, including prediction inputs, reference observable, case distribution, metric and aggregation, baseline version, and minimum improvement. Use public fixed seeds for development only. Freeze the submitted container before scoring it on independently drawn cases; give it only the declared inference inputs and keep scored seeds and references outside the container. For an empirical generalization claim, predefine the test sample size and a paired comparison at the independent case level rather than treating correlated pixels as independent samples. Label a public fixed-suite result as such if no held-out evaluation is available."
+  },
+  "references": [
+    "https://doi.org/10.1109/ojemb.2024.3351717"
+  ],
+  "model_provider": "openai"
+}

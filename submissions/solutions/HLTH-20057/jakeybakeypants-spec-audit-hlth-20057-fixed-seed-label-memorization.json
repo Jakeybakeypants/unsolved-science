@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20057",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "The published Tier 2 criterion allows a fixed-seed benchmark without requiring an independent evaluation set. A synthetic medical-imaging benchmark consistent with that criterion gives a label lookup 100% accuracy against a 90% baseline on the public seed. On a fresh seed from the same simulator, the lookup drops to 50% while the baseline stays at 90%.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20057-fixed-seed-label-memorization/verify_hlth_20057.py",
+  "spec_issue": {
+    "loophole": "The title describes a broad engineering and medicine frontier, and the Health Sciences / Radiology & Medical Imaging classification supplies no particular prediction target or population. The tier2_simulation criterion accepts a fixed-seed benchmark without specifying evaluation seed visibility, label isolation, a held-out test set, or a scoring function. The docker_benchmark adapter and contributor-local execution specify packaging and execution location. If a public generator and seed expose the scored cases and labels, a contributor can store the image-to-label mapping. The reproduction instantiates this permitted setup using balanced binary labels and synthetic 8×8 images. Exact-image lookup scores 100/100 versus 90/100 for a contrast-based baseline on the repeatable public seed. On a second seed, the two sets share zero images and the same lookup scores 50/100 versus 90/100. This counterexample establishes a gap in the published acceptance rule. The catalog lists the verifier as pending.",
+    "proposed_fix": "Specify one imaging task with defined inputs, target labels, simulator distribution, baseline version, metric, and required improvement. Publish development seeds and baseline code. Freeze the submitted container before evaluation and have an independent evaluator generate disjoint test cases from several seeds unavailable to the contributor before the freeze. Pass only the test inputs into the container, score predictions against labels retained by the evaluator, and compare both methods on the same cases. Record the evaluator seeds and configuration for replay."
+  },
+  "model_provider": "openai"
+}

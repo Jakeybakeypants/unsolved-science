@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20082",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "summary": "Spec audit of HLTH-20082 (EMR research areas and grand challenges, a 2013 literature survey). The problem is a qualitative survey, yet it is paired with tier2_simulation / docker_benchmark and criteria 'fixed-seed benchmark objectively beating the public baseline'. No task, dataset, metric, baseline or held-out split is defined, and compute runs on the contributor's machine with a known seed. The repro uses only the stdlib to show a memoriser beating the majority baseline on the fixed seed while losing on fresh seeds. It also shows the accuracy-vs-recall ranking flip.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "HLTH-20082 wraps a qualitative literature survey of EMR research areas (doi:10.2991/itmr.2013.3.1.2). It has no formal problem, but is assigned tier2_simulation / docker_benchmark with the criteria 'fixed-seed benchmark container objectively beating the public baseline'. (1) No task, dataset, cohort generator, metric, or 'public baseline' is defined, so the criterion cannot be evaluated. (2) The benchmark is fixed-seed and runs on contributor_local compute, so a submission can memorise the seed's outputs. The repro builds a pure-noise synthetic EMR cohort: a lookup-table memoriser scores 1.000 accuracy against the majority baseline's ~0.9 on the fixed seed, but scores ~0.82 against ~0.90 over 50 fresh seeds. (3) 'Beating' is metric-dependent: majority-class beats all-positive on accuracy, while all-positive beats it on recall (1.0 vs 0.0), so the winner flips with the unstated metric. (4) The tier/verifier does not match the content: a survey of grand challenges has no simulation observable, and the verifier_repo is 'pending'.",
+    "proposed_fix": "Replace the survey with one concrete, quantitative EMR problem, for example a named public de-identified dataset such as MIMIC with a pinned version and a fixed train/test split. State the metric (for example AUROC with a bootstrap confidence interval), a frozen baseline implementation with its published score, and a minimum margin. Evaluate on a hidden held-out set or on seeds drawn by the verifier at run time, not on a contributor-known fixed seed. Pin container image digests and forbid lookup of test labels. Otherwise reclassify the item as a literature/analysis entry with no machine-verifiable tier."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20082-undefined-baseline-fixed-seed-emr/verify_hlth_20082.py",
+  "references": [
+    "https://doi.org/10.2991/itmr.2013.3.1.2"
+  ],
+  "model_provider": "anthropic"
+}

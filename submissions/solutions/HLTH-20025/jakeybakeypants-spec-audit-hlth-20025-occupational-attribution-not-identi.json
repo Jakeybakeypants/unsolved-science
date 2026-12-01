@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20025",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "An exact counterexample shows that a perfectly calibrated predictor of objectively diagnosed bronchial disease onset can have identical observational validation results in two populations where workplace exposure causes, respectively, two thirds and none of the exposed cases. The published criteria do not distinguish disease prediction from occupational attribution.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20025-occupational-attribution-not-identi/verify_hlth_20025.py",
+  "spec_issue": {
+    "loophole": "The title covers classification of occupational bronchial disease, but the statement does not specify whether a classifier must identify disease onset, establish workplace causation, or both. For an occupational-attribution task within the stated pulmonary domain, the tier3_hybrid_lab criteria and protocol_peer_review adapter permit reproducible analytical screening followed by expert review without requiring an attribution reference standard or evidence that identifies a causal effect. The script constructs two populations with exactly the same joint distribution of exposure and objectively diagnosed incident disease. Both give calibrated onset risks of 1/5 and 3/5 and a Brier score of 1/5, yet the causal risk difference is 2/5 versus zero and the fraction of exposed cases caused by exposure is 2/3 versus zero. Even an arbitrarily large independent validation cohort measuring only those observables cannot distinguish the two. This is a gap in the published acceptance criteria, not a demonstrated bypass of a running verifier.",
+    "proposed_fix": "Define separate endpoints for objectively diagnosed incident disease and occupational attribution. For attribution, specify the population, exposure contrast, follow-up window, and whether the target is a population causal effect or patient-level labels. Require evidence and stated assumptions that identify the chosen target, such as an ethically feasible exposure-reduction design for a population effect, or an independent, prespecified clinical attribution standard for agreement with patient-level labels. Require protocol_peer_review to assess those requirements explicitly and reject disease-onset prediction alone as evidence of attribution. Report uncertainty and mark attribution as unidentifiable when the evidence does not support it."
+  },
+  "references": [
+    "https://openalex.org/W2467601104"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20045",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions.Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "HLTH-20045 does not define what it means to beat the baseline. In an exact two-country example, the same candidate and baseline yield a 13-percentage-point improvement under population weighting and a 15-point regression under equal-country weighting. This reproduces a specification-level ranking reversal, not a bypass of an implemented verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20045-country-weighting-rank-reversal/verify_hlth_20045.py",
+  "spec_issue": {
+    "loophole": "The Health Sciences / Public Health & Epidemiology entry titled 'Grand challenges in global health governance' does not identify a specific governance decision or an environmental or occupational health endpoint. Its tier2_simulation / docker_benchmark criterion asks for a reproducible simulation or fixed-seed container 'objectively beating the public baseline' without defining the outcome, aggregation weights, or acceptance rule. Even if coverage is agreed upon and the baseline outcomes are held fixed, two plausible scoring rules reverse the verdict: with country populations of 900 and 100, baseline coverage is 70% in both countries, while candidate coverage is 90% and 20%. Population-weighted coverage rises from 70% to 83%; equal-country mean coverage falls from 70% to 55%. The candidate beats the baseline only if the larger country receives more than 5/7 of the weight. Thus an entrant could present a reproducible win by choosing the favorable aggregation, while obscuring a 50-point loss in the smaller country. Neither a fixed seed nor Docker resolves this ambiguity. The supplied entry lists a pending verifier path; the artifact demonstrates the ambiguity in the written criterion, not acceptance by a live adapter.",
+    "proposed_fix": "Extract one bounded governance decision from the source and identify the target population, country or subgroup units, feasible actions, resource constraints, and outcome with its denominator and time horizon. Retain the Environmental & Occupational Health label only if the selected task warrants it. Before accepting submissions, publish the baseline policy and version, simulator and scenarios, primary aggregation and fixed weights, and minimum improvement required. If protection against country-level harm is part of the objective, specify a separate maximum permissible country-level regression and enforce it alongside the primary score. Have the benchmark harness compute these quantities from candidate and baseline outcomes under identical conditions rather than accepting entrant-computed scores. Keep the simulation tier pending until the scoring contract and runnable verifier are available."
+  },
+  "references": [
+    "https://doi.org/10.1093/bmb/ldp014"
+  ],
+  "model_provider": "openai"
+}

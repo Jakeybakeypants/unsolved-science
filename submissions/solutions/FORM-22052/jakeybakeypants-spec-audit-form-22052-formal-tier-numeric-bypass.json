@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-22052",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-22052 ('A proof of the Howe duality conjecture'): identifies a tier1_formal vs exact_numeric_verifier mismatch with an 'or exact algebraic/numeric verification' bypass, a missing pending verifier, a boilerplate statement lacking mathematical definitions, and a status discrepancy where the cited 2015 JAMS source is itself a published proof paper.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-22052-formal-tier-numeric-bypass/verify_form_22052.py",
+  "spec_issue": {
+    "loophole": "FORM-22052 exhibits four coupled specification flaws. First, verification.tier is 'tier1_formal', yet verification.adapter is 'exact_numeric_verifier' with an unimplemented 'verifiers/pending/form-22052' repository, and verification.criteria accepts 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. Because Howe duality is a universal theorem over infinite-dimensional admissible representations of dual reductive pairs over local fields, allowing an 'or exact algebraic/numeric verification' alternative permits bypassing formal theorem proving with an exact rational finite-dimensional check (as demonstrated in verify_form_22052.py with zero approximation error on (Q^2)^tensor_3). Second, the statement is a generic catalog stub containing no mathematical definitions of the dual pair (G, G'), metaplectic cover, Weil representation, or unique irreducible quotient theta(pi). Third, the sole cited source (https://doi.org/10.1090/jams/839, Gan and Takeda 2015/2016) is literally titled 'A proof of the Howe duality conjecture' (for odd residue characteristic), yet the catalog marks the problem 'open' without scoping any residual open case such as residue characteristic 2.",
+    "proposed_fix": "Either reclassify FORM-22052 as resolved if it tracks Gan-Takeda (2015/2016) for odd residue characteristic, or restrict the statement explicitly to an open residual target (e.g., formalized Lean 4 / Coq mechanization of Howe duality for classical dual pairs, or the open residue characteristic 2 case). Remove the 'exact_numeric_verifier' adapter and the 'or exact algebraic/numeric verification' clause from verification.criteria, require a Lean 4 / Coq formalization verifier under tier1_formal, and specify the exact dual reductive pairs, local field hypotheses, and theta-correspondence bijection to be proved."
+  },
+  "references": [
+    "https://doi.org/10.1090/jams/839"
+  ]
+}

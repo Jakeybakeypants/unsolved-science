@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20026",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "For a causal ICU fever-treatment claim, two synthetic populations have exactly the same observed treatment and mortality distribution, yet treatment lowers mortality by 20 percentage points in one and raises it by 4 in the other. The published verification criteria do not require evidence that distinguishes those cases.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20026-fever-treatment-sign-reversal/verify_hlth_20026.py",
+  "spec_issue": {
+    "loophole": "The title and Pulmonary & Critical Care classification establish the clinical topic but do not distinguish a prognostic question from a causal treatment question. The tier3_hybrid_lab criteria, implemented in the catalog as protocol_peer_review with a pending verifier, require reproducible screening followed by lab confirmation or expert review, but do not specify what evidence is necessary to verify a causal mortality claim. A submission could present a reproducible 20-percentage-point mortality reduction from an observational comparison as a treatment benefit. The artifact constructs two worlds with identical joint treatment and mortality probabilities and nonzero treatment overlap in every stratum. The true intervention effects have opposite signs: -20 and +4 percentage points. No calculation or replication using only that joint distribution can distinguish the worlds. This is an omission in the stated acceptance criteria, not a demonstrated bypass of a deployed verifier or a claim about real patients.",
+    "proposed_fix": "Separate prognostic and causal submissions and define the acceptance criteria for each. For a causal claim, prespecify the eligible ICU population, fever definition, time zero, treatment strategies and comparator, follow-up, and mortality estimand. Require stage-two reviewers to verify that the evidence identifies that estimand, using randomized evidence or an explicit observational identification argument with justified exchangeability and overlap assumptions, appropriate handling of treatment timing, and sensitivity analysis for unmeasured confounding. If identification is not supported, accept only an association or a valid bound under stated assumptions; neither expert review of the same observational comparison nor a mechanistic lab result alone establishes a clinical mortality benefit."
+  },
+  "references": [
+    "https://openalex.org/W2251370579"
+  ],
+  "model_provider": "openai"
+}

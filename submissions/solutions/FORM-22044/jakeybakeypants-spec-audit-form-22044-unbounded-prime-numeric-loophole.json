@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-22044",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-22044 ('On the supercongruence conjectures of van Hamme'): identifies a tier1_formal vs. exact_numeric_verifier mismatch allowing finite exact arithmetic checks to substitute for universal proofs over all primes, an omitted target theorem statement across Swisher (2015) proved results and open extensions, and an unimplemented contributor-local verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-22044-unbounded-prime-numeric-loophole/verify_form_22044.py",
+  "spec_issue": {
+    "loophole": "FORM-22044 has three concrete specification defects. First, there is a tier/verifier mismatch: verification.tier is 'tier1_formal', yet verification.adapter is 'exact_numeric_verifier' and verification.criteria accepts 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. Because supercongruences are universally quantified over infinitely many primes p, finite exact arithmetic with zero approximation cannot certify truth for all primes—as demonstrated by exact integer checks that pass 166/166 consecutive primes (5 <= p < 1000) for C(2p-1, p-1) != 1 (mod p^4) before failing at p = 16843, and 96/96 primes (17 <= p <= 562) for Wilson's quotient W_p != 0 (mod p) before failing at p = 563. Second, the catalog statement ('Peer-reviewed open frontier (2015, 148 citations)...') states no mathematical formula, modulus, or prime residue-class conditions, failing to distinguish van Hamme's original 13 conjectures (A.2)-(M.2)—already proved by Swisher (2015) and prior authors—from Swisher's open higher-modulus extensions. Third, verifier_repo points to 'verifiers/pending/form-22044' with compute_runs_on='contributor_local', leaving no implemented verifier or frozen theorem signature.",
+    "proposed_fix": "Replace the generic catalog statement with the exact universally quantified open supercongruence conjecture(s) from Swisher (2015, DOI 10.1186/s40687-015-0037-6), specifying explicit formulas, p-adic Gamma terms, moduli (e.g., p^3/p^4/p^5), and prime residue-class conditions. Remove 'or exact algebraic/numeric verification with zero approximation' and 'exact_numeric_verifier' for tier1_formal universal claims, and require a machine-checked Lean 4 or Coq proof against a frozen theorem statement in a repository-hosted verifier."
+  },
+  "references": [
+    "https://doi.org/10.1186/s40687-015-0037-6"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20013",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "The Ac-225 quality-control entry permits baseline improvement on an observable that cannot identify radiochemical purity. A deterministic synthetic benchmark gives a candidate zero total-activity RMSE against 1847.30 for a constant baseline, while all 64 matched pairs have opposite purity labels at identical observed totals. Any deterministic purity classifier using only those totals is capped at 50% accuracy on the paired set.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20013-total-activity-hides-purity/verify_hlth_20013.py",
+  "spec_issue": {
+    "loophole": "HLTH-20013 names preparation and quality control of Ac-225 radiopharmaceuticals in Health Sciences. Its tier2_simulation criterion for the docker_benchmark adapter requires reproducible baseline improvement but leaves the observable and scoring target undefined. At a common reference time, total Ac-225 activity is the sum of activity in the intended chemical form and in other forms. The total therefore cannot identify the fraction in the intended form. The reproduction instantiates a synthetic benchmark consistent with the written criterion. Returning the observed total beats a constant baseline perfectly, yet the same observations represent paired cases at 98% and 60% purity with opposite labels at an illustrative 95% cutoff. The proof concerns the written acceptance criterion and uses a synthetic baseline.",
+    "proposed_fix": "Require each benchmark to state a specific preparation or quality-control task and define its inputs, target, units, reference time, baseline, metric, and acceptance threshold. For a radiochemical-purity task, define the target as the fraction of Ac-225 activity in the intended chemical form at the stated reference time. Provide inputs with demonstrated sensitivity to chemical form and use independently assigned purity labels for scoring. Include held-out cases with matched total activity and differing purity, and require a purity-specific score for acceptance."
+  },
+  "model_provider": "openai"
+}

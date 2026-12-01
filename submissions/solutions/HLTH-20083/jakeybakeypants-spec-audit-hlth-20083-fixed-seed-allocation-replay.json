@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20083",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "The tier2_simulation criterion permits a Docker benchmark that measures replay of a public episode sequence. In the synthetic public-health allocation repro, an episode-index lookup serves the higher-need district in 100% of public episodes versus 75% for a survey-based baseline. On fresh draws the lookup has an expected score of 50% and the baseline scores 75%.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20083-fixed-seed-allocation-replay/verify_hlth_20083.py",
+  "spec_issue": {
+    "loophole": "The title and Health Systems, Services & Policy classification leave the target population, observable inputs and outcome undefined. The tier2_simulation criteria accept a fixed-seed Docker benchmark that beats a public baseline and impose no separation between public development episodes and scored episodes. If the scored seed and simulator expose reproducible outcome labels, a contributor can store the optimal allocation for each episode index. In the repro, both policies allocate one resource to one of two districts in each episode. The lookup scores 100% versus the survey policy's 75% on the fixed public sequence. Each index has a 50% chance of referring to either district on a fresh draw, so the replay policy's expected score falls 25 percentage points below baseline. This is a counterexample to the written criterion using a synthetic benchmark. The catalog lists the Docker verifier repo as pending.",
+    "proposed_fix": "Define the public-health decision, target population, permitted observations, resource constraints and primary outcome. Publish development seeds and baseline code. For acceptance, freeze the submitted image before drawing independently generated, evaluator-controlled test scenarios. Have the scoring harness supply only permitted observations to the policy and retain seeds and outcome labels outside the container. Compare both policies on the same held-out scenarios under the same constraints and require a prespecified improvement margin with an uncertainty rule. Record evaluation seeds for authorized reproduction and use fresh draws when evaluating a revised image."
+  },
+  "model_provider": "openai"
+}

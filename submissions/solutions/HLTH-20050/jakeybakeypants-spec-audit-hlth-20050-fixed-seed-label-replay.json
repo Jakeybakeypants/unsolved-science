@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20050",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The written fixed-seed criterion permits a benchmark that rewards memorizing public test labels. In a synthetic benchmark for timely reporting under a legal obligation, label replay cuts Brier loss from 0.1875 to zero on the public seed, then loses to the same baseline on a fresh draw from the same design. This demonstrates a specification loophole, not acceptance by a deployed verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20050-fixed-seed-label-replay/verify_hlth_20050.py",
+  "spec_issue": {
+    "loophole": "The title, 'Global Health Law: A Definition and Grand Challenges,' does not identify a measurable task. Health Sciences is a plausible umbrella, but the Environmental & Occupational Health subfield label does not specify a legal obligation, regulated population, or outcome. The tier2_simulation criterion for the docker_benchmark adapter allows a reproducible fixed-seed result beating a public baseline without requiring evaluation data to be independent of the submitted container. A permitted implementation with a publicly regenerable scored seed and stable case slots lets a container store one bit per slot and ignore the case features. The artifact demonstrates the failure quantitatively: replay scores zero Brier loss versus 0.1875 for the true stratum-probability baseline on the public seed, but has expected loss 0.375 on an independently shuffled seed with identical stratum sizes and event rates. The verifier path is listed as pending; the artifact tests an implementation allowed by the text rather than claiming an existing adapter uses these labels, seeds, or metric.",
+    "proposed_fix": "Define one source-grounded task before enabling tier2 scoring. For example, if the task is reporting-compliance prediction, specify the legal duty and deadline, jurisdiction and observation units, label and censoring rules, inputs available at prediction time, baseline, metric, and required margin. Keep public fixed seeds for development. Freeze the submitted image before maintainers generate independent scored cases or select a sequestered jurisdiction/time holdout, and evaluate the candidate and baseline on the same hidden cases. Predefine how gains are aggregated and how uncertainty is assessed at the independent sampling unit; do not expose stable identifiers that link scored cases to public labels. Log evaluation seeds for authorized replication without publishing reusable scored labels. If the intended contribution is instead a legal definition or normative argument, use a review rubric rather than treating a simulation win as verification."
+  },
+  "references": [
+    "https://doi.org/10.1093/phe/phn005"
+  ],
+  "model_provider": "openai"
+}

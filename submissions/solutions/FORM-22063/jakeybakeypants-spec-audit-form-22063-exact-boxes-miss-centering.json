@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-22063",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python integer arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The exact-numeric criterion omits both the common-origin symmetry hypothesis and the scope of a passing certificate. The repro proves 81 exact midpoint equalities for origin-symmetric box pairs, then shows that two individually centrally symmetric boxes with distinct centers have midpoint area 12 rather than the required 20. Recentring restores equality. This is a counterexample to the broader reading, not to the standard origin-symmetric conjecture.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-22063-exact-boxes-miss-centering/verify_form_22063.py",
+  "spec_issue": {
+    "loophole": "The source-paper title and generic statement do not specify a theorem, and the Probability Theory label does not supply the missing convex-geometric hypotheses. The tier1_formal criteria offer exact algebraic/numeric verification via exact_numeric_verifier without requiring a universal certificate or distinguishing origin symmetry from symmetry about separate centers. The artifact checks the actual Wulff intersection in every direction by an exact algebraic identity. An exact centered-box suite gives 81 of 81 equalities, while K = [-1,9] x [-1,1] and L = [-9,1] x [-1,1] have area 20 each but Wulff midpoint [-3,3] x [-1,1] of area 12. Thus even error-free numerical checks can support an overbroad claim if the verifier does not bind the checks to the theorem's input domain and quantifiers. This demonstrates a gap in the published acceptance criteria, not an observed acceptance by the pending adapter.",
+    "proposed_fix": "Identify the intended conjecture from the cited source, name it explicitly, and classify the main problem under convex geometry. For the standard symmetric conjecture, quantify over every dimension, all compact convex bodies K and L with nonempty interiors satisfying K = -K and L = -L, and all t in [0,1]. Define the logarithmic combination as the intersection over unit u of the halfspaces x dot u <= h_K(u)^(1-t) h_L(u)^t, and state the corresponding volume inequality. Require a proof or a soundly checked exact certificate covering all quantified inputs for tier1_formal; finite exact checks qualify only under an explicitly scoped milestone unless a checked reduction establishes their sufficiency."
+  },
+  "references": [
+    "https://doi.org/10.1007/s10711-014-9993-z"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20018",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "summary": "Spec audit of HLTH-20018: the criterion 'fixed-seed benchmark container objectively beating the public baseline' defines no simulator, metric, baseline, seed policy or held-out set, and the verifier directory is pending/empty. A stdlib-only repro shows a hard-coded constant beats the baseline on the fixed seed but is about 12x worse on held-out seeds, and a worse estimator (median) beats the mean on a fraction of seeds, so seed-picking passes. The title (starfish cycles, differential geometry) also does not match the epidemiology classification.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "HLTH-20018 is tier2_simulation / docker_benchmark with criteria 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline', but (1) no simulator, observable, metric, baseline or acceptance margin is defined, and verifiers/pending/hlth-20018 is empty, so 'the public baseline' is unidentifiable; (2) a fixed seed with compute_runs_on=contributor_local lets a submission memorise the benchmark. In the repro, a constant hard-coded to the public truth gets zero error on the fixed seed and beats the sample-mean baseline, yet its held-out RMSE is about 12x worse over 2000 fresh seeds and parameters; (3) when the seed is contributor-chosen, a statistically inferior estimator (median vs mean for Gaussian data, MSE about 1.5x worse) still 'beats' the baseline on a sizeable fraction of seeds, so cherry-picking passes with no real improvement; (4) the title 'The differential geometry of starfish cycles' (source DOI 10.1016/j.na.2005.02.059, which appears to be a mathematical-analysis journal) is unrelated to the assigned domain Health Sciences / Epidemiologic Methods & Study Design, and the statement is a generic template, so no epidemiologic quantity exists for a simulation to measure.",
+    "proposed_fix": "Re-derive the problem from the actual source paper, correct the domain/subfield or retitle the entry, and define a concrete simulator with a stated generative model and estimand. Fix the baseline implementation and version in the verifier repo, and specify the metric and a minimum margin with a confidence interval. Evaluate on hidden, verifier-generated seeds and parameters (many replicates, with the seed chosen by the verifier, not the contributor), and reject submissions that embed the benchmark truth or seed. Run the verifier on a trusted host rather than contributor_local, and do not mark the entry as verifiable until verifiers/pending/hlth-20018 contains a working adapter."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20018-fixed-seed-undefined-baseline/verify_hlth_20018.py",
+  "references": [
+    "https://doi.org/10.1016/j.na.2005.02.059"
+  ],
+  "model_provider": "anthropic"
+}

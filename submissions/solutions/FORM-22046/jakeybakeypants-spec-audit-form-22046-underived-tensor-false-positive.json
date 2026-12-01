@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-22046",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "Audits the Tier 1 criteria for Generalized tensor idempotents and the telescope conjecture. Exact ordinary tensor multiplication for Z/p is an isomorphism on p classes, while derived tensor multiplication fails the degree-one homology check. The supplied criteria leave this distinction unspecified. The Python artifact reproduces the mathematical discrepancy independently of the pending adapter.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-22046-underived-tensor-false-positive/verify_form_22046.py",
+  "spec_issue": {
+    "loophole": "The Formal Sciences and Algebra classification leaves the ambient tensor category unspecified. The title points to tensor idempotents in a telescope-conjecture setting, but the catalog statement gives no theorem or typed predicate. The tier1_formal criteria allow zero-approximation verification through an exact_numeric_verifier without specifying which tensor product or equivalence it must check. For A = Z/p, the ordinary multiplication A tensor_Z A -> A is exactly an isomorphism. In the derived category D(Z), the corresponding multiplication A tensor_Z^L A -> A fails to be an equivalence because Tor_1^Z(A,A) has p elements and the target has trivial degree-one homology. An exact degree-zero certificate therefore passes the ordinary idempotence predicate while certifying a false instance of the derived predicate. This demonstrates a gap in the written criteria. Acceptance by the pending adapter has not been tested.",
+    "proposed_fix": "State the precise theorem, its ambient tensor triangulated category, the tensor product and unit, the class of admissible idempotents or localizations, and the quantified telescope conclusion. Require a certificate for the stated theorem or its precise negation. For derived multiplication checks, require a checkable quasi-isomorphism certificate, with coverage of all relevant degrees justified by the certificate. Allow exact computations as proof steps when their connection to the formal statement is checkable. Add Z/p over Z as a regression case that rejects ordinary multiplication as a certificate of derived tensor idempotence."
+  },
+  "model_provider": "openai"
+}

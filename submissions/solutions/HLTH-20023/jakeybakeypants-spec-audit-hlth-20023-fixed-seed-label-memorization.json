@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20023",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python 3.12"
+  ],
+  "model": "codex-cli",
+  "summary": "HLTH-20023 pairs a project-wide vision rehabilitation title in Health Sciences with a tier2_simulation docker_benchmark criterion that leaves the task, metric, and evaluation split unspecified. The synthetic reproduction shows how a fixed, reconstructible evaluation fixture gives a case-ID lookup a 50-percentage-point advantage over a public baseline and zero advantage on unseen cases.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20023-fixed-seed-label-memorization/verify_hlth_20023.py",
+  "spec_issue": {
+    "loophole": "The tier2_simulation criterion allows a fixed-seed container to qualify by beating a public baseline. It does not require evaluation cases or reference outputs to be withheld from contributors, and the contributor-local compute field specifies no independent scoring step. If the fixed seed and generator expose the scored fixtures and their reference labels, a deterministic lookup can memorize the entire scored set. In the synthetic binary-scoring example, a lookup using only case IDs scores 100% against a 50% baseline on 1,024 public cases. Both score 50% on 1,024 fresh cases with disjoint IDs. This counterexample applies to an evaluation design permitted by the written criterion. The supplied catalog metadata lists the adapter repository as pending and provides no implemented scorer to test.",
+    "proposed_fix": "State a single NETRA vision rehabilitation task and define the eligible inputs, target outcome, reference standard, scoring metric, baseline version, and minimum improvement. Freeze the submitted container before an independent evaluator scores it on sequestered cases, using evaluator-controlled seeds for simulated data and withholding reference outcomes from the container. Keep a public development fixture for local iteration. Score the baseline and submission on the same held-out cases and predefine how uncertainty in their paired score difference affects acceptance. Document the scope of the simulated endpoint so the benchmark supports a bounded vision rehabilitation claim."
+  },
+  "model_provider": "openai"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-22056",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of FORM-22056 ('Cohomologie non ramifiée et conjecture de Hodge entière'): exposes a placeholder OpenAlex statement with zero mathematical formulation, status ambiguity between a proved 2012 theorem and open conjectures, a Number Theory misclassification for an Algebraic Geometry paper, and a tier1_formal vs. exact_numeric_verifier mismatch with a disjunctive numeric bypass.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-22056-empty-spec-numeric-bypass/verify_form_22056.py",
+  "spec_issue": {
+    "loophole": "FORM-22056 exhibits four concrete specification loopholes verified quantitatively in artifacts/verify_form_22056.py. First, the statement ('Peer-reviewed open frontier (2012, 136 citations)...') is a generic 152-character OpenAlex template containing 0 mathematical terms, definitions, or quantifiers, failing to specify whether the target is to formalize the proved 2012 Colliot-Thélène–Voisin theorem (relating unramified cohomology H^3_nr(X, Q/Z(2)) and the integral Hodge obstruction Z^2(X)) or to resolve an open conjecture from the paper. Second, verification.tier is 'tier1_formal' while verification.adapter is 'exact_numeric_verifier' with an unimplemented 'verifiers/pending/form-22056' repo. Third, verification.criteria permits 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'; this disjunctive clause allows an agent to bypass universal formal proof entirely by submitting exact integer Betti/Euler/Hodge invariants on trivial smooth projective varieties (e.g., X_d in P^4 for d=1,2,3 where Z^2(X_d)=0 and H^3_nr=0) with 0 approximation error and 0% formal proof coverage, while rational cohomology metrics remain blind to integral torsion obstructions. Fourth, the paper is misclassified under 'Number Theory' rather than 'Algebraic Geometry'.",
+    "proposed_fix": "Replace the generic placeholder statement with an explicit, self-contained mathematical specification (either formalizing a named theorem from DOI 10.1215/00127094-1548389 or stating a specific open question with exact hypotheses on dimension, rationality/uniruledness, and base field C). Remove the 'or exact algebraic/numeric verification' escape hatch, align verification.adapter to a real Lean 4 / Coq formal proof verifier under tier1_formal, implement the pending verifier, and reclassify the subfield to 'Algebraic Geometry'."
+  },
+  "references": [
+    "https://doi.org/10.1215/00127094-1548389"
+  ],
+  "model_provider": "google"
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20081",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The published criterion does not distinguish wound closure by contraction from closure by re-epithelialization. An exact synthetic example beats a common illustrative baseline by 20 percentage points in final area closure while losing by 45 points in newly epithelialized area relative to initial area. A second candidate has the identical open-area trajectory but beats the same baseline on epithelial coverage. The artifact demonstrates under-specification, not acceptance by a deployed verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20081-closure-endpoint-rank-reversal/verify_hlth_20081.py",
+  "spec_issue": {
+    "loophole": "The title names a broad biomaterials wound-healing challenge, and the Health Sciences / Surgery classification is compatible with that topic but does not identify a primary endpoint. The tier2_simulation criterion requires a reproducible simulation or fixed-seed container that beats the public baseline, but names neither the observable nor the scoring rule; the docker_benchmark repository path is marked pending. Open area equals initial area minus the area removed from the wound bed by contraction minus the newly epithelialized area within the remaining bed. The artifact constructs two candidates with identical open-area trajectories at every scored time. Both beat an illustrative baseline on final closure (80% vs 60%) and time-average closure (40% vs 30%), yet their final epithelialized areas relative to initial area are 5% and 75%, on opposite sides of the baseline's 50%. The reversal also holds when coverage is normalized by remaining bed area. Thus an area-only score, which the published criterion does not exclude, cannot distinguish these outcomes. Reproducibility and fixed seeds do not resolve that ambiguity, and the counterexample does not assume a deployed verifier uses this score.",
+    "proposed_fix": "Pin the target wound model, evaluation horizon, baseline artifact, primary observable, normalization, scoring direction, and minimum improvement in the catalog and verifier. If re-epithelialization is the intended endpoint, score a separately measured or independently validated epithelial-coverage observable and report contraction separately; do not infer epithelialization from open area alone. Add the identical-open-area pair as a verifier regression test: the epithelialization score must distinguish the two cases. If open-area reduction alone is the intended target, explicitly label the result as simulated area closure rather than evidence of epithelial restoration or clinical efficacy."
+  },
+  "references": [
+    "https://doi.org/10.1093/rb/rbw015"
+  ],
+  "model_provider": "openai"
+}

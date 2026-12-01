@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20075",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python"
+  ],
+  "model": "codex-cli",
+  "summary": "The published verification criterion for Public Health Social Work as a Unifying Framework for Social Work’s Grand Challenges leaves the outcome metric and subgroup safeguards unspecified. A deterministic counterexample improves the pooled adverse-event rate from 20% to 17% while quadrupling the rate for the smaller subgroup from 20% to 80%.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20075-aggregate-score-hides-harm/verify_hlth_20075.py",
+  "spec_issue": {
+    "loophole": "The Health Sciences classification is consistent with the public-health title. The specification gap is in how the tier2_simulation criterion and docker_benchmark adapter operationalize the title. The published criterion requires reproducibly beating a public baseline but defines neither a target population nor an outcome, aggregation rule, or subgroup constraint. A deterministic simulation can compare the same 1,000 people under both policies with equal subgroup baseline risks. The candidate prevents 90 adverse events in the 900-person subgroup and adds 60 in the 100-person subgroup. A pooled adverse-event score records a 15% relative improvement, even though the smaller subgroup's risk rises by 60 percentage points. Both calculations are exact, so reproducibility alone cannot distinguish the two acceptance decisions. The script demonstrates an ambiguity in the published criterion. The listed verifier path is pending, and the script was not run.",
+    "proposed_fix": "Define the policy decision, target population, outcomes, and baseline for the Grand Challenges covered by the benchmark. Specify which outcomes are pooled, their weights, the minimum improvement, and acceptable adverse-outcome changes for prespecified affected subgroups. Have the Docker verifier compute pooled and subgroup outcomes on matched evaluation cases and enforce both the improvement threshold and the subgroup limits. Where outcomes are estimated by simulation, prespecify the evaluation seeds and the uncertainty rule used for acceptance."
+  },
+  "model_provider": "openai"
+}

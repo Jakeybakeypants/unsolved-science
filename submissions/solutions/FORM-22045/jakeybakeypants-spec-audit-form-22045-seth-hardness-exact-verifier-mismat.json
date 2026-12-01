@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-22045",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "summary": "Spec audit of FORM-22045 (SETH-based hardness of easy problems, invited talk): the statement is a generic template with no concrete problem, and the tier1_formal / exact_numeric_verifier pairing cannot certify conditional, asymptotic lower-bound claims. The attached script shows that exact finite checks pass vacuously: a lookup-table 'solver' is exact on all 70k+ instances and fits an exponent of 0, while the honest algorithm fits 2.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-22045-seth-hardness-exact-verifier-mismat/verify_form_22045.py",
+  "spec_issue": {
+    "loophole": "FORM-22045 is an invited-talk survey on fine-grained complexity (hardness of polynomial-time problems under SETH). The catalog statement is a boilerplate sentence that states no concrete theorem, problem, conjecture or acceptance predicate. The verification block pairs tier1_formal with the adapter exact_numeric_verifier and the criterion 'exact algebraic/numeric verification with zero approximation'. This is a tier/verifier mismatch. The scientific claims are conditional (assuming SETH), asymptotic and quantified over all epsilon > 0 (e.g. OV has no O(n^(2-eps)) algorithm unless SETH fails). A numeric verifier can only check finite instances exactly, so a submission can satisfy 'zero approximation' vacuously. The attached script (verify_form_22045.py) demonstrates two things. (1) The SAT-to-Orthogonal-Vectors split-and-list reduction is verified exactly (0 mismatches on 400 random CNFs), which proves nothing about SETH-conditional hardness. (2) A lookup-table 'algorithm' is exactly correct on every OV instance for n<=4, d=2 (over 70k instances) with a constant op count, giving a fitted runtime exponent of 0 against 2.0 for brute force, a bogus 'subquadratic OV algorithm' that passes the exact check. No hypothesis (SETH/OVC), problem size regime, machine model or operation-counting model is specified, and the verifier_repo is only 'verifiers/pending', so there is no actual verifier.",
+    "proposed_fix": "Replace the template with a concrete formal target. For example, state in Lean 4 the theorem that a specified reduction from k-SAT on n variables to Orthogonal Vectors with N = 2^(n/2) vectors of dimension m is correct, with an explicit size/time bound (2^(n/2) * poly(n,m)) for all n, in a fixed machine/cost model, and have the verifier accept only machine-checked proofs (tier1_formal with a Lean/Coq checker, not exact_numeric_verifier). Explicitly state that conditional claims are relative to SETH, and reject empirical or finite-range exponent fits and lookup-table submissions."
+  },
+  "references": [
+    "https://doi.org/10.4230/lipics.ipec.2015.17"
+  ],
+  "model_provider": "anthropic"
+}

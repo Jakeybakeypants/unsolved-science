@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20030",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20030: the statement is a generic catalog template and the title is an open-ended question with no defined endpoint for 'work normally'. The tier3_hybrid_lab/protocol_peer_review criteria offer 'lab confirmation OR expert review', and the verifier is still pending. A stdlib-only script shows a zero-effect intervention passing at about 46% with 12 free endpoints, passing on a searched seed, and passing tier 3 with no lab data.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "HLTH-20030 has no operational definition of success. The title ('How to Compel Arteriovenous Anastomoses Work Normally?') names no species or tissue, no definition of 'normal' AVA function, no primary endpoint, no effect-size threshold, no alpha, no sample size, and no seed policy. The statement is the generic template ('Ready for anti-loophole formalization...'). The verification criteria read 'reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review', and the verifier_repo is still 'verifiers/pending/hlth-20030', so no executable check exists. The attached script shows four concrete exploits. (A) A pre-registered single endpoint gives a false-pass rate of about 5% for a zero-effect intervention. (B) With the endpoint left undefined, choosing the best of 12 plausible endpoints after the fact raises the false-pass rate to about 46% (theory 1-0.95^12 = 0.46), roughly 9x inflation. (C) 'Reproducible' is satisfied by re-running a fixed seed, so a seed search finds a seed where a null intervention passes the in-silico stage, and it reproduces bit-identically. (D) Stage 2 is 'lab confirmation OR expert review', so an expert sign-off alone satisfies it. A zero-effect submission with no wet-lab data therefore passes the tier3_hybrid_lab gate, which collapses to unstructured peer review. The tier label promises experimental confirmation that the criteria do not require, and the adapter 'protocol_peer_review' has no machine-checkable acceptance rule.",
+    "proposed_fix": "Replace the open-ended title with one concrete, falsifiable claim: name the species and vascular bed, define 'normal AVA function' by a measurable primary endpoint (for example, shunt flow fraction or skin-temperature-regulated perfusion within a stated range of control), and state the effect-size threshold, alpha, power-justified sample size, and a pre-registered single primary endpoint, with any secondary endpoints corrected for multiplicity. Require stage 1 to be evaluated on held-out seeds or data chosen by the verifier, not contributor-chosen seeds. Change stage 2 from 'or' to 'and': require an actual wet-lab or published experimental dataset with a DOI or deposited raw data, plus a defined reviewer rubric. Either ship a real verifier in verifiers/hlth-20030 or downgrade the tier to a peer-review-only label that does not imply lab confirmation."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20030-undefined-endpoint-hybrid-lab-no-ve/verify_hlth_20030.py",
+  "references": [
+    "https://doi.org/10.16966/2471-4925.156"
+  ]
+}

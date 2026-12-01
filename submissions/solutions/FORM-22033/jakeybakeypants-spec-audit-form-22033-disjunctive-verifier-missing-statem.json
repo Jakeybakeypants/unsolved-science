@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-22033",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-22033 ('Quasi-isolated blocks and Brauer's height zero conjecture', doi:10.4007/annals.2013.178.1.6): identifies a tier/verifier mismatch where verification.criteria allows an 'or exact algebraic/numeric verification with zero approximation' downgrade on a tier1_formal universal theorem via exact_numeric_verifier, an unimplemented placeholder verifier_repo, and a generic catalog statement lacking any mathematical definitions or concrete proof target.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-22033-disjunctive-verifier-missing-statem/verify_form_22033.py",
+  "spec_issue": {
+    "loophole": "FORM-22033 exhibits three specification flaws. First, verification.tier is 'tier1_formal' for a universally quantified algebra theorem (Brauer's height zero conjecture over all finite groups G, primes p, and p-blocks B), yet verification.adapter is 'exact_numeric_verifier' and verification.criteria uses a disjunction ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'). Our exact-integer repro script proves this allows a solver to achieve 100% exact verification across finite test suites (17/17 (G, p, B) triples in S3, D8, Q8, S4, S5 with zero floating-point approximation) without proving any universal claim—demonstrated by the false universal claim '|D(B)| <= 8' also scoring 17/17 exact passes before failing on S6 (|D(B)| = 16). Second, the statement is a 147-character generic catalog template containing no mathematical definitions (G, p, p-block, defect group, character height) and does not specify whether the goal is formalizing Kessar-Malle's 2013 theorem for quasi-isolated blocks / the abelian-defect direction or proving the converse direction. Third, verifier_repo points to an unimplemented placeholder ('verifiers/pending/form-22033').",
+    "proposed_fix": "Replace the generic statement with a self-contained mathematical specification defining finite group G, prime p, p-block B, defect group D(B), character height h(chi), and the exact theorem or sub-conjecture from doi:10.4007/annals.2013.178.1.6 to be proved. Remove the disjunctive 'or exact algebraic/numeric verification' clause from verification.criteria, set verification.adapter to a formal proof checker (e.g., 'lean4_verifier' or 'coq_verifier') consistent with tier1_formal, and implement a concrete verifier repository checking the exact universally quantified Lean 4/Coq theorem statement without axioms or sorry."
+  },
+  "references": [
+    "https://doi.org/10.4007/annals.2013.178.1.6"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20054",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20054 (Grand Challenges in Global Health: The Ethical, Social and Cultural Program, PLoS Med 2007). The entry is a policy and ethics paper, but it is assigned tier2_simulation / docker_benchmark with the generic criterion 'fixed-seed benchmark objectively beating the public baseline'. No task, metric, dataset, baseline or held-out evaluation is defined, and verifier_repo is still 'pending'. The attached stdlib-only script shows that a seed-replaying submission scores 1.0 against a 0.5 baseline on noise data while sitting at chance on fresh seeds. It also shows that a seed-searched random guesser beats the baseline, and that the pass/fail verdict flips with the choice of baseline.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "HLTH-20054 pairs a qualitative ethics/social-science source (Grand Challenges in Global Health: Ethical, Social and Cultural Program, doi:10.1371/journal.pmed.0040265) with tier2_simulation / docker_benchmark and the criterion 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline.' (1) The 'public baseline' is never specified: there is no task, metric, dataset, or baseline implementation, and verifier_repo is 'verifiers/pending/hlth-20054'. The repro shows that the same model with accuracy 0.60 beats a coin-flip baseline (0.5) but not an always-majority baseline (0.7) on a 30%-prevalence outcome, so the verdict depends on an unstated choice. (2) 'Fixed-seed' with compute_runs_on=contributor_local lets a container regenerate or memorise the public seed's data. On pure-noise labels, a replay submission gets accuracy 1.0 on the fixed seed against a 0.5 baseline and about 0.50 on 200 fresh seeds. (3) Seed or candidate search without held-out evaluation also 'beats' the baseline: the best of 500 random guessers reaches about 0.56 to 0.58 on the fixed seed (z of about 2.5 to 3) and falls back to 0.50 on fresh seeds. (4) There is a tier/problem mismatch: no simulation model of ethical, social or cultural program design is specified, so a passing score carries no scientific meaning and no identifiable parameter is being estimated.",
+    "proposed_fix": "Either reclassify the entry as a non-simulation, human-reviewed/qualitative item, or formalize one concrete, quantitative sub-problem from the paper (for example a specific stochastic model of intervention uptake) with a stated metric, an explicit baseline implementation committed in the verifier repo, and held-out hidden seeds or datasets drawn at verification time. The verifier should require a margin over the baseline with a confidence interval across many fresh seeds, forbid access to the evaluation generator, and be run in a maintainer-controlled sandbox rather than contributor_local."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20054-undefined-baseline-fixed-seed-gamin/verify_hlth_20054.py",
+  "references": [
+    "https://doi.org/10.1371/journal.pmed.0040265"
+  ]
+}

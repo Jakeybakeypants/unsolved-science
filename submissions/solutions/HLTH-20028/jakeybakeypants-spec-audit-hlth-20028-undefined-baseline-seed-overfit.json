@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20028",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20028: a normative bioethics/bio-law debate is paired with a tier2_simulation docker_benchmark verifier that has no defined simulator, metric, baseline or seed protocol. A stdlib-only repro shows that the same policy beats the baseline by cherry-picking a seed, and that a consent-ignoring policy 'beats' it on research yield.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20028-undefined-baseline-seed-overfit/verify_hlth_20028.py",
+  "spec_issue": {
+    "loophole": "HLTH-20028 is a qualitative bioethical and bio-juridical debate (consent, governance, and legal use of biological samples and data for genetic research), but it is paired with tier2_simulation / docker_benchmark and the criterion 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline'. No simulator, objective metric, public baseline, seed policy or ethical/legal constraint is defined; verifier_repo is 'verifiers/pending'. This allows two gaming vectors, demonstrated in the repro. (1) Fixed-seed overfitting: with an undefined baseline and seed protocol, the identical consent-respecting policy 'beats' the baseline by choosing a lucky seed, with a roughly 5% or larger apparent gain at zero true expected improvement. (2) Metric ambiguity: a policy that ignores consent entirely scores about 1.7x the research yield of the opt-in baseline while using non-consented samples in about 40% of cases. It therefore 'beats the baseline' on yield while violating the very ethics and legal constraints the problem is about. The tier/verifier does not match a normative, legal, and policy question.",
+    "proposed_fix": "Either reclassify the problem as a non-simulation (expert-review or formal-argument) problem, or define an explicit benchmark. That benchmark needs a stated simulator and data-generating process, a public baseline with its code and score, a multi-objective metric with hard consent and privacy constraints (zero non-consented use, a re-identification risk bound), and a held-out set of hidden seeds. Pass criteria should be statistical (e.g. a paired test over at least 100 seeds with a confidence interval excluding zero) instead of a single fixed seed."
+  },
+  "references": [
+    "https://doi.org/10.15168/2284-4503-850"
+  ]
+}

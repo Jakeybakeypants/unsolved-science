@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20020",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20020 ('Oral anticoagulant therapy today: efficacy, safety, open problems', a 2000 review). The entry has no concrete problem. Its criteria use 'lab confirmation OR expert review', so the lab stage is optional. The in-silico stage has no dataset, metric or threshold. The verifier is a pending placeholder, and a bench-lab tier does not fit a clinical-evidence question. A stdlib-only repro demonstrates these defects.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "HLTH-20020 is a catalog template with no formal problem, and its verification fields admit trivial or contradictory passes. (1) The title and statement contain none of the elements needed to check a claim: no endpoint, drug, population, dataset, effect size, threshold or alpha. The only numbers are bibliographic metadata (year 2000, 2 citations). (2) The criteria read 'in-silico / analytical screening followed by experimental lab confirmation or expert review'. Read literally as stage1 AND (lab OR expert), 3 of 8 truth-table combinations pass, and one of those needs no lab experiment at all. Stage 1 has no dataset, metric or threshold, so any payload passes it, including empty, random and mutually contradictory claims (warfarin superior, DOAC superior, no anticoagulation superior). (3) With no primary endpoint or multiplicity control fixed, a null effect produces at least one p<0.05 among 20 endpoints in about 64% of simulated trials (1-0.95^20), so an 'in-silico screen' is easy to game by outcome switching. (4) tier3_hybrid_lab with adapter protocol_peer_review and verifier_repo 'verifiers/pending/hlth-20020' points to no executable verifier and no pinned environment, so verification is subjective. A wet-lab confirmation stage also does not match a clinical-evidence question about anticoagulant efficacy and safety. The source is a 2000 review, which predates the direct oral anticoagulant era, so its 'open problems' are likely stale.",
+    "proposed_fix": "Replace the template with one concrete, current, falsifiable problem, for example the comparative risk of major bleeding and stroke or systemic embolism for a named DOAC versus warfarin in a specified population (such as CKD stage 4-5 or mechanical valves). Pre-specify the primary endpoint, estimand, effect-size margin, alpha and multiplicity correction, and require a named public dataset or trial registry with a fixed analysis script and hash. Change the criteria to 'stage 1 AND stage 2', with stage 2 being either a preregistered prospective or independently replicated cohort analysis or a named expert-panel rubric with a minimum number of reviewers and a scoring threshold. Retier to a clinical-evidence or analytical tier, drop the wet-lab requirement, and replace the pending verifier_repo with an executable checker."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20020-unfalsifiable-hybrid-lab-template/verify_hlth_20020.py"
+}

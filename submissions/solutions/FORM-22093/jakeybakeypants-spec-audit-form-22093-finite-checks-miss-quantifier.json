@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-22093",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python integer graph search"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The title and combinatorics classification match the cited theorem, but the catalog does not state its universal quantifier, and tier1_formal paired with exact_numeric_verifier does not say how exact checks must establish it. The repro passes full Hamiltonicity checks on two dimensions yet returns a valid simple cycle covering only 20 of 70 vertices in the next dimension. This demonstrates a gap in the written acceptance criteria, not a bypass of deployed verifier code.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-22093-finite-checks-miss-quantifier/verify_form_22093.py",
+  "spec_issue": {
+    "loophole": "The middle levels theorem asserts that for every integer n >= 1, the graph on binary strings of length 2n+1 and weights n or n+1, with edges joining strings at Hamming distance one, has a Hamiltonian cycle. The statement omits that target, and the criteria allow 'exact algebraic/numeric verification with zero approximation' without requiring a proof that the checks cover every n. Exact arithmetic does not enforce that quantifier. The repro supplies one deterministic cycle generator and checks every vertex, cyclic edge, and coverage requirement exactly at n=1 and n=2. Both instances pass. For larger n the generator appends fixed bit pairs to the n=2 cycle, preserving vertex validity, distinctness, and cyclic adjacency but not coverage: at n=3 it omits 50 of 70 vertices. The same padding works after any finite verified prefix, so increasing the cutoff does not close the gap. The repository path is marked pending; the repro tests a bounded interpretation permitted by the wording, not an existing adapter.",
+    "proposed_fix": "State the graph and the universal theorem explicitly, including n >= 1, cyclic closure, and exactly-once coverage of every vertex. For tier1_formal, require a kernel-checked Lean 4 or Coq theorem matching that statement with no admitted lemmas or unapproved axioms. Accept exact numerical certificates for full credit only with a checked proof that they imply the universal theorem, such as certified base cases plus a proved general extension step. Label standalone finite checks as bounded milestones. The cited Mütze paper already proves the mathematical result; if the intended open task is a formalization, name that deliverable and distinguish its status from the theorem's."
+  },
+  "references": [
+    "https://doi.org/10.1112/plms/pdw004"
+  ],
+  "model_provider": "openai"
+}

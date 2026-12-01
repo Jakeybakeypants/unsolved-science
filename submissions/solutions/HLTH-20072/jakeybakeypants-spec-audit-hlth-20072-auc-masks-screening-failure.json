@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20072",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "A deterministic medical-imaging screening counterexample shows that an AUROC-only benchmark, permitted by the published baseline criterion, can reward a model that raises AUROC from 0.85 to 0.95 while reducing the best sensitivity at 99% specificity from 85% to zero.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20072-auc-masks-screening-failure/verify_hlth_20072.py",
+  "spec_issue": {
+    "loophole": "The title concerns translation from imaging competitions to research benefit and patient care, and Radiology & Medical Imaging is an appropriate domain. However, the tier2_simulation criterion for the docker_benchmark adapter only calls for reproducibly beating a public baseline. It specifies neither a clinical task nor a metric or operating constraint. In a screening benchmark that uses AUROC alone, the synthetic candidate wins 0.95 versus 0.85 on the same 100 positive and 10,000 negative cases. Yet at any deterministic score threshold allowing at most 100 false positives, the candidate detects zero cases and the baseline can detect 85. The candidate must incur at least 500 false positives to detect even one case, so even randomizing among thresholds limits its sensitivity to 20% at the same expected false-positive budget. Fixed seeds and container reproducibility do not prevent this ranking reversal. The reproduction demonstrates a gap in the published acceptance criterion, not an observed pass against the pending verifier.",
+    "proposed_fix": "State a concrete imaging use case, target population, unit of analysis, reference standard, and public baseline. For a screening task, predefine a clinically justified false-positive budget and a required sensitivity improvement or noninferiority margin at that budget. Lock the threshold-selection procedure before testing, apply the same protocol to the candidate and baseline, and require the Docker verifier to check both operating constraints on held-out patient-level data with prespecified uncertainty rules. Treat AUROC as secondary. Describe a tier2 simulation pass as benchmark evidence, not evidence of patient benefit; require separate clinical validation for the latter claim."
+  },
+  "references": [
+    "https://doi.org/10.1259/bjr.20221152"
+  ],
+  "model_provider": "openai"
+}

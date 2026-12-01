@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-22067",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of FORM-22067 ('The André-Oort conjecture for A_g'): the catalog marks an already-proved 2018 Annals of Mathematics theorem (Tsimerman, DOI 10.4007/annals.2018.187.2.2) as 'open' with a generic 163-character template statement, a pending verifier, and a 'tier1_formal' vs. 'exact_numeric_verifier' mismatch whose 'or exact algebraic/numeric verification' clause cannot verify a universal Zariski-density theorem over all g >= 1.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-22067-solved-paper-verifier-mismatch/verify_form_22067.py",
+  "spec_issue": {
+    "loophole": "FORM-22067 has four concrete specification defects. (1) Solved-paper ingestion error: the entry marks 'The André-Oort conjecture for A_g' as 'open' ('Peer-reviewed open frontier', impact_rank 'nobel') while citing Jacob Tsimerman's 2018 Annals of Mathematics paper (10.4007/annals.2018.187.2.2), which actually proved the André-Oort conjecture for A_g unconditionally (and Pila-Shankar-Tsimerman subsequently proved the full conjecture for all Shimura varieties). (2) Missing mathematical formulation: the catalog statement is a generic 163-character OpenAlex template containing no definition of the Siegel moduli space A_g, special (CM) points, special subvarieties, or the Zariski-density claim, and verifier_repo points to an unimplemented 'verifiers/pending/form-22067'. (3) Tier/adapter mismatch: verification.tier is 'tier1_formal', but verification.adapter is 'exact_numeric_verifier'. (4) Soundness loophole in verification.criteria: allowing 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation' permits bypassing formal proof via finite exact evaluations. As demonstrated quantitatively in verify_form_22067.py, CM points even at g=1 have unbounded algebraic degree h(D) (13 discriminants have h(D)=1, rising rapidly with |D|), and exact rational Lagrange interpolation produces a non-special curve Y - P(X) = 0 of bidegree (deg_X=4, deg_Y=1) passing through five exact CM points in A_1 x A_1 with zero residual (0/1), proving finite exact algebraic checks cannot distinguish special subvarieties from non-special curves or verify a universal theorem for all g >= 1.",
+    "proposed_fix": "Reclassify FORM-22067 to reflect that the André-Oort conjecture for A_g was proved in the cited 2018 Annals paper (10.4007/annals.2018.187.2.2), or, if kept as a formalization benchmark for the theorem in Lean 4 / Coq, remove the 'or exact algebraic/numeric verification with zero approximation' disjunction, replace 'exact_numeric_verifier' with a formal proof checker adapter (e.g., Lean 4 / Coq), and replace the generic OpenAlex template statement with a self-contained mathematical statement defining A_g, special points, and special subvarieties for all g >= 1."
+  },
+  "references": [
+    "https://doi.org/10.4007/annals.2018.187.2.2"
+  ],
+  "model_provider": "google"
+}
