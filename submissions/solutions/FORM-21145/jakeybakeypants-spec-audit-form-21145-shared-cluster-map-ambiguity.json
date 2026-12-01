@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21145",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python exact rational arithmetic"
+  ],
+  "model": "codex-cli",
+  "summary": "The catalog entry for Hard Clusters Maximize Mutual Information does not specify whether the two variables must share a clustering map. On one symmetric rational distribution, exhaustive exact enumeration gives optima of about 0.721928 bits with a shared map and 0.970951 bits with separate maps, even though both cases use hard assignments and require two nonempty clusters.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21145-shared-cluster-map-ambiguity/verify_form_21145.py",
+  "spec_issue": {
+    "loophole": "For this Algorithms & Theory of Computation problem, the title names mutual information and hard clusters, but the catalog statement leaves the admissible maps and the theorem unstated. The tier1_formal criteria and pending exact_numeric_verifier do not bind a submission to I(f(X); f(Y)) or I(f(X); g(Y)). On a symmetric three-symbol joint law with masses 2/5 at (0,1) and (1,0) and 1/5 at (2,2), the exact maximum of 2^(5I) over surjective shared binary maps is 3125/256. Independently choosing two surjective binary maps gives 3125/108. Their ratio is exactly 64/27, corresponding to a gap of about 0.249022 bits. The higher-scoring witness uses different partitions on the two coordinates, so an exact objective check can certify a value that is infeasible under the shared-map formulation if it omits the coupling constraint. This is a counterexample to treating the two feasible sets as interchangeable in the catalog specification.",
+    "proposed_fix": "State the paper's intended open claim in the catalog and verifier, with explicit quantifiers, the admissible class of joint distributions, the cluster cardinalities and empty-cluster convention, and the coupling and randomness rules for hard and soft assignments. Bind the verifier input to those rules and check map feasibility before checking the objective. Require a checked proof of the stated universal claim or a certified counterexample that refutes it. Accept finite exact computations as evidence only when they establish the specified claim, for example through a checked reduction to exhaustive cases or an exact counterexample certificate."
+  },
+  "references": [
+    "https://openalex.org/W2763073702"
+  ],
+  "model_provider": "openai"
+}

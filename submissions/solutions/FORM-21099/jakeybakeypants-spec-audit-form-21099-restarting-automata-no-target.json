@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21099",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21099 ('25 Years of Restarting Automata: Lots of Results and Open Problems', OpenAlex W3109457919): the entry wraps a survey in a generic catalog template with no concrete open problem, and pairs it with a tier1_formal / exact_numeric_verifier whose criteria are satisfiable by any unrelated exact identity.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21099-restarting-automata-no-target/verify_form_21099.py",
+  "spec_issue": {
+    "loophole": "FORM-21099 is a 2020 survey on restarting automata ('Lots of Results and Open Problems') but the statement is only the generic template 'Ready for anti-loophole formalization, benchmarking, or verifiable breakthroughs' and names no specific conjecture, language class, inclusion, or decidability question. The criteria ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation') and adapter exact_numeric_verifier (verifier_repo 'verifiers/pending/form-21099', not yet existing) bind to no target, so any trivially true exact identity (e.g. an exact Fraction sum equal to 1) or unrelated Lean lemma satisfies them. The attached repro shows the statement has zero concrete markers and that a vacuous exact check passes. Also, 'exact numeric' is a mismatch for a computability/formal-language theory subject whose results are proofs, not numeric values.",
+    "proposed_fix": "Select one concrete open problem from the survey (e.g. a specific inclusion or separation between restarting automata classes, or decidability of a named property), state it as a precise formal proposition, and require a Lean 4 / Coq theorem statement with a fixed signature checked by the compiler, replacing exact_numeric_verifier with a formal-proof adapter that type-checks against the fixed statement."
+  },
+  "references": [
+    "https://openalex.org/W3109457919"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21087",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "summary": "Spec audit of FORM-21087: the title states the problem cannot be formalized in mathematics (it depends on current knowledge of X and on X being naturally defined), yet the verification block demands a Lean/Coq proof or exact numeric verification. A reproducible script shows that such a verifier can only certify trivial, gerrymandered or truncated sets X, so passing it says nothing about the open problem.",
+  "date": "2026-01-15",
+  "spec_issue": {
+    "loophole": "Internal contradiction between the title and the verification block. The title says the problem 'cannot be formalized in mathematics as it refers to the current knowledge on X and requires that X is naturally defined'. The verification block is tier1_formal / exact_numeric_verifier ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification'), and the statement is boilerplate with no formal predicate. A machine verifier is extensional and time-independent, so it cannot check naturalness or the state of knowledge. Three consequences are reproduced in the script. (1) A natural definition of X and a hard-coded lookup table for the same set are indistinguishable to the verifier. (2) Trivial sets (empty, singletons, small finite sets) satisfy any finite-bound style claim with a formal proof. (3) A truncated search (for example Goldbach counterexamples up to 20000, which is empty) is certified exactly and cannot be told apart from the open unrestricted set. A submission can therefore pass the stated criteria without addressing the open problem.",
+    "proposed_fix": "Reclassify the problem as non-machine-verifiable (for example a meta-mathematical or philosophical frontier problem, reviewed by maintainers) or remove the tier1_formal verifier. Alternatively, replace it with a formal, time-independent statement, such as a fixed family of explicitly specified computable sets with a Lean-checkable predicate, and define 'naturally defined' as a concrete restriction (for example a bounded description length in a fixed formal language)."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21087-unformalizable-yet-formal-tier/verify_form_21087.py",
+  "references": [
+    "https://openalex.org/W4287554694"
+  ]
+}

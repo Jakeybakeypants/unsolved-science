@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21084",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "FORM-21084 permits exact numerical verification without specifying how it can establish distribution-free computable PAC learnability. A learnable class and a class that defeats every total computable learner can both have VC dimension 1, consist of individually computable hypotheses, and have identical restrictions on any prescribed finite test domain. The script gives exact finite instances of the indistinguishability and the diagonal failure bound in the audit.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21084-finite-prefix-pac-gap/verify_form_21084.py",
+  "spec_issue": {
+    "loophole": "The title poses a computable learning question in Algorithms & Theory of Computation, while tier1_formal explicitly permits exact numerical verification and the exact_numeric_verifier entry points to a pending path. The criteria supply no theorem, effective class presentation, or acceptance predicate. For the realizable distribution-free PAC reading, fix any finite test region of N and an anchor point. A base class consisting of the zero function and the anchor indicator has VC dimension 1 and a computable proper learner that returns the anchor indicator after a positive sample and zero otherwise. To extend it, assign a disjoint block of 4n fresh points outside the test region and anchor to each pair (total computable learner, positive sample size n). For uniform iid inputs on this block and a uniformly random binary labeling, every point missing from the sample has a fair label independent of the learner's prediction there, including with independent internal randomness. At least 3/4 of the block is missing, so the mean risk is at least 3/8. Since risk is at most 1, the probability of risk greater than 1/8, averaged over labelings, is at least (3/8 - 1/8)/(1 - 1/8) = 2/7. Choose one labeling per block attaining at least this failure probability and add its zero extension to the class. Every added hypothesis is individually computable. The nonempty supports are disjoint, so no pair is shattered, and the anchor is shattered. At epsilon=1/8 and delta=1/4 each learner fails at every n for some realizable distribution, even when improper outputs are allowed. The extended class and the base class have identical restrictions on the prescribed region. The script enumerates small instances using exact arithmetic. This defeats verification based solely on finite restrictions under the stated reading. The construction does not assert a uniformly computable indexing of the extended class or acceptance by deployed verifier code.",
+    "proposed_fix": "Replace the catalog boilerplate with a self-contained theorem specifying the instance domain and encoding, the effective presentation required of the hypothesis class, the allowed learner and output types, and the PAC quantifiers over accuracy, confidence, samples, distributions, and learner randomness. Keep tier1_formal and route acceptance through a pinned proof checker for that exact theorem. Allow exact numerical certificates only when a checked soundness theorem connects the certificate to the full quantified claim."
+  },
+  "model_provider": "openai"
+}

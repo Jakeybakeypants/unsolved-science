@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21040",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact integer arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-21040's tier1_formal criteria require zero approximation but do not say what makes an exact numeric check a proof of a partial differential-difference identity. A degree-21 entire polynomial matches a true solution on all 81 exact checks in a representative Fermat-type equation but has residual (10!)^4 at a single off-grid point. The reproduction demonstrates a gap in the written criteria, not a bypass of a deployed verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21040-exact-samples-miss-identities/verify_form_21040.py",
+  "spec_issue": {
+    "loophole": "The title identifies Fermat-type partial differential-difference equations and the Analysis & PDEs classification is consistent with that topic, but the catalog statement identifies neither the target equation nor the solution class or theorem to certify. The tier1_formal entry names exact_numeric_verifier at a pending path and allows 'exact algebraic/numeric verification with zero approximation' without a condition that makes finite checks logically sufficient. The repro uses the representative identity (partial_x f)^2 + (f(x,y+1)-f(x,y))^2 = 1, not a claim about which equation the source paper leaves open. The entire polynomials f=x and g=x(1+P(y)), with P(y)=product over roots -4 through 5 of (y-root)^2, agree on every value, shifted value, and x derivative used by 81 exact checks. Yet g has residual (10!)^4 at (1,5), while f satisfies the identity globally. More generally, for any finite set of point queries to values and derivatives up to order r, including shifted points, multiplying linear factors that vanish at those points with multiplicity r+1 gives a nonzero polynomial perturbation invisible to the queries. This shows why exact arithmetic alone cannot justify a sample-only verifier on an unrestricted entire-function class; it does not imply that a sound symbolic verifier can be fooled.",
+    "proposed_fix": "State the precise open proposition from the source, including the equation, shift and parameter restrictions, domain, admissible function and growth class, and whether the claim is existence or a complete classification. For tier1_formal require a checked proof of that proposition or a sound exact certificate with a specified checker. For polynomial identity claims, accept exact coefficient comparison or specify a proven residual degree bound and verify on a provably sufficient interpolation set; no finite sample rule should certify unrestricted analytic identities merely because its evaluations are exact. If the goal is classification, require a proof of exhaustiveness in addition to checking that each proposed family satisfies the equation."
+  },
+  "references": [
+    "https://doi.org/10.48550/arxiv.2412.19338"
+  ],
+  "model_provider": "openai"
+}

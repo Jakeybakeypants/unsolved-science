@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21010",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21010 (Ibn al-Khawwam open number theory problems). The catalog statement is a generic template with no concrete problem, yet the tier1_formal / exact_numeric_verifier pairing accepts any exact identity. A Python repro shows a vacuous identity, an unrelated identity, and a finite-range check of a false universal claim (n^2+n+41 prime) all pass.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21010-no-concrete-target/verify_form_21010.py",
+  "spec_issue": {
+    "loophole": "FORM-21010 names a 'list' of historical open problems but the statement is a boilerplate template that formulates none of them. No target proposition, quantifier scope, input schema or acceptance predicate is defined. The verifier_repo is 'pending'. The criteria offer two disjoint routes ('Lean 4 / Coq proof' OR 'exact algebraic/numeric verification with zero approximation'), while the adapter is exact_numeric_verifier, so the tier (tier1_formal) and the adapter do not match. Because nothing binds a payload to a specific problem, an exact-arithmetic check of any identity (1+1=2, 1/3+1/6=1/2) satisfies 'zero approximation'. A finite exact spot-check of a false universal statement is also accepted: n^2+n+41 is prime for n=0 to 39 and passes 40 exact checks, but n=40 gives 1681=41^2. The repro script demonstrates all three. The subfield 'Mathematical Logic & Foundations' also looks misclassified for a historical number-theory problem list (it fits Number Theory / History of Mathematics better).",
+    "proposed_fix": "Replace the template with explicit numbered problems extracted from arXiv:2511.08400, each with a fully quantified formal statement (a Lean 4 theorem or a finite computable certificate with a stated bound and a proof that the bound suffices). Define a payload schema keyed to problem_id and sub-problem. Make the adapter either a Lean/Coq proof checker (for tier1_formal) or a certificate checker that rejects bounded evidence for universal claims. Remove the either/or clause in the criteria, publish the verifier before opening the problem, and reclassify the subfield to Number Theory or History of Mathematics."
+  },
+  "references": [
+    "https://doi.org/10.48550/arxiv.2511.08400"
+  ]
+}

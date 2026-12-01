@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21136",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python integer arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The title specifies aperiodic sequence design, but the catalog's exact-numeric criterion does not define the correlation observable. Two binary sequences have identical full circular sidelobe vectors yet opposite outcomes under an illustrative aperiodic peak bound. Exact arithmetic cannot repair this mismatch.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21136-circular-sidelobe-score-alias/verify_form_21136.py",
+  "spec_issue": {
+    "loophole": "For this Formal Sciences / Computer Science sequence-design entry, the exact_numeric_verifier criterion specifies arithmetic precision but neither the correlation formula nor the proposition to certify. An exact cyclic implementation could score P(k) = C(k) + C(N-k), folding two distinct aperiodic sidelobes into one and allowing cancellation. At N=7, the repro produces two binary sequences with the same entire circular sidelobe vector (-1 at every nonzero lag); one has aperiodic peak 1 and the other at least 2. Thus even checking the entire circular vector gives a false pass for the second sequence under the illustrative aperiodic bound of 1. The repro also measures aperiodic peaks across 127 rotations with the same circular vector. This is a counterexample to substituting the circular observable, not a claim that the pending adapter was tested or that either finite example settles McEliece's problem. The tier1_formal criterion also fails to distinguish exact checks of particular sequences from certification of a theorem over lengths.",
+    "proposed_fix": "Extract the precise source theorem into the catalog, including its alphabet, observable, target bound, admissible lengths, and quantifier order. For any finite binary aperiodic peak check, enforce entries in {-1, +1}, compute C(k) = sum of a[j]*a[j+k] over 0 <= j < N-k for every 1 <= k < N, and check max |C(k)| against the stated bound. Do not identify cyclic rotations as equivalent under this score. Add the two length-7 sequences as a regression test with different outcomes at bound 1. Restrict finite exact checks to explicitly scoped certificates or milestones; for a quantified tier1_formal solution require a proof of the full statement, or a proof that reduces it to a complete finite set of exact checks."
+  },
+  "model_provider": "openai"
+}

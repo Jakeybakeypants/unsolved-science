@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21109",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21109 (Lecture 5: Mathematics for Deep Neural Networks, energy landscape and open problems): the statement is a generic catalog template with no concrete problem, and the tier1_formal / exact_numeric_verifier criteria define no target claim, so vacuous or mutually opposing exact claims pass. Code repro included.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21109-no-target-exact-verifier-vacuous/verify_form_21109.py",
+  "spec_issue": {
+    "loophole": "FORM-21109 has no formal target. The statement is the boilerplate 'Peer-reviewed open frontier ... Ready for anti-loophole formalization', and the title refers to a lecture on deep-network energy landscapes with no single theorem or conjecture selected. The criteria ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation') fix no claim, architecture class, width/depth regime, loss, dataset or quantifier. A literal exact_numeric_verifier can therefore only check rational arithmetic identities. The repro shows that (a) the trivial payload 1==1 is accepted; (b) an exact certificate for a 2-layer scalar linear net (origin is a strict saddle, Hessian det -1) is accepted; (c) an exact certificate that a 1-unit ReLU net has a spurious local minimum (dead point loss 1/2 against global loss 0) is accepted. Claims (b) and (c) give opposite qualitative conclusions about landscapes, and both pass while neither addresses the lecture's open problems. There is also a tier/adapter mismatch: the criteria allow Lean 4/Coq proofs, but exact_numeric_verifier cannot parse them (KeyError in the repro), and verifier_repo is 'pending', so there is no actual verifier.",
+    "proposed_fix": "Replace the template with one concrete, quantified conjecture from the lecture, for example 'for every width/depth in a stated class, with loss L and data distribution D, every local minimum of L is global', or a precise counterexample-existence statement. Specify the exact object the verifier checks, such as a Lean 4 theorem statement with fixed signature against which the submitted proof is type-checked, or a rational network, dataset and critical-point certificate with the required property stated. Split the Lean and numeric routes into separate tiers/adapters, and reject payloads that are not bound to the specified target."
+  },
+  "references": [
+    "https://openalex.org/W2924521818"
+  ]
+}

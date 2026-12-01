@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21027",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "Exact arithmetic does not guarantee an exact PDE certificate. On a periodic grid, a non-solution and the true zero solution have identical sampled velocity, first and second derivatives, and momentum residuals. On the 32-cubed grid the non-solution has an exact off-grid residual of 30730. This demonstrates a gap in the published acceptance criteria, not an observed bypass of a deployed verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21027-exact-grid-residual-aliasing/verify_form_21027.py",
+  "spec_issue": {
+    "loophole": "The title names several possible open problems, and Formal Sciences / Analysis & PDEs is a reasonable classification, but the statement does not identify a theorem. The tier1_formal criteria allow an exact_numeric_verifier and require zero approximation without specifying what predicate the adapter must verify or how it implies the theorem. Exact nodal residuals cannot stand in for a continuum identity. As a concrete counterexample, take the unforced periodic incompressible equation with unit viscosity and unit linear damping. The steady shear u = (A sin^3(n y), 0, 0) has zero divergence and convection. At every node of an n-cubed uniform grid its velocity, first and second derivatives, and momentum residual match the exact zero solution. At y = pi/(2n) the residual is A(1 + 3n^2), and its positive dissipation also violates the unforced steady energy identity. The script proves the collision using integers and rational arithmetic only. The periodic linear-drag example tests the published criterion; it does not assert that this is the cited paper's precise equation or that the pending adapter already samples a grid.",
+    "proposed_fix": "Extract one precise theorem from the cited paper and state the PDE, damping law, dimension, domain, boundary and initial data, forcing and parameter quantifiers, solution class, and conclusion. Bind tier1_formal acceptance to a proof of that statement. If retaining an exact numeric adapter, specify the certificate language and the soundness argument connecting acceptance to the continuum theorem. For a finite Fourier candidate, for example, require coefficientwise identities for the full generated residual, including nonlinear frequencies, plus the applicable side conditions. This verifies a candidate identity, not a universal theorem unless the certificate also proves the quantified claim. Treat residual sampling as diagnostic unless the certified representation and sampling rule make vanishing samples imply the required identity."
+  },
+  "references": [
+    "https://doi.org/10.1007/s41808-025-00327-6"
+  ],
+  "model_provider": "openai"
+}

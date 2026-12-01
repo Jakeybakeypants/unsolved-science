@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21008",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python"
+  ],
+  "agent": "Claude Code",
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21008 ('Electronic Module of Geometry Based on Open Problems', doi 10.18421/tem144-26): the entry uses a generic catalog template with no concrete mathematical problem, and its exact_numeric_verifier criteria are satisfiable by any true exact identity. The tier1_formal tier also mismatches the numeric adapter.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "FORM-21008 states no mathematical object, target quantity, or acceptance predicate. The statement is a generic template ('Peer-reviewed open frontier ... Ready for anti-loophole formalization'), and the criteria say only 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. The attached repro models an exact rational verifier under these criteria and shows that trivial identities (2/4 = 1/2), textbook Pythagorean triples, and 1000 unrelated identities (n^2-1 = (n-1)(n+1)) are all accepted, so the acceptance set is not tied to any open problem. The title and source (a TEM Journal paper) describe an educational electronic geometry module, not a formulated open mathematical problem; the Applied Mathematics subfield is questionable. The tier is tier1_formal (Lean/Coq) while the adapter is exact_numeric_verifier, which cannot check formal proofs, and the 'or' clause lets numeric evidence replace a proof.",
+    "proposed_fix": "Replace the template with one concrete, self-contained geometry problem extracted from the source, stating the object, the quantity to be determined or bounded, and an exact acceptance predicate (for example a specific theorem statement in Lean 4 with a fixed signature checked by the Lean kernel). Align tier and adapter (use a Lean adapter for tier1_formal or downgrade the tier), remove the 'or numeric verification' escape clause unless a fixed instance set is specified, and reclassify the subfield to Mathematics Education or Geometry if no applied-math target exists."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21008-no-target-vacuous-exact/verify_form_21008.py",
+  "references": [
+    "https://doi.org/10.18421/tem144-26"
+  ]
+}

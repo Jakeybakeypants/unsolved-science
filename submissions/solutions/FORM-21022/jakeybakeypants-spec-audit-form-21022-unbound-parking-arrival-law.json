@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21022",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact integer and rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-21022 leaves the parking model and theorem unbound. On the same size-conditioned critical binary Galton–Watson trees, two independent per-vertex arrival laws with mean one give opposite answers to whether root overflow is tight: deterministic unit loads give zero overflow, while equally likely zero-or-two loads give non-tight overflow. The artifact checks an exact finite witness and verifies rational tail bounds; a moment inequality extends the separation to arbitrarily large sizes.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21022-unbound-parking-arrival-law/verify_form_21022.py",
+  "spec_issue": {
+    "loophole": "The title identifies a survey, and Formal Sciences / Mathematics / Probability Theory is a suitable classification, but neither the statement nor the verification criteria selects a theorem from the survey. The tier1_formal criterion requires exactness without fixing what must be proved, and the pending exact_numeric_verifier entry supplies no stated link between a numeric certificate and a quantified theorem. Fix the offspring law to zero or two children with equal probability, condition on odd size n, and give each vertex one parking space. Cars that cannot park move toward the root and exit if it is full. With exactly one arrival per vertex, root flux is zero for all n. With independent zero-or-two arrivals of equal probability, the mean load is still one, but at n=3 the root flux is positive with probability 5/8 and has mean 9/8. For every odd n, flux is at least the positive part of total arrivals minus n. The centered total is a sum of n independent fair signs with second moment n and fourth moment 3n²−2n. Applying Paley–Zygmund to its square and using symmetry gives probability greater than 1/24 of flux at least sqrt(n/2), so the flux is not tight. A submission can therefore give a correct proof of tightness by selecting the trivial arrival law, without establishing tightness for a different intended law or a quantified family. This is a specification-level counterexample, not a claim of acceptance by a live adapter.",
+    "proposed_fix": "Select and cite a specific open question from the survey and publish its quantified statement. Fix the rooted-tree ensemble and conditioning, parking rule and vertex capacities, and the joint arrival law or explicitly quantified class. Define root flux and state whether the target concerns its distribution, tightness, expectation, or a different observable, with the exact limit regime and parameters. Bind tier1_formal acceptance to a checked theorem with that statement. If exact_numeric_verifier is retained, specify its certificate format and the proof rule that connects accepted certificates to the entire theorem; otherwise restrict exact finite-instance checks to finite milestones."
+  },
+  "references": [
+    "https://doi.org/10.48550/arxiv.2505.15826"
+  ],
+  "model_provider": "openai"
+}

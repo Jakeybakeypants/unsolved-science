@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21141",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-21141 ('Nodal curves on K3 surfaces: state of the art and open problems'): exposes an underspecified survey wrapper with no mathematical quantifiers or target claim, subfield misclassification under Number Theory instead of Algebraic Geometry, a tier1_formal vs exact_numeric_verifier mismatch backed by a pending verifier stub, and three exact-arithmetic gaming exploits.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21141-underspecified-survey-exact-verifie/verify_form_21141.py",
+  "spec_issue": {
+    "loophole": "FORM-21141 has four concrete specification defects demonstrated by artifacts/verify_form_21141.py: (1) Underspecified multi-problem survey statement: the catalog statement is generic boilerplate referencing a 2016 survey without stating any concrete conjecture, genus/node bounds (g, delta), Picard-rank genericity condition, irreducibility requirement, or A1-nodality constraint. (2) Tier/adapter/verifier mismatch: verification.tier is 'tier1_formal', yet verification.adapter is 'exact_numeric_verifier' with a placeholder 'verifiers/pending/form-21141', and verification.criteria accepts a disjunction between formal proof and 'exact algebraic/numeric verification with zero approximation'. (3) Exact-numeric gaming vectors: because no quantifiers or singularity/genericity constraints are encoded, an exact-arithmetic submission achieves zero approximation error while bypassing the open problems via (a) finite truncation of the known Yau-Zaslow generating function prod_{k>=1}(1-q^k)^(-24) (e.g., g<=10), (b) singularity-type conflation between an irreducible 3-nodal quartic (3*A1) and a cuspidal quartic (2*A1+A2) sharing identical exact degree (4), arithmetic genus (3), delta-invariant (3), and geometric genus (0), and (c) special Picard-rank >= 2 K3 surfaces such as x0^4 - x1^4 + x2^4 - x_3^4 = 0 admitting reducible hyperplane sections with identical degree and arithmetic genus. (4) Subfield misclassification: nodal curves on K3 surfaces belong to Algebraic Geometry rather than Number Theory.",
+    "proposed_fix": "Replace the boilerplate statement with a single formal, quantified conjecture from the source paper (e.g., non-emptiness, expected dimension g - delta, or irreducibility of Severi varieties V_{g,delta}(S, L) of irreducible curves having exactly delta ordinary A1 nodes on a very general polarized K3 surface (S, L) of genus g with Picard rank 1). Restrict verification to tier1_formal with a Lean 4 / Coq proof checker (removing the exact_numeric_verifier disjunction and implementing the pending verifier repo), explicitly forbid reducible/cuspidal/special-Picard counterexamples, and reclassify the subfield from 'Number Theory' to 'Algebraic Geometry'."
+  },
+  "references": [
+    "https://openalex.org/W2904829895"
+  ]
+}

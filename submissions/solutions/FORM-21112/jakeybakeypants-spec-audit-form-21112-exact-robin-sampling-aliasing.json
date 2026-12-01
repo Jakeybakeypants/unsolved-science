@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21112",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python fractions.Fraction"
+  ],
+  "model": "codex-cli",
+  "summary": "For the exterior-ball Robin problem suggested by the title, exact arithmetic at a finite boundary grid can certify zero residual while the true boundary error is arbitrarily large. A rational-arithmetic reproduction gives zero error at six nodes and error 48/25 at a separate rational boundary point for a harmonic, decaying candidate. This demonstrates a gap in the published acceptance criteria for the pending adapter.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21112-exact-robin-sampling-aliasing/verify_form_21112.py",
+  "spec_issue": {
+    "loophole": "The Analysis & PDEs classification fits the title, but the tier1_formal criteria permit exact algebraic or numeric verification without specifying the Robin operator, admissible solution class, or a whole-boundary certificate. For the exterior unit ball with outward normal of the exterior domain and Robin condition (partial_n + 1)u = 2, the true solution 1/r and the candidate 1/r + A*xy/r^5 are both harmonic and decay. The candidate matches the Robin datum exactly at all six axis points. At (3/5, 4/5, 0), its residual is 48*A/25. More generally, for any N fixed boundary points, a degree-l spherical harmonic space with 2l+1 > N has a nonzero mode vanishing at all those points. Its decaying exterior extension has Robin residual equal to l+2 times that mode, so scaling it gives unbounded whole-boundary error with zero sampled error. This is a counterexample to a finite-point interpretation of the criteria. The listed exact_numeric_verifier is pending, so no implemented acceptance behavior is claimed.",
+    "proposed_fix": "Specify the exact approximation proposition from the source, including the domain, normal convention, Robin coefficient and data, admissible behavior at infinity, approximation family, error norm, and quantified convergence claim. For tier1_formal, require a checked proof of that proposition or an exact certificate with a proved implication to the full claim. If the adapter uses point evaluations, require a certified finite-dimensional representation, an injective evaluation map on its residual space, and a proof controlling any omitted modes in the stated norm."
+  },
+  "model_provider": "openai"
+}

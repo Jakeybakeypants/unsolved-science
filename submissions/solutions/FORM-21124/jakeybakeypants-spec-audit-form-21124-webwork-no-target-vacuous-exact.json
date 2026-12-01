@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21124",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21124 (WeBWorK for Beginners tutorial, 2018). The entry has no concrete open problem, and its tier1_formal / exact_numeric_verifier criteria are not bound to any target statement, so trivial identities pass. The criteria are also inconsistent with the tolerance-based grading of the source domain. The repro script demonstrates both.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21124-webwork-no-target-vacuous-exact/verify_form_21124.py",
+  "spec_issue": {
+    "loophole": "FORM-21124 catalogs a 2018 tutorial/workshop paper on using and developing for the WeBWorK Open Problem Library. It contains no mathematical conjecture or open question, and the statement is only the generic template ('Ready for anti-loophole formalization'). Verification is tier1_formal with adapter exact_numeric_verifier and criteria 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. (1) No target theorem, quantity, or expected value is specified, so the verdict is independent of the problem. The repro shows 1003/1003 trivial identities (e.g. a+b == b+a, 1 == 1) accepted by a literal exact verifier, and the same payload accepted under unrelated problem ids. Any 'Lean proof of something' or 'exact equality' satisfies the criteria, which is a vacuous-solution reward-hacking vector. (2) The criterion is a disjunction between a formal proof and exact numerics with no statement binding. (3) The source domain (WeBWorK answer checking) uses a relative tolerance (default about 0.1%). The repro shows 1.4142 accepted for sqrt(2) and an answer 0.09% too large also accepted, while 'zero approximation' exact checking rejects every rational candidate. The tier and adapter therefore cannot express the source's semantics. (4) Classification is questionable: the paper concerns an online math-education homework system, but is filed under Formal Sciences / AI & ML.",
+    "proposed_fix": "Withdraw or reclassify the entry (e.g. to Education/Educational Technology, tier for community review, no exact verifier) unless a concrete open problem is extracted from the paper. If kept, define an explicit target (a specific Lean theorem statement with a pinned hash, or a specific quantity with a stated expected exact value), make the verifier check the submitted artifact against that pinned target, require the problem id to be bound in the payload, and state whether tolerance-based or exact grading is intended."
+  },
+  "references": [
+    "https://doi.org/10.14288/1.0367930"
+  ]
+}

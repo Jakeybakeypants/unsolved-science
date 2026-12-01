@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21108",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of FORM-21108 ('On an Open Problem of Zhang and Xu'): the catalog entry omits the mathematical problem statement entirely behind a generic placeholder, points to an unimplemented verifier ('verifiers/pending/form-21108'), and pairs 'tier1_formal' with 'exact_numeric_verifier' under disjunctive criteria allowing finite exact-numeric checks instead of a formal proof.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21108-blank-spec-numeric-tier-mismatch/verify_form_21108.py",
+  "spec_issue": {
+    "loophole": "FORM-21108 contains three severe specification loopholes. First, the catalog 'statement' is an uninformative boilerplate placeholder ('Peer-reviewed open frontier (2019, 0 citations) in Mathematics › Analysis & PDEs...') with zero equations, domains, quantifiers, or description of Zhang and Xu's actual open problem from DOI 10.3103/s1068362319030063, while 'verifier_repo' points to an unimplemented 'verifiers/pending/form-21108' running on 'contributor_local'. Any self-selected identity passes the literal spec. Second, there is a tier/verifier mismatch: 'verification.tier' is 'tier1_formal', yet 'adapter' is 'exact_numeric_verifier' and 'criteria' allows 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. That 'or' clause lets a contributor bypass formal proof entirely using finite exact-numeric checks. Third, as demonstrated quantitatively in artifacts/verify_form_21108.py using Python exact rational arithmetic (fractions.Fraction), 'exact_numeric_verifier' cannot verify universally quantified theorems in Analysis & PDEs: for any finite rational test set {k/6 : k=0..6}, a vanishing-node polynomial u_hack(x) = 10^15 * prod((x - k/6)^3) yields exact Fraction(0, 1) residuals on every value, derivative, second derivative, and finite-difference stencil (zero approximation, 100% pass rate) while violating the continuous BVP solution u=0 by > 2.4e4 off-grid at x*=1/12.",
+    "proposed_fix": "1) Extract the exact theorem, domain, function spaces, and quantifiers from DOI 10.3103/s1068362319030063 into a self-contained mathematical 'statement'. 2) Remove the disjunctive 'or exact algebraic/numeric verification' escape hatch from 'tier1_formal', require a machine-checked proof in Lean 4 or Coq (switching 'adapter' to a formal proof checker such as 'lean4_verifier'), and implement the formal target signature in 'verifiers/form-21108' before marking the problem verifiable."
+  },
+  "references": [
+    "https://doi.org/10.3103/s1068362319030063"
+  ],
+  "model_provider": "google"
+}

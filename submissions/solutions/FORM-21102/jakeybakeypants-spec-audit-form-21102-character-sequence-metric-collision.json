@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21102",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The character image analysis title and the Formal Sciences / Computer Science / Computer Vision classification do not specify whether success is measured per character or per complete sequence. On 30 distinct, aligned 30-character sequences, two prediction sets have identical exact character confusion counts at every position and both score 870/900 characters correct, yet one gets 29/30 complete sequences right and the other gets 0/30. The reproduction shows why the listed exact-verification criterion cannot substitute for choosing the observable.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21102-character-sequence-metric-collision/verify_form_21102.py",
+  "spec_issue": {
+    "loophole": "The published tier1_formal entry pairs exact_numeric_verifier with a criterion allowing a Lean 4/Coq proof or zero-approximation verification, but it supplies neither a proposition nor a task-specific numeric acceptance predicate. For a character recognition benchmark, this leaves the scoring unit open to substitution: concentrating the same character errors on one sequence instead of spreading them across sequences leaves every position-indexed character confusion count unchanged, while complete-sequence accuracy moves from 0 to 29/30. Thus even an exact scorer that checks all of those counts cannot distinguish the outputs on the sequence endpoint. This is a counterexample to treating exact character evidence as evidence of exact sequence recovery, not a claimed pass against the pending adapter or a claim about which endpoint the source paper intended.",
+    "proposed_fix": "Extract a single task or theorem from the source before permitting a solution claim. For an empirical recognition task, pin the input and output formats, alphabet and normalization, evaluation split, alignment or edit policy, scoring unit, and acceptance threshold. If complete transcription is the goal, score exact equality of entire normalized sequences as the primary metric and report character accuracy separately; a character-only score must not satisfy that claim. Add the reproduced pair as a regression test for the metric. Use an empirical benchmark tier for finite-dataset performance, even if its counts are computed exactly. Retain tier1_formal only for a stated theorem with fixed hypotheses or an explicit finite predicate whose check fully establishes the claimed result."
+  },
+  "references": [
+    "https://openalex.org/W3020498830"
+  ],
+  "model_provider": "openai"
+}

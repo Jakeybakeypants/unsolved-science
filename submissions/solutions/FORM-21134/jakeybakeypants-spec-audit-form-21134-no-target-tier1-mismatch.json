@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21134",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python-fractions"
+  ],
+  "model": "claude-sonnet-5-5",
+  "summary": "Spec audit of FORM-21134 ('Opened Problem Bank System with Anonymous Review'): the entry is a template stub for a 2017 software-system paper, yet it is assigned tier1_formal with exact_numeric_verifier. No theorem, target quantity or input format is defined, so any trivially true exact identity satisfies the criteria. The repro models the criteria as written and shows this.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "FORM-21134 is derived from a 2017 JKIICE paper that describes a software system (an open problem bank with anonymous peer review), an engineering and education design artifact. The catalog statement is a generic template ('Ready for anti-loophole formalization, benchmarking, or verifiable breakthroughs') with no theorem, conjecture, target quantity, input schema or acceptance predicate. It is nevertheless labeled Formal Sciences, tier1_formal, adapter exact_numeric_verifier, with criteria 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. Because nothing pins what must be proved or computed, a verifier implementing the criteria as written (verifier_repo is still 'verifiers/pending') accepts any true exact identity, such as 1/3+1/6=1/2, for this problem id. The repro shows three results. First, the statement and criteria contain zero target-defining terms. Second, the identical payload is accepted for FORM-21134 and an unrelated id, so the payload is not bound to the problem. Third, contradictory claims about a system parameter (minimum reviewers per item equal to 3, and equal to 7) both pass, since they are separately true identities. This is a tier/verifier mismatch: system design properties such as reviewer anonymity, assignment fairness or usability are not decidable by exact numeric or formal verification unless first formalized. Because the repro models the criteria as written (the real verifier is pending), it demonstrates the specification gap and not a bug in shipped code.",
+    "proposed_fix": "Either (a) withdraw the entry from tier1_formal and reclassify it as an engineering, empirical or non-verifiable item, with a subfield such as Education Technology or Software Systems instead of Formal Sciences; or (b) extract one concrete formal claim from the source paper, for example a precise anonymity property of the reviewer-assignment protocol stated as a Lean 4 theorem or a finite combinatorial quantity with a fixed pinned statement file. In that case the verifier must fix the exact theorem statement, input schema and expected value, check the submission against that pinned statement, and reject proofs of any other statement. Until then, verifier_repo should not be marked as ready."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21134-no-target-tier1-mismatch/verify_form_21134.py",
+  "references": [
+    "https://doi.org/10.6109/jkiice.2017.21.2.443"
+  ],
+  "model_provider": "anthropic"
+}

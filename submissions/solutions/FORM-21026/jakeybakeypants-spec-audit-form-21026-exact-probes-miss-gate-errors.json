@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21026",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions.Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-21026's tier1_formal criteria do not distinguish exact arithmetic from verification of a universal claim. The artifact constructs an affine/product network that matches a bilinear gate on all 81 exact rational probes but returns 1000 instead of 0 at an in-domain point with a zero input.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21026-exact-probes-miss-gate-errors/verify_form_21026.py",
+  "spec_issue": {
+    "loophole": "The survey-style title covers multiple questions about multiplicative neural networks, but the Formal Sciences / Computer Science / Computer Vision entry states no theorem, input domain, or admissible network class. Its tier1_formal criteria permit exact numeric verification with zero approximation without requiring a completeness argument for the exact_numeric_verifier. This leaves room to accept fixed-point agreement as a certificate of a universal identity. For any finite rational probe set S, an affine/product network can compute xy plus c times the product of (x-a) over the distinct first coordinates a in S. The correction vanishes exactly at every probe, yet at a rational x outside those coordinates and y=0, c can make the error arbitrarily large. The script demonstrates this on [-1,1]^2 using 81 probes and exact fractions. This is a counterexample to the sufficiency of exact point checks, not a claim that the pending adapter currently accepts the candidate or that bilinear gate equivalence is the source paper's open problem.",
+    "proposed_fix": "Extract one concrete source question and specify its quantified claim, input domain, network and activation class, arithmetic semantics, and accepted certificate. For a polynomial identity subproblem, require symbolic equality, a checked formal proof, or exact evaluation on a provably determining set. For example, have the verifier derive a degree bound d_i for each variable of the difference from the permitted network graph, then test a Cartesian grid with d_i+1 distinct exact points in coordinate i. Do not trust a contributor-declared degree cap. If the extracted Computer Vision question instead concerns empirical performance, define the task, data splits, metrics, and uncertainty requirements, and use an empirical tier rather than treating exact arithmetic as a formal certificate."
+  },
+  "references": [
+    "https://doi.org/10.31224/4561"
+  ],
+  "model_provider": "openai"
+}

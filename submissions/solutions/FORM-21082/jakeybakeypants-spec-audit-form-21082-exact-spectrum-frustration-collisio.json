@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21082",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python standard library"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-21082's tier1_formal entry permits exact numeric verification but does not specify what must be verified. Two connected signed graphs have identical full signed-adjacency spectra, yet exact enumeration gives frustration indices 2 and 1. A spectrum-only check cannot certify the frustration threshold even with zero numerical error.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21082-exact-spectrum-frustration-collisio/verify_form_21082.py",
+  "spec_issue": {
+    "loophole": "The title 'Recent results and open problems in spectral algorithms for signed graphs' names a topic in Formal Sciences / Combinatorics & Discrete Mathematics, not a theorem. The tier1_formal criteria allow exact algebraic/numeric verification via exact_numeric_verifier, but name no graph class, matrix operator, target predicate, or required certificate. This leaves a concrete gap between verifying a spectral observable and verifying a combinatorial claim. For example, the artifact constructs two connected simple signed bipartite graphs, each with 8 vertices and 10 edges. Their signed biadjacency matrices have identical integer Gram matrices, which imply identical full signed-adjacency spectra. Exhaustive switching nevertheless gives distinct frustration indices, the minimum numbers of negative edges after switching: 2 and 1. Thus even a check of every exact signed-adjacency eigenvalue cannot decide whether frustration is at most 1. This is a counterexample to a spectrum-only acceptance rule permitted by the underspecification, not a claim that the pending adapter implements that rule or that the source paper asserts it.",
+    "proposed_fix": "Replace the survey-level entry with a specific claim from the source. Define the signed graph class, input encoding, matrix operator, target predicate, and quantifiers. For an exact instance-level frustration claim, require a switching that attains the proposed value and a checkable matching lower-bound certificate tied to the input graph. Do not treat spectral equality as such a certificate unless a proved implication applies on the stated graph class. Use the exact numeric adapter only for predicates its certificates establish, and require a checked Lean or Coq proof, or a provably complete finite reduction with exact certificates, for a universal theorem."
+  },
+  "references": [
+    "https://openalex.org/W3197876945"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21014",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions.Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-21014's tier1_formal criteria permit exact numerical verification without specifying the theorem or requiring a certificate that covers its quantified domain. A rational-arithmetic witness gives two semialgebraic curve selections that agree at 17 exact parameter values and pass all 136 sampled pairwise checks, although only one is Lipschitz.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21014-exact-samples-miss-lipschitzness/verify_form_21014.py",
+  "spec_issue": {
+    "loophole": "The title identifies a paper, and Mathematics / Analysis & PDEs is a reasonable domain label, but the catalog statement does not identify the proposition to prove. The tier1_formal criteria offer an exact_numeric_verifier route and require zero approximation, but do not require that the submitted evidence cover all admissible instances and parameter pairs. Exact arithmetic alone does not supply that coverage. On the semialgebraic set 0 < x <= 1, 0 <= y, y^2 <= x, the curves (t,0) and (t,sqrt(t)*p(t)^2), with p(t) the product of (s-t) over the positive sample parameters s, both enter the set from the origin. They agree at every sampled parameter and therefore give identical exact pairwise distance checks. Only the first is Lipschitz at the origin: the second has vertical displacement divided by t equal to p(t)^2/sqrt(t), which diverges because p(0) is nonzero. The construction adapts to any finite sample in [0,1]. This is a counterexample to the sufficiency of finite exact checks under the published criteria, not a claim that the pending verifier currently accepts such a submission.",
+    "proposed_fix": "State the precise unresolved proposition from the cited source, including admissible sets and maps, metric, parameterization, quantifier order, and any dependence allowed for the Lipschitz constant. Bind the verifier to that proposition. For tier1_formal, require a kernel-checked proof or a sound exact certificate that covers the entire quantified domain; if using real-algebraic decision procedures, define the supported fragment and how certificates are checked. Explicitly exclude finite point checks as evidence of a universal Lipschitz bound unless a separately verified reduction proves those checks sufficient."
+  },
+  "references": [
+    "https://doi.org/10.4064/ap241202-25-6"
+  ],
+  "model_provider": "openai"
+}

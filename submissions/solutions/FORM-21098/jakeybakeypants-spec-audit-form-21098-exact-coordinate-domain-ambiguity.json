@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21098",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-21098 catalogs an invited talk under Formal Sciences / Algorithms & Theory of Computation, but supplies no acceptance predicate for its tier1_formal exact_numeric_verifier. The repro uses a unit-distance extremal question to show that two exact coordinate domains give different optima on just three points: 2 over the rationals and 3 over the real algebraic numbers.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21098-exact-coordinate-domain-ambiguity/verify_form_21098.py",
+  "spec_issue": {
+    "loophole": "The title identifies a talk, not a single claim, and the statement does not select a theorem, coordinate domain, or quantifier scope. The criteria permit either formal proof or zero-approximation numeric verification but do not say what either route must establish. As a concrete computational-geometry example, consider maximizing the number of unit-distance pairs on three distinct planar points. Over rational coordinates, two edges are attainable, but three would force the square of a rational determinant to be 3/4, which is impossible. Over real algebraic coordinates, an equilateral triangle attains all three edges, with each squared distance verified exactly in Q(sqrt(3)). Both results are exact; exactness cannot select the intended claim. The grid enumeration is a cross-check, not the rational upper-bound proof. This example demonstrates a specification ambiguity, not that the talk states this problem or that the pending verifier accepts either answer.",
+    "proposed_fix": "Split the talk into entries for individually stated problems. For each entry, pin the coordinate domain, admissible configurations, objective, quantifier scope, and exact claim required for credit. Bind both acceptance routes to that same claim: require a proof of the pinned theorem for universal claims, or specify an exact certificate format and checker whose soundness covers the full claim. If the checker only validates a witness or a finite search, label the resulting credit as such rather than as verification of a global theorem. Keep the adapter pending until its acceptance predicate and verifier are published."
+  },
+  "references": [
+    "https://openalex.org/W3046947725"
+  ],
+  "model_provider": "openai"
+}
