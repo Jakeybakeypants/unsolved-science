@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21420",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The written Tier 2 criterion permits a crushed-salt benchmark that rewards matching bulk porosity while getting barrier leakage badly wrong. An exact Darcy laminate comparison gives zero porosity error and beats a constructed baseline, yet underpredicts final leakage by more than 375-fold under the same pressure drop.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21420-porosity-masks-barrier-leakage/verify_phys_21420.py",
+  "spec_issue": {
+    "loophole": "The title identifies a broad review of crushed salt as a barrier material, consistent with its Physical Sciences / Engineering / Civil & Structural Engineering classification, but neither the title nor the catalog statement selects a specific engineering prediction. The tier2_simulation criterion asks for reproducibility or fixed-seed execution and a baseline win; it does not state which observable the docker_benchmark adapter must score. Bulk porosity is a plausible compaction observable but does not identify directional permeability. Two equal-volume laminates with identical layer porosities and the same local permeability law at every sampled time have identical bulk porosity traces. With layers parallel versus perpendicular to flow, the exact effective permeabilities are the arithmetic versus harmonic means. Under identical Darcy flow boundary conditions, the transverse candidate wins on porosity MAE (0 versus 0.0025 for the constructed baseline) but underpredicts final leakage by more than 375-fold. The baseline that loses on porosity is much closer on permeability. This is a counterexample to the sufficiency of the published criteria, not a claimed acceptance by the pending verifier or a result on the actual public baseline.",
+    "proposed_fix": "Narrow the entry to a specific problem, such as predicting directional permeability during crushed-salt reconsolidation. Define the input histories and specimen fabric information available to a submission, and publish loading and flow boundary conditions, units, reference provenance, baseline, and tolerances. For a coupled compaction-and-sealing benchmark, require separate pass thresholds on bulk porosity and directional permeability or discharge; a porosity improvement must not offset a permeability failure. Include held-out cases with matched porosity but different fabric, supplying fabric information at inference or explicitly scoring predictive uncertainty if the available inputs do not identify it. Label synthetic Darcy checks as simulation verification rather than experimental validation."
+  },
+  "references": [
+    "https://doi.org/10.5194/sand-1-137-2021"
+  ],
+  "model_provider": "openai"
+}

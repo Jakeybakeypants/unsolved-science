@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21440",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of PHYS-21440 ('Open questions on the Origin of Life in 2014'): identifies three concrete verification loopholes—an uninstantiated local verifier (verifiers/pending/phys-21440 on contributor_local), a fixed-seed acceptance criterion susceptible to seed overfitting that degrades out-of-distribution, and missing physical conservation/observable constraints in a broad literature placeholder.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21440-fixed-seed-and-missing-physics/verify_phys_21440.py",
+  "spec_issue": {
+    "loophole": "PHYS-21440 wraps a broad 2014 survey topic ('Open questions on the Origin of Life in 2014', 0 citations) with no specified state space, observables, public baseline, or thermodynamic/mass-conservation invariants, and points to an unimplemented verifier (verifiers/pending/phys-21440) running on contributor_local. Crucially, verification.criteria explicitly accepts a 'fixed-seed benchmark container objectively beating the public baseline.' As demonstrated quantitatively in artifacts/verify_phys_21440.py on an autocatalytic prebiotic reaction network model, optimizing parameters on a single fixed seed beats the baseline cleanly on that seed while degrading out-of-sample across 50 held-out seeds, and omitting mass-conservation invariants allows unbounded score inflation by violating physical resource limits.",
+    "proposed_fix": "Replace the generic survey summary with a concrete biophysical origin-of-life formulation specifying exact state variables, observables, and a public baseline implementation inside an instantiated verifier repository. Remove fixed-seed acceptance and require multi-seed out-of-sample evaluation (e.g., hidden evaluation seeds executed outside contributor_local) with statistical confidence intervals, alongside mandatory physical sanity checks (mass balance, non-negativity, and thermodynamic/detailed-balance constraints)."
+  },
+  "references": [
+    "https://openalex.org/W2554992797"
+  ]
+}

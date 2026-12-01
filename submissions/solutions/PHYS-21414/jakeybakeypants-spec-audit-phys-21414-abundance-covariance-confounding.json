@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21414",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python rational arithmetic"
+  ],
+  "model": "codex-cli",
+  "summary": "Two stellar abundance models with intrinsic correlations of +4/5 and -4/5 produce exactly the same joint distribution of measured abundances, even with identical known per-element measurement variances. The exact verification criterion leaves this ambiguity unresolved.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21414-abundance-covariance-confounding/verify_phys_21414.py",
+  "spec_issue": {
+    "loophole": "The title places the entry in Physical Sciences and Astrophysics & Cosmology, but leaves the abundance question open-ended. The tier1_formal criterion and pending exact_numeric_verifier specify neither an abundance estimand nor a joint measurement-error model. For a benchmark that asks for intrinsic correlation between two elements, consider independent stars whose measured abundance pairs are the sum of a centered Gaussian intrinsic pair and an independent centered Gaussian measurement error. The artifact gives two positive-definite decompositions with identical marginal measurement variances and exactly the same joint Gaussian law for the measured pairs. Their intrinsic correlations are +4/5 and -4/5. Even with arbitrarily many such stars, the measured pairs alone cannot distinguish the signs. A check that verifies an exact fit to the observed distribution could therefore validate either sign. The reproduction establishes ambiguity in the published criterion for this estimand. It makes no claim about the paper's data or the behavior of a deployed verifier.",
+    "proposed_fix": "State a specific abundance question and define its element pair, target stellar population, data release, and acceptance criterion. For an empirical intrinsic-correlation benchmark, require independently calibrated joint abundance errors, such as estimates from suitable repeat observations or validated spectral inference, and account for calibration uncertainty in the acceptance rule. If the allowed error covariance leaves both signs compatible with the data, accept a sensitivity interval and treat the sign as unresolved. If retaining tier1_formal and exact_numeric_verifier, specify a separate theorem or exact numerical target under explicit assumptions about the error covariance and state the scope of the certified result."
+  },
+  "model_provider": "openai"
+}

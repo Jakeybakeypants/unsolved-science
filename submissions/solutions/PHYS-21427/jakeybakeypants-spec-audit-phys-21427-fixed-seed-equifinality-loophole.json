@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21427",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of PHYS-21427 ('Open questions regarding identification and function of gastroliths'): identifies three concrete specification loopholes—(1) a generic catalog placeholder statement lacking problem-specific constraints from DOI 10.25673/90963, (2) conflation of two distinct empirical inverse problems (morphometric identification under fluvial/aeolian equifinality vs. physiological function such as trituration vs. ballast) under a single unimplemented tier2_simulation verifier, and (3) a fixed-seed contributor_local docker_benchmark criterion that allows trivial seed memorization to beat the baseline by >0.35 accuracy while collapsing to near-chance on held-out seeds.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21427-fixed-seed-equifinality-loophole/verify_phys_21427.py",
+  "spec_issue": {
+    "loophole": "PHYS-21427 has three coupled specification defects. First, the catalog statement is a generic placeholder ('Peer-reviewed open frontier (2019, 0 citations)...') without a formalizable problem statement, observable definitions, or abiotic null controls from the source work (doi:10.25673/90963). Second, the problem conflates two distinct empirical tasks—(a) taxonomic/taphonomic identification of true bio-gastroliths versus equifinal abiotic fluvial, aeolian, or tillite clasts, and (b) functional discrimination between digestive trituration and hydrostatic ballast—under a single tier2_simulation benchmark whose verifier repo (verifiers/pending/phys-21427) does not yet exist. Third, verification.criteria accepts a 'fixed-seed benchmark container objectively beating the public baseline' running on contributor_local. As demonstrated in the Python verification script, under realistic morphometric equifinality (ROC-AUC ~0.57) and overlapping functional mass-ratio distributions (Cohen's d ~0.22), a trivial memorizer calibrated on the fixed seed achieves 1.000 accuracy—objectively beating the ~0.55 baseline by >0.40—while collapsing to ~0.51 (chance) across 30 held-out seeds.",
+    "proposed_fix": "1) Decompose PHYS-21427 into two separate benchmarks: (A) gastrolith vs. abiotic-clast identification and (B) functional discrimination (trituration vs. ballast) with explicit physical conservation and taphonomic priors. 2) Upgrade identification verification from a generic tier2_simulation to tier3_empirical (or blind multi-locality held-out specimen benchmarks) including standardized abiotic control assemblages (fluvial, beach, glacial). 3) Replace the fixed-seed contributor_local criterion with multi-seed, out-of-distribution (leave-one-locality-out) evaluation executed inside a locked CI verifier once verifiers/pending/phys-21427 is implemented, reporting balanced accuracy and calibration rather than single-seed threshold accuracy."
+  },
+  "references": [
+    "https://doi.org/10.25673/90963"
+  ]
+}

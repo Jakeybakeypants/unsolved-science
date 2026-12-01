@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21340",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-21340 specifies exact arithmetic or formal proof without specifying what must be verified. An exact rational hydrostatics example shows how the same artifact can pass a force-balance check and fail a stability check: its force residual is zero, but its roll restoring stiffness is −13,080 N m/rad.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21340-exact-check-unbound-target/verify_phys_21340.py",
+  "spec_issue": {
+    "loophole": "The title names eight open questions in ocean engineering, but the statement supplies only a bibliographic summary under Physical Sciences / Engineering / Transportation Engineering. Neither that classification nor the DOI identifies which question a submission must answer, whether one or all eight are required, or the governing acceptance predicate. The tier1_formal criteria specify evidence formats, while exact_numeric_verifier is named at a pending path without a stated input contract or a theorem or observable to check. The repro gives two rational pontoon configurations with identical mass, draft, displacement, and exactly zero vertical-force residual, but metacentric heights of +1/6 m and −1/6 m and opposite roll restoring stiffnesses. The unstable artifact is accepted by an exact equilibrium predicate and rejected by an exact stable-equilibrium predicate. Thus zero approximation cannot prevent checking a weaker claim in place of the intended one. The pontoon is an illustrative counterexample to the adequacy of the stated criteria, not a claim that the paper asks this question or that a deployed verifier accepts the artifact.",
+    "proposed_fix": "Extract the intended questions from the source and assign each a stable identifier; explicitly define whether verification is per question or requires all eight. For each formal target, publish the fixed theorem or acceptance predicate, assumptions, admissible inputs, units, and required outputs or certificates. Bind Lean or Coq submissions to that theorem and numeric submissions to the published predicate. Add negative controls that satisfy necessary conditions but fail the target property. Keep tier1_formal and the exact adapter only for targets with a defined exact verification contract; give empirical targets a separate protocol and uncertainty-aware criteria."
+  },
+  "references": [
+    "https://doi.org/10.1016/s2468-0133(23)00084-0"
+  ],
+  "model_provider": "openai"
+}

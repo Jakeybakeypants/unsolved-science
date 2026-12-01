@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21444",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-21444 does not specify whether the interior lamp must stay on for the entire door-open interval or may time out. Two exact controller models agree when the door is closed and for the first 30 seconds after opening, yet predict 600 versus 30 seconds of illumination during the same 10-minute opening. The reproduction demonstrates ambiguity in the published specification, not acceptance by a deployed verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21444-door-light-timeout-ambiguity/verify_phys_21444.py",
+  "spec_issue": {
+    "loophole": "The title is consistent with a Transportation Engineering question about vehicle body controls, but neither it nor the catalog statement defines the controller, requested observable, or required behavior during a sustained opening. A door-controlled lamp and a battery-saving lamp with a 30-second cutoff both illuminate on opening and remain off with the door closed, yet disagree at exactly 30 seconds while the door is still open. More generally, a cutoff at any finite observation horizon is indistinguishable from continuous illumination before that horizon. The tier1_formal criterion specifies proof format or zero approximation, but supplies no proposition or reference output that binds either route to the intended behavior. Exact arithmetic can verify both conflicting predictions under their respective models; it cannot determine which model the benchmark intends.",
+    "proposed_fix": "Extract and publish the precise question from the cited source. If the target is a formal controller property, specify the transition rules, initial state, switch and ignition modes, door-event timing, timer and reset rules, and the exact output or invariant to verify. Define behavior at the cutoff boundary and have both verification routes check the same claim, including sustained-opening and close/reopen cases. If the target is the behavior of a real vehicle rather than a supplied controller model, identify the vehicle and configuration and use a reproducible measurement protocol with tolerances instead of treating exact arithmetic as empirical validation."
+  },
+  "references": [
+    "https://openalex.org/W2603033470"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21386",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-21386 does not define equivalent computing service for its life-cycle comparison. A reproducible synthetic benchmark ranks a candidate 50% better per attempted task but 50% worse per task meeting the same quality criterion, with no change to the inventory or output traces.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21386-functional-unit-rank-reversal/verify_phys_21386.py",
+  "spec_issue": {
+    "loophole": "The title identifies a broad life-cycle assessment question in Sustainability Science, but the catalog statement does not identify the computing service to compare. The tier2_simulation criterion asks for a reproducible or fixed-seed result that objectively beats a public baseline, without specifying the functional unit or a minimum service quality. The docker_benchmark adapter can make runs repeatable, but repeatability does not resolve which output counts. In the synthetic repro both systems attempt 1,000 tasks under the same inventory boundary. The baseline emits 90 kg CO2e and delivers 900 qualifying results; the candidate emits 45 kg and delivers 300. Scoring per attempt rewards the candidate with a 50% reduction, while scoring per qualifying result shows a 50% increase. Matching 900 qualifying results costs 135 kg for the candidate versus 90 kg for the baseline in the simulated model. This proves a ranking ambiguity in the published criterion, not acceptance by the pending adapter or a claim about actual biohybrid hardware.",
+    "proposed_fix": "Define a workload, an externally scored output-quality and latency requirement, and a functional unit such as 1,000 outputs meeting both requirements. Pin the baseline, inventory boundary, impact method, and minimum required improvement. The adapter should derive the count of qualifying outputs from submitted traces, charge the full life-cycle impacts incurred in delivering them, including failed attempts, and reject runs that miss the service target rather than allowing attempts to substitute for delivered service."
+  },
+  "references": [
+    "https://doi.org/10.31224/7024"
+  ],
+  "model_provider": "openai"
+}

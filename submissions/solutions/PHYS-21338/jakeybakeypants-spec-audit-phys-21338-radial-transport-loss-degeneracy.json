@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21338",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The outer-radiation-belt survey entry does not specify which observables must distinguish radial transport from local electron loss. An exact radial-diffusion counterexample gives identical electron phase-space density at every radius and time for two positive diffusion–loss models whose radial fluxes differ by a factor of four. Zero-error verification of density alone cannot establish that the survey distinguishes the mechanisms.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21338-radial-transport-loss-degeneracy/verify_phys_21338.py",
+  "spec_issue": {
+    "loophole": "The title identifies a multi-satellite survey of outer radiation belt dynamics, appropriately classified as Physical Sciences / Plasma Physics. But the tier1_formal criteria and exact_numeric_verifier adapter require exactness without defining the proposition to prove, observation map, admissible transport and loss models, or mechanism-discrimination criterion. Consider the standard one-dimensional radial-diffusion equation with local loss at fixed adiabatic invariants. With D(L)=d L² and loss rate 12d+1/(2−t), the same f(t,L)=(2−t)L⁴ solves the equation for every positive d on the test domain, with the same initial and Dirichlet boundary densities. The artifact checks the governing equation as an exact polynomial identity for two choices of d, with no numerical tolerance. These models give identical phase-space density even with complete noiseless coverage, yet their radial flux magnitudes differ fourfold. An exact density fit therefore cannot certify recovery of the mechanism. This is a counterexample to density-only verification under the written specification, not a claim that the source paper proposes density-only observations or that a deployed verifier accepts such a submission.",
+    "proposed_fix": "State a concrete survey objective and define its observation operator, including which quantities are measured independently of electron phase-space density. If the goal is to separate diffusion and loss, specify the admissible coefficient classes and initial and boundary information, then require an identifiability certificate or report the unresolved equivalence class. In the reproduced family, an independent radial flux constraint at one interior point with nonzero density gradient would distinguish the two models; more density samples would not. Keep tier1_formal for a precisely stated idealized identifiability theorem or exact test fixture. For claims about performance on real or noisy survey data, use an empirical criterion with a prespecified noise model, coverage, and mechanism-recovery metric."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.asr.2024.08.008"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21425",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "A quantitative audit of pharmaceutical milling verification: two physically admissible powder-diffraction models reproduce the same pre- and post-milling traces in all 1,501 bins but disagree on the final amorphous fraction by 37.5 percentage points. The published criteria do not require a measurement that resolves the ambiguity.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21425-milling-phase-fraction-alias/verify_phys_21425.py",
+  "spec_issue": {
+    "loophole": "The title concerns structural transformations in milled pharmaceutical solids, a solid-state materials problem. The Ceramics & Glass Science label is relevant to amorphization but does not define which transformation or observable counts as a result. The tier3_hybrid_lab criteria and protocol_peer_review adapter specify reproducible screening followed by lab confirmation or expert review, but do not require a calibrated phase-fraction measurement. In the synthetic full-pattern counterexample, the crystalline template has weight s(1-f), and the broad halo has weight sf+b, with amorphous fraction f, positive run scale s, and nonnegative halo-shaped background b. The triples (0.25, 1, 1.25) and (0.625, 2, 0.25) give identical weights and exactly the same post-milling trace, with an identical unmilled reference. Under independent Poisson counting they also give identical data distributions, so repeating the same uncalibrated measurement does not help. A submission can report agreement across every diffraction bin without identifying the claimed fraction. This demonstrates a gap in the published criteria, not an observed acceptance by a deployed verifier.",
+    "proposed_fix": "Define a scoped task with a named pharmaceutical, starting polymorph, specified milling conditions, and a primary endpoint such as post-milling amorphous mass fraction at a fixed sampling time. For a diffraction-based endpoint, require a validated crystalline response and intensity calibration tied to total sample mass for each run, for example through a known-mass internal standard. Require independent characterization of diffuse background or evidence that the chosen measurement can distinguish it from the sample halo. Prespecify an error tolerance and require uncertainty coverage on blinded known-fraction mixtures under the relevant sample preparation conditions. For tier3_hybrid_lab, require calibrated experimental evidence for empirical confirmation; record expert review without that evidence as protocol review, not confirmation of the fraction."
+  },
+  "references": [
+    "https://openalex.org/W3049336989"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21426",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-21426 (frog skeletal muscle length regulation): the entry is a catalog template with no concrete target, no observable, no threshold, a pending verifier, and a tier3 hybrid_lab/protocol_peer_review pairing whose in-silico stage is unspecified. A repro shows non-identifiability of a muscle-tendon series model.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21426-tier3-no-observable-nonidentifiable/verify_phys_21426.py",
+  "spec_issue": {
+    "loophole": "PHYS-21426 has no verifiable target. The title is an open question ('...still remains an open question ?') and the statement is the generic template ('Ready for anti-loophole formalization'). The verification criteria ('reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review') name no observable (force, length, sarcomere length, stimulus protocol), no dataset, no error metric and no numeric threshold, and verifier_repo points to verifiers/pending/. Tier3_hybrid_lab with adapter protocol_peer_review means stage 1 has no machine check, so any model passes. The repro script shows that three mechanistically different muscle-tendon series-stiffness models (k_muscle/k_series = 400/100, 100/400, and a matched pair) give force-length curves identical to within 1e-9 when only steady-state force vs length is checked. A screening stage that does not fix the observable therefore cannot discriminate mechanisms of length regulation. The domain is also inconsistent: 'Physical Sciences' with field Engineering for a frog physiology question.",
+    "proposed_fix": "Replace the template with a concrete claim from the source paper, e.g. a specific mathematical model of muscle length regulation that must reproduce named frog skeletal muscle measurements (force-length and force-velocity curves, stimulus protocol, dataset) within a stated tolerance, with held-out conditions that separate series-elastic and contractile parameters. Ship the verifier in place of verifiers/pending, or downgrade the tier to expert review explicitly. Reclassify the domain to Life Sciences / Physiology."
+  },
+  "references": [
+    "https://openalex.org/W2951718666"
+  ]
+}

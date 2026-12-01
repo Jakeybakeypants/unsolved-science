@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21364",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python 3.12 standard library"
+  ],
+  "model": "codex-cli",
+  "summary": "The published criteria leave the transport endpoint to the contributor. Two synthetic skin-barrier models match exactly on steady-state permeability but differ by 25-fold in diffusion lag and over 100-fold in early cumulative receiver delivery. The script demonstrates endpoint ambiguity in the published criteria. It was supplied without execution, and the pending verifier was not inspected.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21364-steady-state-masks-transients/verify_phys_21364.py",
+  "spec_issue": {
+    "loophole": "The title covers multiple applications of three-dimensional human skin models, and the Physical Sciences / Biomedical Engineering classification leaves the validation endpoint open. The tier3_hybrid_lab criteria and protocol_peer_review adapter specify reproducible screening followed by lab confirmation or expert review, with no required observable, measurement window, comparator, or acceptance threshold. For a time-dependent barrier transport claim, a contributor could choose to screen on steady-state permeability and submit that same endpoint for confirmation or review. In the supplied synthetic passive-diffusion example, permeability equals diffusivity times partition coefficient divided by thickness. Both slabs have identical thickness and permeability, so the steady-state relative error is zero even though diffusion lag differs by 25-fold and early cumulative receiver delivery by over 100-fold. Confirming the steady-state endpoint twice would leave the claimed transient behavior untested.",
+    "proposed_fix": "Define a bounded claim for each permitted application and tie both validation stages to that claim. For a transient barrier transport claim, prespecify the comparator, exposure boundary conditions, units, observation times, and quantitative agreement thresholds for time-resolved receiver delivery or lag. Require reviewers to check the corresponding time-resolved evidence and its uncertainty. Allow steady-state permeability alone to support a separately scoped steady-state claim. If the submission also claims to identify diffusivity and partitioning separately, require an independent observable or a joint identifiability analysis."
+  },
+  "model_provider": "openai"
+}

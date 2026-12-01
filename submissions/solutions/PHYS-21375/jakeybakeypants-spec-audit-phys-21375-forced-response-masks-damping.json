@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21375",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "For the inverter-based resource and load oscillation problem in Energy Systems & Power Engineering, two models with opposite modal damping reproduce the same 20 Hz forced waveform under unobserved drives of equal RMS. A waveform-only benchmark gives the unstable model essentially zero error against data from the stable model, while their free responses differ by a factor of about 2,981 after two seconds. The standard-library reproduction demonstrates an identifiability gap in the published criterion using an illustrative baseline.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21375-forced-response-masks-damping/verify_phys_21375.py",
+  "spec_issue": {
+    "loophole": "The title identifies sub-synchronous oscillations in inverter-based resources and loads, and the catalog places the topic in Energy Systems & Power Engineering. The tier2_simulation criterion for the pending docker_benchmark adapter permits a reproducible fixed-seed baseline comparison without specifying whether oscillation diagnosis must recover intrinsic damping, what disturbance inputs are observed, or what metric checks stability. In a single-mode example, two systems with modal real parts of -2 and +2 per second produce the same 20 Hz output at every sample when their prescribed sinusoidal inputs have different phases and equal RMS. The wrong-sign model beats an illustrative zero-output baseline on waveform RMSE. With the drive disabled from the same state in both models, their displacements after two seconds are about 0.0183 and 54.5982. Repeating the forced test at a fixed seed cannot distinguish the models from the output alone. This counterexample applies to a waveform-only implementation allowed by the written criterion. The catalog supplies no implemented scoring rule to test.",
+    "proposed_fix": "Define a specific task for the inverter-based resource and load benchmark. For a stability diagnosis task, define operating points, observed channels, permitted disturbances, and the signed real part of each target mode as a scored quantity. Provide synchronized disturbance inputs with phase and timing, or include controlled drive-off or free-response trials that excite the target mode. For the Docker adapter, score damping-sign accuracy and modal frequency and decay-rate errors against simulator ground truth on verifier-controlled held-out cases. Publish tolerances and a near-zero damping band, and require these checks alongside waveform metrics and baseline improvement."
+  },
+  "references": [
+    "https://doi.org/10.17023/79jz-3781"
+  ],
+  "model_provider": "openai"
+}

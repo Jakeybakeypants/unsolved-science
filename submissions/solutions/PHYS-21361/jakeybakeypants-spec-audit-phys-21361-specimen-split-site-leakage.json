@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21361",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "Audits the tier2_simulation acceptance rule for the planktonic foraminifera systematics entry in Physical Sciences / Earth & Planetary Sciences / Paleontology. In a synthetic taxon-assignment benchmark permitted by the written criteria, a site-only predictor scores 100% and beats a morphology baseline on a fixed-seed specimen split. Holding out whole sites reverses the ranking: 50% versus 75%. This demonstrates an ambiguity in the written acceptance rule, not a bypass of an implemented verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21361-specimen-split-site-leakage/verify_phys_21361.py",
+  "spec_issue": {
+    "loophole": "The title names a broad systematics topic, while the statement and verification criteria do not define a taxonomic task, the intended population, or the independent test unit. The tier2_simulation criteria allow a reproducible fixed-seed container to beat a public baseline, but the docker_benchmark entry points to a pending verifier and specifies neither the baseline nor the split. For the plausible task of assigning shells to taxa at new sites, a specimen-level split can put the same sites on both sides. The repro models 20 sites with one sampled taxon per site and 40 shells per site. A classifier trained only on site identity memorizes site-level taxon composition, wins the specimen-split benchmark at 100% without using any shell morphology, and falls to 50% on four unseen sites where the morphology baseline scores 75%. A fixed seed and a reproducible container do not distinguish recognition of known sites from identification of taxa at new sites.",
+    "proposed_fix": "First scope the catalog entry to a single question and state the inference target. For new-site taxon assignment, specify the taxon concepts, reference-label protocol, admissible specimen inputs, dataset version, metric, baseline, and minimum improvement. Have the adapter score frozen predictions on verifier-controlled site-disjoint data, grouping related cores, assemblages, and duplicate specimens at the level needed to match the generalization claim. Report uncertainty over independent groups rather than over shells. Keep the simulation tier for explicitly synthetic recovery claims; if the intended claim concerns real specimens, require independent empirical validation rather than treating simulation wins as sufficient."
+  },
+  "references": [
+    "https://openalex.org/W7222909894"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21417",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "The Tier 2 criterion permits an observational prediction benchmark for a farmland biodiversity preservation question without specifying how to identify intervention effects. A synthetic counterexample gives the same 25% Brier loss reduction over an illustrative baseline in two observationally identical worlds where the preservation action changes target attainment by +50 and -25 percentage points, respectively.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21417-preservation-effect-not-identified/verify_phys_21417.py",
+  "spec_issue": {
+    "loophole": "The title concerns biodiversity preservation on farmland around Wrocław, and the Environmental Science classification under Physical Sciences supplies no specific measurement target. The published tier2_simulation criteria for the docker_benchmark adapter require reproducibility or a fixed seed and an improvement over a public baseline, but define neither the biodiversity endpoint nor whether the benchmark must estimate an intervention effect. A container could earn a better observational prediction score from associations between management and biodiversity even when those associations point toward a harmful action. The repro gives two synthetic populations with exactly the same observed management and biodiversity outcome distribution. The same predictor reduces Brier loss from 0.2500 to 0.1875 in both, while the average intervention effect reverses from +0.50 to -0.25. The scores illustrate an ambiguity in the published criteria. The verifier path is listed as pending, and the repro does not exercise an implemented verifier.",
+    "proposed_fix": "State one concrete Wrocław question and define its biodiversity endpoint, target population, spatial unit, and time horizon. If the benchmark evaluates a preservation action, specify the intervention, comparator, and causal estimand. Require a study design with stated identification assumptions or a simulator that provides counterfactual ground truth. Have the Docker verifier score effect estimates against that ground truth on held-out scenarios that vary confounding and include both beneficial and harmful effects. If the intended task is observational forecasting, specify that objective and limit the benchmark claim to predictive performance."
+  },
+  "references": [
+    "https://doi.org/10.12775/eq.2023.027"
+  ],
+  "model_provider": "openai"
+}

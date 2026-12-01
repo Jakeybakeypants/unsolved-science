@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21415",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "A fixed-seed benchmark allowed by PHYS-21415's written criteria can reward memorized outcomes over correct reliability forecasts. In a simulated materials screening task, a case-ID lookup achieves zero public Brier loss but has strictly higher expected loss than the baseline when outcomes are redrawn for the same cases. The script demonstrates a loophole in the criteria, not an exploit of an implemented verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21415-fixed-seed-reliability-leakage/verify_phys_21415.py",
+  "spec_issue": {
+    "loophole": "The title concerns conceptual models of trust, and the Computational Materials Science classification provides an application setting but does not define an observable. The tier2_simulation tier and docker_benchmark adapter require a reproducible baseline win without identifying what will be measured or excluding evaluation on public, recoverable outcomes. Even if trust is narrowed to predictive reliability and measured with the strictly proper Brier score, a permissible public fixed-seed setup lets a frozen case-ID lookup beat the true conditional probabilities on the public run. On fresh outcomes, the baseline's exact expected loss is 0.1875, while the lookup's is at least 0.25 for any public outcome table. The catalog points to a pending verifier, so this is a counterexample to the sufficiency of the written criteria, not a claim about deployed adapter behavior.",
+    "proposed_fix": "Define a specific materials decision, its observable success event, the target population, and whether the claim concerns predictive reliability or human trust. For a simulation of predictive reliability, publish the data-generating protocol, baseline, proper score, sample size, and minimum improvement rule. Keep public fixed seeds for development; for acceptance, freeze the container before independently generating hidden test cases and outcomes. Have the evaluator retain labels, score both methods on the same cases, and apply a prespecified paired uncertainty rule. If the claim concerns human trust rather than predictive reliability, require a study protocol that measures that construct directly; a simulation-only baseline win is not sufficient evidence."
+  },
+  "model_provider": "openai"
+}

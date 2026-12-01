@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21442",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "Python fractions.Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-21442 is cataloged in Astrophysics & Cosmology, but its SETI title and generic statement do not distinguish transmitter-host prevalence from the probability of observing a transmission. An exact-rational counterexample gives two populations with 100-fold different host prevalence and identical laws for every labeled outcome of a single-visit survey, even with known, heterogeneous detector efficiencies. This is a specification-level identifiability result, not a test of the pending adapter.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21442-seti-detectability-prevalence-confo/verify_phys_21442.py",
+  "spec_issue": {
+    "loophole": "The criteria for tier1_formal and exact_numeric_verifier require exactness but specify neither the observable nor the estimand. A contributor could prove an exact result for the detectable fraction and present it as an answer about the abundance of transmitter hosts, with no stated criterion distinguishing those claims. In a single-visit survey with independent targets and no false positives, the detection probability at target i is f*d*e_i, where f is host prevalence, d is duty cycle and e_i is known instrumental efficiency. The pairs (1/200, 1/2) and (1/2, 1/200) yield identical full data distributions, not just equal expected counts. A null result has likelihood ratio exactly 1, and even a non-null labeled outcome cannot distinguish the pairs. Zero approximation does not resolve this ambiguity.",
+    "proposed_fix": "Select one source question and specify the target population, survey protocol, observables, forward model and estimand. For a single-visit model with unknown duty cycle, verify claims about f*d or require a proof of bounds on f under explicitly stated duty-cycle constraints. If f itself is the target, require independent duty-cycle calibration or a repeat-visit design with a specified temporal model and an identifiability check. For persistent hosts and conditionally independent visits at known unit efficiency, the single- and double-detection probabilities p1=f*d and p11=f*d^2 identify f=p1^2/p11 when p11 is positive. Reserve tier1_formal for a precisely stated theorem under explicit assumptions; evaluate claims about actual prevalence with a specified likelihood, data protocol and uncertainty criterion."
+  },
+  "references": [
+    "https://openalex.org/W3026892269"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21334",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python exact rational arithmetic"
+  ],
+  "model": "codex-cli",
+  "summary": "In an exactly solvable two-orbital neutron–proton pairing model, an unprojected BCS state matches the exact fixed-particle-number ground energy with zero error while underestimating the pair correlation by 25%. Half of the BCS state's probability lies outside the target particle-number sector.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21334-energy-masks-number-fluctuations/verify_phys_21334.py",
+  "spec_issue": {
+    "loophole": "The title calls for comparing BCS and exact solutions of neutron–proton pairing, a nuclear-physics problem. The tier1_formal entry names an exact_numeric_verifier at a pending path, and its criterion specifies exactness without defining a proposition, particle-number sector, projection convention, or observable. An energy-only comparison is therefore compatible with the written criterion. In the supplied schematic model, H = -P†P - N_n N_p, where P sums two matched neutron–proton pair annihilators. The exact ground state in the sector N_n = N_p = 1 and a BCS product state with the same mean counts both give energy -3 exactly. Their pair-correlation expectations are 2 and 3/2, respectively. The density term cancels the correlation discrepancy in the energy because the BCS state mixes particle-number sectors. This is a counterexample to the sufficiency of an exact energy check under the published criterion. The reproducible calculation concerns the specification and makes no claim about deployed verifier behavior.",
+    "proposed_fix": "Define a concrete Hamiltonian and parameter domain, pairing operators, target neutron and proton numbers, and the exact proposition or reference quantities to verify. Specify whether each BCS observable is evaluated before or after particle-number projection. Require target-sector membership for fixed-number claims and check the specified pair-correlation observable independently of energy. For a comparison involving unprojected BCS, report its target-sector probability and distinguish its expectation values from fixed-sector values. Retain tier1_formal for explicitly stated claims with a proof or independently checkable exact certificate."
+  },
+  "model_provider": "openai"
+}

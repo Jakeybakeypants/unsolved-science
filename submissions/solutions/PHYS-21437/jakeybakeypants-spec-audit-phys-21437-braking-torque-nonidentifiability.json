@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21437",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions.Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The isolated-pulsar braking-index entry is correctly classified as astrophysics, but its exact-verification criterion names no proposition and cannot distinguish timing agreement from identification of a torque mechanism. Two different torque laws produce the same entire spin history, including an exact braking index of 2 at an epoch where their linear torque fractions are 0 and 1/2.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21437-braking-torque-nonidentifiability/verify_phys_21437.py",
+  "spec_issue": {
+    "loophole": "The review-style title covers multiple open questions, and the catalog statement does not select one. The tier1_formal criteria specify proof or exact computation as a method but do not name a theorem, observable, or acceptance target for the pending exact_numeric_verifier. A submission can therefore present an exact braking-index match as evidence that it has identified a torque mechanism, although the inference is non-unique even with perfect timing. In normalized units, model A has Omega' = -exp(t) Omega^3; model B has Omega' = -(Omega + Omega^3)/2. For Omega(0) = 1 both generate Omega(t) = (2 exp(t) - 1)^(-1/2) for all t >= 0: differentiating this trajectory gives model A, and substituting exp(t) = (1 + Omega^(-2))/2 gives model B. Thus both have identical Omega, its time derivatives, and n = Omega Omega''/(Omega')^2 throughout the interval. At t = 0, n = 2 in both, but the fraction of spin-down torque assigned to the linear term is 0 in A and 1/2 in B. The artifact checks the equality and the distinct fractions using exact rational arithmetic. This is a counterexample to identifiability from timing under the stated model freedom, not a claim that the pending adapter was run.",
+    "proposed_fix": "Split the review entry into concrete tasks. For a tier1_formal task, state an explicit theorem with an admissible torque family, coefficient regularity and time-dependence assumptions, initial conditions, and a precisely defined observable map. Require the specified theorem in a proof assistant, or use exact_numeric_verifier only for a separately specified algebraic certificate whose verification implies that theorem. If the intended task is empirical torque inference, use an empirical tier and specify the pulsar sample, timing and glitch treatment, uncertainty model, and independent observations or justified coefficient restrictions that can distinguish equivalent torque laws. Score timing prediction separately from mechanism identification and permit a non-identifiable result when the data cannot distinguish the models."
+  },
+  "references": [
+    "https://doi.org/10.48550/arxiv.1503.09110"
+  ],
+  "model_provider": "openai"
+}

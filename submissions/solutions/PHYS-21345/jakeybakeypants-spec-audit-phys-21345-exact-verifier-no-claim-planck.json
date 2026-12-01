@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21345",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-21345 (minimum time step, causal structure, initial entropy production and high-frequency gravitons): the tier1_formal / exact_numeric_verifier / zero-approximation criterion has no formalized claim, so unrelated exact identities satisfy it, and the physical target (Planck-scale time step) depends on empirical constants and conventions, so exact verification is ill-posed.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21345-exact-verifier-no-claim-planck/verify_phys_21345.py",
+  "spec_issue": {
+    "loophole": "PHYS-21345 is tagged tier1_formal with adapter exact_numeric_verifier and criteria 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation', but the statement is a generic catalog template with no formal claim. (1) Conflation and gaming: a literal zero-tolerance verifier accepts any unrelated exact identity (1/3+1/6==1/2, the sum of cubes identity), because nothing ties a payload to the minimum time step, causal structure, entropy production or graviton content of the source paper. (2) Unidentifiable target: the minimum time step is naturally the Planck time sqrt(hbar G/c^5), which depends on the empirically measured G. CODATA 2014 vs 2018 G values change t_P by about 1.6e-5 relative, so no exact number exists. (3) Convention ambiguity: using h instead of hbar scales t by sqrt(2 pi), and reduced Planck units with 8 pi G scale it by sqrt(8 pi), a factor of about 5.0 spread. (4) No tolerance or constants are specified, so a claim passes at rel_tol 1e-4 but fails at 1e-6 against different G inputs. The seven open questions of the source paper are physical hypotheses that are not mapped to any Lean/Coq statement or exact algebraic identity.",
+    "proposed_fix": "Re-tier the problem to an empirical or analytic-derivation tier, or formalize one concrete claim from the source paper (for example a symbolic derivation from stated axioms, checked in Lean 4 or a CAS). Fix a unit and convention (hbar, G, c with CODATA release and uncertainty) and an explicit tolerance. Require the payload to contain the specific claim and its derivation, not just any exact identity. Remove the zero-approximation requirement for any quantity depending on measured constants."
+  },
+  "references": [
+    "https://doi.org/10.4236/jhepgc.2017.33038"
+  ]
+}

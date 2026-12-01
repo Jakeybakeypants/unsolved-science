@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21429",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "An exact counterexample shows why matching a propagated cosmic-ray spectrum cannot verify an inferred source spectrum: two distinct source and escape laws yield identical spectra at every energy in a steady-state leaky-box model.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21429-source-escape-slope-degeneracy/verify_phys_21429.py",
+  "spec_issue": {
+    "loophole": "The title and Astrophysics & Cosmology classification correctly identify a cosmic-ray overview, but neither the statement nor the verification criteria select an observable or a scientific claim. The tier1_formal label and exact_numeric_verifier adapter at a pending path specify how exact a submission must be, not what it must establish. For a concrete example, consider inferring the injection slope from a propagated primary spectrum. In a steady-state escape-only leaky box, N(E) = Q(E) tau(E). With common pivot normalizations, the injection and escape slope pairs (7/3, 1/3) and (13/6, 1/2) produce exactly the same E^(-8/3) dependence at all energies, but predict injection rates differing by a factor of four at E/E0 = 4096. A submission could fit the entire spectrum with zero residual and still report the wrong injection slope. The script proves equality of the exact power-law exponents and checks the discrepancy with rational arithmetic; it demonstrates a specification ambiguity, not a bypass of a deployed verifier.",
+    "proposed_fix": "Replace the overview entry with a specific claim naming the observable, energy range, forward model, and admissible unknowns. If the claim concerns only the propagated spectrum, explicitly exclude source-slope inference from acceptance. If the claim concerns the injection slope, require an independent constraint on escape and test identifiability under the stated model. Use tier1_formal for an explicit theorem under fixed assumptions; use empirical verification with specified data, uncertainties, and acceptance thresholds for claims about measured cosmic rays."
+  },
+  "references": [
+    "https://openalex.org/W2787354014"
+  ],
+  "model_provider": "openai"
+}

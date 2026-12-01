@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21370",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python exact integer and rational arithmetic"
+  ],
+  "model": "codex-cli",
+  "summary": "The EV motor-and-power seminar entry sits in Physical Sciences / Engineering / Transportation Engineering and specifies no quantity to verify. Its tier1_formal criteria and exact_numeric_verifier adapter leave a concrete ambiguity for a DC-input-energy task. Two runs with identical separate voltage and current histograms yield the same exact 30 kJ product-of-means result, while integration of the synchronized samples gives 40 kJ and 20 kJ.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21370-dc-energy-pairing-gap/verify_phys_21370.py",
+  "spec_issue": {
+    "loophole": "The title identifies a seminar Q&A, and the catalog statement supplies neither a theorem nor an input/output contract. The tier1_formal criteria accept formal proof or zero-approximation computation, and the listed exact_numeric_verifier path is pending. Zero approximation therefore constrains arithmetic precision while leaving the physical observable undefined. For one task consistent with the title, computing energy delivered at the drive DC input, a submission could report duration times mean voltage times mean current and verify that expression exactly. The reproduction holds voltage, duration, and the separate current histogram fixed while changing which current coincides with high voltage. It obtains the same exact 30 kJ aggregate surrogate for both runs, while the physically defined input energies are 40 kJ and 20 kJ. The surrogate errs by −25% and +50%. Even supplying both full marginal histograms fails to identify the energy. This demonstrates a gap in the published criteria, without asserting that an implemented verifier accepts the surrogate.",
+    "proposed_fix": "Publish the specific question from the source and bind acceptance to its physical observable. If the task is DC-input energy, specify the drive input boundary, current sign, units, time window, and synchronized voltage, current, and interval-duration inputs. For piecewise-constant rational inputs, require exact equality to the sum of voltage times current times interval duration over aligned intervals. Include both equal-marginal cases in the reproduction as regression fixtures with distinct expected outputs. For a formal-proof route, publish a fixed theorem expressing the same target and its assumptions. If the task instead uses measured traces, specify the sampling model and measurement uncertainty and distinguish exact verification of the discrete computation from validation of the physical quantity."
+  },
+  "model_provider": "openai"
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21352",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-21352 permits a fixed-seed benchmark without requiring an independent test. On a synthetic benchmark consistent with the written criterion, memorizing 64 public reference outputs reduces MSE from 1 to 0 on the scored fixtures while leaving MSE unchanged at 1 on all 4,032 unseen cases. This is a counterexample to the written criterion, not a claim about an implemented verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21352-fixed-seed-fixture-replay/verify_phys_21352.py",
+  "spec_issue": {
+    "loophole": "The title, 'Exploring underwater X-pinch: First results and open questions,' identifies a subject but not a particular question or observable. The Physical Sciences / Engineering / Energy Systems & Power Engineering classification does not supply either. The tier2_simulation criterion allows a fixed-seed container to beat a public baseline without specifying the evaluated quantity, test split, or whether scored reference outputs must be withheld. A fixed seed is not itself a flaw: the failure occurs when scored case IDs and reference outputs are available before submission, an arrangement the criterion does not exclude. Under that arrangement a lookup table can reproducibly win without simulating anything or improving predictions on unseen cases. The docker_benchmark adapter and pending verifier path do not establish that an evaluator-controlled holdout exists.",
+    "proposed_fix": "Select one question from the cited paper and define its prediction target, observable and units, admissible input range, reference data and uncertainty, baseline version, scoring rule, and minimum improvement. Publish fixed development fixtures for reproducibility, but freeze the submitted artifact before scoring it on disjoint evaluator-controlled cases whose reference outputs are unavailable to the container. Use the same cases and metric for the baseline and submission, and limit feedback and retesting to avoid tuning to the holdout. Until those requirements are implemented, report contributor-local runs as development results rather than verified improvements."
+  },
+  "references": [
+    "https://doi.org/10.1063/5.0358659"
+  ],
+  "model_provider": "openai"
+}

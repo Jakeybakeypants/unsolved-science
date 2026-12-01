@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21428",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python stdlib"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "Two passive isotropic viscoelastic models have identical uniaxial creep and stress relaxation at all times, yet their equilibrium shear moduli differ by 25% relative to model A. The published two-stage criterion does not require either stage to measure an observable that distinguishes the models.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21428-axial-shear-relaxation-alias/verify_phys_21428.py",
+  "spec_issue": {
+    "loophole": "For the catalog entry 'Open Questions in Glass Relaxation:Invited Talk' (Physical Sciences > Materials Science > Polymers & Soft Materials), tier3_hybrid_lab with protocol_peer_review requires reproducible screening followed by lab confirmation or expert review, but does not specify the loading mode, response observable, or what evidence identifies the claimed material property. In passive, small-strain isotropic linear viscoelasticity under uniaxial loading with traction-free sides, axial creep compliance is one third of shear creep compliance plus one ninth of bulk creep compliance, with bulk compliance defined using volumetric strain and mean tensile stress. The repro constructs two positive one-mode shear/bulk compliance pairs with exactly the same axial creep coefficients. Linear viscoelastic reciprocity then gives the same axial stress-relaxation curve at every time, but equal initial shear moduli lead to different shear plateaus: 2/3 versus 1/2. A submission claiming shear prediction or a full constitutive law can therefore fit axial relaxation in screening and reproduce it in an independent axial lab test without testing its shear claim. This is an identifiability defect in the published criteria, not a demonstrated bypass of an implemented verifier.",
+    "proposed_fix": "Replace the generic criterion with a claim-specific protocol that names the material and conditioning history, temperature, loading and boundary conditions, measured response, time window, and acceptance tolerances with measurement uncertainty. An axial-only test should support only an axial-response claim. For a shear claim, require an independent shear validation trace or a separately measured bulk response that makes the inference identifiable under explicitly stated constitutive assumptions. For a full isotropic constitutive-law claim, require independent information about both shear and volumetric response and check identifiability over the claimed time window. Expert review may assess the evidence or establish a conditional analytical result, but should not substitute for the missing independent evidence when awarding empirical confirmation."
+  },
+  "references": [
+    "https://openalex.org/W4412344731"
+  ],
+  "model_provider": "openai"
+}

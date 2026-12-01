@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21435",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-21435: the entry is a conference poster-session title (EarthScope crustal structure, 'I Posters') routed to tier2_simulation/docker_benchmark with a generic 'beat the public baseline on a fixed-seed benchmark' criterion. No dataset, metric, baseline, or held-out protocol exists. A stdlib-only toy repro shows a seed-memorizing answer table gets RMSE 0 on the fixed seed but is worse than a trivial mean baseline on held-out seeds, and that the pass/fail verdict flips with the unspecified baseline.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21435-undefined-baseline-fixed-seed-poste/verify_phys_21435.py",
+  "spec_issue": {
+    "loophole": "PHYS-21435 is a session/poster listing ('...I Posters') with no concrete open problem, yet it is assigned tier2_simulation with the docker_benchmark adapter. Its verifier_repo is 'verifiers/pending/phys-21435', and the criteria say 'fixed-seed benchmark container objectively beating the public baseline'. Nothing defines (a) the scientific quantity (Moho depth, Vp/Vs, crustal thickness), (b) the dataset or forward model, (c) the metric, (d) which 'public baseline' is meant, or (e) a held-out or randomized seed policy. Because compute runs on contributor_local with a fixed seed, a submission can embed the answer table for that seed. In the repro (stdlib only, toy Moho grid), such a memorizer scores RMSE 0.000 km on the fixed seed and 'beats' both baselines. On 40 held-out seeds it is worse than the trivial mean baseline. Because no baseline is named, a candidate with a shrinkage weight between the mean and IDW predictors passes against the mean baseline and fails against the IDW baseline on identical data, so the 'beats baseline' verdict is not identifiable.",
+    "proposed_fix": "Replace the poster-session title with one concrete, self-contained problem from a specific EarthScope/USArray crustal study (e.g. Moho depth or crustal Vp/Vs from a named public dataset such as the EarthScope Automated Receiver Survey). Specify the metric (e.g. RMSE in km against held-out stations withheld from contributors), and pin the baseline by name, version, and numeric score. Evaluate on hidden or freshly randomized seeds and held-out data that never ship in the container, and require a margin over the baseline with confidence intervals across many seeds. Forbid embedded answer tables via hidden test sets, and reclassify the entry if no verifiable quantitative problem can be extracted."
+  }
+}

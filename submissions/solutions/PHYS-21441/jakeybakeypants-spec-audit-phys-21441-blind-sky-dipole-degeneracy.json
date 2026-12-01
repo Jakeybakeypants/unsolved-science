@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21441",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions.Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The title and astrophysics classification are consistent, but the review-level title and generic statement do not specify an observable for the tier1_formal exact_numeric_verifier. For an Auger-only anisotropy task, an exact rational counterexample gives two positive skies with identical full-sky flux and identical predicted observations throughout the sample footprint, but full-sky axial dipoles of 0 and 3/64. This is a specification-level identifiability failure, not a claimed pass of the pending adapter.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21441-blind-sky-dipole-degeneracy/verify_phys_21441.py",
+  "spec_issue": {
+    "loophole": "Neither the title nor the statement selects a concrete result from the observatory review. The tier1_formal criterion permits a formal proof or exact arithmetic without specifying the theorem, data and exposure, admissible sky models, or observable. This matters for anisotropy: in an Auger-only sample with zenith angles at most 60 degrees, the site latitude bounds visible declination above by 25 degrees. The artifact constructs an isotropic sky and a positive anisotropic sky that differs only north of 30 degrees. Their total fluxes agree and any exposure supported on the sample footprint yields identical predicted directional rates, yet their true axial dipoles, defined as three times the intensity-weighted mean of sin(declination), are 0 and 3/64. An exact observable fit therefore cannot certify a unique full-sky dipole. A contributor could report an exact dipole for an assumed completion of the unseen sky without establishing that the observations identify it.",
+    "proposed_fix": "Split the review entry into concrete tasks. For an anisotropy task, pin the event selection, data release, exposure, and target observable. Either ask for a statistic on the observed footprint, or specify a full-sky model or complementary exposure and establish identifiability under those assumptions. Do not interpret an observed-region fit as model-independent full-sky recovery. Use an empirical verifier with a specified likelihood and uncertainty criterion for data inference, and reserve tier1_formal and exact_numeric_verifier for a separately stated theorem or exact computation with fixed inputs."
+  },
+  "references": [
+    "https://openalex.org/W2603169199"
+  ],
+  "model_provider": "openai"
+}

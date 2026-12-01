@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21368",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The title asks about equivalence of relativistic and thermodynamic limits, but the catalog never defines the observable, normalization, or limit order. An exact relativistic gas example makes those omissions decisive: the per-particle discrepancy vanishes uniformly, while a bounded diagnostic of the total discrepancy has opposite iterated limits and three distinct joint path limits.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21368-limit-order-changes-verdict/verify_phys_21368.py",
+  "spec_issue": {
+    "loophole": "The Physical Sciences / Astrophysics & Cosmology entry gives no physical model or observable and does not say what 'equivalent states' means or which limits must be taken. To show why this matters, take N noninteracting unit-rest-mass particles at fixed number density, with equal populations of opposite momenta of magnitude p=(n^2-1)/(2n) in units c=1. The positive relativistic energy is exactly E=(n^2+1)/(2n), so the per-particle discrepancy from the massless dispersion is E-p=1/n. It vanishes uniformly in N as the particles become ultrarelativistic. But the bounded total discrepancy R=N(E-p)/(1+N(E-p)) is exactly N/(n+N): taking n to infinity first gives 0, while taking N to infinity first gives 1. Along n=k^2 with N=k, k^2, and k^3, R tends to 0, 1/2, and 1, respectively. Thus a contributor can prove exact agreement under a self-selected normalization or path without establishing any path-independent equivalence. The tier1_formal criterion and exact_numeric_verifier adapter impose an exactness requirement but name no proposition that distinguishes these claims. This is a counterexample to the adequacy of the catalog specification, not a claim about the source paper or acceptance by a deployed verifier.",
+    "proposed_fix": "State the source-specific theorem to be verified. Define the system or ensemble, which parameters vary and which are fixed, the relativistic and thermodynamic limits, the observable or state topology, and its normalization. Specify whether equivalence means equality of named iterated limits or a joint limit over a declared class of paths. For a joint limit, require a proof with uniform bounds over that class or an equivalent symbolic certificate. Retain an exact-numeric adapter only if it checks a certificate whose validity implies the stated theorem; exact values on a finite grid or a single path should not suffice."
+  },
+  "references": [
+    "https://openalex.org/W7204511907"
+  ],
+  "model_provider": "openai"
+}

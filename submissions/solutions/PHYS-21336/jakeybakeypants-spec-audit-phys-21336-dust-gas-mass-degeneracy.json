@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21336",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python fractions.Fraction"
+  ],
+  "model": "codex-cli",
+  "summary": "An exact rational counterexample shows that two steady oxygen-rich AGB wind models can have identical silicate dust density profiles and radial optical depth while their total mass-loss rates differ by a factor of 100. The listed verification criterion specifies arithmetic exactness but leaves the target observable and the constraints needed to identify total mass loss open.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21336-dust-gas-mass-degeneracy/verify_phys_21336.py",
+  "spec_issue": {
+    "loophole": "The title names both stellar mass loss and silicate production, which are appropriately classified under Astrophysics & Cosmology. The statement gives no target observable, wind model, or constraint linking the silicate outflow to total mass loss. Under a steady spherical wind with fixed speed, shell boundaries, and silicate opacity, the silicate density profile depends on the product of total mass-loss rate and silicate mass fraction. Rates of 1 and 100 paired with fractions of 1/100 and 1/10000 give the same profile and the same radial optical depth of 9/500. An exact optical-depth check would return zero residual for either wind. Consequently, the stated tier1_formal and exact_numeric_verifier criteria leave open a dust-only formalization that can claim success on total mass loss without identifying it. The script demonstrates the ambiguity in the published criterion using a simplified wind model. The pending verifier implementation was not tested.",
+    "proposed_fix": "Define total mass-loss rate and silicate dust mass-loss rate as separate quantities, and specify which quantity each benchmark requires. For a benchmark that infers total mass loss, supply an independently constrained silicate mass fraction or a gas-sensitive measurement with an explicit forward model. Require either identification of the total rate under the stated assumptions or a report of its compatible range when the inputs are insufficient. Use tier1_formal and exact_numeric_verifier for explicitly scoped mathematical claims or exact model fixtures. For inference from observations, specify the data, uncertainty model, and acceptance thresholds."
+  },
+  "model_provider": "openai"
+}

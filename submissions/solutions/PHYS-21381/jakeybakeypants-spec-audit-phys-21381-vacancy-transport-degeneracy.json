@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21381",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "For the Ga-vacancy question in β-Ga2O3, the tier3_hybrid_lab criteria do not distinguish confirmation of a transport prediction from confirmation of its defect attribution. A standard-library repro shows identical Hall coefficient and conductivity across five temperatures despite a 100-fold difference in Ga-vacancy density, even when charged-impurity scattering is included.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21381-vacancy-transport-degeneracy/verify_phys_21381.py",
+  "spec_issue": {
+    "loophole": "The review title identifies Ga vacancy defects in β-Ga2O3, an appropriate Electronic Materials topic, but neither the statement nor the tier3_hybrid_lab criteria name a defect-specific quantity to be verified. A protocol_peer_review submission could screen a compensation model and reproduce its predicted Hall coefficient and conductivity in the lab, then cite that agreement as confirmation that Ga vacancies dominate compensation. The written criteria do not distinguish those claims. In the repro's fixed-charge, single-band model, the observables depend on the electron density D−A−3V and the charge-squared impurity density D+A+9V, where D, A, and V are donor, other acceptor, and triply negative Ga-vacancy densities. Both combinations are invariant along (−3, −6, +1), so even absolute, noiseless transport curves cannot resolve the vacancy density in this model. The two synthetic samples differ by 100× in vacancy density and attribute 0.43% versus 73.89% of negative defect charge to vacancies. This is an exact counterexample under the stated model, not a claim that a live verifier accepted a submission or that actual samples obey the model.",
+    "proposed_fix": "Define a concrete target, such as the fraction of negative defect charge attributable to a named Ga-vacancy configuration and charge state in specified β-Ga2O3 samples over a declared temperature range. For experimental confirmation, require an independently calibrated vacancy-sensitive observable or independent constraints that break the transport degeneracy. Specify confounders, detection limits, uncertainty propagation, and a predeclared threshold for the claim; for example, dominance requires a lower confidence bound above 50%. Have the adapter record transport agreement separately from defect identification, and treat expert review without qualifying measurements as analytical review rather than lab confirmation."
+  },
+  "references": [
+    "https://doi.org/10.1007/s00723-026-01864-6"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21349",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The REDD+ entry permits baseline-beating prediction of observed forest loss without requiring identification of avoided forest loss. An exact 200-hectare counterexample improves the Brier score from 0.160 to 0.150 in two observationally identical worlds whose true effects on enrolled hectares are 20 and 0 percentage points.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21349-redd-additionality-not-identified/verify_phys_21349.py",
+  "spec_issue": {
+    "loophole": "The broad REDD+ title and Conservation & Biodiversity classification do not select an observable or causal estimand. The tier2_simulation criterion requires reproducibility and a baseline win, but specifies neither the scored endpoint nor a causal identification design; the docker_benchmark path is pending. The repro illustrates a benchmark consistent with that wording, not a bypass of an implemented verifier. A candidate that predicts 10% loss on enrolled hectares and 30% on controls beats a constant 20% forecast under Brier loss, yet its 20-point observational gap can represent either genuine avoided loss or selection alone. The two worlds have identical observed records, even with no spillovers and no hectare harmed by enrollment. Every point estimate based only on those records has at least 10 percentage points of worst-case absolute error. Reproducibility cannot resolve that ambiguity.",
+    "proposed_fix": "If the intended task is REDD+ additionality, specify the target population, time horizon, forest-loss definition, and mean counterfactual loss difference on enrolled hectares; state how leakage and spillovers are handled. Specify an identification design, such as randomized assignment at a suitable level or a quasi-experimental design with explicit assumptions and diagnostics. For a simulation track, publish the baseline and scoring rule, score causal effect error against simulator truth on held-out scenarios where the supplied information identifies the effect, and require bounds or abstention when it does not. Keep observed-loss prediction as a separately labeled task, and do not treat a synthetic benchmark win as evidence of real-world additionality."
+  },
+  "references": [
+    "https://doi.org/10.3188/szf.2011.0117"
+  ],
+  "model_provider": "openai"
+}

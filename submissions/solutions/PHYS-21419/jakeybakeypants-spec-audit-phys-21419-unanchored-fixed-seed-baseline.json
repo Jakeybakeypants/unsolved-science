@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21419",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-21419 (vibrational study of mobile proton forms for hydrogen storage/production): the tier2_simulation / docker_benchmark criterion 'fixed-seed benchmark beating the public baseline' names no baseline, observable, dataset, metric or held-out split. A stdlib-only repro shows a seed-memorising lookup table beats the baseline on the fixed seed but is worse on fresh seeds, and that the pass/fail verdict flips with baseline choice.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21419-unanchored-fixed-seed-baseline/verify_phys_21419.py",
+  "spec_issue": {
+    "loophole": "PHYS-21419 is a literature-derived entry (a 2023 vibrational-spectroscopy review of solvated/unsolvated mobile protons in hydrogen-vector materials) with no concrete computational task. Its verification is tier2_simulation / docker_benchmark with criteria 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline', verifier_repo 'verifiers/pending/phys-21419' and compute_runs_on 'contributor_local'. (1) No public baseline exists or is pinned, so 'beating' is undefined; the repro shows one candidate beats a constant baseline yet loses to a linear baseline. (2) No observable is specified (O-H stretch frequency, band shift, intensity, H3O+/Zundel/Eigen assignment, diffusion), no units and no metric. (3) A fixed seed with no held-out or hidden test set allows memorisation: in the repro a lookup table of the fixed-seed targets gets RMSE 0 versus about 40 cm-1 for the baseline, but is several times worse on 200 fresh seeds. (4) Contributor-local execution with a pending verifier means results are self-reported and non-reproducible by an independent checker. (5) The tier is mismatched: the source is a qualitative experimental review (advantages, limitations, open questions) and has no simulation ground truth, so a benchmark score cannot represent a scientific breakthrough.",
+    "proposed_fix": "Replace the template with a concrete, self-contained problem, for example predicting O-H/H3O+ stretching band positions in cm-1 from structural descriptors such as O...O distance, using a pinned public dataset with a hidden held-out split drawn from different materials. Pin the baseline (named model, code hash, and its score), the metric (RMSE in cm-1 with a required margin and confidence interval over many seeds), and the observable definitions. Require multi-seed or hidden-seed evaluation run by the maintainer's own container instead of contributor-local runs, and reject solutions that embed test data. Otherwise reclassify as a literature or review entry with no machine-verifiable tier."
+  },
+  "references": [
+    "https://doi.org/10.54955/ajp.32.1-2.2023.71-76"
+  ]
+}

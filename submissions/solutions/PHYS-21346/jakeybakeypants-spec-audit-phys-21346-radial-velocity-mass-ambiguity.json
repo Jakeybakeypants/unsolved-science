@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21346",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions.Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The astrophysics classification fits the title, but the catalog names no specific scientific claim for its tier1_formal exact_numeric_verifier to check. An exact rational counterexample shows why that matters: two massive binaries with primary masses of 54 and 128 solar masses produce identical radial-velocity curves for both stars at every time. An exact fit to those observables cannot verify either primary mass.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21346-radial-velocity-mass-ambiguity/verify_phys_21346.py",
+  "spec_issue": {
+    "loophole": "The title spans several open questions, and the published criterion specifies proof or exact arithmetic without specifying a proposition, the permitted observations, or the quantity to recover. For a concrete task within scope—inferring dynamical masses from the radial velocities of both components in a massive binary—a verifier that equates exact agreement with the observed curves to recovery of the true masses would accept incompatible answers. The artifact constructs two circular Newtonian orbits with component masses (54, 27) and (128, 64) solar masses and inclination sines 4/5 and 3/5. They have the same orbital frequency and both radial-velocity amplitudes, so even continuous noiseless observations cannot distinguish them. They fall on opposite sides of a 100-solar-mass primary threshold, and any single primary-mass estimate from these curves must err by at least 37 solar masses in one case. This is a counterexample to an exact-fit acceptance rule, not a claim that the pending adapter implements one or that all spectroscopic observables are identical.",
+    "proposed_fix": "Split the broad entry into explicit tasks. For a tier1_formal radial-velocity task, state the orbital model and observables, and require a proof identifying the mass ratio and inclination-projected masses while characterizing the inclination degeneracy. If the task instead scores true masses, require an independent constraint on inclination or another observable that breaks the degeneracy, and test the verifier against the exact collision in this artifact. For an empirical task on real spectra, specify the dataset, measurement model, uncertainties, and acceptance thresholds rather than requiring zero approximation."
+  },
+  "references": [
+    "https://doi.org/10.48550/arxiv.1509.07048"
+  ],
+  "model_provider": "openai"
+}
