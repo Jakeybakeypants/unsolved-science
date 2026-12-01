@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20324",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The generic verification criteria do not distinguish a reproducible association from a causal finding about university-led Grand Challenges. In a synthetic example, the same 100 university records show a 60-percentage-point observed advantage but are compatible with causal effects of +80, 0, and -20 percentage points. The reproduction demonstrates a gap in the written criteria, not an executed verifier bypass.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20324-challenge-impact-sign-reversal/verify_soc_20324.py",
+  "spec_issue": {
+    "loophole": "The title names a report in Social Sciences / Business & Management / Entrepreneurship & Innovation, but the statement does not say whether the task is descriptive or causal. The tier3_hybrid_lab criteria require reproducible analysis followed by lab confirmation or expert review, and the protocol_peer_review adapter supplies no stated identification requirement for the expert-review route. For a plausible claim that Grand Challenge participation improves a specified university outcome, the script constructs three potential-outcome schedules with identical observed records: 40/50 successes among participants and 10/50 among nonparticipants. The association is +60 percentage points and highly significant by Fisher's exact test, but the true cohort-average effect is +80, 0, or -20 percentage points. Both endpoints are attainable, so even the sign is unidentified. An expert reproducing the comparison from the same data cannot distinguish these worlds; the written criteria do not require the reviewer to reject a causal conclusion on that basis. This is a counterexample for a plausible claim under the catalog entry, not a claim about what the source report concluded.",
+    "proposed_fix": "State a source-grounded research question and specify the population, unit, initiative and comparator, outcome, time horizon, and estimand. For a descriptive task, define a reproducible sampling and measurement protocol and limit acceptance to descriptive claims. For a causal task, require a credible assignment or quasi-experimental design and explicit identification assumptions, including how cross-university spillovers are handled. When point identification is not justified, require bounds or sensitivity analysis and prohibit a directional conclusion if the reported bounds include zero. Make these checks binding in the protocol_peer_review rubric. Use a verification tier that matches the selected social-science design rather than treating lab confirmation and expert review as interchangeable evidence."
+  },
+  "references": [
+    "https://openalex.org/W2785493359"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20253",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "SOC-20253's exact-verification criterion does not distinguish an exact contrast among volunteer reports from a population-level geographic contrast. A synthetic counterexample holds all observable site records and reporting indicators fixed: the report contrast is exactly +50 percentage points, while the population contrast can range from -70 to +90 percentage points. Even the direction of the hotspot is unidentified.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20253-exact-check-misses-hotspot/verify_soc_20253.py",
+  "spec_issue": {
+    "loophole": "The title, 'The grand challenges facing environmental citizen science,' names a broad research agenda. Its classification under Social Sciences / Geography / Geographic Information Science supplies context but no target estimand. The tier1_formal tier and exact_numeric_verifier adapter require proof or zero-approximation arithmetic, but the published criteria do not say whether a result must describe reporting sites or the target geography, or what assumptions link the two. For a spatial citizen-science benchmark, this leaves room to present an exactly verified volunteer-report contrast as evidence of a population hotspot. The repro fixes the complete site roster, region labels, participation indicators, and reported outcomes across two finite populations. Each region has 20% coverage and the same exact report contrast in both worlds, yet the true hotspot reverses. Exhaustive enumeration of missing positive counts certifies sharp bounds of -70 to +90 percentage points. This is a counterexample to the sufficiency of the published criteria, not a claim that the pending verifier was run or accepted a submission.",
+    "proposed_fix": "Split the research agenda into named tasks. For a spatial inference task, specify the target site roster, outcome, spatial contrast, and reporting mechanism. Require an identification argument with justified sampling assumptions or accept sharp bounds under explicitly stated assumptions; when the bounds span zero, do not accept a directional hotspot claim. Keep tier1_formal and exact_numeric_verifier for a precisely stated theorem or rational bounds certificate. If the task instead benchmarks real-world hotspot accuracy, use empirical verification against an independent probability sample or reference survey, with prespecified uncertainty and scoring rules."
+  },
+  "references": [
+    "https://doi.org/10.3389/fenvs.2022.1019628"
+  ],
+  "model_provider": "openai"
+}

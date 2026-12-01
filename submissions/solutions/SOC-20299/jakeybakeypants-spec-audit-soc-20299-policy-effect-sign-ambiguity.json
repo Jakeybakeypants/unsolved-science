@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20299",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "SOC-20299 is classified under Public Administration & Policy and titled “Policy-driven projects: Empowering the world to confront grand challenges”. Its published verification criteria allow expert review after reproducible analytical screening but specify no causal identification requirement for policy impact claims. Two populations with identical individual-level exposure and outcome records both show a 60 percentage point observed advantage, while their true average causal effects are +80 and −20 percentage points.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20299-policy-effect-sign-ambiguity/verify_soc_20299.py",
+  "spec_issue": {
+    "loophole": "The entry names a policy research area but specifies no intervention, comparator, outcome, or estimand. Under tier3_hybrid_lab, the protocol_peer_review adapter permits expert review following reproducible screening. The criteria do not require reviewers to establish causal identification before accepting a policy impact claim. A contributor could present an exposed-versus-unexposed outcome difference as evidence of policy benefit. The reproduction gives the same 100 individual records to either review, including 40 successes among 50 exposed units and 10 successes among 50 unexposed units. Completing the missing binary potential outcomes yields sharp average-effect bounds from −20 to +80 percentage points. Independent reruns or review of those records alone cannot determine the effect's sign. This demonstrates an ambiguity in the published criteria. The pending verifier's implementation was not assessed.",
+    "proposed_fix": "Define the intervention, comparator, assignment unit, target population, outcome, follow-up window, and causal estimand. For claims of benefit, require a credible identification design such as randomized rollout or a specified quasi-experiment with explicit assumptions, diagnostics, sensitivity analysis, and uncertainty estimates. Set a prespecified decision threshold and require the corresponding uncertainty interval or assumption-qualified bounds to clear it. Specify which design documentation and data the expert-review stage must independently check. When the available evidence supports only an association, limit the accepted claim to that association."
+  },
+  "model_provider": "openai"
+}

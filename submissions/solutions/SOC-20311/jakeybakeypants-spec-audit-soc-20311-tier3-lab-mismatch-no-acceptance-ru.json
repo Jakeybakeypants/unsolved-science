@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20311",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of SOC-20311 ('Mavericks and Diplomats', Organization Science 2024). The entry pairs a boilerplate statement with tier3_hybrid_lab / protocol_peer_review whose criteria demand lab confirmation OR expert review but define no acceptance rule. A stdlib-only repro shows the statement shares only the subfield label with the title, the criteria contain no thresholds, quorum or numbers, and the null-submission acceptance probability swings from 0.00032 to 0.67 depending on the unstated aggregation rule.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "SOC-20311 has four verified defects. (1) The statement is a generic template and names no concrete open question from the source paper; of the title's content words, only 'entrepreneurship' appears in it, so nothing about mavericks, diplomats, grand challenges, or bridging commercial and institutional entrepreneurship is formalized. (2) The tier/domain/adapter combination does not fit: tier3_hybrid_lab promises a lab stage, but the paper is a conceptual management-science study with no wet-lab assay, and the criteria say 'experimental lab confirmation OR expert review', so the lab stage is optional and the tier collapses to unstructured expert review. The 'in-silico / analytical screening' stage names no dataset, model, or artifact. verifier_repo is the placeholder verifiers/pending/soc-20311. (3) The criteria contain no numbers, thresholds, rubric, reviewer count, quorum, conflict-of-interest or independence rule, or baseline. The repro shows that a content-free submission with a per-reviewer approval probability of 0.2 and 5 reviewers is accepted with probability 0.672 under any-one-approves, 0.058 under majority and 0.00032 under unanimity, a spread of over 2000x. (4) A submitter who picks their own panel (approval probability 0.9) is accepted under majority rule with probability 0.991, and compute_runs_on=contributor_local gives no independent execution. The pass/fail verdict is therefore set by an unspecified aggregation rule and reviewer selection, not by the quality of the submission.",
+    "proposed_fix": "Replace the template with one concrete, falsifiable question taken from the source paper, for example a testable hypothesis on when commercial versus institutional entrepreneurs succeed on a grand-challenge outcome, with a defined dataset and estimand. Reclassify the tier to an empirical or analytical tier with a deterministic verifier (pre-registered analysis script, public data, effect-size and CI thresholds, held-out replication). If peer review is kept, specify a fixed number of reviewers independent of the submitter and assigned by maintainers, a rubric with numeric scores, an explicit aggregation rule and quorum, and conflict-of-interest exclusions. Remove the optional 'or' that makes the lab stage vacuous, and replace the pending verifier_repo with a real one."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20311-tier3-lab-mismatch-no-acceptance-ru/verify_soc_20311.py",
+  "references": [
+    "https://doi.org/10.1287/orsc.2020.13810"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20323",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "SOC-20323 asks whether innovation policy should target diverse R&I actor constellations, but its benchmark criterion does not distinguish historical portfolio performance from the effect of changing portfolio composition. An exact counterexample gives two worlds with identical historical records and the same independently validated 70% baseline. The mixed portfolio scores 90% on its historical cases, yet adopting it across the same eligible population raises success by 20 percentage points in one world and lowers it by 25 in the other.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20323-actor-mix-ranking-reversal/verify_soc_20323.py",
+  "spec_issue": {
+    "loophole": "For the policy comparison posed by the title, the relevant quantity is the change in outcomes when the same eligible population is assigned a mixed rather than homogeneous R&I portfolio at equal cost. The Public Economics entry's tier2_simulation criterion does not identify this quantity: it requires a reproducible simulation or fixed-seed win, but does not specify how historical assignment is separated from policy effects. A benchmark permitted by that wording can score the mixed portfolio on the units historically selected to receive it. The exact reproduction holds all logged assignments and outcomes fixed and even holds the true homogeneous-policy baseline fixed at 70%. The mixed portfolio scores 90% on its logged cases in both worlds, but its success rate under population-wide adoption is 90% in one world and 45% in the other. Thus the apparent 20-point win can conceal a 25-point loss. Docker and fixed seeds can reproduce the score, not identify the counterfactual. This is a counterexample to the published acceptance criterion, not a claim about the behavior of the pending adapter.",
+    "proposed_fix": "Specify the eligible population, actor categories and portfolio policies, equal-budget constraint, outcome and time horizon, and the population-level policy contrast. Require a held-out comparison with randomized portfolio assignment at the appropriate unit, accounting for spillovers in the design, or require an explicit observational identification argument with overlap checks and sensitivity bounds. Predeclare a minimum lift and uncertainty threshold against a named baseline on the same target population. If the Docker verifier uses only simulated outcomes, publish the intervention semantics and simulator assumptions, test across plausible assignment and response models, and label any win as simulation-conditional rather than evidence of real-world policy superiority."
+  },
+  "references": [
+    "https://doi.org/10.1080/13662716.2022.2112397"
+  ],
+  "model_provider": "openai"
+}

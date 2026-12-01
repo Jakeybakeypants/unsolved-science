@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20317",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of SOC-20317 (a 2019 business-management review question on sustainable entrepreneurship): the tier3_hybrid_lab / protocol_peer_review criteria require 'experimental lab confirmation or expert review' for a social-science literature question. They contain no estimand, dataset, metric, threshold or reviewer rubric, so a literal verifier accepts any claim, including contradictory ones.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "SOC-20317 wraps a review-style question ('What Do We Know and How Do We Move Forward?') in a generic catalog template. (1) Tier/domain mismatch: tier3_hybrid_lab promises 'experimental lab confirmation', which has no meaning for a Social Sciences / Entrepreneurship problem, so stage 2 reduces to the 'or expert review' branch. (2) The criteria contain zero digits and no metric, estimand, dataset, effect-size, reviewer-count or rubric vocabulary, and the statement does not reuse any content word of the title, so no concrete problem is posed. (3) Stage 1 ('reproducible in-silico / analytical screening') names no object to screen, so determinism of any computation satisfies it. (4) verifier_repo is 'verifiers/pending/soc-20317' and compute runs on contributor_local, so the stage 2 decision is a self-reported flag. The attached script implements the literal criteria: 1000/1000 random-noise strings pass with expert_review=True, and a claim and its exact negation both pass. Only the self-reported boolean separates accepted from rejected inputs.",
+    "proposed_fix": "Replace the review title with one concrete, falsifiable question from the source paper (for example a specific hypothesis on a named, public dataset with a stated estimand, effect-size or confidence criterion and a pre-registered analysis script). Move it to a tier and adapter that match the domain, such as a deterministic analytical or dataset verifier. If peer review is kept, specify the number and independence of reviewers, a written rubric, a pass quorum, and a maintainer-run check rather than a contributor-supplied flag. Remove the 'experimental lab confirmation' stage."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20317-tier3-lab-mismatch-vacuous-criteria/verify_soc_20317.py",
+  "references": [
+    "https://doi.org/10.59588/2243-786x.1204"
+  ]
+}

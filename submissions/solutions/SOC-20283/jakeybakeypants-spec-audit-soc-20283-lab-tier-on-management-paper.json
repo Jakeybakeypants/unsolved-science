@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20283",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of SOC-20283 (Strategic Management process model for accountability in multi-stakeholder initiatives). The entry uses tier3_hybrid_lab although the topic has no wet-lab referent. Its 'lab confirmation OR expert review' criteria make the lab stage optional. No observable, dataset, threshold or rubric is defined, so the verdict does not depend on whether a claim is true. The repro script is stdlib-only.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "SOC-20283 wraps a 2020 Business Ethics (Strategic Management) paper on accountability relationships in multi-stakeholder initiatives. It is assigned verification.tier=tier3_hybrid_lab with adapter protocol_peer_review. (1) Tier/domain mismatch: the criteria demand 'experimental lab confirmation', but the problem is a qualitative organizational process model with no physical or wet-lab observable. (2) The criteria read 'screening followed by experimental lab confirmation or expert review', so a submission with no lab data passes through the expert-review branch. The repro script shows lab_confirmation=False with expert_review=True passes. (3) The statement is a generic catalog template. It names no concrete open problem, observable, units, dataset or sampling frame, effect-size threshold, null model, reviewer count, quorum or rubric (0 of 8 identifiability fields are present). The in-silico/analytical screen can therefore only check a self-reported flag. In the repro, 1000 claims and their exact negations all pass, giving 0 bits of mutual information between verdict and claim truth. (4) verifier_repo is 'verifiers/pending/soc-20283', so no executable verifier exists and the outcome rests on unspecified human judgment.",
+    "proposed_fix": "Extract one concrete, falsifiable research question from the source paper (doi 10.1111/beer.12325), for example a testable proposition about which accountability mechanisms (upward, downward, horizontal) predict MSI performance. Reclassify the tier to a non-lab expert-review or empirical-social-science tier. Specify the operationalized constructs, the dataset or case-sampling frame, the coding scheme with an inter-rater agreement threshold (e.g. Cohen's kappa >= 0.7), a null or competing model, a pre-registered effect-size or falsification criterion, and a fixed reviewer rubric with a minimum number of independent reviewers and a quorum. Remove the 'or' in the criteria, or define precisely which branch applies, and ship a real verifier instead of the pending placeholder."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20283-lab-tier-on-management-paper/verify_soc_20283.py",
+  "references": [
+    "https://doi.org/10.1111/beer.12325"
+  ]
+}

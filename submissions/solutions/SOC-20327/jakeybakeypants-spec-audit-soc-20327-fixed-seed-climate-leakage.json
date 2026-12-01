@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20327",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The tier2_simulation criterion for Grand Challenges for Climate Risk Management allows a fixed-seed benchmark to serve as sole evidence of improvement. In an exact flood-protection cost example, an outcome lookup indexed by public scenario ID cuts the public score by 75% yet raises expected cost by 50% when outcomes are unknown at decision time.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20327-fixed-seed-climate-leakage/verify_soc_20327.py",
+  "spec_issue": {
+    "loophole": "The title and Environmental & Energy Economics classification do not specify which decision is being benchmarked, what information is available when it is made, or what loss is scored. The published tier2_simulation criterion permits a fixed-seed benchmark that beats a public baseline but does not require an outcome-blind evaluation. The docker_benchmark adapter and contributor-local execution provide reproducibility, not an information barrier. The synthetic repro sets protection cost to 3, unprotected flood loss to 20, and flood probability to 1/4 at every row in a fresh evaluation. Always protecting is optimal with no predecision signal and costs 3 per row. A frozen public-outcome lookup protects only the flooded rows and scores 0.75 on the public fixture. Without access to fresh outcomes, it scores 4.50 in expectation, computed exactly over scenario shifts with the same row-wise flood probability. This demonstrates a counterexample admitted by the written criterion, not a bypass of an inspected verifier; the catalog lists a pending verifier path.",
+    "proposed_fix": "Define a concrete climate-risk decision task, predecision inputs and timing, scenario distribution, baseline, economic loss, and success threshold. Use public fixed seeds for reproducibility and development only. Freeze the submitted container before maintainers evaluate it on private, representative scenarios; give the policy only permitted predecision information and score committed actions outside the container using withheld outcomes. Require a prespecified improvement over the baseline with uncertainty assessed using the scenario sampling units, and keep a separate holdout for repeated submissions."
+  },
+  "model_provider": "openai"
+}

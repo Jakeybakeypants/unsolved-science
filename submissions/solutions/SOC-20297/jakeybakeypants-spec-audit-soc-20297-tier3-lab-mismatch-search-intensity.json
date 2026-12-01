@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20297",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of SOC-20297 (cancer grand challenges, scientific and digital search intensity): the tier3_hybrid_lab / protocol_peer_review verification is mismatched to a management-science literature topic, the construct 'search intensity' is undefined, and the criteria's 'lab confirmation or expert review' has no threshold. A stdlib-only repro shows sign-flipping operationalizations and a multiplicity exploit.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "SOC-20297 has no concrete problem statement, only a catalog template, and its verification block is internally mismatched. (1) tier3_hybrid_lab requires 'experimental lab confirmation or expert review', but the source paper is an empirical management study with no wet-lab analogue. The OR branch reduces stage 2 to unfalsifiable expert review. verifier_repo is verifiers/pending/soc-20297, so nothing is machine-checkable, and the literal criteria accept contradictory claims (repro Part C). (2) 'Scientific and digital search intensity' is not operationalized. The repro shows that on identical data, absolute scientific search volume correlates about +0.9 with conversion while scientific share of total search correlates about -0.4, so a submission can assert either sign and still match the spec (Part A). (3) There is no pre-registered metric, outcome definition, dataset, or multiplicity rule. Under pure noise, the best of 40 operationalizations gives a nominally significant effect in about 87% of datasets (Part B). (4) There are no identifiability constraints separating search intensity from firm size or capability confounding, and no causal-identification requirement.",
+    "proposed_fix": "Reclassify verification to an empirical or statistical adapter instead of tier3_hybrid_lab and remove the 'lab confirmation' branch. Specify a fixed public dataset, an exact definition of scientific and digital search intensity (for example, counts and shares of non-patent literature citations and web or database searches per invention), a fixed outcome (invention-to-innovation conversion), and a pre-registered model with size and capability controls. Require reporting of results under all candidate operationalizations with multiplicity correction. Replace expert review with a numeric acceptance test, such as a minimum effect size with confidence interval on held-out data, and implement the verifier in verifiers/ instead of leaving it pending."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20297-tier3-lab-mismatch-search-intensity/verify_soc_20297.py",
+  "references": [
+    "https://doi.org/10.1111/jpim.12701"
+  ]
+}

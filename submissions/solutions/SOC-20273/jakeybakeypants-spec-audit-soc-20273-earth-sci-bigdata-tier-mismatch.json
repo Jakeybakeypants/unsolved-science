@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20273",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of SOC-20273 ('Grand Challenges' in Big Data and the Earth Sciences, BAMS 2018): the geoscience perspective paper is filed under Social Sciences / Business & Management, is paired with a tier3_hybrid_lab / protocol_peer_review verifier that has no code, and has a catalog statement and criteria with no concrete problem or checkable quantity. The repro script demonstrates each issue.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20273-earth-sci-bigdata-tier-mismatch/verify_soc_20273.py",
+  "spec_issue": {
+    "loophole": "Four defects, each demonstrated by the repro script. (1) Taxonomy mismatch: the title and source (DOI 10.1175/bams-d-17-0304.1, Bulletin of the American Meteorological Society) are about big data in the Earth sciences, but the entry is classified Social Sciences > Business & Management > Information Systems & Digital Business. The title shares zero tokens with the field/subfield labels. (2) No concrete problem: the statement is a generic template ('Peer-reviewed open frontier ... Ready for anti-loophole formalization') that shares no content word with the paper title. It states no question, observable, metric, threshold or dataset; the criteria contain none of the standard metric terms. (3) Tier/verifier mismatch and vacuous logic: tier3_hybrid_lab demands 'experimental lab confirmation', but the source is a community perspective on data infrastructure with no wet-lab entity. The only escape is the 'or expert review' clause. The adapter protocol_peer_review has verifier_repo 'verifiers/pending/soc-20273', so no code checks anything, and each stage reduces to a self-asserted flag. Under the literal rule stage1 AND (lab OR expert), an empty submission and two mutually contradictory submissions are all accepted, while an honest, fully reproducible in-silico result with no expert flag is rejected. (4) Because 'reproducible in-silico / analytical screening' is not tied to any artifact, input format, seed or pass condition, it cannot be audited, and compute_runs_on=contributor_local means nothing is re-executed.",
+    "proposed_fix": "Reclassify the entry under Earth & Environmental Sciences (e.g. Geoinformatics / Data Science for Earth Systems), or justify the Business & Management label. Replace the template statement with one concrete, self-contained question extracted from the paper, such as a specific data-infrastructure or reproducibility challenge, with a defined input schema, metric, numeric acceptance threshold and held-out data. Downgrade the tier to a computational or expert-review tier with a real adapter, or implement the verifier in verifiers/ with deterministic checks. Remove the 'lab confirmation or expert review' disjunction, or require named reviewers with a recorded rubric and conflict-of-interest checks, and reject submissions that contradict each other without a decision rule."
+  },
+  "references": [
+    "https://doi.org/10.1175/bams-d-17-0304.1"
+  ]
+}

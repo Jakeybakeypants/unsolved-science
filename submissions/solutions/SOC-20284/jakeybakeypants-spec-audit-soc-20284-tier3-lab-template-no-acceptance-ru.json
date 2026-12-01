@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20284",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of SOC-20284 (Grand Challenges research agenda for scholarly communication): the tier3_hybrid_lab / protocol_peer_review pairing uses a generic template that has no acceptance rule and is a lab-tier mismatch for a library-science agenda. A stdlib-only repro shows a literal-reading verifier accepts 100% of content-free payloads.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20284-tier3-lab-template-no-acceptance-ru/verify_soc_20284.py",
+  "spec_issue": {
+    "loophole": "SOC-20284 wraps a broad research agenda (DOI 10.21428/62b3421f) as tier3_hybrid_lab with adapter protocol_peer_review and the generic criteria 'Two-stage validation: reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review.' Four defects follow. (1) The statement poses no concrete question, hypothesis, or target quantity; it is a citation-count template. (2) The criteria contain zero numeric thresholds, metrics, datasets, seeds, reviewer quorum, or rubric, and stage 1 has no defined input format, so only a self-asserted 'reproducible' flag is checkable. (3) Stage 2 is 'lab confirmation OR expert review'. No experimental lab applies to scholarly communication, so the stage reduces to one reviewer's say-so and tier3 collapses into an unstructured opinion vote. (4) verifier_repo is a 'pending' placeholder and compute_runs_on is contributor_local, so nothing is reproducible or auditable. The attached script implements the only literal reading of the criteria. It accepts 2000 of 2000 random word-salad payloads, accepts mutually contradictory answers equally, and cannot distinguish a lab-free submission from a lab-confirmed one.",
+    "proposed_fix": "Replace the agenda with one or more concrete, falsifiable sub-problems, for example a bibliometric claim with a named dataset (an OpenAlex snapshot), a defined estimand, and a numeric tolerance. Reclassify the tier to a computational or expert-rubric tier and remove the lab stage. Specify a fixed payload schema, a reviewer quorum (at least 3 independent reviewers with a published rubric and an agreement threshold), and a seeded reproducibility check. Publish the verifier in place of the pending stub."
+  }
+}

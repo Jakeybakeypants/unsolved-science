@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20260",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of SOC-20260 (grand-challenges funding programs and researcher agendas): the statement is a metadata template with no concrete problem, the tier3_hybrid_lab verification demands a lab stage that cannot exist for this social-science topic, and the only machine-checkable predicate (reproducibility) accepts any claim.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "SOC-20260 has four defects, demonstrated in the repro script. (1) The statement is a fill-in template: it is regenerated exactly from field, subfield, year and citation count. It contains no research question, observable, population or acceptance threshold. (2) Tier/domain mismatch: verification.tier is tier3_hybrid_lab and the criteria require 'experimental lab confirmation or expert review'. The topic is how researchers interpret funding policy (Social Sciences, Business & Management), where no wet-lab or in-silico screening stage is defined. (3) Stage 1 is 'reproducible in-silico / analytical screening' with no defined input, output or metric, and the verifier_repo is the placeholder verifiers/pending/soc-20260. The only checkable property is therefore reproducibility, which any deterministic script satisfies. In the repro, 1000 of 1000 arbitrary claims pass, including mutually contradictory ones ('increase' vs 'decrease'). (4) Stage 2 is disjunctive ('lab confirmation or expert review'), and the protocol_peer_review adapter has no rubric, so acceptance depends on reviewer thresholds. Reviewer shopping lets a near-zero-quality submission pass.",
+    "proposed_fix": "Replace the template statement with one concrete, falsifiable question from the source paper (doi:10.1080/23299460.2020.1744401). Examples are a specified survey or interview-coding protocol, a named public dataset, and a pre-registered estimand such as the share of researchers who reframe agendas toward grand-challenge language, with a tolerance. Re-tier the problem as expert-review or literature/data-based, not tier3_hybrid_lab, and remove the lab-confirmation requirement. Ship a real verifier replacing verifiers/pending/soc-20260 that checks a fixed rubric (coding scheme, inter-rater agreement threshold such as Cohen's kappa >= 0.7, pre-registered hypotheses, held-out data). Require at least 3 independent blinded reviewers with a quorum, make stage 2 conjunctive with stage 1, and ensure stage 1 tests a claim-dependent metric rather than bare reproducibility."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20260-tier3-lab-template-vacuous-verifier/verify_soc_20260.py",
+  "references": [
+    "https://doi.org/10.1080/23299460.2020.1744401"
+  ]
+}

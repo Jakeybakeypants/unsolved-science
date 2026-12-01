@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20268",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of SOC-20268 ('Action research for impact in addressing the grand challenges'): a hybrid wet-lab verification tier is applied to a social-science action-research topic, the statement is generic template text with no concrete problem, and the criteria define no measurable pass/fail condition, so a literal verifier accepts contradictory claims.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "SOC-20268 has three defects. (1) Tier/domain mismatch: verification.tier is 'tier3_hybrid_lab' and the criteria demand 'in-silico / analytical screening followed by experimental lab confirmation or expert review', but the problem is Social Sciences > Business & Management > Organizational Behavior & HR (action research on grand challenges). There is no bench assay or in-silico screen for it, so stage 2 reduces to the unspecified 'or expert review' branch. (2) The statement is catalog boilerplate ('Peer-reviewed open frontier... Ready for anti-loophole formalization'). It never mentions action research, impact, or grand challenges, and it poses no concrete open question, so there is nothing to falsify. (3) The criteria contain no numeric threshold, metric, dataset, sample size, rubric, reviewer count, or baseline, and verifier_repo is a 'pending' placeholder. A literal implementation (stage 1 = any non-empty analysis, stage 2 = a lab or expert-review flag) passes contradictory claims ('action research raises impact' and 'lowers impact'), unrelated filler, and self-attested reviews alike. The attached script demonstrates all of this deterministically.",
+    "proposed_fix": "Replace the template statement with one concrete, falsifiable question from DOI 10.1177/14761270241270913, for example a pre-specified operationalization of 'impact' with measurable outcomes, a named comparison design and a minimum number of independent case studies. Reclassify the tier to a human-review or empirical-evidence tier appropriate to social science instead of a lab tier. Specify a rubric with explicit pass thresholds, a minimum number of independent blinded expert reviewers, and a requirement for public data or protocol pre-registration. Replace the 'pending' verifier_repo with an implemented adapter that rejects self-attested review flags."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20268-lab-tier-on-action-research/verify_soc_20268.py",
+  "references": [
+    "https://doi.org/10.1177/14761270241270913"
+  ]
+}

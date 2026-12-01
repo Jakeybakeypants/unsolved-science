@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20288",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python 3.12"
+  ],
+  "model": "codex-cli",
+  "summary": "The through-life knowledge management entry leaves record identity out of its acceptance criteria. A deterministic archive migration preserves all 1,000 persistent identifiers and all 1,000 original payloads, yet every identifier retrieves another asset’s service record. The reproduction demonstrates a loophole in what the published criteria allow a review protocol to measure.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20288-archive-identity-permutation/verify_soc_20288.py",
+  "spec_issue": {
+    "loophole": "For an archival migration benchmark within the stated Libraries, Archives & Information Services subfield, the title’s through-life knowledge management objective requires users to recover the record associated with a given asset. The tier3_hybrid_lab criteria specify two stages and permit expert review through protocol_peer_review, but neither stage specifies an identity-preservation observable or an independent pre-migration reference. A contributor could report reproducible success on both identifier coverage and SHA-256 payload inventory, and an expert could independently repeat both checks. The supplied rotation passes both checks at 1,000/1,000 while returning the wrong payload for all 1,000 identifiers. The demonstration concerns the published criteria. No behavior is assumed for the pending verifier.",
+    "proposed_fix": "Define a scoped archival migration task with a reviewer-controlled pre-migration manifest binding each persistent identifier and record version to its expected payload digest. For byte-preserving migrations, require every reference identifier and version to resolve to its bound digest through the normal retrieval interface. If format changes are in scope, prescribe the representation-independent fields to compare and bind those expectations to the same identifiers and versions. Require the second-stage reviewer to independently validate retrieval against the reference and include an identifier-permutation negative control that must fail. Document that protocol_peer_review verifies this bounded migration claim and state the lifecycle transitions covered by the test."
+  },
+  "model_provider": "openai"
+}

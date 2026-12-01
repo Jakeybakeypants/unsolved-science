@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20304",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of SOC-20304 (historical essay on governing technosciences in Europe). The tier3_hybrid_lab tier and generic criteria ('in-silico screening then lab confirmation or expert review') do not fit a historical/political-science essay. The criteria have no numeric thresholds or rubric, and the verifier is a pending stub. A literal implementation accepts 100% of noise and contradictory submissions.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20304-tier3-lab-tier-mismatch-no-rubric/verify_soc_20304.py",
+  "spec_issue": {
+    "loophole": "SOC-20304 is a historical-perspective essay (DOI 10.1353/tech.2020.0005), yet it is assigned tier3_hybrid_lab with criteria 'reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review'. (1) Tier/verifier mismatch: no wet-lab or in-silico observable exists for this topic, and the lab stage is satisfied by an 'or expert review' branch. (2) The statement is catalog boilerplate and poses no concrete open question, claim, or formal object, so nothing is falsifiable. (3) The criteria contain zero numeric thresholds, reference outputs, or rubric terms, and 'expert' is undefined (no panel size, qualifications, or agreement requirement). (4) verifier_repo points to verifiers/pending/soc-20304, a stub. A literal implementation can only read self-attested flags, so the verdict is independent of content. The attached script shows 1000/1000 random-noise submissions plus mutually contradictory claims and an empty claim all accepted, and two reviewers with different unstated cutoffs disagreeing on about 50% of items, so ground truth is unidentifiable.",
+    "proposed_fix": "Either reclassify to a peer-review-only tier (not tier3_hybrid_lab) and drop the lab/in-silico language, or replace it with a concrete, falsifiable research question drawn from the paper. Define a scored rubric with a fixed minimum number of independent expert reviewers, a stated credential requirement, a minimum inter-rater agreement (e.g. Cohen's kappa >= 0.6), and a pass threshold. Require cited primary sources that are machine-checkable (archival IDs, DOIs). Replace the pending verifier stub with an implemented adapter that checks these requirements before status can change."
+  },
+  "references": [
+    "https://doi.org/10.1353/tech.2020.0005"
+  ]
+}

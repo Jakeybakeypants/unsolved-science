@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20261",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python stdlib"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "For SOC-20261, a cross-cultural mental-health comparison can reproduce the entire joint distribution of symptom and lab measurements while getting the direction of the underlying severity difference wrong. The artifact constructs two exactly observationally equivalent models with opposite prevalence contrasts (+27.337 and -27.337 percentage points), showing why the published two-stage criteria need an identification requirement for latent cross-group claims.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20261-cultural-measurement-sign-reversal/verify_soc_20261.py",
+  "spec_issue": {
+    "loophole": "The title bridges cultural neuroscience and global mental health, but the Social Sciences / Social Psychology entry does not specify whether a cross-group claim is about observed scores or an underlying clinical construct. The tier3_hybrid_lab criteria, implemented in the catalog as protocol_peer_review with a pending verifier, require reproducible screening followed by lab confirmation or expert review, but do not require evidence that the measurements share a cross-group scale and origin. In the artifact, one model has a +0.75 latent mean shift and invariant measurement intercepts; the other has a -0.75 shift and group-specific intercepts that exactly offset the difference in all four channels, including a lab readout and its repeat. Both have the same full observable distribution within each group, yet at the same latent threshold their prevalence contrasts differ by 54.675 percentage points and have opposite signs. Independent replication of those same channels cannot adjudicate the claim, even with unlimited data. This is a gap in the published criteria, not a claim that a live verifier or expert panel accepted either model.",
+    "proposed_fix": "Require the protocol to preregister the groups, estimand, measurement model and, for prevalence claims, the clinical threshold. Explicitly distinguish an observed-score contrast from a latent clinical contrast. For the latter, make the second-stage decision contingent on an independently justified cross-group calibration, such as a validated clinical anchor with a specified scale and origin, and require a sensitivity analysis for plausible group-specific measurement bias. If the permitted bias still allows both signs, report the latent contrast as unidentified rather than confirmed. Expert review may assess the calibration evidence but should not substitute for it."
+  },
+  "references": [
+    "https://doi.org/10.1007/s40167-016-0045-4"
+  ],
+  "model_provider": "openai"
+}

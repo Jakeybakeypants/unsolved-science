@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20328",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "Demonstrates a sign-identification gap for a test of binary gender requirements in Grand Challenges–aligned social-work intake. Two synthetic populations have identical reviewed records and the same reproducible +20 percentage-point complete-case result, yet their full-roster changes are −40 and +60 points. The published verification criteria do not require reviewers to distinguish those claims.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20328-binary-gate-missing-pairs/verify_soc_20328.py",
+  "spec_issue": {
+    "loophole": "SOC-20328's title motivates testing whether social-work practices require binary gender classification, but the Sociology / Gender & Sexuality Studies entry does not specify a unit, denominator, or observable. The tier3_hybrid_lab tier and protocol_peer_review adapter require reproducible screening followed by lab confirmation or expert review, without saying what the second stage must verify. Consider a submission claiming improvement across a fixed roster of 100 Grand Challenges–aligned programs, using the ability to complete intake without selecting male or female as a narrow, testable endpoint. Both stages can independently check the same 50 accessible before/after pairs and reproduce a rise from 30/50 to 40/50. All reviewed records and the access mask are identical in two populations where the other 50 pairs change in opposite directions. The full-roster change is −40 points in one and +60 in the other, the sharp bounds absent assumptions about the missing pairs. Thus a positive result for reviewed programs can be presented as a positive roster-wide result without violating any explicit coverage or missingness rule. This is a gap in the published criteria, not a claim that an actual reviewer approved the result.",
+    "proposed_fix": "For an empirical intake benchmark, preregister the program roster, paired versions, endpoint rubric, and denominator. Require the protocol_peer_review second stage to check the roster and coverage independently as well as reproduce the score. Report the complete-case contrast separately from the roster-wide contrast. For any claim of roster-wide improvement with missing pairs, require a prespecified identification analysis; without additional justified assumptions, require the lower bound under worst-case completions to exceed zero. Specify independent documentary or field review as the relevant second-stage evidence for this social-science endpoint, and limit conclusions to the intake requirement tested rather than treating it as a measure of overall gender inclusion."
+  },
+  "references": [
+    "https://doi.org/10.1093/sw/swaa037"
+  ],
+  "model_provider": "openai"
+}

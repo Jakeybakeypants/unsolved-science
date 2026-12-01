@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20294",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of SOC-20294 (Grand Challenges in Biology Education, 2018): the entry uses a catalog template with no concrete problem, assigns tier3_hybrid_lab to an education-research position paper, and its criteria accept any submission via an 'or expert review' branch with no quantitative gate. A stdlib script demonstrates these defects.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20294-tier3-lab-tier-for-education-paper/verify_soc_20294.py",
+  "spec_issue": {
+    "loophole": "Three verified defects. (1) Tier/verifier mismatch: verification.tier is tier3_hybrid_lab and the criteria demand 'in-silico / analytical screening followed by experimental lab confirmation', but the source is a biology-education position paper listing rationales and proposals; it has no computational model or wet-lab observable. The adapter protocol_peer_review is human judgement only, and verifier_repo points to a pending placeholder (verifiers/pending/soc-20294), so nothing is machine-checkable. (2) Vacuous acceptance: the criteria say 'lab confirmation or expert review'; the OR makes the lab stage optional, so any submission that passes a loosely defined screening plus one expert opinion is accepted. The repro models this as stage1 AND (lab OR expert) and shows acceptance with zero lab data; the criteria contain 0 quantitative terms (no threshold, metric, sample size, rubric, or population). (3) Undefined target: the statement is a generic template and the title is a paper title bundling several distinct candidate targets (rationales, proposals, investigations, instruction, student understanding), so no identifiable question, outcome measure, or student population exists and competing submissions cannot be compared.",
+    "proposed_fix": "Select one concrete, falsifiable research question from the paper (for example, a named misconception and a validated concept inventory with a pre-registered effect-size threshold and sample size), reclassify the tier to an empirical or expert-rubric tier rather than tier3_hybrid_lab, replace 'or expert review' with an explicit scoring rubric and inter-rater agreement threshold (e.g. Cohen's kappa >= 0.7), and ship a real verifier in place of the pending placeholder."
+  },
+  "references": [
+    "https://doi.org/10.1525/abt.2018.80.7.483"
+  ]
+}

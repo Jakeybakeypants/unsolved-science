@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20290",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python-numpy"
+  ],
+  "model": "claude-sonnet-5-5",
+  "summary": "Spec audit of SOC-20290 (JMS editorial on orchestrating hybridity, Social Sciences / Organizational Behavior). The statement is a generic template with no concrete problem. Tier3_hybrid_lab requires an experimental lab stage that cannot apply to this domain. The protocol_peer_review adapter has no rubric, quorum, aggregation rule or reviewer-assignment rule, and the verifier repo is pending. The repro shows that the verdict depends on the arbitrary rule and on reviewer shopping.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "SOC-20290 pairs a generic catalog statement (no hypothesis, estimand, construct definition or deliverable) with verification.tier=tier3_hybrid_lab and adapter=protocol_peer_review. (1) Tier/domain mismatch: the criteria require 'experimental lab confirmation or expert review' after 'in-silico / analytical screening'. The source is a management-studies editorial on hybridity and grand challenges, so there is no in-silico screen or lab assay to run, and the 'or expert review' branch makes the lab stage vacuous. (2) Unidentified acceptance rule: no reviewer count, score scale, quorum, rubric or aggregation rule is given, and verifier_repo is 'pending'. In the repro, with 3 reviewers scoring 1-5, five plausible rules (unanimous, majority, mean, median, any) disagree on a majority of the 125 score profiles, so the same evidence is accepted or rejected depending on an unstated choice. (3) Reviewer shopping: compute runs on contributor_local and reviewer assignment is unspecified. A weak submission (true quality 2/5) is accepted by majority, mean and median rules when the contributor picks the three most lenient reviewers, but is accepted by far fewer random panels (majority rule: 22/120 random 3-reviewer panels from a 10-reviewer pool). Nothing is measurable, so a submission cannot be shown correct or incorrect.",
+    "proposed_fix": "Replace the template statement with one concrete, checkable question from the paper (for example a pre-registered coding of hybrid-organization case studies with a defined construct, sample frame and inter-rater agreement target such as Krippendorff alpha >= 0.8). Reclassify the verification tier to a non-lab expert-review or dataset-based tier. Publish the verifier with a fixed rubric, scale, reviewer count and quorum, an aggregation rule, independent assignment of reviewers (not chosen by the contributor), conflict-of-interest exclusion, and a calibration set of known-bad submissions that must be rejected."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20290-peer-review-tier-mismatch-no-rubric/verify_soc_20290.py",
+  "references": [
+    "https://doi.org/10.1111/joms.13164"
+  ],
+  "model_provider": "anthropic"
+}

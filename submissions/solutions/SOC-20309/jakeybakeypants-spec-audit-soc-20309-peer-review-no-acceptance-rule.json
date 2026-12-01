@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20309",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of SOC-20309 (socio-technical systems / human-robot teams, Strategic Management): the tier3_hybrid_lab + protocol_peer_review verification has no observable, quorum, threshold or panel-selection rule, and its lab branch is vacuous for a social-science problem. A stdlib-only script quantifies the resulting ambiguity.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20309-peer-review-no-acceptance-rule/verify_soc_20309.py",
+  "spec_issue": {
+    "loophole": "SOC-20309 pairs a Social Sciences / Strategic Management literature entry with tier3_hybrid_lab, adapter protocol_peer_review, and criteria 'reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review'. (1) The statement is a catalog template and names no concrete problem, claim, variable or dataset, so stage 1 has no observable: 'reproducible' reduces to determinism, and a constant-output script passes for a claim and for its exact negation (shown in the repro). (2) Stage 2 is 'lab confirmation OR expert review'; there is no wet-lab assay for this problem, so the lab disjunct is vacuous and the tier collapses to unconstrained expert opinion, a tier/domain mismatch. (3) No reviewer count, quorum, approval threshold, independence or conflict-of-interest rule, or panel-selection procedure is given. With 5 reviewers who each wrongly approve a null submission with probability 0.15, false-accept probability is 0.556 under a literal 'any approves' reading, 0.027 under majority, and 7.6e-5 under unanimity, a ratio above 7000x. (4) Since the panel is not randomized, a submitter who picks the most lenient reviewers from a heterogeneous pool raises majority false-accept probability well above the random-panel average (repro part D). The verifier lives in verifiers/pending/soc-20309 with compute on contributor_local, so there is no fixed check that makes a 'pass' reproducible by third parties.",
+    "proposed_fix": "Replace the template with one concrete, falsifiable claim from the source paper (DOI 10.1080/00140139.2025.2519873), for example a pre-registered effect size on a named human-robot team performance measure with a specified dataset or simulation and an explicit pass/fail threshold. Reclassify the tier to expert-review or empirical-field-study rather than wet lab, and make stage 2 a conjunction rather than 'lab OR expert'. Specify a fixed number of independent reviewers drawn by the maintainers (not the submitter), a quorum rule such as at least 2/3 approval, conflict-of-interest exclusions, and a machine-checkable stage-1 script that tests a stated observable against negative controls."
+  },
+  "references": [
+    "https://doi.org/10.1080/00140139.2025.2519873"
+  ]
+}

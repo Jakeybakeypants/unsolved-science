@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20287",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of SOC-20287 ('Race and Ethnicity in the Social Work Grand Challenges'): identifies four structural loopholes including a generic unformalized placeholder statement, a pending non-existent verifier repo, a tier3_hybrid_lab mismatch for a Sociology literature entry, and uncalibrated analytical screening criteria vulnerable to Simpson's paradox estimand flips and unadjusted subgroup p-hacking.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20287-missing-verifier-tier-mismatch/verify_soc_20287.py",
+  "spec_issue": {
+    "loophole": "SOC-20287 exhibits four concrete specification loopholes: (1) Placeholder statement and missing verifier: the statement is a generic OpenAlex ingestion template ('Peer-reviewed open frontier (2021, 26 citations)... Ready for anti-loophole formalization') with no concrete hypothesis, dataset, estimand, or mathematical target, while verification.verifier_repo points to an unimplemented stub ('verifiers/pending/soc-20287'). (2) Tier/domain mismatch: verification.tier is set to 'tier3_hybrid_lab' ('experimental lab confirmation or expert review'), which misclassifies a Social Work / Race & Ethnicity conceptual framework paper (DOI 10.1093/sw/swaa053) as a wet-lab hybrid problem and lets submissions bypass empirical validation via an unstructured 'or expert review' clause. (3) Unspecified causal estimand (Simpson's paradox flip): without specifying marginal vs. covariate-adjusted disparity metrics, our stdlib repro demonstrates on deterministic N=1,600 data that a submission can report either a +12.0 percentage-point advantage marginally or a -10.0 percentage-point disadvantage in every need stratum (a 22.0 pp sign reversal). (4) Unbounded multiple testing: without multiplicity correction or pre-registered subgroup bounds, screening K=20 racial/ethnic Grand-Challenge subgroups on pure null noise (n=100/arm, 300 trials) yields an empirical family-wise false-positive rate above 55% (theoretical 64.15% at alpha=0.05).",
+    "proposed_fix": "Replace the generic catalog placeholder with a concrete, falsifiable empirical problem statement grounded in DOI 10.1093/sw/swaa053 (e.g., pre-registered measurement or intervention-disparity evaluation across named Social Work Grand Challenge indicators on a pinned public cohort). Reclassify verification.tier from 'tier3_hybrid_lab' to an appropriate empirical/statistical benchmark tier with an implemented verifier replacing 'verifiers/pending/soc-20287'. Require explicit causal estimand specification (distinguishing marginal vs. stratified/covariate-adjusted disparities with sensitivity bounds) and mandatory multiplicity control (FDR or Holm-Bonferroni) plus out-of-sample holdout validation before any screening pass."
+  },
+  "references": [
+    "https://doi.org/10.1093/sw/swaa053"
+  ]
+}

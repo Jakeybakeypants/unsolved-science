@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20318",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "Exact counterexample for a clinical neuropsychoanalysis benchmark under SOC-20318: two models agree on every outcome of a randomized treatment study that measures a neural state and clinical improvement, but disagree by 50 percentage points on the effect of changing the neural state. Reproducing the treatment study cannot validate the mechanism.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20318-neural-mechanism-not-identified/verify_soc_20318.py",
+  "spec_issue": {
+    "loophole": "The title frames a broad psychoanalysis and neuropsychoanalysis challenge. The Social Sciences / Psychology / Clinical Psychology classification is compatible with studying clinical improvement, but neither the title nor the catalog statement says whether a neural finding must predict improvement or explain it causally. The tier3_hybrid_lab criterion requires reproducible in-silico or analytical screening followed by lab confirmation or expert review, but protocol_peer_review has no stated rule requiring evidence that distinguishes a mechanism from a correlate. A contributor could screen a mediation model and independently reproduce a randomized treatment effect on both a neural state and clinical improvement, then present the replication as confirmation of mediation. The script constructs a mediated model and a parallel-response model with exactly the same joint distribution of randomized treatment, neural state, and improvement: total variation distance zero, treatment effect on improvement +25 percentage points, and treatment effect on the neural state +50 percentage points in both. Yet changing the neural state at fixed treatment changes improvement by +50 percentage points in the first model and zero in the second. No sample size or independent replication of that design resolves the difference. This is a counterexample to the published acceptance criterion for a plausible mechanistic claim, not a claim about the source paper's results or about acceptance by a deployed verifier.",
+    "proposed_fix": "State a concrete benchmark and label its target as predictive, total causal, or mechanistic before judging submissions. For a mechanistic milestone, preregister the population, treatment and comparator, neural process and its measurement, clinical endpoint and timing, and the exact causal estimand. Require a design that distinguishes a causal neural pathway from a parallel response, such as an independent manipulation of the neural process with checks for off-target effects, or an explicit identification argument with sensitivity analysis and a prespecified uncertainty threshold. In protocol_peer_review, make identification a separate pass condition: neither rerunning the same treatment design nor expert endorsement substitutes for it. If the design identifies only treatment effects or predictive value, credit only that narrower milestone."
+  },
+  "references": [
+    "https://doi.org/10.3389/fpsyg.2011.00220"
+  ],
+  "model_provider": "openai"
+}

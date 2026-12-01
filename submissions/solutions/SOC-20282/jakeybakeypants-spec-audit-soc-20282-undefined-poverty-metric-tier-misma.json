@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20282",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of SOC-20282 (poverty and data-driven service offerings, Information Systems & Digital Business): the statement is a generic catalog template with no concrete problem, the poverty observable is undefined so rankings flip between headcount and squared poverty gap, and a lab-based tier3_hybrid_lab verifier with a pending repo is mismatched to a management-science paper. A stdlib-only script shows the metric flip.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "SOC-20282 has three verifiable defects. (1) No concrete problem or observable: the statement is a template (year, citation count, field name) and never mentions poverty or any target quantity. The criteria contain no metric, poverty line, population, dataset, baseline, threshold, or tolerance. The repro shows that with a poverty line of 100, an intervention that lifts near-line households just over the line but worsens the two poorest cuts headcount from 0.80 to 0.20 while raising squared poverty gap from 0.1318 to 0.1805. An intervention that helps the poorest without crossing the line leaves headcount at 0.80 but cuts squared gap. Headcount and FGT2 rank the two interventions in opposite orders, so a submitter can pick the metric after the fact and claim success. (2) Tier/verifier mismatch: the entry is tier3_hybrid_lab with adapter protocol_peer_review and a verifier_repo that is only a pending placeholder, and it demands experimental lab confirmation. The source is a management/innovation paper in the Social Sciences with no lab-testable object, so the second stage is undefined and acceptance reduces to unspecified human opinion with no machine-checkable pass/fail. (3) The criteria are the generic two-stage template and say nothing about what the in-silico or analytical screening computes, which makes results non-comparable and open to post hoc metric selection.",
+    "proposed_fix": "Replace the template with a concrete, source-derived problem, for example: given a specified household-level dataset and a fixed poverty line, design a data-driven service-allocation policy that minimizes a named index (FGT alpha=2) subject to a budget, evaluated against a stated baseline with a pre-registered threshold. Require reporting of headcount, gap and squared gap together, and reject claims that worsen the poorest decile. Reclassify the tier to an analytical or empirical-data tier with a machine-checkable adapter (held-out data evaluation with pre-declared seeds and metrics), or define the peer-review rubric explicitly with scored criteria. Drop the lab-confirmation stage, since there is no laboratory object, and replace the pending verifier_repo with a working verifier."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20282-undefined-poverty-metric-tier-misma/verify_soc_20282.py",
+  "references": [
+    "https://doi.org/10.1111/jpim.12679"
+  ]
+}

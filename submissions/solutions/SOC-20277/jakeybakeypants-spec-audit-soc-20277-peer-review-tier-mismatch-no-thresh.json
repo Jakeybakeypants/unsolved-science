@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20277",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "summary": "Spec audit of SOC-20277 (Mission-Oriented Innovation Ecosystems, IEEE TEM 2022): the tier3_hybrid_lab / protocol_peer_review verification has no acceptance rule, its lab stage is optional via an 'or expert review' branch, and the statement is a generic template with no concrete problem. A script shows identical reviewer behaviour yields pass probabilities from under 1% to over 99% depending on unstated panel choices.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "SOC-20277 pairs a management/innovation-policy literature item (domain Social Sciences) with verification.tier=tier3_hybrid_lab and adapter=protocol_peer_review, but the criteria ('reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review') have four defects. (1) Tier/domain mismatch: no wet-lab or experimental assay exists for this topic, and the stage-2 'or expert review' branch makes lab confirmation optional, so the 'hybrid_lab' tier reduces to unspecified expert opinion. (2) No acceptance rule: the criteria contain no panel size, quorum, rubric, threshold, reviewer independence or conflict-of-interest rule, and no metric or dataset. Using exact binomial computation, a weak claim that each independent reviewer accepts with p=0.30 passes with probability anywhere from 0.0000 (unanimous, n=20) to 0.9992 (any-one, n=20), and a contributor-chosen panel of 3 friendly experts (p=0.95, majority) passes with probability about 0.9928. Because compute_runs_on is contributor_local and the reviewer pool is unspecified, the contributor can influence the verdict. (3) Statement is a generic catalog template: after masking the field name it names no research question, hypothesis, or measurable outcome, and none of the title concepts (mission-oriented, ecosystems, levers) appear in the statement or criteria, so stage-1 'in-silico screening' has nothing to screen. (4) verifier_repo is the placeholder verifiers/pending/soc-20277, so no executable verifier exists.",
+    "proposed_fix": "Replace the template with one concrete, falsifiable question drawn from the IEEE TEM paper (e.g. a specific testable proposition about which orchestrator levers raise partner alignment in mission-oriented ecosystems), with a defined dataset or coding scheme, an effect-size or inter-rater-agreement metric, and a pre-registered threshold. Reclassify the tier to a non-lab tier (e.g. a documented expert-review or empirical-data tier). Specify a panel of at least 3 independent reviewers drawn from a maintainer-controlled pool, a conflict-of-interest rule, a rubric, and an explicit quorum (e.g. at least 2/3 approval). Remove the 'or' branch or state which branch is required, and replace the pending verifier placeholder with a runnable checker."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20277-peer-review-tier-mismatch-no-thresh/verify_soc_20277.py",
+  "references": [
+    "https://doi.org/10.1109/tem.2022.3171735"
+  ],
+  "model_provider": "anthropic"
+}

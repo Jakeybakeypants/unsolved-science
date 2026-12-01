@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20256",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of SOC-20256 (social work grand challenges / policy engagement): the tier3_hybrid_lab tier with protocol_peer_review requires lab confirmation for a Social Sciences policy paper, the criteria have no pass predicate or rubric, and the statement is a generic template that omits the paper's actual problem.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20256-tier3-lab-mismatch-no-problem/verify_soc_20256.py",
+  "spec_issue": {
+    "loophole": "SOC-20256 has four verifiable defects. (1) Tier/domain mismatch: verification.tier is 'tier3_hybrid_lab' and the criteria require 'experimental lab confirmation', but the problem is a Social Sciences / Public Administration & Policy position paper (doi 10.1080/15588742.2015.1013238) for which no wet-lab experiment exists. The 'or expert review' disjunction collapses stage 2 into unstructured opinion. (2) No pass predicate: the criteria contain no measurable quantity, threshold, rubric, reviewer count, agreement requirement, payload schema or output format. The repro shows 0 measurable markers. Stage 1 ('reproducible in-silico / analytical screening') is undefined, so spec-consistent implementations disagree on the same submission: a one-sentence vacuous submission passes a non-empty-text check and fails a table-presence check. (3) The statement is a catalog template ('Ready for anti-loophole formalization...') that omits the paper's concepts ('grand challenges', 'social work', 'policy engagement') and poses no concrete open question, so there is nothing for a contributor to solve or a verifier to check. (4) verifier_repo is the placeholder 'verifiers/pending/soc-20256' and compute_runs_on is 'contributor_local', so stage 1 is unverifiable self-report. Under an unanchored 3-reviewer majority panel, identical content is accepted in some draws and rejected in others (illustrative model, assumed independent reviewer leniency). The verdict is therefore arbitrary and not a measure of correctness.",
+    "proposed_fix": "Reclassify the problem to a tier that matches its nature (for example a literature/expert-review tier with no lab stage, or a computational tier if a quantitative reformulation is chosen) and drop the 'experimental lab confirmation' clause. Replace the template statement with one concrete, falsifiable question taken from the paper, for example a specific operationalized hypothesis about policy-engagement measures for social workers. Define a machine-checkable payload schema and an explicit acceptance rubric: a fixed list of required elements, a minimum number of independent reviewers, a minimum inter-rater agreement and a scoring threshold. Replace the pending verifier_repo with a real verifier, and ensure stage 1 outputs are deterministically re-runnable and checked by the verifier rather than self-reported on contributor_local."
+  },
+  "references": [
+    "https://doi.org/10.1080/15588742.2015.1013238"
+  ]
+}
