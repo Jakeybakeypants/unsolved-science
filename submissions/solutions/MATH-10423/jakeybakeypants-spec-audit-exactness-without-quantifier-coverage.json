@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10423",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3 exact integer arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The proposed exact-numeric acceptance rule specifies arithmetic precision but not proof coverage. The reproduction certifies that 78,557 is a Sierpiński number by covering 36 of 36 exponent residue classes, without establishing minimality. It also shows that an exact finite-prefix test can misclassify a smaller candidate: all seven initial terms for k=31 are composite, but its eighth term is the prime 7,937.",
+  "date": "2026-11-30",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-exactness-without-quantifier-coverage/verify_math_10423.py",
+  "spec_issue": {
+    "loophole": "The exact-numeric route requires zero approximation but does not state which obligations a certificate must discharge. An exact modular cover for 78,557 proves membership, not minimality: it does not establish that any of the 39,278 smaller positive odd candidates has a prime term. Conversely, declaring a smaller candidate to be a Sierpiński number based on a finite prefix can produce a false counterexample even when every calculation is exact. For k=31, all terms at exponents 1 through 7 are composite, yet exponent 8 gives the prime 7,937. These are failures of incomplete acceptance rules, not observed behavior of the pending verifier.",
+    "proposed_fix": "Define a Sierpiński number as a positive odd integer k such that k*2^n+1 is composite for every integer n>=1. For a yes result, require certificates for both membership of 78,557 and exclusion of every smaller positive odd k. An exact numerical exclusion certificate may supply an exponent and a verifiable primality certificate for each such k, or an equivalent proof covering the full range. For a no result, require an all-exponent compositeness proof for a smaller positive odd k, or a certified prime term for 78,557 itself. For modular covers, verify that the residue classes cover all positive exponents and that every assigned divisor is proper on its class. Treat finite-prefix checks as partial evidence only."
+  }
+}

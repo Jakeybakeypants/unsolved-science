@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10430",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The numeric verification option requires exact arithmetic but does not require a certificate covering arbitrarily large cutoffs. The reproduction exhaustively checks balanced primes through one million using actual consecutive prime neighbors and quantifies how many cutoff queries the exact witness list can answer without establishing infinitude.",
+  "date": "2026-11-30",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-finite-witnesses-unbounded-claim/verify_math_10430.py",
+  "spec_issue": {
+    "loophole": "The specification offers 'exact algebraic/numeric verification with zero approximation' as an alternative to formal proof, but gives no acceptance rule distinguishing exact verification of a bounded search from exact verification of the unbounded claim. A contributor can produce a complete, independently reproducible list of genuine balanced primes through a large cutoff and answer every witness query below its largest entry. The reproduction demonstrates this with integer arithmetic and includes the first prime above the search cutoff so that the right neighbor is available even at the endpoint. At the largest listed witness, the same artifact can no longer supply a strictly larger witness. This is not evidence against infinitude; it exposes the gap between exact checking and unbounded coverage. The verifier path is pending, so this is a specification defect, not a claim that a deployed verifier accepts the artifact.",
+    "proposed_fix": "Define a balanced prime as a prime p with immediate predecessor and successor primes a and c such that a + c = 2p. Require a checked proof of either (i) for every natural bound B there exists a balanced prime p > B, or (ii) there exists a natural bound B such that no balanced prime exceeds B. Permit exact computation as part of a certificate only when a checked argument links the computation to the full quantified conclusion. A finite witness list or exhaustive finite search alone must not qualify as a solution."
+  }
+}

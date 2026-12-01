@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10417",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The twin prime conjecture is precise, but its acceptance criteria offer exact numeric verification without stating what that verification must prove. The repro counts 8,169 twin-prime pairs exactly below the stated bound and shows that the same finite transcript is compatible with both finitely and infinitely many hits when considered on its own.",
+  "date": "2026-11-30",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-finite-checks-unbounded-claim/verify_math_10417.py",
+  "spec_issue": {
+    "loophole": "The catalog names an exact_numeric_verifier and offers exact algebraic/numeric verification with zero approximation as an alternative to formal proof, but sets no proof obligation for that alternative. A reproducible submission could certify every twin-prime pair up to a large cutoff with zero numerical error and present that computation as a solution. The repro checks 999,999 start indices and constructs two synthetic completions of the resulting Boolean transcript: one with exactly 8,169 hits and one with infinitely many. Neither completion is offered as a model of primality; the demonstration isolates what the bounded transcript alone can certify. This is a gap in the written acceptance criteria, not a claim that the pending verifier accepts such a submission.",
+    "proposed_fix": "Require every solution route to establish the same unbounded statement: for every natural number B, there exists a natural number p greater than B such that p and p+2 are both prime. For the numeric or algebraic route, require a checkable certificate and a soundness argument linking its acceptance to that statement. Permit finite computation as part of such a proof, but reject bounded enumeration, pair counts, and largest-pair records as standalone solutions."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Prime_numbers"
+  ]
+}

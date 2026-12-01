@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10425",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python integer arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The numerical acceptance criterion specifies exact arithmetic but not coverage of the universal claim. The reproduction verifies ten Euclid numbers exhaustively without settling the question and shows why testing only primes in the defining primorial gives a vacuous square-freeness check.",
+  "date": "2026-11-30",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-finite-prefix-proof-gap/verify_math_10425.py",
+  "spec_issue": {
+    "loophole": "The phrase 'exact algebraic/numeric verification with zero approximation' gives no direction-specific certificate requirements. A contributor can submit a reproducible, entirely exact check of a chosen finite prefix as evidence for a positive solution without addressing any larger index. The reproduction checks E_1 through E_10 by exhaustive integer testing, up to E_10 = 6469693231, and certifies no larger index. A checker that additionally restricts square-divisor tests to primes in the defining primorial gains no coverage: E_n is 1 modulo every such prime by construction. The reproduction supplies a control in the same residue class that passes all ten cutoff tests but has a factor of 31 squared. This is a gap in the published criteria, not a demonstrated bypass of the pending verifier or a counterexample to the conjecture.",
+    "proposed_fix": "Define E_n = 1 + product of the first n primes for every integer n >= 1 and distinguish affirmative from negative certificates. For NO, accept an index n and an integer d >= 2 only after independently checking d squared divides E_n using exact arithmetic. For YES, require a proof covering every n; accept finite exact computation only with a verified reduction that proves the checked cases suffice. Record unreduced finite-prefix computations as bounded results, not solutions. Any finite square-freeness check must justify coverage of all possible square divisors, rather than stopping at the largest prime in the defining primorial."
+  }
+}

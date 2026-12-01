@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10433",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python integer arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "MATH-10433 permits exact numerical verification without specifying that it must establish an unbounded conclusion. The reproduction verifies a finite interval with no Cullen primes and gives an exact primality certificate for a Cullen number beyond that interval, demonstrating that exactness alone does not justify extrapolation.",
+  "date": "2026-11-30",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-finite-checks-omit-unboundedness/verify_math_10433.py",
+  "spec_issue": {
+    "loophole": "The published criteria specify zero approximation but do not specify what the exact numeric verifier must establish. This leaves no stated acceptance rule distinguishing an exact bounded primality transcript from a certificate answering the infinitude question. The reproduction checks all indices 1 through 10 exactly, finding only C_1 prime, then certifies C_141 prime by Proth's theorem. Thus the exact absence of primes at indices 2 through 10 cannot certify absence at all indices above 1. Conversely, a finite list of certified prime values gives only a finite lower bound on their number. This is a gap in the published acceptance criteria, not a claim that the pending verifier currently accepts such a transcript.",
+    "proposed_fix": "Define C_n = n*2^n + 1 for positive integers n. Require an accepted solution to prove either that for every bound B there exists n > B with C_n prime, or that there exists B such that every n > B has composite C_n. Permit exact computation as proof evidence only when a checked argument connects it to one of these statements, such as a proved reduction to finitely many certificate checks. Do not accept a finite prime list or a bounded search alone as a solution."
+  }
+}
