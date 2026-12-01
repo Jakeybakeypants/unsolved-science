@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ASTR-10095",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of ASTR-10095: the statement refers to 'this singular event' with no antecedent, the acceptance criterion names an undefined 'public baseline' with no metric, and a contributor-local fixed-seed benchmark can be seed-shopped. The repro script (stdlib only) is at submissions/solutions/ASTR-10095/artifacts/jakeybakeypants-spec-audit-dangling-referent-no-baseline/verify_astr_10095.py.",
+  "date": "2026-01-15",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-dangling-referent-no-baseline/verify_astr_10095.py",
+  "spec_issue": {
+    "loophole": "Three defects, each demonstrated by the repro script. (1) Dangling referent: the statement 'Was this singular event a result of any extraterrestrial phenomenon? If so, what was its origin?' contains no event identifier (zero dates, digits or proper nouns). The deictic 'this' has no antecedent, and the linked Wikipedia section 'Extraterrestrial_life' covers several unrelated candidate events and questions, so the intended event is unrecoverable and no ground-truth label can exist. (2) Unusable acceptance criterion: 'objectively beating the public baseline' names no baseline artifact, metric, direction, threshold or dataset, and verifier_repo is only a pending placeholder. Combined with compute_runs_on=contributor_local and a 'fixed-seed benchmark', a contributor can choose the seed. In the script, a pure coin-flip 'solver' on a 200-item task clears a 0.58 accuracy bar against a 0.50 baseline at a specific seed, although a single honest seed succeeds only about 1% of the time (binomial tail). Any answer, such as 'yes, comet fragment' or 'no, terrestrial', is equally unfalsifiable. (3) Taxonomy error: the subfield is Biophysics, but the source section is extraterrestrial life/astronomy, with zero keyword overlap.",
+    "proposed_fix": "Name the specific event explicitly (e.g. 'the 1977 Wow! signal, with source, date and coordinates') and replace the open-ended question with a measurable task with a ground-truth dataset. Specify the baseline as a committed artifact (path and hash), the metric, the threshold and the statistical test. Use hidden or verifier-generated seeds and held-out data, run server-side or with multiple seeds and a pre-registered pass rule, and reclassify the subfield to Astrobiology / Astronomy instead of Biophysics."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_astronomy#Extraterrestrial_life"
+  ]
+}

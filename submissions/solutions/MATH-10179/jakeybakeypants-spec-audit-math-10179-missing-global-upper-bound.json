@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10179",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "The exact-verification criterion leaves the global upper-bound requirement implicit. In dimension 9, the identity Gram matrix has Hermite invariant exactly 1, while the ninth power of the invariant of D_9 is exactly 128. This rules out 1 as the ninth Hermite constant.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "The exact algebraic or numeric verification route specifies zero approximation but leaves the proposition to be verified implicit. For a positive-definite Gram matrix G in dimension n, the Hermite invariant is min_{z in Z^n, z != 0}(z^T G z) / det(G)^(1/n). Exact evaluation for one G certifies a lower bound on the supremum over all G. In dimension 9, G = I has exact minimum 1 and determinant 1. The even-coordinate-sum lattice D_9 has exact minimum 2 and Gram determinant 4, yielding gamma_9^9 >= 2^9/4 = 128. An adapter that accepts exact equality against a submitted lattice alone would thus accept a false value on the identity input. The catalog lists the verifier as pending, so this counterexample addresses the written acceptance criterion.",
+    "proposed_fix": "For each dimension n claimed solved, require a checked proof that the exact submitted value c equals the supremum of the Hermite invariant over all positive-definite real Gram matrices of size n. Require a certificate of gamma_n >= c, for example a lattice with a certified shortest-vector value, and a certificate of gamma_n <= c covering every such matrix. If the verifier uses a reduced domain or finite enumeration, require a checked theorem establishing coverage. Treat exact evaluations of individual lattices as lower-bound certificates."
+  }
+}

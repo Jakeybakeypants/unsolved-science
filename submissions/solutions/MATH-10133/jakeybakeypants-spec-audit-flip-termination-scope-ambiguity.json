@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10133",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of MATH-10133 (flip termination). The one-line statement omits every hypothesis needed to make it a well-posed question (category of varieties/pairs, singularity class, MMP vs. MMP with scaling), is misfiled under Number Theory although its source section is Algebraic geometry, and pairs an infinite-sequence existence/termination question with an exact_numeric_verifier whose pending repo cannot certify infinite objects. Repro script: submissions/solutions/MATH-10133/artifacts/jakeybakeypants-spec-audit-flip-termination-scope-ambiguity/verify_math_10133.py",
+  "date": "2026-01-15",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-flip-termination-scope-ambiguity/verify_math_10133.py",
+  "spec_issue": {
+    "loophole": "1) Under-specified mathematical scope: the statement 'Are infinite sequences of flips possible in dimensions greater than 3?' never says which flips (klt/terminal/canonical/log-canonical pairs, Q-factorial or not, K-negative flips vs flops, MMP with or without scaling) nor whether the question is existential ('is there any infinite sequence in some dim >=4') or universal ('does every sequence terminate in every dim >=4'). Termination is known in several sub-settings (e.g. MMP with scaling for big boundaries by BCHM, terminal 4-folds), so the 'open' status depends entirely on the unstated setting, and a submitter can pick a convenient setting. 2) Trivial-witness ambiguity: genuine flips exist in dimension 4 (toric VGIT examples; the repro enumerates many with a single wall giving a sequence of length 1), so a literal reading of 'sequences of flips possible' is satisfied by finite sequences, and nothing in the spec requires infiniteness or non-termination. 3) Verifier mismatch: tier1_formal/exact_numeric_verifier with 'exact algebraic/numeric verification' cannot certify an infinite sequence or a universal termination theorem; any exact check is on a finite prefix, and the repro shows prefixes of any length are accepted indistinguishably. Lean 4/Coq proof of a negative answer would require MMP/birational-geometry infrastructure not specified, and verifiers/pending/math-10133 is a placeholder with no accept/reject interface. 4) Misclassification: subfield is 'Number Theory' (mathematics__number-theory) although the source anchor is #Algebraic_geometry.",
+    "proposed_fix": "Rewrite the statement as one precise question, e.g. 'Does every sequence of Q-factorial klt (or terminal) log flips of a projective variety of dimension n>=4 terminate?', stating pair category, flip type, and whether the scaling variant is excluded. Specify the acceptance format: either a Lean 4/Coq proof of the stated theorem, or an explicit finitely-described recursive/periodic family of flips together with a proof that it is infinite (not a finite-prefix numeric check). Replace exact_numeric_verifier with a formal-proof adapter and publish a real verifier repo. Reclassify the subfield to Algebraic Geometry."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Algebraic_geometry"
+  ]
+}
