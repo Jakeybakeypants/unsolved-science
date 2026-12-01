@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10040",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of MATH-10040 (Zariski-Lipman conjecture): the statement omits the essential affine/local hypothesis (making singular projective varieties like the cuspidal cubic vacuously satisfy free global derivations), omits the C-linearity qualifier on derivations, and pairs a universal tier1_formal theorem with an exact_numeric_verifier acceptance path that cannot prove universal validity.",
+  "date": "2026-04-19",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-math-10040-missing-affine-linearity-verifier/verify_math_10040.py",
+  "spec_issue": {
+    "loophole": "MATH-10040 has three concrete specification defects. First, the statement says 'for a complex algebraic variety V with coordinate ring R, if the derivations of R are a free module over R, then V is smooth' without restricting V to be affine (or formulating the condition locally on stalks O_{V,p}). For a singular projective variety such as the cuspidal cubic V = {[x:y:z] in P^2_C : y^2*z - x^3 = 0}, V is singular at [0:0:1], yet its global regular function ring O_V(V) = C has Der_C(C) = 0, a free rank-0 module over R = C, yielding an immediate counterexample to the literal statement. Second, 'derivations of R' omits the C-linearity qualifier Der_C(R); without specifying base-field linearity, absolute derivations Der_Q(R) over Q have rank m + 1 instead of 1 already on smooth K[x] for tr.deg(K/Q) = m (and uncountable rank over C). Third, verification.tier is 'tier1_formal' while verification.adapter is 'exact_numeric_verifier' and criteria allow 'exact algebraic/numeric verification with zero approximation', which can only check finitely many varieties and cannot establish a universal theorem over all complex algebraic varieties.",
+    "proposed_fix": "Restrict the statement explicitly to affine complex algebraic varieties V (or equivalently to local rings / stalks O_{V,p} at every point p in V) and specify C-linear derivations Der_C(R) (also clarifying whether V is normal/irreducible if intended, though affine + C-linear derivations states the standard Zariski-Lipman conjecture). Change verification.adapter and criteria to require a machine-checked formal proof (Lean 4 / Coq) for a 'solution', reserving exact_numeric_verifier strictly for counterexamples or finite milestone checks."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Algebra"
+  ]
+}

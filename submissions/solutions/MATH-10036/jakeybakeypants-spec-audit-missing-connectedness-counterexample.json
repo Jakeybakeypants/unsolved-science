@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10036",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of MATH-10036 (Serre's conjecture II): the catalog statement omits 'connected' from the hypotheses on G and never introduces the field F, so finite groups such as Z/2 or mu_2 satisfy the literal hypotheses and give trivial counterexamples (F=C((t)) or F_p, cd 1, H^1 = Z/2). Repro code: submissions/solutions/MATH-10036/artifacts/jakeybakeypants-spec-audit-missing-connectedness-counterexample/verify_math_10036.py",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "The statement reads 'if G is a simply connected semisimple algebraic group over a perfect field of cohomological dimension at most 2, then H^1(F,G) is zero.' It does not require G to be connected. Serre's Conjecture II is about connected, simply connected, semisimple groups. 'Simply connected' and 'semisimple' are properties of the identity component and the radical, so a finite (non-connected) group such as the constant group Z/2 or mu_2 satisfies the literal hypotheses: its radical is trivial and its identity component is trivial. Take F = C((t)) (perfect, char 0, cd = 1 <= 2) or F = F_p (perfect, cd = 1). Then H^1(F, mu_2) = F*/F*^2 has order 2, and the class of t in C((t)) is non-trivial because squares have even valuation. So the literal statement is false, and the 'exact_numeric_verifier' tier would accept this trivial 'counterexample' to a conjecture that remains open in its intended form. Separately, F is used in H^1(F,G) but never defined; the statement says G is 'over a perfect field' without naming it. The conclusion 'is zero' should read 'is trivial' (a pointed set), since H^1 is non-abelian for general G. The repro script checks Hom(Z/n, Z/2), valuation parity in C((t)), and |F_p*/F_p*^2| = 2.",
+    "proposed_fix": "Restate as: 'Let F be a perfect field with cd(F) <= 2 and let G be a connected, simply connected, semisimple linear algebraic group over F. Then the pointed set H^1(F,G) = H^1(Gal(F^sep/F), G(F^sep)) is trivial.' Also state that counterexamples must be connected, and specify how a verifier would check such counterexamples, since a finite-group counterexample must be rejected."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Algebra"
+  ]
+}

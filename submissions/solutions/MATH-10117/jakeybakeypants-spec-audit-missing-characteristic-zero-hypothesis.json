@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10117",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The catalog omits the characteristic-zero hypothesis. Over F_3, the substitution x_1 -> x_1^3 + x_1, fixing the other generators, gives a nonsurjective unital endomorphism in both stated ranks. The reproducer checks the defining relations exactly and reports the PBW degree obstruction to surjectivity.",
+  "date": "2026-11-30",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-missing-characteristic-zero-hypothesis/verify_math_10117.py",
+  "spec_issue": {
+    "loophole": "The statement does not specify the base field or its characteristic. In the Weyl algebra defined by [d_i,x_j] = delta_ij over F_3, the substitution x_1 -> x_1^3 + x_1 fixes all other generators and preserves all defining relations because [d_1,x_1^3] = 3x_1^2 = 0. For a nonzero element written in the ordered PBW basis x^a d^b, group terms by their x_1 exponent and let m be the largest such exponent. Substitution sends that group to one with leading x_1 degree 3m and the same nonzero coefficient; lower groups cannot cancel it. Hence x_1, of degree 1, has no preimage. This exact counterexample works in both ranks and refutes the unrestricted reading, not the characteristic-zero conjecture.",
+    "proposed_fix": "State the base-field scope explicitly: for every field k of characteristic zero and each n in {1,2}, every unital k-algebra endomorphism of A_n(k) is an automorphism, where A_n(k) is defined by the Weyl generator relations. Require verification of the stated universal theorem; exact checks in individual instances do not suffice."
+  }
+}

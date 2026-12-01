@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10112",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of MATH-10112 (Abundance conjecture): the statement omits the Q-Cartier hypothesis on K_X, the ground field and the pair version, and the exact_numeric_verifier adapter cannot certify a universal claim. Reproducer: submissions/solutions/MATH-10112/artifacts/jakeybakeypants-spec-audit-klt-qcartier-hypothesis-missing/verify_math_10112.py",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-klt-qcartier-hypothesis-missing/verify_math_10112.py",
+  "spec_issue": {
+    "loophole": "The statement 'if the canonical bundle of a projective variety with Kawamata log terminal singularities is nef, then it is semiample' is under-specified in three ways. (1) On a singular variety K_X is only a Weil divisor class, so 'canonical bundle', 'nef' and 'semiample' are defined only if K_X is Q-Cartier. The spec never states this, and a formalizer who treats the canonical bundle as a literal line bundle or omits the Q-Cartier clause in the klt definition proves a different statement. The reproducer exhibits normal projective toric 3-folds whose vertex is the cone over P1xP1 embedded by O(a,b) with a != b, e.g. (1,2) and (2,3). Exact rational linear algebra shows no m in Q^3 satisfies <m,v_i> = -1 on all four ray generators, so K_X is not Q-Cartier and the hypothesis is not even well-posed. K_X is Q-Cartier exactly when a = b. (2) The ground field is not fixed (algebraically closed, characteristic 0 versus positive characteristic), and the standard formulation for pairs (X, Delta) is not stated. These variants have different known status. (3) The verification block pairs a universal statement over all klt varieties with 'exact_numeric_verifier' and 'exact algebraic/numeric verification with zero approximation'. A finite exact check such as nef => semiample for smooth curves of genus 1..200, also in the script, meets that literal criterion while saying nothing about the conjecture. The criteria also do not say whether a counterexample or a refutation counts, and Lean/Coq formalization fidelity (Mathlib lacks klt singularities and semiampleness) is unchecked, so a self-defined vacuous or weakened definition could pass.",
+    "proposed_fix": "Restate as: let X be a normal projective variety over an algebraically closed field of characteristic 0, and Delta an effective Q-divisor such that K_X+Delta is Q-Cartier and (X,Delta) is klt. If K_X+Delta is nef, then m(K_X+Delta) is basepoint-free for some m>0. Remove the exact_numeric_verifier adapter for the main claim, since a universal statement is not numerically checkable. Require either a Lean 4/Coq proof against a reviewed definitions file (klt, Q-Cartier, nef, semiample) or an explicit counterexample (X, Delta) with exact discrepancy, nefness and non-semiampleness certificates. State that finite instance checks do not count, and list the accepted outcomes for a proof and for a refutation."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Algebraic_geometry"
+  ]
+}
