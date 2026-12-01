@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21178",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "The tier2_simulation criterion permits a docker_benchmark scored on a single fixed seed without requiring generalization. In a synthetic geothermal tracer test, replaying public outputs gives zero mean squared error and beats a physical baseline. The same submission has more than 90 times the baseline error on disjoint inputs. The artifact demonstrates a loophole in the written criterion using a synthetic benchmark because the catalog lists the verifier as pending.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21178-fixed-seed-tracer-replay/verify_phys_21178.py",
+  "spec_issue": {
+    "loophole": "The title spans multiple origin-of-life questions, while the Physical Sciences / Biophysics classification and catalog statement specify no particular hypothesis, observable, or operating range. The tier2_simulation criterion allows a fixed-seed docker_benchmark and requires only reproducibility and a win over the public baseline. If the public seed and scoring reference are reproducible, a contributor can precompute the scored outputs and package a deterministic table lookup. The witness uses a synthetic geothermal tracer model with first-order loss and a baseline with a 20% low loss rate. Replay is perfect on 32 public inputs and returns zero outlet mass on every disjoint input, yielding more than 90 times the baseline mean squared error on the disjoint set. This demonstrates what a benchmark consistent with the catalog wording can reward.",
+    "proposed_fix": "Extract one testable hypothesis from the source and specify the prediction target, units, admissible input ranges, reference data or model, metric, and acceptance threshold. Keep the public seed for development. Freeze the submitted container before a maintainer-controlled docker_benchmark evaluates it on blinded cases spanning the declared domain. Compare the submission and baseline on the same cases and require the declared physical constraints and performance thresholds to hold. Record the private seed and scoring inputs for independent reproduction after the evaluation set is retired."
+  },
+  "model_provider": "openai"
+}

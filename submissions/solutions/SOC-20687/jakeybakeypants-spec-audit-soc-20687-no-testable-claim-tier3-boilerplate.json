@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20687",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of SOC-20687 (Annual Review of Psychology synthesis on misinformation psychology). The statement is a catalog boilerplate with no concrete problem. The tier3_hybrid_lab / protocol_peer_review criteria have no thresholds, metrics, datasets or review rule, and the verifier is still pending. A repro script shows that gibberish and contradictory claims all satisfy the literal criteria, and that expert-review acceptance for identical content ranges from 12.5% to 87.5% depending on an unspecified quorum rule.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "SOC-20687 wraps a broad review article (Consensus, Disagreements, and Open Questions in the Psychology of Misinformation) with no single falsifiable problem. (1) The statement is a template ('Ready for anti-loophole formalization') with no question, estimand, population, dataset or success metric. (2) The criteria ('reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review') contain no numeric tokens, thresholds, effect sizes, preregistration requirements or baselines. The only operationalisable reading of 'reproducible screening' is determinism, which 1000/1000 random gibberish submissions satisfy, and mutually contradictory claims (accuracy nudges reduce / do not reduce belief in misinformation) both pass. (3) The 'or expert review' branch has no reviewer count, quorum or rubric. With per-reviewer approval p=0.5, acceptance for identical content ranges from 0.125 (unanimous 3) to 0.875 (any 1 of 3), and from 0.031 to 0.969 across 5-reviewer rules, so the outcome is set by the unspecified rule rather than by correctness. (4) Tier mismatch: tier3_hybrid_lab demands lab confirmation, but the subject is online human-subject psychology. Nothing in the spec defines what a lab confirmation would be. The verifier_repo is 'verifiers/pending/soc-20687', so no machine check exists, and compute_runs_on is contributor_local with nothing to run.",
+    "proposed_fix": "Replace the review-level entry with one or more concrete sub-problems taken from the paper, each with a single estimand, such as the effect of accuracy-prompt interventions on truth discernment. For each, specify the population, a public dataset or preregistered protocol, a metric (for example Cohen's d or discernment difference with a 95% CI), a pass threshold, and a baseline. Define the review rule (number of independent reviewers, quorum, rubric, conflict-of-interest handling). Either reclassify to an expert-review or tier2 data-reanalysis adapter with a real verifier, or drop the lab-confirmation requirement. Ship the verifier before marking the problem open."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20687-no-testable-claim-tier3-boilerplate/verify_soc_20687.py",
+  "references": [
+    "https://doi.org/10.1146/annurev-psych-031626-100451"
+  ]
+}

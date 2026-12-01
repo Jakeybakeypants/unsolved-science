@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20679",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The published criteria for the German CFC control reform problem do not require evidence that identifies which companies meet the control test. Two synthetic 100-company cohorts have identical distributions for all four statutory rights but yield 50% versus 100% control under the direct-holding test. The repro checks the full range compatible with those marginals.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20679-cfc-control-marginal-blindness/verify_soc_20679.py",
+  "spec_issue": {
+    "loophole": "For 'Reform of the Control Concept under the German CFC Rules – Problem Areas and Open Questions', the title points to a legal classification question within Finance & Accounting. Under the direct, single-taxpayer case of § 7(2) AStG, more than half of any one of voting rights, nominal capital, profit entitlement, or liquidation entitlement suffices for control. The tier3_hybrid_lab criteria require reproducible screening followed by lab confirmation or expert review through protocol_peer_review, but never specify the control outcome to score or require rights to be linked within each case. A submission can offer reproducible per-right tables and report the largest single-right control rate as the overall rate. The script shows that identical tables admit 51 different overall control rates, from 50% to 100%. The shortcut is correct on the aligned cohort and undercounts control by 50 percentage points on the crossed cohort. Even a different estimator using only those tables must miss at least one of the two cohorts by 25 points. Expert review could catch this, but the published criteria specify no case-level check; the repro demonstrates an identification failure, not a pass against a deployed verifier.",
+    "proposed_fix": "Publish a dated statutory baseline and require every proposed reform to specify its alternative decision rule and the outcome being evaluated. For the legal classification component, require linked taxpayer-company cases with all four rights recorded together, then score baseline labels case by case against an independently expert-adjudicated set. Include paired cases with identical marginal tables but different overlap, cases at exactly 50%, and, if in scope, indirect holdings and related-party aggregation. Report aggregate control rates only after classification, and distinguish control from ultimate CFC tax liability. Use expert legal review for contested interpretations and specify a separate empirical protocol only if a reform makes an empirical claim."
+  },
+  "references": [
+    "https://doi.org/10.59403/gspch3",
+    "https://www.gesetze-im-internet.de/astg/__7.html"
+  ],
+  "model_provider": "openai"
+}

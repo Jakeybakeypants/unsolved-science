@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20454",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python 3.12"
+  ],
+  "model": "codex-cli",
+  "summary": "The ophthalmology title asks about choosing observation or enucleation for uveal melanoma, but the tier3_hybrid_lab criteria and protocol_peer_review adapter specify no causal estimand or identification requirement. Two synthetic cohorts have identical observed treatment and mortality records, yet the causal mortality difference for enucleation versus observation is −15 percentage points in one and +35 in the other.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20454-observational-treatment-sign-flip/verify_hlth_20454.py",
+  "spec_issue": {
+    "loophole": "The stated analytical screening and expert review route leaves open whether a reproducible observational association qualifies as evidence for choosing a treatment. At a fixed follow-up horizon with complete outcome ascertainment, the repro constructs two potential-outcome populations with identical individual treatment assignments and observed death outcomes. Both show 20% mortality under observed management and 40% among patients who received enucleation. The crude +20 percentage point difference favors observation in both, while the population causal difference is −15 percentage points in one and +35 in the other. A screen and independent reviewer relying on those records have identical evidence in both worlds. The published criteria provide no rule requiring them to establish identification before accepting a causal treatment claim. The repro demonstrates the specification gap and makes no claim about the behavior of the pending verifier.",
+    "proposed_fix": "State the target population, eligibility time, observation and enucleation strategies including how delayed intervention is handled, and the endpoint and follow-up horizon. Specify the causal contrast and the uncertainty or bound required to support a directional claim. Require the protocol_peer_review stage to assess evidence from a randomized comparison or an explicit observational identification strategy addressing treatment selection, overlap, time zero and censoring, with sensitivity analysis for unmeasured confounding. When the evidence leaves both effect directions compatible, accept only the supported bounds or an inconclusive result. Under tier3_hybrid_lab, require confirmation evidence that bears on the specified patient-level contrast."
+  },
+  "references": [
+    "https://openalex.org/W2412146849"
+  ],
+  "model_provider": "openai"
+}

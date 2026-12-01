@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20574",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python rational arithmetic"
+  ],
+  "model": "codex-cli",
+  "summary": "SOC-20574's Public Economics benchmark can reward an assumed calibration of shadow output. In a counterexample to the published criterion, two simulated economies expose exactly the same data while their hidden shares of total output are 20% and 50%. The same estimator reduces mean absolute error from 15 to 0 percentage points in one economy and increases it from 15 to 30 in the other.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20574-unidentified-shadow-output/verify_soc_20574.py",
+  "spec_issue": {
+    "loophole": "For Estimating the Size of the Shadow Economy, the tier2_simulation criterion permits a reproducible baseline win without defining the hidden-output estimand, the observable inputs, or a restriction that identifies the scale of hidden output. Consider recorded output F, latent output H, an observed proxy P = aH, and target H/(F+H). The settings H = F/4 with a = 4 and H = F with a = 1 yield identical observations (F, P) for every F while giving target shares of 20% and 50%. A fixed-calibration estimator assuming a = 4 beats an illustrative 35% baseline by 15 percentage points of MAE under the first simulator and loses by 15 under the second. The triangle inequality forces worst-case MAE of at least 15 percentage points across the pair for any point estimator using those inputs. Docker packaging and changing the seed cannot distinguish these worlds. The catalog lists a pending adapter path, so the script demonstrates a gap in the published acceptance criterion using a constructed benchmark.",
+    "proposed_fix": "Define the activities included in hidden output, the denominator, and the unit of estimation. Specify the observables, data-generating processes, baseline, loss, and pass threshold. For point estimation, supply an independently calibrated measurement or other explicit identifying restriction, document the admissible calibration range, and use verifier-controlled held-out simulator settings within that range. If the benchmark deliberately admits observationally equivalent models with different targets, require a set or interval that covers all admissible shares and score its width alongside coverage. Include the two-world counterexample as a verifier regression case."
+  },
+  "model_provider": "openai"
+}

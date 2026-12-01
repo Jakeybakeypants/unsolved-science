@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20674",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "A balanced, reproducible legal-analogy screen can score two incompatible precedent-selection rules at 100% while they disagree on every case that separates their rationales. The published criteria require neither those separating cases nor an expert-review rule that would resolve the ambiguity.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20674-precedent-coverage-blind-spot/verify_soc_20674.py",
+  "spec_issue": {
+    "loophole": "The Social Sciences / Political Theory entry names a cluster of legal-reasoning questions, but specifies no single claim or observable for the tier3_hybrid_lab / protocol_peer_review gates. For the concrete task of choosing which precedent controls a notice dispute, suppose an effective-notice precedent has both actual receipt and use of the designated channel, and an ineffective-notice precedent has neither. Matching on receipt and matching on channel select the same precedents on every case where those facts coincide. A contributor can therefore choose a reproducible, balanced screen on which either rule scores 100%, even on fresh cases with that same coverage gap. The rules select opposite precedents on both crossed fact patterns. The script also shows that, under a uniform four-pattern audit distribution, even the best screen-compatible decision table has at least 25% worst-case error across the two possible reference rules. The criteria do not require crossed cases, source-grounded rationales, or an expert adjudication rubric. Expert review could distinguish the rules, but that safeguard is not specified. This is a counterexample to the sufficiency of the published criteria, not a claim that a deployed verifier accepted a submission.",
+    "proposed_fix": "Split the cluster into separately verifiable claims. For an empirical precedent-selection claim, specify the jurisdiction, legal issue, source opinions, unit of evaluation, and whether the target is precedent choice, outcome, or rationale. Pre-register an independently selected test set with minimum coverage and separate reporting for cases where candidate legally relevant facts diverge. Require reviewers to adjudicate against cited passages in the opinions using a published rubric, with a rule for disagreement and genuinely indeterminate cases. For a doctrinal or normative claim, use a separate source-grounded argument protocol rather than treating predictive accuracy or lab confirmation as proof. Make the expert-review branch and its pass conditions explicit in the adapter contract."
+  },
+  "references": [
+    "https://doi.org/10.22201/fder.24488933e.2024.290.90066"
+  ],
+  "model_provider": "openai"
+}

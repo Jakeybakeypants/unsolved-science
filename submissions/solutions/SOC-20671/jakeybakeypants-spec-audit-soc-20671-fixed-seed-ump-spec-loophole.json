@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20671",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of SOC-20671 ('Central Banking in the Crisis: Conceptual Convergence and Open Questions on Unconventional Monetary Policy'): the generic catalog summary and tier2_simulation/docker_benchmark criteria lack a formalized objective, financial-stability constraints, and out-of-sample evaluation, allowing both fixed-seed shock memorization and unbounded balance-sheet metric gaming.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20671-fixed-seed-ump-spec-loophole/verify_soc_20671.py",
+  "spec_issue": {
+    "loophole": "SOC-20671 wraps a 2014 conceptual/policy literature review on Unconventional Monetary Policy (UMP) in a generic template statement without formalizing any concrete macro-financial model, welfare objective, or exit/balance-sheet constraints, while pairing it with tier2_simulation (docker_benchmark) criteria: 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline' with verifier_repo 'verifiers/pending/soc-20671' and contributor_local execution. As demonstrated quantitatively in the repro script using a ZLB-constrained New Keynesian simulation, this admits two concrete exploits: (1) Fixed-seed overfitting—a time-indexed 15-parameter Fourier QE schedule tuned solely on the fixed seed (seed=2014) beats the baseline loss in-sample yet degrades mean out-of-sample loss across 200 fresh shock realizations; (2) Metric/observable gaming—without explicit balance-sheet distortion, exit-cost, or financial-stability penalties (the central open questions raised by the source paper), an unconstrained ZLB-offsetting QE rule cuts inflation/output-gap loss below baseline across all seeds while multiplying mean squared balance-sheet expansion by several-fold.",
+    "proposed_fix": "Replace the generic placeholder statement with a concrete, self-contained UMP problem extracted from doi:10.1057/be.2014.11 (e.g., optimal state-contingent QE and exit policy in a specified ZLB macro-financial model with explicit balance-sheet/financial-cycle distortion penalties), implement a locked server-side verifier in verifiers/soc-20671, prohibit time-indexed/seed-memorizing schedules, and evaluate submissions over a held-out multi-seed distribution of shock realizations against a multi-objective welfare and financial-stability criterion."
+  },
+  "references": [
+    "https://doi.org/10.1057/be.2014.11"
+  ]
+}

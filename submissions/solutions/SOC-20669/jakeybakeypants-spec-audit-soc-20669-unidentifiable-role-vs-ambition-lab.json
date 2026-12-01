@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20669",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of SOC-20669 (legislator role theory): the lab-based tier3_hybrid_lab / protocol_peer_review criteria do not fit a political-science question, the statement defines no estimand, and role vs. ambition is unidentified or seed-dependent. A stdlib-only repro shows this.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20669-unidentifiable-role-vs-ambition-lab/verify_soc_20669.py",
+  "spec_issue": {
+    "loophole": "SOC-20669 pairs a Political Science paper (Parliamentary Affairs, doi 10.1093/pa/gsae010, on rational/ambitious legislators and role theory) with the generic template verification tier3_hybrid_lab / adapter protocol_peer_review, criteria 'reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review', and verifier_repo 'verifiers/pending/soc-20669'. Three concrete defects follow. (1) Tier/verifier mismatch: stage 2 requires 'experimental lab confirmation', which does not exist for legislative behavior, so the only operative gate is the 'or expert review' branch, with no rubric, no pass threshold and no machine check. The verifier is also still pending. (2) Missing estimand and unidentifiable parameters: the statement is a boilerplate sentence with no hypothesis, observable, dataset, estimator or acceptance threshold. The paper's core contrast, role orientation versus rational ambition, is not identified from standard observables. The attached repro shows that if loyalty votes depend on role (r) and ambition (a) only through r+a, the likelihood is exactly flat along the ridge: pure-role, pure-ambition and mixed theories give identical log-likelihood (spread < 1e-9). With proxies correlated at 0.98 and a true model in which both effects are equal, 'role beats ambition' occurs in roughly half of the seeds, and in over 10 of 400 seeds only role is significant while in over 10 other seeds only ambition is. (3) Fixed-seed / cherry-picking: because compute_runs_on is contributor_local and no seed, dataset or estimator is pinned, a contributor can select a seed that 'confirms' either theory (the repro finds seeds with a gap above 0.2 in each direction). The 'in-silico screening' stage is therefore gameable and the verdict reduces to unconstrained reviewer discretion.",
+    "proposed_fix": "Reclassify to a verifiable tier (for example an empirical-replication tier with a pinned public dataset such as roll-call votes plus candidate-ambition coding), or drop the 'experimental lab confirmation' stage. Replace the template statement with one concrete estimand, such as the sign and magnitude of the effect of a specified role-orientation measure on party-loyalty votes, holding a pre-registered ambition measure fixed. State the identification assumption or exclusion restriction that separates role from ambition, and require orthogonal or instrumented proxies, with variance inflation factor or condition-number limits. Pin the dataset hash, estimator, random seeds and multiple-seed or bootstrap reporting. Require a numeric pass threshold and confidence interval, and a held-out, hidden validation sample. Publish the rubric and ship the verifier in verifiers/soc-20669 before the problem is marked open."
+  },
+  "references": [
+    "https://doi.org/10.1093/pa/gsae010"
+  ]
+}

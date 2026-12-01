@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20676",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The verification criteria do not require order-level evidence for a deadline-performance claim. Two synthetic European Production Order corpora have identical pooled transfer times and emergency counts, yet their emergency deadline miss rates are 0% and 100%.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20676-pooled-deadline-compliance-blind-sp/verify_soc_20676.py",
+  "spec_issue": {
+    "loophole": "The title identifies several open questions about EU cross-border e-evidence, but the Governance & Institutions entry defines no claim-specific observable. For a deadline-performance claim under Article 10 of Regulation (EU) 2023/1543, the ordinary 10-day rule and the 8-hour emergency rule make the link between order status and elapsed time essential. The repro holds the entire pooled latency histogram and the emergency count fixed while swapping which orders took 10 hours. The overall deadline miss rate changes from 0% to 50%, and the emergency miss rate from 0% to 100%. The published tier3_hybrid_lab criteria require reproducible screening plus lab confirmation or expert review, but the protocol_peer_review adapter has no stated requirement to verify this linkage. A reproducible pooled report can therefore conceal every emergency miss. This is a counterexample to the sufficiency of the published criteria, not a claim that a deployed verifier accepts the report.",
+    "proposed_fix": "Split the article-level entry into claim-specific tasks. For a deadline-performance task, pin the applicable legal text and define eligible orders, the receipt and transfer events, and how to handle notification, lawful exceptions, incomplete transfers, and missing observations. Require a reviewable order-level link between each elapsed time or unresolved outcome and its applicable deadline, with numerator and denominator reported separately by deadline class. Treat simulations as tests of the scoring method, not as evidence of actual compliance. For this governance task, use legal and empirical peer review rather than lab confirmation: the reviewer should independently check the legal classification and reproduce the rates from the underlying records."
+  },
+  "references": [
+    "https://openalex.org/W7217983920",
+    "https://eur-lex.europa.eu/eli/reg/2023/1543/oj"
+  ],
+  "model_provider": "openai"
+}

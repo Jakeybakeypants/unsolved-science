@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20684",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The verification criteria for The Judgments Convention: Some Open Questions require reproducibility but do not specify a legal outcome or the facts needed to verify it. In 100 matched pairs, a perfectly repeatable judgment-date proxy wrongly passes all 100 cases excluded by Article 16. Any deterministic rule restricted to the same date inputs is capped at 50% accuracy on these fixtures.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20684-judgment-date-proxy/verify_soc_20684.py",
+  "spec_issue": {
+    "loophole": "The generic criteria for this Social Sciences / Political Science / Governance & Institutions entry do not identify which question about the Hague Judgments Convention is being scored. In particular, they do not distinguish Article 16 temporal applicability from ultimate recognition or enforcement. If temporal applicability is benchmarked, Article 16 asks whether the Convention had effect between the State of origin and the requested State when proceedings were instituted, not when judgment was entered or recognition sought. The repro holds the State pair and its hypothetical effective date fixed and constructs 100 matched pairs with identical judgment and application dates but institution dates on opposite sides of the cutoff. The incorrect judgment-date rule is fully reproducible yet passes 100 of 100 legally excluded cases. A deterministic scorer given only the two later dates and the shared effective date cannot distinguish either member of a pair. The tier3_hybrid_lab label and protocol_peer_review adapter do not resolve this gap: the published criteria specify no legal oracle for the analytical screen or the expert review. This is a counterexample to the written criteria, not a claimed bypass of the pending verifier.",
+    "proposed_fix": "State the legal question and target outcome explicitly. If Article 16 is included, score its temporal gate separately from overall recognition or enforcement. Require the date proceedings were instituted, the State of origin and requested State, and an authoritative determination of when the Convention took effect between those States, accounting for Article 29 where relevant. Use independently adjudicated fixtures that hold judgment and application dates fixed while varying the institution date across the boundary, including the effective date itself. Require the analytical screen to pass those fixtures and the expert reviewer to check the legal authorities and labels. Identify expert legal review as the confirmation route for this doctrinal task rather than implying that experimental lab confirmation establishes the legal result."
+  },
+  "references": [
+    "https://doi.org/10.1007/s40802-020-00153-8",
+    "https://www.hcch.net/en/instruments/conventions/full-text/?cid=137"
+  ],
+  "model_provider": "openai"
+}

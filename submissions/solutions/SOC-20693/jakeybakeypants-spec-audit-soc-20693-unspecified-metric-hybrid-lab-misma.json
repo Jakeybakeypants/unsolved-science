@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20693",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of SOC-20693 (first-year students' joy and complaint, content analysis of open questionnaire answers). The tier3_hybrid_lab / protocol_peer_review criteria are a generic template with no metric, threshold, dataset or codebook, and the lab-confirmation stage does not apply to a questionnaire text analysis. The headline result also depends on the codebook, and raw percent agreement is gameable. The repro uses only the stdlib.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "The verification block (tier3_hybrid_lab, protocol_peer_review, 'two-stage validation: in-silico/analytical screening followed by experimental lab confirmation or expert review') is a generic template that does not match the source work, a qualitative content analysis of first-year students' free-text answers. (1) Tier/verifier mismatch: there is no in-silico screen and no wet-lab assay, so stage 2 reduces to an undefined 'expert review' with no pass/fail rule. (2) No target quantity, dataset, sampling frame, codebook, inter-rater reliability statistic or threshold is specified. The repro shows the criteria text has no numeric threshold and none of the terms kappa, agreement, codebook, dataset or respondent. (3) Non-identifiability: on one synthetic 100-answer corpus, three equally defensible codebooks (fine, people-vs-study-organization, university-vs-peers) give three different top-1 reasons (teachers 28%, people 54%, university 74%), so the headline result depends on an arbitrary coding choice. (4) Metric gaming: a constant coder labelling everything 'other' reaches 88% raw agreement with Cohen kappa 0.0, so any unspecified agreement-style acceptance rule is trivially passed. (5) The verifier directory is 'pending', so no executable check exists, and acceptance depends only on reviewer discretion.",
+    "proposed_fix": "Either retire the hybrid-lab tier for this entry or replace it with a concrete protocol-review spec that fixes: the dataset (the released questionnaire responses or a defined public corpus); a pre-registered codebook with a fixed granularity and merge rules; at least two independent coders; a chance-corrected reliability statistic (Cohen/Krippendorff kappa or alpha >= a stated threshold, not raw agreement); a defined output (ranked theme frequencies with bootstrap confidence intervals and a sensitivity analysis over codebook granularity); and explicit accept/reject rules for the review stage. Remove the unused in-silico and lab-confirmation language, or state what would count as external confirmation, such as replication on a new cohort."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20693-unspecified-metric-hybrid-lab-misma/verify_soc_20693.py",
+  "references": [
+    "https://doi.org/10.17922/2412-5466-2019-5-4-109-118"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20406",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "The hybrid verification criteria for this ophthalmic surgery problem leave the follow-up denominator and missing-outcome rules unspecified. An exact synthetic counterexample yields a reproducible +0.20 logMAR mean improvement among observed eyes while the mean change across all enrolled eyes can be either a +0.20 logMAR improvement or a −0.08 logMAR worsening.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20406-missing-followup-reverses-benefit/verify_hlth_20406.py",
+  "spec_issue": {
+    "loophole": "The title places HLTH-20406 in clinical ophthalmology and covers multiple issues in corneal opacity surgery. The tier3_hybrid_lab criteria and protocol_peer_review adapter describe stages of review but specify no clinical endpoint, follow-up window, analysis denominator, or handling of missing outcomes. If a submission claims cohort-wide visual improvement, a contributor can present a reproducible complete-case calculation and the published criteria contain no explicit rule requiring a check that the result holds for the enrolled cohort. In a synthetic cohort of 100 eyes with identical baseline acuity, 60 observed follow-ups give +0.20 logMAR mean improvement. The same observed records permit +0.20 or −0.08 logMAR mean improvement across all 100 eyes, depending on the missing 40 outcomes. Recomputing the observed statistic at either review stage cannot distinguish these cases. This demonstrates an ambiguity in the published criteria, without testing the pending verifier or asserting that reviewers would accept the claim.",
+    "proposed_fix": "State a specific clinical question and define the target population, intervention, endpoint, follow-up window, unit of analysis, and estimand. For a cohort-wide acuity claim, require the submitted analysis to account for every enrolled eye, report follow-up completeness and exclusions, and apply a prespecified missing-outcome sensitivity analysis with explicit acceptance thresholds. Require the second-stage reviewer to check whether the conclusion survives that analysis and limit credit to claims supported by the resulting estimand. If the intended claim is a causal treatment benefit, define the comparator and identification design as well."
+  },
+  "references": [
+    "https://doi.org/10.25276/2312-4911-2020-1-34-37"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20675",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of SOC-20675 (comparative AI relevance/priority in the Hellenic, Argentinian and Canadian parliaments). The entry has no concrete problem. Its tier3_hybrid_lab / protocol_peer_review verification requires 'experimental lab confirmation' for a political-science survey comparison. 'Relevance' and 'priority' are undefined, and so are the aggregation and agreement metrics. A stdlib repro shows the conclusion flips with that choice.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "SOC-20675 is a generic catalog stub with a boilerplate statement and no formal target. (1) Tier mismatch: the verification is tier3_hybrid_lab with adapter protocol_peer_review and criteria 'in-silico / analytical screening followed by experimental lab confirmation or expert review'. A comparison of AI priorities across three parliaments has no wet lab, and the verifier_repo is still 'pending', so acceptance reduces to unspecified subjective expert review. (2) Missing definitions: 'relevance' and 'priority' are not defined as observables. The spec does not fix the instrument, respondent population or sample size per parliament, scale, aggregation rule (mean, median or top-box), or rank-agreement statistic. The attached repro (verify_soc_20675.py) uses identical hand-built Likert responses. Under mean aggregation the Greek and Argentinian rankings disagree (Kendall tau = -1). Under top-2-box they agree (tau = +1). Greece's top tool flips from Y to X between mean and top-2-box. It flips again when relevance is swapped for priority. A submitter can therefore claim convergence or divergence between parliaments by choosing the metric, and a peer-review adapter has no rule to reject either claim.",
+    "proposed_fix": "Replace the stub with a concrete, machine-checkable task. Fix the item list of AI tools, services and open questions. Define relevance and priority as separate observables with explicit scales. Specify the respondent frame and minimum n per parliament, and a single pre-registered aggregation rule. Specify the agreement statistic (e.g. Kendall tau-b with a bootstrap CI over respondents) and a threshold. Require submissions to include raw response data so an exact verifier can recompute the statistics. Re-tier the problem as an empirical or data-analysis tier instead of tier3_hybrid_lab, or drop the lab-confirmation language."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20675-undefined-priority-metric-no-lab/verify_soc_20675.py",
+  "references": [
+    "https://doi.org/10.1163/26668912-bja10089"
+  ]
+}

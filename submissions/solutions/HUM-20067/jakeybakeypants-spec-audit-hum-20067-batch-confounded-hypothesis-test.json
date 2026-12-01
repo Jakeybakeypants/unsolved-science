@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HUM-20067",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "model_provider": "openai",
+  "summary": "The HUM-20067 title points to a biological hypothesis, while the catalog classifies the entry as History of Science & Technology. The verification criteria leave the claim being tested undefined. For a causal reading of the title, the repro shows that complete exposure–session confounding can yield an apparent 40-point effect and an unrestricted exact permutation p-value of 0.0001554, even though exposure effects of zero and 40 points fit the same observations exactly.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hum-20067-batch-confounded-hypothesis-test/verify_hum_20067.py",
+  "spec_issue": {
+    "loophole": "The tier3_hybrid_lab criteria and protocol_peer_review adapter prescribe reproducible screening followed by lab confirmation or expert review, but specify no claim, endpoint, assignment unit, or identification requirement. A contributor can reproduce a small p-value from an exposure–session alias and submit the same analysis for expert review. In the synthetic example, all eight controls are measured in one session and all eight exposed units in another. A 40-point session shift with zero exposure effect produces the same scores as a 40-point exposure effect with zero session shift. Unrestricted permutation gives 2/12,870, while preserving session assignments leaves only the observed allocation. Repeating the same confounded design in a lab preserves the alias. The repro demonstrates a gap in the published criteria. Actual adapter acceptance is unverified because no implementation is supplied.",
+    "proposed_fix": "State whether the benchmark asks a historical question or tests a specific causal prediction. For a historical question, define the documentary claim, admissible evidence, and review rubric, and align the tier with that task. For a causal benchmark, prespecify the exposure, sham control, primary endpoint, estimand, and decision threshold. Require randomized exposed and sham units within sessions, or a justified design that identifies the exposure effect separately from session effects. Require analyses to respect the assignment unit and randomization scheme. Define experimental confirmation as an independent test of the prespecified prediction and specify what expert review can establish at each stage."
+  }
+}

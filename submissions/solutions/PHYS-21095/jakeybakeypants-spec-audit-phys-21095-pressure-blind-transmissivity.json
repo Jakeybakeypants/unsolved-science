@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21095",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "model_provider": "openai",
+  "summary": "The Tier 2 criterion permits a pressure-only benchmark for geothermal reservoir stimulation. In a pressure-controlled fracture-flow example, a candidate beats an illustrative baseline with zero pressure RMSE while predicting 100 times the reference cumulative injection.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21095-pressure-blind-transmissivity/verify_phys_21095.py",
+  "spec_issue": {
+    "loophole": "The title describes coupled seismic, hydraulic, and mechanical behavior during deep geothermal stimulation. The Physical Sciences / Engineering / Civil & Structural Engineering classification supplies context, while the tier2_simulation criterion for docker_benchmark specifies reproducibility and baseline improvement without defining a target observable, forcing protocol, or metric. Under a unit pressure step in the semi-infinite diffusion model, the full pressure field depends on transmissivity and storativity only through their ratio. Scaling both by 100 preserves the pressure at every position and time and increases boundary flux and cumulative injection by 100. The artifact demonstrates strict baseline improvement on pressure RMSE under an admissible reading of the written criterion. The example uses a synthetic fixture and an illustrative baseline. The catalog points to a pending verifier path, so the reproduced result establishes ambiguity in the written specification.",
+    "proposed_fix": "Define the specific scientific claim, fixture, boundary conditions, forcing and units, observations, baseline version, scoring rules, and tolerances in the docker_benchmark contract. For hydraulic parameter recovery under pressure control, require agreement with both pressure and independently measured injection rate or cumulative volume, with separate acceptance thresholds. If pressure alone is the target under this protocol, scope the claim to pressure prediction and report only the identifiable diffusivity in this model. For coupled claims, specify independent mechanical and seismic observables and pass thresholds for each claimed prediction."
+  }
+}

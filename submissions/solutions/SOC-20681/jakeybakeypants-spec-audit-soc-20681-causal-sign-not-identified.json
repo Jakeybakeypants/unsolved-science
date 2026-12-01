@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20681",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "An exact counterexample shows that two models yield the same observable relationship between neighborhood resource access and a child development outcome, yet imply intervention effects of +40 and -20 percentage points. The stated verification criteria do not distinguish observational replication from evidence that changing access would improve the outcome.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20681-causal-sign-not-identified/verify_soc_20681.py",
+  "spec_issue": {
+    "loophole": "The title's word 'Linking' can mean either association or intervention effect. Social Sciences / Developmental Psychology is a reasonable classification, but the statement does not select an estimand. The tier3_hybrid_lab criteria allow reproducible analytical screening followed by expert review as an alternative to experimental confirmation, and the protocol_peer_review criteria do not specify what evidence a reviewer must require for a causal claim. The repro uses a binary resource exposure and a binary developmental endpoint as a counterexample, not as a claim about the source data. Two models with positive exposure probabilities in both latent strata have the same full observed joint distribution, the same +0.40 observational risk difference, and the same optimal Brier loss of 0.21. Their intervention effects are +0.40 and -0.20. Even unlimited independent replication of these observables cannot distinguish the two. The loophole is that the written criteria do not require reviewers to reject the causal upgrade; the repro does not claim that a live verifier accepted it.",
+    "proposed_fix": "Split observational and causal claims into separate acceptance tracks. For either track, preregister the resource measure, developmental endpoint, target population, and follow-up window. For the observational track, specify the association or prediction metric and validate on held-out neighborhoods where the data are clustered; label success as noncausal. For the causal track, define the intervention and comparator, assignment unit, and target effect. Require a design that identifies the effect, such as a feasible cluster-randomized resource rollout with a prespecified spillover and attrition analysis, or a quasi-experimental design with explicit identifying assumptions and sensitivity bounds. If those bounds include both signs, do not certify a directional effect. Update tier3_hybrid_lab and protocol_peer_review so expert review checks the identifying evidence rather than substituting for it."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.bpsc.2021.05.005"
+  ],
+  "model_provider": "openai"
+}

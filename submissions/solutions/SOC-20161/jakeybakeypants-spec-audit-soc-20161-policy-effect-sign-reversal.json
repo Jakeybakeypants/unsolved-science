@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20161",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "SOC-20161 leaves policy transfer unidentified. Two equal-cost policy simulations expose identical assignment and outcome records. An illustrative benchmark using observed cohort success rates scores defense-style R&D 30 percentage points above a 50/50 policy baseline in both worlds, while its actual rollout gain is +30 points in one world and -10 in the other.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20161-policy-effect-sign-reversal/verify_soc_20161.py",
+  "spec_issue": {
+    "loophole": "The title raises a public-economics question about transferring a defense-style R&D policy to civilian Grand Challenges. The catalog statement defines no intervention, target population, outcome, comparator, or assignment mechanism. The tier2_simulation criterion for the pending docker_benchmark adapter asks for reproducible baseline improvement and leaves the scoring estimand unspecified. A retrospective score can use the observed success rate of historically selected projects as the predicted success rate of deploying the policy to all eligible projects. The script constructs two finite populations with exactly the same 200 observed assignment-outcome pairs and the same 80% versus 20% cohort rates. Both receive 80% against a 50% proxy baseline, yet true all-project rollout success is 80% versus 50% under the randomized baseline in one world and 40% versus 50% in the other. The sign reversal is a specification counterexample using an illustrative scorer. The supplied entry identifies the adapter as pending.",
+    "proposed_fix": "Define the defense-style and comparison programs, eligible civilian project population, budget, outcome, and measurement horizon. Specify a target-population estimand such as expected mission success under the submitted assignment policy minus expected mission success under a named public baseline at equal cost. For the tier2_simulation adapter, have an evaluator-controlled simulator score both policies on paired held-out draws from a declared scenario distribution that includes selective historical assignment and variation in rollout effects. Preregister an improvement threshold and a paired uncertainty rule when performance is estimated by sampling. Scope verified claims to the declared simulator. Require a separately specified causal identification design and transport assumptions for claims about actual civilian programs."
+  },
+  "model_provider": "openai"
+}
