@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20174",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "For the strategic-management question of whether adopting a transformational business model improves a social outcome, two exact probability models produce identical adoption and outcome data. Both show a favorable 50-percentage-point association, yet their causal effects are +50 and -12.5 percentage points. The published verification criteria permit expert review as confirmation without specifying evidence that distinguishes these cases.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20174-social-impact-sign-ambiguity/verify_soc_20174.py",
+  "spec_issue": {
+    "loophole": "The title leaves social impact undefined, and the tier3_hybrid_lab criteria paired with protocol_peer_review allow reproducible analytical screening followed by expert review without requiring a causal estimand or a design that identifies it. A submission could report a reproducible positive adopter versus non-adopter contrast as evidence that adoption improves a social outcome, then submit the same observational evidence for expert review. The synthetic counterexample shows why this evidence can support the wrong sign. The complete observed joint distribution has total variation distance zero between two models with opposite causal effects, even though both adoption choices have positive probability in each baseline group. More observations or held-out checks of the same joint distribution cannot distinguish the effects. This is a gap in the supplied acceptance criteria. The reproduction does not test acceptance by an implemented verifier.",
+    "proposed_fix": "Define a concrete strategic-management question with a specified adoption intervention, comparator, unit, target population, social outcome, follow-up horizon, and causal estimand. Require a randomized field design or a justified observational identification strategy with explicit assumptions and uncertainty assessed at the assignment or sampling unit. If the assumptions support only partial identification, require bounds and award a directional impact claim only when the bounds and sampling uncertainty support that direction. Give protocol_peer_review an explicit rubric requiring reviewers to verify the identification evidence. For this entry, define what field evidence satisfies the empirical confirmation stage of tier3_hybrid_lab."
+  },
+  "model_provider": "openai"
+}

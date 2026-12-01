@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20500",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "SOC-20500's criteria do not distinguish FCA risk transfer from the later vessel-loading event recorded on an on-board bill of lading. A reproducible proxy scores 200/200 on a screen that omits the interval between those events and 0/7 on cases inside it. A matched pair proves that the documentary fields alone cannot identify who bears the risk.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20500-fca-document-risk-conflation/verify_soc_20500.py",
+  "spec_issue": {
+    "loophole": "The title and International Business classification identify an FCA trade-terms problem, but the catalog statement specifies no outcome to verify. For FCA at the seller's premises in the ordinary case, risk transfers when the goods are loaded onto buyer-arranged transport. An on-board bill of lading obtained under the optional FCA 2020 arrangement records a different event: loading aboard the vessel. The tier3_hybrid_lab criteria and protocol_peer_review adapter require reproducible screening and a second-stage check but do not require separate evidence for the FCA handover or any cases between handover and vessel loading. A vessel-loading proxy can therefore show perfect agreement on a reproducible screen that omits precisely the cases that distinguish it from the FCA rule. The matched pair also shows non-identifiability: with the same contract terms, damage time, and on-board record, changing the unobserved truck handover time flips who bears the risk. This is a gap in the published acceptance criteria, not a claim that an implemented verifier or expert reviewer accepted the proxy.",
+    "proposed_fix": "State a concrete FCA verification task and define the outcome as which party bears accidental loss under the stated contract and facts, not title transfer, payment, or carrier liability. Require evidence of the named delivery point, the actual FCA delivery event, and the loss time separately from any vessel-loading record. Where the delivery event cannot be established from the supplied facts, require an indeterminate result rather than substituting the bill date. For the seller-premises case, require correct results on matched cases on both sides of truck loading, including losses after truck loading but before vessel loading. Use expert review of the governing terms and case evidence as the explicit second stage; a physical lab test cannot establish the contractual allocation."
+  },
+  "references": [
+    "https://doi.org/10.31839/ibt.2021.10.35.85"
+  ],
+  "model_provider": "openai"
+}

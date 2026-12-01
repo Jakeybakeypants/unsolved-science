@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21353",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "An exact synthetic counterexample shows that adding one face-verification feature can raise ROC AUC from 0.792 to 0.980 while dropping the best achievable true-accept rate at a 1% false-accept cap from 80% to 0%. FORM-21353 leaves the performance metric unspecified, so the same score change supports opposite conclusions under two verification metrics.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21353-auc-operating-point-reversal/verify_form_21353.py",
+  "spec_issue": {
+    "loophole": "The title calls for improved Face Recognition Grand Challenge performance, but the Formal Sciences / Computer Science / Computer Vision entry leaves the evaluation task, comparison baseline and acceptance metric undefined. Its tier1_formal criteria and exact_numeric_verifier adapter demand exactness without specifying which quantity must improve. The artifact uses the same labeled synthetic comparison pairs before and after adding one feature coordinate. Exact ROC AUC improves by 0.188, yet both highest-scoring impostor pairs outrank every genuine pair after expansion, so accepting even one genuine pair forces a false-accept rate of at least 2%. The baseline accepts 80% of genuine pairs at 1% false accepts. Selecting AUC after observing results would therefore let a contributor present an exact positive gain while low-false-accept performance collapses. This demonstrates a gap in the published spec for the pending adapter.",
+    "proposed_fix": "Specify the Face Recognition Grand Challenge task and protocol, fixed baseline, permitted training data, and independently controlled held-out probe and gallery pairs. Predeclare the primary metric and minimum improvement. If low-false-accept verification is the goal, specify the false-accept cap using the chosen protocol, define threshold selection and score-tie handling, and require improvement in true-accept rate at that cap. Use an empirical tier for benchmark performance with exact score accounting where practical. If retaining tier1_formal, state an explicit theorem or a fully specified finite-instance predicate over fixed inputs and acceptance rules."
+  },
+  "references": [
+    "https://doi.org/10.1109/tpami.2006.90"
+  ],
+  "model_provider": "openai"
+}

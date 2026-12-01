@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20376",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "date": "2026-12-01",
+  "summary": "For FORM-20376, finite exact coefficient checks can confuse strong primal approximation with simultaneous strong approximation of an operator and its adjoint. A uniformly bounded finite-rank family on H^2 passes all 64 adjoint coefficient checks through degree 7 at each tested index while its full adjoint error on the fixed vector 1 stays exactly 1. The supplied catalog entry leaves the theorem and the role of its exact numeric adapter unspecified.",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20376-finite-dual-tests-miss-tail/verify_form_20376.py",
+  "spec_issue": {
+    "loophole": "The title identifies both compact and dual compact approximation properties, and the Formal Sciences / Mathematics / Analysis & PDEs classification fits the subject. The catalog statement supplies no concrete Hardy space, theorem, or convergence quantifiers. The tier1_formal criteria permit exact numeric verification and name an exact_numeric_verifier at a pending path without specifying what an exact check must establish. On H^2 with monomial basis e_k, let T_n x = P_n x + x_n e_0, where P_n projects onto degrees below n. These operators have rank n and norm sqrt(2). They converge strongly to the identity by eventual agreement on polynomials and uniform boundedness. For every fixed degree cutoff and all n above it, the adjoint coefficient block within that cutoff is exactly the identity. Yet T_n^* e_0 - e_0 = e_n for every n, so the adjoints fail strong convergence on a single fixed test vector. Thus a finite coefficient-block certificate can accept a family that lacks the claimed dual convergence even with exact arithmetic. This counterexample concerns certification of the proposed family, and it models a check permitted by the underspecified criteria.",
+    "proposed_fix": "State one precise theorem with the Hardy-space domain, exponent, norm, approximation constant, and quantifiers over compact operators and convergence. If the intended property requires simultaneous approximation, require the same uniformly bounded family to converge uniformly on each norm-compact subset of the space and its dual in the respective norms, or specify an equivalent formulation with proof. For tier1_formal, pin the theorem and proof kernel, or specify a finite certificate format with a proved soundness implication covering the full quantified statement. Require that implication before accepting exact numeric certificates."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.indag.2023.10.004"
+  ],
+  "model_provider": "openai"
+}

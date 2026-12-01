@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20353",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "FORM-20353 leaves the scheduling objective unspecified. Exhaustive integer enumeration of a two-worker desktop grid gives different unique optima for makespan and total completion time. An exact certificate for the latter can therefore certify a schedule with 33⅓% higher makespan.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20353-exact-scheduling-objective-gap/verify_form_20353.py",
+  "spec_issue": {
+    "loophole": "The title and Distributed & Parallel Computing classification identify a family of scheduling problems. The statement leaves the objective, instance model, and target claim open. The tier1_formal criteria and exact_numeric_verifier adapter specify arithmetic or proof rigor while leaving the proposition to be verified unspecified. In the reproduction, both tasks are available at time zero, each is assigned once, execution is nonpreemptive, and each worker runs at most one task at a time. Enumerating all six ordered queue assignments gives a unique makespan optimum with metric pair (3, 6) and a unique total completion time optimum with pair (4, 5). A contributor can therefore choose an objective and supply a correct exact optimality certificate whose schedule is strictly suboptimal under another plausible reading of the same entry. The reproduction demonstrates ambiguity in the published criteria. The pending adapter's behavior was not tested.",
+    "proposed_fix": "Publish one concrete scheduling claim per entry. Specify the admissible instances, worker and task semantics, feasibility constraints, objective formula, and the target claim with its quantifiers. Bind the formal proof route to a canonical theorem. If exact numeric verification is intended for a finite benchmark, define its instance set and require the adapter to check feasibility, recompute the specified objective, and verify an optimality bound or certificate. State the finite scope of that result explicitly."
+  },
+  "model_provider": "openai"
+}

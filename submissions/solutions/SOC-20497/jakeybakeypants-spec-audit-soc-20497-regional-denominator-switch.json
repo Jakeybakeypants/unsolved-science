@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20497",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "For SOC-20497's South American principal-selection mapping problem, a synthetic census produces opposite regional majority conclusions from the same 1,110 appointments: 82.07% when each appointment has equal weight versus 16.67% when each country has equal weight. The published verification criteria do not specify which quantity a regional claim must report.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20497-regional-denominator-switch/verify_soc_20497.py",
+  "spec_issue": {
+    "loophole": "The title gives the geographic scope of an Educational Policy & Leadership mapping exercise, but the statement defines neither the required mapping output nor the unit of aggregation for a regional comparison. The tier3_hybrid_lab criteria allow expert review through protocol_peer_review, which is appropriate for this domain, but do not require the reviewer to check a preregistered estimand or denominator. The repro holds coverage, time window, appointment records, and the definition of open competition fixed. It changes only the weighting and moves the result by 65.41 percentage points, crossing 50%. Both figures are exactly reproducible and valid for their separately named estimands. A submission can nevertheless choose the weighting after seeing the data and present the preferred conclusion as the regional rate without violating an explicit published rule. This demonstrates a specification ambiguity, not an acceptance test against the pending verifier or a claim about actual South American appointments.",
+    "proposed_fix": "Define the required deliverable and distinguish a map of formal selection rules from a map of observed appointments. For an observed-appointment map, specify the target jurisdictions, time window, eligible appointment events, coding rules, and treatment of missing or uncovered records. Require country-level numerators and denominators. If a regional summary is required, fix its primary estimand and weighting before analysis; if both summaries are reported, label them as the share of appointments and the mean of country shares. Make stage one recompute the figures from the submitted counts and stage two require reviewers to check coverage, coding, and whether each conclusion matches its declared denominator."
+  },
+  "references": [
+    "https://openalex.org/W3112090623"
+  ],
+  "model_provider": "openai"
+}

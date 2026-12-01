@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21269",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "The title identifies viscoelastic ordering in microfluidic devices, a topic consistent with Physical Sciences and Chemical & Process Engineering. The tier2_simulation criteria leave the ordering observable unspecified. The reproduction shows that mean pitch is fixed by particle count and period in a periodic train, so a mean-pitch score can tie a train of separated pairs with a perfectly uniform train.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21269-mean-pitch-masks-ordering/verify_phys_21269.py",
+  "spec_issue": {
+    "loophole": "The catalog statement defines no measurable ordering task. The tier2_simulation criteria require beating a public baseline, and the docker_benchmark adapter points to a pending verifier. The criteria leave the observable, comparator conditions, and baseline unspecified. Mean pitch error is one plausible scoring rule under that wording. In a periodic interval, the mean axial gap equals interval length divided by particle count regardless of particle positions. The reproduction constructs nonoverlapping trains of 100 particles. Alternating gaps of 5 and 15 score zero error against target pitch 10, exactly tying uniform gaps of 10 at the same length and particle count, despite gap coefficients of variation of 0.5 and 0. In an illustrative comparison with a nearly uniform train at mean pitch 10.1, the paired train strictly wins on mean pitch error despite having 16.83 times greater gap variation. That comparison uses slightly different periods to show how a benchmark with unconstrained density can reverse the ranking. The equal-period tie establishes the ambiguity at matched density. The reproduction demonstrates a defect permitted by the written criteria and makes no claim about the behavior of the pending verifier.",
+    "proposed_fix": "Define a concrete ordering task, such as formation of a near-uniform axial particle train, with a prescribed channel geometry, particle loading, fluid constitutive model and parameters, inlet conditions, and observation window. Compare the candidate and public baseline under identical prescribed conditions. Define axial neighbor gaps, including the wraparound gap for a periodic domain, and publish a primary acceptance threshold on spacing dispersion, such as the coefficient of variation of the gaps. If the task also requires a target pitch, specify its tolerance separately. Supply the baseline and Docker scoring implementation with a regression check that scores the alternating-gap train worse than the uniform train at equal loading."
+  },
+  "references": [
+    "https://doi.org/10.1088/2515-7639/ad9634"
+  ],
+  "model_provider": "openai"
+}

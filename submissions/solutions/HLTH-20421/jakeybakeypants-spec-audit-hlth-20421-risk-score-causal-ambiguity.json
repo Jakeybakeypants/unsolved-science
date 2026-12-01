@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20421",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "The tier2_simulation criteria for cardiovascular events in diabetes leave the estimand and baseline undefined. An exact synthetic counterexample shows identical observed records and identical Brier improvement from 0.1275 to 0.1250 in two worlds where treatment changes event risk by −17.5 and +10.0 percentage points, respectively.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20421-risk-score-causal-ambiguity/verify_hlth_20421.py",
+  "spec_issue": {
+    "loophole": "The title and Health Sciences classification identify cardiovascular events in people with diabetes, while the catalog statement supplies no endpoint, time horizon, or estimand. The tier2_simulation entry names docker_benchmark at a pending verifier path and asks only for a reproducible simulation or fixed-seed container that beats a public baseline. A benchmark consistent with that wording can score observational event prediction even if a submission interprets its score as evidence of treatment benefit. The artifact constructs two fully specified potential-outcome populations with identical observed treatment and event records. In both, the conditional predictor beats a pooled-risk baseline in Brier loss, yet the true treatment effects have opposite signs. This demonstrates a gap in the written acceptance criterion using an illustrative baseline. No deployed adapter behavior is claimed.",
+    "proposed_fix": "Specify the target population, cardiovascular endpoint, follow-up horizon, and estimand in the catalog entry. For a prediction benchmark, define the prediction time and permitted inputs, freeze the baseline and metric, and score predictive performance on held-out data. If the intended task is causal, define the interventions and identification assumptions, and score estimates against hidden simulator ground truth across scenarios with both benefit and harm. Publish the benchmark and acceptance thresholds at the verifier path before awarding machine-verified credit."
+  },
+  "model_provider": "openai"
+}

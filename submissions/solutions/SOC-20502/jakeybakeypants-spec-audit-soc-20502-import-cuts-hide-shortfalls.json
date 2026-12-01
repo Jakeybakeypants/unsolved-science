@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20502",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "A deterministic two-product benchmark shows that cutting off supply can tie genuine import substitution on both domestic share and import volume. The supply-cut policy raises domestic share from 40% to 100% and eliminates imports, yet delivers 10 fewer domestic units and leaves 70 of 100 units of demand unmet. This reproduces a specification loophole, not acceptance by a deployed verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20502-import-cuts-hide-shortfalls/verify_soc_20502.py",
+  "spec_issue": {
+    "loophole": "The title concerns substitution of Russian traumatology and orthopaedic products, but the Economics/Macroeconomics entry specifies only that a reproducible simulation or fixed-seed benchmark must beat a public baseline. It does not bind the score to clinically eligible domestic deliveries or require preservation of service. Two natural metrics left open by the criteria, domestic share of delivered units and absolute import volume, both award the same optimal score to real replacement and supply withdrawal. At fixed demand, the accounting identity is: import reduction = increase in domestic deliveries + increase in unmet demand. The repro gives the same 60-unit import reduction from either 60 additional domestic deliveries or 10 fewer domestic deliveries plus 70 additional unmet units. The tier2_simulation tier and docker_benchmark adapter can reproduce this result exactly; reproducibility does not resolve which outcome counts as substitution. The catalog lists a pending verifier path, so this is a counterexample to the written acceptance criteria, not a claim about a running implementation.",
+    "proposed_fix": "Publish a versioned benchmark with a fixed baseline, externally specified demand by product class and period, and explicit clinical eligibility and domestic-origin rules. Require the verifier to account separately for eligible domestic deliveries, eligible imported deliveries, and unmet demand. Apply a per-class service constraint before scoring, such as no increase in unmet demand relative to baseline, plus a predeclared minimum service floor where appropriate. Require both a strict reduction in eligible imported deliveries and a strict increase in eligible domestic deliveries under common capacity and budget constraints. Publish the exact units, aggregation rules, and acceptance thresholds, and add the supply-withdrawal case as a rejection test."
+  },
+  "references": [
+    "https://doi.org/10.18019/1028-4427-2020-26-2-161-165"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20509",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of SOC-20509 (Replication Crisis and Open Science in Psychology): the paper is filed under Business & Management / Information Systems, the statement is a generic template with no concrete problem, and tier3_hybrid_lab / protocol_peer_review has no numeric criterion. A stdlib-only repro shows contradictory seed-cherry-picked replication-rate claims both pass.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "SOC-20509 has four defects. (1) Misclassification: the title and source (Zeitschrift fur Psychologie, doi 10.1027/2151-2604/a000339) concern replication and open science in psychology, but field and subfield are 'Business & Management' and 'Information Systems & Digital Business', so the problem is mis-routed. (2) The statement is a generic template ('Ready for anti-loophole formalization...') that names no concrete open problem, estimand, dataset or target quantity. (3) Tier/verifier mismatch: tier3_hybrid_lab requires 'experimental lab confirmation or expert review', but the problem is meta-scientific and statistical and has no wet-lab arm. The disjunction makes stage 2 satisfiable by unspecified expert sign-off, and verifier_repo is 'pending' with no rubric. (4) Stage 1 only requires 'reproducible in-silico / analytical screening', with no thresholds, effect-size or error tolerances, or pre-registration. The attached stdlib-only script implements the literal criteria: re-running the same seed gives the same output, plus a reviewer sign-off. Over 300 seeds with an identical true effect (d=0.3, n=25 per group), it finds seeds that report very different replication rates, and the literal verifier accepts both. It also accepts a constant non-quantitative claim. Seed cherry-picking and contradictory claims therefore both pass.",
+    "proposed_fix": "Reclassify the problem under Psychology / Meta-science (or Research Methodology) rather than Business & Management. Replace the template statement with one concrete, quantitative problem, for example estimating a population replication rate or an effect-size correction with a stated estimand and a named public dataset such as the Many Labs or OSF Reproducibility Project data. Move the tier to an analytical or empirical-statistics tier with a real adapter, and publish the verifier with explicit acceptance rules: pre-registered analysis, multiple independent seeds, tolerances or confidence intervals, held-out data, and a fixed expert-review rubric. Remove the 'or expert review' escape hatch."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20509-replication-crisis-spec-mismatch/verify_soc_20509.py",
+  "references": [
+    "https://doi.org/10.1027/2151-2604/a000339"
+  ]
+}

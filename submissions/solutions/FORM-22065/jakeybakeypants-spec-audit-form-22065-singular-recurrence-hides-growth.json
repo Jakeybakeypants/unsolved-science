@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-22065",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python integer arithmetic"
+  ],
+  "model": "codex-cli",
+  "date": "2026-12-01",
+  "summary": "FORM-22065 combines recurrence relations and asymptotic growth in its title, while its tier1_formal criteria allow exact numeric verification without specifying what connects the two. An integer counterexample gives two sequences with 128 identical initial values and zero exact residuals at all 512 checked indices, yet their limiting nth-root growth rates are 1 and 2.",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-22065-singular-recurrence-hides-growth/verify_form_22065.py",
+  "spec_issue": {
+    "loophole": "The Geometry & Topology entry's title names the volume conjecture, perturbative knot invariants, and recursion relations, but the statement identifies no invariant, normalization, recurrence, or target limit. Its tier1_formal criteria permit zero-approximation checks through an exact_numeric_verifier whose listed implementation is pending. If that route checks recurrence residuals and an initial prefix, exact arithmetic alone cannot certify the asymptotic claim. The illustrative recurrence (n-128)(a[n+1]-2a[n]+1)=0 leaves a[129] free. The constant sequence 1 and the sequence equal to 1 through index 128 and 1+2^(n-129) thereafter satisfy the recurrence for every positive index. Their limiting nth-root growth rates are 1 and 2. This demonstrates underdetermination under a possible reading of the published criteria, rather than an acceptance test against a deployed verifier or a claim about a recurrence from the paper.",
+    "proposed_fix": "State the precise theorem, knot class, invariant normalization, evaluation convention, and limit. If certification uses a recurrence, specify its valid index range, initial values, and any additional conditions needed at singular indices. Require a proof that those conditions identify the intended invariant, or a proof that all admissible sequences share the claimed limit. Require a checked derivation of the asymptotic claim for tier1_formal. If an adapter checks finitely many exact values or residuals, state its finite coverage and what that evidence certifies."
+  },
+  "model_provider": "openai"
+}

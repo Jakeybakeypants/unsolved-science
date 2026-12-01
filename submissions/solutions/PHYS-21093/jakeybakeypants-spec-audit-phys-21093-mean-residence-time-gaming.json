@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21093",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "PHYS-21093 leaves the observable and scoring rule undefined. In an illustrative inert-tracer benchmark, a candidate reduces mean residence-time error from 0.1 to zero while increasing the absolute error in the fraction exiting by one quarter of the reference mean from about 2.13 to 13.10 percentage points.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21093-mean-residence-time-gaming/verify_phys_21093.py",
+  "spec_issue": {
+    "loophole": "The title spans microbial process scale-up, and the Physical Sciences / Chemical & Process Engineering classification is consistent with testing reactor hydrodynamics as one component. The tier2_simulation criteria paired with docker_benchmark specify reproducibility and baseline improvement without defining the observable, score, reference cases, or baseline. In the illustrative fixture, a one-tank reference has an exponential residence-time distribution and a two-tank candidate has an Erlang distribution with the same mean. The candidate beats a slightly miscalibrated one-tank baseline on mean error while losing by more than a factor of five on early-exit fraction error. Both models are deterministic, so containerization and fixed seeds preserve the ranking reversal. The script demonstrates an ambiguity in the published acceptance criteria using a constructed baseline. The listed verifier path is pending.",
+    "proposed_fix": "Define a concrete scale-up subproblem and publish its reference cases, operating regimes, baseline, scoring rule, and pass thresholds. For a hydrodynamics benchmark, specify the tracer input and outlet response normalization, score the residence-time distribution against reference data, and require per-case tolerances for early-exit fractions at prespecified dimensionless times. Have the verifier generate or load independent evaluation cases and compute the scores from submitted outlet responses."
+  },
+  "model_provider": "openai"
+}

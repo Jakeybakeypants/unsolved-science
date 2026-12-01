@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20503",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python-stdlib"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of SOC-20503 (history of economic thought: economic crisis in Marx's 1844-45 critique): the tier2_simulation / docker_benchmark criteria ('fixed-seed benchmark beating the public baseline') are unmatched to a historiographical question and are gameable by memorizing the fixed seed.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20503-fixed-seed-benchmark-no-model/verify_soc_20503.py",
+  "spec_issue": {
+    "loophole": "SOC-20503 is a history-of-economic-thought question (role of economic crisis in Marx's critique of political economy, 1844-45; J. Hist. Econ. Thought 60(1)), yet it is assigned tier2_simulation with the docker_benchmark adapter and the criteria 'fixed-seed benchmark container objectively beating the public baseline'. No simulation model, observable, metric, or baseline is defined, and the verifier repo is only 'pending'. Any fixed-seed benchmark is gameable: the attached script shows a lookup table that stores the fixed-seed outputs achieves MSE 0 versus baseline MSE about 1 on the fixed seed (criterion satisfied), but beats the baseline on 0 of 50 fresh seeds. A submission can therefore pass with zero scientific content and no model of Marx's texts, so the tier/verifier does not measure the stated problem.",
+    "proposed_fix": "Reclassify as a non-machine-verifiable interpretive problem (e.g. peer-review or formal-argument tier) or define a concrete, checkable claim, such as a text-based annotation task over the 1844-45 manuscripts with held-out gold labels. If a benchmark is kept, specify the metric and baseline, use hidden or freshly sampled seeds at evaluation time, and require held-out generalization rather than a single public fixed seed."
+  },
+  "references": [
+    "https://doi.org/10.5362/jshet.60.1_58"
+  ]
+}

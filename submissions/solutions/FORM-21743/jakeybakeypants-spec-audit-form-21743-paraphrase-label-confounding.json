@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21743",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "An exact synthetic counterexample for Paraphrase-Driven Learning for Open Question Answering shows that an entity-only shortcut can match perfect observed answer accuracy and perfect paraphrase agreement while answering every held-out entity–relation combination incorrectly.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21743-paraphrase-label-confounding/verify_form_21743.py",
+  "spec_issue": {
+    "loophole": "The Formal Sciences / Computer Science / Natural Language Processing entry pairs tier1_formal with exact_numeric_verifier, but its criterion specifies exactness without defining the QA task, the scored observable, or the required generalization split. In the reproduction, each entity–relation pair has two equivalent wordings, and the relation determines the correct answer label. The observed pairs confound entity and relation. An entity-only predictor and a relation-sensitive predictor therefore both achieve 100% exact answer accuracy on the observed pairs and 100% paraphrase agreement across all pairs, including the held-out pairs. Their held-out answer accuracies are 0% and 100%, respectively. Exact arithmetic cannot distinguish them using the observed labels and agreement scores. This counterexample demonstrates a gap in the published criteria and does not claim acceptance by an implemented verifier.",
+    "proposed_fix": "Specify the input and answer semantics, answer normalization, and the generalization claim. For an empirical benchmark, score answer correctness against independent gold labels on held-out entity–relation combinations where entity-only predictions fail. Keep all paraphrases of a semantic question in the same split, report agreement separately from correctness, and assign an empirical verification tier. If tier1_formal is retained, state the exact theorem or finite decision problem, including the quantified inputs and the property the proof or checker must establish."
+  },
+  "model_provider": "openai"
+}

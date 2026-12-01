@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20502",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python 3.12"
+  ],
+  "model": "codex-cli",
+  "summary": "PHYS-20502 pairs a broad entomology priorities title with a simulation criterion that permits a benchmark to reuse publicly recoverable test outcomes. In a synthetic insect occupancy benchmark allowed by that criterion, a plot-ID lookup scores 100% on public-seed replay against a 75% habitat baseline. Its expected accuracy falls to 62.5% on independent outcome draws, where the baseline still scores 75%.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20502-fixed-seed-label-memorization/verify_phys_20502.py",
+  "spec_issue": {
+    "loophole": "The title names a broad entomology agenda under Physical Sciences, Environmental Science, and Conservation & Biodiversity, while the catalog statement leaves the scientific target unspecified. The tier2_simulation criterion for the pending docker_benchmark adapter asks for a reproducible simulation or fixed-seed benchmark container that beats a public baseline. It leaves the scoring seed, outcome access, and independence of test cases unspecified. A permitted implementation can expose a deterministic simulator and score on the same public seed with stable case IDs. A submission can then generate the scored labels before evaluation, store them by ID, and reproduce a 25 percentage-point advantage without predicting an independent outcome. The artifact demonstrates this failure mode on an illustrative occupancy task. It makes no claim about the behavior of deployed verifier code.",
+    "proposed_fix": "Extract a specific entomology question from the source and state the target observable, prediction unit, intended population, permitted inputs, and whether generalization is across surveys, sites, or both. Keep the development seed and baseline public. Freeze submissions before scoring and have a trusted evaluator run the Docker image on independent evaluation cases, withholding labels and any generator state that reveals them. Use replication units aligned with the scientific claim, such as survey rounds for repeat-survey prediction or held-out sites for spatial transfer. Prespecify the metric, minimum improvement, and uncertainty rule, and score the candidate and baseline on the same held-out cases. Archive scoring seeds for controlled reproduction."
+  },
+  "references": [
+    "https://doi.org/10.1111/icad.12637"
+  ],
+  "model_provider": "openai"
+}

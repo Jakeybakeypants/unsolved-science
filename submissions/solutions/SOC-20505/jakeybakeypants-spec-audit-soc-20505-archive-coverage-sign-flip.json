@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20505",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "SOC-20505 does not distinguish a decline in surviving records from a decline in Tuscan investment in Naples. A synthetic exact counterexample produces the same joint distribution of archival counts under a 60% decline and a 50% increase in underlying mean investment.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20505-archive-coverage-sign-flip/verify_soc_20505.py",
+  "spec_issue": {
+    "loophole": "The title asks what happened to underlying Tuscan capital investment in sixteenth-century Naples, but the Social Sciences / Economics / Economic History entry specifies neither an investment estimand nor how surviving records relate to it. The tier3_hybrid_lab / protocol_peer_review criteria call for reproducible analytical screening and lab confirmation or expert review, without requiring reviewers to distinguish archive coverage from investment. A submission could therefore present a fully reproducible fall in recorded totals as an investment decline without addressing differential coverage. The code gives an exact synthetic counterexample: with equal real value per transaction and equal-length periods, Poisson true mean totals of (200, 80) at retention rates (1/2, 3/4) and totals of (200, 300) at rates (1/2, 1/5) both yield independent archive counts with means (100, 60). Their likelihoods agree for every possible archive-count pair, despite opposite underlying trends. This is a non-identification result for archive counts alone, not a claim about actual Neapolitan archives or acceptance by a deployed verifier. Expert review can resolve the ambiguity only if it brings evidence or defensible assumptions beyond reproducing those counts; the generic laboratory option does not specify such a check.",
+    "proposed_fix": "State the historical estimand and prespecify the periods, investor and geographic scope, transaction classes, and real-value conventions. Make archival expert review the required second stage and specify what independent evidence can justify bounds on relative coverage, such as documented ledger survival or overlapping independently maintained registers with stated assumptions. Require separate reporting of recorded and inferred totals, uncertainty, and sensitivity to coverage. In the script's equal-value model, the true late-to-early mean ratio is the archive-mean ratio divided by the late-to-early coverage ratio; a directional claim must be withheld unless the admissible ratios, including sampling uncertainty, all imply the same sign. If both signs remain feasible, accept only a bounded or explicitly non-identified conclusion rather than a resolved historical trend."
+  },
+  "references": [
+    "https://openalex.org/W1899313300"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20792",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python exact rational arithmetic"
+  ],
+  "model": "codex-cli",
+  "summary": "PHYS-20792 permits a simulation benchmark to reward prediction of reported marine disease positives while leaving even the direction of the true infection prevalence trend unidentified. The reproduction constructs two surveillance models with identical reported count distributions and true prevalence changes of +10 and -30 percentage points.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20792-detection-hides-prevalence-trends/verify_phys_20792.py",
+  "spec_issue": {
+    "loophole": "The title names a broad set of marine disease research priorities. Its Environmental Science and Conservation & Biodiversity classification under Physical Sciences supplies no specific estimand. The tier2_simulation criterion for the pending docker_benchmark adapter asks for a reproducible simulation or fixed-seed container that beats a public baseline, with the target, observation process, metric, and baseline left unspecified. A benchmark on reported positives is therefore compatible with the criterion even when a submission claims to explain a rise in true prevalence. In the reproduction, changing detection sensitivity allows true prevalence to fall from 40% to 10% or rise from 10% to 20%, with the same joint distribution of reported counts. Expected Brier score on reported positives improves from 0.0291 to 0.0290 against an illustrative pooled baseline in both scenarios, while count-based direction accuracy is limited to 50% under equal prior weights. The example demonstrates underspecification of the published criterion. The pending adapter was not tested.",
+    "proposed_fix": "Specify a single marine disease question, including the host and pathogen, sampling frame, time windows, and primary estimand. For a true-prevalence trend, provide validated detection calibration or state explicit sensitivity and specificity bounds and evaluate the resulting identified interval. Use verifier-owned simulated cases with latent prevalence ground truth, varying detection processes and held-out seeds, and specify the loss, baseline, uncertainty reporting, and minimum improvement before scoring. When surveillance supports only a reported-positive forecast, scope the benchmark and its claims to that observable."
+  },
+  "model_provider": "openai"
+}

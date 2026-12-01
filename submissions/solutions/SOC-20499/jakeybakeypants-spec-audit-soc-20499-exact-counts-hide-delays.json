@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20499",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "For SOC-20499 (Several unsolved problems in large-scale discrete event simulations), two exact integer-time queue simulations agree on the complete aggregate arrival and departure count curves and mean sojourn time, yet their deadline miss rates are 0% and 25%. The catalog criteria leave the required observable and event semantics unspecified.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20499-exact-counts-hide-delays/verify_soc_20499.py",
+  "spec_issue": {
+    "loophole": "The Social Sciences / Operations & Supply Chain Management entry names several open problems without selecting a concrete simulation claim. Its tier1_formal criteria allow Lean 4 or Coq proofs or zero-approximation algebraic or numeric verification, and its exact_numeric_verifier is listed at a pending path. The criteria specify neither the proposition a proof must establish nor the observable and event semantics a numeric check must enforce. In the reproducible queue example, switching from FIFO to LIFO changes all 1,000 customer departure times while preserving exact aggregate arrival and departure counts at every tick, the full queue-length curve, and mean sojourn time. The fraction of jobs with sojourn greater than 1,500 ticks rises from 0 to 1/4. An exact check of those aggregates would therefore accept either trace even if the intended claim required FIFO semantics or agreement on deadline misses. The reproduction demonstrates the ambiguity in the listed criteria. Acceptance by an implemented verifier was not tested.",
+    "proposed_fix": "Extract one named open problem into a self-contained specification and state its acceptance predicate. For a queue simulation fidelity task, define event ordering, service discipline, the observation horizon, and which customer-level observables must agree, then include a regression fixture with identical aggregate counts and different deadline outcomes. Specify the quantified theorem and check its statement for the formal route. If exact numeric verification covers only a finite benchmark, state that scope explicitly and require a proof or a certified reduction for a universal claim."
+  },
+  "model_provider": "openai"
+}

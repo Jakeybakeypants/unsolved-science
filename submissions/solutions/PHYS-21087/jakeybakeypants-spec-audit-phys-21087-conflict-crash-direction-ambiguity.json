@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21087",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "The PHYS-21087 title and Transportation Engineering classification fit traffic-conflict research, but the catalog leaves the road-safety claim undefined. An exact counterexample shows that identical conflict and crash totals, including exact agreement between predicted and observed aggregate crash counts, are compatible with opposite crash-risk rankings.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21087-conflict-crash-direction-ambiguity/verify_phys_21087.py",
+  "spec_issue": {
+    "loophole": "The tier1_formal criteria and pending exact_numeric_verifier specify exact arithmetic without defining the outcome, the observational unit, the linkage between conflicts and crashes, or the performance criterion. An entrant could choose exact aggregate calibration as its target and report a perfect result without establishing that its conflict score ranks crash risk. The synthetic repro uses two equal-exposure datasets with the same stratum and outcome totals and the same fixed predictor. Both yield exactly 10 predicted and 10 observed crashes. The observed high-minus-low crash risk is +8 percentage points in one dataset and -8 in the other. AUROC is 27/38 versus 11/38, and the predictor's Brier score goes from better than the constant base-rate predictor to worse. This demonstrates ambiguity in the published criteria. Acceptance by an implemented adapter was not tested.",
+    "proposed_fix": "Define a single claim and align the tier and adapter with it. For a crash-risk prediction benchmark, use empirical verification with a named dataset, a defined conflict measure, a crash outcome and follow-up window, a common exposure unit, and linked conflict and crash observations. Prespecify a held-out split that groups observations by site, a base-rate baseline, discrimination and calibration metrics, and acceptance thresholds that account for sampling uncertainty. Keep tier1_formal for a separately stated theorem with explicit assumptions and a proof checker or exact certificate tied to that theorem."
+  },
+  "references": [
+    "https://doi.org/10.1139/cjce-2013-0558"
+  ],
+  "model_provider": "openai"
+}
