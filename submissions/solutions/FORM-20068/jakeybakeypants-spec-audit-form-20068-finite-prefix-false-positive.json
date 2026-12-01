@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20068",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-20068 does not distinguish exact verification of finite truncations from a proof of partition regularity of a full system. The repro checks all 131,072 binary colorings of [1, 17] for one truncation and gives a construction that works for every finite depth and color count. Nevertheless, the full system has no positive-integer solution, even with one color.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20068-finite-prefix-false-positive/verify_form_20068.py",
+  "spec_issue": {
+    "loophole": "The title names a family of open problems in the correct mathematical subfield, but the entry never selects a source question, states its quantifiers, or defines the certificate that the pending exact_numeric_verifier must check. The tier1_formal criterion permits exact numeric verification without requiring that the verified property imply the claimed theorem. Consider the row-finite system x_i - x_(i+1) = y_i over positive integers. For any finite prefix of k rows and any r-coloring, color edges between ordered integers by the color of their positive difference. A monochromatic clique of k+2 vertices yields a witness: take x_i as the differences from the smallest vertex in descending order and y_i as the gaps between consecutive remaining vertices. The repro implements a finite greedy Ramsey bound: select r*k+1 pivots, retaining a largest edge-color bucket after each pivot, then take k+1 pivots with the same bucket color and one surviving vertex. Thus every finite prefix really is partition regular, not just on sampled colorings. But the full system forces x_0 = x_k + sum of the first k y_i >= k+1 for every k, which rules out even a one-color solution. Zero approximation cannot repair this quantifier mismatch. This is a counterexample to accepting finite-prefix certificates for a full-system claim, not a claim about what the cited paper asks or what deployed verifier code accepts.",
+    "proposed_fix": "Split the catalog entry into individually identified source questions and state the exact theorem for each. Specify the matrix class, integer domain, coloring and solution quantifiers, and any distinctness requirements. For a full-system kernel partition regularity claim, require one simultaneous solution for each finite coloring, not separate witnesses for each truncation. At tier1_formal, accept a proof of the stated theorem or an exact finite certificate whose protocol includes a proved implication to that theorem. Label bounded or finite-prefix checks as milestones unless such an implication is proved. Add the repro system as a regression case that passes finite-prefix checks but must be rejected as evidence of full-system partition regularity."
+  },
+  "references": [
+    "https://doi.org/10.1017/s0963548303005716"
+  ],
+  "model_provider": "openai"
+}

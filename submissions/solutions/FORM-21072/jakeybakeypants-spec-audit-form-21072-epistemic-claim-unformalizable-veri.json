@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21072",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python-numeric-check"
+  ],
+  "model": "claude-sonnet-5-5",
+  "summary": "Spec audit of FORM-21072: the title concerns statements about decidable sets that depend on current knowledge, which by definition are not formalizable. The entry has no concrete problem, and tier1_formal/exact_numeric_verifier with an 'or exact numeric' branch lets finite exhaustive checks pass unproven claims. The repro shows two extensionally identical decidable sets (empty set vs Goldbach-counterexample set) that a finite exact check cannot distinguish.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21072-epistemic-claim-unformalizable-veri/verify_form_21072.py",
+  "spec_issue": {
+    "loophole": "FORM-21072 asks about theorems and open problems on decidable sets X of N that 'cannot be formulated in the formal language of mathematics as they refer to the current knowledge on X'. Yet it is paired with verification.tier=tier1_formal, adapter=exact_numeric_verifier and criteria 'Formal proof (Lean 4 / Coq) OR exact algebraic/numeric verification with zero approximation'. (1) The target property is epistemic (time-indexed knowledge about a presentation of X), so it cannot be stated in Lean/Coq by the problem's own premise; the formal-proof branch has no checkable target. (2) The statement is the generic catalog template with no concrete claim, set X, or acceptance predicate, so nothing is identifiable. (3) The numeric branch is gameable: a finite exact enumeration cannot separate a provably bounded decidable set (empty set) from one whose boundedness is open (even n>=4 that are not a sum of two primes, i.e. Goldbach). The repro shows identical extensions on [0,200000] and that an exact numeric verifier accepts the unproven claim 'X2 subset [0,3]' with zero approximation. The epistemic status is a function of the program presentation and time, not the extension, so extensional numeric artifacts underdetermine it.",
+    "proposed_fix": "Replace the template with a concrete, formalizable target, e.g. 'for the specific decidable set X defined by program P, prove in Lean 4 that X is finite' or 'provide an explicit bound b and a proof that X subset [0,b]', with the verifier requiring a kernel-checked proof term. Remove the 'exact numeric' alternative for universal or finiteness claims, since finite checks are not certificates. If the epistemic notion is the point, define it formally (a fixed reference corpus plus a date) and require the submission to fix X's presentation. Align the adapter with tier1_formal (a Lean/Coq checker) rather than exact_numeric_verifier."
+  },
+  "model_provider": "anthropic"
+}

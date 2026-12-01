@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21359",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python-stdlib"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21359 (D3R Grand Challenge 2 blind prediction of protein-ligand poses, affinity rankings and relative binding free energies): an empirical, noisy, blind-prediction benchmark is filed as tier1_formal with exact_numeric_verifier ('zero approximation'), no concrete formal statement, no named metric, and no blindness enforcement. A stdlib-only script demonstrates the mismatch quantitatively.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "FORM-21359 is a blind empirical docking/affinity/free-energy challenge (J Comput Aided Mol Des 2017) but is assigned tier1_formal + exact_numeric_verifier with criteria 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. The statement is a generic template and defines no theorem, dataset, metric or threshold. Verified in the repro script: (A) with synthetic assay noise of 0.4 kcal/mol, an oracle that knows the true latent free energies has exact-match fraction 0/30 against the measured values, while a submission that merely copies the released experimental reference scores 30/30; the exact check cannot reward a physical model and rewards answer-key leakage, and nothing enforces blindness since compute_runs_on is contributor_local. (B) The spec names none of the distinct observables (pose RMSD, Spearman/Kendall ranking, absolute/relative DeltaG error): a +3 kcal/mol shifted prediction has Spearman=Kendall=1.0 but RMSE=3.0, while a near-constant prediction has Spearman near 0 and RMSE near the data spread, so the winner depends on an unstated metric. (C) Pose RMSD is ill-defined without a symmetry convention: a 180-degree flipped benzene ring gives 2.8 A naive atom-order RMSD versus 0.0 A symmetry-corrected, so an exact verifier has no canonical value.",
+    "proposed_fix": "Reclassify away from tier1_formal/exact_numeric_verifier to an empirical or statistical tier with a held-out, time-stamped blind set whose reference values are withheld by the verifier. Name the primary metric(s) explicitly (e.g. symmetry-corrected heavy-atom RMSD with a fixed tool and a 2 A success threshold, Spearman/Kendall tau with bootstrap confidence intervals against experimental uncertainty, and RMSE/MUE for relative DeltaG after removing no free offset). Specify tolerances derived from assay error rather than zero approximation, and require submissions to be produced by a frozen, declared method before reference release. Alternatively, replace the entry with a concrete formal sub-problem that an exact verifier can actually check."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21359-exact-verifier-blind-docking-mismat/verify_form_21359.py",
+  "references": [
+    "https://doi.org/10.1007/s10822-017-0088-4"
+  ]
+}
