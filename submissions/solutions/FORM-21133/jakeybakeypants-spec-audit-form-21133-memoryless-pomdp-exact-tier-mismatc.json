@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21133",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python-fractions"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21133 (open problem: approximate planning of POMDPs in memoryless policies): the generic tier1_formal / exact_numeric_verifier 'zero approximation' criteria contradict an approximation-algorithm problem and never fix policy class, objective, discount or instance family. A stdlib repro shows three different exactly verifiable 'optimal' values on one tiny POMDP.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "FORM-21133 is a COLT-style open problem about approximate planning (approximation guarantees / complexity) for POMDPs restricted to memoryless policies, but the catalog pairs it with tier1_formal, adapter exact_numeric_verifier and criteria 'zero approximation'. (1) Tier/problem mismatch: an approximation-ratio or complexity statement over all POMDPs cannot be checked by exact numerics on one instance, so a trivial finite instance (brute-force enumeration) satisfies the verifier without addressing the open question. (2) Unidentifiable parameters: the statement fixes no policy class (deterministic vs stochastic memoryless), no objective (discounted, average, finite horizon), no discount factor, no instance family, and no target approximation ratio. The repro uses a 2-state aliased POMDP with gamma=1/2: best deterministic memoryless value is exactly -1/2, best stochastic memoryless value is exactly -7/16 (p(a)=3/4), and the history-dependent optimum is exactly 1/2. All three are exact rational values, so an exact verifier would accept conflicting 'optimal value' claims depending on the unstated policy class. (3) verifier_repo is 'pending' so no checker constrains any of this.",
+    "proposed_fix": "Reformulate as a concrete, checkable target: fix the objective (discounted, gamma given), policy class (stochastic memoryless), and either a family of POMDP instances with a stated approximation ratio alpha and a polynomial-time algorithm to be checked on adversarial instances, or a Lean 4 formal statement of an NP-hardness / approximation-gap theorem. Reclassify the tier accordingly (formal proof vs empirical benchmark) and replace the generic 'zero approximation' criteria with problem-specific acceptance conditions."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21133-memoryless-pomdp-exact-tier-mismatc/verify_form_21133.py",
+  "references": [
+    "https://openalex.org/W2766320967"
+  ]
+}

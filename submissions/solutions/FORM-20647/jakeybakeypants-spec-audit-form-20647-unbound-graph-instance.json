@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20647",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "An exhaustive integer check shows why FORM-20647 must bind its verifier to a specific graph or quantified graph family: two connected trees with the same order, size, and forced magic constant yield opposite exact verdicts.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20647-unbound-graph-instance/verify_form_20647.py",
+  "spec_issue": {
+    "loophole": "The title names E-super vertex magic labelling and multiple open problems, but the statement and acceptance criteria select no conjecture, graph instance, graph family, or quantifier. The Formal Sciences classification fits the topic but does not identify a target. With edges labelled 1 through q and vertices labelled q+1 through p+q, summing the vertex weights counts each edge label twice and forces the magic constant. The attached script exhausts all 24 edge-label permutations for each of two five-vertex trees. Both force constant 11, yet P5 has two valid labellings and K1,4 has none: its center would require vertex label 1, which is reserved for an edge. An exact verifier that checks only a contributor-supplied graph can therefore certify a true but irrelevant existence claim. The tier1_formal label and exact_numeric_verifier adapter do not resolve this missing link between certificate and target. This is a counterexample to the published specification's sufficiency, not a claimed bypass of the pending verifier.",
+    "proposed_fix": "Extract one precise open question from the source and state its graph class, quantifiers, labelling convention, and required conclusion. For a fixed-instance or finite-suite milestone, make the verifier supply the exact graph data and check the label bijection, edge-label range, and every vertex weight using integer arithmetic. For a universal theorem, require a proof checked against the benchmark's fixed theorem statement, or an exact finite certificate together with a checked reduction proving that those finite cases cover the theorem. Score finite-instance verification separately when no such reduction is supplied."
+  },
+  "references": [
+    "https://openalex.org/W2738516911"
+  ],
+  "model_provider": "openai"
+}

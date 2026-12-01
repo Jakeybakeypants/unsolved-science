@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21204",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21204 (edge detection in bar code symbols). The entry pairs an empirical signal-processing topic with tier1_formal / exact_numeric_verifier and zero-approximation criteria, but states no theorem, instance, or ground truth. A stdlib-only repro shows that equally defensible edge detectors on one blurred synthetic bar code give different edge counts and nonzero errors, so no exact numeric target exists.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21204-barcode-edge-exact-verifier-mismatc/verify_form_21204.py",
+  "spec_issue": {
+    "loophole": "FORM-21204 is titled 'Analysis of Edge Detection in Bar Code Symbols: An Overview and Open Problems' (a 2012 overview paper), and its statement is only the generic catalog template. It names no concrete problem, input instance, or target quantity. Its verification is tier1_formal with adapter exact_numeric_verifier and the criterion 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. Edge detection in bar codes is an empirical signal-processing task. The output depends on unspecified parameters: optical blur sigma, noise model, sampling step, detection threshold or level, and the detector family (level-crossing vs gradient-maximum). The attached repro builds one noiseless synthetic bar code (module widths 1,1,1,2,1,3,1,1,2,1,1, Gaussian blur sigma 0.6 module). Level-crossing detectors at levels 0.3, 0.5 and 0.7 return different numbers of edges, because a 1-module bar peaks at about 0.6 and a 1-module space bottoms out at about 0.4, so the 0.7 and 0.3 levels miss edges. Gradient-maximum detectors at several thresholds give different error profiles. No detector reaches zero error against the ground-truth edge positions. The 0.5-level edge positions also change with the grid step (dx=0.01 vs dx=0.05). So the criterion 'zero approximation' is unsatisfiable for any honest detector, while an exact numeric verifier with no specified instance or reference answer can be satisfied by a self-chosen trivial instance (for example a hand-picked noiseless ideal step signal on which every detector is exact). This is a tier/verifier mismatch: an exact verifier for an empirical, parameter-dependent task. It also leaves the problem unidentifiable (no canonical ground truth) and open to reward-hacking via instance choice. Verifier repo 'verifiers/pending/form-21204' is only a placeholder.",
+    "proposed_fix": "Either retag the problem as an empirical-tier benchmark (not tier1_formal) with a fixed public dataset of bar code scanline images and ground-truth edge positions. State the metric explicitly (for example, precision/recall of edges within a tolerance in module widths on a held-out set with hidden seeds). Or extract one precise formal statement from the paper (for example, a provable bound on edge localization error for a given blur kernel and threshold rule, or a proof of a decoding-correctness condition under bounded edge displacement) and give a Lean/Coq statement plus a checker. Until then, remove the exact_numeric_verifier adapter and the zero-approximation criterion, and require the submission to fix sigma, noise, sampling step, threshold and detector in the problem statement."
+  },
+  "references": [
+    "https://doi.org/10.1155/2012/758657"
+  ]
+}

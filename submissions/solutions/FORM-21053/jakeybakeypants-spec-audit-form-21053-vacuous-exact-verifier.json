@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21053",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21053 ('Some open problems in Noether-Lefschetz theory for toric varieties'): the statement is a generic catalog template with no concrete problem, the exact_numeric_verifier criteria are satisfiable by any unrelated true exact identity, and the subfield is misclassified as Number Theory.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21053-vacuous-exact-verifier/verify_form_21053.py",
+  "spec_issue": {
+    "loophole": "FORM-21053 has three defects. (1) The statement is the generic template 'Peer-reviewed open frontier ... Ready for anti-loophole formalization' and names no theorem, conjecture, invariant or target quantity from the source paper (doi 10.21711/231766362024/rmc608), which is a list of open problems. (2) The criteria ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation') under tier1_formal / exact_numeric_verifier do not bind a submission to any claim about Noether-Lefschetz loci or toric varieties, and verifier_repo is only a pending placeholder. A literal exact-equality verifier accepts unrelated true identities such as 1/2+1/3 == 5/6 or 2**10 == 1024 as solutions; the attached script shows 3 of 3 unrelated payloads accepted and zero concrete-target keywords in the statement. A Lean/Coq alternative likewise lacks a required theorem statement to check against. (3) The title is algebraic geometry (toric varieties, Noether-Lefschetz theory) but the catalog subfield is Mathematics > Number Theory (T10061), so the title contains no number-theory terms.",
+    "proposed_fix": "Replace the template with one explicit open problem from the source paper, stated as a precise Lean 4 theorem or as an exactly checkable finite certificate format (specified toric variety data, a Noether-Lefschetz locus, and the quantity to be computed). Have the verifier take the problem id and target as inputs and reject payloads that do not instantiate that statement. Ship the verifier in verifiers/form-21053 instead of pending, and reclassify the subfield to Algebraic Geometry."
+  },
+  "references": [
+    "https://doi.org/10.21711/231766362024/rmc608"
+  ]
+}

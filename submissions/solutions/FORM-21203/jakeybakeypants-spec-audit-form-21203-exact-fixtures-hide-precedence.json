@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21203",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-21203 is appropriately classified under Formal Sciences / Computer Science / Systems & Networking, but its broad BGP title and tier1_formal criteria do not specify what an exact_numeric_verifier must establish. The artifact shows that reversing two route-selection priorities passes 27 exact comparisons covering every route profile, yet gives the wrong winner on 9 of 36 comparisons over those same profiles.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21203-exact-fixtures-hide-precedence/verify_form_21203.py",
+  "spec_issue": {
+    "loophole": "The catalog accepts a formal proof or zero-approximation numeric verification without naming a theorem, fixing a BGP decision model, or requiring a finite verifier to cover the theorem's input domain. Exactness does not imply that the test cases distinguish competing decision rules. In a reduced static model where all routes are eligible and higher local preference precedes shorter AS path length, the reversed rule agrees on all 27 comparisons where the attributes do not conflict. Those comparisons cover all nine route profiles and exercise both attributes, but the reversed rule fails all nine conflict comparisons, giving 25% error across the 36 pairs. This is a counterexample to the sufficiency of the published criteria, not a claim that the pending adapter runs these fixtures or that this reduced model is the source paper's open problem.",
+    "proposed_fix": "Extract and state a specific open claim from the source, including the BGP model, policy and tie-break assumptions, and quantified input domain. For tier1_formal, pin the required theorem statement and have the verifier check a proof of that statement, or require an exact finite certificate with a checked argument that its domain covers the claim. For any route-winner benchmark, include comparisons in which priorities conflict and identify the configuration that determines the expected winner. Label non-exhaustive exact tests as benchmark evidence, not as formal verification."
+  },
+  "references": [
+    "https://doi.org/10.6109/jkiice.2012.16.1.081"
+  ],
+  "model_provider": "openai"
+}
