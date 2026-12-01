@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21583",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21583 (1993 Amer. Math. Monthly survey of unsolved problems, 1969-1993): the statement is a generic template naming no concrete open problem, while the exact_numeric_verifier criteria accept any exact identity, so the entry is vacuous and gameable.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "FORM-21583 wraps a 25-year retrospective column of many unsolved Monthly problems but states no single concrete conjecture, input schema, or predicate. The tier1_formal/exact_numeric_verifier criteria ('formal proof or exact algebraic/numeric verification with zero approximation') are satisfiable by any true exact identity (e.g. a telescoping sum over Fractions) unrelated to the source. The attached repro shows an irrelevant exact identity passes the stated criteria while the spec names zero concrete targets. Additionally, the verifier_repo is 'pending', so no actual checker binds submissions to a problem.",
+    "proposed_fix": "Replace the template statement with one specific open problem from the source column, stated formally (for example a Lean 4 theorem statement or an explicit exact predicate with input schema), and bind the verifier to that statement so that submissions must prove or exactly certify that particular claim; otherwise reclassify the entry as a survey with no verifiable target."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21583-unbounded-open-problem-vacuous-veri/verify_form_21583.py",
+  "references": [
+    "https://doi.org/10.1080/00029890.1993.11990517"
+  ]
+}

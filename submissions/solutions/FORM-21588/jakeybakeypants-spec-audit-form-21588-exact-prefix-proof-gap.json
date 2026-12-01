@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21588",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python integer arithmetic"
+  ],
+  "model": "codex-cli",
+  "summary": "FORM-21588 permits exact numerical verification under tier1_formal without specifying the theorem or the scope of the numerical check. A deliberately false counting function agrees with all 41 exact prefix values in the reproduction, fails at the next input, and remains constant while the true count grows without bound.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21588-exact-prefix-proof-gap/verify_form_21588.py",
+  "spec_issue": {
+    "loophole": "The title identifies integer partitions with pairwise distinct positive part multiplicities, consistent with the Formal Sciences and Combinatorics & Discrete Mathematics classification. The statement gives no quantified target, and tier1_formal paired with exact_numeric_verifier permits zero-approximation numerical verification without specifying a finite domain or requiring a certificate that covers all inputs. The reproduction counts each partition exactly by choosing a multiplicity for each part size and forbidding reuse of positive multiplicities. A candidate with that exact prefix through n=40 and a constant tail of 1 has zero errors on the prefix and fails immediately at n=41. The same construction works beyond the largest input of any finite sample. For every positive n, the all-ones partition and the partitions with b twos and n-2b ones for 1 <= b <= floor((n-1)/2) supply a growing lower bound, since at most one b is excluded by equality of the two multiplicities. The reproduction demonstrates that finite exact agreement cannot certify an unbounded claim under the written criterion. The pending adapter was not inspected or exercised.",
+    "proposed_fix": "State the exact theorem to be certified, define the partition-counting function with pairwise distinct positive multiplicities, and specify all quantifiers, including the limiting regime and normalization for any asymptotic claim. For tier1_formal, require a checked proof of that theorem or an exact certificate whose soundness check establishes the full quantified claim. If finite exact enumeration is desired, give it an explicit input bound and score it as a separate milestone."
+  },
+  "model_provider": "openai"
+}

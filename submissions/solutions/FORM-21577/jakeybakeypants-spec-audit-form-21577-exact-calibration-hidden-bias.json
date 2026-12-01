@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21577",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-21577's published criteria require exact verification but do not specify a measurand or require that the observations identify it. In an exact chemical-calibration counterexample, external standards and all standard additions are consistent with concentrations of both 2 and 8. The two worlds have zero residuals and identical likelihoods, so any common point estimate is wrong by at least 3 in one world.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21577-exact-calibration-hidden-bias/verify_form_21577.py",
+  "spec_issue": {
+    "loophole": "The title covers chemical-analysis metrology, but the Formal Sciences / Bayesian Statistics entry does not specify a statistical claim. The tier1_formal criteria and exact_numeric_verifier label specify how to check arithmetic or a proof, not what must be proved. For example, exact external calibration fixes the intercept at 5 and slope at 2, but a sample response of 5 + 2(x + c) + b under standard addition x identifies only 2c + b, where c is the true analyte concentration and b is additive matrix interference. The pairs (c, b) = (2, 14) and (8, 2) agree for every spike level, not just the four in the script. Both have zero residuals and the same sampling distribution under the same additive noise. Reversing prior odds shifts the exact posterior mean from 2.06 to 7.94 without changing the likelihood. An exact certificate of fit therefore cannot certify concentration recovery. This is a counterexample to the sufficiency of the published criteria, not a claim that the pending verifier was run or accepted a submission.",
+    "proposed_fix": "Replace the broad entry with a source-grounded claim that fixes the measurand, units, observations, admissible matrix effects, and acceptance criterion. If the claim is concentration recovery under additive interference, require either independent information that identifies the interference (for example, an analyte-free matrix-matched blank whose interference is justified to match the sample) or a certified identified set instead of a point estimate. For tier1_formal, require a proof or exact certificate of the stated identification or error guarantee under explicit assumptions, not merely a zero-residual fit. If the claim instead depends on whether real samples satisfy those assumptions, require a separate empirical validation criterion with a defined uncertainty target."
+  },
+  "references": [
+    "https://doi.org/10.1134/s1061934819090053"
+  ],
+  "model_provider": "openai"
+}

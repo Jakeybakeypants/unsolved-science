@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21554",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-21554 ('Unsolved problems in group theory. The Kourovka notebook. No. 18'): the entry ingests an entire multi-hundred-problem compendium without specifying a single problem or mathematical claim, and pairs tier1_formal with adapter exact_numeric_verifier and a disjunctive acceptance criterion allowing 'exact algebraic/numeric verification' in place of a formal proof.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21554-unpinned-compendium-verifier-gap/verify_form_21554.py",
+  "spec_issue": {
+    "loophole": "FORM-21554 has three compounding specification loopholes. First, unpinned compendium ingestion: the entry targets the entire 18th edition of The Kourovka Notebook (2014, containing well over 1,800 numbered problems across editions 1-18, including already-solved problems and finite counterexample searches) using a generic template statement with no specific problem number, theorem, or quantifier structure, while verifier_repo ('verifiers/pending/form-21554') is unimplemented. Second, tier/adapter/criteria mismatch: verification.tier is 'tier1_formal', yet verification.adapter is 'exact_numeric_verifier' and verification.criteria allows a disjunction: 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation, submitted via reproducible PR.' Because universal group-theory conjectures range over all finite groups or all infinite finitely presented groups, permitting finite exact numeric/algebraic verification as an alternative to a formal proof collapses universal quantifiers to bounded instance testing. As demonstrated quantitatively in artifacts/verify_form_21554.py, an exact zero-approximation verifier testing 10 finite groups up to order 60 achieves a 10/10 (100.0%) pass rate for both 'every element of G' is a single commutator' and 'every surjective endomorphism is injective (Hopfian)', yet both fail outside the bounded finite sweep—at an explicit 2-group of order 256 (|G'|=16 vs 12 single commutators, missing bitmask 3 = [e1,e2][e3,e4]) and on the 2-generator 1-relator infinite group BS(2,3) (where phi(a)=a^2, phi(b)=b is surjective yet maps the Britton-reduced non-identity word [bab^-1, a] to 1). Third, compute_runs_on='contributor_local' with a pending verifier leaves no authoritative check against cherry-picking trivial or bounded instances.",
+    "proposed_fix": "1) De-aggregate FORM-21554 by selecting one specific, still-open problem from The Kourovka Notebook No. 18 (with exact problem number, full mathematical statement, definitions, and quantifiers) and archiving the compendium meta-entry. 2) Remove the 'or exact algebraic/numeric verification with zero approximation' disjunct from verification.criteria for tier1_formal universal theorems, switching verification.adapter from 'exact_numeric_verifier' to a formal proof checker ('lean4' or 'coq') with an explicit target theorem signature in an implemented verifier repo (replacing 'verifiers/pending/form-21554')."
+  },
+  "references": [
+    "https://openalex.org/W1488807999"
+  ]
+}

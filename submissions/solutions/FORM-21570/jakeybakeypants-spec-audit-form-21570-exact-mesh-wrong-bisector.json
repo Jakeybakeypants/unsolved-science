@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21570",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python rational arithmetic"
+  ],
+  "model": "codex-cli",
+  "summary": "FORM-21570 requires exact verification but leaves the geometric acceptance predicate unspecified. An exact rational example gives two meshes of the same square with the same generators, cell areas, adjacency, and strict generator containment. One assigns 1/8 of the square to the wrong generator under ordinary Euclidean Voronoi semantics.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21570-exact-mesh-wrong-bisector/verify_form_21570.py",
+  "spec_issue": {
+    "loophole": "The title identifies hybrid Voronoi mesh generation, which fits the listed algorithms subfield, but neither the title nor the statement selects an open claim or states which cells must obey a Voronoi rule. The tier1_formal criteria allow a formal proof or exact numeric verification, while the pending exact_numeric_verifier entry gives no proposition or acceptance predicate for either route. The omission matters even for an ordinary Euclidean Voronoi component. With fixed generators (1/4, 1/2) and (3/4, 1/2) in the unit square, both a vertical bisector and a slanted cut give exact partitions with cell areas 1/2 and 1/2, one shared edge, and each generator strictly inside its labeled cell. The slanted cut misassigns 1/8 of the square and has a maximum squared-distance excess of 1/4. A check of those exact partition invariants, or a formal proof of them, would miss the error. The reproduction demonstrates an ambiguity in the published specification. Acceptance by a deployed verifier has not been established.",
+    "proposed_fix": "Select one concrete open claim and define the input class, domain, generators, distance or weighting rule, tie policy, and which pieces of the hybrid mesh must satisfy the Voronoi condition. For ordinary Euclidean Voronoi pieces represented by convex polygons, verify exactly that every vertex of each piece is at least as close to its assigned generator as to every competitor. Each squared-distance difference is affine, so the vertex checks certify the whole piece. Verify coverage, interior disjointness, and the specified hybrid interface conditions separately. Bind the formal route to a named theorem with explicit quantifiers, and document the exact certificate format and the scope of the adapter's checks. For a universal claim, require proof or a certificate that establishes the full input class."
+  },
+  "model_provider": "openai"
+}

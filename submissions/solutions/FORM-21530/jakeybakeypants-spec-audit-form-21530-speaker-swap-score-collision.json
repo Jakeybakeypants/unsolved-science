@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21530",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "The entry uses the title of an ICASSP challenge summary and classifies it under Formal Sciences / Computer Science / Natural Language Processing. Its tier1_formal criteria and exact_numeric_verifier specify arithmetic precision while leaving the transcription objective undefined. An eight-word counterexample scores zero under pooled word error rate and under per-segment speaker remapping, yet incurs four word errors under every consistent meeting-level speaker assignment.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21530-speaker-swap-score-collision/verify_form_21530.py",
+  "spec_issue": {
+    "loophole": "The title points to a multi-party meeting transcription challenge, while the catalog supplies no task definition, transcript contract, or scoring rule. The listed criteria leave open whether speaker attribution matters and over what interval speaker identities must be consistent. The script computes all edit counts with integers and all rates as exact fractions. A faithful transcript, a globally relabeled transcript, and a transcript with the speakers exchanged halfway through all score 0 under chronological speaker-agnostic WER and under speaker-permuted WER with a fresh assignment in each half. Enforcing a single assignment for the meeting gives the first two transcripts 0 and the third 4/8, since both possible assignments incur four edits. The counterexample establishes an ambiguity in the written criteria. The catalog points to a pending verifier, so the script makes no claim about what a deployed adapter accepts.",
+    "proposed_fix": "Identify the specific challenge track and the required transcript fields. For a speaker-attributed track, require persistent speaker labels within each meeting and score with a single optimal speaker assignment per meeting. Define how extra and missing speakers are scored, and pin the evaluation split, transcript normalization, corpus aggregation, and acceptance threshold. Add regression cases requiring invariance to a global speaker relabeling and a penalty for a mid-meeting exchange. Use an empirical benchmark tier for performance on the evaluation corpus. Retain exact edit counts and rational comparisons in the scorer."
+  },
+  "references": [
+    "https://doi.org/10.48550/arxiv.2202.03647"
+  ],
+  "model_provider": "openai"
+}

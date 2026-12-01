@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21610",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-21610 ('Thirty-Six Unsolved Problems in Number Theory'): the catalog entry omits all 36 problem statements and target-selection rules (1/36 = 2.78% ambiguity), pairs tier1_formal with a pending local exact_numeric_verifier and a disjunctive 'or exact algebraic/numeric verification' clause that passes 100% on bounded prefixes of false universal number-theoretic claims, and mislabels an arXiv preprint as peer-reviewed.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21610-formal-vs-numeric-bundle-gap/verify_form_21610.py",
+  "spec_issue": {
+    "loophole": "FORM-21610 has three coupled specification defects. First, although titled 'Thirty-Six Unsolved Problems in Number Theory', the statement is an unformalized catalog template defining 0 of the 36 problems and providing no acceptance threshold (e.g., 1/36 = 2.78% vs 36/36 = 100%), leaving target selection up to the contributor. Second, verification.tier is 'tier1_formal' while verification.adapter is 'exact_numeric_verifier' and verification.criteria uses a disjunctive 'or' clause ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'). Because number-theoretic conjectures quantify over infinite domains, finite exact numeric verification cannot establish universal truth: as shown in artifacts/verify_form_21610.py, exact zero-approximation checks pass 40/40 (100%) on Euler's n^2+n+41 before failing at n=40, 5/5 (100%) on Fermat numbers before failing at n=5, and 200,000/200,000 (100%) on the false universal claim that 991*n^2+1 is never a square before a counterexample occurs at a 29-digit integer n. Combined with verifier_repo='verifiers/pending/form-21610' and compute_runs_on='contributor_local', a solver can bypass formal proof entirely via bounded numeric checks. Third, the statement describes arXiv:math/0010143 as 'Peer-reviewed open frontier' despite its arXiv preprint DOI.",
+    "proposed_fix": "Decompose FORM-21610 into individually numbered, self-contained problem entries (or explicitly require formal resolution of a specified subset/all 36 problems with unambiguous mathematical statements). Remove the 'or exact algebraic/numeric verification' bypass from tier1_formal criteria so universal/infinitude claims require a machine-checked Lean 4 or Coq proof against a pinned theorem signature in a non-pending verifier_repo (retaining exact_numeric_verifier only for explicit finite-counterexample disproofs or bounded sub-milestones), and correct the source label from 'Peer-reviewed' to 'Preprint (arXiv:math/0010143)'."
+  },
+  "references": [
+    "https://doi.org/10.48550/arxiv.math/0010143"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21574",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-21574 ('Monthly Unsolved Problems, 1969-1995'): identifies an uninstantiated 27-year multi-problem survey with zero formal target statement, a tier1_formal vs. exact_numeric_verifier mismatch with a pending verifier repo, and a disjunctive criteria loophole that accepts bounded exact numeric checks in place of universal formal proofs.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21574-missing-target-adapter-mismatch/verify_form_21574.py",
+  "spec_issue": {
+    "loophole": "FORM-21574 exhibits three concrete specification loopholes. First, the title ('Monthly Unsolved Problems, 1969-1995', DOI 10.1080/00029890.1995.12004687) refers to a 27-year retrospective compilation spanning multiple mathematical subfields rather than a single open problem, while the statement consists solely of generic catalog boilerplate containing zero formal predicates, quantifiers, or target conjecture identifiers. Second, verification.tier is 'tier1_formal' yet verification.adapter is 'exact_numeric_verifier' (not a Lean 4 / Coq proof kernel) and verification.verifier_repo points to an unimplemented 'verifiers/pending/form-21574'. Third, verification.criteria uses a disjunction ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'), allowing a submission to satisfy a formal tier using finite exact arithmetic evaluations (e.g., passing 40/40 cases with 0.0 approximation error even on false universal number-theoretic claims such as Euler's prime polynomial n^2 + n + 41, which fails at n = 40).",
+    "proposed_fix": "Extract a single concrete, currently open problem from the 1969-1995 Monthly Unsolved Problems survey with an explicit mathematical statement, quantifiers, and accurate subfield classification; replace the pending exact_numeric_verifier with a formal proof adapter (e.g., Lean 4 / Coq) matching tier1_formal; and remove the disjunctive 'or exact algebraic/numeric verification' clause so finite numeric checks cannot substitute for universal formal proofs."
+  },
+  "references": [
+    "https://doi.org/10.1080/00029890.1995.12004687"
+  ]
+}

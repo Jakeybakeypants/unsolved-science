@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21553",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-21553 ('The Riemann Hypothesis'): the entry pairs a generic OpenAlex placeholder statement lacking any formal definition of zeta(s) with a pending exact_numeric_verifier whose disjunctive criteria permit 'exact algebraic/numeric verification with zero approximation', creating a fundamental tier/verifier mismatch for a universally quantified Pi_1^0 theorem.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21553-unverifiable-pi1-exact-numeric/verify_form_21553.py",
+  "spec_issue": {
+    "loophole": "FORM-21553 has three concrete specification flaws: (1) Tier/verifier impossibility and false-theorem loophole: verification.tier is 'tier1_formal' while verification.adapter is 'exact_numeric_verifier' (with an unimplemented 'verifiers/pending/form-21553' repo) and verification.criteria allows 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. Because the Riemann Hypothesis is a universally quantified Pi_1^0 statement over infinitely many zeros (or infinitely many integers in Robin/Lagarias equivalents), finite exact numeric checks can never establish its truth—as demonstrated by the disproved Mertens conjecture, which passes 100% of exact integer checks M(x)^2 < x for 2 <= x <= 20000 (and up to 10^14) despite being false, while Robin's inequality passes 100% on 5041 <= n <= 20000 without proving the infinite quantifier. (2) Self-contradictory zero-approximation clause: evaluating zeta(s) at non-trivial zeros such as s_1 = 0.5 + 14.134725...i via finite series (e.g. Dirichlet eta) inevitably leaves non-zero truncation residuals (O(M^-0.5)), making exact zero-approximation numeric verification of zeta zeros mathematically impossible. (3) Missing formal statement: the catalog statement is a generic 2-sentence template citing a 2004 AIP source (doi:10.1063/1.1784280) with no mathematical definition of the analytic continuation of zeta(s) or pinned Lean/Coq theorem signature, allowing vacuous formalizations using the uncontinued Dirichlet series.",
+    "proposed_fix": "Restrict FORM-21553 verification strictly to formal proof assistants (Lean 4 / Coq) by removing the 'exact_numeric_verifier' adapter and the 'or exact algebraic/numeric verification with zero approximation' clause, or clearly scope numeric verification solely to explicit counterexample detection (finding s with zeta(s)=0, 0 < Re(s) < 1, Re(s) != 1/2, or an explicit n > 5040 violating Robin's inequality). Pin the formal target in the statement to a canonical definition of the analytically continued Riemann zeta function (e.g., Mathlib's RiemannHypothesis predicate) and implement the corresponding formal proof verifier before accepting solutions."
+  },
+  "references": [
+    "https://doi.org/10.1063/1.1784280",
+    "https://doi.org/10.1080/00029890.2002.11919883"
+  ]
+}

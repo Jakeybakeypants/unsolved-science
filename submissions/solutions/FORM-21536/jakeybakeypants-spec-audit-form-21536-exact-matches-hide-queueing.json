@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21536",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The Systems & Networking entry requires exact verification without defining what a synthetic workload must represent. Two equal-length traces at load 2/3 match every cyclic window count through length eight exactly, yet under the same unit-rate queue one has 32.5 times the peak backlog and 16.75 times the mean backlog. This is a counterexample to a verification rule the published criteria leave open, not a claimed pass against the pending verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21536-exact-matches-hide-queueing/verify_form_21536.py",
+  "spec_issue": {
+    "loophole": "The title asks for representative synthetic workloads, but tier1_formal and exact_numeric_verifier specify how to check a result, not which result to check. The published criteria fix no reference workload class, system response, or acceptance bound, so exact matching of short-window frequencies could be certified without establishing the queueing behavior those workloads are intended to reproduce. The script gives an exact counterexample: the reference distributes its arrivals across equal bursts, whereas the candidate concentrates them in one much longer burst. Both have identical counts for every cyclic window of length one through eight, but peak backlog rises from 16 to 520 and mean backlog from 16/3 to 268/3. For any prescribed window cutoff k, the same construction makes every constant run at least k slots long. Thus no checked window crosses two run boundaries, and the counts depend only on symbol totals and boundary counts, not on the longest burst. The repository is listed as pending; the repro establishes a gap in the published specification, not a bypass of deployed code.",
+    "proposed_fix": "Declare the reference trace or process class and the system responses the synthetic workloads must preserve. For queueing, specify the service rule, arrival/service ordering, initialization, evaluation horizon, and explicit error bounds for required observables such as peak backlog and the fraction of slots above a backlog threshold. Do not accept input window matching as a substitute for those response checks. Retain tier1_formal for a precise theorem over a declared model class or an exact check of a fully specified finite claim; label an empirical trace benchmark as such and state its held-out evaluation protocol and uncertainty requirements."
+  },
+  "model_provider": "openai"
+}

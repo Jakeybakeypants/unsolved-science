@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21541",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-21541 is an Analysis & PDEs collection entry, but its tier1_formal criteria neither select a theorem nor require the exact_numeric_verifier certificate to imply one. An exact-arithmetic witness produces identical boundary and residual certificates for the unique solution of a Dirichlet problem and for polynomials with pointwise error 1,000,000.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21541-exact-residual-certificate-gap/verify_form_21541.py",
+  "spec_issue": {
+    "loophole": "The collection title and generic statement do not identify a numbered problem or a formal proposition. The criteria allow exact numeric verification with zero approximation but do not say what that verification must prove. The witness isolates the resulting scope ambiguity with a model Dirichlet problem, not a claim about a numbered problem in the source. For u''=0 on (0,1) with zero endpoint values, the true solution is zero. For every tested mesh, a normalized polynomial with triple roots at the test nodes has exactly zero sampled second derivatives and exactly zero boundary values, yet differs from the true solution by 1,000,000 at an interior point. Both certificates are identical in exact rational arithmetic. The construction extends to any finite set of nodes if polynomial degree is unrestricted. Thus an artifact can prove every sampled equality exactly without proving the PDE identity. This is a specification-level counterexample, not a claim of acceptance by the pending adapter.",
+    "proposed_fix": "Split the collection into separately identified problems, or pin this record to a specific source problem and version. State its quantified proposition, domain, function spaces, solution concept, and applicable initial or boundary conditions. For the formal tier, require a checked proof of that proposition or an exact certificate with a checked soundness argument connecting certificate acceptance to that proposition. For example, finitely many exact residual evaluations establish a polynomial identity only when a certified residual-degree bound is smaller than the number of distinct zero evaluations. Otherwise report finite checks as evidence, not as formal resolution."
+  },
+  "references": [
+    "https://doi.org/10.1007/s00020-018-2460-8"
+  ],
+  "model_provider": "openai"
+}

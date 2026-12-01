@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21544",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21544: an empirical oxygen isotope ratio standardization problem (1999 Rapid Commun. Mass Spectrom.) is filed as Formal Sciences/Bayesian Statistics with tier1_formal and exact_numeric_verifier, has no concrete claim, and is gamed by trivial exact identities. The normalization scheme is also unidentified.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21544-oxygen-isotope-exact-verifier-misma/verify_form_21544.py",
+  "spec_issue": {
+    "loophole": "FORM-21544 has four defects. (1) Tier/domain mismatch: the title and source (Rapid Communications in Mass Spectrometry, 1999) concern empirical oxygen isotope ratio metrology (VSMOW/SLAP scale normalization), yet the entry is classified as Formal Sciences > Statistics > Bayesian Statistics with tier1_formal. Nothing Bayesian appears in the statement. (2) The statement is a generic template with no formal claim, no target quantity, no inputs and no acceptance predicate. The criteria ('exact algebraic/numeric verification with zero approximation') are therefore satisfied by any trivial exact identity, such as 1/3+1/6==1/2, as the repro shows with a mock zero-tolerance Fraction verifier. (3) Non-identifiability: the normalization scheme is not specified. For identical raw data (VSMOW +0.30, SLAP -54.0, sample -20.0 per mil), single-point offset gives -20.30, two-point VSMOW-SLAP scale normalization gives about -20.75, and ratio-space offset gives about -20.30 with a different nonlinear correction. The first two differ by about 0.45 per mil, roughly 9 times typical 0.05 per mil precision, yet each is exactly verifiable under its own formula, so the verifier cannot tell correct from incorrect standardization. (4) Exact versus empirical mismatch: real measured isotope ratios are floating-point or uncertain quantities, so zero-approximation verification is unsatisfiable for the real problem, while the verifier_repo is still 'pending' and there is no reference implementation or data.",
+    "proposed_fix": "Reclassify to Analytical Chemistry/Geochemistry (isotope metrology) and drop the tier1_formal exact verifier. Either define a concrete formal sub-problem, for example a proof that two-point VSMOW-SLAP normalization is the unique affine map fixing delta(VSMOW)=0 and delta(SLAP)=-55.5 per mil, with fixed Lean statements, or use an empirical tier with a fixed reference dataset, a stated normalization scheme, a hidden held-out set, an uncertainty model and tolerance in per mil. Replace the generic template statement with the specific target quantity and acceptance predicate, and publish the verifier before opening the problem."
+  },
+  "references": [
+    "https://doi.org/10.1002/(sici)1097-0231(19990715)13:13<1248::aid-rcm560>3.0.co;2-h"
+  ]
+}

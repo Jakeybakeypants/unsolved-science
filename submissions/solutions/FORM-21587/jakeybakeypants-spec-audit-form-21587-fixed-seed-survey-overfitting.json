@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21587",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-21587 ('Digital Sociology: Tensions, Ambiguities, Unsolved Problems'): the entry attaches a generic fixed-seed local docker_benchmark simulation criterion with a pending verifier to a broad 2018 qualitative digital-sociology overview, enabling fixed-seed overfitting and single-metric effective-sample-size collapse.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21587-fixed-seed-survey-overfitting/verify_form_21587.py",
+  "spec_issue": {
+    "loophole": "FORM-21587 suffers from three coupled specification loopholes. First, verification.criteria explicitly accepts a 'fixed-seed benchmark container' run on contributor_local while verification.verifier_repo ('verifiers/pending/form-21587') is unimplemented, allowing a contributor to tune estimator parameters directly to a single fixed seed. As verify_form_21587.py demonstrates on a non-probability survey weighting simulation, tuning an offset to seed=42 reduces apparent error to 0.000000 while degrading out-of-sample RMSE across 100 unseen seeds (100 to 199) by roughly 1.5x to 2x relative to an honest post-stratification baseline. Second, the criteria specify no statistical validity or multi-observable constraints (such as Kish effective sample size ESS floor or secondary-variable error bounds), allowing weight-concentration exploits that beat the baseline on a single target mean while collapsing ESS from ~150/250 down to <5/250 and inflating error on correlated sociological observables. Third, the catalog wraps a broad conceptual paper ('Digital Sociology: Tensions, Ambiguities, Unsolved Problems', DOI 10.22394/2074-0492-2018-3-8-13) under Formal Sciences / Statistics / Survey Methodology using a boilerplate statement without extracting any concrete mathematical task, dataset, or baseline.",
+    "proposed_fix": "Replace the boilerplate statement and pending fixed-seed local benchmark with a concrete, domain-verified problem statement extracted from DOI 10.22394/2074-0492-2018-3-8-13 (or reclassify it out of tier2_simulation Survey Methodology if the paper contains only qualitative sociological critique). If kept as a tier2_simulation Survey Methodology benchmark, implement verifiers/form-21587 with: (1) multi-seed out-of-sample evaluation on hidden verifier-controlled seeds rather than a single contributor-chosen fixed seed, (2) joint acceptance constraints requiring improvement on RMSE across multiple correlated observables, and (3) a strict Kish effective sample size floor (e.g., ESS >= 0.3 * n) and maximum weight ratio cap."
+  },
+  "references": [
+    "https://doi.org/10.22394/2074-0492-2018-3-8-13"
+  ]
+}

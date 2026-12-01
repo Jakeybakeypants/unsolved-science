@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21595",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of FORM-21595 ('On two of John Leech's unsolved problems concerning Rational cuboids'): the catalog entry provides only a generic 153-char boilerplate statement with zero mathematical equations or quantifiers, leaves ambiguous which of the two Leech problems must be resolved (and whether existence or universal non-existence is required), and pairs tier1_formal with a pending, contributor-local exact_numeric_verifier via an 'or' clause that cannot verify universal Diophantine claims.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21595-unstated-cuboid-verifier-mismatch/verify_form_21595.py",
+  "spec_issue": {
+    "loophole": "FORM-21595 has three concrete specification defects demonstrated by verify_form_21595.py. First, the statement field is pure boilerplate ('Peer-reviewed open frontier (2015, 2 citations)...', 153 characters) containing zero mathematical definitions, Diophantine equations, variable domains, or quantifiers, while the title explicitly references 'two of John Leech's unsolved problems concerning Rational cuboids' without specifying whether a submission must resolve both problems (AND) or one (OR), nor whether the target is an existential witness or a universal non-existence/classification theorem. Second, verification exhibits a tier/adapter/quantifier mismatch: tier1_formal is paired with adapter 'exact_numeric_verifier', a pending verifier repo ('verifiers/pending/form-21595'), contributor-local execution ('compute_runs_on: contributor_local'), and a disjunctive criteria clause ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'). An exact numeric verifier can only check finite concrete arithmetic witnesses and cannot decide universal Diophantine statements over Q^3 or Z^3. Third, because no Diophantine equations, strict positivity (a, b, c > 0), non-degeneracy, or primitivity (gcd(a, b, c) = 1) constraints are stated, exact algebraic/numeric checks admit infinitely many degenerate zero-edge solutions (e.g., (3, 4, 0) satisfies all cuboid diagonal square equations with residual 0) and scalar multiples of Euler bricks.",
+    "proposed_fix": "1) Split FORM-21595 or explicitly extract from https://doi.org/10.3336/gm.50.2.02 the exact mathematical statements, Diophantine equations, variable domains (positive rationals/integers), primitivity/canonicalization rules, and quantifiers (existential vs universal) for each of the two Leech rational cuboid problems. 2) Remove the disjunctive 'or exact algebraic/numeric verification' clause for any universal non-existence or classification claim so tier1_formal requires a machine-checked Lean 4 / Coq proof (reserving exact_numeric_verifier strictly for explicitly stated existential witness problems with strict positivity and non-degeneracy checks). 3) Implement and host a deterministic verifier in verifiers/ rather than relying on pending/contributor_local verification."
+  },
+  "references": [
+    "https://doi.org/10.3336/gm.50.2.02"
+  ],
+  "model_provider": "google"
+}

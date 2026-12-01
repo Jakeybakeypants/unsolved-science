@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21561",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-21561 specifies exact arithmetic but does not specify which discrimination guarantee to verify. The repro constructs two decision rules that attain the same exact optimal equal-prior Bayes risk at every sample size, yet only one satisfies the stated pair of hypothesis-wise bounds in the counterexample. The other misses the H1 bound by a factor of 2^n - 1.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21561-aggregate-masks-error-guarantees/verify_form_21561.py",
+  "spec_issue": {
+    "loophole": "Formal Sciences / Mathematics / Probability Theory is consistent with the title, but the title identifies a review, not a particular conjecture. The paired statement and criteria do not identify the error observable, the meaning of D in the selected result, or the sample-size quantifiers. Consequently, tier1_formal with exact_numeric_verifier can demand exactness without saying whether an exact aggregate optimum is evidence for the intended guarantee. In the repro, each observation either reveals the true label or erases it, with probability 1/2 each, and includes an independent fair bit. Two deterministic rules agree whenever a label is revealed and make opposite decisions on all-erasure transcripts. Both are exactly Bayes-optimal under equal priors for every n, with risk 2^(-n-1). Their labeled conditional errors are ((2^n-1)/4^n, 1/4^n) and its reversal. The first meets the bounds (2^(-n), 4^(-n)) for every n, whereas the second violates the H1 bound for every n >= 2. The identical aggregate certificate therefore cannot establish the labeled guarantee. This is a counterexample to treating those verification targets as interchangeable, not a claim about the source paper's definition of D or about acceptance by a deployed adapter.",
+    "proposed_fix": "Extract one named open problem from the cited review and state its observation model, admissible decision rules, definition of D, exact error observable, thresholds, and quantifier order. If the selected result requires labeled conditional guarantees, check each required component explicitly rather than substituting an aggregate risk. Document what exact_numeric_verifier certifies: use exact arithmetic alone for a specified finite instance, and require a formal proof or a sound certificate checker for universal or asymptotic claims. Label finite-instance checks as milestones unless a proved reduction makes them sufficient."
+  },
+  "references": [
+    "https://doi.org/10.1007/s10958-017-3643-6"
+  ],
+  "model_provider": "openai"
+}

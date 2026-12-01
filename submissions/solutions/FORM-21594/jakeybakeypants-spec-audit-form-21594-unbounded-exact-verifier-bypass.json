@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21594",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-21594 ('Solved and Unsolved Problems', doi:10.4171/news/105/14): identifies a tier1_formal vs. exact_numeric_verifier mismatch with a disjunctive Lean/Coq bypass, an unspecified target problem whose title explicitly includes already-solved problems, an unimplemented pending verifier, and contributor-local verification, backed by exact-arithmetic Python proofs.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21594-unbounded-exact-verifier-bypass/verify_form_21594.py",
+  "spec_issue": {
+    "loophole": "FORM-21594 has four compounded specification flaws. First, verification.tier is 'tier1_formal' while verification.adapter is 'exact_numeric_verifier', and verification.criteria includes a disjunctive bypass ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'). Because Number Theory theorems are universally quantified over infinite integer domains, an exact numeric verifier can only evaluate finite prefixes or single identities—allowing false universal conjectures to achieve 100% pass rates with zero approximation error (demonstrated in verify_form_21594.py on Fermat primes for 0<=n<=4, n^2+n+41 for 0<=n<=39, and 991*y^2+1 non-squareness for 1<=y<=200000 despite an exact Pell counterexample at y > 10^28). Second, the title is literally 'Solved and Unsolved Problems' and the catalog statement is a generic template with no pinned mathematical claim, letting a contributor cherry-pick an already-solved problem or finite identity (e.g., 27^5+84^5+110^5+133^5 - 144^5 = 0) and satisfy exact_numeric_verifier. Third, verification.verifier_repo is still 'verifiers/pending/form-21594' and compute_runs_on is 'contributor_local', leaving both problem selection and verification unanchored.",
+    "proposed_fix": "Extract a single concrete, currently unsolved Number Theory problem statement (with explicit quantifiers, bounds, and mathematical definitions) from doi:10.4171/news/105/14, excluding already-solved problems from the title and scope. Align verification.tier ('tier1_formal') with a formal proof adapter (Lean 4 / Coq) and remove the 'or exact algebraic/numeric verification' bypass for universal claims (restricting exact_numeric_verifier strictly to bounded counterexample search or exact constant/witness verification where mathematically sufficient). Implement a deterministic verifier under verifiers/ before accepting solutions."
+  },
+  "references": [
+    "https://doi.org/10.4171/news/105/14"
+  ]
+}

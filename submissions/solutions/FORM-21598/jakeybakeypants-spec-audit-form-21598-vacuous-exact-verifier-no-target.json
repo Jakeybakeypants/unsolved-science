@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21598",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21598 (Some solved and unsolved problems in combinatorial number theory, ii, 1993): the statement is generic catalog template text with no concrete target, and the verification criteria are satisfiable by any exact computation unrelated to the problem. A repro script shows trivial exact identities pass the literal criteria.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21598-vacuous-exact-verifier-no-target/verify_form_21598.py",
+  "spec_issue": {
+    "loophole": "FORM-21598 wraps a survey-style paper (title: 'Some solved and unsolved problems in combinatorial number theory, ii', Colloq. Math. 65(2), 1993) but the statement contains only template text ('Peer-reviewed open frontier ... Ready for anti-loophole formalization') and names no concrete conjecture, parameter range, or expected output. The verification block pairs tier 'tier1_formal' with adapter 'exact_numeric_verifier', and the criteria say 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. Because no target is specified, the criteria reduce to 'any exact, reproducible computation passes'. The repro shows unrelated exact identities (sum of odd numbers, a unit-fraction sum, a gcd identity) are accepted, and that the acceptance predicate is identical for an unrelated problem id. The 'or' also makes the tier mismatched: a finite numeric check can stand in for the formal proof implied by tier1_formal. A vacuous Lean theorem such as 1 + 1 = 2 would likewise satisfy the 'formal proof' branch, since no formal statement is fixed. verifier_repo is also only 'verifiers/pending/form-21598', so no verifier code exists to reject these.",
+    "proposed_fix": "Select one concrete, self-contained problem from the source survey and state it as a fixed formal statement (a Lean 4 theorem signature that submissions must prove verbatim, or an exact numeric target with explicit parameters and expected output). Make the adapter consistent with the tier by requiring a proof that typechecks against that exact statement, with no sorry or extra axioms. Reject payloads that do not reference the target identifier. Alternatively, mark the entry as a survey with no verifiable target until such a statement is supplied."
+  },
+  "references": [
+    "https://doi.org/10.4064/cm-65-2-201-211"
+  ]
+}

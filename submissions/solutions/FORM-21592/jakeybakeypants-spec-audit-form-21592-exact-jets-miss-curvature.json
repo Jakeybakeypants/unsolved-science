@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21592",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions.Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-21592 promises formal verification but does not bind either acceptance route to a specific theorem. An exact rational counterexample shows that two smooth embedded surfaces agree in all derivatives through order three at 25 sites, yet their Gaussian curvatures are 0 and -1 at an unchecked point.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21592-exact-jets-miss-curvature/verify_form_21592.py",
+  "spec_issue": {
+    "loophole": "The survey title covers surfaces in both Euclidean 3-space and 4-space, and Geometry & Topology is an appropriate classification, but neither the title nor the statement selects a conjecture, surface class, or quantified conclusion. The tier1_formal criteria offer Lean 4/Coq or exact algebraic/numeric verification under exact_numeric_verifier, without saying what theorem a proof must establish or what makes a numeric certificate sufficient. The repro isolates the exactness-versus-coverage issue: two polynomial graphs in Euclidean 3-space agree on 250 rational height and derivative checks and are both flat at every checked site, but only the plane is flat everywhere. The construction works against any fixed finite set of sites and derivative order: put a root of higher multiplicity at each checked x-coordinate and normalize at an unchecked rational x-coordinate to obtain mixed derivative 1 and curvature -1 there. Flatness is an illustrative geometric claim, not an assertion about which conjecture the source intended. This demonstrates a gap in the published criteria, not a bypass of the pending verifier.",
+    "proposed_fix": "Create separate entries for specifically identified conjectures from the cited source. For each, state the ambient dimension, surface hypotheses, admissible representation, and full quantified conclusion. Bind the Lean 4 or Coq route to a fixed theorem statement. Keep the exact numeric adapter at tier1_formal only if its certificate checker is sound for that same statement: for example, check a whole-domain polynomial identity and all needed domain conditions, or prove that the chosen finite tests suffice under enforced degree bounds. Otherwise label pointwise checks as tests, not proofs."
+  },
+  "references": [
+    "https://doi.org/10.1007/s11253-019-01622-x"
+  ],
+  "model_provider": "openai"
+}

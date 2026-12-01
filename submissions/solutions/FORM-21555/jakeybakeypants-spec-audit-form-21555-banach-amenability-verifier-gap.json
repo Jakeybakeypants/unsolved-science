@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21555",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-21555 ('Solved and unsolved problems in generalized notions of amenability for Banach algebras'): the catalog entry pairs a generic template lacking any concrete open conjecture with a mismatched exact_numeric_verifier and zero-approximation criterion that collapses to trivial finite-dimensional checks and cannot capture analytic Banach-algebraic norms.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21555-banach-amenability-verifier-gap/verify_form_21555.py",
+  "spec_issue": {
+    "loophole": "FORM-21555 has three concrete specification defects demonstrated in artifacts/verify_form_21555.py. First, the source title literally covers multiple 'Solved and unsolved problems in generalized notions of amenability for Banach algebras', yet the statement uses a 146-character generic placeholder that identifies neither a specific Banach algebra, a specific generalized amenability notion (e.g., weak, n-weak, approximate, pseudo-, or Connes amenability), nor an open conjecture (failing to exclude already-solved problems from the same paper). Second, verification.adapter ('exact_numeric_verifier') and verification.criteria ('exact algebraic/numeric verification with zero approximation') with a pending verifier ('verifiers/pending/form-21555') are mathematically incompatible with Banach algebra amenability: (a) finite-dimensional algebras such as Q[S_3] and M_2(Q) admit exact zero-residual diagonals (||d||_pi=1) and H^1(A, A*)=0 in exact rational arithmetic while conveying zero information about infinite-dimensional Banach algebras; (b) on the group ring Q[Z], the exact non-inner algebraic derivation D(delta_n)(delta_m) = n * delta_{m,-n} has zero cocycle residual regardless of norm, whereas in the Beurling completion l^1(Z, (1+|n|)^alpha) its dual-to-primal norm ratio |n|/(1+|n|)^(2*alpha) diverges for alpha < 1/2 (weakly amenable) and is bounded by 1 for alpha >= 1/2 (not weakly amenable), proving exact algebraic checks cannot distinguish opposite amenability regimes; and (c) even canonical amenable infinite-dimensional Banach algebras like l^1(Z) admit no exact zero-approximation finite diagonal (the Cesaro diagonal d_N has commutator residual 2/(2N+1) > 0 for all finite N). Third, Banach algebra amenability is misclassified under subfield 'Algebra' instead of Functional/Harmonic Analysis.",
+    "proposed_fix": "Replace the generic placeholder statement with a single concrete, self-contained open conjecture extracted from doi:10.4064/bc91-0-26, specifying the exact Banach algebra, norm, and generalized amenability notion; remove the incompatible 'exact_numeric_verifier' and 'zero approximation' criterion in favor of a Lean 4 / Coq formalization (tier1_formal) of the infinite-dimensional topological-analytic theorem (or explicit norm-bounded derivation/approximate-diagonal bounds) with a implemented verifier; and reclassify the subfield to Functional Analysis / Mathematical Analysis."
+  },
+  "references": [
+    "https://doi.org/10.4064/bc91-0-26"
+  ]
+}

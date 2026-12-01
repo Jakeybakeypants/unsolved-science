@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21590",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The polynomials survey entry does not identify a theorem or the predicate its exact numeric adapter must certify. The repro gives an exact PASS on all 65,536 residue classes for integer-value divisibility and an exact FAIL for coefficientwise divisibility of the same polynomial by the same modulus.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21590-value-versus-coefficient-divisibili/verify_form_21590.py",
+  "spec_issue": {
+    "loophole": "The title names a collection of solved and unsolved polynomial problems, and the Formal Sciences / Algorithms & Theory of Computation classification does not select a conjecture. The statement names no polynomial class, coefficient ring, or quantified predicate. Yet tier1_formal permits an exact_numeric_verifier route whose published criterion requires exactness without defining what must be checked. The repro isolates the resulting ambiguity: for P(X) = X(X-1)...(X-17), exhaustive exact evaluation modulo 65,536 proves that 65,536 divides P(x) for every integer x, since integer polynomial evaluation preserves congruence. But P is monic, so 65,536 does not divide P in Z[X]. Even complete coverage of the input residues cannot distinguish the zero polynomial from this nonzero polynomial as a function on those residues. Thus an exact certificate for the first claim cannot count as verification of the second. This is a specification-level counterexample, not a claim that the pending adapter accepts this payload or that the example is a conjecture in the source paper.",
+    "proposed_fix": "Select a numbered conjecture or explicitly transcribed question from the source. Publish its coefficient domain, input domain, quantifiers, and precise target predicate, distinguishing polynomial identities from equality of induced functions wherever relevant. Pin the formal route to a named theorem with a fixed statement. Retain the exact numeric adapter at tier1_formal only if its certificate checker is sound for that same statement; for example, check coefficient residues for an identity in a polynomial ring and use exhaustive residue evaluation only for a pointwise congruence claim. For the former predicate, add the repro polynomial as a rejection test."
+  },
+  "references": [
+    "https://doi.org/10.4064/-34-1-149-159"
+  ],
+  "model_provider": "openai"
+}

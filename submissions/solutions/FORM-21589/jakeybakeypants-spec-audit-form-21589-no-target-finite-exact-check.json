@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21589",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python-fractions"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21589 (Convergence of multiple Fourier series, 2002): the statement is a catalog template with no concrete open problem, while the verifier demands exact zero-approximation checks. Exact Fraction demos show the summation order is unspecified and finite exact checks cannot distinguish convergent from divergent data.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21589-no-target-finite-exact-check/verify_form_21589.py",
+  "spec_issue": {
+    "loophole": "FORM-21589 states no concrete theorem or conjecture; the statement is a generic template, yet verification (tier1_formal, exact_numeric_verifier) requires a Lean/Coq proof or exact verification with zero approximation. Convergence of multiple Fourier series is a limit statement whose meaning depends on the partial-sum scheme (square, rectangular, spherical, iterated), which is unspecified. The repro shows exact rational coefficients whose square partial sums tend to 1 while row-first iterated sums give 0. It also shows two coefficient families with identical exact partial sums up to N<1000 but different limits, so any finite exact check passes both. The pending verifier has no target, so a trivial finite identity could be accepted as a solution.",
+    "proposed_fix": "Replace the template with one concrete theorem from the source, for example a specific divergence or convergence claim for a named partial-sum scheme (spherical, square or rectangular) in a fixed dimension and function class. Provide a Lean 4 statement as the verification target, and require a machine-checked proof of that statement rather than finite numeric checks."
+  },
+  "references": [
+    "https://doi.org/10.4064/bc56-0-3"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21607",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of FORM-21607 ('Some unsolved problems of complex linear convex analysis'): the catalog entry provides only a generic 144-character boilerplate without stating any concrete conjecture from the plural-titled 2008 paper, leaves the verifier pending, and pairs tier1_formal with a disjunctive exact_numeric_verifier escape hatch incompatible with universal theorems and boundary equality in C^n.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21607-missing-spec-verifier-mismatch/verify_form_21607.py",
+  "spec_issue": {
+    "loophole": "FORM-21607 has three concrete specification defects. First, the statement ('Peer-reviewed open frontier (2008, 1 citations) in Mathematics › Analysis & PDEs...') is a generic 144-character catalog boilerplate containing zero mathematical definitions, hypotheses, or target claims, while the plural title ('Some unsolved problems of complex linear convex analysis') refers to multiple unspecified problems in a 3-page 2008 note (doi:10.30970/ms.30.2.195-197). Any submission could selectively target a single trivial sub-problem. Second, verification.verifier_repo is 'verifiers/pending/form-21607' and compute_runs_on is 'contributor_local', leaving no machine verifier in place. Third, verification.tier ('tier1_formal') is mismatched with verification.adapter ('exact_numeric_verifier') and a disjunctive criteria clause ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'). As demonstrated in verify_form_21607.py, IEEE-754 zero-approximation boundary checks fail on smooth complex domains like dB^2 in C^2, while finite numeric verification cannot establish universal claims over linearly convex domains in C^n (e.g., missing non-convex connected linearly convex domains like the punctured bidisk).",
+    "proposed_fix": "1) Extract a single, self-contained, unambiguous open conjecture from doi:10.30970/ms.30.2.195-197 (or split multiple problems into separate catalog entries) with explicit definitions of linearly convex / C-convex domains in C^n. 2) Remove the 'or exact algebraic/numeric verification' escape hatch from tier1_formal criteria and switch verification.adapter to a formal proof checker (e.g., lean4_verifier or coq_verifier) rather than exact_numeric_verifier. 3) Implement and merge the formal statement and verifier before accepting solution claims."
+  },
+  "references": [
+    "https://doi.org/10.30970/ms.30.2.195-197"
+  ],
+  "model_provider": "google"
+}

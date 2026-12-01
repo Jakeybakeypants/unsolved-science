@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21596",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-21596 ('Research Announcements. Unsolved Problems'): identifies an undefined mathematical target (generic plural column title, zero formal mathematical content in statement, pending verifier repo) paired with a tier1_formal vs. exact_numeric_verifier mismatch and a disjunctive criteria loophole that permits trivial or finite exact numeric checks to bypass universal formal proof.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21596-undefined-target-tier-mismatch/verify_form_21596.py",
+  "spec_issue": {
+    "loophole": "FORM-21596 has three coupled specification defects: (1) Undefined target problem: the title 'Research Announcements. Unsolved Problems' is a plural section header rather than a single conjecture, the catalog statement is a generic placeholder containing 0 formal mathematical definitions, quantifiers, or equations, and verification.verifier_repo points to a non-existent 'verifiers/pending/form-21596' running on contributor_local. (2) Tier/adapter mismatch: verification.tier is 'tier1_formal', yet verification.adapter is 'exact_numeric_verifier'. (3) Disjunctive criteria bypass: verification.criteria accepts 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. Because no target problem or input schema is fixed and exact numeric verification is accepted in lieu of a formal proof, an arbitrary exact identity (e.g., 20 rational evaluations with 0.0 approximation error) or bounded exact verification of a false universal claim (such as n^2 + n + 41 passing 40/40 checks for 0 <= n <= 39 while failing at n = 40 = 1681 = 41^2) satisfies the literal verification clause without proving any open algebraic problem.",
+    "proposed_fix": "Extract a single, self-contained mathematical conjecture or algebraic theorem from OpenAlex W165637321 with explicit quantifiers, domain definitions, and formal statement; replace the pending exact_numeric_verifier and disjunctive criteria with a deployed formal proof verifier (e.g., Lean 4 or Coq kernel check against a locked theorem signature) matching tier1_formal, or if a finite counterexample/witness search is intended, lock the exact algebraic predicate and target parameters in a server-side verifier."
+  },
+  "references": [
+    "https://openalex.org/W165637321"
+  ]
+}

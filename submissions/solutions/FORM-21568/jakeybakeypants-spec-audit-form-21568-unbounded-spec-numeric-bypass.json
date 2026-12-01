@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21568",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-21568 ('Unsolved Problems, 1969-1999'): the catalog entry omits any mathematical statement (0 formal relations, wrapping a 30-year survey DOI), points to an unimplemented pending verifier, and mixes tier1_formal with an exact_numeric_verifier bypass that passes trivial identities and false universal number-theory conjectures at 100% with zero approximation error.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21568-unbounded-spec-numeric-bypass/verify_form_21568.py",
+  "spec_issue": {
+    "loophole": "FORM-21568 exhibits two severe specification and verification loopholes. First, unidentifiable problem target: the title ('Unsolved Problems, 1969-1999', DOI 10.1080/00029890.1999.12005148) refers to a multi-decade retrospective survey of many unrelated conjectures, while the 20-word boilerplate statement contains zero mathematical relation markers, zero variables, and zero falsifiable predicates, paired with an unimplemented verifier_repo ('verifiers/pending/form-21568'). Second, tier/adapter mismatch and finite-numeric reward hacking: although verification.tier is 'tier1_formal', verification.adapter is 'exact_numeric_verifier' and verification.criteria explicitly permits 'exact algebraic/numeric verification with zero approximation'. As demonstrated quantitatively in the repro script, without a formal theorem target or universal quantifier enforcement, trivial exact identities (2500/2500, error=0) satisfy the criteria, and even on concrete number-theory claims, finite exact integer verification yields 100% pass rates on mathematically false universal conjectures such as Euler's n^2+n+41 (40/40 for 0<=n<=39; fails at n=40), Fermat's 2^(2^k)+1 (5/5 for 0<=k<=4; fails at k=5), and Polya's conjecture L(n)<=0 (9999/9999 for 2<=n<=10000; fails at n=906150257).",
+    "proposed_fix": "1) Replace the generic catalog boilerplate with a single, self-contained conjecture extracted from DOI 10.1080/00029890.1999.12005148 specifying explicit variables, universal/existential quantifiers, and exact domain bounds (or split into distinct problem entries). 2) Align verification.tier ('tier1_formal') with verification.adapter and verification.criteria by requiring a machine-checked formal proof (Lean 4 / Coq) whose theorem signature matches the pinned problem statement, and remove the 'or exact algebraic/numeric verification' clause that allows finite-prefix checks of universal statements. 3) Implement and pin a concrete verifier_repo before accepting solutions."
+  },
+  "references": [
+    "https://doi.org/10.1080/00029890.1999.12005148"
+  ]
+}

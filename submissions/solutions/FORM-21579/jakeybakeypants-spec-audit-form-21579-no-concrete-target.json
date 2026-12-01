@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21579",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21579 (Bose-Einstein Condensation: A Mathematically Unsolved Problem, doi 10.1007/s10773-005-8980-4): the statement is a generic catalog template with no concrete mathematical claim, and the exact_numeric_verifier criteria are target-free, so a vacuous exact identity satisfies them literally.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "FORM-21579 states no concrete mathematical problem: the statement is only a catalog template ('Peer-reviewed open frontier (2005, 4 citations)...') and the title is a generic label. The verification criteria ('Formal proof or exact algebraic/numeric verification with zero approximation') name no Hamiltonian, scaling regime, theorem or target quantity, and the verifier_repo is a pending stub. Any exact identity or unrelated Lean proof therefore literally satisfies the criteria. Additionally, tier1_formal with exact_numeric_verifier is mismatched to BEC analysis, whose natural quantities (Gross-Pitaevskii energy asymptotics, scattering-length coupling 4*pi*a) are real-valued limits that finite exact computation cannot certify. The repro script shows no math content in the statement and a vacuous exact identity accepted.",
+    "proposed_fix": "Extract a specific theorem from the source paper (explicit Hamiltonian, scaling limit and claimed statement, e.g. a precise lower bound on ground-state energy or a condensation statement), formalize it as a Lean 4 statement with a fixed theorem signature checked by the verifier, replace the generic criteria with problem-specific acceptance conditions, and implement the verifier in verifiers/ instead of leaving it pending."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21579-no-concrete-target/verify_form_21579.py",
+  "references": [
+    "https://doi.org/10.1007/s10773-005-8980-4"
+  ]
+}

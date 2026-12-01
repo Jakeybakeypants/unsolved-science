@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21548",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The catalog requires exact arithmetic but does not specify the proposition or its quantifiers. For a representative graph Ramsey claim, the reproduction verifies a legitimate lower-bound witness and a positive example at the next size, then gives a same-size counterexample that refutes the claimed upper bound.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21548-ramsey-upper-bound-witness-gap/verify_form_21548.py",
+  "spec_issue": {
+    "loophole": "The survey-style title and catalog statement do not select a theorem. The Formal Sciences / Combinatorics classification fits, but neither tier1_formal nor the exact_numeric_verifier adapter at the listed pending path supplies an acceptance predicate. The criterion 'exact algebraic/numeric verification with zero approximation' does not distinguish exact verification of a submitted instance from exact verification of a universal claim. The reproduction illustrates the difference with a graph Ramsey claim, not a claim that the catalog selects R(5,5). A 25-vertex coloring has no monochromatic K5, certifying R(5,5)>25. An exact check of one 26-vertex coloring finds 125 red K5s, but a different 26-vertex coloring has zero monochromatic K5s across all 65,780 five-vertex subsets, refuting R(5,5)<=26. Thus both submitted instance checks can be correct while the advertised equality is false. This is a gap in the written acceptance criteria, not a demonstrated bypass of a deployed verifier.",
+    "proposed_fix": "Select a specific source problem and pin its full quantified statement, graph model, parameters, and allowed claim types. For a Ramsey equality R(s,t)=N, require two separately checked obligations: a coloring on N-1 vertices with neither a red Ks nor a blue Kt, and a proof that every coloring on N vertices has one of them. Permit exact computational upper-bound certificates only if a trusted checker validates the encoding and certifies unsatisfiability or exhaustive coverage, including any symmetry reductions. Bind Lean or Coq submissions to the pinned theorem statement. Treat checked lower bounds as milestones rather than solutions, and leave machine verification pending until the concrete certificate checker is available."
+  },
+  "references": [
+    "https://openalex.org/W1593970265"
+  ],
+  "model_provider": "openai"
+}

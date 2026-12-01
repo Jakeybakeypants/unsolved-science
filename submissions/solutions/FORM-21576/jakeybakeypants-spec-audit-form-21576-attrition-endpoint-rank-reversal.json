@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21576",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The catalog's baseline criterion does not distinguish treatment discontinuation from missing primary outcomes. A single synthetic randomized trial produces opposite 20-percentage-point arm contrasts and reverses which frozen forecast beats an arm-blind Brier baseline when only the endpoint definition changes.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21576-attrition-endpoint-rank-reversal/verify_form_21576.py",
+  "spec_issue": {
+    "loophole": "The title identifies attrition in cocaine use disorder trials, but the Biostatistics entry does not define which event counts as attrition. Stopping assigned treatment and missing the primary outcome assessment are distinct: a participant can discontinue treatment and still be assessed, or complete treatment and miss follow-up. In the same 200-participant synthetic trial, the intervention reduces discontinuation from 40% to 20% but increases missing primary outcomes from 10% to 30%. With frozen forecasts and the same scoring rule, the forecast for the chosen endpoint beats its arm-blind Brier baseline by 0.01, while the forecast for the other endpoint loses to that baseline by 0.04. Thus the written criterion permits opposite benchmark rankings depending on which event is labeled attrition. Neither tier2_simulation nor docker_benchmark resolves this ambiguity: a fixed seed can reproduce either ranking. The script demonstrates the specification ambiguity, not acceptance by the pending verifier.",
+    "proposed_fix": "Before accepting a tier2_simulation result, publish a versioned benchmark manifest that fixes the target event, the assessment horizon, the all-randomized denominator, and how treatment discontinuation, later outcome collection, and administrative censoring are handled. If both discontinuation and missing primary outcomes are in scope, score them separately and specify in advance which scores must improve. Pin the simulator or dataset, baseline implementation, loss, and improvement threshold in the Docker verifier, and include test cases where treatment discontinuation and outcome availability disagree."
+  },
+  "references": [
+    "https://doi.org/10.1177/29767342251326374"
+  ],
+  "model_provider": "openai"
+}

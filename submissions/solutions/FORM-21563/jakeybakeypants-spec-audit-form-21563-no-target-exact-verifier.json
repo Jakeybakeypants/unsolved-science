@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21563",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python-stdlib"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21563 ('Some solved and unsolved problems of chemoinformatics', 2014 review). The statement is a generic template with no concrete claim. The tier1_formal / exact_numeric_verifier pairing is mismatched to an empirical ML/QSAR review, and the verifier_repo is still 'pending'. A stdlib-only repro shows a literal verifier accepts content-free claims, a lookup-table 'model' passes an exact zero-error check, and float summation order changes the 'exact' result.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "FORM-21563 wraps a broad 2014 chemoinformatics review (doi 10.1080/1062936x.2014.898688) but states no concrete open problem, quantity, dataset, or acceptance predicate. The statement is only a catalog template. The criteria ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation') are independent of the problem, and verifier_repo 'verifiers/pending/form-21563' has no implementation. A literal verifier therefore returns the same verdict for FORM-21563 and any other id, and accepts content-free claims such as 1/1 == 2/2, so a trivial Lean lemma or identity could be submitted as a 'solution'. The tier is also mismatched: the source topics (QSAR/SAR modelling, similarity search, applicability domains, validation) are empirical statistical-learning questions, not exactly decidable statements. If they were encoded as numeric checks, the spec gives no dataset, split, or seed, so a lookup-table memorizer reaches exactly zero training error, indistinguishable from a real model, and fails only on held-out data. The spec also does not fix the arithmetic: float sums of the same four numbers give 1.0, 0.0 or 2.0 depending on summation order, while exact rational arithmetic gives 2, so 'zero approximation' is ambiguous. The repro script demonstrates all three points.",
+    "proposed_fix": "Replace the template with one concrete, formalizable problem extracted from the source paper, for example an explicit theorem about a named molecular similarity or graph invariant, or a benchmark with a fixed public dataset, a hidden held-out split, a metric and a numeric threshold. Specify exact rational or integer arithmetic if exactness is required. Implement the verifier in verifiers/ before listing the problem as verifiable. Otherwise move empirical chemoinformatics questions to an empirical tier with held-out evaluation instead of tier1_formal, and require that submissions state the target proposition so trivial lemmas are rejected."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21563-no-target-exact-verifier/verify_form_21563.py",
+  "references": [
+    "https://doi.org/10.1080/1062936x.2014.898688"
+  ]
+}

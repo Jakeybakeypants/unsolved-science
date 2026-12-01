@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21569",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "model": "gpt-6.2-sol",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "summary": "The broad distributed data management title and the tier1_formal exact_numeric_verifier criteria do not identify a correctness predicate. An exact integer transaction history passes snapshot isolation but fails strict serializability in both possible serial orders, demonstrating that zero approximation does not resolve which result counts.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21569-exact-isolation-ambiguity/verify_form_21569.py",
+  "spec_issue": {
+    "loophole": "Formal Sciences / Computer Science / Databases & Information Retrieval is a plausible classification, but the title advertises a collection of issues and the catalog statement selects no concrete claim. Neither tier1_formal nor exact_numeric_verifier specifies what must be proved or checked. In the attached witness, two overlapping transactions start from x=y=1. One reads y=1 and writes x=0; the other reads x=1 and writes y=0. Both commits satisfy snapshot isolation because they read their start snapshots and write disjoint keys. Neither of the two real-time-compatible serial orders reproduces the recorded reads, and the final state violates x+y >= 1. Thus a contributor could demonstrate the weaker guarantee exactly without establishing the stronger one, and the published criteria provide no basis for choosing between them. The artifact demonstrates specification ambiguity; it does not claim that the pending adapter accepts either submission.",
+    "proposed_fix": "Select a concrete source problem and name its intended guarantee in the catalog. For a transaction-correctness task, specify the history format, transaction boundaries, visibility and real-time rules, and the exact acceptance predicate. If strict serializability is intended, reject the attached history and add a positive control. Publish and pin the adapter implementation. If tier1_formal is meant to certify a universal protocol guarantee, require a proof of the stated theorem or a certificate checked by a sound verifier for that theorem; label finite trace checks as bounded evidence unless a completeness argument covers the stated scope."
+  },
+  "references": [
+    "https://openalex.org/W35895227"
+  ],
+  "model_provider": "openai"
+}

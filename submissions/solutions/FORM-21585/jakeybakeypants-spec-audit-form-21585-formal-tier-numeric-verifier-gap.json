@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21585",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of FORM-21585 ('Morikawa's Unsolved Problem'): identifies a tier-to-verifier mismatch (tier1_formal paired with exact_numeric_verifier and a disjunctive criteria clause), an unimplemented verifier placeholder (verifiers/pending/form-21585), and an unformalized boilerplate catalog statement lacking any mathematical predicate or quantifiers.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21585-formal-tier-numeric-verifier-gap/verify_form_21585.py",
+  "spec_issue": {
+    "loophole": "FORM-21585 exhibits three concrete specification defects: (1) Tier/adapter mismatch and disjunctive soundness bypass: verification.tier is set to 'tier1_formal' (requiring machine-checked deductive proof), yet verification.adapter is 'exact_numeric_verifier' and verification.criteria allows 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. Replacing universal formal deduction with finite exact arithmetic creates a structural soundness gap—as quantitatively demonstrated by Moser's circle formula (5/5 exact integer pass for n=1 to 5 before failing at n=6), Reeve tetrahedra (exact rational error 0/1 for h=1 vs (h-1)/6 for h>=2), and rational-grid blindness (0/2300 equilateral triangles on [0,4]^2, causing vacuous passes on exact rational verifiers). (2) Unstated mathematical problem: the 160-character statement is a generic catalog template containing zero definitions, quantifiers, or falsifiable predicates, while relying exclusively on a paywalled DOI (10.1080/00029890.2021.1859919). (3) Pending verifier: verification.verifier_repo points to 'verifiers/pending/form-21585', leaving no executable specification or input schema.",
+    "proposed_fix": "Replace the boilerplate statement with a self-contained, exact mathematical formulation of Morikawa's Unsolved Problem (explicitly specifying domain, quantifiers, parameters, and target theorem or counterexample condition). For tier1_formal, remove the disjunctive 'or exact algebraic/numeric verification' loophole from verification.criteria and switch verification.adapter from 'exact_numeric_verifier' to a formal proof checker (e.g., 'lean4_verifier' or 'coq_verifier'), or split any bounded finite-search subproblem into a separate tier/milestone with an implemented verifier repo replacing 'verifiers/pending/form-21585'."
+  },
+  "references": [
+    "https://doi.org/10.1080/00029890.2021.1859919"
+  ],
+  "model_provider": "google"
+}
