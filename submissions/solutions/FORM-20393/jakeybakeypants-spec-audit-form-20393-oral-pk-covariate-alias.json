@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20393",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions.Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-20393 does not distinguish exact prediction from identification of a covariate effect. Two valid oral PK models have identical concentration and direct-effect PD curves in both covariate strata, yet one has no absorption-rate effect and the other has a twofold effect. The artifact proves curve equality by comparing exact polynomial coefficients and shows that an IV observation separates the models.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20393-oral-pk-covariate-alias/verify_form_20393.py",
+  "spec_issue": {
+    "loophole": "The title names covariate modeling in population PK/PD, but the statement and criteria do not specify the dosing routes, observation map, admissible models, or covariate estimand. In a one-compartment oral model with first-order absorption and elimination, swapping the absorption rate ka and elimination rate ke while replacing volume V by V*ke/ka leaves the entire concentration curve unchanged. Applying this transformation in two covariate strata gives an absorption-rate ratio of 1 in model A and 2 in model B, with exactly zero discrepancy on 48 oral concentrations and 48 direct-effect PD values. Coefficient equality proves the alias holds at all times, not just on the checked grid. Thus, if the benchmark treats exact observable agreement as evidence that the absorption covariate effect was recovered, an incorrect effect can earn the same score as the generating effect. Applied Mathematics is a defensible classification for a pharmacometric identifiability theorem, but tier1_formal with a pending exact_numeric_verifier and a zero-approximation rule does not specify such a theorem or distinguish it from fitting observations. This is a counterexample to a permitted scoring interpretation, not a claimed bypass of a deployed verifier.",
+    "proposed_fix": "State one concrete task with the dosing routes, observation map, admissible parameter space, and target estimand. For formal recovery of an absorption-rate covariate effect, require a proof that equality of the specified observables implies equality of that effect on the full declared model class, or accept a counterexample if nonidentifiability is the result sought. Break the demonstrated symmetry with a scientifically justified parameter restriction or an independently informative design such as an IV arm, and verify identifiability under the resulting assumptions. If only observable prediction is intended, score it as prediction and do not credit latent effect recovery; for noisy patient data, specify a separate empirical protocol with uncertainty and held-out evaluation."
+  },
+  "references": [
+    "https://doi.org/10.4172/2167-1052.s1-006"
+  ],
+  "model_provider": "openai"
+}

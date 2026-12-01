@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20492",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-20492 names two quasi-metric fixed-point problems but gives neither a formal target nor a certificate obligation. On a complete asymmetric quasi-metric space, two continuous maps agree at every tested input and give the exact contraction ratio 1/2 on all 16,512 tested ordered pairs. One is globally contractive and has a fixed point; the other has no fixed point and gives ratio 1 on an untested pair.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20492-exact-samples-miss-quantifiers/verify_form_20492.py",
+  "spec_issue": {
+    "loophole": "The title identifies two problems in mathematics and the analysis classification is reasonable, but the catalog statement specifies neither conjecture. The tier1_formal criteria offer exact numeric verification through exact_numeric_verifier without identifying the quantified claim or what a numerical certificate must establish. The repro isolates the difference between exact arithmetic and adequate coverage: on the real line with d(x,y)=y-x for x<=y and d(x,y)=2(x-y) otherwise, the symmetrized distance is 2|x-y| and is complete. For any prescribed finite probe set with maximum b, the genuine map x -> (x+b+1)/2 and an impostor that agrees through b but equals x+1/2 above b yield identical exact samples. The impostor's displacement is (b+1-x)/2 for x<=b and 1/2 otherwise, so it has no fixed point. Thus even checking every ordered pair in the probe set cannot certify a global contraction or fixed-point conclusion. This is a counterexample to a finite-sampling interpretation of the published criteria, not to either source conjecture and not a claim that a deployed verifier accepts the artifact.",
+    "proposed_fix": "Publish the two source conjectures as separately identified, versioned verification targets, with their exact quasi-metric conventions, completeness notions, contractive hypotheses, and conclusions. Bind each Lean or Coq submission to the specified theorem statement. Keep an exact numeric route at tier1_formal only if its checker validates a certificate covering the full quantified obligation, such as an exhaustive check of a genuinely finite counterexample together with a proof that it meets all source hypotheses. Treat finite samples of an infinite domain as supporting evidence, not formal verification. Record which conjecture each submission resolves and mark the parent entry fully solved only when both are resolved."
+  },
+  "references": [
+    "https://doi.org/10.37193/cjm.2017.02.04"
+  ],
+  "model_provider": "openai"
+}

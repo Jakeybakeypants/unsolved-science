@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20446",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python-fractions"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-20446 (progress in open problems on functions of bounded index): the statement is a catalog template naming no concrete open problem, and tier1_formal is paired with the exact_numeric_verifier adapter. A script shows that exact certificates of bounded index are trivially satisfiable and that a finite-grid exact check of a global property passes for a function of unbounded index.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20446-no-target-tier-mismatch/verify_form_20446.py",
+  "spec_issue": {
+    "loophole": "FORM-20446 has three defects. (1) The statement is a generic template ('Peer-reviewed open frontier... Ready for anti-loophole formalization') and names no concrete open problem from the source paper (doi 10.15330/ms.49.1.109-112). It fixes no function class, no index definition (index w.r.t. a positive continuous l(z) vs constant l, entire functions vs analytic in a disc or half-plane), and no target statement such as an existence claim, bound or classification. Without a target, any exact check is vacuous: the repro verifies, with exact rational arithmetic and zero approximation, that p(z)=z^3-2z+5 has bounded index N=3 with l=1, because derivatives of order above 3 vanish, and this satisfies the 'exact algebraic verification with zero approximation' criterion while resolving nothing. (2) The tier and adapter mismatch: tier1_formal asks for a Lean 4 / Coq proof, but the adapter is exact_numeric_verifier, and verifiers/pending/form-20446 has no checker. Bounded index is a global, for-all-z property, which a numeric verifier can only test on finitely many points. The repro shows that for f=exp(z^2), which has unbounded index, the exact inequality max_{j<=3}|f^(j)|/j! >= |f^(m)|/m! (m<=30) can be checked exactly on a finite grid near the origin, while it fails exactly at x=10, so a finite-sample 'exact' check certifies a false global claim. (3) The criteria allow either a formal proof or a numeric check interchangeably, so a numeric pass can be presented as a solution to a statement that only a proof could settle.",
+    "proposed_fix": "Replace the template with one concrete theorem or question from the source paper, stating the function class, the exact definition of bounded index (the l(z) used, the domain, and whether N is existential), and the precise claim, then require a Lean 4 proof checked against a fixed theorem statement. Either remove the exact_numeric_verifier adapter for this problem or restrict it to finite algebraic identities (for example, an exact polynomial or Taylor-coefficient identity), and state that finite-grid or sampled checks never certify global bounded-index claims."
+  },
+  "references": [
+    "https://doi.org/10.15330/ms.49.1.109-112"
+  ]
+}

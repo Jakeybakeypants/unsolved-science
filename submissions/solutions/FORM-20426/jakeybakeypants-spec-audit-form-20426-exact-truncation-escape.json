@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20426",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "Exact arithmetic does not certify the infinite-dimensional claim named in FORM-20426. In a nearest-neighbor Hamiltonian with a localized force, every Dirichlet truncation has an exact frequency-one invariant circle, yet the full square-summable system has no bounded orbit. The repro checks zero residuals and an exact lower bound on the squared norm of every candidate infinite-chain time average.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20426-exact-truncation-escape/verify_form_20426.py",
+  "spec_issue": {
+    "loophole": "Analysis & PDEs is an appropriate classification, but the title's infinite-dimensional scope is not enforced by tier1_formal with the pending exact_numeric_verifier. The criterion specifies exactness without specifying a theorem, phase space, or what must be certified about the infinite tail. Testing exact invariance at arbitrarily many finite sizes is therefore not ruled out by the written criterion. In the repro, a frequency-one rotor is appended to a nearest-neighbor quadratic Hamiltonian on square-summable lattice coordinates, with half-line Dirichlet Laplacian A and force epsilon times the first basis vector. Every size N has an exact invariant circle with p=0 and q_j=epsilon*(N+1-j)/(N+1). But a bounded orbit in the full phase space would yield a square-summable solution of A q = epsilon*e1: average the momentum equation in time and take a weakly convergent subsequence of the bounded position averages. Every coordinate solution is q_j=epsilon+b*j, whose first N squared coordinates sum to at least epsilon^2*N*(N-1)/(2*(2*N+1)), even when b is optimized for each N. This diverges. Thus even zero residual at every finite size need not imply any full-space invariant torus. This is a counterexample to a truncation-only reading of the criterion, not a claim of acceptance by a deployed verifier or a counterexample to a theorem in the source paper.",
+    "proposed_fix": "Select a specific conjecture or theorem from the source and state its Hamiltonian class, decay assumptions, phase space and norm, frequency conditions, and quantified conclusion. For tier1_formal, require either a checked proof of that statement or an exact certificate whose checker establishes the same infinite-dimensional conclusion. If the certificate uses truncations, it must include checkable bounds and a convergence or tail argument sufficient to obtain an admissible invariant object and pass the invariance equation to the limit in the specified space. Grade finite residual checks without that argument as a finite-dimensional milestone, not a solution."
+  },
+  "references": [
+    "https://doi.org/10.1007/s11425-014-4779-1"
+  ],
+  "model_provider": "openai"
+}

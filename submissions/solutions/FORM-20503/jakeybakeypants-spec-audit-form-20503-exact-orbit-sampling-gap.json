@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20503",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions.Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-20503 is correctly classified as mathematics/dynamical systems, but its title names several open problems without selecting a theorem. The tier1_formal criterion permits exact numeric verification without specifying a certificate for infinite-time claims. The repro constructs continuous rational piecewise-linear triangular maps with 69,904 identical exact orbit outputs: the identity has no DC1 pair, while the hidden-tent map has one. This is a counterexample to acceptance based on finite orbit outputs, not a claimed bypass of a deployed verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20503-exact-orbit-sampling-gap/verify_form_20503.py",
+  "spec_issue": {
+    "loophole": "The pending exact_numeric_verifier has no specified theorem or certificate semantics. Zero approximation controls arithmetic error, not the passage from finite orbit counts to the liminf and limsup defining distributional chaos. For any finite point-query transcript on the identity, even adaptive, insert a continuous rational piecewise-linear fiber perturbation in a gap between the queried fiber coordinates. The modified triangular map agrees at every queried point, so the identity transcript is unchanged. On a smaller invariant interval of width w it is conjugate to the full tent map. Pair the left endpoint with the orbit whose itinerary alternates L and R blocks of length 2^(2^k). The inverse branches contract by one half, so the itinerary exists. Within an L block, all but its final d-1 positions are within w/2^d of the endpoint; within an R block, all but its final position are at least w/2 away. Each new block dominates the preceding history. Thus the upper visit density is one at every positive distance threshold and the lower density is zero at w/3, which is DC1; the identity has constant pairwise distances and cannot have such a pair. This establishes an information gap for any orbit-sampling interpretation of the published criterion, not unsoundness of symbolic verification on complete map descriptions.",
+    "proposed_fix": "Identify a specific source question and state its map class, invariant domain, exact chaos variant, distance and density conventions, and quantifiers. For tier1_formal, require a kernel-checked proof of that statement or make exact_numeric_verifier a checker of a specified symbolic certificate whose soundness implies the statement. For a DC1 existence certificate, require a realizable pair, a bound giving lower density zero at a positive threshold, and bounds giving upper density one at every positive threshold, for example along a cofinal sequence of thresholds tending to zero. Do not accept finite exact orbit counts as proof of those limits."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.na.2011.07.052"
+  ],
+  "model_provider": "openai"
+}

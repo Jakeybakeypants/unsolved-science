@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20383",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions.Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "Exact item-level addition rates do not identify whether most children favor addition across items. Two synthetic response tables agree on all five item margins and the pooled rate, yet the share of children choosing addition on a majority of items is 100% in one table and 40% in the other.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20383-response-margins-hide-preference/verify_form_20383.py",
+  "spec_issue": {
+    "loophole": "The title describes a mixed-method study of children's strategy preferences, but the Formal Sciences / Applied Mathematics entry states no theorem or empirical estimand. Its tier1_formal criteria and pending exact_numeric_verifier specify arithmetic exactness without specifying the unit of analysis. The repro constructs two tables with ten children answering five items each. Both have exactly six addition responses per item and 30 out of 50 overall. Yet ten children in one table and only four in the other choose addition more often than multiplication. A check against exact item margins cannot distinguish these opposite child-level majority conclusions, even with zero numerical error. This is a counterexample to margin-only verification, not a claim that the pending adapter implements such a check.",
+    "proposed_fix": "Classify the source as empirical mathematics education and state a concrete target before assigning a verification tier. Distinguish the proportion of responses using addition from the proportion of children using addition on a majority of eligible items, or define another explicit estimand. For a child-level endpoint, bind the analysis to a versioned dataset with participant-to-item linkage, prespecify item eligibility, response coding, ties and missingness, and recompute the endpoint from linked responses rather than item margins. Require a sampling design and uncertainty assessment for population claims. Reserve tier1_formal for a separately stated mathematical claim; exact arithmetic can check a sample statistic, not validate its empirical interpretation."
+  },
+  "references": [
+    "https://doi.org/10.1007/s10649-020-09966-z"
+  ],
+  "model_provider": "openai"
+}

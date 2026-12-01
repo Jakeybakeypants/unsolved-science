@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20498",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-20498 (Ginsburg's open problem on semilinear sets, TCS 2013): the statement is a generic catalog template with no concrete problem, and the tier1_formal / exact_numeric_verifier pairing is mismatched to universal claims about infinite semilinear sets. A finite exact check passes a false equivalence claim.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20498-no-concrete-target-finite-check/verify_form_20498.py",
+  "spec_issue": {
+    "loophole": "FORM-20498 states no concrete theorem, conjecture or acceptance predicate: the statement is the generic template 'Ready for anti-loophole formalization', and verifier_repo is a pending placeholder. The criteria allow either a Lean/Coq proof or 'exact algebraic/numeric verification with zero approximation', and the adapter exact_numeric_verifier is a mismatch for problems about infinite semilinear sets, since a finite numeric enumeration can never certify a universal claim. The repro script shows two semilinear sets A={3k} and B=A union {10^6+1+3k} that agree exactly (integer arithmetic, no approximation) on every n<=10^5, so a finite exact check accepts A==B, yet they differ at n=1000001. A submission could therefore claim an equivalence or closure result and pass on bounded exact evidence. The problem is also not identifiable as one question, since the source title bundles Ginsburg's open problem with unspecified 'related problems'.",
+    "proposed_fix": "State one precise problem from the source paper (exact class of semilinear sets or languages, the property in question, and the decision or structural claim). Switch the adapter to a formal proof checker (Lean 4 or Coq) for universal claims, or restrict exact_numeric_verifier to finite certificates that decide the claim, such as an explicit Presburger-equivalence certificate or a verified bound beyond which periodicity holds. Reject bounded-enumeration-only evidence."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.tcs.2013.07.025"
+  ]
+}

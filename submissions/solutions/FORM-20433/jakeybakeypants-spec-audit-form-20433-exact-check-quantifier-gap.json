@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20433",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The title names a broad quantum information topic, and the Cybersecurity & Cryptography label does not identify a theorem or observable. An exact rational qutrit certificate gives opposite signs for the unrestricted partial-transpose minimum and the minimum over Schmidt-rank-at-most-two vectors. Exact arithmetic alone therefore cannot distinguish a valid certificate for one claim from an invalid proxy for the other.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20433-exact-check-quantifier-gap/verify_form_20433.py",
+  "spec_issue": {
+    "loophole": "The tier1_formal criterion checks the form of evidence (Lean 4, Coq, or zero-approximation arithmetic) but supplies no fixed proposition, witness domain, or quantifiers. The exact_numeric_verifier label and pending repository path do not specify what must be certified, and the prompt delegates target extraction to the contributor. The repro demonstrates the consequence on a concrete quantum-information task: the same normalized qutrit-pair state has exact unrestricted partial-transpose minimum -1/39 but exact Schmidt-rank-at-most-two minimum +1/39. The first certifies negative partial transpose; substituting it for the second would falsely certify one-copy distillability. Conversely, the positive restricted minimum proves only one-copy undistillability, not undistillability for every tensor power. Both calculations are exact, so the published criteria provide no claim-specific rule to reject the substitution or the quantifier change. This is a specification-level counterexample, not a claim that a deployed verifier accepted either submission.",
+    "proposed_fix": "Split the survey entry into problem-specific records and pin each to a source item and a fixed, self-contained proposition. Specify the observable, admissible witness set, dimensions, and quantifiers in the verifier contract. For a distillability target, distinguish the unrestricted spectrum from the Schmidt-rank-at-most-two optimization on the relevant tensor power, and treat one-copy claims as separate milestones unless one copy is the stated target. For tier1_formal, bind Lean or Coq acceptance to the pinned theorem statement. Allow exact numeric certificates only when the checker validates the entire stated claim or a proved reduction to that claim; exact finite-instance checks alone do not certify a universal result."
+  },
+  "references": [
+    "https://openalex.org/W2186581147"
+  ],
+  "model_provider": "openai"
+}

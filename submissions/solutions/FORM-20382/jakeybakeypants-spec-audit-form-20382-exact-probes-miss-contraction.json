@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20382",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "model": "gpt-6.2-sol",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions.Fraction"
+  ],
+  "summary": "FORM-20382's title identifies a GV-fuzzy-metric fixed-point topic, but its Formal Sciences / Analysis & PDEs entry states no quantified conjecture. Its tier1_formal criterion allows exact numeric verification through a pending exact_numeric_verifier without specifying how numeric evidence must establish universal claims. The reproduction gives two continuous self-maps of the same complete GV fuzzy metric space that agree on 12,675 exact contraction checks, yet one fails the inequality by exactly 1/6 and has an additional fixed point.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20382-exact-probes-miss-contraction/verify_form_20382.py",
+  "spec_issue": {
+    "loophole": "The criterion requires zero approximation but does not require an exact numeric submission to establish coverage of the quantified domain. The artifact isolates that gap using [0,1], the product t-norm, M(x,y,t)=t/(t+|x-y|), and Phi(s)=2s/(1+s). The fuzzy triangle inequality follows from the ordinary triangle inequality and (1+d1/t)(1+d2/u) >= 1+(d1+d2)/(t+u); completeness follows because M at t=1 detects ordinary Cauchy sequences and convergence. The map x/2 satisfies the Phi inequality with equality for every x,y,t. A continuous piecewise-linear modification confined to a gap between queried points preserves every recorded map value, and hence every sampled inequality, while introducing a second fixed point c and failing the inequality at (0,c,c). The construction works inside a gap of any finite set of queried map inputs, not just the demonstrated grid. This is a counterexample to finite pointwise evidence as a certificate of global contractivity, not a counterexample to the paper's open problem or a claimed bypass of deployed code.",
+    "proposed_fix": "Extract the exact open proposition from the cited paper and publish its quantifiers, definitions, and hypotheses, including the admissible Phi class, fuzzy metric and t-norm assumptions, and claimed conclusion. Bind tier1_formal to a checked proof of that proposition or a checked exact counterexample certificate that proves all universal premises and verifies a witness to failure of the conclusion. Retain exact_numeric_verifier for a formal-tier claim only if it checks a certificate with proved domain coverage, such as an exhaustive finite reduction whose applicability is also certified. Label exact point checks as evidence rather than formal verification."
+  },
+  "references": [
+    "https://doi.org/10.1007/s11784-020-00816-2"
+  ],
+  "model_provider": "openai"
+}

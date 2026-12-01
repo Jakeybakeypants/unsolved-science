@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20390",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exhaustive enumeration"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "Two distinct five-test suites have identical exact decision-outcome counts and per-condition truth counts, yet achieve 3/3 versus 2/3 unique-cause MC/DC. FORM-20390 requires exact verification but does not say which coverage obligation must be verified.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20390-coverage-counts-hide-mcdc/verify_form_20390.py",
+  "spec_issue": {
+    "loophole": "The title 'Open Problems in Software Test Coverage' and the Formal Sciences / Computer Science / Software Engineering classification identify a research area, but neither the statement nor the tier1_formal criteria identify a coverage predicate or a theorem. The exact_numeric_verifier is listed under a pending path, and the criteria specify allowed proof methods rather than what must be proved. The repro shows why arithmetic exactness cannot fill that gap: for the same three-condition conjunction, two suites each contain five distinct inputs, have four false and one true decision outcome, and have two false and three true observations for every condition. One suite independently toggles the decision for all three conditions; the other has no witness for the third condition. A verifier that sees only those aggregate counts must treat the suites identically, even though only one meets full unique-cause MC/DC. This is a counterexample to using exact coverage counts as a substitute for a specified coverage obligation, not a claim of acceptance by a deployed verifier.",
+    "proposed_fix": "Select a concrete problem from the cited work and state the quantified claim, program and input model, coverage predicate, and acceptance rule. If the selected criterion is unique-cause MC/DC, define condition evaluation semantics, identify infeasible obligations and how they affect acceptance, and require witness pairs checked against the program semantics rather than aggregate counts. Bind Lean or Coq submissions to a canonical theorem and use the exact numeric adapter only for a specified finite decision problem or certificate check with a stated connection to that theorem. Add the two suites as a regression case if full MC/DC is the target."
+  },
+  "references": [
+    "https://doi.org/10.7763/lnse.2014.v2.107"
+  ],
+  "model_provider": "openai"
+}

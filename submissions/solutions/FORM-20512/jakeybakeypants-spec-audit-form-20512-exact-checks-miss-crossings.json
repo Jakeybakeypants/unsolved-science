@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20512",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "Two integer-coordinate drawings of the same graph pass identical exact checks for box disjointness, edge contacts, axis alignment, and bend count, and have identical route lengths. One has a forbidden interior crossing between nonincident edges. FORM-20512 requires exact arithmetic but leaves the geometric acceptance predicate and the claim to be proved unspecified.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20512-exact-checks-miss-crossings/verify_form_20512.py",
+  "spec_issue": {
+    "loophole": "The Formal Sciences classification fits this graph-drawing topic. The title says two open problems were solved, while the open catalog entry does not identify a remaining theorem or decision instance. Its tier1_formal criterion accepts either formal proof or exact numerical verification through a pending exact_numeric_verifier, without defining the proposition or which geometric predicates must be checked. The repro gives a valid drawing and a crossing drawing of two disjoint edges. Both have four pairwise disjoint positive-volume boxes, one bend per edge, exact endpoint-only box contacts, and route length 12 for each edge. Their nonincident edge intersection counts are 0 and 1. A checker that verifies only the listed local drawing properties with exact integers accepts both. The repro demonstrates the gap in the published criteria without assuming an implementation for the pending verifier.",
+    "proposed_fix": "Identify the precise unresolved claim and distinguish it from the results named in the title. State the graph class, drawing conventions, bend limit, and any grid or size bounds. For any drawing witness, require exact checks of box disjointness, legal endpoint contacts, edge-box clearance, and intersections or overlaps between edge routes, with explicit rules for incident edges. Specify the proposition a Lean or Coq artifact must prove. If exact numerical checking is accepted for a universal claim, define a complete certificate and justify how checking it establishes the quantified theorem. An individual drawing certificate establishes feasibility for its specified graph."
+  },
+  "model_provider": "openai"
+}

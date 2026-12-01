@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20385",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-20385 ('On two open problems of the theory of permutable subgroups of finite groups'): the catalog entry omits both concrete open problems behind a 161-character boilerplate template, pairs tier1_formal with an unimplemented exact_numeric_verifier, and allows exact numeric verification to substitute for universal finite-group proofs, which we show fails to detect false universal claims whose minimal counterexample occurs at higher finite group orders (e.g., |G| <= 15 vs M_16 at |G| = 16).",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20385-missing-problem-and-tier-mismatch/verify_form_20385.py",
+  "spec_issue": {
+    "loophole": "FORM-20385 has three compounding specification loopholes. First, unstated and ambiguous target: the catalog statement is a generic 161-character catalog placeholder containing zero mathematical definitions, hypotheses, or claims, while the source title (DOI 10.5486/pmd.2019.8473) explicitly refers to 'two open problems', leaving unspecified whether solving FORM-20385 requires proving/disproving Problem 1, Problem 2, or both. Second, tier/adapter/criteria mismatch: verification.tier is 'tier1_formal' (requiring universal proof across all finite groups), yet verification.adapter is 'exact_numeric_verifier', verifier_repo points to an unimplemented 'verifiers/pending/form-20385', and verification.criteria contains an 'or' disjunction accepting 'exact algebraic/numeric verification with zero approximation' instead of a formal proof (Lean 4 / Coq). Third, bounded numeric verification cannot establish universal finite-group theorems: as our exact group-enumeration repro demonstrates, even a false universal statement about permutable subgroups (such as every permutable subgroup of a finite group being normal) passes 100% of exact checks across all 28 isomorphism classes of finite groups of order |G| <= 15 (0 counterexamples), failing only at |G| = 16 in the modular 2-group M_16 (2 non-normal permutable subgroups of order 2).",
+    "proposed_fix": "Extract the exact mathematical definitions and formal statements of both open problems from DOI 10.5486/pmd.2019.8473—splitting FORM-20385 into two distinct problem entries or explicitly requiring resolution of both—and remove the 'or exact algebraic/numeric verification' bypass for universal claims. Align verification.adapter with a machine-checkable proof assistant (lean4 or coq) for affirmative universal proofs, while restricting exact_numeric_verifier strictly to verifying explicit finite-group counterexamples (with an implemented verifier schema encoding group multiplication tables and subgroup witnesses)."
+  },
+  "references": [
+    "https://doi.org/10.5486/pmd.2019.8473"
+  ]
+}

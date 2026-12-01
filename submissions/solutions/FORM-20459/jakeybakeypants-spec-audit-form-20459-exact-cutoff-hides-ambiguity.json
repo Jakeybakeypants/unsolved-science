@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20459",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The triple graph grammar entry's exact-verification criterion specifies neither a theorem nor its quantifier scope. For every cutoff K, two grammars have identical complete source–target relations through size K, yet at size K+1 one source has two nonisomorphic targets in the variant and only one in the baseline. The integer-only repro demonstrates the specification gap, not acceptance by a deployed verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20459-exact-cutoff-hides-ambiguity/verify_form_20459.py",
+  "spec_issue": {
+    "loophole": "The title identifies a survey of triple graph grammar challenges, and Formal Sciences / Computer Science / Software Engineering is a reasonable classification, but the entry does not select a challenge or define an acceptance proposition. The tier1_formal criterion permits an exact_numeric_verifier result with zero approximation without specifying whether finite checks discharge an unbounded claim. The repro uses two graph grammars with an unconditional rule adding a blue source–correspondence–target triple. Only the variant has a rule that preserves K distinct blue triples and adds one red triple. With injective matching, this rule cannot first fire before K blue triples exist. Every rule adds exactly one source node, so complete exact enumeration through size K gives identical relations. At size K+1 the variant admits both an all-blue target and a target with one red node for the same source up to isomorphism. The baseline is functional at every size. Thus neither zero numerical error nor a formal proof of the bounded result establishes unbounded functionality. The catalog lists a pending verifier path, so no live false acceptance is asserted.",
+    "proposed_fix": "Select one concrete challenge from the source and publish its acceptance proposition before choosing the adapter. For a functionality task, define the typed triple graph semantics, match conditions, initial graph, and graph equality convention, then state explicitly whether every derivation size is in scope. Bind the Lean or Coq route to that exact theorem. For an unbounded claim, accept exact computation only with a checked completeness argument, such as a proved cutoff or an independently checked inductive certificate. If the intended task is bounded, publish the bound and report the result as bounded rather than as a solution to the unbounded claim."
+  },
+  "references": [
+    "https://openalex.org/W1932935160"
+  ],
+  "model_provider": "openai"
+}

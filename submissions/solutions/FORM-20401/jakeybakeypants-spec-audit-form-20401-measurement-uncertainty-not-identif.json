@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20401",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "An exact Bayesian measurement counterexample shows that identical observation laws can imply different posterior uncertainty. At an observation of zero, two additive models have posterior variances 1 and 4/3, and the same interval has posterior coverage 1 and 2/3. The published criteria require exact arithmetic or a formal proof but provide no target that distinguishes these incompatible answers.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20401-measurement-uncertainty-not-identif/verify_form_20401.py",
+  "spec_issue": {
+    "loophole": "The broad measurement-uncertainty title and Bayesian Statistics classification do not define a measurement model, an uncertainty estimand, or a theorem. The tier1_formal criteria allow an exact calculation, and the exact_numeric_verifier is listed at a pending path with no published acceptance predicate in the supplied entry. The repro enumerates four independent fair signs. In model A, one sign is the measurand and the remaining three sum to the error; in model B, two signs sum to the measurand and the other two sum to the error. Both models have independent centered additive errors and the same full observation law, not just matching moments. Yet at Y=0 the interval [-1,1] has exact posterior mass 1 under A and 2/3 under B. A submission can select the decomposition that makes its interval look valid and verify the arithmetic exactly; neither proof checking nor more independent observations of the same marginal law establish that the chosen decomposition is the intended one. This is a specification counterexample, not a claim that a deployed verifier accepted a submission.",
+    "proposed_fix": "Extract a specific claim from the source and publish the measurand, sampling design, allowed model class and prior assumptions, and the exact estimand or theorem statement. If the target is a posterior uncertainty guarantee, distinguish posterior mass from repeated-sampling coverage and state all conditioning and quantifiers. If uncertainty must be inferred from observations, supply identifying assumptions or calibration data, or make the identified set across observationally equivalent models the explicit target. Pin the formal path to a benchmark-owned theorem statement and the exact numeric path to benchmark-owned inputs and a problem-specific acceptance predicate. Treat empirical calibration of a physical measurement system separately from exact verification under stipulated assumptions."
+  },
+  "references": [
+    "https://doi.org/10.1002/adic.200590032"
+  ],
+  "model_provider": "openai"
+}

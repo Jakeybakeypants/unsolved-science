@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20419",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "Audits the gap between tier1_formal and the unspecified exact_numeric_verifier for a half-line dispersive PDE review. A rational KdV test candidate matches the true zero solution's initial and boundary traces and yields zero residual on 64 exact checks, but has residual 2816/105 at an interior point.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20419-exact-residual-sampling-gap/verify_form_20419.py",
+  "spec_issue": {
+    "loophole": "Formal Sciences / Analysis & PDEs is an appropriate classification, but the title describes a review with multiple open problems and the catalog statement selects no theorem. The tier1_formal criterion permits exact numeric verification without specifying what connects exact computations to a universally quantified PDE claim. For the representative half-line KdV equation u_t + 6u u_x + u_xxx = 0, the artifact constructs a smooth, decaying rational candidate with homogeneous initial and boundary traces. Its residual vanishes identically in space at every sampled time, yet equals 2816/105 at an unsampled interior point. The construction works for any fixed finite set of sampled times: multiplying the spatial factor by a time polynomial with double roots at those times makes both the polynomial and its derivative vanish there. At x=1 the spatial factor equals one and its first and third derivatives vanish, so the residual there is the derivative of that nonconstant polynomial and cannot vanish throughout the time interval. This is a counterexample to exact residual sampling as a solution certificate, not a claim that an existing adapter accepts it; the listed verifier is pending.",
+    "proposed_fix": "Split the review into theorem-specific entries and state the equation, spatial and temporal domains, admissible data and compatibility conditions, solution space, and precise quantified conclusion. For tier1_formal, require a kernel-checked proof of that conclusion or an exact certificate with a proved implication to it. For example, a rational-function identity checker must establish that denominators are nonzero on the domain and that every coefficient of the cleared residual vanishes; this checks a candidate's PDE identity, not general well-posedness. Label finite residual tests as diagnostic rather than formal verification."
+  },
+  "references": [
+    "https://doi.org/10.1007/s40863-019-00144-5"
+  ],
+  "model_provider": "openai"
+}

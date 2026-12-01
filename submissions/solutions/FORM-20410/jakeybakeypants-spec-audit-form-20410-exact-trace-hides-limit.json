@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20410",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python fractions.Fraction"
+  ],
+  "model": "codex-cli",
+  "summary": "FORM-20410 lists a tier1_formal exact_numeric_verifier but leaves the Jungck theorem and its certificate undefined. The rational-arithmetic repro constructs two globally contractive Jungck iteration maps with 64 identical exact transitions, different limits, and different answers to common fixed-point existence. The construction works for any positive prescribed trace length.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20410-exact-trace-hides-limit/verify_form_20410.py",
+  "spec_issue": {
+    "loophole": "The title places the problem in Banach-space fixed-point analysis, a reasonable fit for the catalog's Mathematics / Analysis & PDEs classification. The statement leaves the target theorem unspecified, and the tier1_formal criterion permits exact numerical verification without defining what establishes the intended conclusion. For S(x)=x/2 on the real line, take T0(x)=x/4 and T1(x)=x/4+max(a-x,0)/8. Both obey the global relative contraction inequality |Ti(x)-Ti(y)| <= |S(x)-S(y)|/2. Starting at 1, the Jungck iteration S(x_next)=Ti(x) gives identical exact records (x, S(x), Ti(x), x_next) for the first N transitions when a=2^(1-N). The limits are 0 and a/3, respectively. The first pair has a common fixed point at zero. The second has only a coincidence point because zero is the sole fixed point of S and T1(0)=a/8. Thus even exact trace checking with a global contraction bound can leave both the limit and common fixed-point existence unresolved. The repro establishes this specification gap for trace-based acceptance. The supplied entry lists a pending verifier and gives no evidence that a deployed verifier accepts these traces.",
+    "proposed_fix": "State one source-derived open problem as a quantified theorem with an explicit Banach space or class of spaces, operator domains and ranges, the precise quasi-contractivity and compatibility hypotheses, and the Jungck recurrence with its start and iterate-selection rules. Specify whether the conclusion concerns the orbit limit, a coincidence point, or a common fixed point, and state the exact equalities and quantifiers that define success. For tier1_formal, accept a checked Lean 4 or Coq proof of that statement, or an exact certificate whose verifier establishes the full claim on a precisely defined instance class. A finite trace may support such a certificate when a checked argument extends it to the required conclusion."
+  },
+  "model_provider": "openai"
+}

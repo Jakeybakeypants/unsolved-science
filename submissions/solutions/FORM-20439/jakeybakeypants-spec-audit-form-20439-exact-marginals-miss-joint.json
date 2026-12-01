@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20439",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The tier1_formal entry specifies exactness but does not bind the exact_numeric_verifier to a privacy predicate or a complete observation model. An exact four-outcome counterexample separates two plausible interpretations: each observed coordinate is individually independent of the secret in both toy models, yet the full secret-conditioned views have total variation distance 0 in one and 1 in the other.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20439-exact-marginals-miss-joint/verify_form_20439.py",
+  "spec_issue": {
+    "loophole": "The survey-style title and Formal Sciences / Computer Science / Cybersecurity & Cryptography classification identify a research area, not a specific theorem. The statement names no system, secret relation, or allowed observer view. The tier1_formal criteria require a formal proof or exact numerical verification but do not fix what that proof or check must establish. In particular, exact equality of each secret-conditioned coordinate marginal is a strictly weaker claim than exact equality of the secret-conditioned joint view. The artifact enumerates two abstract finite models: both give coordinate TV distances (0, 0), and their pooled joint distributions under a uniform secret are identical. Nevertheless, the within-model TV between the full views conditioned on the two secrets is 0 for the independent model and 1 for the correlated model. Thus a coordinate-only certificate can be mathematically correct and reproducible while certifying nothing about joint noninterference. This is a counterexample to sufficiency of the written specification, not a claim about the behavior of an implemented verifier at the pending path.",
+    "proposed_fix": "Select a concrete open problem from the source and publish a fixed model, initial-state and randomness assumptions, the pairs of executions or secrets to compare, the complete allowed joint observer view, and the quantified privacy predicate. For a finite exact noninterference task, require equality of the joint view distributions for every specified pair, computed from trusted model semantics or established by a proof of the fixed theorem. Permit coordinate-wise checks only if a separate argument establishes that they imply the joint claim for that model. If the target instead quantifies over unbounded traces or adaptive observers, require a proof of that theorem or a certified reduction to a finite exact check."
+  },
+  "references": [
+    "https://doi.org/10.1109/mm.2023.3337094"
+  ],
+  "model_provider": "openai"
+}

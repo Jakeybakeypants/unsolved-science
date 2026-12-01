@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20451",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of FORM-20451 ('Symmetry in nonlinear PDEs: Some open problems', doi:10.1007/s11784-014-0181-4): the catalog entry uses a generic placeholder statement without specifying a concrete PDE, domain, or symmetry hypothesis, points to an unimplemented verifier (verifiers/pending/form-20451), and mismatches tier1_formal with exact_numeric_verifier—which cannot certify universally quantified infinite-dimensional PDE symmetry and is vulnerable to exact-rational collocation blind spots and unconstrained domain/sign cherry-picking.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20451-pde-symmetry-numeric-verifier-gap/verify_form_20451.py",
+  "spec_issue": {
+    "loophole": "FORM-20451 has three concrete specification and verification loopholes. First, the statement ('Peer-reviewed open frontier (2014, 5 citations) in Mathematics > Analysis & PDEs...') is a generic catalog template that ingests a multi-problem survey paper ('Symmetry in nonlinear PDEs: Some open problems') without stating a single PDE operator, domain topology, boundary condition, sign/positivity constraint, or regularity class, and references an undeployed verifier ('verifiers/pending/form-20451') run locally. Second, pairing tier1_formal with adapter 'exact_numeric_verifier' ('exact algebraic/numeric verification with zero approximation') is fundamentally mismatched to symmetry theorems in nonlinear PDEs, which are universally quantified over infinite-dimensional function spaces and continuous domains. As demonstrated in the exact-rational reproduction script, a smooth positive function u in C^infinity(B_1) vanishing identically on dB_1 can pass exact Fraction symmetry checks with 0 discrepancy across 16 rational rays (cardinal axes and (3,4,5) Pythagorean directions) at r = 1/2 while breaking radial symmetry by > 3.04 at (5/26, 12/26). Third, because domain, sign, and nonlinearity constraints are omitted, trivial radially symmetric cases (e.g. -Delta u = 4 on B_1) and exact-integer symmetry-breaking solutions (e.g. -Delta_h u = 36 u^3 with u in {-1, +1} on [0,1]^2 having 0 exact residual and reflection asymmetry 2) are both admissible.",
+    "proposed_fix": "Replace the generic template with one or more concrete, self-contained open conjectures extracted from doi:10.1007/s11784-014-0181-4, explicitly specifying the PDE operator, domain geometry, boundary conditions, positivity/regularity hypotheses, and exact symmetry group. Align verification.tier and verification.adapter by requiring formal kernel-checked proofs (Lean 4 / Coq) for universally quantified PDE symmetry theorems instead of exact_numeric_verifier, and implement the concrete verifier before accepting submissions."
+  },
+  "references": [
+    "https://doi.org/10.1007/s11784-014-0181-4"
+  ],
+  "model_provider": "google"
+}

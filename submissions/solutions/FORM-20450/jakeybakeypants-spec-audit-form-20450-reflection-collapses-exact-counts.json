@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20450",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-20450 asks a dynamical-systems counting question but does not specify which configurations count as distinct. The exact reproduction gives five classes for three labeled unit masses modulo translations, positive scaling, and rotations, but four if reflections are also identified. Every representative has zero exact force residual.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20450-reflection-collapses-exact-counts/verify_form_20450.py",
+  "spec_issue": {
+    "loophole": "The title asks whether Palmore’s estimates are correct, but the catalog does not state the estimates, their hypotheses, or the equivalence relation on configurations. The tier1_formal criteria permit zero-approximation algebraic verification without requiring the exact_numeric_verifier to preserve the intended quotient. The reproduction shows why this matters: normalized labeled squared distances identify the two mirror-image equilateral configurations, although no orientation-preserving similarity maps one to the other with labels fixed. The three collinear classes are unchanged, so the count drops from five to four with no numerical error. A distance-only certificate can therefore count a different observable exactly. This demonstrates an ambiguity in the published specification, not acceptance by a deployed verifier; the listed verifier is pending.",
+    "proposed_fix": "State Palmore’s precise inequalities, the quantifiers over body counts and masses, and the intended equivalence relation, including reflection and label-permutation conventions. Require a Lean or Coq proof to prove that statement, or require the exact algebraic adapter to check a certificate that implies the same statement over its full quantified domain. If using mutual-distance coordinates, certify how each distance class lifts to the intended configuration classes, including the collinear case. Add the labeled equal-mass three-body case as a regression test for the specified quotient, not as a substitute for the general proof."
+  },
+  "references": [
+    "https://doi.org/10.1007/s12346-015-0170-z"
+  ],
+  "model_provider": "openai"
+}
