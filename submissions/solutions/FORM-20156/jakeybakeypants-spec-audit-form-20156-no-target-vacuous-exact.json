@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20156",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python-fractions"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-20156 ('Open problems in the theory of non-uniform hyperbolicity'): the statement is a generic catalog template naming no concrete problem, and the tier1_formal / exact_numeric_verifier criteria encode no target, so unrelated exact claims (uniformly expanding map, neutral fixed point, tautology) all satisfy them.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20156-no-target-vacuous-exact/verify_form_20156.py",
+  "spec_issue": {
+    "loophole": "FORM-20156 wraps a survey-type source (doi 10.3934/dcds.2010.27.589) in a template statement that names no theorem, conjecture, map, measure or exponent. The verification criteria ('Formal proof or exact algebraic/numeric verification with zero approximation') define no target statement, input schema or acceptance predicate. The repro script shows that exact Fraction checks of (a) the doubling map, which is uniformly expanding and so the opposite of non-uniform hyperbolicity, (b) the neutral fixed point of x+x^2 with exponent 0, and (c) the tautology 1/3+2/3=1 all satisfy the literal criteria. Additionally, tier1_formal (Lean/Coq) is paired with adapter exact_numeric_verifier (rational arithmetic), a tier/adapter mismatch: a numeric check on finitely many orbit points can never certify an asymptotic Lyapunov or Pesin-theory statement, and verifier_repo is a pending placeholder.",
+    "proposed_fix": "Replace the template with one concrete open problem from the source paper, such as a precise statement about existence or properties of SRB measures or Lyapunov-regular sets for a specified class of diffeomorphisms. Fix a Lean 4 theorem statement that submissions must prove verbatim, and either drop the exact_numeric_verifier adapter or restrict it to finite certificates that imply the target. Add a non-triviality requirement, and reject tautologies and uniformly hyperbolic examples."
+  },
+  "references": [
+    "https://doi.org/10.3934/dcds.2010.27.589"
+  ]
+}

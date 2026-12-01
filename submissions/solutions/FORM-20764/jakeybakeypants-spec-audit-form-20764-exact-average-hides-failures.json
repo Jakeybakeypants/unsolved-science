@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20764",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-20764's exact-verification criterion does not specify whether optimization success is averaged across instances or guaranteed on each instance. The integer-only repro compares two equal-budget searches that score 100% on every benchmark instance and tie at 1/16 when averaged over the entire objective family. Their worst-case success probabilities are 1/31 and zero, respectively; the suite-tuned search can never solve 240 of the 256 objectives.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20764-exact-average-hides-failures/verify_form_20764.py",
+  "spec_issue": {
+    "loophole": "The broad metaheuristic-optimization title and Algorithms & Theory of Computation classification do not identify a theorem, an instance family, or an order of quantification over instances and random seeds. The tier1_formal criterion and exact_numeric_verifier adapter require zero approximation but do not distinguish an exact pooled success rate from an exact per-instance guarantee. In the repro's finite family of 256 black-box objectives, each objective is 1 at one hidden point and 0 elsewhere. Both searches use exactly 16 evaluations per run and succeed on all eight suite instances for every seed. Even exhaustive enumeration of all 256 objectives and all 31 seeds gives both searches the same exact pooled rate of 1/16. Yet only the balanced search guarantees at least 1/31 success for every objective; the fixed search has zero success on 240 objectives. Thus exact arithmetic and exhaustive enumeration do not prevent a pooled metric from crediting a search that fails the per-instance claim. This is a counterexample to the sufficiency of the published criterion, not a claim that the pending adapter implements a pooled metric or that the source paper poses this particular toy problem.",
+    "proposed_fix": "Select a specific open claim from the source and give it a claim-specific title and statement. Define the objective family and oracle model, the evaluation budget, the seed law, and the success predicate. State the quantifier explicitly: for a worst-case randomized guarantee, require that every admissible instance meet the stated success threshold over internal randomness. Configure the exact numeric adapter to check that inequality separately on every admissible instance of a declared finite family, or validate a certificate that covers the full family. For a general theorem, require a proof of the stated claim rather than a finite benchmark score. If the intended claim is empirical average performance, specify the instance distribution and evaluation protocol and label it empirical rather than tier1_formal."
+  },
+  "references": [
+    "https://openalex.org/W3144195179"
+  ],
+  "model_provider": "openai"
+}

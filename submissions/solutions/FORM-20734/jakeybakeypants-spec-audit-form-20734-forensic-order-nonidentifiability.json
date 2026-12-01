@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20734",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python 3.12 standard library"
+  ],
+  "model": "codex-cli",
+  "summary": "FORM-20734 places a broad digital-forensics title in Formal Sciences / Computer Science / Cybersecurity & Cryptography and assigns tier1_formal with exact_numeric_verifier. The criteria require exact verification but specify no forensic claim or evidence model. The repro enumerates 12,870 histories producing identical two-recorder logs. Exactly 6,435 start with each recorder, so a reconstruction can match every observed record exactly and still give the wrong first recorder.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20734-forensic-order-nonidentifiability/verify_form_20734.py",
+  "spec_issue": {
+    "loophole": "The catalog title identifies a topic, while the tier1_formal criteria leave the proposition, observable evidence, and target quantity unspecified. For example, an exact_numeric_verifier that checks whether a submitted chronology reproduces the input logs certifies consistency only. In a model with two recorders, eight locally ordered events per recorder, and one shared timestamp bucket, an A-first reconstruction has zero record mismatches even when the true history is B-first. Exact enumeration splits all 12,870 compatible histories evenly between the two answers. This is a counterexample to treating exact log replay as proof of historical order. The catalog points to a pending verifier, so the repro demonstrates a specification ambiguity rather than an observed verifier acceptance.",
+    "proposed_fix": "Replace the topic-level entry with a named, self-contained forensic claim. Define the trace-generation model, timestamp resolution, available ordering evidence, and admissible histories. For a chronology task, state whether the requested result is a compatible history or an order shared by every compatible history. If the task asks which event actually occurred first, require a proof that all compatible histories agree or an indeterminate result supported by two opposite-order witnesses. Bind the formal theorem or exact numeric checks to that requirement before enabling verification."
+  },
+  "model_provider": "openai"
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20501",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python-fractions"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-20501 (rational systems in three dimensions): the statement is a generic catalog template naming no concrete conjecture, the tier1_formal tier is paired with an exact_numeric_verifier adapter whose verifier_repo is still pending, and the criteria accept an exact numeric check that a finite-horizon exact-rational orbit test can satisfy for a false universal claim.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20501-no-concrete-target-finite-horizon-e/verify_form_20501.py",
+  "spec_issue": {
+    "loophole": "FORM-20501 has no concrete target: the statement is only the generic template 'Peer-reviewed open frontier ... Ready for anti-loophole formalization', so the open problems and conjectures of the source paper on rational systems in three dimensions are not named. The verification block is also internally inconsistent. The tier is tier1_formal, but the adapter is exact_numeric_verifier with verifier_repo 'verifiers/pending/form-20501', so no verifier exists. The criteria say 'Lean 4 / Coq proof OR exact algebraic/numeric verification with zero approximation', and a numeric verifier cannot certify a universal claim about orbits (boundedness, periodicity, global asymptotic stability). The attached repro shows a 3D rational map T(x,y,z)=(x+z,y,z) with z=1/10^6. Its exact Fraction orbit passes the claim 'x_n bounded by 1' for 10^5 iterations, but the claim is false, because x_n=n/10^6 exceeds 1 at n=10^6+1. The same system and initial state are therefore certified or refuted depending only on an unspecified horizon. The criteria also fix no system, parameters, initial conditions, horizon or height limit.",
+    "proposed_fix": "Replace the template with one concrete conjecture from the source paper (https://doi.org/10.5644/sjm.08.2.11): fixed rational map, parameter domain, and claim. Require a Lean 4/Coq proof for universal statements and restrict the numeric adapter to finite counterexample certificates (an explicit rational initial point plus an iteration count that refutes the claim). Implement and publish the verifier at verifiers/form-20501 before the problem is marked open for submissions, and make the tier and adapter consistent."
+  },
+  "references": [
+    "https://doi.org/10.5644/sjm.08.2.11"
+  ]
+}
