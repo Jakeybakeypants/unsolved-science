@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21320",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "PHYS-21320 permits an observational prediction benchmark to stand in for a causal result about pollutants and obesity. Two causal models produce the same observed exposure and obesity data while their intervention effects differ by 48 percentage points. On that common distribution, an exposure-only predictor improves population Brier loss from 0.2500 to 0.1924 against an illustrative prevalence baseline.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21320-prediction-masks-causal-ambiguity/verify_phys_21320.py",
+  "spec_issue": {
+    "loophole": "Environmental Chemistry & Pollution describes the exposure domain, while the title raises a causal question about an obesity outcome. The tier2_simulation tier and docker_benchmark adapter specify a computational setting. Their sole criterion asks for reproducible baseline improvement without requiring a causal estimand, an identification strategy, or a score against intervention effects. An illustrative admissible benchmark grades obesity predictions from observed exposure using Brier loss. Two data-generating models share the exact joint probabilities (0.37, 0.13, 0.13, 0.37) in (exposure, obesity) order (0,0), (0,1), (1,0), (1,1). In one model exposure is randomized and increases obesity risk by 0.48. In the other, a latent common cause generates the association and exposure has zero effect. The same exposure-only predictor beats the illustrative prevalence baseline by 0.0576 in population Brier loss in both worlds, with a fixed-seed demonstration in the artifact. Any verifier scoring only observed exposure and obesity pairs has identical score distributions in these two worlds. The verifier path is marked pending, so the repro demonstrates a loophole in the published criterion.",
+    "proposed_fix": "Define a specific pollutant, exposure intervention and comparator, target population, follow-up window, obesity endpoint, and causal estimand. For a tier2_simulation benchmark, score submissions against known intervention effects on held-out data-generating mechanisms and specify what interventional evidence or identifying assumptions are available to entrants. Include observationally indistinguishable cases with different effects. If the supplied inputs do not identify a point effect, require valid bounds or an explicit non-identifiability result. Set the baseline and acceptance tolerance on the causal target. Any claim about a real population additionally needs empirical evidence and a defensible identification strategy."
+  },
+  "model_provider": "openai"
+}

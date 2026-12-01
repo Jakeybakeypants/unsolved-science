@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21294",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "summary": "Spec audit of PHYS-21294 (EURAD routes work package overview, doi:10.1051/epjn/2022024): a qualitative waste-management review is paired with tier2_simulation/docker_benchmark criteria ('fixed-seed benchmark objectively beating the public baseline') that define no simulator, baseline, metric or held-out seeds. A stdlib repro shows a hard-coded fixed-seed answer beats the baseline on the public seed but only about 50% on fresh seeds, and a candidate can beat the baseline on cost while losing on dose.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21294-undefined-baseline-fixed-seed-bench/verify_phys_21294.py",
+  "spec_issue": {
+    "loophole": "PHYS-21294 pairs a qualitative literature overview (EURAD routes work package: key issues and open questions on waste management routes) with verification tier2_simulation, adapter docker_benchmark, and criteria 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline'. The source paper states no numeric objective, and verifier_repo 'verifiers/pending/phys-21294' is a placeholder. (1) No baseline, simulator, instance distribution or metric is defined, so 'beating the baseline' is undefined. (2) The seed is fixed and public, so a submission can hard-code the optimum for that seed. In the repro, the memorised answer beats the baseline on the fixed seed but wins only about 50% of fresh seeds with roughly zero mean advantage, while a genuine per-instance method wins about 100%. A fixed-seed check cannot tell these apart. (3) Cost, dose/safety, and other route metrics are conflated: in the repro the same candidate beats the baseline on cost in over 99% of seeds but is worse on dose in over 90%, so the submitter can pick whichever metric flatters it. (4) Because compute_runs_on is contributor_local, the container and baseline are also under the contributor's control. (5) The tier is mismatched: an engineering-policy review has no exact simulation ground truth, so a tier2 empirical benchmark verifies nothing about the paper's open questions.",
+    "proposed_fix": "Withdraw the tier2 docker_benchmark label until a concrete problem is extracted from the paper. Then specify a versioned simulator and baseline in the verifier repo, a single pre-declared primary metric (with dose/safety as hard constraints rather than alternatives), and a hidden held-out set of at least 100 seeds drawn at verification time, requiring a statistically significant win (for example paired bootstrap 95% CI above 0). Run the container on maintainer infrastructure with pinned images, and reject solutions that embed instance-specific constants. If no quantitative problem can be extracted, reclassify the entry as a non-verifiable literature item."
+  },
+  "references": [
+    "https://doi.org/10.1051/epjn/2022024"
+  ],
+  "model_provider": "anthropic"
+}

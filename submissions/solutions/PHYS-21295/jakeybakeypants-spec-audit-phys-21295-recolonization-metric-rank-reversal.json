@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21295",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "The tier2_simulation criterion for this forest recolonization problem leaves the scoring observable unspecified. In a deterministic nearest-neighbor simulation, a front expanding in the wrong direction beats a slower baseline on occupied-patch count error (0.0 versus 3.5 patches per step) while producing substantially more spatial errors (13.0 versus 3.5 mislabeled patches per step) and never reaching a target patch that recolonizes at step 6.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21295-recolonization-metric-rank-reversal/verify_phys_21295.py",
+  "spec_issue": {
+    "loophole": "The title identifies four open questions about recolonization through range expansion, and the catalog places the problem in Physical Sciences, under Environmental Science and Ecology & Ecosystem Science. The statement and verification criteria never select a question or define which ecological observable the public baseline must be beaten on. An occupied-patch count benchmark is compatible with the stated criterion, yet it gives identical scores to spatial trajectories related by reflection about the source. The repro holds the landscape coordinates, initial source, horizon, and baseline fixed. Both candidate fronts grow monotonically by nearest-neighbor expansion. The reversed front wins on counts at every scored step, loses on spatial occupancy at every scored step, and misses a target patch reached by the reference at step 6 and the baseline at step 12. This demonstrates a specification-level rank reversal under an admissible metric. The verifier path is marked pending, so the example uses a constructed baseline and makes no claim about a deployed adapter's score.",
+    "proposed_fix": "State which ecological question each benchmark instance tests and define its acceptance observable. For spatial recolonization, fix patch identities, spatial coordinates, initial source populations, observation times, and the treatment of first arrivals beyond the observation window. For deterministic occupancy predictions, require a declared improvement over a versioned baseline on patch-by-time occupancy error and define a separate first-arrival criterion for prespecified target patches. For probabilistic occupancy predictions, use a proper score on patch-by-time outcomes. Have the docker_benchmark adapter compute the published metrics from submitted predictions on evaluator-controlled cases and state whether each metric is a required threshold or a diagnostic."
+  },
+  "references": [
+    "https://doi.org/10.1111/btp.13178"
+  ],
+  "model_provider": "openai"
+}

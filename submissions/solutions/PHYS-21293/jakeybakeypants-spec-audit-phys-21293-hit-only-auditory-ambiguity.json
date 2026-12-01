@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21293",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python standard library"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-21293's generic tier2_simulation criteria leave the sensory observable unspecified. A 60,000-trial fixed-seed hearing benchmark demonstrates that two models can beat the same baseline with identical hit predictions even though one has zero discrimination and the other has d-prime 2 at the lowest tested level. This is a counterexample to the published criteria, not a test of a deployed verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21293-hit-only-auditory-ambiguity/verify_phys_21293.py",
+  "spec_issue": {
+    "loophole": "The title spans marine mammal sensory research, and the Physical Sciences / Environmental Science / Conservation & Biodiversity labels give context but do not select a biological question or measurable endpoint. The tier2_simulation criteria and pending docker_benchmark adapter specify neither an observable nor the controls needed to identify it. A signal-present-only hearing benchmark fits the stated baseline-beating criterion without measuring auditory discrimination. In an equal-variance Gaussian detection model, a hit probability depends only on sensitivity minus decision criterion. Increasing both by 2 leaves the entire hit curve unchanged, so neither more signal-present trials nor fresh seeds can distinguish the two models. The repro gives both models identical predictions and a Brier score more than 0.10 better than the same constant baseline, yet their false-alarm probabilities are 2.28% versus 50%, and their lowest-level sensitivities are d-prime 2 versus 0. The constant baseline and trial generator are illustrative; the catalog does not publish a problem-specific benchmark contract.",
+    "proposed_fix": "Split the broad entry into a concrete sensory task and specify what a passing result establishes. For a hearing-sensitivity benchmark, name the species or population, calibrated stimulus and noise conditions, and response protocol. Require randomized signal-present and signal-absent catch trials. Publish the primary sensitivity estimand, its model assumptions, an uncertainty rule, a frozen baseline and improvement threshold, and an adapter contract that scores both trial types using verifier-controlled inputs. Keep tier2 for a bounded simulation claim; require independent behavioral data before treating simulation scores as evidence about real animals. Use sensory ecology or bioacoustics as the primary classification for such a task and retain Conservation & Biodiversity as an application tag where relevant."
+  },
+  "references": [
+    "https://doi.org/10.1242/bio.059904"
+  ],
+  "model_provider": "openai"
+}

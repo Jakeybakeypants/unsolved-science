@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21322",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-21322 (review of analytical techniques for refractory elements and radioisotope systems): the tier3_hybrid_lab / protocol_peer_review criteria contain no quantitative acceptance predicate, name no isotope system or observable, and make stage 2 satisfiable by 'expert review' instead of lab confirmation. A stdlib-only script shows a constant-output script plus a self-claimed review passes the literal predicate, and that two Lu-Hf ages about 267 Myr apart (from different decay constants) are both accepted.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "The verification block (tier3_hybrid_lab, adapter protocol_peer_review, criteria 'Two-stage validation: reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review') has four defects. (1) It contains zero numeric characters: no target quantity, uncertainty budget, tolerance, sample count or reference material. (2) The title is a review of analytical techniques for 'refractory elements and representative radioisotope systems' with no concrete open question, so the observable (Hf-W, Lu-Hf, Sm-Nd, U-Pb, or isotope ratio vs. concentration) is unidentifiable. (3) Stage 2 is a disjunction, 'experimental lab confirmation or expert review', so the tier3 lab requirement is bypassed by a self-asserted review, and 'reproducible screening' is met by any deterministic script, including one that prints a hard-coded constant. (4) Results are not tied to a fixed decay constant or half-life, and the repro shows this matters: the same Lu-Hf isochron slope gives about 4567 Myr with lambda=1.867e-11/yr and about 4309 Myr with 1.983e-11/yr, a gap of about 258 Myr (about 5.7%). Both contradictory claims pass the literal criteria. The verifier_repo is also still 'pending', so no executable check exists. The script verify_phys_21322.py demonstrates all of this.",
+    "proposed_fix": "Replace the template criteria with a concrete problem derived from the source review (doi 10.18654/1000-0569/2022.06.01): name the isotope system and observable, for example the 176Hf/177Hf or 182W/184W ratio in a named certified reference material, and fix the decay constants and half-lives, the reference values, and the required precision (for example 2 s.d. <= X ppm, n >= N replicates, and a blind inter-laboratory comparison). Make stage 2 a mandatory conjunction (lab data with a deposited raw dataset AND a named independent reviewer), not 'or expert review'. Require a held-out or blinded sample with a pre-registered acceptance tolerance. Until the verifier in verifiers/pending/phys-21322 implements these checks, mark the problem as not machine-verifiable."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21322-no-acceptance-predicate-or-expert-b/verify_phys_21322.py",
+  "references": [
+    "https://doi.org/10.18654/1000-0569/2022.06.01"
+  ]
+}

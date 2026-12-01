@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21305",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-21305 (turbidite hydrogeology, southern Italy, PLOS ONE 2022). The statement is a generic template with no concrete problem. Verification is tier3_hybrid_lab with adapter protocol_peer_review, and the verifier is still pending. Its 'lab confirmation OR expert review' gate can be passed with no data. The hydrogeological behaviour has no defined observable: Kh and Kv for a sand/pelite sequence differ by about 2500x.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "1) The statement contains no problem, observable, dataset, quantity, units or tolerance. It does not mention turbidites, hydrogeology or the study area, and the criteria text is the same boilerplate used for any problem. 2) The criteria say 'experimental lab confirmation or expert review', so stage 2 can be satisfied by an unspecified 'expert review' with no lab work or data. The tier3_hybrid_lab label therefore overstates what is checked, and a field-hydrogeology literature question has no obvious wet-lab step anyway. The adapter protocol_peer_review is human review with no executable pass/fail rule, and verifier_repo verifiers/pending/phys-21305 does not exist yet. 3) 'Behaviour from the hydrogeological point of view' is not identifiable. In a sandstone/pelite turbidite sequence (K_sand=1e-5 m/s, K_pel=1e-9 m/s, sand fraction 0.5), the bedding-parallel arithmetic-mean K is 5.0e-6 m/s and the bedding-normal harmonic-mean K is 2.0e-9 m/s, a ratio of about 2500. Kh alone varies by about 9x across sand fractions 0.1 to 0.9. Without a specified observable (Kh, Kv, bulk or fracture-network K, transmissivity, spring discharge or recession coefficient), scale, sand/pelite ratio and error metric, contradictory claims are equally acceptable. The attached script reproduces these numbers and the gate bypass.",
+    "proposed_fix": "Replace the template with one concrete, machine-checkable question drawn from the PLOS ONE paper, for example 'predict the effective bedding-parallel and bedding-normal hydraulic conductivity, or spring recession coefficient, of unit X from the published sand/pelite ratio and fracture data, within a stated log10 tolerance against a held-out measurement set'. Specify the observable, units, scale, held-out dataset and tolerance. Either implement the pending verifier or reclassify the tier as expert-review/literature-only, and drop 'lab confirmation' unless a field-test protocol is defined. Change 'or' to a named, checkable acceptance rule and name the reviewing body."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21305-turbidite-no-observable-tier-mismat/verify_phys_21305.py",
+  "references": [
+    "https://doi.org/10.1371/journal.pone.0268252"
+  ]
+}

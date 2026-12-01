@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21323",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python 3.12"
+  ],
+  "model": "codex-cli",
+  "summary": "The Materials Science entry asks how engineered nanomaterials affect cells. Its hybrid review criteria leave an optical viability endpoint unidentifiable. A synthetic counterexample gives identical readings at five doses in triplicate when the viable-cell count falls by 80% and when the count stays constant but the optical signal is attenuated.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21323-optical-viability-signal-confoundin/verify_phys_21323.py",
+  "spec_issue": {
+    "loophole": "The tier3_hybrid_lab criteria for protocol_peer_review require reproducible screening followed by lab confirmation or expert review, but specify no endpoint or assay-interference controls. For an optical assay used to infer viable-cell count, subtracting a dose-matched blank removes additive background while leaving the product of cell count and per-cell signal recovery. The artifact constructs a genuine cell-loss model and an unchanged-count model with dose-dependent optical attenuation. All 15 raw readings and all dose-matched blanks agree exactly. Both models yield 20% apparent viability at the highest dose, while their true viable-cell counts are 20% and 100% of control. A screening model and a confirmation experiment using this same observable can agree at every dose in either case. The counterexample demonstrates ambiguity in the published criteria.",
+    "proposed_fix": "For any claim about viable-cell count, require the submission to specify the nanomaterial, cell model, dose, exposure duration, comparator, and time of measurement. For optical readouts, require dose-matched blanks and matrix-matched signal-recovery controls with prespecified acceptance bounds. Require a quantitative effect estimate with uncertainty and agreement with an independent viable-cell count validated for the same exposure system. Define expert review as adjudication of evidence against those same endpoint and control requirements. In the synthetic example, a matched reference signal identifies the optical recovery factor and recovers each true count curve."
+  },
+  "model_provider": "openai"
+}

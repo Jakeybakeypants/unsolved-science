@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21272",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-21272 (editorial introduction to the Interpretation special section on mobile shales). The entry has no concrete problem, and its tier3_hybrid_lab / protocol_peer_review verification has no quantitative acceptance criterion. A stdlib-only script shows zero numbers or observables in the criteria, shows that contradictory content-free claims pass the stated two-stage test, and shows a toy case where the wrong mechanism is not rejected.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "PHYS-21272 wraps an editorial introduction to a special section (Interpretation, 2024) in the generic catalog template. The statement names no concrete open problem. verification.criteria ('reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review') has zero numeric content and names no observable, dataset, units, tolerance or pass threshold. The verifier_repo is the placeholder 'verifiers/pending/phys-21272'. (1) Tier/verifier mismatch: tier3_hybrid_lab demands lab confirmation, but mobile-shale mechanics and seismic expression are subsurface interpretation questions with no defined bench assay. The 'or expert review' clause makes the lab stage optional, and no reviewer, rubric or acceptance rule is defined. (2) Gaming vector: the only machine-checkable clause is 'reproducible', which a constant-returning script satisfies. The repro shows that contradictory claims ('mobile shales are diapirs' vs 'are NOT diapirs') and a constant 42 all pass the criteria as written. (3) Non-identifiability: no observable or noise model is fixed. In a toy seismic-relief model with 10% picking noise, the true buoyant-relaxation mechanism and a rival overpressure (tanh) mechanism with equal parameter counts are indistinguishable. The wrong model has dAIC<2 against the true one in a majority of 120 synthetic datasets. So any mechanism claim cannot be adjudicated without a specified observable and discriminating test.",
+    "proposed_fix": "Replace the editorial introduction with one concrete, self-contained question taken from the special section, for example a named mobile-shale body with a specified public seismic dataset, an explicit observable (relief, bulk density contrast, overpressure gradient, reflectivity character), a noise and resolution model, and a numeric acceptance threshold or hold-out test. Move the problem to a tier and adapter that match it (an analytical or data-fit verifier rather than tier3_hybrid_lab, unless a defined lab assay such as shale rheology measurements is specified). Replace 'lab confirmation or expert review' with a defined rubric and reviewer process, require held-out data or multiple seeds so a constant or fixed-output script cannot pass, and publish a working verifier in verifiers/ in place of the pending placeholder."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21272-mobile-shales-unverifiable-hybrid-l/verify_phys_21272.py",
+  "references": [
+    "https://doi.org/10.1190/int-2024-0924-spseintro.1"
+  ]
+}

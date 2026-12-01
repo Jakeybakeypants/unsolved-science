@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21299",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "Exact enumeration of two four-site SU(3) Wilson-line ensembles gives identical complete dipole tables and identical three-site marginals, but quadrupoles of 1 and -1/2. PHYS-21299 does not specify which observable or theorem must be certified, so zero approximation cannot distinguish an exact dipole result from evidence sufficient to identify a quadrupole.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21299-dipole-quadrupole-ambiguity/verify_phys_21299.py",
+  "spec_issue": {
+    "loophole": "The title correctly places the entry in high-density QCD, but names a topic rather than a claim. The tier1_formal criteria constrain the evidence format (formal proof or zero-approximation calculation) without defining a proposition, observable, or admissible ensemble. The pending exact_numeric_verifier path supplies no problem-specific acceptance rule in the provided spec. This leaves an observable-substitution loophole: a contributor can offer an exact dipole calculation without the criteria specifying whether that result addresses the intended claim about higher-point correlations. The repro proves that the distinction matters: two positive, normalized SU(3) Wilson-line ensembles on four sites agree on every ordered dipole entry and even on every three-site marginal, while their four-site quadrupole differs by 3/2. Any quadrupole estimator given only the shared dipole table therefore incurs at least 3/4 absolute error on one of the two ensembles. This is a counterexample to dipole-only identification without further assumptions, not a claim that the pending adapter currently accepts a submission.",
+    "proposed_fix": "Split the umbrella entry into explicit claims. For an exact Wilson-line claim, state the ensemble class, lattice and gauge conventions, trace normalization, color ordering, target observable, and quantifiers. If the claim infers a quadrupole from dipoles, require a proof under explicit additional assumptions that rule out the counterexample; otherwise supply independent quadrupole information. Require the formal proof to match the catalogued theorem, or implement an exact adapter with a fixed input schema and acceptance predicate for a specified finite-instance claim. Do not count a finite exact check as certification of a general theorem. Put phenomenological claims in an empirical tier with named datasets, uncertainty treatment, and a prespecified acceptance threshold."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.nuclphysa.2013.01.075"
+  ],
+  "model_provider": "openai"
+}

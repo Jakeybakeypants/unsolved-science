@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21317",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions.Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The exact-verification criterion does not distinguish reproducing a solar-flare observable from identifying a physical quantity. An exact rational counterexample gives two unresolved plasma states with identical thermal continua in the stated model but a tenfold difference in thermal energy.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21317-flare-energy-filling-degeneracy/verify_phys_21317.py",
+  "spec_issue": {
+    "loophole": "The title covers multiple open questions in solar-flare plasma physics, but the statement selects no observable, physical target, or theorem. The tier1_formal criteria permit a formal proof or zero-approximation numeric check, while the exact_numeric_verifier adapter has a pending repository and no stated acceptance predicate tying either artifact to a scientific claim. For a concrete flare diagnostic, fix temperature, composition, and geometric volume V in an unresolved optically thin, low-density free-free model. Each continuum channel is proportional to EM = n_e^2 f V, where f is the emitting filling fraction, whereas the total electron-plus-ion thermal energy of fully ionized hydrogen is U = 3 n_e k_B T f V. The transformation (n_e, f) -> (10 n_e, f/100) preserves all model continuum channels exactly and divides U by ten. The repro constructs two such states with EM = 10^47 cm^-3 and shows that any single energy estimate based only on their shared observables has at least 9/11 relative error on one state. A zero-residual check of this diagnostic therefore cannot certify thermal-energy recovery. This is a counterexample to the sufficiency of exact observable agreement, not a claim about acceptance by an implemented adapter or about degeneracy when independent density data are available.",
+    "proposed_fix": "Split the survey entry into named milestones with explicit claims, observables, assumptions, and acceptance predicates. For a thermal-energy inference milestone, require a co-spatial density diagnostic or an independently justified constraint on emitting volume, and propagate its uncertainty; without enough information for point identification, require an identified energy interval under explicit density or filling-factor bounds. Use an empirical verification protocol with specified data, uncertainties, and tolerances for observational claims. Keep tier1_formal for a precisely stated conditional theorem, and use an exact-numeric adapter only when an explicit exact predicate suffices to establish the selected claim."
+  },
+  "references": [
+    "https://doi.org/10.48550/arxiv.2512.24479"
+  ],
+  "model_provider": "openai"
+}

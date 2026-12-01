@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21292",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-21292 (catchment-scale phosphorus model calibration with high-frequency proxy data): the empirical calibration problem is paired with tier1_formal / exact_numeric_verifier and a 'zero approximation' proof criterion. No formal claim, dataset, metric or held-out period is specified, parameters are non-identifiable, and exact float equality is ill-defined. A stdlib-only repro demonstrates each of these.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21292-exact-verifier-empirical-phosphorus/verify_phys_21292.py",
+  "spec_issue": {
+    "loophole": "PHYS-21292 is derived from an applied hydrology paper (ACS ES&T Water 2024) on calibrating a catchment-scale phosphorus model with high-frequency proxy data (turbidity, conductivity). It is assigned tier1_formal with adapter exact_numeric_verifier and the criterion 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. This is a tier/verifier mismatch. (1) The statement is a generic template and defines no theorem, model equations, dataset, target variable (TP concentration vs load), objective metric or acceptance threshold, so there is nothing to prove or exactly check. (2) Non-identifiability/equifinality: in a toy model C=(a*b)*Q/(Q+1), five parameter sets spanning four orders of magnitude give bit-identical outputs under exact rational arithmetic. A zero-error exact fit therefore cannot identify a unique calibrated parameter set. (3) 'Zero approximation' on float outputs is ill-defined: (a*b)*x != a*(b*x) in many of 2000 test cases, so an exact-equality check rejects algebraically identical models and accepts or rejects by rounding order. (4) With a fixed benchmark series, a hard-coded lookup table scores RMSE 0 and then fails badly on an unseen series, while no held-out validation period or seed policy is specified. (5) Metric conflation: NSE and log-NSE rank two candidate simulations in opposite order, and the spec names no metric. The repro verify_phys_21292.py runs these checks with the stdlib only.",
+    "proposed_fix": "Reclassify the problem as an empirical/statistical tier (not tier1_formal) and replace the exact_numeric_verifier with a verifier that fixes: a public dataset with a train/validation/test split by time period and a held-out hidden test period; the target variable (e.g. daily TP load and concentration); the model structure and parameter bounds; primary and secondary metrics (e.g. NSE, log-NSE, KGE, percent bias, with thresholds and tolerances); identifiability requirements (reporting parameter posterior or profile-likelihood intervals, not point values); and a rule banning lookup-table or memorised outputs. Alternatively, extract a genuinely formal sub-question (e.g. a proof of structural identifiability for a stated phosphorus mass-balance ODE) and verify that exactly."
+  },
+  "references": [
+    "https://doi.org/10.1021/acsestwater.3c00775"
+  ]
+}

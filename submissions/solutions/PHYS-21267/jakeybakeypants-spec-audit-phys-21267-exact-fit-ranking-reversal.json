@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21267",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "An exact rational counterexample shows that two stellar calibration candidates swap rank when only the assumed observational correlation changes. PHYS-21267 concerns fit robustness in the Ai Phe binary, but its tier1_formal criterion and pending exact_numeric_verifier specify arithmetic exactness without defining the observational likelihood or which changes a fit must withstand.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21267-exact-fit-ranking-reversal/verify_phys_21267.py",
+  "spec_issue": {
+    "loophole": "The catalog's Physics & Astronomy classification is consistent with the title's stellar-calibration problem. The verification gap is statistical. The published criterion leaves the observable vector, covariance or likelihood, and robustness claim undefined. For a synthetic pair of standardized radius residuals, one per star, candidates A=(1,1) and B=(1,-1) tie at chi-squared 2 under independence. With correlation +3/4 they score 8/7 and 8, respectively. With correlation -3/4 they score 8 and 8/7. Both correlated covariance matrices are positive definite and have identical unit marginal variances. A contributor who can choose the covariance can therefore produce an exact calculation favoring either candidate, with a sevenfold score ratio in either direction. The script demonstrates ambiguity in the published criterion using synthetic data. It makes no claim about the measured Ai Phe covariance or the behavior of a deployed verifier.",
+    "proposed_fix": "Specify the exact Ai Phe calibration claim, versioned observations and units, joint likelihood and covariance provenance, stellar model family, shared and nuisance parameters, and comparison statistic. Prespecify the physically supported perturbations over which robustness is judged and a numerical acceptance rule for changes in the fitted quantities or model ranking. Use an empirical verifier with documented tolerances for the observational fit. Reserve tier1_formal and exact_numeric_verifier for explicitly stated mathematical claims about fixed inputs, such as a certified inequality over a defined covariance range."
+  },
+  "model_provider": "openai"
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21307",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-21307 (exposome and meet-in-the-middle in air pollution research). The tier2_simulation / docker_benchmark criteria ask for a fixed-seed benchmark 'beating the public baseline', but no simulator, metric, baseline, held-out seeds or causal estimand is defined, and the verifier repo is still pending. The repro (stdlib only) shows a lookup-table submission reaching RMSE 0 on the fixed seed while losing to the baseline on fresh seeds. It also shows that observational scoring cannot identify the exposure -> biomarker -> disease direction.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "PHYS-21307 wraps a 2020 conference abstract (Eur J Public Health supplement, doi 10.1093/eurpub/ckaa166.081) on the exposome and meet-in-the-middle. The statement is a generic catalog template with no concrete problem. Verification is tier2_simulation / docker_benchmark with the criterion 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline', but the spec defines no simulator, data-generating process, scoring metric, direction of improvement, public baseline, or held-out seed set, and verifier_repo is 'verifiers/pending/phys-21307'. Because compute runs on contributor_local, a fixed seed lets a submission embed the test set as a lookup table. In the toy repro this gives RMSE 0 on the fixed seed, against about 0.77 for the single-exposure baseline. The same submission is worse than baseline on 20 fresh seeds (about 1.1 vs 0.77). The meet-in-the-middle concept is a causal claim (exposure -> intermediate biomarker -> disease), yet predictive or observational scoring cannot identify its direction. The forward chain E->B->D and the reversed chain D->B->E have identical standardized covariance matrices, with partial correlation of E and D given B equal to 0 in both. Tier and adapter therefore mismatch the scientific content: an empirical benchmark cannot verify a causal-mediation claim.",
+    "proposed_fix": "Replace the template with a concrete problem. Define an explicit data-generating process with known ground-truth causal structure (exposure, omics biomarker, health outcome, confounders) and a numeric estimand such as the indirect-effect fraction. Fix the metric and its direction and publish the baseline implementation with a pinned score. Evaluate on hidden, freshly drawn seeds with no test data in the container, and require a margin larger than the seed-to-seed standard error. Add interventional or negative-control scenarios where forward and reverse chains are distinguishable, and ship the verifier before listing the problem as open."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21307-fixed-seed-baseline-undefined-metri/verify_phys_21307.py"
+}

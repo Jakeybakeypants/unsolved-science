@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21314",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-21314 is appropriately classified as astrophysics, but its title does not define an observable or a claim, and its tier1_formal exact_numeric_verifier criterion specifies arithmetic precision rather than empirical identification. An exact rational counterexample gives two inclination models with the same full joint distribution of BAL detection and a calibrated binary orientation proxy. One has no BALs in the polar cap; in the other, 9/14 of BAL detections come from that cap.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21314-polar-incidence-proxy-degeneracy/verify_phys_21314.py",
+  "spec_issue": {
+    "loophole": "The published criterion does not state what an exact calculation must establish about polar broad absorption line (BAL) quasars. If formalized as exact agreement with BAL incidence stratified by an orientation proxy, it can certify opposite answers to whether BALs occur in a specified polar cap. The repro fixes isotropic axes, a cap defined by abs(cos(inclination)) >= 9/10, and the same known monotone proxy calibration in both models. The BAL probability rises from 21/500 to 49/500 across the proxy categories in both models, yet true BAL incidence within the cap is 0 in one and 9/20 in the other. The full observed joint laws are identical, so larger samples of those observables and zero-approximation scoring cannot break the tie. This is an identifiability counterexample to a proxy-fit criterion the published spec does not rule out, not a claim that a deployed adapter accepts the example or that the source paper uses this proxy.",
+    "proposed_fix": "Define the scientific endpoint, including the reference axis, polar cutoff, BAL classification rule, target population, and whether the goal is detection of polar BALs or estimation of their incidence. For an empirical endpoint, require orientation measurements or a validated joint measurement model with enough information to identify the endpoint, explicit selection and measurement-error treatment, and a prespecified uncertainty-aware decision rule. If the data only partially identify incidence, score the identified bounds rather than an unsupported point claim. Reserve tier1_formal and exact_numeric_verifier for an explicitly stated mathematical theorem or certificate, not for establishing an empirical claim by exact proxy fit."
+  },
+  "references": [
+    "https://doi.org/10.48550/arxiv.1105.1689"
+  ],
+  "model_provider": "openai"
+}

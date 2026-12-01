@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21319",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-21319 (solar noble-gas isotopic composition review): the entry pairs an empirical, uncertainty-laden literature review with tier1_formal / exact_numeric_verifier requiring zero approximation, and its statement contains no concrete claim. A stdlib-only repro shows vacuous exact claims pass, copying a reference passes, and uncertainty-consistent values are rejected.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21319-exact-verifier-vs-empirical-isotope/verify_phys_21319.py",
+  "spec_issue": {
+    "loophole": "PHYS-21319 is a review of measured solar isotopic compositions (noble gases and other elements; DOI 10.1021/acsearthspacechem.5c00009), i.e. empirical quantities with uncertainties and model-dependent corrections. Yet verification is tier1_formal with adapter exact_numeric_verifier and criteria 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. The statement is a generic template and defines no concrete claim, observable, reference dataset, uncertainty model, or acceptance rule. Consequences, demonstrated in the repro: (1) vacuous exact identities (for example, isotope percentages summing to exactly 100) pass an exact verifier while carrying no solar-physics content; (2) exact equality rejects values that are statistically consistent with the measured ratio (13.75 and 13.80 against 13.78 +- 0.05), and the outcome depends on float versus decimal-string encoding; (3) a submitter who simply copies the reference value passes without any derivation; (4) a single ratio is non-identifiable, since infinitely many abundance pairs give the same 20Ne/22Ne and the check cannot distinguish source reservoir or fractionation history. The tier and verifier are therefore mismatched to the scientific content.",
+    "proposed_fix": "Either reclassify to an empirical/statistical tier or replace the problem with a concrete, formally checkable sub-claim (for example, a stated mass-fractionation relation or a mass-balance identity with explicit inputs). For empirical content, specify the observable (for example, protosolar 20Ne/22Ne or 3He/4He), a frozen reference dataset with uncertainties, a tolerance or likelihood criterion (for example, a chi-square or z-score threshold), and hidden held-out data. Disallow acceptance of claims that merely restate the reference, and require the submission to state which reservoir (photosphere, solar wind, or protosolar) and which fractionation correction it uses."
+  },
+  "references": [
+    "https://doi.org/10.1021/acsearthspacechem.5c00009"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21328",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "A quartet-recovery benchmark permitted by PHYS-21328's published criterion awards 100% accuracy to an alignment-keyed lookup table on public fixed-seed cases. On independently generated alignments from the same model, the table is exactly equivalent to a constant predictor, while a simple phylogenetic baseline remains informative. This reproduces a specification flaw, not a pass against the pending adapter.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21328-fixed-seed-topology-memorization/verify_phys_21328.py",
+  "spec_issue": {
+    "loophole": "The title concerns molecular evidence and open phylogenetic questions in Mactroidea, but the Physical Sciences / Paleontology entry does not name a clade, relationship, locus set, or observable to score, nor does it require fossil or stratigraphic evidence. The tier2_simulation criterion for the pending docker_benchmark adapter requires only reproducibility and a public-baseline improvement; it does not require that scored cases or labels be unavailable to the submission. A permissible public fixed-seed implementation therefore admits a predictor keyed by the full alignment, not by case order. In the repro, it gets all 2,048 public quartets right and beats a split-vote baseline by more than two percentage points. On 4,096 new alignments drawn under the same model, it has zero key hits, scores exactly the same as the constant predictor, and loses to split voting by more than 25 percentage points. Containerization and reproducibility do not distinguish this lookup from inference. The supplied specification does not establish that the pending adapter actually exposes its scored seed or that any verifier accepts the repro.",
+    "proposed_fix": "Name one paper-linked Mactroidea relationship, its taxon and locus scope, and the target observable, explicitly distinguishing species-tree relationships from locus-tree relationships. If the intended task is simulation, publish the generator, parameter ranges, metric, baseline, and acceptance threshold. Use public fixed seeds only for development; freeze the submitted image before drawing evaluator-controlled test seeds, supply only unlabeled test inputs, and score predictions outside the container. Use a paired uncertainty assessment across independent simulated datasets. Report simulation performance as method validation, not resolution of the empirical relationship. If resolving that relationship is the intended claim, specify independent molecular evidence and a model-adequacy standard, with fossil or stratigraphic constraints only if they are part of the scientific target."
+  },
+  "references": [
+    "https://doi.org/10.7717/peerj.21681"
+  ],
+  "model_provider": "openai"
+}

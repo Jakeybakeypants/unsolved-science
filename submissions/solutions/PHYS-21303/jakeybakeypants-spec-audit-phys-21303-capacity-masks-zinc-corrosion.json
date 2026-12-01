@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21303",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "The tier2_simulation criteria permit a capacity-only baseline comparison for a Zn–air degradation-pathway problem. In a synthetic competing-pathway model, reversing the dominant degradation pathway gives zero capacity RMSE and beats an illustrative baseline while underpredicting cumulative hydrogen evolution ninefold. The two models also differ by 6.89 percentage points in predicted retained capacity after halving the corrosion rate.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21303-capacity-masks-zinc-corrosion/verify_phys_21303.py",
+  "spec_issue": {
+    "loophole": "The Physical Sciences and Energy Systems & Power Engineering classification fits the near-neutral Zn–air battery topic. The title foregrounds redox chemistry and degradation pathways, but the tier2_simulation criterion for the pending docker_benchmark adapter requires only reproducibility or a fixed seed and improvement over a public baseline. It leaves observables, scoring, and pathway-specific checks unspecified. A capacity-only benchmark is therefore compatible with the written criterion. The repro models hydrogen-evolving Zn corrosion and gas-free electrical isolation as competing first-order losses of accessible Zn. Under a fixed protocol where reference capacity is proportional to accessible Zn, the entire capacity trajectory identifies only the sum of the two rates. Swapping their 90% and 10% shares gives an exact capacity match at every cycle and beats the illustrative baseline, while changing predicted H2 from about 0.163 to 0.018 mol per initial mol Zn at cycle 100. Denser sampling or holding out cycles under the same protocol preserves the ambiguity. The repro establishes a specification loophole using synthetic data and an illustrative baseline. Acceptance by the pending adapter remains untested.",
+    "proposed_fix": "Specify a near-neutral cell protocol, a public baseline, and a fixed held-out scoring procedure. For pathway attribution claims, require separate pass thresholds for retained capacity and at least one independent pathway-sensitive observable. In the two-pathway case, use calibrated cumulative H2 with a defined gas collection correction and controls for other H2 sources. Set tolerances from measurement uncertainty and require Zn mass and reaction stoichiometry checks. If additional pathways leave the inverse problem underdetermined, add an independent observable or controlled perturbation and verify recoverability of the claimed pathway fractions before awarding credit."
+  },
+  "references": [
+    "https://doi.org/10.1021/acsenergylett.5c02788"
+  ],
+  "model_provider": "openai"
+}

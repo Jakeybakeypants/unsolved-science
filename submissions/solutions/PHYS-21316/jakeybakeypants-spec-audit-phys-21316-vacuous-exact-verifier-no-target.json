@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21316",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python-fractions"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-21316: the entry is a review-paper template with no concrete target, yet is tagged tier1_formal/exact_numeric_verifier demanding zero approximation. A repro shows physics-free exact payloads satisfy the criteria and that float sums are order dependent.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21316-vacuous-exact-verifier-no-target/verify_phys_21316.py",
+  "spec_issue": {
+    "loophole": "PHYS-21316 wraps a review ('Neutrino Production Mechanisms in Strongly Magnetized Quark Matter: Current Status and Open Questions') without stating any concrete open problem, observable, parameter regime, units or threshold. It is tagged tier1_formal with exact_numeric_verifier and criteria 'exact algebraic/numeric verification with zero approximation'. Read literally, any trivially true exact identity (e.g. 1/2 == 2/4) or an unrelated claim passes, since nothing ties the check to magnetized quark matter or neutrino emissivity. Further, the physical quantities involved (Landau-level sums, phase-space integrals, transcendental weights) are not exactly computable in floating point; the repro shows reordering identical terms yields many distinct float totals, so 'zero approximation' equality is order dependent and ill-defined. This is a tier/verifier mismatch: an empirical/analytic-bound problem is labelled exact-formal.",
+    "proposed_fix": "Replace the review summary with one concrete claim from the source paper (e.g. a closed-form emissivity scaling in field B, T, mu with stated units and regime), define the verifier input schema binding the payload to that claim, and either require a Lean/Coq proof of a stated theorem or use interval/rational arithmetic with an explicit tolerance. Otherwise retier to an empirical tier with held-out parameter grids."
+  },
+  "references": [
+    "https://doi.org/10.3390/universe12030061"
+  ]
+}

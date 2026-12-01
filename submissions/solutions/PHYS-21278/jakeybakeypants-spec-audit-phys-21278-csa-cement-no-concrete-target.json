@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21278",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-21278 (RILEM TC CSA opening letter on calcium sulfoaluminate cement): the entry wraps a qualitative review letter with a generic template statement, no concrete target, and a tier2 docker_benchmark criterion whose 'public baseline' is undefined and whose verifier is still pending and run on contributor-local compute.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21278-csa-cement-no-concrete-target/verify_phys_21278.py",
+  "spec_issue": {
+    "loophole": "PHYS-21278 pairs a review/opening letter ('critical review and open questions' on CSA cement) with the generic template statement and the criterion 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline'. No measurable quantity (compressive strength, shrinkage, ettringite content, CO2 footprint), unit, dataset, or baseline is defined, and the verifier (verifiers/pending/phys-21278) does not exist and runs on contributor_local compute. A contributor can therefore define their own simulator and weak baseline and 'beat' it, or search seeds until a fixed-seed score exceeds any target; the repro script demonstrates both. The tier2_simulation label also implies a physical model that nothing links to CSA chemistry.",
+    "proposed_fix": "Select one concrete question from the letter (e.g. predict 28-day compressive strength or expansion of CSA mixes from a named public dataset), specify the metric, units, held-out test split, the exact baseline model and score, multiple unseen seeds, and a maintainer-run verifier replacing the pending stub; until then mark the entry as not machine-verifiable."
+  },
+  "references": [
+    "https://doi.org/10.21809/rilemtechlett.2025.231"
+  ]
+}

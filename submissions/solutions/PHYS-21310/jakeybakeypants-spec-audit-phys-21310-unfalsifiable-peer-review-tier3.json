@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21310",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-21310 (cladding integrity open questions): the tier3_hybrid_lab / protocol_peer_review criteria define no observable, threshold, dataset or reviewer count, so contradictory claims and even NaN pass equally.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21310-unfalsifiable-peer-review-tier3/verify_phys_21310.py",
+  "spec_issue": {
+    "loophole": "PHYS-21310 pairs a survey-style title ('Open questions on the road to reliable predictions of cladding integrity') and a generic catalog statement with tier3_hybrid_lab, adapter protocol_peer_review and compute_runs_on=contributor_local. The criteria contain no numeric characters and name no observable (e.g. failure hoop strain, hydrogen/burnup level, temperature), no tolerance, reference dataset, seed or reviewer count. Stage 2 is 'experimental lab confirmation OR expert review', so a submission with no lab data passes on a single unspecified reviewer. The repro shows claims 10x apart (1% vs 10% failure strain) and even NaN are all accepted, and that a lab tier with contributor_local compute has no automated check possible.",
+    "proposed_fix": "Select one concrete question from the source paper (doi 10.3139/124.110952), define the observable with units, loading conditions, reference dataset and numeric tolerance, require lab confirmation (not 'or' expert review) with a minimum number of independent reviewers, reject non-finite values, and either supply an automated verifier or set compute_runs_on consistently with a lab tier."
+  },
+  "references": [
+    "https://doi.org/10.3139/124.110952"
+  ]
+}

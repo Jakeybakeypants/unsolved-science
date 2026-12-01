@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21296",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "The tier2_simulation criteria for the pending PHYS-21296 Docker benchmark allow fixed-seed baseline comparisons without requiring independent test specimens or protection against recoverable labels. In a deterministic synthetic fossil classification example, a specimen-ID lookup scores 100% against a 75% public baseline and drops to 50% on a disjoint cohort where the baseline still scores 75%.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21296-fixed-seed-specimen-memorization/verify_phys_21296.py",
+  "spec_issue": {
+    "loophole": "The title identifies a Coccolepis type specimen and refers to multiple open questions in paleontology. The catalog statement leaves the scored scientific claim and observable unspecified. The tier2_simulation criteria for docker_benchmark permit a reproducible fixed-seed run that beats a public baseline, without requiring independent test cases, private labels, or verifier-owned scoring. If the fixed evaluation cohort and its labels are recoverable before submission, an entrant can memorize labels by specimen ID. In the synthetic repro, every observed morphology occurs with both labels, with a 3:1 split, so the optimal morphology-only classifier scores 75% on each cohort. The ID lookup scores 100% on the public cohort and 50% on disjoint specimens, changing its margin over baseline from +25 to -25 percentage points. The example demonstrates a benchmark design permitted by the published criteria. The catalog lists the adapter implementation as pending.",
+    "proposed_fix": "State which Coccolepis question the benchmark addresses, define the available observations and target, and specify the metric and required margin over baseline. If the task is specimen classification, use independently curated labels and split at the physical specimen level, keeping all views and derivatives of a specimen in the same split. For a synthetic task, define which simulated observations bear on the paleontological claim and generate held-out cases with verifier-controlled seeds. Freeze the submission before evaluation, keep held-out labels outside the submitted container, and score the container and baseline on the same held-out cases using verifier-owned code."
+  },
+  "model_provider": "openai"
+}

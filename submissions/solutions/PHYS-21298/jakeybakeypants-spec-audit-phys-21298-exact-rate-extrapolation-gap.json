@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21298",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-21298 specifies exact arithmetic but no scientific claim for the verifier to check. Two nonnegative cross-section models give identical Maxwellian reaction rates at two temperatures by exact rational arithmetic, yet differ by more than 20-fold at a third temperature. A certificate of exact agreement therefore need not establish a predictive rate.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21298-exact-rate-extrapolation-gap/verify_phys_21298.py",
+  "spec_issue": {
+    "loophole": "The review-style title and the Physical Sciences / Physics & Astronomy / Nuclear Physics classification identify a subject but do not select a question. The statement names no reaction, observable, or deliverable. The tier1_formal criteria allow a formal proof or zero-approximation calculation, and the exact_numeric_verifier adapter points to a pending repository without specifying what proposition or quantity must match. This leaves the scope of the certificate undefined: exact agreement at selected temperatures and prediction over a temperature range are materially different claims, but the published criteria do not distinguish them. The artifact constructs two synthetic, nonnegative cross sections as sums of decaying exponentials. Their Maxwellian rate integrals agree exactly at inverse temperatures beta=1 and 2 but differ by more than 20-fold at beta=64. The shared temperature-dependent prefactor cancels in each comparison. This is a counterexample to treating finite exact agreement as predictive verification without additional constraints, not a claim that the pending adapter runs these tests or that the source paper uses these cross sections.",
+    "proposed_fix": "Extract one explicit question from the cited source and bind acceptance to it. For a rate-prediction task, specify the reaction, cross-section and rate conventions, units, data and uncertainties, admissible model class, and target temperature range. Identify which parameters or predictions must be constrained by the data. Require independent validation spanning the target range, or certified bounds over that range under stated and justified model assumptions; do not accept an exact fit to selected points as a substitute. Keep tier1_formal for a named theorem or exact identity with fixed hypotheses and a verifier that checks that specific claim. If success instead depends on measured data, use empirical verification with uncertainty-aware acceptance criteria."
+  },
+  "references": [
+    "https://doi.org/10.1088/0031-8949/2015/t166/014001"
+  ],
+  "model_provider": "openai"
+}

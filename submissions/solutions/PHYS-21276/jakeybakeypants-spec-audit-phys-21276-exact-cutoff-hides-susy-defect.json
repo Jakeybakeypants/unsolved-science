@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21276",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "PHYS-21276 lists a broad topic in supersymmetric vertex algebras under Astrophysics & Cosmology and assigns tier1_formal with an exact_numeric_verifier adapter, but specifies neither a theorem nor the coverage required of an exact check. On a local chiral de Rham coordinate and its odd partner, the reproduction constructs a candidate supercharge that matches the reference action and satisfies S² = T exactly on every basis vector below any chosen derivative cutoff. At cutoff 1024, all 2,048 checked vectors agree and the first omitted even vector has coefficient 2 instead of 1. The script provides a specification counterexample for the pending verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21276-exact-cutoff-hides-susy-defect/verify_phys_21276.py",
+  "spec_issue": {
+    "loophole": "The title names several open questions about the supersymmetry of the chiral de Rham complex, while the catalog statement selects no question, class of spaces, or quantified identity. The tier1_formal criteria allow exact algebraic or numeric verification with zero approximation without requiring a proof that the checked inputs cover the claim. In the local coordinate sector, take an even coordinate b and its odd partner phi. Index their derivatives by n. Translation T increments n, and the reference odd action sends b_n to phi_n and phi_n to b_(n+1), giving S² = T. For any positive integer N, change only the image of phi_N to 2 b_(N+1). Both the action and its square agree with the reference on every b_n and phi_n for n < N, hence on their entire linear span, yet the square fails on b_N. The integers are exact at every step. A finite cutoff check can therefore certify a candidate that fails this necessary local supersymmetry identity if exact arithmetic is the only acceptance requirement. The supplied spec marks the verifier path as pending, so the reproduction tests the stated criteria rather than a deployed implementation.",
+    "proposed_fix": "Select one source question, classify it under mathematical physics or vertex algebras, and state the precise theorem with its hypotheses, operators, and quantifiers. For tier1_formal, require a checked proof of that theorem or an exact certificate with a proved reduction from the full claim to the verified finite data. If a theorem concerns a globally defined supersymmetry action, the reduction must justify generator coverage, translation covariance, preservation of the defining vertex-algebra products, and compatibility across charts where applicable. Give derivative cutoff checks an explicitly bounded claim, with the bound recorded in the result."
+  },
+  "references": [
+    "https://doi.org/10.1088/1751-8121/aa8539"
+  ],
+  "model_provider": "openai"
+}

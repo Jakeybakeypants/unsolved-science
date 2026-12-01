@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21264",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions.Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The astrophysics classification fits the VVVX globular-cluster title, but the Tier 1 exact-numeric criteria do not define a scientific observable or the evidence needed to verify it. An exact rational counterexample shows that a candidate star can have identical imaging and astrometry yet be bound or unbound in the same known cluster potential.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21264-projected-membership-label-ambiguit/verify_phys_21264.py",
+  "spec_issue": {
+    "loophole": "The broad title does not select a question, and the generic tier1_formal criteria and pending exact_numeric_verifier specify neither an observation model nor a target claim. For a concrete title-relevant task, determining whether a candidate star is gravitationally bound to a cluster, an exact calculation can silently substitute zero for an unmeasured line-of-sight velocity. The repro fixes the center, distance, Plummer potential, sky position, parallax, proper motion, and two-band photometry. Changing only the unobserved velocity component from 0 to 20 km/s changes the specific orbital energy from -68 to +132 (km/s)^2. Thus even noise-free inputs of that kind cannot identify the binding label. The zero-approximation clause cannot distinguish an exact result under an arbitrary velocity assumption from a determination about a real star. This proves a specification-level ambiguity, not acceptance by a running adapter.",
+    "proposed_fix": "Select a specific question and define its data, observables, and acceptance rule. For binding inference, specify the candidate sample, astrometric and spectroscopic inputs with uncertainties, cluster rest frame, and allowed potentials. Bound or marginalize over missing radial velocities and potential uncertainty, and permit an indeterminate result when the data do not resolve the sign of the orbital energy. Use an empirical verifier for real-star claims with a stated uncertainty and validation protocol. If retaining tier1_formal and exact_numeric_verifier, restrict that benchmark to fully specified synthetic states or to a formal identifiability claim; do not treat a pass as confirmation of membership in a real cluster."
+  },
+  "references": [
+    "https://openalex.org/W3210306636"
+  ],
+  "model_provider": "openai"
+}

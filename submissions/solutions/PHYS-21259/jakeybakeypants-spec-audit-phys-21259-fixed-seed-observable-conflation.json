@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21259",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-21259 (electrocoagulation for algal organic matter removal, a review paper): the tier2_simulation/docker_benchmark criteria ('fixed-seed benchmark beating the public baseline') name no simulator, observable, metric, baseline or held-out seeds. The stdlib-only repro shows a seed-memorising lookup table beats the baseline on the fixed seed (RMSE 0 vs ~3) and loses on held-out seeds. It also shows that scoring cell/turbidity removal against a DOC/AOM-removal baseline yields a spurious gain of more than 60 points.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21259-fixed-seed-observable-conflation/verify_phys_21259.py",
+  "spec_issue": {
+    "loophole": "PHYS-21259 is a literature review ('Is Electrocoagulation a Promising Technology for Algal Organic Matter Removal?') mapped to tier2_simulation / docker_benchmark, with verifier_repo 'verifiers/pending/phys-21259' (no verifier exists yet). The criteria 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline' leave undefined (1) the simulator or dataset, (2) the observable (cell/chlorophyll-a/turbidity removal vs dissolved AOM/DOC/UV254/DBP-precursor removal, which differ sharply because electrocoagulation also lyses cells and releases intracellular organic matter), (3) the baseline, (4) the metric, and (5) any held-out seeds, so a submission can win without any scientific progress. The repro demonstrates two exploits. A: with a published fixed seed, a lookup table that regenerates the seed's noise reaches RMSE 0 and beats a correct baseline (RMSE about 3.0) on that seed, but is worse on 200 fresh seeds (about 4.2 vs 3.0). B: in a toy dose-response model the dose maximising cell removal differs from the dose maximising AOM removal. At q=3 cell removal is about 53% while AOM removal is under 3%. At q=10 a submission scored on cell removal (about 92%) 'beats' a DOC-removal baseline (about 26%) by more than 60 points with no change to the process. The tier2 'objectively beating' claim is therefore not an objective, identifiable criterion.",
+    "proposed_fix": "Do not ship the docker_benchmark verifier until the spec fixes: a named simulator or public dataset (e.g., a coagulation/lysis kinetic model or a lab dataset with electrode material, current density, pH, conductivity, algal species and growth phase); a single primary observable (e.g., dissolved organic carbon and UV254 after filtration, with cell lysis or intracellular release reported as a secondary constraint); a numerically specified public baseline with tolerance; hidden, verifier-generated seeds or held-out experimental conditions never published to contributors; scoring as mean plus confidence interval over at least N>=100 seeds with a pre-registered effect-size threshold; and an energy-consumption (kWh/m3) constraint so overdosing cannot buy removal. Alternatively reclassify the entry as a literature/review item without a tier2 verifier."
+  }
+}

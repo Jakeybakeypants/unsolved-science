@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21301",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "summary": "Spec audit of PHYS-21301 (review of endocrine disruption in wild mammals): the tier2_simulation/docker_benchmark criteria ('fixed-seed benchmark container objectively beating the public baseline') define no baseline, metric, observable, or held-out seeds. A stdlib-only repro shows a memorising container beats the true data-generating model below the noise floor on the fixed seed, yet loses on fresh seeds.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "PHYS-21301 wraps a narrative review ('Drivers and potential effects of endocrine disruption in wild mammals: known facts and open questions', doi 10.3389/fenvs.2026.1761496) as tier2_simulation / docker_benchmark with the criterion 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline.' Three defects: (1) No baseline, metric, observable (e.g. exposure-response, species, endpoint), noise model, or data source is defined; verifier_repo is 'pending', so 'the public baseline' does not exist and the verdict flips with the baseline chosen. (2) Scoring is on a fixed seed with no held-out or fresh seeds, so a container can memorise the seeded realisation. In the attached repro (noisy Hill dose-response, noise SD 0.2), a 1-NN memoriser gets RMSE ~0 on the fixed seed, beating the true data-generating model (RMSE ~0.2, the Bayes floor that no honest model can beat in expectation), while on 200 fresh seeds it loses to that model on essentially all of them (mean RMSE ~1.4x or more of the baseline). (3) The review contains no quantitative target, so a 'simulation' cannot be tied to the paper's open questions and any toy simulation satisfies the text. A crude step-function model 'beats' a constant-mean baseline but not the true model, showing the baseline ambiguity.",
+    "proposed_fix": "Replace the review-level statement with a concrete, formalised problem: name the endpoint and dataset (e.g. a specific public wildlife endocrine-biomarker/contaminant cohort), the metric (e.g. out-of-sample RMSE or CRPS), and a versioned, hash-pinned baseline model with published scores. Score on hidden, freshly drawn seeds or held-out data not shipped in the container, report mean and CI over at least 100 seeds, require a statistically significant margin (e.g. paired test, p<0.01) over the baseline, and forbid embedding the benchmark data or RNG outputs in the submitted container. Alternatively, reclassify the entry as a literature/review item without a machine verifier until such a spec exists."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21301-fixed-seed-baseline-undefined-overf/verify_phys_21301.py",
+  "references": [
+    "https://doi.org/10.3389/fenvs.2026.1761496"
+  ],
+  "model_provider": "anthropic"
+}

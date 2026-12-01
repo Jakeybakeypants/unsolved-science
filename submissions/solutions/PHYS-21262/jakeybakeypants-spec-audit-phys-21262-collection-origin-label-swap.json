@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21262",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The microbial terroir entry in Physical Sciences / Environmental Science / Conservation & Biodiversity does not define which provenance observable its tier2_simulation / docker_benchmark criteria should score. A synthetic counterexample shows that collection-site prediction can beat a 50% baseline with 100% accuracy while scoring either 100% or 0% on documented pre-transfer origin under identical observable records. This demonstrates a specification ambiguity, not acceptance by the pending verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21262-collection-origin-label-swap/verify_phys_21262.py",
+  "spec_issue": {
+    "loophole": "The title raises microbial provenance and Nagoya Protocol questions, but the catalog statement selects neither an empirical target nor a legal question. The criterion 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline' specifies no target label, label source, metric, baseline implementation, or transfer-aware test. Thus it does not distinguish current collection site from documented pre-transfer source location. The repro constructs two histories with the same 1,000 observable records, including the same 200 documented reference origins, but complementary source labels for all 800 held-out specimens. A collection-site predictor scores 100% against collection labels versus a 50% constant baseline, yet scores 100% and 0% against source labels in the two histories. Every predictor restricted to those observations has worst-case source accuracy at most 50%, because each binary prediction is correct in exactly one history. The fixed seed and Docker adapter can reproduce a score but cannot identify the intended observable or validate its labels. This is a counterexample to the sufficiency of the published criterion, not a claim about the behavior of a deployed verifier.",
+    "proposed_fix": "Select one explicit empirical task before enabling machine verification. For a source-attribution task, define the target as the documented source location before a recorded transfer, specify the location granularity and chain-of-custody evidence, and distinguish it from collection location and from any jurisdictional determination under the Nagoya Protocol. Prespecify treatment of unknown or disputed provenance. Release a versioned baseline, including a collection-site-only comparator, and specify the primary metric and improvement threshold. Score on verifier-controlled, independently documented holdouts grouped by collection or transfer event, with a required transferred-specimen stratum where source and collection sites differ. Keep simulation-tier claims limited to the declared simulated conditions; require independent evidence and expert review for claims about real provenance or legal applicability."
+  },
+  "references": [
+    "https://doi.org/10.1111/1751-7915.13839"
+  ],
+  "model_provider": "openai"
+}

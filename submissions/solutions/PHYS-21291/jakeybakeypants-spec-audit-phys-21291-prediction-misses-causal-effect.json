@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21291",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The cobalt neurotoxicity entry does not distinguish predicting an adverse endpoint from identifying a causal exposure effect. Two synthetic models have exactly the same observational distribution and give the same 40% population MSE improvement over an illustrative mean-only baseline, yet their interventional effects are +1 and 0.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21291-prediction-misses-causal-effect/verify_phys_21291.py",
+  "spec_issue": {
+    "loophole": "The title asks about neurotoxic effects of cobalt, but the Physical Sciences / Environmental Chemistry & Pollution statement defines neither a neurotoxicity endpoint nor whether the target is prediction or causal attribution. The tier2_simulation criterion requires baseline improvement, and docker_benchmark can reproduce a score, but neither requires that the score identify an exposure effect. The repro constructs two Gaussian structural models, one causal and one confounded with zero exposure effect, that induce the same full observational law. The same predictor beats an illustrative mean-only baseline by 40% in population MSE in both worlds and cannot distinguish their intervention contrasts. More observational test cases or hidden seeds cannot break this equivalence. This is a counterexample to the written acceptance criterion, not a bypass of a deployed verifier: the repository is marked pending and the catalog entry does not identify the baseline or metric.",
+    "proposed_fix": "State whether the task is predictive, causal within a specified simulator, or causal in a real population. Define cobalt species, exposure route and units, target population, endpoint, measurement window, baseline, metric, and acceptance threshold. For a causal simulation task, specify an intervention contrast and score estimates against hidden interventional ground truth across models that include observationally equivalent cases. Keep tier2_simulation credit limited to that simulated claim. For a real-world causal claim, require suitable empirical evidence, explicit identification assumptions, and uncertainty reporting rather than treating container performance as confirmation. If the intended task is prediction only, narrow the title and claim accordingly."
+  },
+  "references": [
+    "https://openalex.org/W2414855579"
+  ],
+  "model_provider": "openai"
+}

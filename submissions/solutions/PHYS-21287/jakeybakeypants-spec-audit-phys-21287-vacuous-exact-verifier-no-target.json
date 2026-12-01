@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21287",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-21287 (review paper on causal set theory and open cosmology questions): the entry states no concrete problem, yet is tier1_formal with the exact_numeric_verifier adapter. A literal implementation of the criteria accepts arbitrary vacuous exact identities, and the criteria also leave 'zero approximation' undefined.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21287-vacuous-exact-verifier-no-target/verify_phys_21287.py",
+  "spec_issue": {
+    "loophole": "PHYS-21287 wraps a broad review of causal set theory and cosmology (cosmological constant, Everpresent Lambda, discreteness phenomenology, etc.) in a boilerplate statement ('Ready for anti-loophole formalization...') that names no single formal claim. It is nevertheless tagged tier1_formal with adapter exact_numeric_verifier and criteria 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. (1) No target statement, reference value, payload schema, or link to the source paper exists, so any exact identity passes. The repro implements the criteria literally and accepts 1/3+2/3=1, n-chain causet relation counts n(n-1)/2 for n=1..59 (textbook, not an open question), and 2000/2000 random rational identities. (2) The criteria offer a disjunction of Lean/Coq proof or exact numeric check, but the adapter name only implies a numeric check, so the tier, adapter and criteria disagree about what is verified. (3) 'Zero approximation' is undefined: Fraction('0.1')==1/10 is True but Fraction(0.1)==1/10 is False, so the verdict depends on input encoding. (4) The paper's central quantities, such as Lambda ~ V^(-1/2) and stochastic fluctuations, are order-of-magnitude or statistical estimates with no exact rational target (isqrt(10^241)^2 != 10^241), so a formal or exact tier is a mismatch for the source science. As specified, a vacuous submission could be marked verified without contributing to any cosmology or causal-set question.",
+    "proposed_fix": "Replace the template with one concrete, self-contained claim from the source paper, for example a precisely defined combinatorial or analytic statement about causal sets, such as a closed-form count or bound for a named sprinkling observable, with a fixed Lean 4 theorem statement or a fixed payload schema (named quantity, parameters, exact rational or symbolic target) and a verifier that checks the submission against that specific target. If the real content is phenomenological, for example an order-of-magnitude Lambda estimate or a stochastic fluctuation spectrum, move it to an empirical tier with a stated tolerance, seeds and held-out data, and state whether 'zero approximation' means rational or symbolic arithmetic with a defined encoding."
+  },
+  "references": [
+    "https://doi.org/10.1142/s0217732323300033"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21282",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "For a two-channel superheavy-element retention assay, exact agreement with every observable count probability is compatible with either 25% or 75% true retention, even with known survival and a known number of input atoms. The catalog does not specify the observable, calibration requirements, or an identifiability check needed to distinguish these opposite chemical conclusions.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21282-retention-efficiency-confounding/verify_phys_21282.py",
+  "spec_issue": {
+    "loophole": "The title spans superheavy-element synthesis and chemical characterization, at the interface of Nuclear Physics and chemistry, but the statement selects no specific question or observable. The tier1_formal criterion permits a formal proof or exact arithmetic, while the exact_numeric_verifier points to a pending path and the entry defines neither an acceptance predicate nor how a Lean or Coq proof would be checked. For a concrete characterization task within the title's scope, consider independent atoms with known survival of 1/2, followed by assignment to a retained or outlet channel and detection with unknown channel-specific efficiencies. The script gives two physically admissible parameter sets with true retention 1/4 versus 3/4 and identical exact probabilities (1/10, 1/20, 17/20) for a retained tag, outlet tag, or no tag. Thus even a verifier checking the entire count distribution exactly cannot distinguish predominantly transmitted from predominantly retained, at any sample size. The sharp compatible retention interval is [1/5, 9/10]. This is a counterexample to treating exact observable agreement as chemical identification, not a claim about the source paper's apparatus or an implemented adapter accepting a submission.",
+    "proposed_fix": "Split synthesis and characterization into named tasks. For a retention task, specify the isotope, surface and assay conditions, counting window, true retention estimand, observation categories, and forward likelihood, including decay, transport losses, and channel-dependent detection as applicable. Require independent calibration or additional measurements that identify retention; for example, in the model here, known survival and independently calibrated retained-channel efficiency identify retention from the retained-tag probability. If calibration is incomplete, require an identified interval and allow a majority-retention claim only when the uncertainty interval excludes 1/2 on the stated side. Reserve tier1_formal for a specified mathematical theorem, such as identifiability under stated assumptions, with an actual proof checker or exact predicate. Use empirical verification with finite-sample and calibration uncertainty for claims about real atoms."
+  },
+  "references": [
+    "https://doi.org/10.1038/s42004-021-00529-8"
+  ],
+  "model_provider": "openai"
+}

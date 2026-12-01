@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21327",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-21327 ('50 open questions of phylogeny and evolution in biodiversity research'): the entry wraps a survey of open questions with no concrete task, yet is assigned tier2_simulation / docker_benchmark with a generic 'fixed-seed benchmark beating the public baseline' criterion that is not defined and is trivially gameable.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21327-fixed-seed-baseline-undefined-bench/verify_phys_21327.py",
+  "spec_issue": {
+    "loophole": "The source (doi 10.3724/cbd.20260014) is a survey listing 50 open questions on phylogeny and evolution; it defines no single simulation, observable, metric, dataset or 'public baseline'. The verification criteria ('fixed-seed benchmark container objectively beating the public baseline') and verifier_repo 'verifiers/pending/phys-21327' are placeholders, so a tier2 simulation verifier cannot be identified. Under any fixed-seed benchmark, a contributor can regenerate or hard-code the seeded data and score perfectly (1.000 vs 0.5 chance in the repro) with no scientific content, while accuracy on fresh seeds is chance (about 0.50). Fixed seeds with no held-out seeds, no named baseline and no metric allow overfitting and trivially 'beating the baseline'. The statement is also a generic template with no problem text, and the survey's questions are largely qualitative (not simulation-verifiable), so the tier/adapter mismatches the problem.",
+    "proposed_fix": "Select one concrete question from the survey (e.g. a specific tree-inference or diversification-rate estimation task), and specify the generative model, observable, metric, and a named public baseline with its score. Require evaluation on hidden, verifier-drawn random seeds with a statistical significance threshold over many replicates, and publish the verifier at verifiers/phys-21327 instead of 'pending'. Otherwise downgrade to a non-verifiable literature/survey tier."
+  },
+  "references": [
+    "https://doi.org/10.3724/cbd.20260014"
+  ]
+}

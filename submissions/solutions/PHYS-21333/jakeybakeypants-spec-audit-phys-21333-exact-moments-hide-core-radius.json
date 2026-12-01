@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21333",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions.Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The Mars InSight entry specifies exact verification without specifying which observations or inference must be verified. Two positive, inward-denser spherical Mars models match mass and normalized moment of inertia exactly and have identical exterior gravity, yet their core radii differ by 169.475 km and lie on opposite sides of the same radius threshold.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21333-exact-moments-hide-core-radius/verify_phys_21333.py",
+  "spec_issue": {
+    "loophole": "The title points to a review of Mars's interior and multiple open questions, while the statement defines no single claim. This is planetary geophysics and seismology within Physical Sciences; the broad Astrophysics & Cosmology label does not specify which inverse problem is being judged. The tier1_formal criteria and pending exact_numeric_verifier specify arithmetic or proof format but no required observations, admissible model class, or identifiability check. A contributor could present an exact mass-and-inertia match as evidence for a uniquely determined core radius without addressing seismic observations. The rational-arithmetic repro gives two strictly inward-denser three-layer spheres with the same total radius, normalized mass 1, C/(MR^2)=1831/5000, and outer layer density and thickness. Spherical symmetry also makes their entire exterior gravity fields identical. Their core boundary radii are 1/2 and 11/20 of the planetary radius, giving opposite answers to whether the core exceeds 21/40 of that radius. Zero arithmetic error therefore cannot establish the core-radius claim from those observables. This demonstrates an ambiguity in the written acceptance contract, not acceptance by deployed code or indistinguishability under the full InSight dataset.",
+    "proposed_fix": "Name one planetary-interior question and define the target parameter, units, admissible model family, and nuisance parameters. For an empirical core-radius claim, specify versioned observations, require the designated seismic and geodetic data rather than contributor-selected moments, publish the forward-model and noise or discrepancy requirements, and define an uncertainty or model-comparison criterion with a minimum resolution for any claimed distinction. Use empirical verification for that data-based claim. Keep tier1_formal only for a separately stated theorem with fixed hypotheses, such as a radius bound or identifiability result conditional on explicitly named observables and a specified model class."
+  },
+  "references": [
+    "https://doi.org/10.1038/s41467-026-72080-w"
+  ],
+  "model_provider": "openai"
+}
