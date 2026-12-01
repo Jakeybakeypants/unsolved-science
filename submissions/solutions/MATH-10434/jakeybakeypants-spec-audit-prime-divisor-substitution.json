@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10434",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12 exact integer arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The catalog does not distinguish prime primorial-plus-one values from prime divisors of those values. The latter are provably unbounded by Euclid's argument, but that proof does not answer the open problem. An exact-arithmetic reproduction shows the divergence at 13# + 1 = 30031 = 59 × 509 and counts false positives for the first ten indices.",
+  "date": "2026-11-30",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-prime-divisor-substitution/verify_math_10434.py",
+  "spec_issue": {
+    "loophole": "The local acceptance criteria require exactness but do not pin down the predicate or quantifiers to verify. Let p_n be the nth prime and E_n = p_n# + 1. Replacing 'E_n is prime for arbitrarily large n' with 'arbitrarily large primes divide some E_n' yields a superficially relevant exact proof: E_n is 1 modulo every prime at most p_n, so every prime divisor of E_n exceeds p_n. The substitute statement is true for all cutoffs, yet at n = 6 both 59 and 509 satisfy the divisor predicate while E_6 itself is composite. A verifier or formal-proof review that checks only exact arithmetic or proof validity without matching the required statement could credit this substitute. The reproduction demonstrates the predicate mismatch; it does not claim that the pending verifier currently accepts it.",
+    "proposed_fix": "Define E_n = (product of the first n primes) + 1 for n >= 1 and pin the acceptance target to the theorem 'for every integer B >= 1 there exists n >= B such that E_n is prime', or its negation for a negative resolution. For formal proofs, check the exported theorem against that target or a proven equivalent. For exact algebraic or numeric certificates, require a sound argument connecting the certificate to the full quantified target. Finite primality tables and certificates of large prime divisors of E_n do not by themselves resolve the problem."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Prime_numbers"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10435",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python integer arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The acceptance criteria list exact numeric verification as an alternative to formal proof without specifying how a finite computation must justify an unbounded conclusion. An exact scan through F_46 finds ten prime terms, but the very next term, F_47, is prime. The artifact demonstrates the gap between exactness and coverage, not an acceptance bug in a deployed verifier.",
+  "date": "2026-11-30",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-finite-scan-verification-gap/verify_math_10435.py",
+  "spec_issue": {
+    "loophole": "The criteria allow 'exact algebraic/numeric verification with zero approximation' but do not require a checker-validated connection between the calculation and the unbounded claim. An exact, reproducible scan can therefore meet the stated arithmetic requirement while certifying only a bounded result. The repro checks every Fibonacci term at indices 1 through 46 by exact trial division, finding ten prime terms and a last observed prime index of 43. F_47 = 2971215073 is prime, so the exact scan already fails if its count or last observed prime is promoted to a global result. A finite list of prime hits likewise does not establish infinitude. This is a gap in the written acceptance criteria; the catalog lists a pending verifier, and no behavior of that verifier is assumed.",
+    "proposed_fix": "For solution credit, require a checked proof of either 'for every natural number B there exists n > B such that F_n is prime' or 'there exists a natural number B such that for every n > B, F_n is not prime,' with F_0 = 0, F_1 = 1 and the standard recurrence. Permit exact computations as proof steps only when a checked argument shows that those computations imply the chosen statement. Treat standalone finite scans as bounded evidence or explicitly defined milestones, not solutions."
+  }
+}

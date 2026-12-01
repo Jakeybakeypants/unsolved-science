@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10440",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact integer arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The exact-numeric verification route does not specify how a certificate must establish an unbounded claim. The reproduction verifies an exact NSW prefix and shows that its finite checks alone do not distinguish finitely many prime terms from infinitely many.",
+  "date": "2026-11-30",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-finite-prefix-certificate-gap/verify_math_10440.py",
+  "spec_issue": {
+    "loophole": "The criteria permit exact algebraic/numeric verification with zero approximation but do not specify the proposition the numeric verifier must certify or exclude bounded searches as solution evidence. Exactness rules out rounding error, not a mismatch in quantifiers: even a complete, exactly verified list of prime terms through a claimed cutoff establishes nothing about whether there are prime terms beyond every cutoff. The reproduction checks 15 genuine sequence terms with exact primality decisions and replays the same bounded checks on two increasing completions with opposite infinitude outcomes. Those completions are not alternative NSW sequences; they demonstrate the scope of the bounded checks, which do not use the global recurrence to prove any tail claim. This is an acceptance-specification gap, not a demonstrated bypass of the pending adapter.",
+    "proposed_fix": "Fix the sequence definition explicitly, for example a(0)=1, a(1)=7, and a(n+2)=6a(n+1)-a(n) for natural n. Require solution certificates to establish either that for every natural cutoff B there exists n>B with a(n) prime, or that there exists B such that for every n>B, a(n) is not prime, according to the claimed answer. Permit exact computations as proof components only when a checked argument connects them to the full quantified claim. Treat standalone finite searches as bounded results, not solutions."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Prime_numbers"
+  ]
+}

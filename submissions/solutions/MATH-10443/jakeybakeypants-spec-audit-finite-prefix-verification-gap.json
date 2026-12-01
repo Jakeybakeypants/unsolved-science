@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10443",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The acceptance criteria offer exact numeric verification without requiring that it establish the unbounded claim. The reproduction checks all 65,535 integer inputs from 2 through 65,536 with zero approximations and zero discrepancies against a finite table, yet the table misses the very next integer, the Pierpont prime 65,537.",
+  "date": "2026-11-30",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-finite-prefix-verification-gap/verify_math_10443.py",
+  "spec_issue": {
+    "loophole": "The catalog lists exact algebraic/numeric verification with zero approximation as an alternative to formal proof but does not specify what the numeric route must certify. A reproducible submission can verify a complete bounded classification using exact integer arithmetic and present that check as evidence satisfying the numeric route, even though it certifies neither answer to the stated question. The artifact demonstrates the gap with an exhaustive prefix that agrees with a finite table on every checked integer but misses the Pierpont prime immediately beyond the cutoff. This is a gap in the written acceptance criteria, not a demonstrated bypass of the pending verifier.",
+    "proposed_fix": "Require every solution route to establish the same explicit theorem or its negation: for every natural bound B there exist nonnegative integers a and b such that p = 2^a * 3^b + 1 is prime and p > B. For a negative answer, require a proof of a global bound on all such primes. Accept exact computation as part of a solution only when a checked proof or certificate shows that the computation implies the full claim, for example via a proved reduction to finite cases. Treat bounded searches alone as computational evidence, not solutions."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Prime_numbers"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10442",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The verification criteria list exact numeric verification as an alternative to formal proof without requiring a certificate that establishes the unbounded claim. The reproduction checks an exact 25-row Pell certificate and shows that the same finite transcript is compatible with continuations having opposite prime infinitude behavior. This demonstrates a gap in the written acceptance criteria, not a bypass of a deployed verifier.",
+  "date": "2026-11-30",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-numeric-verification-target-gap/verify_math_10442.py",
+  "spec_issue": {
+    "loophole": "The criterion 'exact algebraic/numeric verification with zero approximation' specifies arithmetic accuracy but does not say what a numeric certificate must establish. A submission could present a reproducible, exactly checked table of Pell values and primality decisions as solution evidence without establishing any unbounded conclusion. The reproduction verifies the recurrence and every primality decision on indices 0 through 24 using integer arithmetic. Two continuations satisfy every check in that finite certificate, but one lists only larger primes and the other only larger composite even numbers. They are not alternative Pell sequences: the Pell recurrence determines the true continuation. The demonstration isolates what the bounded certificate checks and why checking it exactly does not prove a theorem about the true continuation. The listed verifier is pending; no implementation acceptance is claimed.",
+    "proposed_fix": "Define P_0=0, P_1=1, and P_{n+2}=2P_{n+1}+P_n. Require every solution certificate to prove either that for every natural-number bound B there exists n>B with P_n prime, or the negation of that statement. Permit exact computation as part of a proof only if the certificate also verifies a theorem showing that the checked computations suffice for the unbounded conclusion. Treat exact bounded searches as evidence, not solutions."
+  }
+}
