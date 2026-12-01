@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-10075",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-10075 (Sonoluminescence): the tier2 docker_benchmark criterion 'beating the public baseline' defines no baseline, observable, metric or held-out data, and a 2-parameter fit of two physically different mechanisms matches the same observables exactly. Repro script (stdlib only): submissions/solutions/PHYS-10075/artifacts/jakeybakeypants-spec-audit-undefined-baseline-degenerate-fit/verify_phys_10075.py",
+  "date": "2026-06-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-undefined-baseline-degenerate-fit/verify_phys_10075.py",
+  "spec_issue": {
+    "loophole": "PHYS-10075 asks 'what causes' sonoluminescence, but the verification block (tier2_simulation, docker_benchmark, verifier_repo 'verifiers/pending/phys-10075', compute on contributor_local) only says 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline.' No public baseline exists, and no observable (photons/flash, pulse width of tens to hundreds of ps, spectrum, Rmax/R0, SBSL vs MBSL regime, gas/noble-gas dependence), loss function, tolerance, driving parameters or held-out dataset is specified. The submitter therefore picks both the baseline and the metric, and a free-parameter model beats an arbitrary baseline trivially. The attached script shows that a thermal blackbody (T=10^4 K, R=0.5 um) and an optically thin bremsstrahlung plasma each with two free parameters reproduce the same two scalar targets (photon yield about 2e5 and UV/visible ratio) to better than 1e-9 relative error, yet differ in temperature by a factor above 2 (T_br about 4e4 K vs 1e4 K, n about 1e20 cm^-3). Any benchmark naming only such observables cannot discriminate mechanisms such as blackbody, bremsstrahlung, recombination or collision-induced emission, so a 'win' would not show that the cause has been identified. The spec also has no consistency constraints (optical depth, Rayleigh-Plesset dynamics, energy balance), no required out-of-sample predictions, and a fixed-seed container does not make a deterministic fit meaningful. Contributor-local compute with no pinned reference data allows the baseline to be redefined at will.",
+    "proposed_fix": "Define the benchmark concretely before accepting submissions: (1) pin a public reference dataset (e.g. published SBSL spectra, pulse widths, and R(t) curves for Ar/Xe-doped water at specified drive pressure and frequency) and a frozen baseline implementation with a numeric score; (2) specify a multi-observable loss (spectrum shape, photon yield, pulse width, and R(t)) with tolerances and a held-out set of conditions (gas, temperature, pressure) not used for fitting; (3) require the model to be a single mechanistic simulation (Rayleigh-Plesset or hydrodynamic plus an emission model) with at most N tunable parameters and physical consistency checks (optical thickness, energy conservation); (4) state that beating the baseline is evidence for a mechanism only if the model also predicts the held-out regimes and a distinguishing observable between competing mechanisms; (5) run the verifier on maintainer-controlled compute."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_physics#Condensed_matter_physics"
+  ]
+}

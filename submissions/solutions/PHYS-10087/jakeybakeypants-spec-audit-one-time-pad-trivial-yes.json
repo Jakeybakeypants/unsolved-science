@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-10087",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-10087 (Post-quantum cryptography): the statement 'Can we prove that some cryptographic protocols are safe against quantum computers?' fixes no security model, so the one-time pad trivially satisfies it. The stdlib-only repro (submissions/solutions/PHYS-10087/artifacts/jakeybakeypants-spec-audit-one-time-pad-trivial-yes/verify_phys_10087.py) exactly verifies perfect secrecy and zero quantum distinguishing advantage with rational arithmetic.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-one-time-pad-trivial-yes/verify_phys_10087.py",
+  "spec_issue": {
+    "loophole": "The statement asks only whether 'some cryptographic protocols' can be proven 'safe against quantum computers', with no definition of 'safe', adversary model, protocol class, or non-triviality requirement. Under the literal reading the answer is trivially yes. The one-time pad is information-theoretically secure (Shannon 1949), so every message has the same ciphertext state I/2^n and the trace distance between any two ciphertext states is exactly 0. By the Helstrom bound, any quantum adversary, even computationally unbounded, succeeds with probability exactly 1/2. The attached script checks this with exact Fractions for n=1..4: a unique key per (message, ciphertext) pair, rho_m = I/N, max trace distance 0, Helstrom success 1/2, and posterior equals prior for a non-uniform prior. The 'exact_numeric_verifier' / 'zero approximation' criterion accepts such a finite exact check or a Lean proof, so a solver could claim the problem solved without addressing the intended open question: unconditional or reduction-based security of practical public-key and signature schemes (lattice, code, hash-based) against quantum polynomial-time adversaries. That question is tied to unproven hardness assumptions and cannot be settled by an exact numeric check. The verifier is also still 'pending' and defines no machine-checkable acceptance predicate.",
+    "proposed_fix": "Replace the statement with a precise formal target. Name a specific scheme (e.g. a concrete LWE-based KEM), a quantum-polynomial-time adversary model (QROM or standard model), and an explicit hardness assumption. Require either a Lean 4 / Coq reduction theorem with explicit advantage bounds, or an unconditional separation, and exclude information-theoretic schemes (OTP, Wegman-Carter) and symmetric primitives already known secure. State the acceptance predicate the verifier checks, e.g. a theorem statement type-checked against a fixed Lean signature."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_physics#Quantum_computing_and_quantum_information"
+  ]
+}

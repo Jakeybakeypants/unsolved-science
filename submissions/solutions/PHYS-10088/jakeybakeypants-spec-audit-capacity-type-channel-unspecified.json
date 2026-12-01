@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-10088",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-10088 ('Quantum capacity'): the one-sentence statement fixes neither a channel class, a capacity type (Q, Q^(1), C, private, entanglement-assisted), nor a decision predicate, so the 'exact, zero-approximation' criterion can be satisfied by trivially known closed forms (erasure, dephasing) or by the single-letter coherent information. Repro: submissions/solutions/PHYS-10088/artifacts/jakeybakeypants-spec-audit-capacity-type-channel-unspecified/verify_phys_10088.py (stdlib only).",
+  "date": "2026-02-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-capacity-type-channel-unspecified/verify_phys_10088.py",
+  "spec_issue": {
+    "loophole": "The statement 'The capacity of a quantum channel is in general not known' is a metadata stub that defines no checkable target. (1) No channel family or dimension is fixed, and 'in general' is not quantified, so an exact verifier accepting 'exact algebraic/numeric verification with zero approximation' of the capacity of a single channel is satisfied by already-known closed forms such as the erasure channel Q=1-2e (exactly 1/2 at e=1/4) or the dephasing channel Q=1-h(p). These are exact but do not address the open problem. (2) 'Capacity' is not typed: quantum capacity Q, single-letter coherent information Q^(1), classical capacity C, private capacity, or entanglement-assisted capacity are all candidates. Q is a regularized limit lim (1/n) Q^(1)(N^{(x)n}), and Q^(1) is exactly computable but not equal to Q in general because coherent information is superadditive. The repro computes the depolarizing-channel hashing bound Q^(1)=1-h(p)-p*log2(3), which crosses zero at p≈0.1893, while Q=0 is rigorously known only for p≥1/4 (antidegradable). A single-letter checker would therefore accept 'Q=0' anywhere in (0.1893, 0.25), where Q is not established. (3) There is no accept/reject predicate, such as a computable formula for all channels, a decidability result, or a stated additivity or regularization proof obligation. A Lean/Coq 'formal proof' of any lemma about any capacity could be claimed as progress. The verifier is also listed as 'pending', so nothing blocks these gaming vectors.",
+    "proposed_fix": "Replace the stub with a precise, typed target. For example: 'For the qubit depolarizing channel D_p (Pauli parametrization), determine the exact threshold p_c = sup{p : Q(D_p) > 0} and prove Q(D_p) as a function of p', or 'Prove or disprove additivity/computability of Q for a named class of channels'. State the capacity type explicitly as the regularized limit Q = lim (1/n) max_rho I_c(rho, N^{(x)n}). Specify the channel class and dimension, and require the verifier to reject known closed-form cases (degradable/antidegradable channels) and any single-letter Q^(1) value that is not accompanied by an additivity proof. Define the accept predicate as a machine-checkable Lean statement with the formal definition of Q."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_physics#Quantum_computing_and_quantum_information"
+  ]
+}
