@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21053",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-21053: the entry is the title of a 2005 conference (a venue, not a problem), has no mathematical target, and pairs tier1_formal (Lean/Coq) with an exact_numeric_verifier that can only compare numbers. Repro shows trivial or unrelated exact identities satisfy the stated criteria.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21053-conference-title-no-target-exact-ve/verify_phys_21053.py",
+  "spec_issue": {
+    "loophole": "PHYS-21053 is titled '4th International Conference on Unsolved Problems of Noise and Fluctuations in Physics, Biology and High Technology', which is a conference name, not a problem. The statement is the generic catalog template and defines no observable, model, quantity, conjecture or acceptance threshold. The criteria ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation') therefore have nothing to be checked against. A model of the exact_numeric_verifier (exact rational equality of submitted values) accepts '1+1=2', an exact enumeration of the variance of a 12-step random walk (=12), and any other true identity, and it accepts them identically for any problem ID. Secondary defects: (a) 'zero approximation' is undefined for float payloads, since a 1e-9 tolerance accepts a claim that differs by 1e-12 and exact rationals reject it; (b) the tier mixes Lean/Coq proofs with an adapter that only handles numeric payloads, so a Lean submission cannot be consumed (KeyError in the model); (c) noise and fluctuation phenomena in physics, biology and technology are mostly empirical or statistical, so an exact zero-approximation tier does not fit the topic; (d) verifier_repo is 'pending', so no verifier exists to pin down semantics.",
+    "proposed_fix": "Replace the conference-proceedings entry with one concrete, self-contained problem from the proceedings, for example an exact result on the spectrum or scaling exponent of 1/f noise in a specified stochastic model. State the model, the target quantity, and the accepted answer format (exact rational or algebraic number, or a Lean statement with a fixed theorem signature). Make the verifier check the payload against that target and bind it to the problem ID. Choose either a Lean/Coq tier with a proof checker or an exact-numeric tier with a rational-only schema that rejects floats, and drop the other. If no precise problem can be extracted, reclassify the entry as non-benchmarkable and remove it from the verifiable tiers."
+  },
+  "references": [
+    "https://openalex.org/W3090276778"
+  ]
+}

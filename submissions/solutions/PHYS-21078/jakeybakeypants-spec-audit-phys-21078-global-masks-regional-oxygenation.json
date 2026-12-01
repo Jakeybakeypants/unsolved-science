@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21078",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The tier3_hybrid_lab criteria do not specify an oxygenation endpoint or sampling site. A mass-balanced peripheral VA-ECMO counterexample gives two states with identical circuit measurements and total oxygen delivery of 840 mL/min, but upper-territory arterial oxygen contents of 12.8 versus 19.2 mL/dL. Repeating the same global measurements in a lab cannot resolve the difference.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21078-global-masks-regional-oxygenation/verify_phys_21078.py",
+  "spec_issue": {
+    "loophole": "The broad title, 'Offene Fragen zur extrakorporalen Kreislaufunterstützung 2024', identifies a topic consistent with Physical Sciences / Engineering / Biomedical Engineering, but the catalog statement does not select a scientific claim. For a claim about regional oxygenation under peripheral VA-ECMO, the tier3_hybrid_lab criteria and protocol_peer_review adapter description do not require a regional endpoint or a sampling site. The repro varies only the routing of native and circuit flow, conserves flow and oxygen, and holds circuit outlet content, total oxygen delivery, and mixed venous content fixed. The two states differ by 64 mL O2/min in upper-territory delivery. A study can therefore reproduce every global observable in the repro in both stages while leaving its regional claim untested. Expert review of those same measurements cannot identify the missing quantity either. This is a gap in the published acceptance criteria, not a demonstrated bypass of a live verifier.",
+    "proposed_fix": "Split the broad entry into named claims. For a peripheral VA-ECMO regional oxygenation claim, define the cannulation configuration, operating conditions, anatomical sampling sites, and whether the endpoint is arterial oxygen content or regional oxygen delivery. For delivery, require regional flow as well as content. Prespecify tolerances and require validation across different native-to-circuit flow splits or mixing locations, including a case where similar global measurements yield different regional results. Have protocol_peer_review apply the prespecified checklist to both stages, and distinguish expert review of a protocol from confirmation by site-specific measurements."
+  },
+  "references": [
+    "https://doi.org/10.1007/s00063-024-01131-1"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21063",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-21063: the 'problem' is a bibliographic/book-review record of Bahcall & Ostriker's Unsolved Problems in Astrophysics (price, page count, size), with no concrete question. It is paired with tier1_formal / exact_numeric_verifier, whose generic criteria accept any exact true identity, and the verifier is still pending.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21063-book-review-no-formal-target/verify_phys_21063.py",
+  "spec_issue": {
+    "loophole": "PHYS-21063's title is a bookseller-style citation of a 377-page edited volume (Bahcall & Ostriker, Unsolved Problems in Astrophysics, 1997), including page count, trim size and a Japanese yen-market price tag. The statement is the stock 'Peer-reviewed open frontier' template and defines no theorem, quantity, or question. The verification block is tier1_formal with exact_numeric_verifier and generic criteria ('Formal proof or exact algebraic/numeric verification with zero approximation'), and the verifier_repo is still pending. Three defects follow. (1) No target: any trivially true identity (1+1=2, a Lean `example : 1+1=2`) satisfies the criteria text, since nothing binds the submission to the book's content. The repro shows the formalizable-term count is 0 and that unrelated exact identities pass a mock check. (2) Tier/verifier mismatch: the volume's open problems (dark matter, solar neutrinos, H0 tension, GRB origins, etc.) are empirical or observational, so a formal-proof or zero-approximation exact tier is the wrong kind of check. Measured quantities like H0 = 67.4 vs 73.0 are intervals, and exact equality is undefined. (3) No encoding or tolerance is specified (exact rationals vs floats), so verdicts can flip, as with 0.1+0.2 != 0.3 in floats. The item is also a multi-topic edited collection, not one problem.",
+    "proposed_fix": "Withdraw or retire this entry as a book-review record. If an astrophysics problem is wanted, replace it with one concrete chapter-level problem (for example, a specific solar-neutrino or cosmological-parameter question) with an explicit mathematical statement. Pair it with an appropriate tier (empirical or statistical with stated tolerances and held-out data, or a formal tier with a fixed Lean theorem statement). Specify the exact input schema and number encoding, and publish the verifier before the problem is opened for credit."
+  }
+}

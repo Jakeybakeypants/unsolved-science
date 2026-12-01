@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21067",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-21067 (1997 Chernobyl agricultural production review): the statement is a generic template with no concrete observable, baseline, or dataset. The tier2_simulation / docker_benchmark criteria ('fixed-seed benchmark objectively beating the public baseline') are gameable by seed replay. The repro shows an exact fixed-seed score with no physics that loses to the baseline on held-out seeds.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "PHYS-21067 defines no measurable quantity (e.g. Cs-137/Sr-90 soil-to-crop transfer factor, a dose or yield-loss metric), no dataset, no baseline, and no noise model. The verifier_repo is 'pending'. The only criterion is a 'fixed-seed benchmark container objectively beating the public baseline'. With a fixed seed, a submission can regenerate the hidden random stream and reproduce the benchmark targets exactly with zero physical modelling. The repro builds a toy lognormal transfer-factor benchmark: the seed-replay exploit gets RMSE ~0 on the fixed seed against a baseline RMSE of tens of units, but on 20 held-out seeds it is worse than the baseline. A fixed-seed score therefore says nothing about real environmental-chemistry skill, and the tier2 empirical verifier cannot distinguish genuine from gamed results. A stochastic simulation also has no exactness or identifiability guarantee, because the observable, the units and the parameters are all unspecified.",
+    "proposed_fix": "Replace the template with a concrete problem drawn from the source paper (e.g. predict the crop Cs-137 transfer factor given soil type, deposition and time since 1986), with a published dataset and units. Score on hidden held-out data or on many secret seeds, with a pre-registered baseline, a fixed metric and a confidence interval. Forbid reading or reproducing the benchmark RNG, and require a margin that exceeds seed-to-seed variance. Or reclassify the problem as not machine-verifiable until such a verifier exists."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21067-fixed-seed-replay-baseline-gaming/verify_phys_21067.py",
+  "references": [
+    "https://openalex.org/W1606737180"
+  ]
+}

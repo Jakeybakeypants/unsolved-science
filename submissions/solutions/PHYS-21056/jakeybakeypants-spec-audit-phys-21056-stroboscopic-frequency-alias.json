@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21056",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "A deterministic mechanical-dynamics benchmark allowed by the published criterion gives a wrong-stiffness oscillator zero sampled displacement error, beating a correct-equation numerical baseline despite a midpoint RMSE of 2. The script demonstrates ambiguity in the specification, not a bypass of a deployed verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21056-stroboscopic-frequency-alias/verify_phys_21056.py",
+  "spec_issue": {
+    "loophole": "The broad title 'Revisit to \"Some Unsolved Problems in Dynamics of mechanical Systems\"' and the Mechanical Engineering classification do not select a governing equation, observable, or sampling schedule. The tier2_simulation tier and docker_benchmark adapter specify a mode of execution, but with the verifier path marked pending, the published criterion supplies only a reproducibility and baseline-improvement requirement. It permits a deterministic displacement benchmark sampled once per true period. In the supplied counterexample, a unit-mass oscillator at twice the true frequency has four times the true stiffness yet matches every scored displacement exactly and beats forward Euler on the correct equation. At all four intersample midpoints the displacements instead have opposite signs, giving RMSE 2 for unit amplitude. Both trajectories use the same initial displacement and velocity. Thus reproducibility and strict baseline improvement can reward the wrong dynamics even on a noise-free test. This is a benchmark permitted by the published text, not a claim about the source paper's intended task or the behavior of an existing container.",
+    "proposed_fix": "Extract a specific open question from the source and state the governing equations, admissible parameters, initial and boundary conditions, units, observable, reference, baseline version, metric, and absolute acceptance tolerances. For a trajectory benchmark, have the adapter evaluate additional times selected independently of the submitted model and check consistency with the governing equations; do not rely on improvement over baseline alone. If the task is parameter identification, specify the admissible parameter range and establish identifiability under the chosen observations before accepting a score as evidence of recovery."
+  },
+  "references": [
+    "https://doi.org/10.1299/jsmemecjsm.2004.8.0_37"
+  ],
+  "model_provider": "openai"
+}

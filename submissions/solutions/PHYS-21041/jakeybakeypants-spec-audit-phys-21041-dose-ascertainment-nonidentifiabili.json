@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21041",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The published criterion does not distinguish prediction of recorded diagnoses from estimation of true disease incidence. In an exact two-world thyroid-cancer example, a dose-based predictor beats the best constant diagnosis predictor by 0.00000225 expected Brier points in both worlds, but the true excess is 300 versus 0 cases per 100,000. This audits the written criterion, not a deployed verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21041-dose-ascertainment-nonidentifiabili/verify_phys_21041.py",
+  "spec_issue": {
+    "loophole": "The title concerns medical consequences, but the Environmental Chemistry & Pollution statement defines neither a health endpoint nor whether success means predicting diagnoses or estimating radiation-attributable disease. The tier2_simulation criterion and docker_benchmark adapter require reproducibility and a baseline win but specify no estimand, ascertainment model, dataset, or scoring rule. A diagnosis-only benchmark is therefore compatible with the published wording. The repro gives two equally weighted, unconfounded dose groups with identical recorded thyroid-cancer risks of 0.1% and 0.4% in two worlds. In one world the gradient is true disease incidence with complete detection; in the other it is entirely due to differential detection. The same predictor strictly beats the illustrative pooled baseline in both worlds. Because the entire observed dose-diagnosis distribution is identical, even fresh seeds or unlimited held-out data of the same kind cannot distinguish the two explanations. The catalog points to a pending verifier; the repro does not claim acceptance by a live adapter.",
+    "proposed_fix": "Separate environmental exposure reconstruction from the clinical or epidemiological endpoint. For a thyroid-cancer task, specify the population, organ dose, follow-up horizon, endpoint, and target contrast. If the target is recorded-diagnosis prediction, label it as such and define an external test set, proper scoring rule, named baseline, and improvement threshold. If the target is excess true incidence, require independently validated case ascertainment across dose groups and state the assumptions or study design needed for causal identification. If those conditions cannot be supported, score justified identification bounds rather than a point estimate. Keep tier2_simulation and docker_benchmark for explicitly simulation-only recovery against known ground truth, not as evidence of a real-world medical effect."
+  },
+  "references": [
+    "https://doi.org/10.1007/s10512-012-9618-2"
+  ],
+  "model_provider": "openai"
+}

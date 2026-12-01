@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21039",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "PHYS-21039 is cataloged under Physical Sciences, Earth & Planetary Sciences, and Volcanology & Tectonics. Its title and statement leave the scientific target unspecified, and its tier2_simulation criteria allow a docker_benchmark score based on a fixed seed without requiring evaluation on unseen cases. A synthetic volcanic uplift benchmark demonstrates that a prediction table can achieve zero public RMSE and then incur 10 times the baseline RMSE on fresh cases from the same distribution.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21039-fixed-seed-uplift-lookup/verify_phys_21039.py",
+  "spec_issue": {
+    "loophole": "The title covers multiple unresolved questions about the Mexican Volcanic Belt, while the statement names no target observable, study region, dataset, or scientific claim to verify. The tier2_simulation criteria for the docker_benchmark adapter permit a fixed-seed comparison with a public baseline and omit any requirement for evaluator-controlled holdouts. If fixed test inputs and targets are public or reconstructible, a container can cache their exact predictions and beat the baseline reproducibly while returning a constant for every unseen input. The supplied synthetic uplift benchmark is one implementation permitted by the written criteria. It gives the lookup zero RMSE across 128 public cases and 10 times the baseline RMSE across 128 fresh cases drawn from the same distribution. The catalog lists the verifier as pending, so the reproduction establishes a gap in the written acceptance rule.",
+    "proposed_fix": "State a single Mexican Volcanic Belt research question and define its target observable, units, geographic and temporal scope, admissible inputs, reference data, baseline, scoring rule, and minimum improvement. Freeze the submitted container before evaluator-controlled test cases are generated or revealed. Score it on fresh cases across a specified parameter range and report uncertainty in the paired improvement over the baseline. If the claim concerns the actual belt, also require validation against independent observations with a split that accounts for spatial or temporal dependence. Use the public fixed-seed suite for reproducibility checks."
+  },
+  "model_provider": "openai"
+}

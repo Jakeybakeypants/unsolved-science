@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21057",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-21057 (Ron Smith essay arguing nuclear waste disposal is not an unsolved problem): the entry is a policy/opinion piece mapped to tier2_simulation/docker_benchmark with a generic fixed-seed criterion, no metric, no simulator, and no baseline defined. A stdlib repro shows a seed-memorising solution beats the baseline by a wide margin on the fixed seed but has zero advantage on fresh seeds.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21057-fixed-seed-benchmark-overfit/verify_phys_21057.py",
+  "spec_issue": {
+    "loophole": "PHYS-21057 wraps a 2003 opinion essay challenging whether nuclear waste disposal is an unsolved problem, yet is assigned tier2_simulation / docker_benchmark with the criterion 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline'. No observable (dose, release rate, containment time, cost), no simulator, no baseline, no seed policy and no hold-out scenarios are specified; the verifier_repo is 'pending'. Because the benchmark seed is fixed and public, a submission can memorise the seed's scenarios. The repro builds a toy 365-scenario heavy-tailed dose benchmark: a mask that mitigates the 100 worst scenarios of the fixed seed cuts dose by about 25% relative to the naive baseline on that seed, but over 300 fresh seeds its advantage is about 0% (ratio about 1.0). The claimed improvement is pure overfitting, so the criterion rewards gaming rather than science. The source is also a normative/policy argument with no mathematical or physical claim to simulate, so a tier/verifier mismatch is present.",
+    "proposed_fix": "Either reclassify as a non-verifiable policy/discussion item, or define a concrete quantitative target such as a specified repository release or dose model with stated parameters and units, an explicit published baseline, and evaluation on hidden, freshly drawn seeds or held-out scenarios with confidence intervals and a minimum effect size. Forbid the submission from embedding seed-specific data."
+  },
+  "references": [
+    "https://openalex.org/W2886089350"
+  ]
+}

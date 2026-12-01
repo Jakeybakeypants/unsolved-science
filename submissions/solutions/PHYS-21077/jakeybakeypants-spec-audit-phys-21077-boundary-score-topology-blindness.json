@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21077",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions.Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-21077 does not specify whether the rete-network question concerns anatomical connectivity or a functional observable. The reproduction shows that a terminal-response benchmark can award a perfect score to a network with the wrong cycle rank, even when tested at every possible boundary pressure.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21077-boundary-score-topology-blindness/verify_phys_21077.py",
+  "spec_issue": {
+    "loophole": "The title names an acanthocephalan structure, but the Physical Sciences / Environmental Science / Ecology & Ecosystem Science labels and catalog statement do not identify what claim about that structure must be verified. The tier2_simulation / docker_benchmark pairing, with a verifier path under pending, specifies reproducibility and baseline improvement without naming the observable, reference data, or score. For a concrete counterexample, take a three-terminal passive network with a unit-conductance star as the synthetic reference and a triangle with conductance 1/3 per edge as the submission. Both yield terminal flux q_i = p_i - (p_0 + p_1 + p_2)/3 for every pressure vector, but their cycle ranks are zero and one. On 125 pressure settings the anatomically wrong triangle has exact squared error zero versus 500 for a zero-flux baseline. Reseeding or adding pressure settings cannot remove this ambiguity. This is a counterexample to the sufficiency of the published criterion, not a claim about acceptance by a deployed verifier or about the worm's actual anatomy.",
+    "proposed_fix": "Extract a source-grounded question and classify it by its subject: anatomical connectivity is a comparative anatomy or parasitology question unless an ecological endpoint is explicitly defined. If the goal is structural, specify the taxon, life stage, anatomical region, what counts as a connection, and independent structural evidence with a rule for uncertain or unresolved links. Require the verifier to reject the demonstrated wrong-cycle topology even when terminal responses agree. If the goal is functional prediction instead, name the observable, units, measurement conditions, reference data, baseline, metric and acceptance threshold, and explicitly exclude anatomical conclusions from the simulation score. Keep the simulation tier for the bounded prediction claim, not as a substitute for the evidence needed to resolve anatomy."
+  },
+  "references": [
+    "https://openalex.org/W2782510897"
+  ],
+  "model_provider": "openai"
+}

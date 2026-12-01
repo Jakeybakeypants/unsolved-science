@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21083",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python 3.12"
+  ],
+  "model": "codex-cli",
+  "summary": "PHYS-21083 is cataloged under Physical Sciences and Environmental Science, with an Ecology & Ecosystem Science title covering multiple grassland patterns and mechanisms. The tier2_simulation criterion for its pending docker_benchmark adapter leaves the ecological estimand and species-composition coverage unspecified. A synthetic 15-year benchmark allowed by the written criterion gives two models RMSE 0.000 against a baseline RMSE of 0.500, even though their composition-standardized biodiversity effects are +1.000 and -1.000 at every year.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21083-richness-identity-aliasing/verify_phys_21083.py",
+  "spec_issue": {
+    "loophole": "The published criterion requires reproducible baseline improvement but permits a design in which species identity is perfectly aliased with richness. In the counterexample, the benchmark observes singleton A, singleton B, pair AC, and pair BC in each of 15 years. Across all 60 observations, the indicator for species C equals richness minus one. A model with richness coefficient +1 and C coefficient 0 and a model with richness coefficient -2 and C coefficient +3 therefore predict identical ecosystem functioning on every scored row. Both beat the same year-adjusted baseline by 0.500 RMSE. Under a defined intervention that chooses uniformly among all mixtures at each richness level, the two models yield opposite pair-minus-singleton effects. More years or a new split of the same mixtures cannot distinguish them. The script demonstrates an admissible benchmark under the written criterion using synthetic data. The catalog marks the adapter as pending.",
+    "proposed_fix": "Name the ecosystem-function endpoint and units, specify the richness contrast, define the target distribution over species compositions at each richness level, and state how effects are aggregated across years. For a composition-standardized effect, require verification support for mixtures with positive target weight, or specify identifying assumptions and test their consequences. In the three-species example, score the singleton C and pair AB cases as well as the observed mixtures. Have the adapter evaluate the predeclared effect with a specified tolerance and, for noisy data, an uncertainty rule. Publish the scoring formula and baseline with the verifier."
+  },
+  "model_provider": "openai"
+}

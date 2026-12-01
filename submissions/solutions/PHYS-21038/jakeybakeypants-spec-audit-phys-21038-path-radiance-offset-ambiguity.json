@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21038",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "Audits atmospheric correction for airborne hyperspectral remote sensing of shallow waters. An exact rational counterexample produces identical airborne measurements at three depths in three bands while the normalized water-leaving signal differs by 1/40 and bottom reflectance differs by up to 1/5. The listed exact verifier criteria leave the corrected observable and the inputs that would identify it undefined.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21038-path-radiance-offset-ambiguity/verify_phys_21038.py",
+  "spec_issue": {
+    "loophole": "The title points to a Physical Sciences inverse problem in optical remote sensing, while the Computer & Software Engineering statement supplies no observation model, inputs, or correction target. Consider an idealized absorbing water column with a Lambertian bottom and bandwise normalized airborne signal Y = P + T*q*B, where P is atmospheric path radiance in normalized units, T is known atmospheric transmission, q is known two-way water transmission, and B is bottom reflectance. The desired normalized water-leaving signal is q*B. Increasing the scene-wide P by d and reducing each pixel's B by d/(T*q) preserves every airborne measurement exactly. The artifact keeps all bottom reflectances strictly between zero and one. Both scenes have zero exact forward residual, yet any estimate based on the same supplied observations and transmissions must incur a maximum absolute water-leaving signal error of at least 1/80 in one scene. The tier1_formal criterion names proof tools and exact arithmetic without specifying a theorem or a ground-truth comparison. An exact_numeric_verifier that checks only forward agreement therefore cannot distinguish the two corrections. The artifact tests the published specification through this forward model and makes no claim about acceptance by the pending adapter.",
+    "proposed_fix": "Classify the entry under optical remote sensing and specify the forward model, units, admissible scenes, supplied atmospheric measurements, and target observable. For an exact formal inverse problem, require an identifiability theorem under stated assumptions. In the illustrated model, independently fixing P and T with T positive identifies the water-leaving signal as (Y-P)/T. Bottom reflectance additionally requires known positive q. If the intended contribution is operational correction on airborne data, use an empirical verification tier and test predictions against independent water-leaving reference measurements on held-out scenes, with preregistered error tolerances that account for reference uncertainty."
+  },
+  "model_provider": "openai"
+}

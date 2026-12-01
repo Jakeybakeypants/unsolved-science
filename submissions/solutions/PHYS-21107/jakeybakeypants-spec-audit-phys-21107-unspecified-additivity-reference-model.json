@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21107",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "summary": "Spec audit of PHYS-21107 (Toxics 2015, ecotoxicity of pollutant mixtures): the tier2 docker_benchmark criterion ('beat the public baseline') names no baseline, no reference null model for additivity, and no interaction metric. A runnable stdlib-only script shows that with Concentration Addition vs Independent Action, a mixture with zero true interaction is labelled synergistic or antagonistic depending only on the chosen reference.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21107-unspecified-additivity-reference-model/verify_phys_21107.py",
+  "spec_issue": {
+    "loophole": "PHYS-21107 has a generic statement ('Ready for anti-loophole formalization...') and a verification block ('Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline', verifier_repo 'verifiers/pending/phys-21107', compute_runs_on contributor_local) that defines no baseline, dataset, seed, metric, or null model. The source paper's central issue is deviation from additivity, and that has two non-equivalent reference models: Concentration Addition (CA) and Independent Action (IA). The attached script uses Hill dose-response curves for A (EC50=1, slope 1) and B (EC50=1, slope 4). At a 50:50 mixture CA predicts effect 0.50 and IA predicts about 0.372, a gap above 0.12. Data generated exactly under IA, with no interaction, is labelled antagonistic against CA. Data generated exactly under CA is labelled synergistic against IA. Across a 9-point mixture-ratio sweep with a 0.05 tolerance, 7 of 9 ratios flip. Because the contributor-local benchmark has an undefined baseline, tolerance, and seed, a submitter can pick the reference model, tolerance, or synthetic data post hoc and so claim to beat the baseline or report a desired synergy/antagonism conclusion without any real predictive gain.",
+    "proposed_fix": "Replace the stub with a concrete problem. Fix a held-out public dataset of binary and multi-component mixture dose-response measurements. Mandate both CA and IA as reference predictors and report a fixed metric (e.g. RMSE of predicted effect, or the model deviation ratio with confidence intervals) against both. Publish the baseline implementation and its score in verifiers/pending/phys-21107. Fix the tolerance, random seeds, and the train/test split. Evaluate on server-held hidden mixtures rather than contributor-generated data."
+  },
+  "references": [
+    "https://doi.org/10.3390/toxics3040342"
+  ]
+}

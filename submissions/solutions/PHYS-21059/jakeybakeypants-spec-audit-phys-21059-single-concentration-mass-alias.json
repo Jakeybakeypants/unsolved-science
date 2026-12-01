@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21059",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python standard-library exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The tier-2 criteria permit a polymer-solution benchmark in which a candidate beats an illustrative baseline with zero scored error while reporting twice the true weight-average molar mass. An exact-arithmetic repro shows that the error comes from non-identifiability at one concentration, not numerical noise.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21059-single-concentration-mass-alias/verify_phys_21059.py",
+  "spec_issue": {
+    "loophole": "The title identifies stereoregular polyacrylonitrile in solution, consistent with the Physical Sciences / Chemical & Process Engineering classification, but neither the statement nor the tier2_simulation criteria specify a molecular quantity, an observation protocol, or an identifiability check. The docker_benchmark criterion only requires reproducibility or fixed-seed baseline improvement, and the listed verifier is pending. For a domain-relevant synthetic benchmark, score the dilute, zero-angle static light-scattering observable Kc/R(0) = 1/Mw + 2 A2 c at one concentration. At c = 0.002 g/mL, Mw = 100000 g/mol with A2 = 0.0005 and Mw = 200000 g/mol with A2 = 0.00175 give exactly the same observable. The latter scores zero squared error and beats an illustrative baseline scoring 4e-12 (mol/g)^2, despite reporting a molar mass 100% too high. At 0.0005 g/mL its response is 35.71% too low. Repeating a run at the same concentration cannot remove the rank deficiency. This is a counterexample to the sufficiency of the written criteria, not a claim that a deployed adapter accepts the candidate or that the example values were measured for this polymer.",
+    "proposed_fix": "Define a specific target before accepting a container score. If the target is inference of Mw and A2 by static light scattering, specify sample stereoregularity, solvent, temperature, optical calibration, zero-angle extrapolation, and the concentration and uncertainty model. Require at least two distinct dilute concentrations for noiseless identifiability and, for noisy data, a concentration design that resolves both intercept and slope at stated precision. Score held-out concentrations separately from Mw and A2 recovery against known synthetic parameters or suitably characterized reference data. Publish the baseline, metric, tolerances, and adapter checks; label simulation recovery separately from empirical validation."
+  },
+  "references": [
+    "https://openalex.org/W31169027"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21079",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The PHYS-21079 title asks about levosimendan and VA-ECMO weaning, but neither the catalog statement nor the verification criterion defines a successful wean. Two synthetic randomized datasets have identical 48-hour decannulation counts (80% versus 60%) yet yield opposite 30-day durable-success effects: −15 and +15 percentage points. The script demonstrates endpoint ambiguity in the written specification, not acceptance by a deployed verifier or an actual drug effect.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21079-early-weaning-endpoint-reversal/verify_phys_21079.py",
+  "spec_issue": {
+    "loophole": "The title's clinical question concerns liberation from VA-ECMO, but the Physical Sciences / Biomedical Engineering entry supplies only a generic frontier statement. The tier3_hybrid_lab criterion and protocol_peer_review adapter specify review stages without naming the outcome, time origin, or follow-up window. A submission can therefore report a reproducible increase in first decannulation by 48 hours as a positive weaning result without establishing durable liberation. The repro holds the randomized denominators and all early endpoint counts fixed while changing the 30-day durable-success contrast from −15 to +15 percentage points. There is no missing follow-up or survivor-only denominator, and nominal confidence intervals exclude zero for both durable contrasts. Reproducing or reviewing the early analysis cannot distinguish these worlds; the written criterion does not require the data that would distinguish them.",
+    "proposed_fix": "Rewrite the catalog statement as a clinical comparative-effectiveness question and define the target population, levosimendan strategy, comparator, and common time zero before review. Prespecify a primary clinical estimand, for example the day-30 risk difference in being alive after VA-ECMO liberation with no VA-ECMO restart through day 30, using all assigned participants as denominators. Define how rescue or transition to other mechanical support, death, and incomplete follow-up enter the endpoint or analysis; report early decannulation separately as a secondary outcome. Require the protocol_peer_review checklist to verify the prespecified endpoint, uncertainty, and a clinical design capable of supporting the claimed inference. Treat simulation or laboratory evidence as screening, not confirmation of patient benefit; expert review should assess qualifying clinical evidence rather than substitute for it."
+  },
+  "references": [
+    "https://doi.org/10.1097/mat.0000000000002902"
+  ],
+  "model_provider": "openai"
+}

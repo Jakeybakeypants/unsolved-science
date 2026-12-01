@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21106",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12 standard library"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The tier3_hybrid_lab criterion does not specify what distinguishes the correct organic packing from a diffraction-equivalent alternative. A standard-library repro constructs two noncongruent periodic packings with identical exact pair autocorrelations and therefore identical kinematic Bragg intensities. Their cyclic gaps differ and an occupied-site triplet occurs once per repeat in one packing and never in the other.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21106-homometric-packing-false-positive/verify_phys_21106.py",
+  "spec_issue": {
+    "loophole": "The title 'Open questions in organic crystal polymorphism' names a research area, not a specific claim, and the statement does not narrow it. Physical Sciences and Materials Science are appropriate, but Ceramics & Glass Science is a poor fit for organic molecular crystals. The tier3_hybrid_lab / protocol_peer_review criterion requires reproducible screening followed by lab confirmation or expert review but does not specify what evidence must identify a packing. For a packing-identification claim, it does not rule out fitting simulated intensities and then confirming agreement against measured intensities of the same observable. The repro shows why that is insufficient: two periodic arrays of identical, equally oriented molecular motifs have exactly equal pair autocorrelations at all 41 stacking offsets. Their stacking intensity factors are therefore identical at every reciprocal index, and multiplying by a common molecular intensity factor preserves the equality. Yet their cyclic gap multisets differ, so no translation or reversal maps the stacks onto each other. In the 205-by-9-by-11 angstrom embedding, all shortest centroid separations are 5 angstroms and parallel to the stacking axis, so an isometry of the full packing would also have to preserve that axis and the gap multiset. This is a counterexample to structural identification from intensity agreement, not evidence that either idealized packing is stable or that a live verifier accepts it.",
+    "proposed_fix": "Reclassify the entry under organic molecular crystallography or crystal engineering and split the umbrella title into defined claims. For a packing-identification task, specify the compound and conditions, reference data and uncertainties, observation model, and which crystallographic equivalences are allowed. Require the reviewer to show that the evidence distinguishes plausible non-equivalent packings, using, for example, phase-sensitive measurements or another independent observable predicted to differ between the candidates. If the available data cannot distinguish them, accept only a claim about the compatible set of packings, not unique identification. Specify when expert review can validate an analytical claim and when independent experimental evidence is required for a claim about a real crystal."
+  },
+  "references": [
+    "https://doi.org/10.1038/s42004-020-00388-9"
+  ],
+  "model_provider": "openai"
+}

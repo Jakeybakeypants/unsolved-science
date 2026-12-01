@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21058",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The Civil & Structural Engineering classification fits the title, but the title covers a broad gravel-column research topic and the tier2_simulation/docker_benchmark criterion never specifies which liquefaction-resistance claim must be tested. A quantitative counterexample shows that two models with tenfold-different drainage times both beat an illustrative baseline on the same nominal pressure endpoint, yet disagree on liquefaction onset when the effective drainage length doubles.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21058-drainage-generation-nonidentifiabil/verify_phys_21058.py",
+  "spec_issue": {
+    "loophole": "The published criterion requires reproducibility and baseline improvement but names no observable, loading history, geometry, or out-of-calibration test. It therefore permits a benchmark scoring only peak excess pore-pressure ratio at one duration and geometry. In the reduced pre-onset model dr/dt = q - r/tau, with r(0)=0, q is an effective pressure-generation rate and tau is the characteristic drainage time. The response is monotone, so a single peak is also the endpoint and constrains only q*tau*(1-exp(-T/tau)). The repro fits the exact same nominal ratio of 0.75 with tau=0.5 and tau=5; both beat an illustrative baseline predicting 0.77. With each model's generation rate unchanged and tau scaling with the square of effective drainage length, doubling that length makes one model reach ratio 1 during loading while the other remains below onset. Docker and a fixed seed make the nominal score reproducible but do not distinguish the two predictions. The listed verifier path is pending; this demonstrates an ambiguity in the written acceptance criterion, not acceptance by a deployed verifier.",
+    "proposed_fix": "Select one specific research question from the source and state the intended predictive claim. For an onset-prediction benchmark, publish the geometry and drainage boundary conditions, soil state, loading histories, definition of excess pore-pressure ratio, onset rule, baseline implementation, and scoring tolerances. Freeze model parameters before evaluation and score pressure histories and onset against independent measurements or a versioned reference simulator across held-out geometries and loading histories. Require an onset-specific pass condition so good nominal pressure scores cannot hide incorrect onset classifications. If the claim concerns separation of generation from drainage, add independent dissipation measurements or multiple-duration histories and require an identifiability check. Until a concrete adapter implements those checks, describe the tier as planned rather than treating the generic criterion as an operational verifier."
+  },
+  "references": [
+    "https://openalex.org/W2369131212"
+  ],
+  "model_provider": "openai"
+}

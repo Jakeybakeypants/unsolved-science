@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21048",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions.Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "Exact rational counterexample for the stellar-overshooting part of PHYS-21048: two diffusion profiles have identical steady boundary flux for every imposed pair of boundary concentrations, yet their enhanced-mixing extents differ by 50%. The catalog specifies exact arithmetic but does not define an observable or acceptance predicate that distinguishes the profiles.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21048-exact-flux-overshoot-degeneracy/verify_phys_21048.py",
+  "spec_issue": {
+    "loophole": "The title names two distinct astrophysical tasks, angular-momentum transport and overshooting, and the Physical Sciences / Astrophysics & Cosmology classification is appropriate. But the statement supplies no mathematical target for either task. The tier1_formal criteria specify a proof format or zero-approximation computation, and exact_numeric_verifier points to a pending path, with no published predicate here to say what must be proved or computed. The repro demonstrates why this matters for overshooting: in a normalized steady one-dimensional tracer model with background diffusivity 1, an enhanced layer of diffusivity 2 and thickness 1/2 has exactly the same integrated resistance, 3/4, as a layer of diffusivity 4 and thickness 1/3. Both conserve flux and give the same full steady boundary response, not merely the same result on a fixed test case. Yet the first layer extends 50% farther, and at x = 1/3 the normalized concentrations are 2/9 and 1/9 under unit boundary contrast. Thus even exact verification of a natural mixing observable cannot certify the inferred overshoot extent. The published criteria do not rule out treating that exact match as sufficient, nor state whether addressing overshooting alone suffices for the two-part entry. This does not claim that the pending adapter accepts either model.",
+    "proposed_fix": "Split angular-momentum transport and overshooting into separately scored targets, or require independent acceptance predicates for both. For overshooting, specify the governing model and its domain, the boundary conditions, and whether the target is chemical mixing depth, thermal penetration depth, or another observable, with an operational definition. If inferring a depth and mixing strength jointly, require independent observables that identify both within the declared model class; for the reproduced two-layer class, a calibrated interior concentration at a prescribed location inside the enhanced layer together with boundary conductance distinguishes depth from strength. For angular momentum, specify the rotation or transport observable and the applicable conservation and torque boundary conditions. Keep tier1_formal for a stated theorem or exact model predicate and publish the corresponding verifier contract; use empirical verification with uncertainty and held-out validation for claims about real stars."
+  },
+  "references": [
+    "https://doi.org/10.1017/s1743921308022461"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21045",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12 fractions"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "For PHYS-21045, a four-hour power-dispatch counterexample shows that a reproducible fuel score can report a 10% improvement over an exactly optimal repeatable baseline by depleting the battery. Both schedules serve the same load and obey hourly power balance. Restoring the battery turns the apparent saving into a 5.625% fuel penalty.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21045-terminal-storage-energy-loophole/verify_phys_21045.py",
+  "spec_issue": {
+    "loophole": "The broad title 'Significance and Unsolved Problems of Energy-saving Dispatching' does not define a dispatch horizon or an energy accounting boundary. Physical Sciences / Engineering / Energy Systems & Power Engineering is an appropriate classification, but the tier2_simulation / docker_benchmark criterion only calls for reproducibly beating a public baseline; it does not say that candidate and baseline must end with comparable stored energy. In the repro, both start with 5 MWh of battery energy and serve 40 MWh of demand. A fuel-only score ranks depletion at 36 versus the baseline's 40, even though 40 is the exact optimum when initial and terminal state of charge must match. Restoring the depleted schedule to 5 MWh costs another 6.25 fuel units. A fixed seed reproduces the ranking but does not make it a like-for-like comparison. This is a counterexample to the sufficiency of the published criterion, not a claim that the pending verifier was run or accepts this schedule.",
+    "proposed_fix": "Publish a concrete dispatch benchmark with fixed load, horizon, equipment limits, initial state, and a scored fuel objective with units. For a repeatable horizon, have the checker reconstruct hourly power balance and storage dynamics from the submitted controls and reject schedules that miss the common terminal state-of-charge target beyond a stated tolerance. If the task instead permits net depletion, specify and justify a common terminal energy valuation and include it in the score. Recompute the public baseline under the same rules before measuring improvement."
+  },
+  "model_provider": "openai"
+}

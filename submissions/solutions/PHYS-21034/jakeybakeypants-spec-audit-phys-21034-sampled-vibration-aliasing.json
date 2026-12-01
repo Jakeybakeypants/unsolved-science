@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21034",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-21034's baseline-beating criterion admits a structural-dynamics benchmark in which a model with 36 times the reference stiffness beats a public comparator by matching every sampled displacement. A denser grid reverses the ranking. The reproduction demonstrates a gap in the published specification, not a failure of a deployed verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21034-sampled-vibration-aliasing/verify_phys_21034.py",
+  "spec_issue": {
+    "loophole": "The broad title fits Civil & Structural Engineering, and tier2_simulation with docker_benchmark is a reasonable format for a defined numerical task. But the supplied entry points to a pending verifier and specifies no governing problem, observable, sampling protocol, admissible frequency range, or baseline metric. Consider a benchmark consistent with its criterion: from-rest releases of an undamped single-mode structure with fixed mass, scored by displacement RMSE on a 10 Hz grid. A 12 Hz model matches a 2 Hz reference exactly at every scoring time because their phase difference there is an integer multiple of 2 pi. The wrong model therefore beats a 2.1 Hz comparator with essentially zero sampled RMSE, even though its stiffness is 36 times too high and its displacement at 0.25 s has the opposite sign. Dense-grid scoring reverses the ranking. The equality holds for every release amplitude, so changing the seed for amplitudes does not resolve it. The published criterion does not exclude this benchmark; the reproduction does not claim that an existing adapter uses it.",
+    "proposed_fix": "Replace the catalog summary with one concrete structural-dynamics task. Specify the governing equations, which parameters are given or inferred, excitation and initial conditions, scored observables, units, error tolerances, and a versioned baseline. For a modal-response benchmark, declare an admissible frequency range and sample above twice its upper bound, or use independently selected off-grid scoring times with a protocol that distinguishes candidate responses over the declared range. If stiffness or modal frequency is itself a target, verify it independently rather than inferring correctness from sampled displacement RMSE. Keep baseline improvement as a comparison, not a substitute for a physical accuracy threshold."
+  },
+  "references": [
+    "https://doi.org/10.1504/ijmpt.1988.036707"
+  ],
+  "model_provider": "openai"
+}

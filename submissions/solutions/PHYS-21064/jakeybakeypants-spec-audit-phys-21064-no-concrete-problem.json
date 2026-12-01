@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21064",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-21064: the entry uses a generic catalog template with no concrete problem, quantitative target or observable; the tier3 hybrid-lab criteria offer 'lab confirmation or expert review' as alternatives, and the verifier is a pending placeholder.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21064-no-concrete-problem/verify_phys_21064.py",
+  "spec_issue": {
+    "loophole": "PHYS-21064 (a 1998 JSME magazine article on micro system technology) states no concrete open problem: the statement is the generic template 'Ready for anti-loophole formalization...' with no observable, quantity, or acceptance threshold. The verification criteria ('reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review') make the lab stage optional via 'or', so expert review alone passes, which is subjective and not machine-checkable. The adapter protocol_peer_review with verifier_repo 'verifiers/pending/phys-21064' means no executable verifier exists, and tier3_hybrid_lab conflicts with compute_runs_on 'contributor_local'. The repro script shows zero quantitative tokens in the statement, an OR-branch in the criteria, and that any arbitrary payload is accepted by the only machine-checkable condition. The title also contains a typo ('ahd') and the source is a general magazine overview, not a formal problem.",
+    "proposed_fix": "Replace the template with one concrete, quantitative open problem from the source (e.g. a named microsystem performance target with units and threshold), require both in-silico results and lab data (AND, not OR) with a defined protocol and acceptance metric, implement the pending verifier, fix the title typo, and reconsider the tier if no lab verification is actually available."
+  },
+  "references": [
+    "https://doi.org/10.1299/jsmemag.101.959_779"
+  ]
+}

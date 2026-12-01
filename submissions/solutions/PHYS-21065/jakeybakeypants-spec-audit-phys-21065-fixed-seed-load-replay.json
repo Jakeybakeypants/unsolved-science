@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21065",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The written tier2_simulation criterion permits a known fixed-fixture benchmark without requiring evidence of performance on unseen inputs. In a two-contact load-sharing witness relevant to gear engineering, a lookup-only predictor reduces public-fixture mean absolute error by 100% against the baseline, then scores worse than that baseline and violates force balance on all 64 unseen loads. This demonstrates a gap in the written criterion, not an acceptance result from the pending Docker adapter.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21065-fixed-seed-load-replay/verify_phys_21065.py",
+  "spec_issue": {
+    "loophole": "The entry titled 'Unsolved Problems in Cear Technology' is classified under Physical Sciences / Engineering / Industrial & Manufacturing Engineering, but neither the title nor the catalog statement specifies an engineering observable, input domain, metric, or baseline implementation. More concretely, tier2_simulation names docker_benchmark and allows a reproducible simulation OR a fixed-seed benchmark container beating a public baseline. It does not require that scored inputs remain unknown until the submission is frozen, or that predictions satisfy governing constraints beyond those inputs. Consequently, a known-fixture-only scoring protocol is consistent with the written rule. The repro instantiates such a protocol for static deflection with two unilateral tooth contacts. Cached reference answers score zero error on 64 public loads; on 64 disjoint loads drawn from the same range, replay returns zero deflection despite nonzero applied force. Docker reproducibility does not distinguish replay from simulation. The repo is listed as pending, so the example does not purport to identify a deployed verifier or establish that this contact problem is what the source paper asks to solve.",
+    "proposed_fix": "Check the source DOI for the intended title and engineering scope, then select one concrete problem from the source and specify its observable, units, admissible inputs, reference procedure, baseline version, metric, and pass threshold. Keep public fixed fixtures for development and regression tests, but condition tier2_simulation credit on organizer-controlled cases whose inputs are unknown to the contributor until after the container digest is frozen. Record the scored fixtures and results for reproducibility. If the chosen problem is contact deflection, specify force-balance and unilateral-contact tolerances and test both engagement regimes. If only a public fixed suite is scored, report the result as performance on that suite rather than verification of a general simulation."
+  },
+  "references": [
+    "https://doi.org/10.1299/jsmemag.101.950_62"
+  ],
+  "model_provider": "openai"
+}

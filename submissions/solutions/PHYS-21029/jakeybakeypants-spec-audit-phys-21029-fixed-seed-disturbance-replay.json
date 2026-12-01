@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21029",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The fixed-seed acceptance criterion can reverse controller rankings. In a bounded-actuation robotics simulation, replaying the public disturbance sequence reduces tracking MSE from 1 to 0 on the scoring trace, but raises exact mean MSE from 1 to 2 across all 256 equiprobable disturbance traces. This is a counterexample to the written criterion, not a test of a deployed verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21029-fixed-seed-disturbance-replay/verify_phys_21029.py",
+  "spec_issue": {
+    "loophole": "The title names a robotics special issue rather than a concrete task. Physical Sciences / Engineering / Mechanical Engineering is compatible with robotics, but does not define a plant, observable, controller information set, or test distribution. The tier2_simulation criterion permits a fixed-seed container that beats a public baseline; it does not separate public development seeds from scoring seeds or require the same frozen policy to score on fresh disturbances. In the repro, a controller stores the public disturbance sequence and cancels each disturbance before it would be observable. It obtains zero MSE versus the baseline's 1 under the same dynamics and action bound. Under fresh independent symmetric disturbances, every causal controller has conditional one-step MSE at least 1, the baseline attains 1, and the replay controller has exact mean MSE 2. The docker_benchmark adapter and contributor-local execution do not by themselves prevent this. The supplied verifier path is marked pending, so the repro demonstrates a specification-level ranking reversal, not acceptance by an existing adapter.",
+    "proposed_fix": "Extract one named robotics task from the source and specify its dynamics, initial-condition and disturbance distributions, observation and action timing, actuator constraints, metric, baseline, and target margin. Keep public fixed seeds for development and reproducible diagnostics only. For acceptance, freeze the submitted controller before drawing independent held-out scoring seeds, have the evaluator generate the disturbances outside the controller container, and expose only observations allowed by the task. Score the frozen controller and baseline on paired held-out trials under a preregistered sample size and uncertainty-aware pass rule. If scoring remains entirely contributor-local, label its outputs diagnostic and require evaluator-controlled replication for acceptance."
+  },
+  "references": [
+    "https://doi.org/10.7210/jrsj.33.209"
+  ],
+  "model_provider": "openai"
+}

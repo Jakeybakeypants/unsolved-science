@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21070",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The Tier 2 fixed-seed criterion does not distinguish a general scheduling method from a table of answers to the public cases. In a manufacturing-scheduling counterexample, replay and shortest-processing-time scheduling submit identical feasible schedules and beat FIFO on the same 32 public cases. Across all 40,288 unseen cases, replay delivers exactly zero improvement while the general method still beats FIFO. This tests the written criterion, not the pending adapter.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21070-fixed-seed-schedule-replay/verify_phys_21070.py",
+  "spec_issue": {
+    "loophole": "The broad title, 'The Challenge to Unsolved Problems in Engineering and Technology', and the Physical Sciences / Industrial & Manufacturing Engineering classification do not identify a specific problem, observable, or instance population. The tier2_simulation criterion allows a fixed-seed docker_benchmark container to qualify by beating a public baseline, but it does not separate public reproducibility cases from acceptance cases or restrict the claim to the tested instances. The pending verifier path supplies no contract in the provided record that resolves this. For any deterministic public case list with output-only scoring, a finite replay table can reproduce a passing solver's valid outputs exactly. The script demonstrates this with single-machine scheduling, FIFO, and total completion time: every public output is identical to the general solver's, but exhaustive evaluation of the complement shows that the replay submission is exactly FIFO off the public set. Scheduling is an illustrative instantiation of the stated criterion, not a claim about the cited paper's contents or an implemented adapter.",
+    "proposed_fix": "Extract one concrete source-grounded engineering question and specify the inputs, feasible outputs, objective, baseline implementation, test population, resource budget, and acceptance threshold. Keep public fixed seeds for debugging and reproducibility, but for claims about a reusable method, commit the container before generating independent acceptance instances from a specified distribution. Have the benchmark runner validate feasibility and compute scores against the pinned baseline on the same cases. If only a fixed public suite is intended, label the result as a finite-instance benchmark record and do not treat it as evidence of generalization."
+  },
+  "references": [
+    "https://doi.org/10.1299/jsmemag.100.938_87"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21068",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-21068 (1997 JSME magazine item on unsolved problems in dynamics of mechanical systems): the verification (tier2_simulation / docker_benchmark) requires beating a 'public baseline' on a fixed-seed benchmark, but no system, metric, baseline or held-out seeds are defined, so a memorizing solution passes. A stdlib repro demonstrates it.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21068-fixed-seed-benchmark-overfit/verify_phys_21068.py",
+  "spec_issue": {
+    "loophole": "The criteria ('Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline') name no concrete mechanical system, no performance metric, no baseline implementation (verifier_repo is 'pending'), and no held-out seeds. The statement is a generic template that does not identify a concrete open problem from the source paper. With a fixed seed, a submission can embed the known disturbance sequence and cancel it open-loop. In the repro, a damped oscillator with a PD baseline gets RMS displacement ~1 on the fixed seed, while the replay controller gets ~1e-17 (effectively perfect). On 50 held-out seeds the same controller is much worse than the baseline (it loses on every seed, mean RMS more than 1.5x the baseline's), since it injects uncorrelated force. The pass/fail check therefore rewards overfitting and says nothing about dynamics.",
+    "proposed_fix": "Replace the template with a concrete problem extracted from the source paper: specify the dynamical system equations, parameters, metric (e.g. RMS or peak response, with the exact definition), and a committed baseline implementation. Evaluate on secret or freshly drawn seeds, require a margin over the baseline with confidence intervals across many seeds, and ban embedding of seed-specific disturbance data."
+  },
+  "references": [
+    "https://doi.org/10.1299/jsmemag.100.939_211"
+  ]
+}

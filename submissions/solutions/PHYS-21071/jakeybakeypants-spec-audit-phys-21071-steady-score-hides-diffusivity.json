@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21071",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "For PHYS-21071, 'Some unsolved problems on Czochralski growth of silicon from the viewpoint of materials modeling', a standard-library repro shows that beating a steady oxygen-concentration baseline need not validate oxygen transport: two diffusivities give the same steady score but predict fourfold different fluxes. The example demonstrates an acceptance rule allowed by the published criteria, not a run against a deployed verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21071-steady-score-hides-diffusivity/verify_phys_21071.py",
+  "spec_issue": {
+    "loophole": "The title names several silicon crystal-growth modeling problems, but the statement and the Energy Systems & Power Engineering classification do not select a physical question or observable. The tier2_simulation / docker_benchmark criteria require reproducibility and a baseline win without identifying the governing model, measured quantity, loss, or minimum improvement; the repository is listed as pending. A permitted benchmark could score only steady oxygen concentration. In a diffusion-only silicon melt slab with fixed boundary concentrations, the exact steady profile is independent of positive diffusivity D, whereas Fick's law gives a steady oxygen flux proportional to D. The repro shows that two models with D values of 2e-8 and 8e-8 m^2/s both achieve effectively zero steady profile RMSE against an illustrative baseline with RMSE 0.03518, yet predict a fourfold flux difference and a transient midpoint concentration difference of 0.08739 on a unit boundary-concentration scale. Repeating the steady test with a fixed seed cannot resolve this ambiguity.",
+    "proposed_fix": "Extract one specific open question from the source and classify it under materials processing or crystal growth. For an oxygen-transport task, publish the geometry, transport model, boundary and initial conditions, which parameters are fixed or inferred, and the quantities the benchmark is intended to validate. If the claim concerns diffusivity or oxygen transport, require separate passing tolerances for a diffusivity-sensitive observable, such as interface flux or a specified transient concentration trace, rather than allowing steady profile error alone to determine acceptance. Publish the reference data, baseline implementation, scoring rules, and required improvement margin in the benchmark repository. If only the steady concentration profile is verified, limit the accepted claim to that observable."
+  },
+  "references": [
+    "https://doi.org/10.1007/bf01185663"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21108",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "For PHYS-21108, two ripple-growth models with opposite stability reproduce the same full terminal surface profile, yet predict seed sensitivities that differ by a factor of 256. The published review criteria do not require an observation that distinguishes the mechanisms.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21108-ripple-endpoint-mechanism-aliasing/verify_phys_21108.py",
+  "spec_issue": {
+    "loophole": "The Physical Sciences / Materials Science & Engineering classification is appropriate, but the ten-question title and generic statement do not specify which claim is being verified. In particular, the tier3_hybrid_lab criteria under protocol_peer_review require reproducible screening followed by lab confirmation or expert review, but do not require that either stage distinguish mechanism identification from agreement with terminal morphology. The repro uses two phenomenological pulse-to-pulse models of the same ripple mode: a damped mode with a fixed periodic drive and a self-amplifying mode without an additive drive. With the same 1 nm starting amplitude and 800 nm period, both give the same complete height profile after 20 pulses, at 64 nm amplitude. The equality is exact in the recurrences; the script checks agreement to numerical precision. Doubling only the seed amplitude without refitting gives 64.25 nm versus 128 nm. Thus even noise-free lab confirmation of the entire nominal final profile cannot justify credit for identifying the growth mechanism. This demonstrates an ambiguity in the published criteria, not an acceptance result from the pending verifier or a claim that either model fits a specific experimental material.",
+    "proposed_fix": "Scope each submission to a named source question and distinguish morphology prediction from mechanism identification. For mechanism credit, require predeclared competing models, shared measured initial conditions, and at least one held-out observation on which their predictions differ by more than the combined uncertainty. For the demonstrated ambiguity, the protocol could vary the initial ripple amplitude at fixed wavelength, phase, material, and laser settings, freeze model parameters before testing, and compare a predeclared amplitude contrast using replicated measurements and a stated decision rule. Under protocol_peer_review, allow expert review to assess the analysis and existing discriminating data, but do not count review alone as empirical confirmation of a mechanism."
+  },
+  "references": [
+    "https://doi.org/10.3390/nano11123326"
+  ],
+  "model_provider": "openai"
+}

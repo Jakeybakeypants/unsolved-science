@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21054",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-21054 names a broad stellar-spectroscopy topic but does not specify what its exact verifier must establish. An exact-arithmetic counterexample shows that an unresolved line profile can distinguish projected rotational broadening while leaving a factor-of-two ambiguity in equatorial rotation speed.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21054-projected-rotation-identifiability/verify_phys_21054.py",
+  "spec_issue": {
+    "loophole": "The stellar-spectroscopy title fits Astrophysics & Cosmology, but neither the catalog statement nor the tier1_formal criteria specify an observable, an inference target, or a proposition for exact_numeric_verifier to check. The distinction matters: for a rigidly rotating spherical star with a common local line profile and inclination-independent projected brightness, the line-of-sight Doppler shift at projected coordinate x is x times v_eq sin(i). A 20 km/s edge-on star and a 40 km/s star at 30 degrees therefore have identical pointwise shifts and identical disk-integrated spectra, not just matching sampled bins. The artifact reproduces zero residual with exact fractions, while a fixed-inclination control gives a nonzero residual. An exact forward fit can thus certify agreement with a profile while the inferred equatorial speed is off by 100%. This is a counterexample to treating exact agreement as physical identification, not a claim that the pending adapter currently accepts a submission or that the source paper states this particular inverse task.",
+    "proposed_fix": "Extract a specific question from the cited paper and state its forward model, observable, nuisance parameters, and acceptance test. If the target is rotation in the model used here, ask for projected speed v_eq sin(i), or supply an independent inclination constraint and require recovery or a certified interval for v_eq. Retain tier1_formal and the exact adapter only for a precisely stated mathematical claim with a specified predicate, such as an identifiability theorem under explicit assumptions. If success instead means inference from real spectra, use empirical verification with specified observations, instrumental response, noise model, and uncertainty or coverage requirements."
+  },
+  "references": [
+    "https://doi.org/10.1002/asna.200410267"
+  ],
+  "model_provider": "openai"
+}

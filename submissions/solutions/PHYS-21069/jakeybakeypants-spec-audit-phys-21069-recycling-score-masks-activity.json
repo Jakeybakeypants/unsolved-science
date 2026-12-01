@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21069",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-21069 does not specify whether recycling gains must respect radiological constraints. A deterministic counterexample gives two decommissioning plans the same 80% mass recovery score against a 60% baseline and the same retained mass, but one routes 2,500.75 times as much activity to recycling. This demonstrates an omission in the written criteria, not a tested bypass of the pending verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21069-recycling-score-masks-activity/verify_phys_21069.py",
+  "spec_issue": {
+    "loophole": "The title frames a nuclear decommissioning and recycling problem within Energy Systems & Power Engineering, but the catalog statement specifies no routing task or radiological constraint. The tier2_simulation criterion for the pending docker_benchmark adapter requires reproducibility or fixed-seed benchmarking and an objective baseline improvement, without identifying the metric, feasible routes, or mandatory radiological checks. A mass-recovery benchmark is therefore consistent with the written criterion. On the same conserved inventory, two routes both improve recovery from 60% to 80% and retain 200 kg, yet send 800 Bq and 2,000,600 Bq to recycling, respectively. An illustrative 1,000 Bq cap accepts the first and rejects the second. Neither Docker nor reproducibility resolves this ambiguity: both routes are deterministic, and the mass metric cannot distinguish them. The inventory and cap are synthetic, not claims about the source paper or regulatory requirements.",
+    "proposed_fix": "Define a concrete material-routing task and publish a versioned inventory, allowed routes, baseline, and exact score. For each benchmark scenario, specify the modeled radionuclides, the activity reference time and units, and applicable route-specific clearance and disposal constraints. Require complete routing and independently check material and radionuclide accounting against the reference inventory. Reject infeasible plans before comparing objective scores, and evaluate the baseline under the same rules. Keep tier2_simulation with docker_benchmark once a runnable verifier enforces these checks; until then, label the verifier as pending rather than treating reproducible baseline improvement as sufficient."
+  },
+  "references": [
+    "https://doi.org/10.1299/jsmemag.100.948_1174"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21061",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python 3.12"
+  ],
+  "model": "codex-cli",
+  "summary": "The PHYS-21061 title and Materials Science classification fit equilibrium vacancy thermodynamics. The tier3_hybrid_lab criteria and protocol_peer_review adapter leave the required observable unspecified. For two equally numerous sublattices in an ordered alloy, swapping the vacancy formation costs preserves the bulk equilibrium vacancy fraction at every temperature, reverses the predicted site preference, and changes each sublattice's vacancy fraction by more than a factor of 100 at 1000 K. The reproduction uses a synthetic equilibrium model to demonstrate the ambiguity in the published criteria.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21061-vacancy-sublattice-label-swap/verify_phys_21061.py",
+  "spec_issue": {
+    "loophole": "The two-stage criteria require reproducible screening and then lab confirmation or expert review, but neither stage specifies which observable must support a site-specific claim. A submission could claim to identify the preferred vacancy sublattice, reproduce its own equilibrium calculation, and present agreement with bulk vacancy fractions as confirmation. In the independent-site equilibrium model, the bulk fraction is the mean of the two labeled fractions. Exchanging their formation costs leaves that mean identical at every temperature, so even exact bulk data across a full temperature sweep cannot distinguish opposite site assignments. The reproduction demonstrates this ambiguity in the written criteria. It makes no assertion about the behavior of a deployed verifier.",
+    "proposed_fix": "For a site-specific vacancy benchmark, define the alloy phase, labeled sublattices, temperature range, composition or chemical-potential conditions, and required observables. For each site-preference claim, require an independently supported sublattice-sensitive observable, such as labeled site occupancies or their ratio, with a prespecified uncertainty and acceptance rule. Require expert review to check that the evidence distinguishes the proposed assignment from its swapped counterpart. Use pooled equilibrium vacancy fractions to validate pooled claims."
+  },
+  "model_provider": "openai"
+}

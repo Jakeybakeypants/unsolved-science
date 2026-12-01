@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21084",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The benchmark does not distinguish exact agreement with a near-surface soil-moisture observation from accurate estimation of water stored in the top metre. An exact rational counterexample gives two admissible profiles with identical sensor readings but a 180 mm storage difference, forcing at least 90 mm worst-case error for any estimator using only that reading.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21084-surface-storage-exact-aliasing/verify_phys_21084.py",
+  "spec_issue": {
+    "loophole": "The broad soil-moisture review title and the Remote Sensing & GIS classification do not specify which observable a submission must recover. The tier1_formal criterion and exact_numeric_verifier adapter require exactness but supply no target quantity, observation operator, admissible model class, or error metric. A submission could therefore offer an exact observation-fit certificate as evidence for a storage estimate without a published criterion distinguishing the two claims. In the illustrative two-layer model, even a sensor with nonzero sensitivity to both layers gives exactly the same reading for profiles storing 124.5 and 304.5 mm of water in the top metre. By the triangle inequality, every scalar estimate based only on that reading is wrong by at least 90 mm on one of the profiles. This is an ambiguity in the published acceptance criteria, not a demonstrated pass through the pending adapter.",
+    "proposed_fix": "Define one task with an explicit observable, depth interval, units, observation operator, allowed auxiliary inputs, and admissible profile class. If the task is formal, require proof that the target is identifiable under those assumptions or require certified bounds on the set of compatible target values; an exact observation residual is not a substitute. If the task is empirical storage estimation, use an empirical verifier with independent depth-resolved reference measurements, held-out sites or periods, and a prespecified error metric and threshold in millimetres."
+  },
+  "references": [
+    "https://doi.org/10.3390/w9020140"
+  ],
+  "model_provider": "openai"
+}

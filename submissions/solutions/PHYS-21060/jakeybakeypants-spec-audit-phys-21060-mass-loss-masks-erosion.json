@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21060",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "An exact mass-balance counterexample for the laser-cleaning entry shows that identical gravimetry at every tested dose can hide a drop from 100% to 10% true contaminant removal and an increase from 0 to 90 micrograms of substrate loss. Reproducing the same measurement in the lab does not resolve the ambiguity.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21060-mass-loss-masks-erosion/verify_phys_21060.py",
+  "spec_issue": {
+    "loophole": "The title, 'Unsolved Problems of Laser Cleaning (invited)', names a materials-engineering topic but does not identify which cleaning claim is to be verified. The tier3_hybrid_lab criteria and protocol_peer_review adapter require reproducible screening followed by lab confirmation or expert review, but do not define the cleaning observable or require a separate substrate-preservation endpoint. Thus the published criteria do not rule out screening on total coupon mass loss normalized by initial contaminant mass and confirming that same proxy in the lab. The repro constructs two nonnegative, mass-conserving responses with identical initial masses and exactly the same linear gravimetric dose-response: at the final dose both lose 100 micrograms, but one loses 100 micrograms of contaminant and no substrate, while the other loses 10 micrograms of contaminant and 90 micrograms of substrate. Both score 100% on the proxy, and they disagree on both illustrative selective-cleaning limits. This is non-identifiability in a measurement protocol left open by the written criteria, not a claim that an implemented verifier accepts either response.",
+    "proposed_fix": "Keep the materials-engineering classification, but scope a separate benchmark to a named contaminant, substrate, and selective-cleaning claim. Require a contaminant-specific residual measurement and an independently validated substrate-loss or damage assay, with prespecified sampling, detection limits, uncertainty rules, and separate acceptance thresholds for removal and preservation. Use blanks or other controls appropriate to the assays to establish that they distinguish contaminant removal from substrate loss. For a tier3_hybrid_lab result labeled experimentally confirmed, require qualifying lab data for both endpoints; label expert review without those data as review of the analytical or in-silico stage, not as experimental confirmation."
+  },
+  "references": [
+    "https://openalex.org/W594499551"
+  ],
+  "model_provider": "openai"
+}

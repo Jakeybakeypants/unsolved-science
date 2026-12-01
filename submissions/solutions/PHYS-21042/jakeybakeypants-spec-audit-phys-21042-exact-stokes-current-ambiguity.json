@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21042",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python fractions"
+  ],
+  "model": "codex-cli",
+  "summary": "PHYS-21042 assigns an exact numeric adapter and a formal verification tier to a Hinode conference proceedings volume without specifying a physical quantity to recover. An exact rational reproduction shows that two magnetostatic fields match all 25 polarization pixels in a normalized weak-field Zeeman model while reversing the inferred vertical current at every pixel.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21042-exact-stokes-current-ambiguity/verify_phys_21042.py",
+  "spec_issue": {
+    "loophole": "The title names an entire Hinode meeting proceedings volume. Physical Sciences, Physics & Astronomy, and Plasma Physics identify a broad subject, and the statement supplies no specific observable, governing assumptions, or acceptance predicate. The tier1_formal and exact_numeric_verifier labels therefore leave the scientific claim undefined. For a concrete solar-plasma example, consider inferring signed vertical current from normalized weak-field Zeeman polarization proxies Q=Bx^2-By^2, U=2BxBy, and V=Bz. In units with permeability equal to one, B=(0, x+3, 2) and B=(0, -(x+3), 2) are both divergence-free and satisfy static force balance with the same positive pressure p=20-|B|^2/2 on the sampled patch. They yield identical Q, U, and V at every point, but their vertical currents are +1 and -1. The reproduction illustrates a plausible exact observable-match rule: both candidates pass all 25 pixels, while the second has the opposite current sign at all 25 pixels and a squared current RMSE of 4. The supplied spec lists a pending verifier path, so the script demonstrates underdetermination in a concrete formalization permitted by the written criteria.",
+    "proposed_fix": "Replace the proceedings-level entry with a specific question from an identified contribution and define the unknowns, observables, forward model, domain, boundary data, and acceptance predicate before evaluating submissions. For a signed-current benchmark, supply independent orientation information or boundary conditions that distinguish the transverse branches and establish identifiability under the stated model. If only ambiguous polarization is available, accept the set of admissible signed currents or choose a demonstrably identifiable target. Use tier1_formal for a precisely stated theorem or exact synthetic instance with a verifier tied to that predicate. Use empirical validation with calibrated uncertainty and prespecified acceptance thresholds for claims about measured solar data."
+  },
+  "model_provider": "openai"
+}

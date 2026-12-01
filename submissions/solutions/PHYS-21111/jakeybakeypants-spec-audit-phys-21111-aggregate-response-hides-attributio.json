@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21111",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The endocrine-disruptor entry does not distinguish prediction of aggregate receptor activity from attribution to individual chemicals. A synthetic competitive-binding benchmark gives two incompatible attributions identical zero RMSE on both public and held-out dilutions; both beat the illustrative baseline, yet they predict 0.900 versus 0.500 activity after contaminant removal.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21111-aggregate-response-hides-attributio/verify_phys_21111.py",
+  "spec_issue": {
+    "loophole": "The title covers steroids and endocrine disruptors broadly, and the Environmental Chemistry & Pollution classification does not specify which observable or intervention the submission must predict. The tier2_simulation criterion only asks for a reproducible simulation or fixed-seed container that beats a public baseline. The docker_benchmark adapter and pending verifier path do not supply a binding metric, dataset or required outputs in the published spec. In an admissible aggregate-response benchmark, two competing full agonists with potency-normalized loads (9, 1) and (1, 9) produce exactly the same response at every common dilution because the response depends only on their sum. The repro shows both achieve zero RMSE and beat the same illustrative baseline, even on a disjoint dilution grid. Nevertheless, they attribute 10% versus 90% of agonist-bound receptors to the contaminant and predict different responses to selective removal. This demonstrates a specification gap, not an observed acceptance by a deployed verifier: neither reproducibility nor a better baseline score tells reviewers whether the submission solved aggregate prediction or identified a chemical contribution.",
+    "proposed_fix": "Replace the review-level target with a specific task and publish the docker_benchmark input/output contract, assay conditions, units, dataset splits, baseline, metric and pass threshold. If the goal is aggregate activity prediction, state explicitly that passing does not establish component attribution. If the goal is attribution or removal prediction, require independently varied mixture components or selective-removal measurements, verify that the experimental design distinguishes the target parameters under the stated model, and score component or intervention predictions on held-out conditions. Holding out additional common dilutions alone cannot resolve the demonstrated ambiguity."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.jsbmb.2014.04.013"
+  ],
+  "model_provider": "openai"
+}

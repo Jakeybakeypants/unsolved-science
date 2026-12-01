@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21074",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-21074: the entry is the title of an IAU Symposium 169 proceedings volume, not a concrete problem. It is paired with a tier1_formal / exact_numeric_verifier / zero-approximation criterion that has no target statement, so a literal verifier accepts any trivially true exact identity.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21074-proceedings-volume-no-target-vacuou/verify_phys_21074.py",
+  "spec_issue": {
+    "loophole": "PHYS-21074 wraps the title of a 1996 conference proceedings volume (IAU Symposium 169, 'Unsolved problems of the Milky Way') in a generic template statement. It defines no theorem, target quantity, reference value, input schema or acceptance predicate. The verification block requires 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation', with tier1_formal paired with adapter exact_numeric_verifier. The verifier_repo is only 'verifiers/pending/phys-21074', so no checker or ground truth exists. Consequences, shown in the repro script: (1) a literal exact-rational verifier accepts trivial identities such as 1 = 2/2, and 5000 random algebraic identities all pass, because nothing ties a submission to the Milky Way or to any open question; (2) mutually contradictory Galactic claims (Oort A-B = 27.2 vs 20 km/s/kpc) both pass; (3) the zero-approximation requirement conflicts with the empirical subject (Galactic parameters such as R0 are measured with uncertainty, so there is no unique exact value); (4) the tier is formal-proof while the adapter is a numeric checker, and a Lean file proving 1+1=2 would satisfy the criteria equally well. A volume of many unrelated papers is not a single problem.",
+    "proposed_fix": "Replace the proceedings title with one specific, mathematically well-posed question drawn from a single paper in the volume, for example a stated dynamical-model inequality or an exact derivation from a given Galactic potential. State the exact theorem or target quantity, the input schema, and a reference answer or acceptance predicate. Implement the verifier before marking the entry open, and choose one consistent tier and adapter: a Lean statement with a pinned theorem signature, or a numeric check with explicit tolerances against named observational data. Otherwise reclassify the entry as non-verifiable (a literature survey) and remove the tier1_formal label."
+  },
+  "references": [
+    "https://openalex.org/W3132391558"
+  ]
+}
