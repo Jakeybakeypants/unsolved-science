@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20414",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of SOC-20414: the entry wraps a journal-issue editorial introduction with no stated open problem. It is paired with a generic tier3_hybrid_lab / protocol_peer_review template whose criteria have no measurable acceptance condition and whose verifier is still pending. A literal implementation of the criteria accepts contradictory and empty payloads.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20414-editorial-intro-no-testable-claim/verify_soc_20414.py",
+  "spec_issue": {
+    "loophole": "SOC-20414 is the editorial 'Introduction: Scaling perspectives on grand challenges in management and organization studies'. It poses no single testable open problem. (1) The statement is a catalog template and shares zero content words with the title beyond the field labels, so nothing identifies what must be solved. (2) verification.criteria ('reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review') has no target quantity, metric, dataset, threshold, reviewer count or independence rule. (3) Tier/verifier mismatch: tier3_hybrid_lab implies wet-lab confirmation, but the source is an organization-studies editorial with no experimental or computational object. The word 'or' makes the lab stage optional. The verifier_repo is 'verifiers/pending/soc-20414', so no verifier exists, and compute_runs_on=contributor_local makes stage 1 self-reported. The repro script implements the criteria literally. Stage 1 only requires determinism, and stage 2 only needs one approval since no threshold is specified. It accepts 5 of 5 payloads, including mutually contradictory claims about scaling and well-being, an empty claim and an empty object. A correct and an incorrect submission are therefore indistinguishable.",
+    "proposed_fix": "Replace the editorial with one concrete, falsifiable question taken from the paper, such as a specific hypothesis about scaling and an organizational outcome, with a named public dataset, estimand, effect-size or error tolerance and a pre-registered analysis. Reclassify the tier to an analytical or empirical-data adapter, not tier3_hybrid_lab. Specify the expert-review stage: minimum number of independent reviewers, qualifications, a rubric and conflict-of-interest rules. Require that the verifier run on maintainer infrastructure with held-out data and ship a real verifier in place of the pending placeholder. If no such problem can be extracted, delist the entry as a non-problem."
+  },
+  "references": [
+    "https://doi.org/10.37725/mgmt.2024.10797"
+  ]
+}

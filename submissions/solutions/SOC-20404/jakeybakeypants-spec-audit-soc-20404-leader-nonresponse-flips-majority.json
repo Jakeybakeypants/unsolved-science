@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20404",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "Python 3.12"
+  ],
+  "model": "codex-cli",
+  "summary": "SOC-20404 concerns social work leaders’ perceptions of partnering with business. A synthetic census-frame reproduction shows that the same observed data, including a 40% response rate and 75% favorable responses, permit population favorability of either 30% or 90%. The published criteria omit a rule for distinguishing respondent findings from claims about the target population.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20404-leader-nonresponse-flips-majority/verify_soc_20404.py",
+  "spec_issue": {
+    "loophole": "The Social Sciences entry on leaders’ perceptions of business partnerships is classified under Political Science / Public Administration & Policy. Its tier3_hybrid_lab tier and protocol_peer_review adapter require reproducible analytical screening followed by lab confirmation or expert review, but specify neither the target population and estimand nor how the review must handle nonresponse. A contributor could reproduce a correct 75% respondent favorability estimate and present it as evidence that most eligible leaders are favorable. The reproduction fixes the frame, response flags, and answers of all respondents. Across two completions of those identical records, population favorability is 30% and 90%. Even a reviewer with every submitted record cannot determine the majority from those records alone. This demonstrates a gap in the published acceptance criteria using synthetic data.",
+    "proposed_fix": "Define the eligible leader population, time window, survey item, and estimand, and specify whether claims are respondent-only or population-level. For population claims, require the sampling frame, response accounting, and identification assumptions with a prespecified nonresponse sensitivity analysis or partial-identification bounds. Accept a population majority claim only when the lower bound, with sampling uncertainty accounted for where applicable, exceeds 50% under the prespecified sensitivity range. Require the expert-review rubric to check those conditions. If confirmation is used to resolve nonresponse, specify evidence that informs missing leader perceptions, such as an independently sampled follow-up of nonrespondents."
+  },
+  "references": [
+    "https://doi.org/10.1093/sw/swy015"
+  ],
+  "model_provider": "openai"
+}

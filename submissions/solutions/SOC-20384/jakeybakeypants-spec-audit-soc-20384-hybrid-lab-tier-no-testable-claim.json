@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20384",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of SOC-20384 (regional smart specialization, Public Administration & Policy): tier3_hybrid_lab / protocol_peer_review requires in-silico screening plus lab confirmation, yet the problem has no testable claim, no metric, and no executable verifier (verifier_repo is pending). Repro shows verdicts depend on arbitrary rubric choice.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20384-hybrid-lab-tier-no-testable-claim/verify_soc_20384.py",
+  "spec_issue": {
+    "loophole": "SOC-20384 pairs a qualitative policy/business-ethics paper (Public Administration & Policy, DOI 10.1007/s10551-023-05359-3) with tier3_hybrid_lab and adapter protocol_peer_review. (1) The statement is a catalog template: the only title content word it shares is 'policy' (from the taxonomy label); it never states a concrete problem, hypothesis, or deliverable. (2) The criteria ('reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review') contain zero numbers, thresholds, datasets, metrics, or reviewer rubric. (3) The lab stage cannot apply to a policy-translation problem, and the 'or expert review' branch makes acceptance an undefined, submitter-assertable flag, so any degenerate submission (empty, contradictory, lorem ipsum) satisfies the literal criteria under trivial stage-1 predicates. (4) verifier_repo is 'verifiers/pending', so the adapter cannot execute anything despite compute_runs_on=contributor_local. (5) Two equally valid expert rubrics (rigor vs novelty) give Cohen's kappa about 0 on 2000 simulated submissions across 5 seeds, so verdicts are not identifiable from the spec.",
+    "proposed_fix": "Replace the template with a concrete, falsifiable question from the paper (e.g. a specified set of regions/partnerships, an operationalized outcome such as partnership count or cross-sector co-funding share, and a pre-registered public dataset). Reclassify the tier to an expert-review / literature tier with no lab stage, or define an executable analytical check. Publish an explicit reviewer rubric with numeric acceptance thresholds, a minimum number of independent reviewers, and a conflict-of-interest rule; remove the undefined 'or expert review' escape hatch or make it a maintainer-set field. Ship the actual verifier in verifiers/ before opening the problem."
+  },
+  "references": [
+    "https://doi.org/10.1007/s10551-023-05359-3"
+  ]
+}

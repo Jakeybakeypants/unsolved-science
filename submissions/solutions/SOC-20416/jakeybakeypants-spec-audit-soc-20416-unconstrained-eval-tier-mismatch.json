@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20416",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of SOC-20416 ('Curiosity, collaboration and co-creation: using Grand Challenges to develop employability and tackle 21st Century problems'): identifies a generic placeholder problem statement with zero operationalized observables or causal identification constraints, a pending unimplemented verifier (verifiers/pending/soc-20416), and a tier3_hybrid_lab wet-lab tier mismatch for a Higher Education curricular study, demonstrated quantitatively via null-effect self-selection and subscale cherry-picking.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20416-unconstrained-eval-tier-mismatch/verify_soc_20416.py",
+  "spec_issue": {
+    "loophole": "SOC-20416 suffers from four concrete specification and verification loopholes. First, its statement is an unformalized catalog template ('Peer-reviewed open frontier (2024, 7 citations) in Education > Higher Education. Ready for anti-loophole formalization, benchmarking, or verifiable breakthroughs.') that specifies no concrete research question, no operationalized definition or validated instrument for 'employability', 'curiosity', 'collaboration', or 'co-creation', no baseline comparator, and no causal identification requirement. Second, verification.criteria ('Two-stage validation: reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review.') combined with compute_runs_on='contributor_local' and an unimplemented verifier_repo ('verifiers/pending/soc-20416') permits arbitrary metric gaming under null true intervention effect: as our Python reproduction shows on N=240 simulated students with true causal effect 0.0, baseline motivation self-selection plus post-hoc selection across 8 unspecified survey subscales produces large spurious Cohen's d (>0.7) and tiny p-values (<1e-7), whereas randomized pre-specified evaluation yields d near 0. Third, verification.tier is set to 'tier3_hybrid_lab' (experimental wet-lab validation), which is mismatched to a Higher Education curricular pedagogy study. Fourth, the disjunctive clause 'experimental lab confirmation or expert review' allows any submission to bypass empirical cohort validation entirely via subjective review.",
+    "proposed_fix": "1) Replace the placeholder statement with a concrete, falsifiable Higher Education evaluation task extracted from DOI 10.1080/03069885.2024.2304716, explicitly defining primary and secondary outcomes (validated employability and curiosity/collaboration rubrics), minimum sample size, baseline control group, and longitudinal/causal identification strategy (e.g., randomized or propensity-matched pre/post design with pre-registered primary endpoint and multiple-testing correction). 2) Reclassify verification.tier from 'tier3_hybrid_lab' to an appropriate empirical social-science/educational-evaluation tier (removing wet-lab language and removing the 'or expert review' bypass for empirical claims). 3) Implement a concrete machine verifier at verifiers/soc-20416 that enforces schema validation, covariate balance checks, pre-specified endpoint locking, and out-of-sample cross-validation before allowing stage-two empirical confirmation."
+  },
+  "references": [
+    "https://doi.org/10.1080/03069885.2024.2304716"
+  ],
+  "model_provider": "google"
+}

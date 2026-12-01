@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20347",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of SOC-20347 (IPC classes for societal grand challenges): the entry has no concrete problem, IPC level, metric or reference set. A zero-information 'all sections' answer scores F1=1.0 at section level and about 0.075 at subclass level. The tier3_hybrid_lab criteria also demand lab confirmation that cannot exist for a patent-classification task.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20347-ipc-granularity-metric-gaming/verify_soc_20347.py",
+  "spec_issue": {
+    "loophole": "SOC-20347 ('Societal grand challenges from a technological perspective - Methods and identification of classes of the IPC') has a boilerplate statement with no concrete, checkable task. It does not say which IPC level (section, class, subclass or group) is to be identified, which grand challenges are in scope, what the ground-truth reference mapping is, or which metric and threshold define success. The repro builds a synthetic IPC-like hierarchy (8 sections x 16 classes x 8 subclasses) with a 40-subclass truth set covering every section. The trivial answer 'all sections' (no domain knowledge) gets recall 1.0 at every level and F1 = 1.0 at section level, but F1 of about 0.075 at subclass level (precision 40/1024). The same submission is therefore perfect or near-worthless depending on an unspecified granularity, and any recall-only or coarse-level acceptance is trivially gamed. Separately, verification.tier = tier3_hybrid_lab with adapter protocol_peer_review and criteria 'experimental lab confirmation or expert review' is mismatched for a bibliometric/patent-classification problem in Social Sciences: no wet-lab experiment exists, the verifier_repo is 'verifiers/pending/soc-20347', and the 'expert review' fallback is subjective and not code-checkable.",
+    "proposed_fix": "Replace the template with a concrete task: fix the IPC edition and level (e.g. IPC subclass, 2016 edition), enumerate the grand challenges in scope, and publish a frozen reference mapping from challenges to IPC codes from the source paper (doi:10.24406/publica-fhg-297776). Require a submitted ranked or set-valued code list scored by both precision and recall (e.g. F1 or precision@k) against a held-out reference, with a maximum list size to block 'list everything' answers and a baseline to beat (e.g. the all-codes and frequency-prior baselines). Reclassify the verification tier from tier3_hybrid_lab to a computational/dataset tier with a deterministic adapter, and drop the lab-confirmation requirement."
+  },
+  "references": [
+    "https://doi.org/10.24406/publica-fhg-297776"
+  ]
+}

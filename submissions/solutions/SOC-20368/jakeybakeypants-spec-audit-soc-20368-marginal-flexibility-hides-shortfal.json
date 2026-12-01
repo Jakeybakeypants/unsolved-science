@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20368",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python exhaustive enumeration"
+  ],
+  "model": "codex-cli",
+  "summary": "SOC-20368 leaves production flexibility undefined under its tier1_formal and exact_numeric_verifier criteria. Exact enumeration shows that two manufacturing layouts tie on every single-product capacity, aggregate throughput, and machine option count, yet one misses a joint demand by one unit while the other fills it. The reproduction tests the specification ambiguity using a synthetic instance. The script was not executed and the pending verifier was not tested.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20368-marginal-flexibility-hides-shortfal/verify_soc_20368.py",
+  "spec_issue": {
+    "loophole": "The review title covers flexibility in both product design and production. The Operations & Supply Chain Management classification fits the production example, but the catalog statement does not select a flexibility construct or define an instance, constraints, or acceptance predicate. Both the formal-proof route and the exact_numeric_verifier route can therefore certify a contributor-selected proxy without establishing the intended operational claim. In the reproduction, both layouts have exact standalone capacity 2 for each product, aggregate throughput 4, and two options per machine. Joint demand (2, 1, 0, 0) lies within all the standalone limits and the aggregate limit, yet the clustered layout must leave one unit unserved because the first two products share only two unit-capacity machines. The overlapping layout meets the same demand exactly. Zero numerical error leaves this ambiguity intact.",
+    "proposed_fix": "Define a production-flexibility subproblem with a fixed planning horizon, instance format, capacities, product-machine compatibility, and required joint demand vectors or an explicitly defined demand set. For the one-period assignment model, require integer allocations on compatible edges, constrain each machine's total assigned units by its capacity, and enforce each product's demand separately within each scenario. For a universal flexibility claim, require an exact feasibility certificate for every prescribed scenario or a formal proof over the specified set. Fix the instance and acceptance predicate in the adapter and require any Lean or Coq theorem to state the same predicate. Specify product-design flexibility separately if it is also in scope."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.procir.2023.05.003"
+  ],
+  "model_provider": "openai"
+}

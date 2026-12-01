@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20340",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of SOC-20340 ('Fit for solving the grand challenges? From organization design choices to ecosystem solutions'): the tier3_hybrid_lab / protocol_peer_review criteria are a generic template with no observable, threshold or aggregation rule. The lab arm is an optional OR, the verifier is a pending placeholder, and the Social Sciences topic has no lab assay. A stdlib-only script demonstrates each gap.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20340-vacuous-hybrid-lab-peer-review-crit/verify_soc_20340.py",
+  "spec_issue": {
+    "loophole": "SOC-20340 pairs a management-science paper title (organization design 'fit' for grand challenges) with a generic template: tier3_hybrid_lab, adapter protocol_peer_review, and criteria 'reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review'. (1) The statement poses no question, and neither the statement nor the criteria operationalize 'fit', 'grand challenge' or 'ecosystem solution'; the criteria contain no digits, thresholds, metrics, baselines or pass/fail rule. (2) Stage 2 is 'lab confirmation OR expert review', so the lab arm is optional, and an organizational-behavior problem has no wet-lab assay, which makes the hybrid_lab tier mismatched. Expert review alone passes. (3) Stage 1 only requires 'reproducible' screening. The repro shows that two hard-coded, input-independent scripts with opposite conclusions (fit=0.93 vs fit=0.07) are both perfectly reproducible and so satisfy it. (4) The expert-review aggregation rule is unspecified: for the same submission with per-reviewer accept probability 0.5 and 3 reviewers, acceptance is 0.875 under any-one, 0.5 under majority and 0.125 under unanimity, a spread of 0.75 set purely by the verifier's choice. (5) verifier_repo is 'verifiers/pending/soc-20340', a placeholder, so no executable check exists, and compute_runs_on is contributor_local, so results are self-reported.",
+    "proposed_fix": "Replace the template with a concrete, falsifiable target from the source paper (doi 10.1007/s41469-023-00148-8), for example a defined construct for 'fit' (a measurable organization-design vector and an outcome variable) with a pre-registered hypothesis, dataset, effect-size threshold and baseline. Re-tier the problem to an empirical or expert-review tier without a lab, or make any lab/field replication mandatory (AND, not OR). Specify the reviewer panel size, rubric and aggregation rule (e.g. at least 3 independent reviewers, majority with a written rubric). Require stage-1 screens to be run on held-out inputs and to show input-dependent output. Provide a real verifier in place of verifiers/pending."
+  },
+  "references": [
+    "https://doi.org/10.1007/s41469-023-00148-8"
+  ]
+}

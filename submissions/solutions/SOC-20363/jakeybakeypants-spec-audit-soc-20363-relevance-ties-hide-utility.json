@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20363",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "A deterministic multimedia retrieval counterexample yields ideal topical nDCG@2 for two rankers on every query while a switch between them raises pooled task success from 20% to 80% and drops audio-description task success from 100% to 0%. SOC-20363's two-stage review criteria leave both the utility endpoint and the aggregation rule unspecified.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20363-relevance-ties-hide-utility/verify_soc_20363.py",
+  "spec_issue": {
+    "loophole": "The title asks to bridge the multimedia retrieval utility gap. In the stated Library & Information Science domain, topical relevance and a user's ability to use a retrieved item are distinct observables. The tier3_hybrid_lab criteria and protocol_peer_review adapter require reproducible screening followed by lab confirmation or expert review, but specify no user task, utility endpoint, target task distribution, or acceptable loss on a task stratum. The synthetic reproduction holds each query's topical grades fixed and swaps equally relevant captioned and audio-described clips. With a first-result inspection budget and an 80:20 task mix, both rankers reach nDCG@2 of 1 on every query. Selecting the ranker with higher pooled task success gains 60 percentage points while eliminating every success in the audio-description stratum. A screening report can therefore show ideal relevance and a large aggregate utility gain while hiding complete failure on a defined user need. This is a counterexample to the sufficiency of the written criteria, not a claim that a live verifier accepted it.",
+    "proposed_fix": "Specify a benchmark of multimedia user tasks, the inspection budget or interaction protocol, a task-completion endpoint, baseline, and target population. Prespecify task strata and aggregation weights, and require a minimum overall improvement plus explicit non-inferiority margins for named critical strata. Require per-stratum estimates and uncertainty on held-out tasks. Retain topical ranking metrics as diagnostics. For tier3_hybrid_lab, require independent user-task measurement for empirical utility claims and use expert review to assess the protocol and evidence. If expert review alone is sufficient for an analytical result, define a separate acceptance route with an explicit mathematical claim."
+  },
+  "model_provider": "openai"
+}

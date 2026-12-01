@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20352",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of SOC-20352 ('Tidying Up the Concept of Grand Challenges: A Bibliometric Analysis'): the entry is a bibliometric literature study but is assigned tier3_hybrid_lab with a protocol_peer_review adapter whose verifier is a pending placeholder; it has no concrete problem, corpus, query, metric or acceptance threshold, so contradictory claims pass and results are tunable.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "SOC-20352 pairs a bibliometric/conceptual literature study (Social Sciences > Organizational Behavior) with verification.tier 'tier3_hybrid_lab' and criteria demanding 'experimental lab confirmation or expert review' after 'in-silico / analytical screening'. No lab experiment exists for a bibliometric analysis, so the tier is a catalog-template mismatch. The adapter 'protocol_peer_review' points to verifiers/pending/soc-20352 (a placeholder), and the statement is boilerplate that names no concrete open problem. None of the parameters that identify a bibliometric result is specified (database, query string, date window, counting method, clustering metric, threshold, expected output). The attached repro shows: (1) 0 of 6 identifying parameters are present; (2) a checker derived from the criteria text accepts mutually contradictory claims ('3 clusters' vs '11 clusters') and even an empty claim, because the 'expert review' alternative is non-operational; (3) on a synthetic keyword co-occurrence corpus the number of 'conceptual clusters' can be set to nearly any value by changing only the co-occurrence threshold, and varies across corpus draws at a fixed threshold. A submitter can therefore engineer any pre-chosen taxonomy and still satisfy the criteria.",
+    "proposed_fix": "Reclassify the verification tier from tier3_hybrid_lab to an analytical or literature-based tier, and remove the 'experimental lab confirmation' clause. Replace the boilerplate statement with a concrete task: a fixed corpus (e.g. an OpenAlex snapshot ID and an exact query string for 'grand challenge(s)'), a date window, a counting method, a specified clustering or co-citation algorithm with fixed hyperparameters and seed, and a target output (e.g. cluster assignments scored against a held-out expert-coded gold set with a stated minimum ARI or NMI). Implement a real verifier in place of the verifiers/pending placeholder that recomputes the metrics and rejects payloads lacking these parameters."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20352-tier3-lab-mismatch-bibliometric/verify_soc_20352.py",
+  "references": [
+    "https://doi.org/10.37725/mgmt.2024.8884"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20342",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of SOC-20342 ('How Digital Inclusion Can Help Solve Grand Challenges'): identifies three concrete specification loopholes: (1) a generic 18-word OpenAlex template statement with no defined observables, dataset, or causal estimand, enabling confounder-driven sign reversal (both naive beta > +0.5 and adjusted beta < -0.2 at p < 1e-6) and >50% false-positive screening via proxy shopping across M=20 unspecified indicators; (2) a tier/domain mismatch assigning a macro-level Economic Sociology topic to tier3_hybrid_lab ('experimental lab confirmation') with an unimplemented verifier (verifiers/pending/soc-20342); and (3) contributor_local analytical screening with no preregistered schema or baseline.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20342-missing-estimand-tier-mismatch/verify_soc_20342.py",
+  "spec_issue": {
+    "loophole": "SOC-20342 suffers from three concrete, code-demonstrable specification defects. First, its statement is an 18-word generic OpenAlex catalog placeholder ('Peer-reviewed open frontier (2021, 14 citations) in Sociology > Economic Sociology...') that defines neither 'Digital Inclusion' (treatment D), 'Grand Challenges' (outcome Y), unit of analysis, conditioning covariates W, nor a causal estimand. As demonstrated in the attached stdlib verification script, omitting a baseline socioeconomic confounder W causes the naive estimator (beta > +0.5, p < 1e-6) and the confounder-adjusted estimator (beta < -0.2, p < 1e-6) to yield statistically significant effects of opposite signs, while selecting the best of M=20 post-hoc outcome proxies under a pure null inflates false-discovery screening pass rates from 5% to >60%. Second, the verification block assigns tier3_hybrid_lab ('experimental lab confirmation') and protocol_peer_review to a macro-sociological essay/literature topic with no defined wet-lab or field-experimental falsification protocol. Third, verifier_repo points to an unimplemented placeholder ('verifiers/pending/soc-20342') with compute_runs_on set to contributor_local, leaving stage-1 analytical screening completely unconstrained.",
+    "proposed_fix": "Replace the generic OpenAlex summary with a concrete, falsifiable empirical or formal problem extracted from doi:10.24451/arbor.15830: (1) explicitly specify the unit of analysis, treatment operationalization D, primary outcome Y, identification strategy (causal DAG / conditioning set W / panel or natural experiment), and preregistered multiple-testing correction; (2) reclassify verification.tier from tier3_hybrid_lab to an appropriate empirical/observational or field-RCT social-science tier rather than experimental lab confirmation; and (3) implement a deterministic verifier in verifiers/soc-20342 that validates predictions against a fixed public dataset hash and held-out split."
+  },
+  "references": [
+    "https://doi.org/10.24451/arbor.15830"
+  ]
+}

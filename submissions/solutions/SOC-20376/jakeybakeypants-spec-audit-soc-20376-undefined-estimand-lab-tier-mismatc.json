@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20376",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of SOC-20376 (economic analysis of 'grand challenges' and business continuity): the entry pairs a social-science/business topic with tier3_hybrid_lab and a generic template criterion, and never defines an estimand. A stdlib-only simulation shows two plausible operationalisations (survival rate vs survivor-only profitability) give opposite, highly significant signs.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20376-undefined-estimand-lab-tier-mismatc/verify_soc_20376.py",
+  "spec_issue": {
+    "loophole": "SOC-20376 has three defects. (1) Tier/domain mismatch: a Social Sciences / Entrepreneurship & Innovation problem is assigned verification.tier 'tier3_hybrid_lab' with the generic criterion 'reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review'. No wet-lab stage exists for firm-level economics, verifier_repo is 'verifiers/pending/soc-20376', and protocol_peer_review is not a machine check, so nothing is mechanically verifiable. (2) The statement is a catalog template with no concrete open problem. 'Impact of grand challenges on sustainability and business continuity' has no defined exposure, outcome, population, dataset, estimand, effect-size threshold or tolerance. (3) Because the estimand is unidentified, the metric can be gamed. The repro simulates firms with a true shock effect of -0.05 on profitability. Survival rate (continuity) falls significantly, while profitability among survivors rises significantly because survivorship selects resilient firms. Both readings satisfy the vague criterion yet reach opposite conclusions. With small samples, many seeds yield a significant spurious benefit, so seed or metric shopping is possible.",
+    "proposed_fix": "Replace the template with one concrete, self-contained problem. Define the exposure (a specific grand-challenge shock, e.g. a named pandemic or sanction event), the unit of analysis and a fixed public panel dataset with hash. Pre-register one primary estimand for continuity (e.g. hazard ratio of exit) with a selection-aware handling of survivor-only outcomes. Set acceptance thresholds and confidence-interval requirements. Switch the verifier to an analytical or empirical tier with a runnable checker in verifiers/, require multiple seeds or bootstrap, and remove the lab-confirmation stage."
+  },
+  "references": [
+    "https://doi.org/10.24891/ea.19.12.2253"
+  ]
+}

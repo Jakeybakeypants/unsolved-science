@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20372",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The title and Social Sciences / Criminal Law & Criminology classification motivate a juvenile-justice program evaluation, but the tier3_hybrid_lab criteria and protocol_peer_review adapter do not distinguish a reproducible association from an identified causal effect. For an illustrative 12-month juvenile-justice re-referral endpoint, two synthetic cohorts have exactly the same observed treatment and outcome data and a 20-percentage-point apparent benefit, yet their true treatment effects are opposite: a 30-point benefit and a 30-point harm.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20372-treatment-effect-sign-ambiguity/verify_soc_20372.py",
+  "spec_issue": {
+    "loophole": "The catalog statement does not specify a research question, and the two-stage criterion requires reproducible analysis followed by lab confirmation or expert review without specifying what evidence the reviewer must reject. In particular, it does not require a causal estimand or an identification design for claims that Family Centered Treatment improves juvenile-justice outcomes. The repro assigns binary potential outcomes in two different ways while preserving the entire observed treatment-by-outcome table: 100/500 events for treatment and 200/500 for the comparator. A perfectly reproducible comparison reports a 20-point lower observed risk in both worlds, with a nominal association interval excluding zero. The cohort causal differences are minus 30 and plus 30 percentage points; consistency alone gives sharp bounds of minus 60 to plus 40 points. Expert review of that same evidence cannot distinguish the worlds. This is a gap in the published acceptance criteria, not a claim about the source paper's data or a demonstrated acceptance by the pending verifier.",
+    "proposed_fix": "State whether the benchmark assesses description, prediction, or a causal policy effect. For a causal task, prespecify the eligible population, the intervention and comparator policies, assignment and time zero, the estimand, and endpoint definitions and follow-up. Measure custody exposure separately from re-referral and specify how differential opportunity for re-referral and incomplete follow-up enter the estimand. Require a randomized design with analysis by assigned policy or a justified quasi-experimental identification strategy with explicit assumptions and sensitivity or partial-identification bounds. Do not accept a directional causal claim if the required uncertainty assessment permits both benefit and harm. In protocol_peer_review, make these evidence checks explicit and define tier-3 confirmation as a suitable field evaluation or independent validation of an identifying study, not merely rerunning the analysis or obtaining expert sign-off."
+  },
+  "references": [
+    "https://doi.org/10.1177/1049731517730127"
+  ],
+  "model_provider": "openai"
+}

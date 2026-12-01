@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20396",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "SOC-20396 does not distinguish observational prediction from causal effects. An exact-rational repro constructs two models with identical observable data laws, a +0.50 observed risk difference and 75% optimal prediction accuracy in both, but intervention effects of +0.50 and -0.10. Independent observational replication cannot distinguish them.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20396-causal-sign-not-identified/verify_soc_20396.py",
+  "spec_issue": {
+    "loophole": "The title is consistent with the Social Sciences / Sociology / Race & Ethnicity classification, but 'implications' does not specify whether the target is descriptive, predictive, or causal. The tier3_hybrid_lab criteria paired with protocol_peer_review require reproducible screening and either lab confirmation or expert review; they specify neither a causal estimand nor evidence that would identify it. A submission can therefore present a reproducible association as evidence of a beneficial causal effect without violating an explicit identification criterion. The synthetic repro gives the two models exactly the same joint distribution of binary attitude and outcome, with treatment overlap in every stratum, yet opposite intervention signs. Even infinite held-out observational data or independent replication of that same design cannot distinguish them. This is an ambiguity in the published criteria, not a claim that an implemented adapter accepts the submission or that the source paper makes the synthetic causal claim.",
+    "proposed_fix": "Extract one concrete question from the source and specify the attitude instrument, primary endpoint, target population, time horizon, and estimand. For an observational prediction track, set held-out sampling, baseline, scoring metric, and acceptance threshold in advance, and explicitly prohibit causal conclusions from predictive scores. For a causal track, define a feasible intervention and comparator and require an identifying design with stated assumptions and uncertainty criteria. A randomized program can identify its intention-to-treat effect; do not count that as the effect of changing attitudes without a separate identification argument. Require protocol reviewers to check identification before accepting causal claims, and do not treat confirmation of an observational association as a substitute."
+  },
+  "references": [
+    "https://doi.org/10.1891/2474-8684.1.2.104"
+  ],
+  "model_provider": "openai"
+}

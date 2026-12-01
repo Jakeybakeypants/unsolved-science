@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20381",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "Python 3.12 exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "SOC-20381 does not distinguish prediction of innovation outcomes from identification of a policy effect. An exact synthetic counterexample gives two models with the same full observed distribution and identical predictive validation scores, yet average causal effects of +12.5 and -12.5 percentage points. The audit demonstrates a gap in the stated criteria, not a bypass of a deployed verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20381-policy-effect-sign-ambiguity/verify_soc_20381.py",
+  "spec_issue": {
+    "loophole": "The title, 'Grands Challenges et politiques publiques d’innovation : un état des lieux', frames a survey in Social Sciences / Economic Sociology. The catalog statement does not choose between an evidence synthesis, a predictive benchmark, and a causal policy question. The tier3_hybrid_lab criteria and protocol_peer_review adapter specify a reproducible analytical screen followed by lab confirmation or expert review, but do not require that either stage distinguish an observed association from a policy effect. For a causal-effect submission, the artifact shows the concrete consequence: with positive adoption probabilities in both latent strata, two models agree on every cell of the observed adoption/outcome distribution and hence on any population predictive score based only on those observables. Both show an observed gain of 12.5 percentage points, but the true effects have opposite signs. More held-out data from that distribution cannot adjudicate the sign. The written criteria omit the check that would prevent observational predictive success from being credited as evidence of causal benefit; this is not a claim that an actual reviewer would accept either model.",
+    "proposed_fix": "Declare whether the benchmark tests evidence synthesis, prediction, or causal policy evaluation before accepting submissions. For a causal benchmark, prespecify the intervention, comparator, units, outcome, time horizon, target population, and estimand. Require expert review to check an identification argument tied to the actual design, such as randomized assignment or a justified quasi-experiment with explicit assumptions and sensitivity analysis. If admissible effects span both signs, report the direction as unidentified rather than awarding causal credit for predictive fit. If the intended task is a state-of-the-field review, use a review rubric that fixes search, inclusion, evidence coding, and independent adjudication instead of treating generic lab confirmation as the verification target."
+  },
+  "references": [
+    "https://doi.org/10.3917/inno.074.0005"
+  ],
+  "model_provider": "openai"
+}

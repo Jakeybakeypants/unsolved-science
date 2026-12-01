@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20332",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of SOC-20332 (business model innovation / transition management for re-use centers): tier3_hybrid_lab + protocol_peer_review is mismatched with a qualitative Social Sciences topic. The criteria 'S1 and (lab OR expert review)' are vacuously satisfiable, contain no numeric parameters, and leave reviewer panel, quorum and rubric unspecified. The verifier is only a pending stub.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "SOC-20332 has no concrete problem statement; it is the generic catalog template. Its verification block (tier3_hybrid_lab, adapter protocol_peer_review, verifier_repo verifiers/pending/soc-20332) has four defects. (1) Tier/domain mismatch: a 'hybrid lab' tier is applied to a qualitative strategic-management / social-enterprise topic with no wet-lab observable, so the 'experimental lab confirmation' arm cannot be exercised. (2) The criterion has the logical form S1 AND (LAB OR EXPERT). The OR lets a submission pass with zero experimental data on one unrubriced expert approval. The attached script enumerates the truth table and shows the combination (S1=True, LAB=False, EXPERT=True) is accepted. (3) S1, 'reproducible in-silico / analytical screening', names no observable, dataset, target or threshold, so a deterministic no-op script satisfies it. The criteria text contains 0 digits and no metric, tolerance, rubric or quorum. (4) Panel size, quorum and leniency are unidentified. The script shows that the pass-rate for garbage submissions ranges from about 0.028 (reviewer leniency 0.1, majority of 3) to about 0.99 (leniency 0.9, any-1-of-5), so acceptance is set by unspecified reviewer parameters rather than problem content. The verifier is a pending stub and compute_runs_on is contributor_local, so nothing independent checks the result.",
+    "proposed_fix": "Replace the template statement with one concrete, falsifiable question from the source paper, for example 'which transition-management intervention variables predict re-use center business-model adoption', with a stated dataset or coding scheme. Reclassify the tier to a non-lab expert-review or empirical-social-science tier. Change the criterion to a mandatory conjunction (S1 AND EXPERT_PANEL). Define a fixed rubric, a panel of at least 3 independent reviewers with a stated quorum and inter-rater agreement threshold (e.g. Krippendorff alpha >= 0.67), and a preregistered, machine-checkable S1 artifact such as a coding spreadsheet with pre-specified statistics. Ship a real verifier in place of verifiers/pending/."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20332-hybrid-lab-tier-vacuous-peer-review/verify_soc_20332.py",
+  "references": [
+    "https://doi.org/10.1108/jgr-03-2014-0012"
+  ]
+}

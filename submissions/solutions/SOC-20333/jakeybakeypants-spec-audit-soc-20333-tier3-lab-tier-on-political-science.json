@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20333",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of SOC-20333 (Malaysian local government strategy and governance paper): tier3_hybrid_lab demands lab confirmation for a Political Science topic, the statement is title-independent boilerplate, the verifier is a pending placeholder, and the peer-review decision rule is unspecified. A script shows a null submission is accepted with probability from 0.03 to 0.97 depending on the reading.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20333-tier3-lab-tier-on-political-science/verify_soc_20333.py",
+  "spec_issue": {
+    "loophole": "SOC-20333 has four defects, shown by artifacts/verify_soc_20333.py. (1) Tier/domain mismatch: verification.tier is tier3_hybrid_lab and criteria require 'reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review'. The field is Political Science / Public Administration & Policy, and the title describes strategy and governance traditions in Malaysian local government, a topic with no lab assay. Stage 2 is the disjunction 'lab confirmation OR expert review', so it reduces to an unspecified expert opinion. (2) The statement is generic boilerplate: none of the title's content words (Malaysian, governance, local, development, etc.) appear in it. Its only numbers are bibliometric metadata (2021, 16 citations). It states no research question, variable, estimand, dataset, or falsifiable claim, and the criteria contain zero numeric thresholds, tolerances, sample sizes, or rubric items. (3) The verifier is a placeholder: verifier_repo is 'verifiers/pending/soc-20333', and adapter protocol_peer_review has no executable check, reviewer count, quorum, or rubric. The 'in-silico screening' stage has no defined input or output, so a submission with no computation can satisfy it. (4) Because the decision rule is unspecified, the verdict is arbitrary. Under a null (boilerplate) submission where each of 5 reviewers approves with p=0.5, 'any approval' accepts with probability 0.969, majority 0.5, and unanimity 0.031. All three are equally consistent with the spec, a spread of about 0.94. This makes the 'verified' status non-reproducible and open to gaming by choosing reviewers or the rule.",
+    "proposed_fix": "Re-tier the problem (for example to an expert-review or qualitative-rubric tier) and remove the lab-confirmation language. Replace the boilerplate statement with one concrete, source-derived question from the paper (a named case, constructs, and a specific falsifiable claim or coding scheme). Publish a machine-readable rubric with explicit items and numeric thresholds, a fixed reviewer count and quorum (for example 3 independent blind reviewers, 2/3 approval, with inter-rater agreement reported as Cohen's or Fleiss' kappa >= a stated value), and require cited evidence (documents, interviews, datasets) as the submission payload. Replace the 'pending' verifier_repo with an actual verifier that checks payload schema and rubric completeness. Add negative controls so empty or boilerplate submissions score below the pass threshold."
+  }
+}

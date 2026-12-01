@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20405",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "summary": "Spec audit of SOC-20405 (JRC 'Final report on the collection of patents and business indicators by economic sector'): the title is a completed data-collection deliverable, the statement is a generic catalog template, the lab-based tier3_hybrid_lab does not fit Social Sciences patent data, and the protocol_peer_review criteria have no rubric or threshold, so content-free text passes.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20405-tier-adapter-mismatch/verify_soc_20405.py",
+  "spec_issue": {
+    "loophole": "SOC-20405 has four defects, demonstrated by the repro script. (1) The title is a 'Final report' on data collection (patents and business indicators by sector). It is a finished deliverable and states no unresolved, falsifiable question. (2) The statement is a generic template ('Peer-reviewed open frontier (2017, 8 citations) in ...'). Apart from the subfield name it shares no content tokens with the title, and it is identical to an unrelated same-subfield entry once digits are masked. (3) The tier is tier3_hybrid_lab and the criteria demand 'experimental lab confirmation or expert review'. A Social Sciences patent and indicator dataset has no wet-lab observable, so stage 2 reduces to an unqualified 'expert review'. The criteria contain no numbers, thresholds, metrics, rubric, reviewer count or qualification, and verifier_repo is a 'pending' placeholder. (4) The only machine-readable content is the criteria text, and a keyword check against it is passed by content-free boilerplate and by nonsense, while genuine analytical work worded differently fails. Nothing distinguishes a substantive submission from a vacuous one.",
+    "proposed_fix": "Replace the catalog entry with a concrete, falsifiable question taken from the report, for example reproducing sector-level patent counts per NACE code from a named public patent dataset (PATSTAT or OpenAlex) within a stated tolerance of the published figures, or testing a specified relationship between sectoral patenting and business indicators with a stated estimator and significance level. Downgrade the tier to an in-silico or data-reproduction tier with a deterministic adapter that scores against a fixed reference table, and remove the wet-lab stage. If protocol_peer_review is kept, specify a rubric, a minimum number of qualified reviewers, a pass threshold and conflict-of-interest rules, and replace the 'pending' verifier_repo with working code."
+  },
+  "model_provider": "anthropic"
+}

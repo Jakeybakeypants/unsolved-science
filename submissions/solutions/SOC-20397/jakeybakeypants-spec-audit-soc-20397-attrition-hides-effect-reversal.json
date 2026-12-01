@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20397",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "SOC-20397's title identifies a curriculum topic but not an outcome, target population, or estimand. Its tier3_hybrid_lab criteria, paired with protocol_peer_review, specify a two-stage review process but no rule for missing outcomes. A synthetic randomized evaluation of a nanotechnology social studies unit demonstrates the consequence: the same reviewable records and +10-point complete-case result are compatible with a +20-point benefit or a −4-point harm across all randomized students.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20397-attrition-hides-effect-reversal/verify_soc_20397.py",
+  "spec_issue": {
+    "loophole": "The written criteria require reproducible screening and experimental confirmation or expert review, but do not specify which students count toward a curriculum-effect claim or how missing posttests affect acceptance. A contributor could present a complete-case result as a benefit for the whole randomized cohort. The repro constructs paired randomized evaluations on a 0–100 scale with equal 20% missingness in both arms. The two worlds have identical assignments, observed scores, and missingness flags, but opposite cohort average treatment effects. The sharp bounds in the paired construction are −12 to +28 points. Repeating the randomization leaves the ambiguity intact. This is a gap in the published acceptance criteria, not a claim that a deployed verifier accepts the artifact.",
+    "proposed_fix": "For an intervention-effect benchmark, specify the nanotechnology social studies unit, comparator, target student population, scoring rubric, follow-up time, and all-randomized-students estimand. Require both review stages to report arm-level enrollment and missing outcomes and to distinguish complete-case results from cohort effects. Prespecify a minimum benefit threshold and a missing-data sensitivity rule, including how sampling uncertainty enters the decision. Do not confirm a benefit if the prespecified uncertainty or sensitivity interval crosses the threshold; any assumptions used to narrow that interval must be stated and justified. Apply the same acceptance rule whether stage two uses experimental confirmation or expert review."
+  },
+  "references": [
+    "https://doi.org/10.66392/003777213814722619"
+  ],
+  "model_provider": "openai"
+}

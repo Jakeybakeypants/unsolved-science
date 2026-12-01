@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20410",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "SOC-20410's fixed-seed acceptance criterion does not distinguish a generalizable global-public-good provision rule from a lookup table fitted to disclosed scenarios. In a two-country welfare simulation, the table attains the public batch's oracle score, yet loses about three welfare units per scenario against the same baseline on a fresh seed. This is a counterexample to the written criterion, not a claim about the pending verifier's implementation.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20410-public-seed-welfare-overfit/verify_soc_20410.py",
+  "spec_issue": {
+    "loophole": "The title and Social Sciences > Economics > Public Economics classification identify a research area, but the statement does not define a provision decision, its information constraints, or an evaluation distribution. The tier2_simulation criterion expressly permits a fixed-seed container to beat a public baseline without requiring evaluation on unseen draws. Neither docker_benchmark nor the pending verifier path specifies a holdout. The repro instantiates a binary two-country public good with total benefit 6 and independent hidden costs of 1 or 8 per country. The baseline of never providing is optimal in expected welfare when costs are hidden and the only public input is an independent scenario tag. A submitted rule can nevertheless memorize the oracle action for each disclosed tag and default to provision for unseen tags. It reaches the exact oracle score on the public batch, without reading costs during evaluation, but loses exactly 3 welfare units in expectation on unseen tags. Repeating the disclosed batch inside Docker reproduces the apparent improvement rather than testing it.",
+    "proposed_fix": "Define a concrete public-goods task with admissible decision-time information, feasible mechanisms, welfare and budget accounting, a scenario distribution, and a versioned baseline. Keep public fixed seeds for debugging and replication only. Commit the candidate before drawing evaluator-controlled holdout scenarios, and expose only admissible inputs to the candidate. Score candidate and baseline on the same hidden draws and require a preregistered positive margin with a paired uncertainty bound across independent scenarios. Record evaluation seeds for replay after scoring and rotate them for later submissions. Mark the adapter pending until it enforces this protocol."
+  },
+  "references": [
+    "https://doi.org/10.2139/ssrn.1889357"
+  ],
+  "model_provider": "openai"
+}

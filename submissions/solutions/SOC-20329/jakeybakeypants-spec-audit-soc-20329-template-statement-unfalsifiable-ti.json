@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20329",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of SOC-20329 ('Planetary Grand Challenges: A Call for Interdisciplinary Partnerships'): the statement is a catalog template with no concrete problem, the tier3_hybrid_lab / protocol_peer_review verification has no executable verifier or acceptance predicate, and the lab stage cannot apply to a management-domain problem. Contradictory claims therefore receive the same verdict. Reproduced by a script.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "Verified by artifacts/verify_soc_20329.py. (1) The statement is a pure function of (year, citations, field, subfield). It shares zero content words with the title, so it names no concrete open problem. Any paper in the same bucket gets the identical text. (2) verification.criteria ('reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review') has no metric, threshold, dataset, input schema or pass level. verifier_repo is the placeholder 'verifiers/pending/soc-20329'. (3) The logic is Stage1 AND (lab OR expert). Stage 1 is undefined, so it is trivially assertable. For a Business & Management / Organizational Behavior problem no lab experiment exists, so tier3_hybrid_lab collapses to a self-asserted 'expert review' flag. In the enumerated truth table, 100% of the passing combinations (2 of 2 in the script's enumeration) have lab=False once stage 1 is asserted. (4) Because the payload has no schema, mutually contradictory claims ('partnerships improve outcomes' vs 'worsen outcomes' vs 'zero effect') get an identical PASS verdict, so the spec is unfalsifiable and gameable. (5) The tier is 'hybrid_lab' and the adapter is human peer review, yet compute_runs_on is 'contributor_local', so there is nothing to run locally.",
+    "proposed_fix": "Replace the template statement with one concrete, falsifiable question extracted from the source paper, for example a specific hypothesis about interdisciplinary partnership structure and a measurable outcome. Reclassify the tier to a social-science-appropriate one (e.g. a literature or empirical-data adapter) and drop the lab stage. Define a payload schema (dataset or public cohort, estimand, effect-size or error threshold, pre-registered analysis, and a hold-out or replication requirement). Ship a real verifier in verifiers/soc-20329 instead of the pending placeholder. Make the peer-review stage an AND with named reviewer criteria, not an OR with an unverifiable lab branch."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20329-template-statement-unfalsifiable-ti/verify_soc_20329.py",
+  "references": [
+    "https://doi.org/10.24926/ijps.v6i1.1976"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20408",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of SOC-20408 ('Workshop on the Implementation of the Grand Challenges'): the source DOI 10.1093/icb/icq138 belongs to the journal Integrative and Comparative Biology, yet the entry is classified as Social Sciences / Business & Management / Organizational Behavior. The statement is a generic template with no concrete problem, and the tier3_hybrid_lab / protocol_peer_review pairing points to a pending verifier that cannot check anything.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20408-domain-mismatch-no-concrete-problem/verify_soc_20408.py",
+  "spec_issue": {
+    "loophole": "Three defects. (1) Domain misclassification: the source DOI 10.1093/icb/icq138 uses the 'icb' journal code of Integrative and Comparative Biology, a biology journal, and the title matches a grand-challenges workshop report for organismal biology. The catalog files it under Social Sciences > Business & Management > Organizational Behavior & Human Resources (OpenAlex topic T12766), which looks like a topic-assignment error. (2) No concrete problem: the statement is a catalog template that shares zero tokens with the title and contains no objective, quantity, or acceptance condition. The source is a workshop report with no single formal open problem. (3) Tier/verifier mismatch: tier3_hybrid_lab requires an in-silico stage followed by lab confirmation or expert review, but the adapter is protocol_peer_review and verifier_repo is the placeholder verifiers/pending/soc-20408. No machine-checkable stage exists, so any payload is equally acceptable or unacceptable. The attached script demonstrates all three checks.",
+    "proposed_fix": "Verify the source and reclassify the entry to a biology field (e.g. Zoology / Organismal Biology) or drop the OpenAlex T12766 mapping. Replace the template statement with one concrete, self-contained question from the source, with explicit acceptance criteria. Then either supply a real verifier under verifiers/ or downgrade the tier to an expert-review-only tier with a stated rubric, rather than claiming a hybrid in-silico plus lab pipeline."
+  },
+  "references": [
+    "https://doi.org/10.1093/icb/icq138"
+  ]
+}

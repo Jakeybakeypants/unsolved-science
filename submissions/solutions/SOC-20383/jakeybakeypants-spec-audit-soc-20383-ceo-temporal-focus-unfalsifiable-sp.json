@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20383",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of SOC-20383 (CEO temporal focus and grand-challenge interpretation, water scarcity): the generic tier3_hybrid_lab / protocol_peer_review template demands in-silico screening and lab confirmation for an archival management-science question, defines no observable, dataset or threshold, and leaves the causal claim unidentified. A stdlib-only repro demonstrates both identifiability failure and a roughly 64% false-positive rate under unconstrained operationalization.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "SOC-20383 has no problem statement beyond a catalog template and no testable claim. (1) Tier/verifier mismatch: tier3_hybrid_lab requires 'in-silico screening followed by experimental lab confirmation', but the problem is a Strategic Management / Social Sciences question about CEO temporal focus and firms' identification of water scarcity as a grand challenge. No lab assay or in-silico screen exists, and verifier_repo is 'pending'. The adapter protocol_peer_review reduces to subjective expert opinion. (2) The criteria text contains zero numbers, metrics, datasets, effect sizes or thresholds; the repro shows it names none of CEO, water, temporal focus or grand challenge. (3) Identifiability: 'CEO temporal focus' (a latent trait, typically text-proxied) and 'identification/interpretation of grand challenges' are not operationalized. A purely causal model (F causes I with effect 0.30) and a pure-confounder model (firm water exposure drives both, true causal effect 0) produce the same observable correlation (0.30), so an association-based submission cannot support the causal claim the title implies. (4) Metric gaming: with no fixed measure or pre-registration, a contributor can choose among K=20 plausible operationalizations; the repro shows a truly null effect yields p<0.05 in about 64% of simulated studies (vs about 5% for one pre-specified measure).",
+    "proposed_fix": "Replace the template with a concrete, falsifiable problem: fix the sample frame (e.g. firms in water-stressed industries, dates), a pre-registered operationalization of CEO temporal focus (named text measure and source documents) and of grand-challenge identification (coded outcome), plus the estimand (causal vs associational) with required controls or an instrument for firm water exposure. Specify numeric acceptance criteria (effect size, CI, multiple-comparison correction across all tried specifications) and a hold-out sample or replication dataset. Change the tier and adapter to a computational or archival-data replication tier with an automated verifier, instead of lab confirmation plus peer review."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20383-ceo-temporal-focus-unfalsifiable-sp/verify_soc_20383.py",
+  "references": [
+    "https://doi.org/10.1016/j.jclepro.2023.137041"
+  ]
+}
