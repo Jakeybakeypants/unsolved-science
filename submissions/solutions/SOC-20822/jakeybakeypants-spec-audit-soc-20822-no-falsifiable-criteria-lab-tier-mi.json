@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20822",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "summary": "Spec audit of SOC-20822 (labour-law collective employee rights, 2014). The statement is a generic catalog template with no concrete question. The criteria are a boilerplate two-stage lab/expert text with no thresholds. The tier is a mismatch for legal scholarship, and the verifier is only a pending placeholder. A repro script shows contradictory and gibberish submissions all pass.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "SOC-20822 has four concrete defects, demonstrated in artifacts/verify_soc_20822.py. (1) Statement/title disconnect: the statement is a taxonomy template ('Peer-reviewed open frontier ... Ready for anti-loophole formalization') that shares 0 content tokens with the title and never says which 'open questions' about collective employee rights or which 'current amendments' are meant. The jurisdiction, statute, amendment date and legal question are all unspecified, so the problem is unidentifiable and time-dependent ('current' means 2014). (2) Non-falsifiable criteria: the text 'reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review' has 0 digits, thresholds, datasets, metrics or reviewer qualifications. Under the only mechanically checkable reading (a stage-1 artefact and a stage-2 artefact exist), directly contradictory claims (amendments strengthen vs weaken collective rights), gibberish ('lorem ipsum') and one-character content are all accepted. (3) Tier/domain mismatch: tier3_hybrid_lab demands an 'experimental lab confirmation' for a doctrinal legal/HR-policy question where no laboratory experiment exists. The 'or expert review' branch makes the lab stage optional, and 'expert' is undefined, so a self-review passes. (4) No verifier: verifier_repo is 'verifiers/pending/soc-20822' and compute_runs_on is 'contributor_local', so the only gate is self-attested, unreproducible output with no fixed data, seed or reference answer.",
+    "proposed_fix": "Replace the template statement with one explicit, jurisdiction-bound question extracted from the source paper (name the statute and amendment version, and the specific collective right, e.g. the representativeness threshold for trade-union bargaining). Define a checkable acceptance rubric: cited legal provisions with article numbers, a fixed corpus of statutes and case law, and a minimum number of independent reviewers with stated qualifications and an agreement threshold. Drop the 'lab' tier for doctrinal law and use a literature/peer-review tier with a typed schema (jurisdiction, provision IDs, claim, counter-claim, evidence). Do not mark the problem verifiable until a real verifier replaces the 'pending' placeholder."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20822-no-falsifiable-criteria-lab-tier-mi/verify_soc_20822.py",
+  "references": [
+    "https://doi.org/10.5937/zrpfns48-7441"
+  ],
+  "model_provider": "anthropic"
+}

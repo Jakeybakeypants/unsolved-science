@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20824",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of SOC-20824 ('Where Do We Go From Here: Open Questions and Policy Considerations'): the catalog ingests a generic survey/policy conclusion without defining a falsifiable Industrial Organization model, observable, or welfare metric, and pairs it with a contributor-local fixed-seed docker_benchmark verifier that permits trivial fixed-seed overfitting, metric gaming, and structurally unidentifiable counterfactual claims.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20824-fixed-seed-io-benchmark-loophole/verify_soc_20824.py",
+  "spec_issue": {
+    "loophole": "SOC-20824 has three interlocking specification flaws verified quantitatively in artifacts/verify_soc_20824.py. First, the statement summarizes a broad policy essay ('Where Do We Go From Here: Open Questions and Policy Considerations', 0 citations) as a generic template without specifying any Industrial Organization game, demand/cost structure, dataset, or objective metric (e.g., consumer surplus vs firm profit vs price RMSE). Second, verification.criteria accepts a 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline' with compute_runs_on='contributor_local' and a pending verifier repo (verifiers/pending/soc-20824). Fixed-seed local evaluation allows memorizing or cherry-picking realized shocks: a policy tailored to seed=42 achieves 100% regret reduction in-sample while degrading out-of-sample welfare regret by roughly +100% across 200 unseen seeds. Third, without specifying welfare vs profit objectives or exogenous cost/demand instruments, opposite policy directions (e.g., cartel pricing raising profit +12.5% while cutting consumer surplus -43.75%) and continuum-many structurally non-identifiable models (zero static equilibrium error, ~3x divergent tax counterfactual welfare changes) all pass.",
+    "proposed_fix": "Replace the generic placeholder statement with a concrete, falsifiable Industrial Organization problem extracted from the source paper, specifying the exact market structure, exogenous instruments/identification conditions, and primary evaluation metric (e.g., out-of-sample counterfactual consumer surplus or welfare prediction error). Replace contributor-local fixed-seed evaluation with an organizer-hosted held-out multi-seed evaluation suite (at least 100 unseen seeds) and require structural identifiability checks before marking the verifier active."
+  },
+  "references": [
+    "https://openalex.org/W3122855577"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20827",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "SOC-20827 does not distinguish a trend in observed civic survey responses from a trend in latent civic openness. An exact two-wave counterexample gives identical joint response probabilities under a 20-percentage-point rise and a 20-percentage-point decline. Neither reproducible screening nor expert review of the same responses can distinguish the two.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20827-civic-trend-sign-ambiguity/verify_soc_20827.py",
+  "spec_issue": {
+    "loophole": "The title asks about Slovakia's open society 'currently', but the Social Sciences / Education entry specifies neither a dated research question nor an observable that answers it. A civic-attitude survey is one plausible operationalization under this taxonomy, not a claim about what the source paper measured. The tier3_hybrid_lab criterion, implemented on paper through protocol_peer_review, requires reproducible screening followed by lab confirmation or expert review but does not require validation of the link between survey responses and the claimed construct. In the repro, two independent cross-sectional waves use two binary items that both positively discriminate the same latent classes in every wave. Stable item calibration implies latent prevalence rises from 40% to 60%; drifting calibration implies it falls from 60% to 40%. The full four-cell response distribution is identical in each corresponding wave. Thus a submission can fix calibration by assumption and report a positive latent trend with perfect observable fit, even when the real trend in the counterexample is negative. A larger sample, held-out fit, or a replication using only the same items cannot resolve this; the artifact demonstrates a gap in the written criterion, not acceptance by a live verifier.",
+    "proposed_fix": "Extract one explicit question from the source and name the target population, reference period and estimand. If the intended outcome is survey endorsement, specify the items and score the observed response trend without awarding credit for a latent trend. If the intended outcome is latent civic openness, require a prespecified, independently justified cross-wave calibration or external anchor that identifies the trend, plus a sensitivity analysis for plausible item drift. Do not award a directional claim if the identified range includes both signs. Make expert review assess the calibration evidence rather than repeat the fit check, and align the tier with the evidence required instead of treating generic lab confirmation as interchangeable with social-science measurement validation."
+  },
+  "model_provider": "openai"
+}

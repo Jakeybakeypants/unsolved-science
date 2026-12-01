@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20802",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of SOC-20802 (Sardinian civic uses after Constitutional Court rulings): the statement is a metadata template with no concrete question, the tier3_hybrid_lab criteria have no quantitative acceptance rule, the lab stage is inapplicable to a legal/policy problem, and the verifier is a pending placeholder. A repro shows a literal implementation of the criteria accepts contradictory, junk and off-topic submissions.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20802-no-concrete-question-lab-tier-misma/verify_soc_20802.py",
+  "spec_issue": {
+    "loophole": "SOC-20802 has four defects, demonstrated by verify_soc_20802.py. (1) The statement is regenerated exactly from year, citation count, field and subfield alone, and shares no significant word with the title. It never states which open question about Sardinian civic uses (usi civici) after the Constitutional Court rulings must be answered, so there is no target to solve or verify. (2) The criteria ('Two-stage validation: reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review') contain no numbers, metrics, datasets, thresholds, reviewer-independence rule or pass/fail definition. (3) The tier is tier3_hybrid_lab, but this is a Social Sciences / Public Administration legal-policy question with no in-silico model or assay. Stage 2 is a disjunction ('lab confirmation or expert review'), so it collapses to an unspecified, possibly self-attested review. (4) verifier_repo is the placeholder verifiers/pending/soc-20802, so no machine verifier exists. A literal mock of the criteria accepts 4 of 4 test submissions: two contradictory legal conclusions, a junk string and an off-topic submission. The spec therefore cannot discriminate correct from incorrect answers.",
+    "proposed_fix": "Replace the template statement with one concrete, self-contained question taken from the source paper, for example a defined set of Sardinian civic-use categories plus the cited Constitutional Court rulings, asking for a classified outcome per category. Reclassify the tier to an expert-review or rubric-based adapter, and drop the lab stage. Define the reviewer panel (number, independence from the submitter), a rubric with explicit scored items and a pass threshold, and a reference answer key with cited rulings. Do not mark the problem verifiable until a real verifier replaces verifiers/pending/soc-20802."
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20826",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of SOC-20826 ('The value of the utility of estimating QALYs: an open question'): exposes two concrete, code-verified loopholes—first, unidentifiability of the normative/decision-theoretic objective (omitting willingness-to-pay lambda, utility-of-QALYs curvature, and estimation cost flips whether QALY estimation has positive net value); second, a fixed-seed + contributor_local verification loophole with a pending verifier repo that lets an objectively inferior policy beat the public baseline via seed cherry-picking.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20826-qaly-metric-and-seed-loophole/verify_soc_20826.py",
+  "spec_issue": {
+    "loophole": "SOC-20826 has two specification loopholes verified in artifacts/verify_soc_20826.py. First, the catalog entry uses a generic boilerplate statement without formalizing any mathematical objective, observable, or constraint from the underlying Health Economics paper ('The value of the utility of estimating QALYs: an open question'). In a standard Expected Value of Sample Information (EVSI) model of QALY utility estimation, omitting the willingness-to-pay threshold (lambda), the functional form of utility over QALYs (linear NMB vs. concave u(Q)), and the estimation cost makes the optimal decision sign-flip: estimation has positive net value (+$1,996) at lambda=$50,000/QALY but negative net value (-$1,000) at lambda=$20,000 or $100,000/QALY, and drops sharply under normalized concave utility-of-QALYs (gamma=0.30). Second, verification uses tier2_simulation with adapter 'docker_benchmark', compute_runs_on 'contributor_local', a placeholder 'verifiers/pending/soc-20826', and criteria allowing a 'fixed-seed benchmark container objectively beating the public baseline'. Scanning 500 seeds shows an objectively inferior policy (negative out-of-sample mean gap vs. baseline) achieves a large positive apparent gain on a cherry-picked fixed seed.",
+    "proposed_fix": "Replace the boilerplate statement with a self-contained problem specification extracted from OpenAlex W2441642797 defining: (1) the exact decision-theoretic objective (e.g., EVSI net of elicitation cost, explicit utility-over-QALYs functional form, and fixed WTP threshold lambda), (2) a non-empty baseline and held-out multi-seed evaluation suite inside a locked verifier repo (removing 'verifiers/pending/soc-20826' and prohibiting single fixed-seed scoring), and (3) server-side or reproducible multi-seed CI evaluation requiring statistically significant improvement across held-out seeds rather than contributor-chosen fixed seeds."
+  },
+  "references": [
+    "https://openalex.org/W2441642797"
+  ]
+}

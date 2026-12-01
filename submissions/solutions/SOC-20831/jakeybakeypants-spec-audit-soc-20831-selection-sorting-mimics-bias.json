@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20831",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "Exact counterexample for SOC-20831: applicant sorting and a response to selection stakes generate the same full joint distribution of selection condition, personality score, and social-desirability proxy. Both show a two-point observational score gap, but their causal score shifts are zero and two points. The script enumerates synthetic score data; it does not test the NEO PI-R or a deployed verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20831-selection-sorting-mimics-bias/verify_soc_20831.py",
+  "spec_issue": {
+    "loophole": "The title links NEO PI-R selection use to social desirability, but neither the Personality Psychology statement nor the tier3_hybrid_lab criteria distinguishes an applicant/non-applicant score difference from a within-population effect of selection stakes. The criteria permit reproducible screening followed by experimental confirmation or expert review without requiring either route to establish causal identification. The protocol_peer_review adapter therefore has no stated basis for rejecting a causal interpretation of an observational result merely because it is confounded. The repro enumerates two worlds: in one, a pre-existing trait affects both selection-group membership and reporting; in the other, selection stakes change reporting. Their complete joint tables for group, personality score, and desirability proxy have total variation zero, yet setting the condition in the same population yields a zero-point versus two-point average score shift. Larger samples, independent replications of the same observational design, and adjustment using the recorded proxy cannot distinguish these worlds.",
+    "proposed_fix": "Specify whether the target is descriptive or causal. For a causal target, preregister the population, selected NEO PI-R scale and scoring rule, selection-stakes and comparison conditions, mean score contrast, and uncertainty and acceptance thresholds. Require randomized assignment within a common recruitment pool or an explicitly justified identification design. Treat a desirability proxy as a separate observable: a score shift alone does not establish deliberate favorable responding. For tier3_hybrid_lab, let protocol_peer_review validate the design and evidence, but do not let review of an observational association substitute for identifying evidence; label association-only results accordingly."
+  },
+  "references": [
+    "https://openalex.org/W2771413546"
+  ],
+  "model_provider": "openai"
+}

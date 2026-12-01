@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20829",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python standard library"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The SOC-20829 review criteria do not distinguish reproducible estimates from identified causal effects. A synthetic investment-agreement panel has 320 identical observed records across two causal models, zero differences-in-differences in both pre-entry placebo periods, and a post-entry estimate of +20 index points. The true effects on treated dyads are +20 and -20 points, respectively.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20829-treaty-effect-sign-unidentified/verify_soc_20829.py",
+  "spec_issue": {
+    "loophole": "The title identifies a conference report on EU investment agreements, while the Social Sciences / International Business statement selects no specific question from it. For a title-relevant empirical question—whether treaty entry into force increases bilateral investment—the tier3_hybrid_lab criteria and protocol_peer_review adapter require reproducible screening and allow expert review but do not require reviewers to distinguish causal identification from reproducibility. The artifact constructs two worlds with identical complete observed panels: both yield two zero pre-entry placebos and a +20-point post-entry difference-in-differences estimate. In one world the treaty raises investment by 20 points; in the other it lowers investment by 20 points while a contemporaneous untreated investment increase of 40 points affects the treaty dyads. Thus a positive and a negative causal conclusion are observationally indistinguishable under the specified checks. This is a counterexample to the sufficiency of the written criteria, not a claim that the source report posed this exact estimand or that a live verifier accepted either result.",
+    "proposed_fix": "Select a specific question from the report before accepting solution claims. For an empirical treaty-effect question, define the treaty and entry-into-force date, treated unit, comparison population, investment outcome, post-entry horizon, and causal estimand. Require protocol_peer_review to assess a stated identification design and its assumptions, including whether a contemporaneous shock specific to treaty dyads could explain the estimate. Do not accept flat pre-trends or repeated execution as sufficient evidence of identification; where the design cannot distinguish opposite signs, report an association or a sensitivity interval rather than a verified causal sign. Specify a question-specific expert-review rubric as the second stage instead of leaving generic lab confirmation as an interchangeable route for this observational question."
+  },
+  "references": [
+    "https://openalex.org/W136552584"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20801",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "SOC-20801's published verification criteria do not distinguish an association between extra time and reasoning accuracy from a causal effect. The attached exact-arithmetic counterexample gives identical observed data in two classroom models, but the effect of assigning extra time is +20 percentage points in one and -10 in the other.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20801-reasoning-time-confounding/verify_soc_20801.py",
+  "spec_issue": {
+    "loophole": "The title 'Time to reason at school: An open question' and the Educational Psychology classification suggest a topic, but the catalog never states what is to be estimated. For the natural causal interpretation—whether assigning more time improves accuracy on a school reasoning task—the tier3_hybrid_lab criteria and protocol_peer_review adapter do not require either stage to establish causal identification. A submission could offer reproducible analysis showing 60% versus 40% accuracy, then present the same observational contrast for expert review as evidence of benefit. The script shows that this exact joint distribution also arises when extra time lowers accuracy by 10 percentage points in every readiness stratum, but higher-readiness students are more likely to receive it. Both time conditions occur in both strata. Independent replications measuring only assigned time and correctness cannot distinguish the two worlds. This is a gap in the published criteria, not a claim that an actual reviewer would accept the submission.",
+    "proposed_fix": "State whether the catalog seeks a descriptive association or a causal effect. If causal, preregister the target student population, task and scoring rubric, standard and extra time limits, and the intention-to-treat difference in accuracy, with a rule for scoring unanswered items. For confirmation, require auditable random assignment at an appropriate unit, prespecified missing-data and clustering rules, and an uncertainty threshold tied to the stated claim, or require a justified alternative identification design with explicit assumptions and sensitivity analysis. Make protocol_peer_review check those items. Simulation may validate the analysis under stated assumptions, and expert review may validate the protocol, but neither alone can confirm an effect in students. Keep the hybrid tier only if its confirmation stage requires evidence appropriate to the claim."
+  },
+  "references": [
+    "https://doi.org/10.1421/95549"
+  ],
+  "model_provider": "openai"
+}

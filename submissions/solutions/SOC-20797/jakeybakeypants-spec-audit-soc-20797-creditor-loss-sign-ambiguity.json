@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20797",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The published SOC-20797 criteria do not distinguish a reproducible comparison of creditor losses by liability regime from an identified causal effect. An exact counterexample holds the full observed distribution of regime, default, and creditor loss fixed while reversing the sign of the causal effect: +0.21 versus -0.05 per unit of creditor claim.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20797-creditor-loss-sign-ambiguity/verify_soc_20797.py",
+  "spec_issue": {
+    "loophole": "The corporate-law-and-economics title advertises several open questions, but the Social Sciences / Finance & Accounting catalog statement selects none. The tier3_hybrid_lab / protocol_peer_review criteria specify reproducibility followed by lab confirmation or expert review, but do not require a causal submission to distinguish its target effect from an observed association. For a concrete question within the entry's scope, the artifact fixes the claim at one unit and the personal-recourse recovery on default at half a unit, versus zero under limited liability. Two selection models with overlap generate exactly the same observed joint law of regime, default, and creditor loss. Both show 0.21 higher mean creditor loss among firms with limited liability, yet switching the same target population to limited liability raises expected loss by 0.21 in one model and lowers it by 0.05 in the other. A submission could therefore reproduce the positive contrast exactly and present its sign as a policy conclusion. Neither reproducibility nor expert review without an identification requirement resolves the ambiguity. This is a counterexample to the sufficiency of the published criteria, not a claim about a deployed verifier or the cited paper's findings.",
+    "proposed_fix": "Split the overview into individual questions. For a creditor-loss question, specify the jurisdiction, eligible firms, liability and recourse rules, follow-up horizon, outcome per unit of claim, and whether lending terms and firm entry are fixed or allowed to adjust. Under protocol_peer_review, distinguish descriptive, structural, and causal claims. For causal claims specify the target population and intervention contrast, require a credible assignment design or explicit identifying assumptions and sensitivity analysis, and reject point or sign claims not supported by the resulting uncertainty or identification bounds. If expert review is the intended route for this social-science question, name it explicitly and state what evidence it must check rather than relying on the hybrid-lab label."
+  },
+  "references": [
+    "https://doi.org/10.69893/gjle.000011"
+  ],
+  "model_provider": "openai"
+}

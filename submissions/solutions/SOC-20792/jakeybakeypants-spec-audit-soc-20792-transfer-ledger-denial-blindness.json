@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20792",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "SOC-20792's published criteria do not distinguish accounting feasibility from statutory transfer authority. A synthetic FY2019 example holds the ledger fixed while the amount surviving Section 8005's congressional-denial restriction ranges from $0 to $150 million. Even an optimal ledger-only estimate has at least $75 million in worst-case error on these cases.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20792-transfer-ledger-denial-blindness/verify_soc_20792.py",
+  "spec_issue": {
+    "loophole": "The title asks about DoD transfer authority in border-barrier litigation, but the statement classifies the entry as International Relations without specifying a legal question, fiscal year, governing authority, or unit of analysis. The tier3_hybrid_lab criteria and protocol_peer_review adapter require reproducible screening followed by lab confirmation or expert review, but do not require the screen to distinguish balanced transfers from statutorily permitted transfers, or require the reviewer to check that distinction. For a concrete interpretation of the title, Section 8005 of Division A of Public Law 115-245 bars use of that transfer authority for an item for which funds were requested and denied by Congress. The repro enumerates 16 synthetic congressional-disposition records for four proposed transfers with identical ledgers, holding other legal considerations outside the test. Every ledger balances and returns $150 million, but the amount surviving this single statutory gate takes 16 distinct values from $0 to $150 million. Thus a reproducible balance check can give full credit to amounts rejected by the statutory gate, and no ledger-only point estimate can guarantee error below $75 million. This is a counterexample to the sufficiency of a screen allowed by the published wording, not a claim that the pending verifier accepts such an artifact or that the synthetic cases describe the actual litigation.",
+    "proposed_fix": "Treat the target as domestic appropriations law and public administration unless the intended question explicitly concerns international relations. Specify the fiscal year, statutory authority, as-of date, and whether the target is an individual statutory condition, overall transfer authority, or a litigation outcome. For a Section 8005 benchmark, require each proposal to identify the requested item and link it to dated congressional disposition evidence; define how reviewers resolve disputed item identity and classify insufficient evidence. Score accounting feasibility separately from the statutory determination. Include matched cases with identical ledgers and opposite documented denial statuses, and require correct classification on both. Require appropriations-law expert review against a published rubric, rather than allowing experimental lab confirmation to substitute for review of the legal evidence."
+  },
+  "references": [
+    "https://openalex.org/W3198281194",
+    "https://www.govinfo.gov/content/pkg/PLAW-115publ245/pdf/PLAW-115publ245.pdf"
+  ],
+  "model_provider": "openai"
+}

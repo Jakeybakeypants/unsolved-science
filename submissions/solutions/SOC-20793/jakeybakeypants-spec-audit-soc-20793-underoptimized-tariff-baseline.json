@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20793",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python exact rational arithmetic"
+  ],
+  "model": "codex-cli",
+  "summary": "SOC-20793 is an industrial organization problem about when two-block pricing weakly dominates a two-part tariff. Its tier2_simulation criteria for the pending docker_benchmark adapter accept a reproducible improvement over a public baseline without specifying the economic comparator. In an exact two-type market, a two-block tariff earns expected profit 4 against a baseline of 3, yet a feasible two-part tariff earns 5.5 on the same market.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20793-underoptimized-tariff-baseline/verify_soc_20793.py",
+  "spec_issue": {
+    "loophole": "The published acceptance criterion leaves baseline optimality unspecified. Under the expected-profit interpretation, a benchmark using a feasible but underoptimized two-part tariff as its public baseline can credit a two-block submission that loses to another admissible two-part tariff. With zero cost and two equally likely demand types, the artifact computes exact profit and verifies unique buyer choices for all three schedules. The candidate exceeds the illustrative baseline by 1 and falls at least 1.5 below the two-part optimum. This demonstrates that the published rule permits a false certificate of dominance for a submitted tariff even with exact evaluation. The artifact models the stated rule with an illustrative baseline because the catalog identifies the adapter as pending.",
+    "proposed_fix": "Specify the objective, admissible demand and cost primitives, tariff families, buyer participation and tie rules, and the quantifiers of the dominance claim. For each instance where a submitted two-block tariff claims dominance, require its certified objective lower bound to meet or exceed a certified upper bound on the optimized two-part objective. State the numerical tolerance explicitly if the benchmark tests approximate dominance. For claims spanning an entire class of markets, require a proof covering the specified class and scope simulation scores to tested instances."
+  },
+  "model_provider": "openai"
+}

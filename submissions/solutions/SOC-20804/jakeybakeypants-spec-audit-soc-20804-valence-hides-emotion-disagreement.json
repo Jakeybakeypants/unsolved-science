@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20804",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python stdlib"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "SOC-20804 does not say whether consistency means agreement on specific achievement emotions or only on positive versus negative valence. On 400 synthetic paired records, identical emotion marginals and identical paired valence tables yield perfect valence kappa in every case, while exact emotion agreement ranges from 100% to 0% and emotion kappa from 1 to -1/3.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20804-valence-hides-emotion-disagreement/verify_soc_20804.py",
+  "spec_issue": {
+    "loophole": "The title asks whether achievement emotions agree across closed and open questions, but the generic statement and tier3_hybrid_lab / protocol_peer_review criteria do not define the outcome or require a paired emotion-level check. A submission can report a reproducible, chance-corrected analysis after collapsing specific emotions into valence and present it as evidence for cross-format emotion consistency. The artifact holds both formats' emotion frequencies and the entire paired valence table fixed while swapping enjoyment with pride and anxiety with boredom in the open responses. At the endpoints, valence agreement and kappa are both 1, yet the emotion labels match on 400 of 400 pairs versus 0 of 400. The Social Sciences / Educational Psychology classification is appropriate; the defect is that the two-stage review process does not specify which scientific claim must be verified. The artifact demonstrates ambiguity in the published criteria, not acceptance by a deployed verifier or a finding about the source study.",
+    "proposed_fix": "Specify whether the primary estimand is paired agreement on named emotions or on valence. For a named-emotion claim, define the pairing unit (for example, student and assessment occasion), freeze the taxonomy and open-response coding rules before evaluation, specify how multiple, missing, and uncodable responses are treated, and require coding without access to the paired closed responses. Make the analytical stage report the full paired emotion table, exact and per-emotion agreement, and uncertainty at the student level; prespecify the primary agreement statistic and decision rule. Require the expert-review stage to audit the coding and reproduce that decision on the same estimand. If only valence is intended, narrow the title and acceptance claim accordingly."
+  },
+  "references": [
+    "https://openalex.org/W3106196586"
+  ],
+  "model_provider": "openai"
+}

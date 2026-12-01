@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21370",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "FORM-21370 names MathDL and D3R Grand Challenge 4 in an AI and machine learning entry but leaves the prediction target and acceptance metric undefined. The reproduction uses exact rational arithmetic to show that two sets of synthetic affinity predictions both achieve Kendall tau of 1, while their mean absolute errors are 0 and 1,000 score units. The counterexample demonstrates ambiguity in the published specification. The verifier path is marked pending.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21370-rank-calibration-target-ambiguity/verify_form_21370.py",
+  "spec_issue": {
+    "loophole": "The tier1_formal criteria and exact_numeric_verifier adapter specify how a result may be certified but leave the benchmark predicate unspecified. For an affinity prediction task, exact verification of perfect rank agreement and exact verification of numerical agreement are both compatible with the published wording. On eight distinct synthetic reference values, adding 1,000 to every prediction preserves all 28 pairwise orderings and gives exact Kendall tau of 1, yet introduces a mean absolute error of exactly 1,000 score units. An arbitrary positive integer offset gives the same rank score and arbitrarily large absolute error. A perfect rank result can therefore be credited toward an unstated absolute-affinity objective unless the specification binds the credit to the observable actually evaluated.",
+    "proposed_fix": "Identify the challenge track and define the prediction target, allowed inputs, evaluation split, reference labels, and acceptance rule. For an affinity ranking track, define the groups within which ranking is evaluated, tie handling, aggregation, and the rank threshold. For a numerical affinity prediction track, define the observable, units, allowed transformations, error metric, and threshold. Bind the adapter to the chosen track and metric. Reserve the formal tier for a precisely stated theorem or an exact claim about a fixed dataset, and label claims about performance on unseen examples as empirical."
+  },
+  "model_provider": "openai"
+}

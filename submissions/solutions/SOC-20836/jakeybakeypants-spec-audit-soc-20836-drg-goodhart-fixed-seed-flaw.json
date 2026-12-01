@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20836",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of SOC-20836 ('Open questions concerning the flat rate per case. Refer to the DRG!'): demonstrates three concrete specification loopholes—(1) Goodhart's Law reward hacking via DRG upcoding, cream-skimming, and quality shading due to missing clinical/social-welfare constraints; (2) fixed-seed overfitting under the local fixed-seed benchmark criterion; and (3) observational equivalence between genuine cost efficiency and harmful quality shading—backed by a self-contained Python 3.12 stdlib verification script.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20836-drg-goodhart-fixed-seed-flaw/verify_soc_20836.py",
+  "spec_issue": {
+    "loophole": "SOC-20836 suffers from four concrete specification and verification loopholes: (1) Under-specified catalog statement & missing formal objective: the statement uses a generic template ('Peer-reviewed open frontier (2012, 0 citations) in Economics > Health Economics') without defining the DRG flat-rate optimization problem, welfare metric, or hospital-behavior constraints. (2) Goodhart reward hacking (upcoding, cream-skimming, quality shading): without explicit clinical outcome floors (e.g., 30-day readmission caps), severity-access guarantees, and case-mix audit penalties, a policy can slash apparent per-DRG cost by >45% and more than double hospital margin while collapsing high-severity patient access (<15%), tripling readmissions, and increasing total social cost. (3) Fixed-seed overfitting & absent verifier: verification relies on a pending repo ('verifiers/pending/soc-20836') running locally under 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline', allowing policies tuned to a single fixed seed to beat the baseline in-sample while performing strictly worse out-of-sample across unseen patient cohorts. (4) Structural unidentifiability: aggregate accounting metrics (cost per episode and cost per billed DRG unit) are observationally identical between genuine clinical efficiency gains and harmful quality shading.",
+    "proposed_fix": "Replace the generic template with a formal health-economics mechanism-design / dynamic-equilibrium specification for flat-rate DRG reimbursement: (1) Define total social welfare as the primary objective (incorporating inpatient cost, readmission/complication penalties, untreated-patient delay costs, and public funds distortion), rather than hospital accounting margin or raw cost per billed DRG. (2) Impose hard identification and anti-gaming constraints: bounded DRG upcoding penalties (random clinical audit), mandatory non-selection / risk-adjusted capitation floors for severe strata, and 30-day readmission outcome floors. (3) Replace the local fixed-seed criterion with a frozen multi-seed out-of-sample evaluation harness in CI (requiring statistically significant improvement over baseline across >=50 held-out random seeds and out-of-distribution case-mix shifts)."
+  },
+  "references": [
+    "https://openalex.org/W2414959521"
+  ]
+}

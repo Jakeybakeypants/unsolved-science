@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20835",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "SOC-20835's Assessment & Evaluation entry does not distinguish a change in open-question performance from a change in scoring. In a paired trial with 200 students, the same numeric records show a 10-point advantage (exact paired randomization p = 1.58e-30) whether the effect under a common rubric is +10 or -10 points. Randomization of students does not fix rater pools assigned exclusively by arm.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20835-rater-arm-score-aliasing/verify_soc_20835.py",
+  "spec_issue": {
+    "loophole": "The title, 'The Process and Reflections of the Study on “Open Questions” in China', names a topic, but the statement does not define a claim or outcome. For a concrete claim within its Education / Assessment & Evaluation scope, compare open-question practice with a comparator on a common follow-up set of open questions. The tier3_hybrid_lab criteria require reproducible screening followed by experimental confirmation or expert review via protocol_peer_review, but neither stage explicitly requires separating student performance from scoring effects. The repro constructs two balanced paired trials with identical baseline scores, arm labels, rater-pool labels, and reported follow-up scores. One has a +10-point effect under a common rubric and no rater offset. The other has a -10-point effect and a +20-point offset in the pool that scores the intervention arm. The reported advantage is +10 in both. A second experiment using the same arm-specific pools can repeat the same bias, and expert review of the numeric records alone cannot distinguish the two worlds. This is a gap in the published acceptance criteria, not a claim that an implemented adapter has accepted either trial or that the source paper ran such a trial.",
+    "proposed_fix": "State a source-grounded research question and define the population, comparison, and target outcome. For a claim about performance on open questions, distinguish reported marks from performance scored under a prespecified common rubric. Require blinded scoring with raters crossed across arms, or blinded independent rescoring of a prespecified sample from both arms sufficient to identify and bound scoring differences. Require either confirmation route to check the scoring assignment and evidence for that bound, and reject a performance-effect claim when arm and rater pool are perfectly confounded without independent calibration."
+  },
+  "references": [
+    "https://openalex.org/W2386731698"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20828",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python stdlib"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "Exact counterexample to treating a reproducible insurance-disclosure comparison as evidence of consumer protection: the same 100 observed policy records yield a 20-percentage-point lower dispute rate in the disclosure group, yet are compatible with disclosure reducing disputes by 60 points or increasing them by 40. The audit targets the published acceptance criteria, not an implemented verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20828-disclosure-effect-sign-ambiguity/verify_soc_20828.py",
+  "spec_issue": {
+    "loophole": "The broad consumer-protection title and Corporate & Commercial Law classification do not specify whether the target is a doctrinal conclusion or an empirical effect. For a plausible empirical submission under this title, such as whether enhanced insurance disclosure reduces claim disputes, the tier3_hybrid_lab criteria require reproducible screening followed by lab confirmation or expert review. They do not say what evidence identifies a causal effect or what protocol_peer_review must reject. A contributor could present a crude dispute-rate difference as a protection effect. The artifact holds every observed record fixed and changes only the unobserved counterfactual outcomes. The crude difference stays at -20 percentage points while the sharp finite-sample causal bounds run from -60 to +40. Expert review can detect the overclaim, but rerunning or reviewing the same comparison cannot establish its causal sign. This is a gap in the published criteria, not evidence that a live adapter accepts the claim.",
+    "proposed_fix": "Split doctrinal and empirical questions before assigning verification criteria. For a doctrinal question, specify the jurisdiction, relevant date, contract clause, legal issue, and authority-based expert-review rubric. For an empirical disclosure question, specify the eligible policies, disclosure and comparator, dispute endpoint and follow-up window, and causal estimand. Require randomized assignment or an explicit identification argument with stated assumptions and sensitivity or partial-identification analysis. Instruct reviewers not to verify a directional causal claim when the justified uncertainty set includes effects of both signs. State which second-stage evidence is required for each track instead of treating lab confirmation and expert review as interchangeable."
+  },
+  "references": [
+    "https://openalex.org/W254412660"
+  ],
+  "model_provider": "openai"
+}

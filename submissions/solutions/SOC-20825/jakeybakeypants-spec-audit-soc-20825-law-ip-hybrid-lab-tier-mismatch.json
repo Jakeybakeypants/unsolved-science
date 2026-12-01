@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20825",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of SOC-20825 ('What Kind of Use is this? Open Questions after ONEL/OMEL', Law / Intellectual Property Law): the statement is a generic template naming no concrete question, and the tier3_hybrid_lab verification demands lab confirmation that cannot apply to a legal-doctrine problem.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20825-law-ip-hybrid-lab-tier-mismatch/verify_soc_20825.py",
+  "spec_issue": {
+    "loophole": "SOC-20825 has four verified defects. (1) The statement is a catalog template ('Peer-reviewed open frontier (2013, 0 citations) in Law > Intellectual Property Law...') and contains none of the title's distinctive terms (ONEL, OMEL); it never states which open question about the 'kind of use' is to be resolved. Swapping the field name leaves the text otherwise unchanged. (2) Tier/verifier mismatch: verification.tier is tier3_hybrid_lab and criteria require 'in-silico / analytical screening followed by experimental lab confirmation', but this is a legal-scholarship question in Social Sciences > Law, where no in-silico model or wet-lab experiment exists. (3) The criteria contain no numeric threshold, schema or checkable predicate, and the adapter protocol_peer_review points at a placeholder verifier_repo (verifiers/pending/soc-20825). Acceptance reduces to unbounded 'expert review', which is an OR branch that any unfalsifiable prose can satisfy. (4) '0 citations' is presented as an 'open frontier' without any evidence the question is actually unresolved. The attached script reproduces each check quantitatively.",
+    "proposed_fix": "Read the source (OpenAlex W1831933317) and state one concrete question, such as a specific doctrinal test, with defined inputs and an explicit rubric of acceptable answers. Reclassify the tier to a doctrinal or expert-review tier with no lab stage, or drop the lab stage from the criteria. Replace the pending verifier with a checklist of named cases or statutes and pass/fail conditions, and remove the unbounded 'expert review' fallback."
+  },
+  "references": [
+    "https://openalex.org/W1831933317"
+  ]
+}
