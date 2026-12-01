@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21025",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-21025 is plausibly classified under Formal Sciences / Mathematics / Analysis, but its title identifies a family of stability results rather than a theorem to verify. The tier1_formal criteria permit exact numeric verification without specifying how it must establish universal claims. For a canonical mixed additive–quadratic identity, two polynomials agree on every raw value used in 81 exact checks, yet one has an off-grid residual of 355687428096000 and is not at finite uniform distance from any exact solution.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21025-exact-samples-miss-defect/verify_form_21025.py",
+  "spec_issue": {
+    "loophole": "The catalog statement supplies neither the functional equation nor the quantified stability claim. The tier1_formal criteria specify zero approximation for the exact_numeric_verifier route, but do not require a certificate that the tested evaluations imply the global claim. For the canonical identity Df(x,y)=f(x+y)+f(x-y)-2f(x)-f(y)-f(-y)=0, the repro adds a polynomial vanishing at every argument read by the checker. The exact solution and impostor therefore have identical transcripts. For any finite set of real evaluation points, extra roots can be added if needed to make the perturbation degree at least three; then Df(x,1) is an unbounded polynomial because its leading term comes from the centered second difference. For every exact solution g, |Df(x,1)| is at most 6 times the uniform distance from f to g, so no finite uniform bound exists in the example. The canonical identity illustrates the finite-check gap; this is not a claim about the source paper's precise equation or a bypass of the pending adapter.",
+    "proposed_fix": "State the source theorem or open claim explicitly: the equation and coefficient ranges, domain and codomain, the defect-control hypothesis and where it must hold, the target exact solution class, and the approximation bound with all quantifiers. For tier1_formal, require a proof of that claim or an exact certificate checked against a sound reduction to finitely many obligations. For example, if polynomial interpolation is used, enforce degree bounds and prove that the chosen evaluations determine the residual, then separately certify the stability estimate. If the adapter only evaluates examples, label that route empirical and do not let it discharge the formal claim."
+  },
+  "references": [
+    "https://doi.org/10.24193/fpt-ro.2025.2.16"
+  ],
+  "model_provider": "openai"
+}

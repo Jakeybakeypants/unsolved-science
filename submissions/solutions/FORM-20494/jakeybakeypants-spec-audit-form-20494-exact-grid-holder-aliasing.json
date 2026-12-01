@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20494",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "Exact nodal vorticity directions do not certify a continuum Hölder bound. The reproduction uses smooth, unforced periodic Navier–Stokes solutions with identical exact direction samples at every finite time but arbitrarily large off-grid Hölder quotients.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20494-exact-grid-holder-aliasing/verify_form_20494.py",
+  "spec_issue": {
+    "loophole": "The title points to open questions about Hölder continuity of vorticity direction, and Analysis & PDEs is the appropriate classification, but the statement selects no theorem. The tier1_formal criteria permit exact numeric verification without specifying what makes an exact calculation a proof of a continuum claim; the named adapter is pending. For a concrete test, consider a spatial 1/2-Hölder bound of 8 on the unit torus. Smooth unforced shear solutions with frequencies 1 and k=1+16m have identical exact direction samples on the 16-point x-grid at every finite time, with no vorticity zeros. The frequency-1 direction has seminorm below 8, but the frequency-k direction has squared Hölder quotient 8k at separation 1/(4k), already 136 for k=17 versus the squared bound of 64. The sampled data cannot distinguish the two outcomes, even without rounding or time-sampling error. This is a counterexample to sample-only certification under the written criteria, not a bypass of a deployed verifier or a counterexample to a source-paper conjecture.",
+    "proposed_fix": "Select and state one source-paper theorem or conjecture, including its solution class, domain, spatial and temporal quantifiers, direction convention at or near zero vorticity, and the exponent and allowed dependencies of any Hölder constant. For tier1_formal, require a checked proof of that statement, or an exact certificate with a proved soundness argument covering the entire quantified domain. Explicitly exclude exact agreement on sampled points as standalone evidence for a continuum bound."
+  },
+  "references": [
+    "https://doi.org/10.48550/arxiv.1604.08083"
+  ],
+  "model_provider": "openai"
+}

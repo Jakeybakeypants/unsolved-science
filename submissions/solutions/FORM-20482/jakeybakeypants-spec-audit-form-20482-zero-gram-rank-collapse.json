@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20482",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The tier-1 criteria require exact arithmetic but do not specify whether a finite-field Hadamard-type witness must be nondegenerate. Over GF(3), the exact order-6 Gram equation accepts 2,048 distinct rank-one sign matrices, yet no matrix satisfying that equation is invertible. The artifact demonstrates ambiguity in the written criteria, not a bypass of a deployed verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20482-zero-gram-rank-collapse/verify_form_20482.py",
+  "spec_issue": {
+    "loophole": "The title names multiple open problems in finite-field matrix theory, while the Cybersecurity & Cryptography classification and catalog statement identify no particular theorem. The tier1_formal criteria allow an exact_numeric_verifier at a pending verifier path without saying which matrix predicate the adapter must decide. In particular, an exact check of HH^T = nI on an n-by-n sign matrix is not equivalent to certifying a nondegenerate orthogonal design. In characteristic dividing n, the right side becomes zero. Every sign outer product uv^T then passes, since v^T v = n = 0 in the field, but has rank one. The repro exhaustively verifies 2,048 distinct such matrices at order 6 over GF(3), and shows that rank-one and rank-two witnesses have identical Gram matrices. Moreover, the row space of any zero-Gram witness is contained in its orthogonal complement under the nondegenerate ambient dot product, so its rank is at most n/2. The two exact predicates thus give opposite existence verdicts on this instance. The audit does not assume that the source paper requires invertibility or that an implemented adapter uses either predicate.",
+    "proposed_fix": "Select a specific numbered question or theorem from the source and state its quantifiers, admissible fields and orders, entry alphabet, and exact Gram and rank conditions. If the intended target is a nondegenerate design with HH^T = nI, require that the characteristic does not divide n; if singular designs are intentional, state the admissible ranks separately and do not label a zero-Gram witness as an invertible transform. Publish the exact predicate and input schema, with regression cases in both zero- and nonzero-Gram regimes. At tier 1, accept a finite witness only for the existential instance it certifies; require a checked proof or certified exhaustive decision procedure for the full quantified claim."
+  },
+  "references": [
+    "https://openalex.org/W2988051409"
+  ],
+  "model_provider": "openai"
+}

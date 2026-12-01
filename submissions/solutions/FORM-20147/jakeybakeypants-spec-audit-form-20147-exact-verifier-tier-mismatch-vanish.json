@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20147",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python-fractions"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-20147 (numerical analysis of Volterra functional equations with vanishing delays). The statement is a generic template with no concrete claim. The tier1_formal / exact_numeric_verifier criteria ('zero approximation') do not fit asymptotic convergence-order questions. The attached script shows an exact-rational check accepting a false order-2 claim for an order-1 pantograph scheme.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20147-exact-verifier-tier-mismatch-vanish/verify_form_20147.py",
+  "spec_issue": {
+    "loophole": "FORM-20147 has no formal statement. It is the stock 'Peer-reviewed open frontier' template and names no theorem, scheme, equation class, norm, or convergence order from the source survey on Volterra functional equations with vanishing delays. It is paired with tier1_formal / exact_numeric_verifier and the criteria 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. The open questions in this field are asymptotic (global and local superconvergence orders of collocation methods on graded or uniform meshes, regularity of solutions at t=0 under vanishing delays). Exact arithmetic on finitely many instances cannot certify these. The attached repro (Fractions only) takes the pantograph equation y'=-y+0.5y(t/2) and an order-1 backward-Euler scheme with a lagged delay term. It fits a constant C on N=2,4,8 and then 'verifies' error<=C*h^2 exactly with no floating-point approximation. The check passes on the coarse meshes and fails at finer ones (err/h^2 grows like 1/h; observed order is about 1). A contributor can therefore submit a finite, exact, reproducible 'verification' of a false order claim, and nothing in the spec defines the problem, the hypotheses (delay form, mesh, smoothness), or a quantifier over h. The verifier_repo is also 'verifiers/pending/form-20147', so no checker exists to reject it. Only a Lean/Coq proof of a stated theorem would be a valid certificate, and no theorem is stated.",
+    "proposed_fix": "Replace the template with one concrete, fully quantified statement from the source paper (for example: for y'(t)=a y(t)+b y(qt), 0<q<1, the collocation method with m Gauss points on a uniform mesh has global order exactly p, with explicit hypotheses and the norm stated). Then either (a) require a Lean 4 proof of that statement, so the formal tier is meaningful, or (b) move to an empirical tier whose verifier checks the observed order over a geometric sequence of at least 6 meshes against an independent reference, with hidden or varied parameters (q, a, b, initial data) and a stated tolerance for the fitted slope. Do not accept finite-instance exact checks as evidence of an asymptotic claim."
+  }
+}

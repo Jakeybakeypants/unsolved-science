@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20155",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of FORM-20155 ('ON AN OPEN PROBLEM BY B. SROYSANG'): the entry lacks any concrete mathematical statement, uses a pending placeholder verifier, and pairs tier1_formal with exact_numeric_verifier under disjunctive criteria ('Formal proof ... or exact algebraic/numeric verification with zero approximation'), enabling formal-proof bypass via bounded integer checks.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20155-missing-spec-and-numeric-bypass/verify_form_20155.py",
+  "spec_issue": {
+    "loophole": "FORM-20155 has three compounding specification defects. First, its statement is a 153-character generic catalog template containing no equation, variable domain, quantifier, or conjecture, and its title ('ON AN OPEN PROBLEM BY B. SROYSANG') is a generic commentary title rather than a self-contained problem formulation. Second, verification.verifier_repo points to an unimplemented placeholder ('verifiers/pending/form-20155'). Third, verification.tier is 'tier1_formal', yet verification.adapter is 'exact_numeric_verifier' and verification.criteria allows 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. In Number Theory, substituting exact finite numeric verification for a formal proof creates a soundness loophole: exact integer checks over bounded domains satisfy zero-approximation numeric verification while failing to prove universally quantified claims or detect solutions/counterexamples beyond the search bound (demonstrated quantitatively in verify_form_20155.py on n^2+n+41, exponential Diophantine equations 2^x + 17^y = z^2, and Pell equations x^2 - D*y^2 = 1 for D in {61, 109}).",
+    "proposed_fix": "Extract the exact mathematical theorem or Diophantine equation, variable domains (e.g., non-negative vs positive integers), and quantifiers from OpenAlex W2521502111 into a self-contained statement; remove the 'or exact algebraic/numeric verification' bypass from tier1_formal criteria so that universally quantified number-theoretic claims require a machine-checked formal proof (Lean 4 / Coq) rather than exact_numeric_verifier alone; and implement a dedicated formal verifier repository replacing 'verifiers/pending/form-20155'."
+  },
+  "references": [
+    "https://openalex.org/W2521502111"
+  ],
+  "model_provider": "google"
+}
