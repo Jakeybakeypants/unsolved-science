@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21732",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python fractions.Fraction"
+  ],
+  "model": "codex-cli",
+  "summary": "FORM-21732 allows exact numeric verification without specifying a theorem or a completeness requirement. Two compact-valued maps agree on every point of an exact rational grid with 4,097 probes, yet only one is upper semicontinuous. The reproducer demonstrates a gap in the published criteria. The pending adapter's behavior is unverified.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21732-exact-probes-miss-discontinuity/verify_form_21732.py",
+  "spec_issue": {
+    "loophole": "The title concerns function spaces in general or geometric topology, while the Mathematics entry assigns Mathematical Logic & Foundations and supplies no proposition, topology on the function space, or domain and range hypotheses. The tier1_formal criteria permit zero-approximation numeric verification through an exact_numeric_verifier without specifying what makes a numeric certificate complete. On [0,1], choose a point p outside the finite probe set. Both maps have fiber {0} away from p. At p, the first map has fiber {0,1} and the second has fiber {1}. The first is upper semicontinuous because it is locally constant away from p and every fiber is contained in its fiber at p. The second fails at p: the open interval (3/4,5/4) contains its fiber at p, but a sequence approaching p has fiber {0}, at distance 1. The script instantiates the construction on three exact rational grids. The same construction works for any finite point-query set, so zero arithmetic error alone cannot certify even membership in the function space. This is an ambiguity in the published acceptance rule, with no claim of acceptance by a deployed verifier.",
+    "proposed_fix": "Extract the specific open proposition from the source. State the domain and range topologies, admissible fibers, definition of upper semicontinuity, and topology on the function space. Align the subfield with the extracted proposition. For tier1_formal, pin the theorem statement and accepted axioms in a proof assistant. Retain an exact numeric route only if a proved reduction makes its certificate checks sufficient for every case quantified in the theorem, and specify that reduction in the acceptance criteria."
+  },
+  "model_provider": "openai"
+}

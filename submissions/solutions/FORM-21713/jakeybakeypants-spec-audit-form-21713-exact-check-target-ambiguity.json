@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21713",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-21713 specifies exact arithmetic but does not specify the proposition to verify. The reproduction gives the same algebraic candidate opposite, mathematically correct verdicts under finite-domain and universal-domain interpretations: 32 of 32 exact matches, but a discrepancy of 32! at the first omitted integer.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21713-exact-check-target-ambiguity/verify_form_21713.py",
+  "spec_issue": {
+    "loophole": "The title 'On Some Unsolved Problems of Mathematica' does not select a single proposition, and the Formal Sciences / Mathematics / Numerical Analysis & Scientific Computing classification identifies neither a mathematical object nor an input domain. The statement supplies no equation, conjecture identifier, quantifiers, or expected output. The tier1_formal criteria allow either a Lean 4 / Coq proof or exact algebraic/numeric verification, but do not require the two routes to certify the same proposition; the exact_numeric_verifier entry points to a pending path rather than defining that contract. To demonstrate the consequence, the artifact constructs the monic polynomial P(x) = product of (x - i) for i = 0 through 31. An exact verifier for equality with zero on the stated 32-point set correctly accepts P; an exact verifier for equality with zero on all nonnegative integers correctly rejects it, with P(32) = 263130836933693530167218012160000000. Thus zero approximation does not distinguish a true finite claim from a false universal claim. This is a counterexample to the published acceptance criterion's sufficiency, not a claim that the polynomial is the source paper's conjecture or that a deployed verifier was bypassed.",
+    "proposed_fix": "Select one numbered claim from the cited source, or split the entry into one problem per claim. Publish the fully quantified statement, definitions, admissible inputs, and required output. Pin the Lean or Coq theorem type independently of the submission. For the exact numeric route, publish a versioned adapter and certificate specification and explain why adapter acceptance proves that same theorem. If the intended goal is a finite computation, enumerate or precisely generate its complete domain and limit credit to that claim. If the goal is universal, require a sound certificate or a proven finite reduction; for example, polynomial identity testing by point evaluations needs a justified degree bound on the difference and more distinct exact test points than that bound."
+  },
+  "references": [
+    "https://doi.org/10.48084/etasr.205"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21618",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of FORM-21618 ('Monthly Unsolved Problems, 1969-1991'): the entry wraps a multi-problem survey index with zero mathematical predicate in its boilerplate statement and a pending verifier, while pairing tier1_formal with exact_numeric_verifier and a disjunctive 'or' criterion that allows finite exact arithmetic checks of false universal conjectures or trivial identities to bypass formal proof.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21618-survey-scope-verifier-mismatch/verify_form_21618.py",
+  "spec_issue": {
+    "loophole": "FORM-21618 suffers from three concrete specification flaws. First, the source paper (DOI 10.1080/00029890.1991.12000821, Richard K. Guy's 'Monthly Unsolved Problems, 1969-1991') is a survey compendium spanning dozens of distinct open problems across multiple areas of mathematics, yet the catalog statement is generic boilerplate containing zero mathematical predicates, quantifiers, or target theorems, and verifier_repo is an unimplemented placeholder ('verifiers/pending/form-21618'). Second, verification.tier is 'tier1_formal', but verification.adapter is 'exact_numeric_verifier' and verification.criteria uses a permissive disjunctive 'or' ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'). Third, as demonstrated quantitatively in verify_form_21618.py, exact integer/rational verification with zero approximation error passes 100% of checks on bounded prefixes of false universal Number Theory conjectures (e.g., Fermat numbers 2^(2^k)+1 for 0 <= k <= 4 before failing at k=5, and Euler's n^2+n+41 for 0 <= n <= 39 before failing at n=40) as well as trivial algebraic identities, enabling a complete tier1_formal reward-hacking bypass without proving any open problem.",
+    "proposed_fix": "Replace the boilerplate statement with a single, self-contained, still-open Number Theory problem extracted from Guy (1991) (or split the compendium into separate problem entries) with explicit mathematical quantifiers and domain constraints. Align verification with tier1_formal by removing the 'or exact algebraic/numeric verification' bypass from verification.criteria, migrating the adapter from exact_numeric_verifier to a formal theorem prover verifier (Lean 4 or Coq) with a fixed target theorem signature in a materialized verifier_repo, and reserving exact_numeric_verifier strictly for bounded counterexample validation or auxiliary sanity checks."
+  },
+  "references": [
+    "https://doi.org/10.1080/00029890.1991.12000821"
+  ],
+  "model_provider": "google"
+}

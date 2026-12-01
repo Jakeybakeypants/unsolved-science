@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21703",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python integer sieve"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-21703 requires exact verification but does not state which theorem must be verified or over what domain. An exact sieve certifies a gap bound of 114 for all 78,498 consecutive prime pairs starting at or below one million, yet the same bound fails for the consecutive primes 1,349,533 and 1,349,651, whose gap is 118.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21703-exact-checks-miss-quantifier/verify_form_21703.py",
+  "spec_issue": {
+    "loophole": "Formal Sciences / Mathematics / Number Theory is appropriate, but the title names multiple problems and the statement selects no proposition. The tier1_formal criteria permit exact algebraic or numeric verification without requiring the exact_numeric_verifier to check a fixed theorem or a justified reduction to a finite domain. The artifact demonstrates the resulting scope ambiguity on an illustrative prime-distribution claim: the same gap inequality is exactly certified on a nontrivial finite domain and exactly refuted outside it. The pair crossing the cutoff is included, so the result is not an off-by-one artifact. The example is not attributed to the cited paper and does not claim acceptance by the pending adapter; it shows what the published criteria fail to distinguish. The formal-proof route has the same target-binding defect: a proof of a bounded proposition is not a proof of its unbounded counterpart.",
+    "proposed_fix": "Split the source into separately identified claims and publish one canonical proposition per entry, with definitions, hypotheses, quantifiers, and explicit bounds where applicable. Bind Lean or Coq submissions to the catalog-owned theorem statement. Allow standalone exact numeric verification only for an explicitly finite target; for an unbounded theorem, require a checked proof that the certificate or finite computation implies that theorem. Score computation over a declared finite range as a milestone, not a formal solution to an unbounded claim."
+  },
+  "references": [
+    "https://doi.org/10.48550/arxiv.1605.01722"
+  ],
+  "model_provider": "openai"
+}

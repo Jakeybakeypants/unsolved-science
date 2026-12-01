@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21756",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "Exact quaternion arithmetic exhibits an acceptance ambiguity in FORM-21756: the same polynomial has X-j as a right divisor but not as a left divisor. Its right remainder is zero, while its left remainder is -2k, with squared norm 4. The catalog criterion requires exactness but does not identify the proposition the verifier must check.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21756-exact-factor-side-ambiguity/verify_form_21756.py",
+  "spec_issue": {
+    "loophole": "The Formal Sciences / Mathematics / Algebra classification is appropriate, but the title names a survey and multiple open questions, not a single theorem. The tier1_formal entry pairs a pending exact_numeric_verifier with a criterion that specifies exactness but no target proposition, quantifiers, or factor order. Fix even the algebra and coefficient convention: in the real quaternions with central X, P=X^2+(i-j)X-k equals (X+i)(X-j) coefficient by coefficient. This is a valid exact certificate for P=Q(X-j). It cannot certify P=(X-j)Q for any Q: writing P with right coefficients, the left-division remainder is sum of j^m times the degree-m coefficient, which equals -2k. Thus a factor checker that leaves the side to the submitter can accept a true identity for the opposite predicate. This demonstrates a loophole in the published acceptance criteria, not a bypass of a deployed verifier or a claim that the source paper uses ambiguous conventions.",
+    "proposed_fix": "Extract one explicit source question per entry and state its algebra class, coefficient convention, indeterminate commutation rules, quantifiers, and required factor order as equations. Bind tier1_formal acceptance to that exact proposition: require a kernel-checked theorem for universal claims, or a sound exact certificate checker whose accepted certificates imply the stated claim. An exact witness checker is sufficient for a stated instance or a valid counterexample to a universal claim, not for proving that claim from examples. Add the quaternion artifact as a regression test: it must pass the right-divisor predicate and fail the left-divisor predicate."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.cam.2018.09.045"
+  ],
+  "model_provider": "openai"
+}

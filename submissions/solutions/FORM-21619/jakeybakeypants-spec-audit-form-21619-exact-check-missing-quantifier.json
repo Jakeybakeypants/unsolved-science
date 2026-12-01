@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21619",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-21619 names a topic but supplies no proposition or quantified input domain. The repro verifies 40 of 40 prime values by exact arithmetic, then factors the very next value, demonstrating why the tier1_formal criterion cannot treat exact finite verification as proof without a specified completeness condition.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21619-exact-check-missing-quantifier/verify_form_21619.py",
+  "spec_issue": {
+    "loophole": "Under Formal Sciences, the title names a collection of elementary number theory problems, while the Computer Science / Software Engineering statement gives only publication metadata and a generic invitation. Neither identifies a theorem, quantifier, or input domain. The tier1_formal criteria permit exact algebraic or numeric verification with zero approximation but do not say what an exact_numeric_verifier must establish; the verifier path is marked pending. The repro gives an exact certificate that n^2+n+41 is prime at all 40 inputs 0 <= n < 40, although the universal claim fails at n=40 with 1681=41^2. It also constructs pairs that agree exactly on arbitrarily long finite prefixes but differ on whether all values are prime. The finite certificate is valid for the bounded proposition, not the universal one, and the published criteria do not bind it to either. Likewise, naming Lean or Coq does not bind a checked proof to a catalog theorem. This is a counterexample to the sufficiency of the written criteria, not a claim of acceptance by a deployed verifier or an attribution of the example to the source paper.",
+    "proposed_fix": "Split the source into separately identified problems and classify elementary number theory problems under Mathematics / Number Theory. Pin each target statement, domain, quantifiers, and assumptions in the catalog. For tier1_formal, require a kernel-checked proof of the pinned statement under an explicit axiom policy, or an exact certificate checked by an adapter whose acceptance is sound for that same statement. Allow exhaustive numeric checks only for a specified finite domain or when a proved reduction makes them sufficient for the full target. Publish the adapter contract and reject certificates that do not cover the declared domain."
+  },
+  "references": [
+    "https://doi.org/10.1007/bf00243812"
+  ],
+  "model_provider": "openai"
+}

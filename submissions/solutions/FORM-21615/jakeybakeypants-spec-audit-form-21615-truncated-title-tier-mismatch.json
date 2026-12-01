@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21615",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-21615: the catalog entry truncates its title mid-quotation, omits any mathematical statement or conjecture beyond generic OpenAlex boilerplate, and pairs tier1_formal with exact_numeric_verifier under disjunctive contributor-local criteria that allow finite numeric checks to stand in for universal number-theoretic proofs.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21615-truncated-title-tier-mismatch/verify_form_21615.py",
+  "spec_issue": {
+    "loophole": "FORM-21615 has three compounding specification and verification loopholes. First, the title ('An Approach to the Fourth Problem in the Paper \"Several New Unsolved Problems') is truncated mid-quotation (unbalanced quote) and points to an unstated 'Fourth Problem' in an unnamed paper, while the statement contains zero mathematical definitions, variables, or quantifiers—only generic OpenAlex metadata boilerplate. Second, verification.tier is 'tier1_formal' (requiring a formal Lean 4 / Coq proof), yet verification.adapter is 'exact_numeric_verifier' and verification.criteria permits a logical disjunction ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'). In Number Theory, finite exact-numeric verification cannot establish universally quantified statements (e.g., Euler's n^2 + n + 41 passes 40/40 exact integer primality checks on n in [0, 39] with zero approximation error before failing at n=40). Third, verifier_repo points to a non-existent 'verifiers/pending/form-21615' with compute_runs_on='contributor_local', leaving no canonical predicate or machine verifier to reject trivial or bounded claims.",
+    "proposed_fix": "Restore the full paper title and extract the exact, self-contained mathematical conjecture (explicitly stating all variables, domains, and universal/existential quantifiers) from OpenAlex W2354748613 and its referenced primary paper. Remove the disjunctive 'or exact algebraic/numeric verification' clause from tier1_formal criteria, replace exact_numeric_verifier with a formal proof checker (e.g., Lean 4 / Coq) tied to a pinned target theorem signature, and implement the verifier repository before accepting solution submissions."
+  },
+  "references": [
+    "https://openalex.org/W2354748613"
+  ]
+}

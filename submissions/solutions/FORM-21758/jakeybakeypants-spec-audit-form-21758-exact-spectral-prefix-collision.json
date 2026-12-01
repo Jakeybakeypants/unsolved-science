@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21758",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "For the delayed Sturm–Liouville operator at delay 3π/8, the repro constructs a nonzero real potential with the same entire Dirichlet–Dirichlet spectrum as the zero potential and the same first N Dirichlet–Neumann eigenvalues, but a different next eigenvalue. It certifies the collision and separation using rational arithmetic for N = 1, 4, and 8. Exact finite spectral agreement is therefore insufficient as a certificate of full two-spectrum agreement.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21758-exact-spectral-prefix-collision/verify_form_21758.py",
+  "spec_issue": {
+    "loophole": "The title and Formal Sciences / Mathematics / Analysis & PDEs classification are consistent with the inverse spectral problem. The defect is in the acceptance contract: tier1_formal permits an exact_numeric_verifier, but the criteria specify zero approximation without defining which spectral data must agree or how an exact computation certifies the infinite claim. The repro disproves the finite-prefix interpretation even if the entire DD characteristic is certified. For any positive N, it constructs a signed potential supported on an interval shorter than the delay, so the characteristic perturbation is linear in the potential. Reflection about the support center makes the DD correction vanish identically. The DN correction has exact zeros at the first N free eigenvalues by a polynomial differential factor, and has a certified positive absolute lower bound at the next free eigenvalue. These are actual DN prefixes, not just selected roots: the bounded delay perturbation has operator norm at most 1/4, so the resolvent bound for the free self-adjoint DN operator confines the perturbed spectrum to 1/4-neighborhoods of the free eigenvalues. Along the homotopy from zero potential each radius-1/2 contour retains Riesz rank one because the free eigenvalues are at least 2 apart; conjugation symmetry makes each isolated eigenvalue real. Thus a finite-prefix comparison can certify exact equality while the complete spectra differ. The adapter repository is listed as pending, so this is a demonstrated gap in the written contract, not a claim that deployed code accepted the witness.",
+    "proposed_fix": "State the operator, admissible delay and potential classes, both labeled boundary conditions, whether eigenvalues include algebraic multiplicity, and the exact quantifiers of the recovery claim. For an isospectral counterexample, require distinct admissible potentials and proof of equality of both complete labeled spectra with multiplicities, for example through identities of both canonically normalized entire characteristic functions. For a uniqueness result, require proof of the corresponding implication for every admissible pair. Retain tier1_formal only if the adapter checks an exact certificate sufficient for the stated infinite claim; finite spectral checks can be diagnostics or a separately labeled finite benchmark."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.aml.2020.106862"
+  ],
+  "model_provider": "openai"
+}

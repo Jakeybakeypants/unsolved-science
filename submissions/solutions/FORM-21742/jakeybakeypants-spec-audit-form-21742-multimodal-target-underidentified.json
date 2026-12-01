@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21742",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "FORM-21742 specifies exact verification without fixing a multimodal claim or instance. Two finite classification tasks with identical pairwise probability tables and identical single-modality Bayes accuracies yield exact fusion gains of 50 and 0 percentage points. A contributor can select a favorable instance while satisfying the stated zero-approximation requirement. The repro checks the specification ambiguity using rational arithmetic.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21742-multimodal-target-underidentified/verify_form_21742.py",
+  "spec_issue": {
+    "loophole": "The survey title fits the AI and Machine Learning classification within Formal Sciences, but the statement and criteria leave the proposition, admissible instances, quantifiers, and success metric unspecified. In a concrete fusion task, two uniform finite laws have identical distributions for (X1, X2), (X1, Y), and (X2, Y). Under the first law, Y is the XOR of the two inputs. Under the second, Y is an independent fair bit. Both give single-modality Bayes accuracy 1/2 for either input, yet joint Bayes accuracy is 1 under the first law and 1/2 under the second. An exact certificate of positive fusion gain can therefore be produced by selecting the XOR law. The tier1_formal label and exact_numeric_verifier adapter provide no stated target against which to judge that certificate. This demonstrates underdetermination in the published criteria. The supplied catalog lists a pending verifier path, so the repro makes no claim about runtime acceptance.",
+    "proposed_fix": "Publish a specific theorem or finite benchmark instance before accepting solution claims. For a finite fusion benchmark, fix the full joint probability table or immutable labeled dataset and weighting, permitted observations and predictors, the single-modality baseline, the score, and an exact threshold. Configure the numeric adapter to check certificates against that canonical target. For a theorem over a family of laws, state the family, quantifier, and conclusion explicitly and require a proof checked against the canonical proposition. For an empirical benchmark, define the evaluation protocol and use a tier that reflects the scope of the empirical result."
+  },
+  "model_provider": "openai"
+}

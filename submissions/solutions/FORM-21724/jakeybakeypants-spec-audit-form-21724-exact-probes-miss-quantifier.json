@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21724",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12 exact integer arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-21724 has no stated theorem or verification scope. An exact-integer counterexample shows why its tier1_formal criteria cannot use zero approximation as a substitute for proof coverage: two functions give identical integer outputs on all 126 probes but disagree on divisibility at the first omitted input.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21724-exact-probes-miss-quantifier/verify_form_21724.py",
+  "spec_issue": {
+    "loophole": "The title identifies number theory, and the Formal Sciences / Mathematics classification is consistent with that, but neither the title nor the Combinatorics & Discrete Mathematics catalog statement identifies a predicate, domain of inputs, or quantifier. The tier1_formal criteria offer Lean/Coq proof or zero-approximation algebraic/numeric verification, while the exact_numeric_verifier adapter is listed at a pending path. Nothing specifies which theorem a proof must prove or when an exact computation covers the whole claim. The reproduction isolates the resulting acceptance ambiguity using a model number-theory predicate, n divides f(n): f(n)=n and g(n)=n+product(n-k for k=1 through 126) are indistinguishable even by their full integer outputs on 1 through 126. Yet at n=127 their remainders are 0 and 126. More generally, for any finite set of positive probes, the same product construction preserves every probed output and fails at a prime larger than every probe. Thus a finite exact transcript can establish the bounded claim while being insufficient for the universal one, regardless of arithmetic precision. This demonstrates a specification ambiguity, not a bypass of a deployed verifier or a claim about the source paper's theorem.",
+    "proposed_fix": "Extract the specific conjecture from the source and publish its predicate, definitions, assumptions, quantified domain, and any finite bounds. Bind Lean/Coq verification to that exact proposition. Retain the exact numeric route at tier1_formal only when the adapter checks a complete certificate: exhaustive coverage of a specified finite domain, or a checked proof that the finite computation implies the full theorem. If it checks only probes without a completeness argument, record that result as bounded computational evidence rather than formal resolution."
+  },
+  "references": [
+    "https://openalex.org/W2372318021"
+  ],
+  "model_provider": "openai"
+}

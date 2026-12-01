@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21755",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21755 (NLS ground states on metric trees): the statement is a generic catalog template with no concrete theorem, tree class, nonlinearity or mass, and the tier1_formal / exact_numeric_verifier criteria accept any formal proof or any exact check, so the problem is not identifiable.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "FORM-21755 states only a generic template ('Peer-reviewed open frontier ... Ready for anti-loophole formalization') and never names a concrete claim. It fixes no metric tree or tree class, no nonlinearity exponent p, no mass constraint, and no target (existence, non-existence, or a threshold). Existence of NLS ground states depends strongly on topology and mass (e.g. attained on the line, not attained on star graphs with N>=3 half-lines at the same mass). The criteria ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation') are a disjunction with no target theorem, and the exact_numeric_verifier adapter lives in verifiers/pending, so an unrelated exact identity (e.g. a telescoping sum) satisfies the literal text. The repro script demonstrates the absence of any mathematical content in the statement, the vacuous acceptance condition, and the topology-dependent ambiguity. Additionally, an exact zero-approximation numeric verifier is a tier mismatch for a PDE variational existence problem, which is not decidable by exact numerics.",
+    "proposed_fix": "Replace the template with one explicit question from the source paper (doi:10.1112/jlms.12361): fix the class of metric trees, the nonlinearity exponent p, and the mass constraint, and state a precise theorem (e.g. existence or non-existence of a ground state of the NLS energy under the mass constraint for a specified tree). Require a Lean 4 statement with a fixed theorem signature as the submission, drop the exact_numeric_verifier adapter or bind it to a specific checkable certificate, and keep the verifier out of pending until it exists."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21755-no-concrete-target/verify_form_21755.py",
+  "references": [
+    "https://doi.org/10.1112/jlms.12361"
+  ]
+}

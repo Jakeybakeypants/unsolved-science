@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21710",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "FORM-21710 pairs a broad chemoinformatics title with a Formal Sciences / AI and Machine Learning classification, tier1_formal, and a pending exact_numeric_verifier. Its criteria specify arithmetic exactness but leave the scientific target and molecular equivalence relation open. An integer-coordinate stereochemistry witness scores 0/1 errors after exact descriptor deduplication and 1/2 errors on the full pair. The script demonstrates a failure permitted by the written specification. The pending adapter was not tested.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21710-exact-verification-loses-chirality/verify_form_21710.py",
+  "spec_issue": {
+    "loophole": "The title and domain classification leave the class of chemoinformatics problems broad, and the criteria supply neither a formal proposition nor the admissible inputs, target observable, or equivalence relation for exact verification. For a stereochemistry-sensitive task, a verifier could use all six exact squared distances between four distinguished ligands as an identity key and keep one reference label per key. The witness gives two mirror configurations with identical distance tuples and opposite exact orientation determinants (+4 and -4). Using the determinant sign as a synthetic target, first-label deduplication gives zero errors on the retained row, while every deterministic binary classifier based on that key makes one error on the two configurations. A formal proof of correctness on the deduplicated input would certify the same underspecified target.",
+    "proposed_fix": "Select a concrete chemoinformatics problem and state its admissible inputs, target, quantifiers, and molecular equivalence relation. For a stereochemistry-sensitive target, require a stereochemistry-preserving representation and verify reflection pairs against independently specified labels. Require a proof or congruence check that the target is constant on every equivalence class used for deduplication. Use tier1_formal for a precisely stated proof obligation or exact certificate with explicitly bounded scope. If the selected claim concerns predictive performance on empirical data, specify the evaluation protocol and use an empirical tier."
+  },
+  "references": [
+    "https://doi.org/10.11546/cicsj.32.51"
+  ],
+  "model_provider": "openai"
+}

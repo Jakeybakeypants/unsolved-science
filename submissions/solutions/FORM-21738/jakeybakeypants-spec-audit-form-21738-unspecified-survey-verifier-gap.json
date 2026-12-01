@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21738",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-21738 ('Some unsolved problems in number theory: Progress made in recent times', 1997): identifies an unpinned multi-problem survey statement with zero mathematical quantifiers, an unimplemented pending verifier paired with a tier1_formal/exact_numeric_verifier mismatch, and a disjunctive criteria loophole allowing finite exact integer verification to masquerade as universal number-theoretic proof.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21738-unspecified-survey-verifier-gap/verify_form_21738.py",
+  "spec_issue": {
+    "loophole": "FORM-21738 has three concrete specification and verification flaws. First, the catalog entry wraps a 1997 multi-problem survey ('Some unsolved problems in number theory: Progress made in recent times') with a generic 21-word boilerplate statement containing zero mathematical objects, quantifiers, or target conjectures, while agent_prompt_hint instructs contributors to extract their own problem statement—enabling cherry-picking of trivial sub-claims or post-1997 resolved results (e.g., Catalan/Mihailescu 2002, Green-Tao 2004, bounded prime gaps 2013). Second, verification.tier is 'tier1_formal' while verification.adapter is 'exact_numeric_verifier' with an unimplemented placeholder repo ('verifiers/pending/form-21738'). Third, verification.criteria uses a logical disjunction ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'): as demonstrated quantitatively in verify_form_21738.py using exact integer arithmetic, exact numeric verification with zero approximation passes 100% of bounded cases even on false universal Pi_1 statements (40/40 for Euler's n^2+n+41 primality and 9999/9999 for Polya's refuted Liouville-sum conjecture), cannot distinguish open Pi_1 conjectures like Goldbach (1999/1999) from refuted ones, and cannot represent transcendental analytic number theory quantities like zeta(2) = pi^2/6 exactly as rationals.",
+    "proposed_fix": "Replace the boilerplate survey wrapper with a single, pinned, self-contained formal problem extracted from doi:10.1007/bf02838020 (or split into distinct child entries per open conjecture, excluding any already solved since 1997). Remove the disjunctive 'or exact algebraic/numeric verification' clause for universally quantified claims so that tier1_formal strictly requires a machine-checked Lean 4 / Coq proof (reserving exact_numeric_verifier only for explicitly bounded finite search or constructive counterexample verification), and implement a concrete verifier in verifiers/ before accepting solutions."
+  },
+  "references": [
+    "https://doi.org/10.1007/bf02838020"
+  ]
+}

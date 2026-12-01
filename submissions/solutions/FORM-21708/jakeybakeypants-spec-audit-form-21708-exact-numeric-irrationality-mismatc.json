@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21708",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-21708 ('On Irrationlity of 2^e'): demonstrates via exact rational interval arithmetic that pairing tier1_formal with adapter 'exact_numeric_verifier' and disjunctive numeric verification criteria is mathematically incapable of deciding irrationality, while the statement omits any formal conjecture and verifier_repo remains pending.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21708-exact-numeric-irrationality-mismatc/verify_form_21708.py",
+  "spec_issue": {
+    "loophole": "FORM-21708 suffers from three concrete specification and verifier defects. First, there is a fundamental mathematical/tier mismatch: the title targets the irrationality of 2^e (an open problem in transcendental number theory requiring a universal quantifier over all integers p, q > 0), yet verification specifies adapter 'exact_numeric_verifier' and criteria 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. As proved constructively in artifacts/verify_form_21708.py using zero-float exact rational interval arithmetic (fractions.Fraction), every finite exact enclosure [L, U] of 2^e (even down to width ~10^-46) contains both infinitely many rationals p/q (explicitly exhibited via Stern-Brocot minimal-denominator witnesses) and infinitely many irrationals, so an exact numeric verifier can never verify or refute irrationality. Second, the disjunctive 'or' in verification.criteria allows a contributor to bypass Lean 4 / Coq formalization entirely in favor of numeric verification. Third, the catalog statement is generic boilerplate ('Peer-reviewed open frontier...') with no formal theorem statement, and verifier_repo ('verifiers/pending/form-21708') is unimplemented.",
+    "proposed_fix": "Remove 'exact_numeric_verifier' and the disjunctive 'or exact algebraic/numeric verification' clause from FORM-21708, restricting verification strictly to formal theorem-prover verification (Lean 4 / Coq) under tier1_formal. Replace the generic catalog stub statement with an explicit, unambiguous mathematical statement and fixed formal target signature (e.g., proving `Irrational ((2 : ℝ) ^ Real.exp 1)` or its negation in Lean 4 / Mathlib), fix the title typo ('Irrationlity' -> 'Irrationality'), and implement a concrete formal proof checker in verifiers/form-21708."
+  },
+  "references": [
+    "https://openalex.org/W300884871"
+  ]
+}

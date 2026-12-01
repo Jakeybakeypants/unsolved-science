@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21688",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "In FORM-21688 (Formal Sciences / Dynamical Systems), exact agreement on every generating cylinder within a finite time window does not certify even ordinary mixing. The repro gives an ergodic, nonatomic, aperiodic nonmixing system and an IID shift that agree exactly on all 16,777,216 length-12 words, yet their two-point probabilities differ by 1/4 at arbitrarily large lags.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21688-exact-window-mixing-gap/verify_form_21688.py",
+  "spec_issue": {
+    "loophole": "The title bundles joinings, multiple mixing, spectrum, and rank, but the statement does not select a theorem or bind an acceptance certificate to its quantifiers. The tier1_formal criteria allow exact numeric verification through exact_numeric_verifier without specifying what makes such a certificate sound for an asymptotic claim. For any finite window length m, take a uniformly phased binary de Bruijn cycle of order m times an independent two-sided fair Bernoulli shift. The paired symbol is generating: the first m cycle bits identify the phase, and the second coordinate reveals the Bernoulli sequence. This product is nonatomic and aperiodic, and it is ergodic because the return map on each phase is a power of the mixing Bernoulli shift. Its full length-m word law equals that of the IID four-symbol shift, so every shorter cylinder and every joint cylinder query contained in that window agrees exactly as well. Nevertheless, at every positive multiple of 2^m, the event that the first bit is 1 has self-intersection probability 1/2 instead of 1/4. Thus no increase in arithmetic precision or finite window size makes this acceptance test sound for ordinary mixing, let alone a certificate for a multiple-mixing theorem. This is a counterexample to a finite-window interpretation of the written criteria, not a claimed bypass of the pending adapter or a counterexample to mixing implying higher-order mixing.",
+    "proposed_fix": "Split the literature entry into explicit conjectures or identify one numbered conjecture and state it in full, including the admissible transformations or group actions, hypotheses, mixing order, and limit quantifiers. For tier1_formal, require the submitted certificate to prove or refute that exact proposition. Use a Lean or Coq checker, or retain the numeric adapter only where a checked reduction proves that its exact finite certificate entails the stated theorem or refutation. Mark exact finite-window correlation checks as diagnostics or separately scoped milestones, not as evidence sufficient to settle the asymptotic claim."
+  },
+  "references": [
+    "https://doi.org/10.48550/arxiv.2405.03641"
+  ],
+  "model_provider": "openai"
+}

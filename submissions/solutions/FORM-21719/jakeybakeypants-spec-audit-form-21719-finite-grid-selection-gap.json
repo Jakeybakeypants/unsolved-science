@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21719",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "Exact arithmetic does not close the finite-to-infinite gap in FORM-21719. The repro gets perfect coverage on rational grids of 5, 17, and 65 points using one set per cover, while proving that every one-per-cover selection from the same sequence misses at least half of the unit interval by measure. The published criteria do not specify a theorem or require a proof that a finite check implies it.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21719-finite-grid-selection-gap/verify_form_21719.py",
+  "spec_issue": {
+    "loophole": "The title and Formal Sciences / Mathematical Logic & Foundations classification identify a research area, not a proposition. The tier1_formal criteria allow zero-approximation checks via exact_numeric_verifier but do not bind those checks to a theorem, its quantifiers, or a sound reduction. In topological selection theory, S1(O,O) asks whether every sequence of open covers admits one set from each cover whose union covers the space. Every finite space satisfies it: assign a different cover index to each point and select a set containing that point. On [0,1], the repro uses covers indexed by n >= 0 with centers j/d for j = 0 through d, d = 2^(n+3), and radius 1/d. Each family covers the interval, but any one-per-cover union has measure at most the sum of the widths, 1/2. The same sequence gives perfect exact checks on all tested grids. Changing the rule to finitely many sets per cover, Sfin(O,O), makes the claim true on [0,1] by compactness. Thus both the space and the selection rule can reverse the result. These are diagnostic examples, not claims that either principle is the source's intended open problem or that the pending verifier accepts the witness.",
+    "proposed_fix": "Extract a specific open question from the source and publish its fully quantified statement, fixing the spaces, cover classes, selection rule, and any set-theoretic assumptions. For tier1_formal, pin the exact Lean or Coq theorem and permitted axioms. Keep exact_numeric_verifier only if accepted certificates are tied to that theorem by a sound checking rule or a proved reduction; otherwise report exact finite checks as separately scoped milestones, not as solutions to the infinite claim."
+  },
+  "references": [
+    "https://openalex.org/W2363758759"
+  ],
+  "model_provider": "openai"
+}

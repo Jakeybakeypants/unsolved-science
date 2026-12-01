@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21749",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python-fractions"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21749 (arXiv:2304.02868, 'Can Large Language Models Play Text Games Well?'). The source is an empirical LLM-benchmark study, but the entry is filed under Formal Sciences with tier1_formal / exact_numeric_verifier (Lean/Coq proof or zero-approximation numeric check). It states no concrete target quantity, game suite, seeds or threshold. A repro shows the criteria are vacuously satisfiable by an unrelated identity. It also shows a fixed-seed memorizer scoring exactly 1 on a toy text game while scoring about 0.055 on held-out seeds.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21749-empirical-llm-task-exact-verifier/verify_form_21749.py",
+  "spec_issue": {
+    "loophole": "Tier/verifier mismatch plus missing target. The paper (arXiv:2304.02868) asks an empirical question: how well do LLMs play text games, and what are the open questions. The catalog statement is a generic template with no formal proposition, no game suite (e.g. Jericho, TextWorld), no scoring rule, no model class, no seed set and no pass threshold. The verification block (tier1_formal, exact_numeric_verifier) requires a Lean 4/Coq proof or 'exact algebraic/numeric verification with zero approximation'. No such proof or exact value is defined for this question, and verifier_repo is still 'pending'. Two consequences, both shown in the repro script. (1) Vacuity: an exact check with no target quantity accepts any true exact identity (e.g. Fraction(1)+Fraction(1)==Fraction(2)), so a contribution unrelated to LLMs or text games satisfies the criteria as written. (2) Fixed-seed overfitting and an ill-defined observable: if a game score is used as the 'exact numeric' quantity, a lookup-table agent memorizing a walkthrough of one deterministic seed scores exactly 1 (zero approximation) on that seed. The same agent averages about 0.055 on 2000 held-out seeds, which matches the analytic chance value of 0.0555. Whether the agent 'plays well' flips with the seed choice and with the unspecified threshold. The entry also does not separate the distinct observables of in-distribution game score, generalization to unseen games, and LLM-specific language competence. The domain label 'Formal Sciences' also misdescribes an empirical machine-learning evaluation problem.",
+    "proposed_fix": "Either reclassify the entry as an empirical/benchmark problem with an empirical verifier tier, or replace it with a genuinely formal sub-question that has a precise statement. For the empirical route, specify the game suite and version, the scoring function, a held-out set of seeds or games hidden from submitters, the model-access constraints, the number of runs with confidence intervals, a minimum normalized-score threshold, and a ban on walkthrough or lookup-table agents. For the formal route, state a concrete theorem or exact quantity with a machine-checkable statement. Remove the generic 'exact algebraic/numeric' criterion until the verifier is defined, and change the domain label from Formal Sciences."
+  },
+  "references": [
+    "https://doi.org/10.48550/arxiv.2304.02868"
+  ]
+}

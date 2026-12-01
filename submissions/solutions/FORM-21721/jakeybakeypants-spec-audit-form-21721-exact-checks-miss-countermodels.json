@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21721",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-21721 does not state which BCK-algebra result is to be verified or distinguish exact finite checks from universal proofs. The artifact exhaustively checks an identity on every BCK operation table of order at most four, then certifies a five-element BCK countermodel. The identity is an audit witness, not a claim about the source paper's theorem or a test of a deployed verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21721-exact-checks-miss-countermodels/verify_form_21721.py",
+  "spec_issue": {
+    "loophole": "The title names BCK-algebra but not the proposition, and the statement supplies neither axioms nor quantifiers. The tier1_formal criterion allows exact algebraic/numeric verification as an alternative to proof, but the exact_numeric_verifier adapter is listed at a pending path and the public criterion gives no completeness requirement for bounded checks. This leaves no stated rule for rejecting a reproducible, exhaustive finite check presented as evidence for a universal identity. For a concrete witness, let R_0(x,y)=x and R_{i+1}(x,y)=R_i(x,y)*y. The artifact enumerates every BCK table through size four with zero fixed to label 0 and confirms R_3=R_4 on every pair; the five-element truncated-subtraction chain gives R_3(4,1)=1 and R_4(4,1)=0. This gap persists at every cutoff M: the iteration is descending in the BCK order and stabilizes by M-1 steps on every algebra with at most M elements, whereas the chain on 0 through M falsifies R_{M-1}=R_M at (M,1). Thus zero approximation and exhaustive coverage of the checked sizes do not establish universal validity. This demonstrates a gap in the published criterion, not acceptance by an implemented verifier.",
+    "proposed_fix": "Extract and publish the precise source proposition, including the BCK axiom convention, algebra class, quantifiers, and what counts as a proof or refutation. Check whether the cited work already resolves that proposition before retaining open status. Classify the entry under Mathematics / Universal Algebra unless the extracted problem supplies a specific computational objective. For tier1_formal, bind acceptance to a trusted formal statement and require a kernel-checked proof or another sound certificate for that statement. If retaining an exact numeric adapter, state its certificate contract: a checked finite countermodel can refute a universal identity, but a positive bounded search certifies only its stated bound unless accompanied by a proof that the bound is complete for the target."
+  },
+  "references": [
+    "https://openalex.org/W314907002"
+  ],
+  "model_provider": "openai"
+}

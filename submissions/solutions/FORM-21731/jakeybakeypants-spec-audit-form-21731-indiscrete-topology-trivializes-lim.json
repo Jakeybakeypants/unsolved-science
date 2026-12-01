@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21731",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "summary": "Spec audit of FORM-21731 (group topologies on C making geometric sequences converge). The catalog statement is a generic template with no formal problem. Without a Hausdorff requirement, the indiscrete group topology makes every z^n converge to every point, so the task is trivially satisfiable. The exact_numeric_verifier tier cannot check a statement quantified over topologies. The subfield is also misclassified. The repro uses exact Gaussian-integer arithmetic.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21731-indiscrete-topology-trivializes-lim/verify_form_21731.py",
+  "spec_issue": {
+    "loophole": "FORM-21731 gives no formal statement, only a template sentence. The title, 'Group topologies on the complex numbers which make certain geometric sequences converge', omits which group (additive or multiplicative), which sequences (which z, which limit), and the required separation axiom. Read literally, the indiscrete topology, whose only open sets are the empty set and C, is a group topology. In it every sequence converges to every point, so z^n -> 0 for every z, including |z|>1 where Euclidean convergence fails. The repro checks this with exact Gaussian-integer arithmetic for z in {2, 1+i, 2+i, 5+12i, 3-7i}. Each sequence converges to 0, 1 and an arbitrary w at once, so limits are non-unique. Exact integer norms N((2+i)^n)=5^n show the Euclidean topology does not do this. The verification block is also mismatched. Tier 'tier1_formal' with adapter 'exact_numeric_verifier' and criteria 'exact algebraic/numeric verification with zero approximation' cannot certify an existence or classification claim about topologies on an uncountable set. A numeric check of finitely many terms z^n is passed by the trivial topology and says nothing about the topology. The verifier_repo is 'pending', so there is no checker. The subfield 'Mathematical Logic & Foundations' is wrong for a general topology and topological groups problem, and the statement cites no concrete theorem or question from the 1999 source.",
+    "proposed_fix": "Replace the template with a precise statement. State the group (C,+) or (C*,x), require the topology to be a Hausdorff (T2) group topology, and fix the sequence family, for example 'for which z in C with |z|>1 does there exist a Hausdorff group topology on (C,+) in which z^n -> 0?'. Require limits to be unique. Require a Lean 4 formalization with a Mathlib TopologicalAddGroup/T2Space instance, not a numeric check. Change the adapter to a Lean proof checker with a real verifier_repo. Reclassify the subfield to General Topology or Topological Algebra. Add a negative test that the indiscrete topology is rejected."
+  },
+  "references": [
+    "https://openalex.org/W560734786"
+  ],
+  "model_provider": "anthropic"
+}

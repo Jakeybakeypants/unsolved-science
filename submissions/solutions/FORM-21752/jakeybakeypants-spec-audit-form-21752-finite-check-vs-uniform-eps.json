@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21752",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21752 (Open Questions in Numerical Analysis of Singularly Perturbed DEs): the statement is a generic template with no concrete question, and the tier1_formal / exact_numeric_verifier criteria cannot check epsilon-uniform claims by finite exact computation. A stdlib-only script shows central differencing passing a fitted err<=C/N check on a finite (eps,N) grid while failing with O(1) error as eps->0.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21752-finite-check-vs-uniform-eps/verify_form_21752.py",
+  "spec_issue": {
+    "loophole": "FORM-21752 is a generic template ('Ready for anti-loophole formalization...') for a survey of open questions about singularly perturbed differential equations (doi:10.1515/cmam-2015-0011). It states no concrete question, scheme, mesh, norm, or error functional. It is paired with tier1_formal / exact_numeric_verifier ('Formal proof or exact algebraic/numeric verification with zero approximation'). The open questions concern behaviour uniform in the perturbation parameter epsilon -> 0 and in the mesh size N -> infinity, which no finite exact computation can certify. Because the criteria never quantify over epsilon, a submission can pick a finite (epsilon, N) grid in the benign regime (cell Peclet number h/(2*epsilon) < 1), fit a constant C, and 'verify' a claim such as max nodal error <= C/N for central differencing on a uniform mesh for -eps*u''+u'=1, u(0)=u(1)=0. The attached repro does this: the claim passes on eps in {1, 0.5, 0.1, 0.05} and N in {16..128}. For eps=1e-4 and 1e-6 with N=128 and 512 the error is O(1), more than 10x the fitted bound and not decreasing with N, so the uniform claim is false. The exact reference solution also contains exp(-1/eps), which is transcendental, so 'zero approximation' exact verification is ill-defined for the actual object of study. This is a tier/verifier mismatch: an asymptotic, parameter-uniform statement is mapped to a finite exact-arithmetic checker.",
+    "proposed_fix": "Replace the template with one concrete, formalized question from the paper: fix the BVP, the scheme and mesh family, and the norm. State the claim with explicit quantifiers (for all eps in (0,1] and all N >= N0, error <= C*N^-p with C independent of eps and N). Require either a Lean 4/Coq proof of the uniform bound or an interval-arithmetic certificate covering a continuum of eps (for example, a rigorous bound over eps in [0,1] via a rescaled parameter). Reject finite-grid evidence for uniform claims, and mandate checks in the eps << h regime. Alternatively, reclassify the problem as an informal literature question with no exact_numeric_verifier."
+  },
+  "references": [
+    "https://doi.org/10.1515/cmam-2015-0011"
+  ]
+}

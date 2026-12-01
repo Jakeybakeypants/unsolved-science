@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21685",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The Number Theory classification fits the title, but the catalog names two problems without stating either quantified claim. An exact integer repro shows why the tier1_formal / exact_numeric_verifier pairing needs a completeness rule: two residue-class unions score 99,993/99,993 on the same prime-sum prefix, yet one covers every integer from 8 onward and the other misses an infinite arithmetic progression.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21685-exact-prefix-misses-periodic-holes/verify_form_21685.py",
+  "spec_issue": {
+    "loophole": "The published criterion requires zero approximation but does not specify which proposition for Problem 66 or 67 is certified, or when a finite numeric check is sufficient for a formal result. The repro isolates the resulting ambiguity for a prime-sum coverage predicate of the kind suggested by the title. At modulus q = 131072, compare the positive representatives of all even classes with those of all even classes except zero. Both unions, when added to the primes, represent every integer from 8 through 100000. For even n the only possible prime is 2, so the reduced union misses exactly the integers n congruent to 2 modulo q. For odd n at least one of n-3 and n-5 is an allowed representative because the two positive even differences cannot both be multiples of q. The first miss is 131074, and choosing a larger even q moves it beyond any proposed fixed cutoff. This is a counterexample to treating exact prefix coverage as certified eventual coverage, not a counterexample to either source conjecture or a claim of acceptance by the pending adapter.",
+    "proposed_fix": "State the source propositions for Problems 66 and 67 separately, including their quantifiers, the allowed moduli and residue sets, and whether finite, eventual, or universal coverage is required. Require each artifact to identify the exact proposition it certifies. For tier1_formal, accept an exact numeric certificate only when a proved reduction establishes that its checked cases suffice for that proposition. For a periodic coverage reduction, specify the justified period and any initial exceptions that must also be checked. Treat exact finite checks without such a reduction as computational evidence, not formal solutions."
+  },
+  "references": [
+    "https://doi.org/10.1007/s10474-026-01599-7"
+  ],
+  "model_provider": "openai"
+}

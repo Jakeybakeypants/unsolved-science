@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21739",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The Number Theory classification is appropriate, but the survey title and catalog statement name no single claim for tier1_formal verification. An integer-only counterexample shows why exact computation is not a substitute for specifying the claim and its coverage: a false Smarandache-function rule agrees with the true function on every positive integer below 17^18, then reports 306 instead of 289.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21739-exact-checks-miss-prime-powers/verify_form_21739.py",
+  "spec_issue": {
+    "loophole": "The title advertises multiple problems, while the statement selects none. The tier1_formal criteria allow an alternative exact_numeric_verifier route without specifying a proposition, input domain, or completeness condition. A submitter can therefore demonstrate zero arithmetic error on a chosen finite domain without the published criteria distinguishing that result from verification of an unbounded claim. The repro uses S(n) = min{m >= 1 : n divides m!}. Its candidate takes the maximum over prime-power factors p^a, using the exact rule for p < 17 and p*a otherwise. The latter is exact for a <= p, so the candidate agrees on the entire prefix below 17^18. At 17^18, it returns 306 while exact factorial divisibility proves the minimum is 289. Even checking divisibility at the candidate value succeeds there; it does not establish minimality. This demonstrates a gap in the published acceptance contract, not an acceptance result from the pending adapter or a claim that this candidate is a conjecture in the source paper.",
+    "proposed_fix": "Split the survey entry into individually stated, source-linked problems with explicit definitions, quantifiers, domains, and acceptance predicates. For an unbounded claim, bind tier1_formal acceptance to a checked proof of that exact claim, or to an exhaustive exact certificate with a checked proof that it covers the claim. Record finite exact computations as explicitly bounded milestones unless such a coverage proof is present. For any subcheck asserting S(n) = m and m > 1, verify both that n divides m! and that n does not divide (m-1)!, and handle S(1) = 1 explicitly."
+  },
+  "references": [
+    "https://openalex.org/W2265094056"
+  ],
+  "model_provider": "openai"
+}

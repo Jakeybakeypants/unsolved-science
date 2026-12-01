@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21717",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python-fractions"
+  ],
+  "model": "claude-sonnet-5-5",
+  "summary": "Spec audit of FORM-21717 (Robustness of Geometric Algorithms): the entry states no concrete problem and gives only a generic template. Its verification mixes tier1_formal with exact_numeric_verifier, and 'zero approximation' leaves the number system undefined. A reproducible script shows float and exact orientation predicates disagree on near-collinear inputs.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "FORM-21717 has no concrete problem statement: the text is a generic template ('Ready for anti-loophole formalization') with no instance, predicate, input format, or acceptance condition. The verification block is inconsistent. tier1_formal implies a Lean 4/Coq proof checker, but the adapter is exact_numeric_verifier, and the criteria accept either 'formal proof' or 'exact numeric verification' as if equivalent. 'Zero approximation' does not fix the number system (rationals, algebraic numbers, IEEE doubles) or the predicates used. This matters acutely for robustness of geometric algorithms, where the central phenomenon is that floating-point predicates give wrong or inconsistent answers. The attached script evaluates the 2D orientation predicate on 128x128 near-collinear points a=(0.5+k*2^-53, 0.5+j*2^-53), b=(12,12), c=(24,24). The exact sign is sign(j-k). The double-precision determinant disagrees with it on many inputs, including cases where it reports exact collinearity for non-collinear points. A verifier that evaluates certificates in doubles, which is plausible under 'numeric verification', accepts false claims while an exact rational verifier rejects them. Since contributor-local compute is also unconstrained, no submission can be judged against a fixed standard.",
+    "proposed_fix": "Replace the template with one concrete, well-posed problem from the source paper (W118623290) with explicit inputs and outputs. Fix the arithmetic model (for example exact rational arithmetic via Python Fraction, or Shewchuk adaptive-precision predicates) and state the predicates (orient2d, incircle) to be certified. Split the tier: either a Lean/Coq checker with a stated theorem statement, or an exact-rational certificate checker with a published schema and test vectors that include near-degenerate inputs. Ban float tolerances in the verifier and require the verifier to reject the near-collinear counterexamples above."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21717-undefined-instance-float-vs-exact/verify_form_21717.py",
+  "references": [
+    "https://openalex.org/W118623290"
+  ],
+  "model_provider": "anthropic"
+}

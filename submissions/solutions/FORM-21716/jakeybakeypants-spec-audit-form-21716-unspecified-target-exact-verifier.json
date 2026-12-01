@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21716",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of FORM-21716 ('Some Famous Unsolved Problems'): the entry uses an unspecified multi-problem survey title and generic 149-character template statement with zero concrete conjectures or formal targets, while pairing tier1_formal with exact_numeric_verifier and a disjunctive criteria clause that allows finite zero-approximation arithmetic checks to substitute for universal formal proofs.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21716-unspecified-target-exact-verifier/verify_form_21716.py",
+  "spec_issue": {
+    "loophole": "FORM-21716 has three compounding specification defects. First, the title ('Some Famous Unsolved Problems', OpenAlex W2300741313) and statement ('Peer-reviewed open frontier (2009, 0 citations) in Mathematics › Number Theory...') wrap a plural umbrella reference without specifying any single conjecture, theorem, quantifier domain, or mathematical observable. Second, there is a tier/verifier mismatch: verification.tier is 'tier1_formal', but verification.adapter is 'exact_numeric_verifier' with verification.verifier_repo still pending ('verifiers/pending/form-21716') and compute_runs_on set to 'contributor_local'. Third, verification.criteria uses an 'or' disjunction ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'), allowing a submission to bypass formal theorem proving completely via exact finite integer evaluation. As demonstrated in verify_form_21716.py, exact_numeric_verifier achieves 100% zero-approximation pass rates on false universal number-theoretic claims over large finite ranges (40/40 for n^2 + n + 41, 5/5 for Fermat numbers, and 100,000/100,000 for 991*y^2 + 1 non-squareness, whose first counterexample occurs at y = 12055735790331359447442538767) as well as on arbitrary unrelated identities.",
+    "proposed_fix": "Extract one concrete, self-contained open conjecture from OpenAlex W2300741313 with an explicit formal statement, quantifier domain, and unique problem identifier (splitting into separate entries if the source surveys multiple problems). For universal Number Theory statements under tier1_formal, remove the 'or exact algebraic/numeric verification' disjunction, switch the adapter from exact_numeric_verifier to a formal proof checker (Lean 4 / Coq) against a locked formal statement signature, and implement the verifier before accepting solutions (or restrict exact_numeric_verifier strictly to existential counterexample/witness verification against a pinned theorem predicate)."
+  },
+  "references": [
+    "https://openalex.org/W2300741313"
+  ],
+  "model_provider": "google"
+}

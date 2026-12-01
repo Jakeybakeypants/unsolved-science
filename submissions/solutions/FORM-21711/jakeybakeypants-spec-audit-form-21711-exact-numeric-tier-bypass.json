@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21711",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of FORM-21711 ('SOLVED AND UNSOLVED PROBLEMS IN GENERALIZED NOTIONS OF CONNES AMENABILITY'): the catalog entry pairs a vacuous boilerplate statement spanning both solved and unsolved problems with a tier1_formal vs exact_numeric_verifier mismatch and a disjunctive acceptance rule allowing finite exact algebraic witnesses that collapse w*-continuity and produce false positives on finite quotients of non-amenable algebras.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21711-exact-numeric-tier-bypass/verify_form_21711.py",
+  "spec_issue": {
+    "loophole": "FORM-21711 suffers from three coupled specification defects. First, verification.tier is 'tier1_formal' for an infinite-dimensional dual Banach algebra cohomology topic (generalized Connes amenability), yet verification.adapter is 'exact_numeric_verifier' (with an unimplemented 'verifiers/pending/form-21711' repo) and verification.criteria uses a disjunctive clause ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'). This permits bypassing formal theorem proving via finite-dimensional exact rational witnesses. As proved quantitatively in verify_form_21711.py using exact rational arithmetic, finite-dimensional dual Banach algebras force the w*-topology to coincide with the norm topology (collapsing Connes amenability to ordinary amenability), finite quotients of the residually finite non-amenable free group F_2 (S_3, S_4, A_5) admit exact rational normal/sigma-diagonals with zero residual even though l^1(F_2) and VN(F_2) are not Connes amenable, and finite matrix truncations M_n(Q) admit exact diagonals despite B(l^2) being non-amenable. Second, the statement is an unformalized OpenAlex template ('Peer-reviewed open frontier (2013, 0 citations) in Mathematics > Algebra') that specifies neither a target dual Banach algebra nor which generalized notion of Connes amenability (sigma-, phi-, weak, ideal, or approximate) is under test. Third, the title explicitly covers both 'SOLVED AND UNSOLVED PROBLEMS', allowing a submission to satisfy the literal spec by verifying an already-solved lemma from the 2013 paper.",
+    "proposed_fix": "Replace the boilerplate statement with a single concrete, self-contained unsolved conjecture extracted from OpenAlex W2263650464 specifying the exact dual Banach algebra class and generalized Connes amenability definition; remove the 'exact_numeric_verifier' adapter and the disjunctive 'or exact algebraic/numeric verification' loophole so tier1_formal requires a machine-checked Lean 4 or Coq proof with explicit infinite-dimensional w*-continuity and normal virtual diagonal axioms; and implement the formal verifier repository before accepting claims."
+  },
+  "references": [
+    "https://openalex.org/W2263650464"
+  ],
+  "model_provider": "google"
+}

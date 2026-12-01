@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21714",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-21714's tier1_formal criteria require exactness but do not bind an exact check to a named cycle predicate or a quantified theorem. The repro checks all 19,391 labeled connected cubic graphs of orders 4, 6, and 8 exactly: all are Hamiltonian. The bridgeless cubic Petersen graph at order 10 refutes the unbounded claim, yet admits an exact cycle double cover. Thus both the domain of quantification and the cycle predicate matter even when there is no numerical error.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21714-exact-check-missing-scope/verify_form_21714.py",
+  "spec_issue": {
+    "loophole": "The title 'Some unsolved problems on cycles' and the Combinatorics & Discrete Mathematics classification describe a topic, not a theorem. The catalog statement does not choose a source conjecture or give its hypotheses, predicate, or quantifiers. Nonetheless, tier1_formal lists exact_numeric_verifier and permits reproducible exact algebraic/numeric verification without requiring a proof that the checked cases exhaust the theorem's domain. The repro shows how a submission can satisfy the written exactness and reproducibility checks while proving too little: a complete search gives zero failures over 19,391 eligible labeled graphs through order eight, but a graph satisfying the same hypotheses at order ten fails. That same graph passes a different exact cycle check, so a cycle certificate cannot be treated as evidence for an unspecified cycle predicate either. These are graph-theoretic witnesses to the missing acceptance constraints, not claims about which conjectures appear in the source or about the behavior of a deployed verifier.",
+    "proposed_fix": "Assign each audited source conjecture its own entry or stable theorem identifier, quote its exact statement, and define the graph class, cycle predicate, quantifiers, and accepted result types. Retain tier1_formal for a kernel-checked proof of the bound theorem, or for an independently checked exact certificate accompanied by a proof that it settles the full statement. For a universal conjecture, allow a negative result only after checking both the counterexample's hypotheses and the failure of the stated predicate. Treat finite searches without a coverage theorem as bounded milestones, with their limits explicitly recorded. Document and test those rules before enabling exact_numeric_verifier."
+  },
+  "references": [
+    "https://doi.org/10.48550/arxiv.1110.1144"
+  ],
+  "model_provider": "openai"
+}

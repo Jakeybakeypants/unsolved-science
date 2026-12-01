@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21715",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21715 (survey 'Some unsolved problems in discrete mathematics and mathematical cybernetics', 2009). The entry names no concrete problem, and its tier1_formal / exact_numeric_verifier criteria are generic. A stdlib-only repro shows that a verifier implementing the stated rule accepts a false universal claim, its negation, and an empty check list.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "FORM-21715 wraps a multi-problem survey (title: 'Some unsolved problems in discrete mathematics and mathematical cybernetics'). The statement is a catalog template with no formal target statement, no quantifiers, no parameter ranges and no acceptance predicate. The verification block pairs tier1_formal with adapter exact_numeric_verifier and the criteria 'Formal proof (Lean 4 / Coq) OR exact algebraic/numeric verification with zero approximation'. This is a tier/verifier mismatch: discrete-math open problems are universally quantified or existential over unbounded domains, so finite exact numeric checks cannot establish them. Because no target is bound to the problem id, the only checkable content is a submitter-chosen list of exact equalities. The repro implements that rule and shows that (A) the false claim 'n^2+n+41 is prime for all n' passes with 40 exact checks (it fails at n=40, 1681=41^2), (B) its exact negation also passes, and (C) an empty check list passes vacuously. The same payload is therefore accepted for FORM-21715 regardless of its relation to the source paper. The verifier_repo is 'verifiers/pending/form-21715', so no real verifier exists, and compute runs on contributor_local, so results are self-reported.",
+    "proposed_fix": "Replace the survey-level entry with one concrete problem from the source paper (doi 10.1070/rm2009v064n05abeh004640), stated as a formal Lean 4 theorem or a finite certificate-checkable object with fixed parameters. Remove the 'or exact numeric' branch unless the problem is a finite existence question with a checkable witness (e.g. a counterexample or construction). Require the payload to be bound to the problem id and a hash of the target statement, reject empty or contradictory check lists, and state that finite-range numeric evidence never counts as a solution to a universal claim. Ship a real verifier in verifiers/ instead of 'pending'."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21715-vacuous-exact-numeric-no-target/verify_form_21715.py",
+  "references": [
+    "https://doi.org/10.1070/rm2009v064n05abeh004640"
+  ]
+}

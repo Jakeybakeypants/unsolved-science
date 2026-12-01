@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21751",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21751 ('Ethical Artificial Intelligence - An Open Question'). The entry is a catalog template with no concrete claim, yet it is assigned tier1_formal and exact_numeric_verifier, whose criteria accept any exact proof or numeric identity. A repro shows that trivial identities pass regardless of problem id, and that two exact fairness checks (demographic parity vs equalized odds) give contradictory verdicts, so the target is unidentified.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "FORM-21751 pairs a non-formal, normative topic (ethical AI, from a 2017 position-style paper, arXiv:1706.03021) with tier1_formal / exact_numeric_verifier. The statement is a generic template ('Ready for anti-loophole formalization...') with no theorem, target quantity, or acceptance predicate. The verifier_repo is 'verifiers/pending/form-21751', so no checker exists. The criteria ('Formal proof or exact algebraic/numeric verification with zero approximation') only require exactness, not relevance. Any true identity (e.g. 1/2+1/3==5/6) or trivial Lean theorem satisfies them, and the acceptance is identical for any problem id. Even if a contributor formalizes 'ethical', the spec does not fix which property is meant. The repro builds two classifiers on groups with base rates 1/2 and 1/4. A perfect predictor satisfies equalized odds exactly but violates demographic parity. A parity-forced predictor does the reverse. Both verdicts are exact with Fractions, so exact verification cannot select a canonical target, and a contributor can choose the definition they can prove. The 'Formal Sciences' domain label is also a mismatch for a mainly philosophical and social question.",
+    "proposed_fix": "Remove the tier1_formal / exact_numeric_verifier assignment until a concrete problem exists, or reclassify the entry as a non-machine-verifiable conceptual problem. If it is kept, state one specific theorem or computable claim extracted from arXiv:1706.03021. This should include a fixed formal definition of the ethical property (e.g. a named fairness criterion with explicit group, base-rate and classifier assumptions), a machine-checkable statement the verifier must match (a pinned Lean theorem statement or a fixed numeric target), and a committed verifier in verifiers/form-21751 that rejects submissions not proving that exact statement."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21751-no-concrete-claim-exact-verifier/verify_form_21751.py",
+  "references": [
+    "https://doi.org/10.48550/arxiv.1706.03021"
+  ]
+}

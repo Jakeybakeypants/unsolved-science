@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21728",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21728 (Normally supercompact spaces and completely distributive poset): the statement is a catalog template with no concrete proposition, the tier1_formal tier is paired with an exact_numeric_verifier adapter, and the criteria allow vacuous or finite-instance submissions. The repro script demonstrates this.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21728-vacuous-target-tier-adapter-mismatc/verify_form_21728.py",
+  "spec_issue": {
+    "loophole": "FORM-21728 has no checkable target. The statement is a generic template ('Peer-reviewed open frontier ... Ready for anti-loophole formalization') and names no theorem, conjecture or question about normally supercompact spaces and completely distributive posets. Only the title hints at a topic. The tier is tier1_formal but the adapter is exact_numeric_verifier, and a numeric adapter cannot check Lean 4/Coq proofs. The criteria accept either 'a formal proof' or 'exact algebraic/numeric verification with zero approximation' without fixing a theorem statement. A vacuous Lean theorem (theorem t : True := trivial) therefore meets the criteria literally. A finite-instance check also passes: the repro script exactly verifies the complete-distributivity law on the divisor lattices of 8, 12 and 30 (and rejects N5 and M3), which says nothing about the infinite topological question. The subfield 'Mathematical Logic & Foundations' also misclassifies what is general topology / order theory.",
+    "proposed_fix": "State one concrete formal proposition from the source paper (W1539438861), for example a precise question on the relation between normal supercompactness of a space and complete distributivity of an associated poset, as a fixed Lean 4 theorem statement. Make the verifier a Lean kernel check of that exact statement, with axiom restrictions (no sorry, no new axioms) and a #print axioms check. Make the adapter match the tier (a lean_proof_checker, not exact_numeric_verifier). Reclassify the subfield to General Topology / Order Theory."
+  },
+  "references": [
+    "https://openalex.org/W1539438861"
+  ]
+}

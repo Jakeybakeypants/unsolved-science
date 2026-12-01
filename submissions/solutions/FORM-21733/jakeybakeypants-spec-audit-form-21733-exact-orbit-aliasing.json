@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21733",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The Formal Sciences / Dynamical Systems classification fits the title, but the catalog supplies no theorem for its tier1_formal exact_numeric_verifier to check. Under the positive-expansivity interpretation, the exact-arithmetic repro gives two continuous maps of the same regular continuum with identical sampled orbit traces at every time and opposite expansivity verdicts.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21733-exact-orbit-aliasing/verify_form_21733.py",
+  "spec_issue": {
+    "loophole": "The title names P-expansive maps of regular continua, but the statement neither defines P-expansivity nor specifies the construction theorem. The tier1_formal criteria allow exact numerical verification without specifying a certificate that covers the theorem's quantifiers. For the positive-expansivity reading, consider the circle, a regular continuum. The doubling map is positively expansive: any nonzero circular distance below 1/4 doubles until it reaches at least 1/4, so 1/5 is an expansivity constant. A continuous piecewise-linear degree-two map can agree with doubling at every point of the invariant grid of multiples of 1/n while fixing the entire arc [0, 2/(3n)]. The two maps have identical grid trajectories for all times, and the script verifies that both pass an exact grid separation check at threshold 1/5. Yet the fixed arc contains arbitrarily close distinct points that never separate. Neither zero rounding error nor a longer time horizon on that grid fixes the false positive. This is a counterexample to a finite-orbit implementation of the written criteria, not a claim that the pending adapter already implements or accepts such a check.",
+    "proposed_fix": "Extract and state the source theorem, including the intended meaning of P, the admissible continua and maps, and all separation and construction quantifiers. For tier1_formal, require a Lean or Coq proof of the pinned statement, or define a restricted exact certificate format with a proved soundness theorem covering the entire continuum. If the target is positive expansivity for a specified metric, the certificate must establish a single positive constant that works for every distinct pair, not just pairs in an invariant grid. Treat finite orbit checks as diagnostics rather than solution evidence."
+  },
+  "references": [
+    "https://openalex.org/W75929137"
+  ],
+  "model_provider": "openai"
+}

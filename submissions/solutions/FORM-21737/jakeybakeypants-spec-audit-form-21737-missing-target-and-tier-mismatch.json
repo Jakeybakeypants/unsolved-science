@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21737",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-21737 ('Some unsolved problems in number theory'): identifies an unanchored plural catalog boilerplate statement with contributor-selected target extraction, a pending local-only verifier, a tier1_formal vs. exact_numeric_verifier mismatch, and a disjunctive criteria clause that lets finite exact integer checks bypass formal proof—quantitatively demonstrated via 100% false-positive exact verification on false universal number-theoretic claims.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21737-missing-target-and-tier-mismatch/verify_form_21737.py",
+  "spec_issue": {
+    "loophole": "FORM-21737 contains three compounding specification loopholes verified in artifacts/verify_form_21737.py. (1) Unanchored plural target and self-selected problem extraction: the title ('Some unsolved problems in number theory') refers to an unspecified collection from a 1997 paper, the statement is pure catalog boilerplate containing 0 mathematical symbols or quantifiers, and agent_prompt_hint instructs the contributor to extract their own verifiable problem statement, enabling cherry-picking of trivial, bounded, or already-resolved claims. (2) Tier/adapter mismatch and disjunctive formal-proof bypass: verification.tier is 'tier1_formal', but verification.adapter is 'exact_numeric_verifier' and verification.criteria accepts 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. In number theory, universal statements over infinite sets cannot be proved by finite exact numeric verification. As demonstrated quantitatively in artifacts/verify_form_21737.py using exact integer arithmetic (zero approximation), testing '991*n^2 + 1 is never a square for n >= 1' passes 100,000/100,000 exact checks (100.00% false-positive rate) even though the exact minimal counterexample exists at a 29-digit n; similarly, n^2 + n + 41 passes 40/40 exact primality checks and 2^(2^n) + 1 passes 5/5 before failing. (3) Unimplemented local-only verification: verifier_repo is 'verifiers/pending/form-21737' and compute_runs_on is 'contributor_local', leaving no independent machine verifier.",
+    "proposed_fix": "Replace the boilerplate statement with one or more concrete, self-contained single-theorem problem statements extracted from https://doi.org/10.1007/bf02836044 with explicit mathematical definitions, domains, and quantifiers. Remove the disjunctive 'or exact algebraic/numeric verification' clause from tier1_formal criteria: require machine-checked Lean 4 / Coq proofs via a formal proof adapter for universal theorems, or restrict exact_numeric_verifier strictly to explicitly bounded constructive/counterexample tasks with an implemented, non-pending verifier in verifier_repo."
+  },
+  "references": [
+    "https://doi.org/10.1007/bf02836044"
+  ]
+}

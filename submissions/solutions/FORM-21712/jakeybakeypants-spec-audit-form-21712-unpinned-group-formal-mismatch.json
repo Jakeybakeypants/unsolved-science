@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21712",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-21712 ('More on some unsolved problems in group theory'): identifies three concrete specification loopholes—(1) an unpinned, pluralized target wrapped in a generic catalog placeholder statement with no mathematical predicate, (2) a tier/adapter contradiction pairing tier1_formal with exact_numeric_verifier and an OR-bypass in verification.criteria that allows finite exact checks in place of Lean 4/Coq proofs, and (3) a pending/missing verifier contract (verifiers/pending/form-21712). Includes a quantitative Cayley-table proof showing exact finite verification passes 28/28 group classes of order <= 15 (100%) on element-order-multiset uniqueness before failing at order 16.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21712-unpinned-group-formal-mismatch/verify_form_21712.py",
+  "spec_issue": {
+    "loophole": "FORM-21712 has three interlocking specification flaws. First, the title ('More on some unsolved problems in group theory') refers to multiple unspecified problems in OpenAlex W2350751249, while the statement is a generic placeholder ('Peer-reviewed open frontier (2013, 0 citations) in Mathematics > Algebra. Ready for anti-loophole formalization...') that specifies no mathematical definitions, quantifiers, or target claim, allowing an agent to formalize or verify a trivial sub-claim. Second, verification.tier is 'tier1_formal' while verification.adapter is 'exact_numeric_verifier' and verification.criteria explicitly uses an 'or' disjunction ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'). As demonstrated quantitatively by artifacts/verify_form_21712.py, exact zero-approximation finite verification cannot establish universal group-theoretic statements: checking all 28 isomorphism classes of order <= 15 yields 28/28 (100%) distinct element-order multisets, yet at order 16 the abelian group C4 x C2 x C2 (0 non-commuting pairs) and non-abelian group (C4 x C2) rtimes C2 (128+ non-commuting pairs) share the exact multiset {1: 1, 2: 7, 4: 8}. Third, verification.verifier_repo ('verifiers/pending/form-21712') is unimplemented, leaving no fixed theorem signature or axiom restrictions.",
+    "proposed_fix": "Extract and pin a single self-contained open conjecture from https://openalex.org/W2350751249 into problem.statement with explicit group-theoretic definitions and quantifiers; remove the exact_numeric_verifier adapter and the 'or exact algebraic/numeric verification' clause from tier1_formal criteria (or split into separate formal theorem-proving vs. explicit finite-counterexample sub-problems with distinct adapters); and implement verifiers/form-21712 with a locked Lean 4 / Coq target signature banning axioms/sorry."
+  },
+  "references": [
+    "https://openalex.org/W2350751249"
+  ]
+}

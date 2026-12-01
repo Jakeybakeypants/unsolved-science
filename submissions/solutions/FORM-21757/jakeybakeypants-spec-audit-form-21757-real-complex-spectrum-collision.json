@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21757",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-21757 does not specify whether the inverse data include nonreal transmission eigenvalues. An exact radial unit-ball example has identical complete positive spectra, including determinant-zero orders, for two distinct refractive indices, but a nonreal transmission eigenvalue separates them. Thus zero approximation does not prevent an exact certificate for the wrong spectral observable.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21757-real-complex-spectrum-collision/verify_form_21757.py",
+  "spec_issue": {
+    "loophole": "The title and Formal Sciences / Analysis & PDEs classification are appropriate, but neither defines the spectral data. The tier1_formal criteria allow exact numeric verification without stating what proposition the pending adapter must check. For radial modes on the three-dimensional unit ball with constant index n=m^2 and wave number k nonzero, matching the two regular radial solutions and their normal derivatives gives D=m sin(k) cos(mk)-cos(k) sin(mk). With S=2i sin(k/2), the script verifies by integer Laurent-polynomial arithmetic that 8iD=-S^3 for n=1/4 and 8iD=S^3(S^2+5) for n=9/4. On the real axis the extra factor lies in [1,5], so the complete positive radial spectra agree, even counting determinant-zero orders. At k=pi+2i log((1+sqrt(5))/2), the scaled determinants are instead 5i sqrt(5) and zero. This is a specification counterexample: exact equality of the positive radial data can be substituted for equality of the complex radial data without violating any explicit spectral convention in the catalog criteria. The example uses opposite contrast signs and only radial modes; it does not claim to refute the source theorem or to pass an implemented verifier.",
+    "proposed_fix": "State the precise inverse proposition from the source, including the admissible coefficient class and contrast restrictions, domain and boundary conditions, radial versus full spectrum, spectral parameter, real versus complex data, and the convention for zero and multiplicity. Bind tier1_formal acceptance to a checked proof of that proposition, or document a sound reduction under which the exact_numeric_verifier can certify it. Do not accept exact identities about restricted spectra as certificates about the full target spectrum without a proof connecting them."
+  },
+  "references": [
+    "https://doi.org/10.1088/0266-5611/31/4/045003"
+  ],
+  "model_provider": "openai"
+}

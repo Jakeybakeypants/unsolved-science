@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21723",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of FORM-21723 ('An unsolved problem on HF-matrix'): identifies a tier1_formal vs. exact_numeric_verifier quantifier-collapse loophole, an unimplemented pending verifier with contributor-local compute, and an empty boilerplate statement that never defines 'HF-matrix' or states a verifiable conjecture.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21723-hf-matrix-tier-verifier-gap/verify_form_21723.py",
+  "spec_issue": {
+    "loophole": "FORM-21723 exhibits three severe specification loopholes verified in artifacts/verify_form_21723.py. First, tier/adapter quantifier-collapse: verification.tier is 'tier1_formal', yet verification.adapter is 'exact_numeric_verifier' and verification.criteria includes the disjunction 'or exact algebraic/numeric verification with zero approximation'. This allows a contributor to bypass a Lean 4 / Coq formal proof of a universal matrix statement via finite exact-arithmetic spot-checks. Using exact fractions.Fraction arithmetic (zero approximation), verify_form_21723.py demonstrates that universal matrix-cone claims (DNN_n = CP_n / tr(HX) >= 0) pass 7,500/7,500 (100.0%) exact rational checks for n in {2,3,4} while failing at n = 5 via the exact integer 5x5 Horn matrix H5 (proven copositive identically across all 35 degree-3 monomials) and exact rational doubly nonnegative X5 (leading principal minors [1, 16/25, 7/25, 31/625, 11/3125] > 0) yielding tr(H5 * X5) = -1 < 0. Second, undefined mathematical object: statement is a generic 20-word catalog template that neither defines 'HF-matrix' nor states the target theorem, field, or dimension quantifier, allowing mutually contradictory exact interpretations (e.g., invertible Hadamard-Fourier H4 with det = 16 vs. singular Hankel-Fourier kernel with det = 0). Third, verification.verifier_repo ('verifiers/pending/form-21723') is pending and compute_runs_on is 'contributor_local', leaving no authoritative oracle.",
+    "proposed_fix": "Replace the generic boilerplate statement with the exact mathematical definition of 'HF-matrix' and the complete quantified conjecture extracted from OpenAlex W2356130894 (including base field, matrix dimensions, and hypotheses); remove the 'or exact algebraic/numeric verification' disjunction from tier1_formal criteria so universal claims require a machine-checked Lean 4 / Coq proof (reserving exact_numeric_verifier only for explicitly finite/existential witnesses); implement and merge a canonical verifier in verifiers/form-21723 before accepting solutions; and verify whether the problem belongs in Linear Algebra / Matrix Analysis rather than Analysis & PDEs."
+  },
+  "references": [
+    "https://openalex.org/W2356130894"
+  ],
+  "model_provider": "google"
+}

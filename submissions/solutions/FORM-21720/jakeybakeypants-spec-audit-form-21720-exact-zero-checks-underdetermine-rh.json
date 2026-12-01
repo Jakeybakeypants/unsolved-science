@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21720",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact integer arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-21720's Number Theory classification fits the Riemann hypothesis suggested by the title, but the statement never asserts that theorem. Its tier1_formal criteria allow exact numeric verification without specifying how finite checks establish the universal zero claim. The repro gives two symmetric polynomials with 96 identical exact Taylor coefficients and identical critical-line zero sets, yet only one has off-line zeros in the strip.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21720-exact-zero-checks-underdetermine-rh/verify_form_21720.py",
+  "spec_issue": {
+    "loophole": "The title suggests the Riemann hypothesis, but neither the statement nor the criteria bind acceptance to a theorem about the analytically continued zeta function. The pending exact_numeric_verifier gives no documented acceptance predicate, so this is a specification counterexample, not a demonstrated adapter bypass. Under a finite-check interpretation of 'exact algebraic/numeric verification with zero approximation,' the repro matches derivatives of orders 0 through 3 at 24 critical-line points in exact arithmetic. Both candidates obey the completed zeta function's reflection and conjugation symmetries and have identical critical-line zeros with multiplicities, yet one has four explicit off-line strip zeros absent from the other. The multiplier used in the repro can also multiply the actual completed zeta function: it preserves those sampled jets and every critical-line zero with multiplicity while adding off-line zeros. The product is not the completed zeta function; that is precisely why observable agreement cannot substitute for binding the verification to the specified function and proving the universal claim.",
+    "proposed_fix": "State the target explicitly: for every complex s in the open strip 0 < Re(s) < 1, if the analytically continued Riemann zeta function vanishes at s, then Re(s) = 1/2. Publish the canonical theorem signature and bind the tier1_formal adapter to a kernel-checked proof of that statement, with no unapproved axioms or placeholders. Permit exact arithmetic certificates only when a checked soundness theorem connects certificate acceptance to the same universal statement. If bounded zero verification is desired, define it as a separate milestone with an explicit height, endpoint conventions, multiplicities, and a certified count of all zeros in the bounded strip."
+  },
+  "references": [
+    "https://doi.org/10.1017/s0025557200177976"
+  ],
+  "model_provider": "openai"
+}

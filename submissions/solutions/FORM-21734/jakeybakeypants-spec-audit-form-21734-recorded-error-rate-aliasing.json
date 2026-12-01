@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21734",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "Exact rational counterexample to using recorded errors to verify a true-risk acceptance claim: two models have identical recorded-error count distributions but true risks of 1% and 10%, on opposite sides of a 5% threshold. The Bayesian acceptance decision can therefore reverse solely with the prior. This demonstrates a gap in the published criteria, not a bypass of an implemented verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21734-recorded-error-rate-aliasing/verify_form_21734.py",
+  "spec_issue": {
+    "loophole": "The title does not define what is being accepted, and the Formal Sciences / Statistics / Bayesian Statistics classification does not specify an estimand, observation model, prior, or decision rule. The tier1_formal criteria and exact_numeric_verifier adapter require exactness but name no theorem or numerical predicate. For a plausible risk-based interpretation, independent tasks with true error probability p and conditional reporting probability r yield recorded-error probability p*r. The pairs (1/100, 1) and (1/10, 1/10) agree on every recorded-count probability for every sample size, but disagree on whether true error risk is below 1/20. An exact checker of recorded-risk calibration cannot distinguish them. In a Bayesian model supported on these two pairs, the Bayes factor is exactly one, so changing the prior alone flips a 95% posterior acceptance decision. The threshold and observation model are illustrative, not claims about the source paper or the pending verifier.",
+    "proposed_fix": "First define whether acceptance means stakeholder adoption, predictive adequacy, or a risk-based decision. If it means a true-risk decision, specify the target population, task and error event, observation and reporting process, data, threshold, and Bayesian prior or prior-sensitivity rule. Require independent evidence or justified bounds on reporting; when the resulting identified risk range straddles the threshold, report the decision as unresolved. Reserve tier1_formal and exact_numeric_verifier for a stated theorem or exact predicate conditional on explicit assumptions. Verify empirical claims about reporting and real-world calibration separately against validation data."
+  },
+  "model_provider": "openai"
+}

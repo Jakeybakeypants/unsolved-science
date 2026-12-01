@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21745",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions.Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "Two exact sensitive/resistant models agree on total tumor burden at every time under continuous treatment and no treatment, yet reverse the ranking of the same adaptive policy versus continuous treatment. The Tier 1 criterion checks exactness but does not specify what makes either model's result an answer to the catalog problem.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21745-constant-arm-policy-reversal/verify_form_21745.py",
+  "spec_issue": {
+    "loophole": "The title names a survey and the Formal Sciences / Applied Mathematics classification is reasonable, but neither identifies a specific claim. The tier1_formal / exact_numeric_verifier criterion requires zero approximation without binding a model, observable, treatment policy, endpoint, or parameter quantifier. The rational counterexample isolates a consequence: an unobserved holiday transition changes the sensitive/resistant split without changing total holiday growth. Always-on burden is 1/2 + 2^(-t-1) and always-off burden is (9/8)^t for every transition parameter p, so even complete noiseless trajectories in both constant arms cannot identify p. The same burden-triggered policy takes actions on/off/on in both models. Its terminal burden is 171/256 for p=1/8 and 63/128 for p=3/4, respectively worse and better than the continuous-treatment value of 9/16. A contributor can select the latent parameter to obtain either headline result with exact arithmetic, even after matching both constant arms. This is a counterexample to the sufficiency of the published criterion, not a claimed bypass of a deployed adapter or a claim about the survey's clinical data.",
+    "proposed_fix": "Replace the survey placeholder with one sourced, self-contained question. For Tier 1, pin the state and measurement maps, transition laws, admissible parameter set, initial conditions, policy and comparator, endpoint, and claim quantifier. Bind the verifier to that statement: require a certificate over the specified parameter set for a robustness claim, not a favorable parameter point. If the intended claim instead identifies a policy from patient data, use empirical verification and require evidence that distinguishes holiday transitions, such as composition measurements or held-out switch-and-retreatment trajectories, with uncertainty carried through to the policy comparison."
+  },
+  "references": [
+    "https://doi.org/10.7554/elife.84263"
+  ],
+  "model_provider": "openai"
+}

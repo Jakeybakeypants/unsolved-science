@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21612",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "Exact agreement on every orbit window through a fixed horizon can hide opposite shadowing behavior. The repro compares two expansive binary shift homeomorphisms and checks exact, arbitrarily small pseudo-orbit defects for a family with no tracer in one of the shifts. It demonstrates a gap in the catalog criterion, not an acceptance by the pending adapter.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21612-finite-windows-miss-shadowing/verify_form_21612.py",
+  "spec_issue": {
+    "loophole": "The Formal Sciences / Dynamical Systems classification fits the title, but the catalog does not state a theorem, define 'hyperbolic homeomorphism', or specify what the tier1_formal exact_numeric_verifier must certify beyond zero approximation. Exactness does not make bounded orbit-window data sufficient for shadowing. For any horizon M, compare the two-sided even shift (forbid 1 followed by an odd number of zeros followed by 1) with the shift that enforces only these forbiddances of length at most M. Both are expansive homeomorphisms and have exactly the same allowed words through length M: any locally allowed word extends by zeros on both sides. The truncation has shadowing: for sufficiently small defects, adjacent pseudo-orbit points agree on a window large enough that their diagonal admits no forbidden word and traces the pseudo-orbit. The even shift fails shadowing: take the radius-(R+1) patches of the periodic sequence with period 2R+4 and one 1 per period, and zero-pad each patch. Every patch lies in the even shift and successive shifted patches agree on [-R,R], so the maximum defect in the first-disagreement metric is at most 2^(-R-1). Any 1/2-tracer would have to reproduce every center symbol, including a forbidden gap of 2R+3 zeros. The repro checks this exactly at three scales and exhausts the length-at-most-12 languages. This establishes a false-positive route for bounded-window verification, not an implementation bypass or a claim that the even shift satisfies the source's unstated hyperbolicity hypotheses.",
+    "proposed_fix": "Extract the specific open question from the source and state its quantified theorem, including the definition of hyperbolicity, the class of spaces and maps, and the intended shadowing variant and quantifiers. Require a Lean 4 or Coq proof of that statement for tier1_formal, or specify an exact certificate format and prove its soundness for the stated class. For instance, a finite-type certificate would need to establish that the finite forbidden-word list defines the whole presented shift, not just that its trajectory windows match samples. Treat fixed-horizon checks without a proved completeness bound as diagnostics, not formal verification."
+  },
+  "references": [
+    "https://openalex.org/W122306598"
+  ],
+  "model_provider": "openai"
+}

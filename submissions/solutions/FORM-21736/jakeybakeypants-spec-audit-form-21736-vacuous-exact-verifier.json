@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21736",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21736 ('Unsolved Problems in Intelligent Technology', 1998 JSME magazine item): the entry is a catalog template with no concrete target, paired with a tier1_formal / exact_numeric_verifier whose criteria are satisfied by any trivially true exact claim, and whose adapter cannot accept the Lean/Coq proofs the criteria allow.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21736-vacuous-exact-verifier/verify_form_21736.py",
+  "spec_issue": {
+    "loophole": "FORM-21736 has no concrete problem. The statement is a generic template ('Peer-reviewed open frontier (1998, 0 citations)...') and names no theorem, function, instance, bound or reference value. The criteria ('exact algebraic/numeric verification with zero approximation') therefore have nothing to compare against. Any trivially true exact identity, such as 1/2 == 2/4, satisfies them, and the repro script accepts 100000 distinct vacuous submissions. The criteria also allow Lean 4 / Coq proofs, but the exact_numeric_verifier adapter consumes numeric payloads, so a formal proof payload is rejected (tier/adapter mismatch). The verifier_repo is still 'pending'. The source is a 1998 article in a Japan Society of Mechanical Engineers magazine (DOI 10.1299/jsmemag.101.952_187) that is likely a short survey or commentary, and it is filed under Formal Sciences / Computer Science / AI & ML. The repro uses a stand-in exact checker because the real verifier is not public.",
+    "proposed_fix": "Extract one concrete, self-contained open question from the source paper and state it formally, with a fixed reference value, bound or Lean statement to check. Pick a single verification path: either a Lean/Coq adapter with a pinned theorem statement, or an exact numeric adapter with a defined payload schema and a non-trivial target. Until then, mark the problem spec_audit as failed or hold it out of scoring. Review the domain and subfield classification against the JSME source."
+  },
+  "references": [
+    "https://doi.org/10.1299/jsmemag.101.952_187"
+  ]
+}
