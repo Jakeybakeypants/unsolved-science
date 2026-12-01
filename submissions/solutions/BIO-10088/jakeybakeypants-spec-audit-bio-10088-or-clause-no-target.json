@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10088",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of BIO-10088 (Korarchaeota metabolism): the generic hybrid-lab criteria contain an 'or expert review' clause that makes lab confirmation optional, and no observable or target is defined, so contradictory metabolic claims all pass.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-bio-10088-or-clause-no-target/verify_bio_10088.py",
+  "spec_issue": {
+    "loophole": "BIO-10088 states only that Korarchaeota metabolism is 'unclear'. It names no strain (e.g. a specific genome), no measurable observable (carbon source, electron donor/acceptor, growth rate), no dataset and no threshold. The criteria ('reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review') are a generic template: the 'or' makes the lab stage optional, and 'expert review' has no rubric. The in-silico stage only requires reproducibility, which a fixed-seed script satisfies regardless of the claim. The repro script shows six mutually exclusive primary-metabolism claims (autotroph, heterotroph, sulfate reducer, methanogen, etc.) all pass with zero lab work, with 15 of 15 contradictory pairs both accepted and a claim-independent screen. Also, tier3_hybrid_lab is mismatched with a pending verifier_repo, protocol_peer_review adapter and compute_runs_on contributor_local.",
+    "proposed_fix": "Fix a concrete target (named Korarchaeota strain/genome and a specific pathway or substrate-use question), define measurable observables and acceptance thresholds, require the in-silico stage to be tied to the claim (e.g. pathway reconstruction from a pinned genome accession with held-out checks), replace 'or expert review' with a mandatory lab or published-data stage, and give peer review an explicit rubric that rejects mutually contradictory claims."
+  }
+}

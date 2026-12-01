@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20223",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact integer arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-20223's written criteria require exactness but do not bind an exact certificate to a particular conjecture, coefficient ring, or quantifier scope. The repro exhausts two length-3 cyclic algebras: all 8 elements over F_2 pass the implication x^2 = 0 implies x = 0, while 2 of 27 elements over F_3 refute it. This demonstrates a specification gap, not acceptance by a deployed verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20223-exact-check-base-substitution/verify_form_20223.py",
+  "spec_issue": {
+    "loophole": "The title names multiple open problems in cyclic ring arithmetic, but neither the Number Theory classification nor the catalog statement selects a source conjecture or fixes its admissible coefficient rings, cycle lengths, or quantifiers. The tier1_formal criterion offers an exact_numeric_verifier route based on zero approximation, without requiring the checked instance to match the declared target. A contributor could choose a favorable coefficient field and submit exhaustive exact evidence for the restricted claim. As an illustrative cyclic-ring claim, not a claim attributed to the paper, take x^2 = 0 implies x = 0 in F_p[t]/(t^3 - 1). With the same cycle length and multiplication rule, exhaustive verification is positive over F_2, but over F_3 the nonzero element 1+t+t^2 squares to 3(1+t+t^2) = 0. No arithmetic precision or finite enumeration coverage is missing in the favorable case; what is missing is a rule that prevents its certificate from standing in for a different or broader theorem. The pending adapter path does not establish live false acceptance.",
+    "proposed_fix": "Select and quote one numbered or page-located source question per benchmark entry. Specify the ring presentation, allowed coefficient rings or characteristics, cycle lengths, hypotheses, and quantifier order. Bind both proof and numeric submissions to that fixed proposition. Accept exhaustive arithmetic as a tier1_formal solution only when the target itself is finite and all cases are covered, or when a separately checked reduction proves that the finite checks imply the full target. Otherwise record fixed-instance checks only as partial evidence."
+  },
+  "references": [
+    "https://doi.org/10.54216/jnfs.030204"
+  ],
+  "model_provider": "openai"
+}
