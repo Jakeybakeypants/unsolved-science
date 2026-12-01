@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "LIFE-20202",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "In a genetic epidemiology example, two models have exactly the same genotype–outcome distribution but imply opposite causal effects (+50 versus −10 percentage points). The published verification criteria do not specify what evidence would distinguish a replicated association from a causal result.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-life-20202-association-masks-causal-reversal/verify_life_20202.py",
+  "spec_issue": {
+    "loophole": "The title, Unsolved Problems in Genetic Epidemiology, fits Genetics & Genomic Medicine but names no single claim, and the statement selects no estimand or design. The tier3_hybrid_lab criteria call for reproducible screening followed by lab confirmation or expert review, while protocol_peer_review and the pending verifier path supply no published rule requiring either route to distinguish association from causation. The artifact uses exact rational arithmetic to construct two models with positive genotype probabilities within each stratum and identical observable genotype–outcome distributions. Both show a +50 percentage-point observational risk difference, but the population interventional risk difference is +50 points in one model and −10 in the other. Thus every cohort observing only those two variables has the same likelihood under both models, regardless of size; replicating the association cannot even establish the sign of the causal effect. A submission can therefore present reproducible evidence consistent with a positive causal claim even when the true effect is negative, unless reviewers add a requirement absent from the published criteria. This is a counterexample to the sufficiency of the written evidence requirements, not a claim that a deployed verifier was bypassed.",
+    "proposed_fix": "Choose one question from the cited source and specify the target population, genotype contrast, outcome, time horizon, and estimand. For an association-only task, state that causal claims are out of scope and define the independent replication cohort, effect metric, and uncertainty threshold. For a causal task, require a design and explicit identification assumptions that rule out the counterexample, or require valid causal bounds and an inconclusive outcome when those bounds span zero. Publish a protocol_peer_review checklist for both stages: the confirmation stage must assess evidence for the same estimand, and expert review of another two-variable association must not count as causal confirmation. If no laboratory confirmation is required, state what independent evidence the tier requires instead."
+  },
+  "references": [
+    "https://doi.org/10.1159/000022886"
+  ],
+  "model_provider": "openai"
+}

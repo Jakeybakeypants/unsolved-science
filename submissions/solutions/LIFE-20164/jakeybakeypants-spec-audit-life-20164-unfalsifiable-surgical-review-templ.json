@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "LIFE-20164",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of LIFE-20164 (1995 craniosynostosis surgical outcomes review): the entry uses a generic catalog template with no concrete problem, the tier3_hybrid_lab/protocol_peer_review verifier is pending with a vacuous stage-1 predicate and an unrubriced expert-review OR-branch, the subfield is mislabeled as Genetics, and the 'Results' endpoint is unidentified so success rates can be chosen post hoc.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-life-20164-unfalsifiable-surgical-review-templ/verify_life_20164.py",
+  "spec_issue": {
+    "loophole": "LIFE-20164 wraps a 1995 retrospective clinical surgical series ('Twenty-Year Experience with Early Surgery for Craniosynostosis: I. Isolated Craniofacial Synostosis - Results and Unsolved Problems') in a generic template statement. (1) No concrete open problem, endpoint, threshold, cohort or baseline is stated; a keyword audit of statement+criteria finds zero measurable tokens. (2) verification is tier3_hybrid_lab / protocol_peer_review with verifier_repo 'verifiers/pending/life-20164' (no code). The criteria demand 'in-silico / analytical screening followed by experimental lab confirmation or expert review', but no input schema or machine-checkable rule is defined, so the stage-1 predicate is vacuous: all() over an empty requirement list accepts empty, junk and self-contradictory payloads. Stage 2 is an unrubriced OR where only 'expert review' is reachable, since a surgical outcomes series has no wet-lab assay. (3) The subfield 'Genetics & Genomic Medicine' does not match a title about surgical technique and outcomes; no genetic token appears in the title. (4) 'Results' is unidentified: on a synthetic cohort, success defined as no reoperation, plus normal ICP, plus IQ, plus cosmetic grade, over all operated or only followed-up patients, gives rates spanning more than 30 percentage points (min spread above 25 points over 200 seeds), so a submitter can choose the favourable definition post hoc. The repro script demonstrates all four points quantitatively using stdlib only.",
+    "proposed_fix": "Replace the template with a concrete, self-contained question taken from the paper's 'unsolved problems' (for example, the optimal timing of surgery for a specific synostosis subtype, with a pre-registered primary endpoint such as reoperation within 5 years or ICP above a stated threshold, a fixed denominator including loss to follow-up, and an explicit comparator). Define a payload schema and a deterministic stage-1 checker (for example, a re-analysis of a named public dataset against a stated threshold). Give stage 2 an explicit rubric and make the lab-or-review branch non-optional or justified. Reclassify the entry to Surgery / Plastic & Reconstructive Surgery or Pediatric Craniofacial Medicine, or tag it as a clinical-review item with a different tier."
+  },
+  "references": [
+    "https://doi.org/10.1097/00006534-199508000-00004"
+  ]
+}

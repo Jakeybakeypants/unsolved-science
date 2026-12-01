@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "LIFE-20177",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python standard library"
+  ],
+  "model": "codex-cli",
+  "summary": "LIFE-20177 has no quantitative acceptance rule for the false-positive claim in its epithelial tumour cell detection title. With the same 95/100 observed sensitivity, panels of 3 and 299 independent true negatives can both report zero false positives, yet their exact one-sided 95% upper false-positive bounds are 63.160% and 0.997%, respectively. The repro demonstrates a gap in the published criteria using synthetic counts.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-life-20177-zero-false-positive-sample-size/verify_life_20177.py",
+  "spec_issue": {
+    "loophole": "The Cancer Biology classification fits the tumour cell detection endpoint. The tier3_hybrid_lab criteria and protocol_peer_review adapter describe a review process but give no required true-negative denominator, independent unit of analysis, reference standard, false-positive rate ceiling, or confidence level. A submission can report zero false positives on a token negative panel after reproducible analytical screening and satisfy the stated procedural requirements if a reviewer accepts the evidence. Even a test with a true 50% false-positive rate has a 12.5% probability of producing zero false positives across three independent negatives. The supplied criteria also permit expert review as an alternative to lab confirmation without defining the experimental evidence the reviewer must inspect. The counterexample concerns the published acceptance specification.",
+    "proposed_fix": "Define the intended specimen population, independent unit of analysis, and reference standard for positive and negative status. Prespecify the assay decision threshold and acceptable false-positive and sensitivity bounds, then evaluate both on an independent validation panel. Require the reviewer to verify the experimental denominators and confidence bounds, accounting for repeated measurements where applicable. For example, with an agreed 1% false-positive ceiling and a one-sided 95% exact binomial bound, zero observed false positives require at least 299 independent true negatives. Report the observed count and upper bound in place of an unqualified zero-rate claim."
+  },
+  "model_provider": "openai"
+}

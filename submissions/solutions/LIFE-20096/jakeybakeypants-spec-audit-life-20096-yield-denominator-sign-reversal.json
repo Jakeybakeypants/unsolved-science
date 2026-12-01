@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "LIFE-20096",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "LIFE-20096 does not define a benchmark endpoint. For a crop-yield claim within its stated agronomy scope, the same synthetic harvest records show a 60% gain per surviving plant and a 20% loss per unit area. All 12 paired blocks agree in opposite directions, so replication alone does not resolve the ambiguity.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-life-20096-yield-denominator-sign-reversal/verify_life_20096.py",
+  "spec_issue": {
+    "loophole": "The title names a broad plant-biology agenda, and the Life Sciences / Crop Science & Agronomy classification does not turn it into a specific testable claim. The tier3_hybrid_lab criteria require reproducible screening followed by lab confirmation or expert review, but neither those criteria nor the protocol_peer_review adapter specification fixes a primary endpoint or requires the same prespecified estimand at both stages. To demonstrate the consequence for a crop-yield claim, the repro uses 12 paired, equal-area plots with equal initial planting density. A treatment that halves survival but raises harvested mass per survivor by 60% reduces harvested mass per area by 20%. The paired tests give the same exact two-sided p-value, 1/2048, in opposite directions. A contributor could select the survivor denominator after seeing the data and present a reproducible positive result despite a loss in plot productivity. This is a counterexample to the sufficiency of the published criteria, not evidence of a false accept by an implemented verifier.",
+    "proposed_fix": "Replace the catalog wrapper with a concrete, source-linked problem and an adapter rubric that fixes the primary estimand, comparator, experimental unit, analysis, and pass threshold before results are examined. For a plot-productivity benchmark, use total harvested mass per originally allocated plot area, include failed stands in the allocated area, distinguish missing measurements from zero harvest, and report survivor-normalized mass as a secondary outcome. Require screening and confirmation to address the same prespecified estimand, and specify when expert review can substitute for lab confirmation and what evidence it must assess."
+  },
+  "references": [
+    "https://doi.org/10.1093/mp/ssn040"
+  ],
+  "model_provider": "openai"
+}

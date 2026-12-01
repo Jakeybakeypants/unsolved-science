@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "LIFE-20079",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of LIFE-20079 ('Bacterial streamers as colloidal systems: Five grand challenges'): demonstrates that the placeholder catalog statement omits all five challenges, leaves Stage-1 in-silico screening observables and flow perturbations unidentifiable (admitting exact dP(t) degeneracy with 2x wall-shear error and <5% RMSE conflation of Kelvin-Voigt vs non-elastic models that diverge >600% upon flow cessation), uses an unimplemented pending verifier, and misclassifies colloidal biofilm mechanics under Virology & Medical Microbiology.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-life-20079-unconstrained-streamer-screening/verify_life_20079.py",
+  "spec_issue": {
+    "loophole": "LIFE-20079 exhibits four coupled specification loopholes relative to its source paper (10.1016/j.jcis.2021.02.102, 'Bacterial streamers as colloidal systems: Five grand challenges'): (1) Multi-challenge omission: the catalog statement is a generic 2-sentence template that does not specify which of the five grand challenges (colloidal rheology, fluid-structure interaction, EPS viscoelasticity, porous-media clogging, or multi-species dynamics) is being evaluated, nor any flow regime (Re, De, Pe) or target metric. (2) Unidentifiable Stage-1 in-silico screening: verification.criteria accepts generic 'reproducible in-silico / analytical screening' without locking down multi-observable constraints or transient flow-perturbation tests. As proved in verify_life_20079.py, matching single-channel pressure drop dP(t) leaves effective viscosity mu and hydraulic radius r strictly non-identifiable ((mu, r) vs (16*mu, 2*r) yields <1e-12 relative error in dP(t) while distorting wall shear stress tau_w by 2.00x), and matching constant-flow streamer extension L(t) allows an irreversible viscous surrogate (<5% Stage-1 RMSE) to pass screening despite >600% error against true Kelvin-Voigt elastic recoil after flow cessation. (3) Tier/verifier mismatch: verification.verifier_repo points to an unimplemented 'verifiers/pending/life-20079' under protocol_peer_review with no quantitative schema. (4) Taxonomy misclassification: a colloidal soft-matter / biofilm mechanics paper in Journal of Colloid and Interface Science is misclassified under 'Virology & Medical Microbiology'.",
+    "proposed_fix": "Decompose LIFE-20079 into explicit, self-contained sub-problems corresponding to concrete quantitative questions from the five grand challenges in 10.1016/j.jcis.2021.02.102. Specify Stage-1 screening requirements that enforce physical identifiability: require joint fitting across multiple flow rates and step-change/oscillatory flow perturbations (e.g., transient creep plus elastic recoil recovery) alongside simultaneous measurement of both hydraulic resistance dP(t) and geometric streamer thickness/radius or rheometric moduli G'(omega), G''(omega). Implement a concrete schema in verifiers/pending/life-20079 with out-of-regime holdout checks before Stage-2 lab confirmation, and reclassify the subfield to Soft Matter Biophysics / Biofilm Mechanics."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.jcis.2021.02.102"
+  ]
+}

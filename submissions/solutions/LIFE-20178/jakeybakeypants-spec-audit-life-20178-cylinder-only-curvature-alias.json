@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "LIFE-20178",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The Life Sciences/Biochemistry entry asks how cells sense micron-scale curvature, but its tier3_hybrid_lab criteria and protocol_peer_review adapter do not require evidence that distinguishes competing curvature observables. The standard-library repro shows that plane and convex-cylinder data cannot separate twice the mean curvature from the maximum absolute principal curvature, even though the example models differ by 14.974 percentage points on a sphere.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-life-20178-cylinder-only-curvature-alias/verify_life_20178.py",
+  "spec_issue": {
+    "loophole": "The stated two-stage criterion does not require different geometries in the analytical and experimental or expert-review stages, nor does it restrict the conclusions drawn from a geometrically narrow test. A contributor could present a fit to a convex-cylinder radius series and confirm it at new radii while claiming to have identified the curvature observable. With a consistent normal convention, all such cylinders have principal curvatures (1/R, 0), so k1+k2 and max(|k1|, |k2|) are identical for every radius and on a flat control. The repro exhibits a rank-one design for these two predictors and zero disagreement between two illustrative response models on the entire test set. Adding a sphere of radius 1 micrometre raises the rank to two and exposes a 14.974 percentage-point difference. This is a non-identifiability result for a protocol permitted by the written criteria, not a claim that a specific implementation accepts a submission or that either model describes real cells.",
+    "proposed_fix": "Require the protocol to specify the measured cellular endpoint, the interface whose curvature is measured, and the principal-curvature sign convention. For claims that identify a curvature observable, require preregistered competing models and held-out geometries that separate their predictions at the assay's achievable precision. For the demonstrated pair, include convex cylinders and spheres matched in maximum principal curvature, control non-geometric assay factors, and specify a quantitative discrimination rule with uncertainty. Have reviewers check these conditions explicitly. If a protocol tests only planes and cylinders, limit the accepted conclusion to a response to cylinder radius rather than identification of a curvature observable."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.tibs.2017.10.001"
+  ],
+  "model_provider": "openai"
+}

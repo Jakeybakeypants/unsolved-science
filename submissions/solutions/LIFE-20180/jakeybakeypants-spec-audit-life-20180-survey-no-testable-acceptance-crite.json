@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "LIFE-20180",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of LIFE-20180 (survey of retrieval-augmented LLMs for agricultural decision making). The entry has no concrete problem, metric, dataset or threshold. Its tier3_hybrid_lab tier does not fit a software/literature survey, and the criteria make the lab stage optional via 'or expert review'. The attached script shows that the literal criteria accept every submission regardless of task score.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-life-20180-survey-no-testable-acceptance-crite/verify_life_20180.py",
+  "spec_issue": {
+    "loophole": "LIFE-20180 wraps a literature survey ('A Comprehensive Survey of Retrieval-Augmented LLMs for Decision Making in Agriculture') without stating a single concrete, identifiable open problem. The statement is a catalog template whose only numbers (2025, 43 citations) are bibliographic metadata. The criteria ('reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review') give no task, dataset, retrieval corpus, metric, baseline or pass threshold. The attached script finds 0 acceptance-relevant numeric thresholds and 0 metric/dataset terms. Under the literal criteria, 1050 of 1050 simulated submissions are accepted, including 50 with task score 0, so the verdict is independent of scientific content and a trivial constant-output submission is equivalent to a substantive one. Tier and adapter also conflict. tier3_hybrid_lab implies wet-lab confirmation, but the subject is an LLM/RAG software survey with no assay or biological sample. Stage 2 is the disjunction 'lab confirmation OR expert review', so the lab requirement is optional and the problem reduces to unstructured peer review. The verifier_repo is 'verifiers/pending/life-20180', so no machine verifier exists, and compute_runs_on is contributor_local, so nothing is independently reproducible. A survey's 'unsolved problems' are many (hallucination, multilingual, multimodal, grounding, evaluation), and none is selected, so the target is unidentifiable.",
+    "proposed_fix": "Replace the survey-level entry with one concrete, self-contained problem extracted from the paper, for example grounded-answer accuracy of a RAG pipeline on a named, versioned agronomy QA benchmark with a fixed retrieval corpus. Specify the metrics (exact-match/F1 and citation-faithfulness), a baseline to beat, and a pass threshold with held-out, hidden test items. Downgrade the tier to a computational or benchmark tier, or, if wet-lab confirmation is truly needed, require it ('AND', not 'OR') with a named assay, such as field-trial yield improvement over a control with a pre-registered statistical test. Replace the pending verifier with a scripted scorer, and require seed and model-version disclosure."
+  },
+  "references": [
+    "https://doi.org/10.2478/jaiscr-2025-0007"
+  ]
+}

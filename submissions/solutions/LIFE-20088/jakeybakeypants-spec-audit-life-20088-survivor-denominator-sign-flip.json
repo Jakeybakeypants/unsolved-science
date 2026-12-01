@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "LIFE-20088",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "A paired-pen counterexample shows that LIFE-20088's two-stage review criterion does not distinguish growth among marketed lambs from production per enrolled lamb. On the same records, the intervention raises the first endpoint by 25% and lowers the second by 23.44%.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-life-20088-survivor-denominator-sign-flip/verify_life_20088.py",
+  "spec_issue": {
+    "loophole": "The title names a broad industry review, and the Life Sciences / Agricultural Sciences / Animal Science statement does not select a production claim. The tier3_hybrid_lab entry with adapter protocol_peer_review specifies an analytical screen followed by lab confirmation or expert review, but neither stage fixes an endpoint, denominator, or rule for animals not marketed by the cutoff. The artifact uses the same synthetic records for 12 matched pen pairs. Conditioning on the post-assignment event of being marketed yields 250 versus 200 g/day; counting day-60 marketed liveweight per enrolled lamb yields 24.50 versus 32.00 kg. The reversal holds in every pair, with exact two-sided paired randomization p = 2/4096 for either prespecified summary under the sharp null. Thus reproducibility and statistical significance cannot prevent an applicant from presenting the favorable conditional endpoint as an overall production improvement. The artifact demonstrates underdetermination in the written criterion, not acceptance by a running verifier.",
+    "proposed_fix": "Split the review entry into scoped claims and preregister a primary estimand for each. For a marketed-output claim, fix the population, comparator, cutoff, qualifying market outcome, minimum meaningful improvement, and denominator of all enrolled animals. Count known non-marketed animals as zero marketed output, distinguish them from unknown marketing status, and require cohort accounting and a prespecified missing-data analysis. Treat gain among marketed animals as a separate conditional endpoint, not evidence of whole-cohort improvement. Require both stages to evaluate the same estimand at the assignment-unit level with a prespecified uncertainty rule. Record expert review and independent experimental confirmation as distinct evidence levels rather than treating one as proof of the other."
+  },
+  "references": [
+    "https://doi.org/10.11598/btb.2019.26.1.944"
+  ],
+  "model_provider": "openai"
+}

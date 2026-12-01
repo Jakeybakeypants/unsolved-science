@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "LIFE-20186",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The two-stage verification criteria do not require an identifiable dating target. In a three-source admixture model, two valid pulse histories with disjoint event dates have exactly the same complete two-locus ancestry distributions at every scored recombination fraction, yet their most recent pulses differ by 20 generations.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-life-20186-admixture-date-aliasing/verify_life_20186.py",
+  "spec_issue": {
+    "loophole": "The title asks for event dates, but the Genetics & Genomic Medicine entry does not define an event, an allowable history class, or the observations needed to distinguish dates. The tier3_hybrid_lab criteria and protocol_peer_review adapter allow reproducible screening followed by expert review without requiring evidence about dates independent of the fitted observables. The repro constructs three-source histories with pulse ages {10, 50, 90} and {30, 70} generations, with valid replacement fractions and identical global ancestry proportions. All nine two-locus ancestry probabilities agree exactly at recombination fractions 0.05, 0.10, and 0.15, but differ at 0.02. A screen that checks fit only at the first three distances cannot distinguish these histories even with exact population probabilities; reviewing or remeasuring those same observables cannot validate the reported dates. This is a counterexample to a screening design permitted by the written criteria, not a claim about an implemented verifier or identifiability from whole genomes.",
+    "proposed_fix": "Define the event and dating estimand, allowable pulse and continuous-migration histories, recombination-map assumptions, and required observations. Require identifiability of the stated target under the declared model and observation design, or require an uncertainty set that retains observationally equivalent histories rather than crediting a unique date. For synthetic validation, score dates against hidden generating histories only in identifiable cases and test ambiguity reporting on aliased cases. For empirical validation, distinguish review of reproducibility or fit from independent evidence for the reported dates."
+  },
+  "references": [
+    "https://doi.org/10.1093/bib/bby112"
+  ],
+  "model_provider": "openai"
+}

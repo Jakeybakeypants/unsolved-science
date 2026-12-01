@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "LIFE-20199",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of LIFE-20199 (Holtfreter revisited). The statement is a generic template with no concrete problem or observable. The tier3_hybrid_lab criteria use 'lab confirmation OR expert review', so the lab arm is optional. The in-silico stage has no metric or threshold. The protocol_peer_review adapter has only a pending verifier repo. The subfield is Stem Cell & Regenerative Medicine, while the title is amphibian developmental morphogenesis. The repro script shows that 1000 junk or contradictory payloads with zero lab data pass the literal criteria.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-life-20199-holtfreter-unfalsifiable-or-gate/verify_life_20199.py",
+  "spec_issue": {
+    "loophole": "The verification block for LIFE-20199 does not define a falsifiable problem. (1) The statement is a catalog template (year, citations, subfield) with no concrete unsolved question, organism, observable or threshold from the Holtfreter-revisited paper. (2) The criteria read 'in-silico / analytical screening followed by experimental lab confirmation or expert review'. Under tier3_hybrid_lab the lab step is therefore optional, because 'expert review' alone satisfies stage 2. Stage 1 has no metric, dataset or pass threshold, so a self-reported flag suffices. Formalised literally, the verdict is independent of scientific content: the repro shows 1000/1000 random or self-contradictory claims with no lab data pass. (3) The adapter protocol_peer_review has only a placeholder verifier_repo (verifiers/pending/life-20199) and compute_runs_on=contributor_local, so no deterministic check exists and acceptance rests on an unspecified reviewer. (4) The subfield 'Stem Cell & Regenerative Medicine' does not match a title about amphibian morphogenesis, which is developmental biology. The repro finds 3 developmental keywords and 0 stem-cell or regeneration keywords.",
+    "proposed_fix": "Replace the template with one or more concrete, falsifiable questions from the source paper, for example a specific tissue-affinity or gastrulation-movement hypothesis in Xenopus or axolotl with a named quantitative observable and effect size. Make stage 2 a conjunction (pre-registered wet-lab replication AND blinded expert review) with explicit pass thresholds, and give stage 1 a concrete metric, dataset and threshold. Ship a real verifier in verifiers/ that checks a structured payload (protocol, controls, n, pre-registered outcome), and reclassify the subfield to Developmental Biology."
+  },
+  "references": [
+    "https://doi.org/10.1002/(sici)1097-0177(199603)205:3<257::aid-aja6>3.0.co;2-h"
+  ]
+}

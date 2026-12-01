@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "LIFE-20047",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The LIFE-20047 criteria specify a review process but not what counts as a usable unit. An exact counterexample gives two populations with identical results for every individual attribute and every pair of attributes, yet 95.5% versus 94.0% of units pass all three. An illustrative 95% joint requirement therefore gives opposite decisions on evidence the published criteria do not require reviewers to distinguish.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-life-20047-joint-pass-rate-blind-spot/verify_life_20047.py",
+  "spec_issue": {
+    "loophole": "The title frames a cold-chain replacement claim in biomedical biochemistry. The tier3_hybrid_lab criteria name reproducible screening followed by lab confirmation or expert review, but the protocol_peer_review specification does not define the acceptance unit or say whether required quality attributes must pass together on that unit. A submission can selectively report attribute-level results without disclosing the joint result. The artifact constructs two synthetic finite populations of 1,000 units: each attribute passes on 970 units in both populations, and all three full pairwise contingency tables match exactly. Nevertheless, 955 units pass all three attributes in A and only 940 do in B. At an illustrative 95% minimum usable-unit fraction, marginal-only reporting makes both look acceptable, while the joint criterion rejects B. This is an information loss in the written evidence requirements, not a claim that a deployed verifier accepts either artifact.",
+    "proposed_fix": "For each scoped claim, define the product class, claimed conditions and duration, acceptance unit, mandatory quality attributes, and their limits. If the claim is about usable units, predeclare the required fraction meeting every mandatory limit on the same unit and require linked results or auditable joint counts; do not substitute marginal or pairwise summaries. Specify handling of missing results and, for sampled evidence, the sampling unit and uncertainty rule. Under protocol_peer_review, allow expert review to assess whether evidence meets those requirements, but distinguish that assessment from empirical confirmation and do not use review alone to supply missing joint evidence."
+  },
+  "model_provider": "openai"
+}

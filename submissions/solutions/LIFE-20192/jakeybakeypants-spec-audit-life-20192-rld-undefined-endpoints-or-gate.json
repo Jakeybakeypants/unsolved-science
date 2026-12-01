@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "LIFE-20192",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "summary": "Spec audit of LIFE-20192 (radial longitudinal dysplasia: prevent recurrence, preserve growth, optimize function). The tier3_hybrid_lab / protocol_peer_review criteria are a generic template with no operational endpoints, so verdicts can be controlled by the submitter. A stdlib-only script demonstrates four gaming vectors: recurrence definition flips the winner, unstratified case-mix gives a Simpson reversal, the lab-OR-expert gate accepts zero data, and unweighted multi-objective goals make any strategy the winner.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "LIFE-20192 is a clinical hand-surgery question (recurrence, growth, function in radial longitudinal dysplasia) filed under Genetics & Genomic Medicine. Its verification block is a generic template: tier3_hybrid_lab, adapter protocol_peer_review, verifier_repo 'pending', and criteria 'reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review'. Four defects were demonstrated in code (verify_life_20192.py). (1) Recurrence, growth preservation and function are not operationalized: no radial deviation angle threshold, follow-up duration, growth metric (e.g. forearm length percentile) or validated function score is specified. In a simulation, two cohorts yield opposite 'better procedure' verdicts depending on the admissible definition (threshold 15-40 degrees, follow-up 1-5 years), and the same procedure's reported recurrence varies from a few percent to well above 90 percent. (2) No requirement to stratify by severity (Bayne-Klug type), age at surgery, or pre-operative angle, so case-mix selection reverses conclusions (Simpson's paradox: procedure better in both strata but worse pooled, 78% vs 83%). (3) The stage-2 gate is 'lab confirmation OR expert review'; the literal predicate accepts a submission with no experimental or clinical data, so lab-confirmed and opinion-only paths are indistinguishable, and 'in-silico screening' has no defined inputs or outputs for a surgical outcomes question. (4) The three goals have no aggregation rule or Pareto requirement: over a weight grid each of three strategies wins for some weights, so the 'optimal' strategy is unidentifiable. The statement also gives no concrete problem, and there is no machine verifier or reference dataset.",
+    "proposed_fix": "Replace the template with a concrete, preregistered protocol: define recurrence as radial deviation above a fixed angle (or a fixed increase from the immediate post-operative value) on standardized radiographs at a fixed minimum follow-up (for example 5 years or skeletal maturity); define growth as ulnar length z-score or percentile; define function with a validated instrument such as PROMIS, DASH or the Radial Longitudinal Deficiency Outcome Instrument. Require stratification by Bayne-Klug type and age at surgery (or covariate-adjusted or randomized comparison), a minimum sample size and follow-up, and a reported Pareto front or prespecified composite. Change the stage-2 gate from OR to AND with a defined data standard (de-identified cohort or registry data, or a prospective trial) and a named reviewer panel and rubric. Publish the verifier_repo or reclassify the problem as clinical research rather than genomics."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-life-20192-rld-undefined-endpoints-or-gate/verify_life_20192.py",
+  "references": [
+    "https://doi.org/10.1177/17531934221146893"
+  ],
+  "model_provider": "anthropic"
+}

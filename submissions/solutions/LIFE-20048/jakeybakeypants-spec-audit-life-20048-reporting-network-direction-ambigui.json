@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "LIFE-20048",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "For a directed reporting-network claim within LIFE-20048's plant pathology scope, two fully observed three-node models have exactly the same observational distribution but disagree by 64 percentage points on the effect of setting an administrative flag. The published verification criteria do not distinguish observational fit from evidence for a causal claim.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-life-20048-reporting-network-direction-ambigui/verify_life_20048.py",
+  "spec_issue": {
+    "loophole": "The title frames network analysis broadly within Agricultural Sciences / Plant Pathology, but the statement does not specify whether a network is meant to describe associations, predict outcomes, or identify effects of interventions. The tier3_hybrid_lab entry uses protocol_peer_review and calls for reproducible in-silico or analytical screening followed by experimental confirmation or expert review, without saying what evidence the review must require for a causal claim. For a concrete in-scope example using only administrative flags in a plant-health reporting workflow, the artifact compares A→B→C with A←B→C. All eight observable states have positive probability and the full joint distributions match exactly. Both models give P(C=1 | A=1)=0.82 and P(C=1 | A=0)=0.18, yet setting A changes the probability of C by 0.64 in the chain and by 0 in the fork. Held-out observational records from the same process cannot resolve this ambiguity, even with unlimited data. An expert could reject the unsupported claim, but the written criteria do not require that rejection. This demonstrates a gap in the published criteria, not a bypass of an implemented verifier.",
+    "proposed_fix": "Define a bounded network task with named nodes, edge semantics, data sources, and a target observable or estimand. For a descriptive or predictive task, specify held-out units, scoring, and acceptance thresholds, and do not credit causal direction or intervention effects. For a causal reporting-network task, require evidence that distinguishes observationally equivalent models: a randomized administrative intervention with a prespecified effect estimate and uncertainty rule, or an explicit identification argument whose assumptions the reviewer must assess. Publish a protocol_peer_review checklist that rejects a causal claim supported only by observational fit, regardless of whether that fit reproduces."
+  },
+  "references": [
+    "https://doi.org/10.1146/annurev-phyto-080516-035326"
+  ],
+  "model_provider": "openai"
+}

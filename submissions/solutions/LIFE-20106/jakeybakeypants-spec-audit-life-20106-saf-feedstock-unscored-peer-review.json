@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "LIFE-20106",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of LIFE-20106 (SAF feedstock optimization, ES&T 2025): the entry has no concrete problem, objective, units or numeric acceptance threshold, and its tier3_hybrid_lab / protocol_peer_review verification is satisfiable by unspecified expert review. A stdlib-only script confirms the structural defects and shows via a toy model that the optimal feedstock depends on unstated weights and units.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-life-20106-saf-feedstock-unscored-peer-review/verify_life_20106.py",
+  "spec_issue": {
+    "loophole": "LIFE-20106 is an optimization-themed problem (SAF feedstock cost vs. environmental impact) with no formal objective, decision variables, constraints, units, baseline fuel, system boundary or numeric pass threshold. The statement is the generic catalog template and the criteria ('reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review') contain no numbers. The 'or expert review' clause makes the second stage satisfiable by an unspecified opinion, so the 'hybrid_lab' tier does not actually require lab data, and the adapter protocol_peer_review (verifier_repo 'verifiers/pending/life-20106') has no machine-checkable schema. Because multi-objective trade-offs are unspecified, the 'optimal' feedstock is not identifiable: a toy cost-vs-carbon-intensity model (illustrative numbers, not from the paper) shows that sweeping the unstated weight makes 4 different feedstocks optimal, that every candidate is Pareto-optimal, and that merely changing cost units from $/gal to $/L flips the winner at a fixed weight. Mutually contradictory recommendations can therefore each be defended as optimal. The tier is also mismatched: the source is an Environmental Science & Technology paper (DOI prefix 10.1021/acs.est) on techno-economic and life-cycle analysis, for which wet-lab confirmation is ill-defined, and it is filed under Crop Science & Agronomy.",
+    "proposed_fix": "Replace the template with a concrete problem derived from the paper: specify the objective (e.g. minimum fuel selling price in a stated currency-year per gallon, or lifecycle GHG in gCO2e/MJ against a named petroleum jet baseline), a normalized or Pareto-based multi-objective formulation with stated units, the system boundary and feedstock set, and numeric pass thresholds (for example at least 50% GHG reduction at a cost no higher than X). Provide a deterministic tier-1/2 analytical verifier (a TEA/LCA model with fixed input data and held-out scenarios) in place of 'pending'. If a lab stage is retained, make it a required AND condition with defined assays and acceptance criteria rather than 'or expert review'. Reclassify the subfield to Environmental or Chemical Engineering / Energy Systems if the scope stays techno-economic."
+  },
+  "references": [
+    "https://doi.org/10.1021/acs.est.5c05842"
+  ]
+}

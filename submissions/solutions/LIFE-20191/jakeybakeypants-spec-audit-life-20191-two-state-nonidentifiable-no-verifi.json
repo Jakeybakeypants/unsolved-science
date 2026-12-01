@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "LIFE-20191",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of LIFE-20191 (surfactant-induced protein denaturation, two-state model): the entry has no concrete problem, and its tier3_hybrid_lab / protocol_peer_review verification is non-quantitative and its verifier repo is pending. Repro shows two-state kinetics cannot be distinguished from a 3-state model with a silent intermediate.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-life-20191-two-state-nonidentifiable-no-verifi/verify_life_20191.py",
+  "spec_issue": {
+    "loophole": "LIFE-20191 uses a generic catalog template and never states a concrete, checkable problem about the two-state model of surfactant-induced protein denaturation. Verification is tier3_hybrid_lab with adapter protocol_peer_review, verifier_repo 'verifiers/pending/life-20191', and boilerplate criteria ('in-silico screening followed by lab confirmation or expert review'), so there is no numeric acceptance rule, no observable, no surfactant/protein/conditions, and no identifiability requirement. The attached script (stdlib only) simulates N<=>I->U with a spectroscopically silent intermediate peaking near 50% population; a single-exponential two-state fit reproduces the observable within a max deviation of about 0.004, below 1% noise. So a submission asserting 'two-state kinetics' and another asserting an intermediate cannot be separated by any stated criterion; a single signal (e.g. CD or fluorescence) conflates the distinct observables, and the review-based adapter would accept either.",
+    "proposed_fix": "Replace the template with a concrete problem: specify the protein, surfactant (e.g. SDS), conditions, and observables (at least two orthogonal probes, e.g. CD and fluorescence, plus a kinetic series across surfactant concentrations). Require a machine-checkable verifier that fits two-state vs. multi-state models on held-out data with a model-selection criterion (AIC/BIC or F-test) and a minimum-distinguishability threshold, and implement the verifier in place of the pending repo, or reclassify the verification honestly as expert review only."
+  },
+  "references": [
+    "https://doi.org/10.5650/jos.ess15157"
+  ]
+}

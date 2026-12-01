@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "LIFE-20119",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of LIFE-20119 (great ape health and conservation, Am J Primatol 2017): the entry has no concrete problem or measurable endpoint, and its tier3_hybrid_lab / protocol_peer_review criteria make the lab stage optional ('lab confirmation OR expert review'). The screening metric is left undefined, so best-of-K selection on null data gives about 64% false positives versus a nominal 5%. A stdlib-only script demonstrates this.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-life-20119-unfalsifiable-or-gated-criteria/verify_life_20119.py",
+  "spec_issue": {
+    "loophole": "LIFE-20119 wraps a broad 2017 perspective on great ape health and conservation without stating any single falsifiable problem. (1) The statement is the generic catalog template and names no species, pathogen, outcome, dataset or threshold. The criteria contain zero numeric thresholds and none of 17 identifiability terms (metric, endpoint, species, baseline, null, and so on). (2) The criteria read 'in-silico / analytical screening followed by experimental lab confirmation or expert review'. Under the literal logic screen AND (lab OR expert), a submission passes with no experiment at all, so the tier3_hybrid_lab label is not enforced. The adapter protocol_peer_review is human opinion, and verifier_repo is 'pending', so no executable check exists. Wet-lab work on great apes is also largely infeasible or unethical, which makes the lab arm practically unreachable and the expert arm the de facto path. (3) The screening stage is undefined: the metric, comparator, null model, sample size and seed are all unspecified. In the repro, a best-of-20 metric choice on pure-noise data (n=12 per group, 2000 trials) gives about 64% 'significant' results versus about 5% for one pre-specified metric. A single pre-specified metric also yields a 'significant' null effect after a handful of fixed seeds. A vacuous or noise-driven screen plus an expert endorsement therefore satisfies the criteria.",
+    "proposed_fix": "Replace the template with one concrete, bounded problem from the source paper, for example estimating respiratory-pathogen spillover risk to a named great ape population from a specified public dataset. Fix one primary endpoint, a null model, a pre-registered metric, a multiple-comparison correction, a held-out or blinded dataset with randomized seeds, and a numeric acceptance threshold. Change 'or' to 'and' for the confirmation stage, or drop tier3_hybrid_lab in favour of an analytical or empirical in-silico tier. Ship a real verifier in verifiers/ instead of 'pending', and define the expert-review rubric and quorum if review is retained."
+  },
+  "references": [
+    "https://doi.org/10.1002/ajp.22717"
+  ]
+}

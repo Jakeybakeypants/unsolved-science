@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "LIFE-20098",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of LIFE-20098 (Grand Challenges on HIV/AIDS in China, 5th Symposium, Yunnan 2024): the entry wraps a multi-topic symposium report in a generic catalog template with no concrete problem, and its tier3_hybrid_lab / protocol_peer_review verification has no defined in-silico stage, metric or machine-checkable acceptance rule.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "LIFE-20098 has four defects, reproduced by verify_life_20098.py. (1) The statement is the generic template 'Peer-reviewed open frontier (2025, 17 citations) in Biomedical Sciences > Virology & Medical Microbiology' and never mentions HIV, AIDS, China, any pathogen, population or endpoint; it is reproduced exactly by filling the template with year, citation count and subfield. (2) The source is a symposium report (multi-topic 'Grand Challenges'), so no single falsifiable problem is specified, and neither statement nor criteria contain any metric, threshold, dataset, cohort or tolerance. (3) The criteria demand 'reproducible in-silico / analytical screening' but name no screened object, input data, score or pass rule, so stage 1 is unidentifiable; stage 2 accepts 'experimental lab confirmation or expert review', so expert review alone satisfies it with no experiment. (4) verifier_repo is a pending placeholder and adapter protocol_peer_review is a human process; the only machine-checkable gate is structural, and the script shows a shape-only check accepts a relevant protocol, a one-character string and an off-topic submission (Mars albedo) identically. The tier3_hybrid_lab label therefore promises lab confirmation that nothing enforces.",
+    "proposed_fix": "Replace the catalog template with one concrete question extracted from doi:10.1080/22221751.2025.2492208 (for example a specific HIV-1 incidence, cascade-of-care or drug-resistance target in China with named population, endpoint and numeric threshold). Define stage 1 with a named public dataset, scoring metric and pass threshold plus a held-out evaluation. Make stage 2 require a pre-registered experimental protocol with a falsification criterion, remove the 'or expert review' alternative for tier3 claims, and publish a real verifier in verifiers/ (or downgrade the tier) before the problem is listed as verifiable."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-life-20098-symposium-no-concrete-target-templa/verify_life_20098.py",
+  "references": [
+    "https://doi.org/10.1080/22221751.2025.2492208"
+  ]
+}

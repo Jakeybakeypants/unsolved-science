@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "LIFE-20189",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "LIFE-20189 asks for a relative protein-domain pose distribution, but its two-stage verification criteria do not require the validation measurements to distinguish different pose distributions. The synthetic repro swaps the weights of two poses separated by a 180-degree rotation, producing a pose total variation distance of 0.900 while exactly preserving the joint law of nine validation distances. A held-out off-axis distance distinguishes the ensembles.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-life-20189-axial-distance-pose-blindness/verify_life_20189.py",
+  "spec_issue": {
+    "loophole": "For this Life Sciences/Biochemistry problem, the title targets relative pose distributions, not just agreement with measured distance distributions. The tier3_hybrid_lab criteria, as written for the protocol_peer_review adapter, permit reproducible in-silico or analytical screening followed by lab confirmation or expert review, but neither stage is required to constrain rotations invisible to the chosen measurements. The repro constructs two rigid-domain poses related by a half-turn around the linker axis, fixing both linker attachments. Swapping their weights from 95:5 to 5:95 leaves the exact joint distribution of nine distances from fixed axial anchors to mobile markers unchanged, although the relative-pose distributions differ by 0.900 in total variation. Even noiseless lab confirmation of those same observables cannot distinguish the predictions. An off-axis held-out distance has total variation 0.900 and a mean gap of about 2.048 nm. This is a counterexample to the sufficiency of the written criteria, not a claim that a deployed verifier accepts the submission.",
+    "proposed_fix": "Define the target as a probability distribution of relative rigid-body transforms in specified domain frames, modulo declared physical symmetries and under specified conditions. Preregister the validation observables, a held-out evaluation protocol, a noise model and acceptance thresholds. Require the protocol to demonstrate that its measurements distinguish materially different distributions within the stated model class at the stated resolution; include orientation-sensitive measurements that break the demonstrated axial ambiguity. For expert review, require an explicit assessment of identifiability rather than reproducibility alone. Where the measurements cannot identify the target, accept only claims about the identifiable observables or report the remaining equivalence class, not validation of the full pose distribution."
+  },
+  "references": [
+    "https://doi.org/10.1002/prot.70062"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "LIFE-20167",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of LIFE-20167 (1995 craniosynostosis surgery series, 'Results and Unsolved Problems'): the statement is a generic template naming no observable, the tier3 lab criteria can be bypassed via 'or expert review', and a literal verifier passes contradictory claims. Code repro included.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-life-20167-no-observable-or-lab-stage-bypass/verify_life_20167.py",
+  "spec_issue": {
+    "loophole": "LIFE-20167 wraps a 1995 retrospective clinical surgical series (early craniosynostosis surgery, craniofacial synostosis syndromes and pansynostosis) in a generic catalog template. (1) No concrete problem or observable: the statement and criteria contain none of the domain terms (surgery, syndrome, intracranial pressure, reoperation, cognitive outcome, FGFR genotype) and no numeric threshold beyond catalog metadata (1995, 183). The title's 'Unsolved Problems' are never enumerated. (2) Tier/criteria mismatch and bypass: tier3_hybrid_lab promises a lab stage, but the criteria say 'experimental lab confirmation OR expert review'. The disjunction lets a submission skip all experimental data. Stage 1 'reproducible in-silico / analytical screening' is satisfied by any deterministic script, since no model, dataset, or metric is named. (3) The verifier is absent (verifiers/pending/life-20167), and protocol_peer_review has no rubric. The attached script shows that a literal implementation passes three submissions with no lab data, including two mutually contradictory claims ('early surgery reduces reoperation by 90%' vs 'increases it by 90%') and a constant null output. The verdict entropy is 0 bits, so the verifier carries no information. (4) Subfield and domain fit is questionable: the source is a surgical outcomes study, yet it is filed under Genetics & Genomic Medicine with a 'nobel' impact rank. Human surgical outcomes cannot be settled by contributor_local compute plus an unspecified wet-lab step.",
+    "proposed_fix": "Replace the template with one explicit open question from the paper, for example: which of Crouzon, Apert, Pfeiffer or pansynostosis cohorts need reoperation or show raised intracranial pressure after early vault expansion, and at what rate. Name a single primary endpoint, with cohort definition, follow-up window, effect-size threshold and public dataset. Make the confirmation stage mandatory (replace 'or expert review' with 'and'), with a written rubric and a blinded multi-reviewer rule for protocol_peer_review. Ship a real verifier in place of the 'pending' placeholder. Reclassify the entry under craniofacial or plastic surgery, or genetics only if a genotype-phenotype question is posed, and revisit the 'nobel' impact rank."
+  },
+  "references": [
+    "https://doi.org/10.1097/00006534-199508000-00005"
+  ]
+}

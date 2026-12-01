@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "LIFE-20102",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "An exact counterexample shows that a microbial-state predictor can achieve 78.125% population accuracy whether the microbial state changes the host endpoint by 56.25 percentage points or has no causal effect. The published verification criteria do not require the two stages to distinguish these claims.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-life-20102-causal-null-matches-screen/verify_life_20102.py",
+  "spec_issue": {
+    "loophole": "The title frames a broad comparative animal physiology topic. The Life Sciences / Biomedical Sciences / Virology & Medical Microbiology classification does not identify a host endpoint, comparison, or estimand, and the statement supplies none. The tier3_hybrid_lab criterion and protocol_peer_review adapter allow reproducible screening followed by expert review instead of lab confirmation, without specifying what evidence the reviewer must require for a causal claim. The repro constructs two synthetic models: in one, microbial state affects host physiology; in the other, a shared environment affects both and microbial state has no effect. Their complete observed joint distributions are identical (total variation zero), so even an unlimited independent observational holdout cannot distinguish them. Both yield accuracy 25/32 and Brier loss 175/1024, but their intervention risk differences are 9/16 and 0. Thus an observational predictor could be presented as evidence of a microbial effect without violating any explicit evidentiary requirement in the published criteria. This is a counterexample to the written criteria, not a claim that the pending adapter automatically accepts the submission.",
+    "proposed_fix": "Replace the umbrella entry with a specific comparative physiology question. Define the host population and comparison unit, microbial exposure, host endpoint, time window, and estimand before scoring. Separate predictive and causal claims: assess prediction on prespecified independent groups against a baseline, and make clear that predictive success does not verify a causal effect. For causal claims, require a design that identifies the stated contrast, with explicit assumptions, uncertainty, and a predeclared decision rule. Expert review should verify that the evidence meets those requirements, not substitute for missing evidence. If the tier is meant to require independent lab confirmation, remove the review-only route for that tier or label it separately."
+  },
+  "references": [
+    "https://doi.org/10.1128/msystems.00146-17"
+  ],
+  "model_provider": "openai"
+}

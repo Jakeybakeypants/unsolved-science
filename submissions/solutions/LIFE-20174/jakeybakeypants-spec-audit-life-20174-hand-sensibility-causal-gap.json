@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "LIFE-20174",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The Cognitive Neuroscience entry asks how to test the functional value of hand sensibility, but its tier2_simulation criterion does not distinguish predicting manual-task success from measuring the effect of sensory feedback on success. Exact enumeration gives two mechanisms with identical observational distributions and the same 36% reduction in population Brier loss against an illustrative constant baseline. Making feedback available changes success by 60 percentage points in one mechanism and zero in the other.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-life-20174-hand-sensibility-causal-gap/verify_life_20174.py",
+  "spec_issue": {
+    "loophole": "The published criterion requires reproducible baseline superiority but does not specify whether the score must measure a functional effect or merely predictive association. An observational benchmark consistent with that wording could reward a predictor that uses sensory status as a proxy for shared sensorimotor capacity, even when changing feedback has no effect on task performance. The artifact proves equality of the entire observed joint distribution of binary feedback status and task success, so fresh seeds and unlimited observational test data cannot distinguish the two mechanisms. The Brier comparison illustrates the specification gap; it is not a claimed pass against the catalog verifier. The listed docker_benchmark points to a pending verifier path, and the supplied entry defines neither the baseline nor the scored observable.",
+    "proposed_fix": "Define one manual task, its success endpoint, and the target contrast between two prespecified feedback conditions in the same target population. Specify how assignment and controls isolate feedback from changes in motor capacity or task difficulty. For tier2_simulation, publish the simulator interface, baseline, and metric and require recovery of known intervention effects within a stated tolerance on held-out mechanisms, including a confounded zero-effect case and a nonzero-effect case. Report observational prediction as a separate metric, not a substitute. Limit a Docker pass to the simulation claim; require empirical validation before claiming that an assay measures functional effects in people."
+  },
+  "references": [
+    "https://doi.org/10.1016/s0894-1130(12)80222-5"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "LIFE-20170",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "The LIFE-20170 catalog criteria leave the sequence comparison metric open. On the same two synthetic candidates, positional identity ranks the substituted candidate first by 90 percentage points, while normalized global edit similarity ranks the shifted candidate first by 9 points. The reproduction tests the published specification with synthetic inputs.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-life-20170-sequence-metric-rank-reversal/verify_life_20170.py",
+  "spec_issue": {
+    "loophole": "The title and Genetics & Genomic Medicine classification identify genomic sequence comparison as the subject. The statement and tier3_hybrid_lab criteria specify reproducible computational or analytical screening followed by experimental confirmation or expert review through protocol_peer_review, but leave the comparison target, alignment convention, and scoring rule unspecified. On a fixed 200-base reference, a one-base cyclic shift and a candidate with 20 substitutions score 0% and 90% by positional identity, respectively. With unit-cost global edit similarity, they score 99% and 90%, respectively. Both calculations are reproducible, yet a contributor can select the metric after seeing the candidates to favor either ranking. The published second-stage criterion gives reviewers no shared rule for adjudicating those rankings.",
+    "proposed_fix": "State a concrete sequence comparison question and the required input and output. Define whether coordinates are fixed or realignment is allowed. For an alignment task, specify the alignment scope, substitution and gap costs, score normalization, and tie handling. Set acceptance criteria on independently labeled or mathematically specified cases that distinguish coordinate agreement from similarity under realignment. Require protocol_peer_review to apply those criteria. If the claim also concerns a biological relationship, define that relationship and the evidence the second stage must evaluate."
+  },
+  "references": [
+    "https://doi.org/10.1093/bioinformatics/17.5.391"
+  ],
+  "model_provider": "openai"
+}

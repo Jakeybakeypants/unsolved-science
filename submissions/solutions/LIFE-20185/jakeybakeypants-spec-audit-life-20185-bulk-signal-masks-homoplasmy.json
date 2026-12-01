@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "LIFE-20185",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The published criteria for 'Unsolved problems in plastid transformation' do not distinguish the pooled fraction of transformed plastid-genome copies from the fraction of cells in which all copies are transformed. An exact counterexample gives identical pooled observations but 0% versus 99% fully transformed cells.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-life-20185-bulk-signal-masks-homoplasmy/verify_life_20185.py",
+  "spec_issue": {
+    "loophole": "The title names a broad plastid-transformation frontier, and the Life Sciences / Drug Discovery & Pharmaceutical Sciences classification does not narrow it to a measurable outcome. The tier3_hybrid_lab criteria and protocol_peer_review adapter allow analytical screening followed by lab confirmation or expert review without specifying the endpoint, unit of analysis, or what the second stage must independently establish. For a claim about cell-level homoplasmy, a contributor could present a reproducible pooled fraction as evidence in both stages. In the counterexample, 100 cells each carry 100 copies. Either every cell has 99 transformed copies, or 99 cells have 100 and one has zero. Both pools contain 9,900 transformed copies out of 10,000, so any count sampled uniformly from unlabeled pooled copies has exactly the same distribution, even at full coverage. Yet the fraction of fully transformed cells is 0% versus 99%. An illustrative 95% cutoff passes both on the pooled endpoint but only one on the cell-level endpoint. This is a non-identifiability result for evidence the written criteria do not rule out, not a claim that an implemented verifier accepts either submission.",
+    "proposed_fix": "Turn the umbrella entry into a concrete task with a prespecified endpoint, biological unit, denominator, and acceptance rule. If the endpoint is pooled copy fraction, limit the verified claim to that quantity. If it is cell-level homoplasmy, require evidence that preserves cell identity or an independently validated observation model that identifies the cell-level endpoint, and specify how measurement error and biological replication enter the decision. Expert review should check evidence for that same endpoint, not substitute a second evaluation of the pooled proxy."
+  },
+  "references": [
+    "https://doi.org/10.4161/bioe.21452"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "LIFE-20175",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python 3.12 stdlib"
+  ],
+  "model": "codex-cli",
+  "summary": "LIFE-20175 leaves the observable and acceptance rule unspecified for its two-stage review. A synthetic cholinergic receptor binding example demonstrates the consequence: two models with 100-fold differences in both kinetic rates have identical equilibrium occupancy at every dose, yet predict approximately 44-fold different occupancy after ligand addition and a 31.1 percentage-point difference after washout. Repeating equilibrium measurements in both stages cannot establish a kinetic claim.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-life-20175-equilibrium-hides-binding-kinetics/verify_life_20175.py",
+  "spec_issue": {
+    "loophole": "The broad title 'Unsolved Problems in the Cholinergic Nervous System' and the Cellular & Molecular Neuroscience classification leave the target claim open. The tier3_hybrid_lab criteria and protocol_peer_review adapter specify a reproducible computational or analytical screen followed by lab confirmation or expert review, with no requirement that the evidence identify the claimed parameters. A contributor presenting a receptor kinetics claim could use an equilibrium dose-response in both stages. In a one-site model, equilibrium occupancy is L/(L + k_off/k_on), so multiplying both rates by any positive factor preserves the entire curve. The artifact uses exact rational arithmetic to check equality across nine concentrations and quantifies the disagreement on time-resolved observables. Additional equilibrium doses, independent equilibrium replication, and expert review of the same observable cannot resolve the ambiguity.",
+    "proposed_fix": "Define one concrete cholinergic question per entry and state the receptor or preparation, estimand, observable, and acceptance criterion. For a one-site kinetics claim, require a calibrated equilibrium affinity estimate and time-resolved washout capable of estimating the dissociation rate, or an independently justified protocol that identifies both rates. Specify the sampling window, controls, uncertainty limits, and acceptance thresholds before validation. Define what expert review must verify on each evidence route, including whether the data identify the claimed parameters. Equilibrium-only evidence can support an equilibrium affinity claim."
+  },
+  "model_provider": "openai"
+}

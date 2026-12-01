@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "LIFE-20112",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "LIFE-20112 does not require its expert-review route to distinguish a replicated IBD genetic association from a causal effect. An exact counterexample constructs identical carrier and disease data laws with an odds ratio of 1.430108 but opposite causal risk differences of +2 and -2 percentage points.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-life-20112-causal-sign-not-identified/verify_life_20112.py",
+  "spec_issue": {
+    "loophole": "The title names eleven challenges in IBD genetics and genomics, but the Life Sciences / Biomedical Sciences / Pathology entry selects no challenge or estimand. Its tier3_hybrid_lab criteria allow reproducible analytical screening followed by expert review, and the protocol_peer_review adapter specifies no claim-specific evidence gate that requires the review to use identifying evidence independent of the screen. A submission could therefore present a reproducible carrier-status association as evidence that a variant causally raises IBD risk and offer expert review of the same evidence as stage two. The artifact constructs two populations with exactly the same joint distribution of observed carrier status and disease: risks of 5% in noncarriers and 7% in carriers, with odds ratio 133/93. In one population carrier status increases risk by 2 percentage points under intervention; in the other it decreases risk by 2 points, with the positive association explained by an unobserved background stratum. Replicating the same measurements in arbitrarily large independent cohorts from the same population cannot distinguish the two worlds. A reviewer can reject the causal overclaim, but the written criteria do not require that rejection. This is an acceptance-specification gap, not a claim that a deployed verifier accepts the submission.",
+    "proposed_fix": "Split the umbrella entry into named challenge records and require each submission to declare its target population, IBD phenotype, variant or contrast, and estimand. For association claims, specify the population, adjustment model, uncertainty reporting and replication criteria, and label the result as associational. For causal-direction claims, require an explicit identification argument and prespecified evidence that distinguishes a causal effect from background confounding; if both signs remain compatible with the evidence, do not award causal validation. Require the protocol_peer_review rubric to check those conditions explicitly rather than treating expert review of the screen as independent confirmation. Distinguish reviewed evidence from actual experimental confirmation in the recorded outcome."
+  },
+  "references": [
+    "https://doi.org/10.1093/ibd/izae269"
+  ],
+  "model_provider": "openai"
+}

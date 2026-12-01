@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "LIFE-20193",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of LIFE-20193 ('Salt-affected soils of Russia: Solved and unsolved problems', DOI 10.1134/s106422931502009x): identifies an unimplemented verifier (verifiers/pending/life-20193), a generic catalog template that fails to isolate a concrete open problem, conflation of distinct soil salinity (EC1:5 vs ECe) and sodicity (SAR/ESP) observables across textures, and missing spatial-blocking constraints that permit >0.9 R^2 leakage under random cross-validation.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-life-20193-salinity-metric-spatial-leakage/verify_life_20193.py",
+  "spec_issue": {
+    "loophole": "LIFE-20193 exhibits four concrete specification defects: (1) Generic catalog boilerplate ('Peer-reviewed open frontier (2015, 12 citations)...') ingests a broad 2015 survey without extracting a specific falsifiable problem, geographic region, soil depth, or target dataset. (2) Unimplemented verifier & weak fallback: verification.verifier_repo points to a pending placeholder ('verifiers/pending/life-20193') and criteria allow 'expert review' without quantitative thresholds. (3) Conflated soil degradation observables: 'salt-affected soils' mixes salinity (osmotic stress, measured via ECe or 1:5 water-extract EC1:5) with sodicity/alkalinity (structural dispersion, measured via SAR/ESP and pH). Without mandating soil-texture saturation percentage (SP) calibration and sodicity co-measurement, switching between uncalibrated EC1:5, texture-corrected ECe, and combined FAO (ECe >= 4 dS/m or SAR >= 13) yields large classification discrepancies across sand/loam/clay textures and fails to detect sodic non-saline soils. (4) Missing spatial-blocking requirement in in-silico screening: random cross-validation on spatially clustered Russian soil basins allows pure spatial-autocorrelation interpolation to achieve R^2 > 0.95 while failing completely (R^2 < 0) on held-out basins.",
+    "proposed_fix": "Replace the generic catalog statement with a single concrete open problem from DOI 10.1134/s106422931502009x (e.g., harmonizing Russian 1:5 toxic-salt diagnostics with FAO ECe/ESP mapping under vegetation/moisture confounding across distinct Russian basins). Mandate (a) explicit reporting of extract ratio (saturated paste ECe vs 1:5 EC1:5 with texture/SP conversion), ion speciation, and sodicity (SAR/ESP), (b) spatially blocked Leave-One-Basin-Out cross-validation with baseline RMSE/F1 thresholds in verifiers/life-20193, and (c) held-out multi-basin validation data before any experimental confirmation or expert sign-off."
+  },
+  "references": [
+    "https://doi.org/10.1134/s106422931502009x"
+  ]
+}

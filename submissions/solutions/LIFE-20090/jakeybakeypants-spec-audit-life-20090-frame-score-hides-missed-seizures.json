@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "LIFE-20090",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The wearable EEG seizure-detection criterion does not specify the scoring unit. A deterministic counterexample improves frame F1 from 0.580645 to 0.645161 while reducing the fraction of seizures detected from 100% to 50%. A second detector has the exact same frame confusion matrix as the first but detects every seizure.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-life-20090-frame-score-hides-missed-seizures/verify_life_20090.py",
+  "spec_issue": {
+    "loophole": "For this Computational Neuroscience task, the tier2_simulation criterion only requires objectively beating the public baseline. The pending docker_benchmark entry does not specify whether to score labeled EEG frames or distinct seizures, nor how to match alarms to reference events. A frame-F1 verifier is consistent with the catalog wording: on the same fixed labels it would prefer a detector that detects only two of four seizures over a baseline that detects all four. Two detectors can even have identical frame confusion matrices while detecting two versus four seizures, so replacing F1 with another aggregate confusion-matrix metric cannot fix the ambiguity. The script demonstrates a counterexample to the published criterion, not a bypass of an implemented verifier or a claim about the source challenge's official scorer.",
+    "proposed_fix": "Pin the dataset version, patient-disjoint evaluation split, baseline implementation, and scorer version. Make seizure-event recall subject to an explicit false-alarm-per-valid-recording-hour limit part of the acceptance rule. Specify how frame outputs become alarms, which alarms match each reference seizure, how duplicates and onset delays are handled, and how results are aggregated across patients. Compare submissions and baseline on the same held-out recordings with fixed operating points and a prespecified superiority rule. Keep frame metrics secondary and label simulation-only results separately from evidence on recorded wearable EEG."
+  },
+  "references": [
+    "https://doi.org/10.1109/ojsp.2024.3378604"
+  ],
+  "model_provider": "openai"
+}

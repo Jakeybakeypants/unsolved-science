@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "LIFE-20176",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of LIFE-20176 ('Anhydrobiosis: an unsolved problem'): the catalog stub defines no target observable, organismal system, or biophysical invariants, and pairs a pending verifier ('verifiers/pending/life-20176') with contributor-local fixed-seed benchmark criteria that are quantitatively vulnerable to noise memorization and unphysical solutions.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-life-20176-fixed-seed-local-sim-loophole/verify_life_20176.py",
+  "spec_issue": {
+    "loophole": "LIFE-20176 has three concrete specification and verification flaws. First, verification.criteria accepts any 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline' with compute_runs_on='contributor_local' and an unimplemented verifier_repo ('verifiers/pending/life-20176'). As demonstrated in artifacts/verify_life_20176.py using pure stdlib simulation of anhydrobiosis desiccation survival, a narrow-bandwidth kernel interpolator that memorizes the fixed-seed noise realization (seed=20176) reduces apparent RMSE by >90% relative to a mechanistic biophysical baseline on the fixed seed, while degrading held-out RMSE across 50 unseen seeds by >35% and violating protectant-survival monotonicity on >20/120 grid checks. Second, the catalog statement is a generic 2-sentence literature wrapper that specifies neither the biological observables (e.g., vitrification Tg, trehalose/LEA accumulation, or desiccation survival fraction), nor a held-out empirical dataset, nor a public baseline reference. Third, the entry is classified under Biology > Zoology & Animal Biology despite its sole reference (doi:10.1111/pce.12304) being published in Plant, Cell & Environment.",
+    "proposed_fix": "1) Replace the generic catalog statement with a concrete, observable-grounded problem extracted from doi:10.1111/pce.12304 (specifying organismal scope, desiccation protocol, target physical/biological metrics, and verified taxonomic subfield). 2) Implement verifiers/life-20176 to disallow fixed-seed-only acceptance and require remote/sealed evaluation across multi-seed held-out regimes, out-of-distribution drying stress splits, and biophysical monotonicity/conservation checks. 3) Publish an explicit baseline benchmark artifact and minimum generalization margin before accepting tier2_simulation solutions."
+  },
+  "references": [
+    "https://doi.org/10.1111/pce.12304"
+  ]
+}
