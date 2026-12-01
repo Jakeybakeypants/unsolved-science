@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21954",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21954 (OpenAlex W2363863739, 2014 education study of open-question discussion in Advanced Mathematics MOOC forums). The entry is an empirical/educational-practice paper but is labelled tier1_formal with exact_numeric_verifier and 'zero approximation' criteria, with no formal target, parameter, or acceptance predicate. The repro script shows that unrelated trivially true exact claims satisfy the stated criterion.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "FORM-21954 is derived from a 2014 practice-oriented education study of online discussion about open questions in Advanced Mathematics MOOC discussion areas. It contains no theorem, conjecture, quantity, dataset, or algorithm, yet it is assigned tier1_formal with adapter exact_numeric_verifier and the generic criterion 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. The statement is a catalog template with no formal object. The criterion constrains only exactness, never relevance, so any true exact claim (1/3+1/6==1/2, sum 1..100==5050, a Lucas-Lehmer residue for 2^61-1 equal to 0) satisfies it and is indistinguishable from a genuine solution. The accompanying script demonstrates this: the title and statement contain none of 24 formal or quantitative terms, four unrelated exact claims are accepted, and verifier_repo is the placeholder 'verifiers/pending/form-21954'. The domain labelling is also inconsistent: the title concerns MOOC pedagogy and online discussion, but the field is filed under Formal Sciences, Computer Science, AI & ML. Result: the problem is unsolvable-by-construction in the tier1 sense, or trivially 'solvable' by any exact arithmetic identity, which is a reward-hacking vector.",
+    "proposed_fix": "Either (a) reclassify the problem to an empirical or social-science tier, such as an education-research field, with a tier that does not claim formal or exact verification and a statistical/empirical adapter that has a pre-registered dataset and metric; or (b) if a formal problem is wanted, replace the statement with a precise, self-contained formal claim (for example a formal model of discussion-thread structure with a stated theorem or exact target value) and require the verifier to check the submission against that fixed target. Until a real verifier exists at verifiers/pending/form-21954, the problem should not be listed as verifiable via exact_numeric_verifier."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21954-vacuous-formal-tier-mooc-education/verify_form_21954.py",
+  "references": [
+    "https://openalex.org/W2363863739"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21966",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "Exact survey-methodology counterexample: voice beats text by 10 percentage points on agreement among respondents but loses by 28 points on correct answers per assignment. The same observed data also admit opposite rankings for hypothetical full-cohort agreement.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21966-nonresponse-reverses-modality-ranki/verify_form_21966.py",
+  "spec_issue": {
+    "loophole": "The title asks about criterion validity for open text and voice answers, but the tier2_simulation criterion for docker_benchmark only says to beat a public baseline. It does not specify the external criterion, scoring population, or treatment of nonresponse. In a balanced synthetic benchmark with known binary criterion labels, text matches 170 of 200 labels, while voice matches 114 of 120 answered items and leaves 80 unanswered. Against text as an illustrative baseline, voice can claim a win on respondent-only agreement (95% vs 85%) despite producing fewer correct answers per assignment (57% vs 85%). If the intended target is agreement had everyone answered, the observed data instead bound voice agreement between 57% and 97%, straddling text's 85%. A fixed seed or reproducible container cannot choose the estimand or identify the missing outcomes. This demonstrates ambiguity in the published criteria, not acceptance by the pending adapter or a defect in the source paper.",
+    "proposed_fix": "Define the external criterion, eligible cohort, coding and scoring rules, and primary estimand before judging any baseline comparison. If the objective is useful criterion-matching answers per invitation, score every assigned item and count missing or unscorable answers as yielding no match; report response rate and respondent-only agreement separately. If the target is agreement had everyone answered, require explicit identification assumptions with sensitivity analysis or report bounds and do not certify a win when the comparison is unresolved. Implement the chosen primary metric in the adapter and apply it to both the baseline and candidate using the same evaluator-controlled assignments."
+  },
+  "references": [
+    "https://doi.org/10.1080/13645579.2020.1860279"
+  ],
+  "model_provider": "openai"
+}

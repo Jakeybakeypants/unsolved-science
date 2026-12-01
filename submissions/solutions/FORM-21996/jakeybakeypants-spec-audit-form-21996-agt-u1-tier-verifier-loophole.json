@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21996",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-21996 ('On Combinatorial Expansion of the Conformal Blocks Arising from AGT Conjecture', DOI 10.1007/s11005-011-0503-z): identifies a tier1_formal vs. exact_numeric_verifier disjunction allowing finite-order and locus-overfitted counterfeits, unpinned U(1) Heisenberg factor and Weyl-reflection momentum-branch ambiguity between U(2) Nekrasov sums and Virasoro conformal blocks, and missing mathematical formulation and verifier repository.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21996-agt-u1-tier-verifier-loophole/verify_form_21996.py",
+  "spec_issue": {
+    "loophole": "FORM-21996 exhibits four concrete, code-demonstrable specification loopholes. (1) Tier/verifier mismatch: verification.tier is 'tier1_formal' while verification.adapter is 'exact_numeric_verifier' (with missing verifier_repo 'verifiers/pending/form-21996') and verification.criteria uses a disjunction ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'). Any finite-order exact numeric check can be gamed: our exact Fraction script shows a truncated Nekrasov sum omitting Young diagrams of size >=3 matches the true U(2) instanton series with 0 error for all parameters at q^0, q^1, q^2 while diverging at q^3. (2) Special-locus overfitting: under local exact numeric verification, the global SL(2,R) hypergeometric block 2F1 matches the full Virasoro conformal block with 0 exact error at q^0, q^1 generically and to all orders on the vacuum-external locus (Delta_1=Delta_4=0, Delta_2=Delta_3=Delta), yet diverges at q^2 and q^3 generically. (3) Unidentifiable observable and momentum-branch ambiguity: the generic catalog statement omits the rank N, puncture type, and U(1) factor convention. As verified exactly through q^3, Z_inst^{U(2)}(q) = (1-q)^{2*alpha_2*alpha_3} F_Vir(q), so Z_inst^{U(2)} != F_Vir already at q^1; moreover, the Weyl reflection alpha_2 -> Q - alpha_2 leaves all conformal weights Delta_i and F_Vir(q) identically invariant (0 difference) while changing Z_inst^{U(2)} at every order q^n (n>=1). (4) Missing mathematical claim: the 2011 paper already proved the N=2 Virasoro x Heisenberg combinatorial expansion via the AFLT basis, without stating what open theorem (e.g., general W_N) remains.",
+    "proposed_fix": "Replace the generic OpenAlex placeholder statement with a self-contained mathematical specification pinning the gauge/algebra rank (N=2 Virasoro vs. W_N), surface/puncture type (e.g. 4-point spherical), momentum-branch convention (alpha_i vs. Q - alpha_i), and explicit U(1) Heisenberg stripping factor (1 - q)^{2*alpha_2*alpha_3}. Remove the 'or exact algebraic/numeric verification' disjunction from tier1_formal criteria so an all-orders formal proof (Lean 4 / Coq) is mandatory, and replace 'verifiers/pending/form-21996' with a pinned formal proof checker (or restrict exact symbolic checks solely to auxiliary sanity tests over generic symbolic parameters rather than acceptance)."
+  },
+  "references": [
+    "https://doi.org/10.1007/s11005-011-0503-z",
+    "https://arxiv.org/abs/1012.1312"
+  ]
+}

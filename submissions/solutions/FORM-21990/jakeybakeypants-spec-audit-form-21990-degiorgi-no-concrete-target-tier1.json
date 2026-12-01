@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21990",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21990 (De Giorgi's conjecture, N>=9): the statement is a generic catalog template with no mathematical claim, the tier1_formal/exact_numeric_verifier criteria define no target Lean statement so a vacuous proof passes, and the source (Annals 2011, del Pino-Kowalczyk-Wei) actually proves the N>=9 counterexample, so status 'open' mismatches the title.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "FORM-21990 has three defects. (1) The statement is a boilerplate template that never states the De Giorgi conjecture or any precise claim (no PDE, no class of solutions, no monotonicity/boundedness hypotheses), so the verifier has no target. (2) The criteria ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation') fix no theorem statement, so any type-checking file such as 'theorem t : True := trivial' or a weakened N>=9 tautology satisfies them; the title's N>=9 range is also not encoded, and an exact-numeric adapter cannot certify a statement quantified over all entire solutions on R^N. (3) The cited source (Annals 2011, del Pino-Kowalczyk-Wei) proves a counterexample to De Giorgi's conjecture for N>=9, so the 'open' status and title do not identify which direction or dimension range remains open (N=4..8 is the open range).",
+    "proposed_fix": "Replace the template with an explicit statement, e.g. for N in 4..8 whether bounded entire solutions of Delta u + u - u^3 = 0 with d u/d x_N > 0 and limits +-1 are one-dimensional, and provide a pinned Lean 4 theorem signature that submissions must prove unchanged, checked with no sorry or extra axioms. Drop exact_numeric_verifier in favor of a Lean checker, and state clearly that N>=9 is resolved negatively by the source."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21990-degiorgi-no-concrete-target-tier1/verify_form_21990.py",
+  "references": [
+    "https://doi.org/10.4007/annals.2011.174.3.3"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-22020",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact integer and rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-22020 is correctly classified under Formal Sciences and theoretical computer science, but its guest-column title and generic statement do not specify a quantum PCP promise problem. The exact-arithmetic repro shows why that matters: disjoint copying raises the raw YES/NO ground-energy gap to 1024 while the gap per local term falls to 1/1025. Every term is a distinct norm-one projector acting on at most two qubits, and each qubit occurs in at most two terms. The result demonstrates a loophole in the written criteria, not acceptance by the pending adapter.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-22020-unnormalized-gap-amplification/verify_form_22020.py",
+  "spec_issue": {
+    "loophole": "The tier1_formal criteria allow exact algebraic or numeric verification but never define the proposition to verify. For the local-Hamiltonian formulation of quantum PCP, in particular, they do not distinguish an additive gap in the raw sum from a constant gap after dividing by the number of terms. A checker using the former can certify an apparent gap amplification entirely exactly. For r disjoint copies of an m-term Hamiltonian, the ground energy and both promise thresholds scale by r, but the term count becomes rm, leaving the normalized promise gap unchanged. This construction preserves locality and term norms. More generally, polynomially many copies turn an inverse-polynomial raw promise gap into a constant raw gap without amplifying the normalized gap. The repro checks this distinction with exact integers and fractions. Neither the exact energies nor the copy construction proves QMA-hardness at a constant normalized gap. The catalog lists exact_numeric_verifier at a pending path, so this audit does not assert that a deployed verifier accepts the witness.",
+    "proposed_fix": "Replace the guest-column summary with a precise local-Hamiltonian quantum PCP conjecture, or split alternative formulations into separate entries. Specify an input of m explicitly encoded k-local terms with 0 <= H_i <= I for fixed k, define the observable as the minimum eigenvalue of (sum_i H_i)/m, and give encoded YES and NO thresholds a and b with b-a at least a universal positive constant independent of input size. Require a polynomial-time reduction establishing QMA-hardness with both promise directions, or a proof negating the same quantified claim. For tier1_formal, use a proof-checking adapter tied to that proposition. Exact finite-instance checks can validate lemmas or witnesses but should not independently certify a resolution."
+  },
+  "references": [
+    "https://doi.org/10.1145/2491533.2491549"
+  ],
+  "model_provider": "openai"
+}

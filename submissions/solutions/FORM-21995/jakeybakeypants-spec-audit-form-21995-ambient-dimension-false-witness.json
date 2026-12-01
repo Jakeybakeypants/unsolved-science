@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21995",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "An exact check can report a false Hirsch counterexample if it uses the ambient coordinate count for dimension. The repro computes all six facets and graph diameter three for the same cube in three embeddings: the correct bound stays three, while the ambient-coordinate bound drops to two and then one. This demonstrates an underspecified acceptance predicate, not a bypass of a deployed verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21995-ambient-dimension-false-witness/verify_form_21995.py",
+  "spec_issue": {
+    "loophole": "The title points to a result in discrete and convex geometry, but the generic open-frontier statement does not state the Hirsch inequality or define its inputs. The tier1_formal criteria permit zero-approximation verification, and the exact_numeric_verifier adapter points to a pending repository with no stated dimension or representation contract. For the bounded polytope [0,1]^3 x {0} in four coordinates, a checker can derive the genuine six facets and the genuine graph diameter of three, then report 3 > 6 - 4 by taking the coordinate count as d. The correct affine dimension is three, so the actual inequality is tight. Zero padding changes the reported margin without changing the polytope's face lattice or graph. The repro uses exact arithmetic and does not claim that an implemented adapter accepts the witness. Separately, the cited 2012 paper already disproves the classical conjecture, so the open status needs to distinguish the mathematical result from any outstanding formalization task.",
+    "proposed_fix": "Mark the classical conjecture as disproved and, if desired, define a separate task to certify a published or explicitly scoped new witness. State the predicate: a nonempty bounded convex polytope P with intrinsic affine dimension d and n distinct facets relative to aff(P), whose complete vertex-edge graph has diameter strictly greater than n - d. For the exact adapter, either require a certified full-dimensional representation or derive d by exact affine rank from certified complete vertex data. Check boundedness, facet completeness and distinctness, and graph completeness from the same representation rather than trusting submitted counts. Add the padded cube as a negative regression. Specify the formal theorem or pin a sound exact checker and its certificate format before awarding tier1_formal credit."
+  },
+  "references": [
+    "https://doi.org/10.4007/annals.2012.176.1.7"
+  ],
+  "model_provider": "openai"
+}

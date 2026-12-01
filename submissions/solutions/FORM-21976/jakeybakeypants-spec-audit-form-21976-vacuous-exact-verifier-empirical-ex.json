@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21976",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21976 ('Machines flunking an exam: Evaluating large language models on course-related open questions'): an empirical LLM-grading study is mapped to tier1_formal / exact_numeric_verifier with no concrete target quantity. A stdlib-only repro shows that the exact verifier accepts trivial or contradictory claims, that the pass/fail verdict flips with unspecified aggregation and grader, and that unfixed seeds permit cherry-picking.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21976-vacuous-exact-verifier-empirical-ex/verify_form_21976.py",
+  "spec_issue": {
+    "loophole": "FORM-21976 is derived from an empirical preprint (doi 10.21203/rs.3.rs-6679662/v1) about LLM performance on course exam open questions, yet it is assigned tier1_formal with adapter exact_numeric_verifier and criteria 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. The statement is a generic template and defines no theorem, dataset, model list, rubric, grader, or numeric target. (1) Vacuous verification: an exact rational-equality check accepts trivial claims such as 1 == 1, and both a 'the LLM scored 30% so it flunks' claim and a 'scored 70% so it passes' claim, because nothing links the number to the paper or to a fixed exam. (2) Conflated observables: on one fixed set of graded answers, mean>=50%, median>=5/10, fraction of questions passed, and grader A vs B vs pooled give both PASS and FLUNK, and 'flunking' is never defined. (3) Fixed-seed and run overfitting: with identical true ability (p=0.5, 20 questions), scanning 2000 seeds yields exact scores <=30% and >=70%, so a submitter can verify either conclusion. (4) Tier mismatch: LLM exam outcomes are stochastic, depend on model version, prompt, temperature, and human or LLM grading, and cannot be settled by a formal proof or zero-approximation exact check. The repro script demonstrates points 1-3 with exact Fraction arithmetic.",
+    "proposed_fix": "Reclassify to an empirical tier with a statistical verifier, or replace the entry with a concrete formal sub-problem. Fix the exam question set and a hashed reference rubric, the model versions and decoding parameters, the grading procedure (graders, inter-rater agreement), and one pre-registered metric with a pass threshold. Require multiple independent runs with reported confidence intervals (for example bootstrap over questions), forbid seed selection by pre-registering seeds, and require submissions to include raw responses and grades so the verifier can recompute the metric."
+  },
+  "references": [
+    "https://doi.org/10.21203/rs.3.rs-6679662/v1"
+  ]
+}

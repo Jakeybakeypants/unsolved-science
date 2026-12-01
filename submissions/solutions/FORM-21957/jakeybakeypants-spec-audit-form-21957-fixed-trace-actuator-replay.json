@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21957",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The actuated-interface entry is classified under Formal Sciences / Computer Science / Human-Computer Interaction, but its title describes a broad research agenda rather than a specific task. The tier2_simulation criterion allows a reproducible fixed-seed benchmark without separating public development traces from scoring traces. In a concrete cue-driven actuation benchmark consistent with that wording, a controller that ignores the cue and replays public targets scores zero error on the fixed trace but incurs 2.462 times the public baseline's expected loss on fresh trials. The reproduction demonstrates a specification-level gap, not a pass against an implemented verifier at the pending docker_benchmark path.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21957-fixed-trace-actuator-replay/verify_form_21957.py",
+  "spec_issue": {
+    "loophole": "The criterion requires a reproducible simulation or fixed-seed benchmark container that beats a public baseline, but does not say whether the scoring trace must be independent of development or who controls the scoring inputs. If the fixed scoring trace is public before submission, a controller can store its target positions and replay them by trial index. The reproduction uses one bounded actuator position chosen after an imperfect cue and before target reveal. Replay beats a cue-aware baseline on the public trace with zero mean squared error, yet exact enumeration gives fresh-trial expected losses of 0.500000 for replay, 0.203125 for the baseline, and 0.187500 for a causal cue policy. Thus the stated criterion allows a benchmark that ranks memorization ahead of real improvement, even without breaking an actuator constraint.",
+    "proposed_fix": "Specify a concrete HCI actuation task, trial distribution, admissible observations and their timing, actuator constraints, loss, and baseline. Keep public seeds for development, but score a committed controller using independently generated trials whose seeds and unrevealed targets are unavailable to the controller. Have the verifier provide only the permitted observations and compute the loss from returned actions. Prespecify the trial count, minimum improvement, and paired decision rule; record scoring seeds for authorized reproduction and retire any seeds that become public. Until the pending docker_benchmark adapter implements that contract, label the entry as awaiting formalization rather than machine-verifiable."
+  },
+  "model_provider": "openai"
+}

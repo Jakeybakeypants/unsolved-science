@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21971",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-21971 does not distinguish NLP accuracy on survey respondents from accuracy of a population estimate. An exact finite-population reproduction shows that a candidate can beat an illustrative majority baseline by 20 percentage points on held-out respondents while increasing population prevalence error from 4 to 16 percentage points. Two worlds with identical observable records reverse the prevalence-error ranking.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21971-respondent-accuracy-hides-bias/verify_form_21971.py",
+  "spec_issue": {
+    "loophole": "The title covers both NLP and survey methodology, and the Formal Sciences / Statistics / Survey Methodology classification is consistent with population inference, but neither the title nor the statement selects an estimand. The tier2_simulation criterion only requires a reproducible simulation or fixed-seed benchmark that beats a public baseline. It specifies neither the target population nor what score must improve. The docker_benchmark adapter can reproduce a score but cannot resolve that omission, and the listed verifier path is pending. The reproduction demonstrates a benchmark the written criterion does not exclude, not a bypass of a deployed verifier: held-out respondent coding accuracy rises from 80% to 100%, yet the same observable records are compatible with population prevalences of 4% and 84%. Using the predicted positive fraction as the prevalence estimate, the candidate is worse than the baseline in the first world and better in the second. Even perfect respondent coding cannot identify population prevalence: any point estimate from the shared records has at least 40 percentage points of error in one of those worlds.",
+    "proposed_fix": "Define separate acceptance criteria for respondent text coding and population inference, and prohibit passing the former from counting as evidence for the latter. For a population-inference simulation, specify the finite-population estimand, sampling design, response mechanism, observable inputs, baseline implementation, and minimum improvement under a named loss. Have the verifier generate held-out populations, expose only the allowed inputs, and score estimates against the known full-population truth across prespecified response regimes. Include an observationally equivalent nonresponse pair as a regression test. If the task allows nonignorable nonresponse without identifying assumptions or auxiliary data, require valid identified bounds rather than a uniquely correct point estimate."
+  },
+  "references": [
+    "https://doi.org/10.31235/osf.io/795qj_v1"
+  ],
+  "model_provider": "openai"
+}

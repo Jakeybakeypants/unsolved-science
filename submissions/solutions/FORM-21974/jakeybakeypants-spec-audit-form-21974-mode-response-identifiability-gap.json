@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21974",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The ANES web-versus-in-person title identifies a survey-methodology comparison, but the verification criterion does not say what a benchmark must estimate. Two randomized-mode simulations have exactly the same observed data law and the same positive predictive gain over an illustrative baseline, yet the causal effect on an answer feature among people who would respond in either mode is +1 in one simulation and -1 in the other.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21974-mode-response-identifiability-gap/verify_form_21974.py",
+  "spec_issue": {
+    "loophole": "FORM-21974 is appropriately classified under Formal Sciences / Statistics / Survey Methodology, but its ANES mode-comparison title is paired with a tier2_simulation and docker_benchmark criterion that specifies neither an estimand nor a scoring rule or baseline identity. In the repro, mode is randomized and each arm in both worlds has probability 1/2 of no answer, 1/4 of an answer without the feature, and 1/4 of an answer with it. A predictor of these observables beats an illustrative uniform baseline by 0.058892 nats per observation in both worlds. Nevertheless, the web-minus-in-person effect on feature prevalence among always-responders is +1 in one world and -1 in the other. Because all observable samples have the same distribution, any estimator based on those observations has expected absolute error at least 1 in at least one world, regardless of sample size. The written criterion does not rule out treating a predictive win as evidence for a causal mode effect. This is a counterexample to the written criterion's adequacy, not an acceptance test against a deployed verifier.",
+    "proposed_fix": "Specify the ANES items, response feature and coding rule, target population, handling of missing answers, and estimand. If the target is a descriptive mode contrast or prediction task, define its score and baseline, and do not award causal credit. If the target is an always-responder causal effect, state the identifying assumptions and justify them, or require bounds rather than a point estimate. For a simulator-based causal benchmark, have the docker adapter score simulator-known effects or valid bounds on held-out scenarios, including observationally equivalent scenarios where appropriate. Pin the baseline, score, improvement threshold, and uncertainty procedure. Keep tier2_simulation credit limited to the specified simulation task rather than treating it as empirical validation for ANES."
+  },
+  "references": [
+    "https://doi.org/10.1093/poq/nfae012"
+  ],
+  "model_provider": "openai"
+}

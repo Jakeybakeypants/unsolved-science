@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21950",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The catalog does not specify the joint worker-response model needed to verify optimality. An exact rational counterexample gives two models with identical worker accuracies, pairwise response laws conditional on truth, and query costs, yet strictly opposite optimal decisions after the first answer.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21950-worker-dependence-flips-optimum/verify_form_21950.py",
+  "spec_issue": {
+    "loophole": "The title 'Optimal Crowdsourcing Scheme for Open Questions on Web' names an optimization goal, but the Formal Sciences / Computer Science / Systems & Networking entry does not define its objective, policy class, or worker-response law. Even fixing the objective to expected correctness minus query cost, allowing all adaptive policies over three workers, and supplying every individual and pairwise response law conditional on truth does not identify an optimum. The artifact constructs two exchangeable models with fair binary truth, worker accuracy 3/4, pairwise independent errors, and query cost 1/16. In one model it is strictly optimal to stop after one answer, yielding 11/16. In the other it is strictly optimal to continue after either first answer, yielding 93/128; stopping after one loses 5/128. Conversely, using the latter model's optimal policy in the former yields 85/128, losing 3/128. The tier1_formal criteria allow either a formal proof or exact arithmetic, but neither route binds a certificate to a specified joint law or a robust quantifier over such laws. Thus rival optimality claims can each be exact under unstated assumptions. This is a counterexample to the published specification's identifiability, not a claim of acceptance by the pending exact_numeric_verifier.",
+    "proposed_fix": "Extract a precise task from the source and publish the truth and response spaces, prior or adversarial truth model, observable history, admissible policies, costs, and objective. Specify the full conditional joint response law, explicitly enforce a dependence assumption such as conditional independence, or define an uncertainty set and the order of optimization and worst-case quantifiers. Bind the exact_numeric_verifier to that contract and require a feasible policy plus a matching exact upper bound over the entire stated policy class for a finite rational task. If the intended result is instead a general theorem, publish the formal theorem statement and check proofs against that statement."
+  },
+  "references": [
+    "https://openalex.org/W2560318206"
+  ],
+  "model_provider": "openai"
+}

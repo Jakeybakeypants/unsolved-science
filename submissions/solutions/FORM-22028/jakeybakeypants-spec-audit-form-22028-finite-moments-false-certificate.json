@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-22028",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "Exact integer counts expose two gaps in the published criteria: quadratic and cubic moments agree on the first three inputs, and a finite table of even the correct cubic counts can certify a false growth exponent if the constant is fitted on that table.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-22028-finite-moments-false-certificate/verify_form_22028.py",
+  "spec_issue": {
+    "loophole": "The title and Number Theory classification are consistent with the cited theorem, but the tier1_formal entry pairs a pending exact_numeric_verifier with criteria that require zero approximation without defining the moment, the quantifiers, or what makes an exact certificate sufficient. The repro counts ordered pairs of six-tuples by their power sums. Omitting the cubic sum gives exactly the same counts at X=1,2,3 and a strictly higher count at X=4. This wrong observable passes the same exact exponent-7 test as the cubic observable on X=1 through 12 with a fitted integer constant, yet its ratio to X^7 grows at least as X^2/36 by Cauchy-Schwarz. Even with the correct observable, the same finite window admits a fitted exponent-5 bound that ordered diagonal pairs provably violate. Exact arithmetic rules out rounding error, not a wrong observable or an invalid inference from a finite range. The repro demonstrates an ambiguity in the published criteria, not acceptance by a deployed verifier.",
+    "proposed_fix": "Define J_{s,3}(X) as the number of ordered pairs of s-tuples in {1,...,X}^s whose power sums agree separately for k=1,2,3. State the critical claim explicitly: for every real epsilon > 0 there exists a finite C_epsilon > 0, independent of X, such that J_{6,3}(X) <= C_epsilon X^(6+epsilon) for every integer X >= 1. If the benchmark targets the full main conjecture, specify J_{s,3}(X) <= C_{s,epsilon} X^epsilon (X^s + X^(2s-6)) for all positive integers s and X, or require a checked reduction to the critical case. Retain tier1_formal only with a proof checker targeting the stated theorem, or with an exact certificate checker whose soundness establishes that theorem for all X. Label finite tables as regression tests, not solution evidence. The cited paper proves the cubic case; mark the entry as a formalization target rather than an open mathematical conjecture."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.aim.2016.02.033"
+  ],
+  "model_provider": "openai"
+}

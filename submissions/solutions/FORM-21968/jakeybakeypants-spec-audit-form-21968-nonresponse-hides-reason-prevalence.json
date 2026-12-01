@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21968",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-21968's title and Survey Methodology classification make item nonresponse relevant, but its tier2_simulation/docker_benchmark criterion does not distinguish predicting reason codes among open-item respondents from estimating reason prevalence among all eligible self-reported nonvoters. Two synthetic worlds have identical observed records and the same illustrative Brier improvement (0.25 to 0.16), yet their full-group prevalences are 20% and 80%. The reproduction tests the written specification, not the pending adapter or actual German survey data.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21968-nonresponse-hides-reason-prevalence/verify_form_21968.py",
+  "spec_issue": {
+    "loophole": "The published criterion requires reproducibility and baseline improvement but does not name the target population, estimand, or scoring denominator. It therefore leaves room to treat a win on answered items as evidence about a reason among all eligible self-reported nonvoters. Even assuming perfect coding of every answered item, 160 positive and 40 negative answers plus 800 missing items are consistent with both 20% and 80% full-group prevalence. A constant 0.80 prediction beats an illustrative 0.50 reference on answered-item Brier loss in both worlds, yet interpreting 0.80 as full-group prevalence creates a 60-percentage-point error in one world. Any point estimate based only on the shared observations must err by at least 30 percentage points in one of the two worlds. A fixed seed and Docker packaging reproduce the score; neither identifies the missing outcomes. This is an ambiguity in the published acceptance contract, not a demonstrated pass against an implemented verifier.",
+    "proposed_fix": "Specify the eligible wave and cohort, reason coding, target estimand, scoring denominator, named baseline, and pass threshold before accepting submissions. If the target is prediction conditional on answering, score held-out answered items and explicitly limit claims to that population. If the target is prevalence across all eligible self-reported nonvoters, state the identifying assumptions and require sensitivity analysis or partial-identification bounds when missing outcomes lack independent validation. For a simulation tier, have the verifier retain full latent labels and score prevalence error across prespecified item-response mechanisms, including mechanisms where response depends on the latent reason. Do not interpret simulation success as identifying prevalence in the real survey."
+  },
+  "references": [
+    "https://doi.org/10.5964/meth.2801"
+  ],
+  "model_provider": "openai"
+}

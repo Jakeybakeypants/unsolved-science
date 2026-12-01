@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-22017",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-22017 ('An averaged form of Chowla's conjecture', doi:10.2140/ant.2015.9.2167): the catalog entry uses a generic boilerplate statement without specifying any open mathematical claim (despite Matomaki-Radziwill-Tao 2015 having already proved the averaged Chowla theorem), leaves the verifier pending, and pairs tier1_formal with an exact_numeric_verifier criterion ('or exact algebraic/numeric verification with zero approximation') that cannot certify an asymptotic limit.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-22017-tier1-exact-verifier-mismatch/verify_form_22017.py",
+  "spec_issue": {
+    "loophole": "FORM-22017 contains three concrete specification defects. First, the catalog statement is an unformalized boilerplate summary ('Peer-reviewed open frontier (2015, 184 citations) in Mathematics > Number Theory') with no mathematical formula, quantifier, or open target, even though the cited 2015 paper by Matomaki, Radziwill, and Tao already proved the averaged Chowla theorem (showing lim_{H->inf} limsup_{x->inf} A_k(x,H) = 0); what remains open is either the unaveraged Chowla conjecture or quantitative effective bounds on H(x) -> infinity. Second, verification.criteria accepts 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation', paired with adapter 'exact_numeric_verifier' and pending repo 'verifiers/pending/form-22017'. Because Chowla's conjecture (averaged or unaveraged) is an asymptotic statement as x -> infinity (and H -> infinity), any finite exact rational verifier evaluated up to a finite cutoff X0 cannot distinguish the true Liouville function from an adversarial sequence matching lambda(n) on [1, X0 + H] and equal to +1 for n > X0 + H (which produces zero exact difference at X0 while converging to 1 instead of 0). Third, without specifying distinct shifts (h_1 < ... < h_k), diagonal terms h_1 = h_2 enforce a deterministic floor A_2(x, H) >= 1/H (and A_2(x, 1) = 1 identically for all x).",
+    "proposed_fix": "Replace the boilerplate statement with an explicit, genuinely open mathematical statement derived from Matomaki-Radziwill-Tao (2015)—such as proving an explicit quantitative growth rate H(x) (e.g. polylogarithmic or power-saving) for the averaged Chowla bound over distinct shifts h_1 < ... < h_k, or formalizing the unaveraged k-point Chowla conjecture. Remove 'exact_numeric_verifier' and the 'or exact algebraic/numeric verification with zero approximation' clause from verification.criteria so that tier1_formal strictly requires a machine-checked formal proof (Lean 4 / Coq) over all x, rather than finite-range numeric evaluation."
+  },
+  "references": [
+    "https://doi.org/10.2140/ant.2015.9.2167"
+  ]
+}

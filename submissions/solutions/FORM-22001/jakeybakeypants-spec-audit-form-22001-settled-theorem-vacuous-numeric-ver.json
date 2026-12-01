@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-22001",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-22001 (bounded L2 curvature conjecture, Inventiones 2015): the entry is the title of a theorem proved in its cited source yet is marked open, the statement is a generic template with no mathematical content, the title is garbled, and the exact_numeric_verifier adapter admits irrelevant exact payloads while being unable to verify a PDE theorem.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-22001-settled-theorem-vacuous-numeric-ver/verify_form_22001.py",
+  "spec_issue": {
+    "loophole": "FORM-22001 has four defects. (1) The title names the bounded L2 curvature conjecture, which the cited 2015 Inventiones paper (doi 10.1007/s00222-014-0567-3, Klainerman-Rodnianski-Szeftel) proves, yet status is 'open' and the entry is ranked 'nobel'. (2) The statement is a generic template with zero mathematical content: no Einstein vacuum equations, no function spaces, no data hypotheses, and no precise claim to formalize. (3) The title renders the LaTeX twice ('$$L^2$$ L 2'). (4) tier1_formal with adapter exact_numeric_verifier and the disjunctive criteria 'Lean 4 / Coq proof OR exact algebraic/numeric verification' is a mismatch. A universally quantified PDE regularity theorem has no finite exact numeric witness, and no target quantity or input schema is specified, so any irrelevant exact computation such as Fraction(1,3)==Fraction(2,6) satisfies 'zero approximation'. The verifier_repo is also still pending. The attached script demonstrates all of this.",
+    "proposed_fix": "Mark the entry as resolved (or replace it with a genuinely open follow-up, such as the sharp H^s, s<2, regularity threshold or the Einstein-null-fluid analogue). State the precise theorem with function spaces, hypotheses, and conclusion. Fix the title rendering. Restrict the criteria to a Lean 4 / Coq formal proof of the stated theorem and drop the exact_numeric_verifier adapter, or define an explicit input schema and target quantity for any numeric check."
+  },
+  "references": [
+    "https://doi.org/10.1007/s00222-014-0567-3"
+  ]
+}

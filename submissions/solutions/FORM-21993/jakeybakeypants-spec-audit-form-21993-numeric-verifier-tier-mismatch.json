@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21993",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of FORM-21993 ('The Parisi ultrametricity conjecture'): identifies a tier1_formal vs exact_numeric_verifier mismatch on an infinite-volume asymptotic probability theorem, an unspecified verifier and missing formal statement (allowing trivial zero-violation parameter gaming while genuine finite-N SK models fail zero-approximation checks), status misclassification of a theorem proved in the cited 2013 paper, and subfield misclassification.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21993-numeric-verifier-tier-mismatch/verify_form_21993.py",
+  "spec_issue": {
+    "loophole": "FORM-21993 has four concrete specification defects. First, tier/adapter mismatch and finite-N impossibility: the entry pairs tier1_formal with adapter 'exact_numeric_verifier' ('exact algebraic/numeric verification with zero approximation') and a pending verifier repo ('verifiers/pending/form-21993'), whereas Parisi ultrametricity is an asymptotic (N -> infinity) distributional property of the Gibbs overlap array. As demonstrated by exact enumeration of the N=5 Sherrington-Kirkpatrick model (beta=1.5), finite-N Gibbs measures have strictly positive ultrametricity violation probability P(R_mid > R_min) > 0.10, so no finite-N SK computation can pass a zero-approximation exact numeric verifier. Second, unidentifiable model/parameter gaming: because the catalog statement omits the exact Hamiltonian, inverse temperature, external field, or Ghirlanda-Guerra hypotheses, a submission can choose a degenerate polarized/zero-coupling regime (e.g. J=0, h=30.0) and achieve <1e-12 ultrametricity violation under an exact numeric verifier without proving anything about spin glasses. Third, the catalog marks status 'open' despite the sole cited source (Panchenko, Annals of Mathematics 2013, doi:10.4007/annals.2013.177.1.8) having already proved the Parisi ultrametricity conjecture, without specifying any remaining open variant or formalization target. Fourth, the subfield is misclassified as 'Analysis & PDEs' instead of Probability / Mathematical Physics.",
+    "proposed_fix": "Replace the generic template statement with a formal theorem statement in Lean 4 / Coq (e.g., formalizing Panchenko's theorem that the Ghirlanda-Guerra identities imply ultrametricity of the asymptotic overlap array), switch verification.adapter from 'exact_numeric_verifier' to a formal proof checker (e.g. 'lean4_proof_verifier') or explicitly separate asymptotic formal proof targets from finite-N empirical benchmarks, update the problem status/scope to reflect that the 2013 conjecture is proved (or specify an open quantitative finite-N / non-GG variant), and reclassify the subfield to Probability Theory & Mathematical Physics."
+  },
+  "references": [
+    "https://doi.org/10.4007/annals.2013.177.1.8"
+  ],
+  "model_provider": "google"
+}

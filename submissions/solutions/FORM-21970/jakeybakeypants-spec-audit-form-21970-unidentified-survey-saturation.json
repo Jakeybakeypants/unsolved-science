@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21970",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The title's open-question saturation task fits Formal Sciences / Statistics / Survey Methodology, but the catalog does not distinguish leveling off within a coded corpus from exhausting the population's codes or predicting future discoveries. The repro gives two response populations whose full 1,000-response sample laws have total variation below 0.01, yet whose probabilities of a new code over the next million responses are 0 and above 0.9999. Corpus-only resampling cannot distinguish those outcomes on the shared data.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21970-unidentified-survey-saturation/verify_form_21970.py",
+  "spec_issue": {
+    "loophole": "The tier2_simulation / docker_benchmark criterion requires a reproducible simulation or fixed-seed container that beats a public baseline, but specifies no saturation estimand, response-generating assumptions, or ground-truth observable for scoring. A benchmark that scores leveling off on permutations or resamples of the observed corpus is compatible with that wording. Such a benchmark can reward an estimator of within-corpus depletion without testing population saturation. In the repro, one population has only five known codes, while another puts total mass 0.00001 on 100 additional codes. With probability 0.990049784 the second population yields no additional code in 1,000 responses; conditional on that event its entire ordered sample has exactly the first population's law. Any binary decision rule using only those responses, even with Monte Carlo randomness, has at least 0.495024892 equal-prior error in distinguishing the two populations. Yet the future novelty probabilities relative to the five known codes are 0 and about 0.9999546 over one million responses. This is a counterexample to the adequacy of the published criterion, not a claim that the pending verifier implements or accepts a particular score.",
+    "proposed_fix": "Specify whether the benchmark targets a finite-corpus accumulation curve or a population quantity, and do not treat performance on one as evidence for the other. For a population benchmark, fix the coding and respondent sampling protocols, define the probability of a previously unseen code within a stated future horizon, and score predictions against simulator ground truth or independent future responses, not resamples of the fitted corpus. Specify the simulator family, rare-code regimes, baseline, scoring rule, and required improvement with uncertainty across independent evaluator-controlled seeds. If the claim is exact support exhaustion rather than bounded-horizon novelty, require explicit support or detectable-minimum-mass assumptions with an adequate sample size, or permit an inconclusive result."
+  },
+  "references": [
+    "https://doi.org/10.29286/rep.v18i38.394"
+  ],
+  "model_provider": "openai"
+}

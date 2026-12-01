@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-22000",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-22000 ('O-minimality and the André-Oort conjecture for C^n'): the catalog marks an already-proved 2011 theorem (Pila, Annals of Mathematics) as 'open' with a vacuous statement and pending verifier, and mismatches tier1_formal with exact_numeric_verifier under a disjunctive 'OR' criterion that admits trivial finite exact integer checks.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-22000-solved-theorem-exact-gap/verify_form_22000.py",
+  "spec_issue": {
+    "loophole": "FORM-22000 suffers from three concrete specification failures. (1) Solved theorem mislabeled open: the cited source (Jonathan Pila, Annals of Mathematics 173(3), 2011, doi:10.4007/annals.2011.173.3.11) already proved the André-Oort conjecture unconditionally for C^n, yet the catalog marks status='open' and impact_rank='nobel'. (2) Vacuous statement and missing verifier: the statement is a generic 24-word placeholder omitting CM/special points, modular polynomials Phi_N, and special subvarieties, while verifier_repo points to 'verifiers/pending/form-22000'. (3) Tier/adapter/criteria mismatch and finite-verification loophole: verification.tier is 'tier1_formal', but verification.adapter is 'exact_numeric_verifier' and criteria states 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. Because the André-Oort conjecture for C^n is universally quantified over all n >= 1, all algebraic subvarieties V in C^n, and infinitely many CM points (class numbers h(D) -> infinity), the disjunctive 'or exact algebraic/numeric verification' branch lets an exact integer check on finitely many CM points (e.g., Phi_2(1728, 287496) == 0) or an adversarial non-special curve y = P(x) interpolated through k CM points pass with zero approximation error without proving any universal theorem.",
+    "proposed_fix": "First, audit and reclassify FORM-22000's status: either mark the 2011 C^n theorem as already proved in the literature (converting the entry to a Lean 4 / Coq formalization benchmark of Pila's 2011 theorem rather than an 'open' discovery problem) or replace it with a genuinely open effective/uniform André-Oort bound problem with explicit constants. Second, replace the generic placeholder statement with a self-contained formal statement specifying C^n = Y(1)^n, special points (j(tau_1),...,j(tau_n)), and special subvarieties. Third, eliminate the tier/adapter mismatch by requiring a Lean 4 / Coq theorem-prover adapter for tier1_formal and removing the disjunctive 'or exact algebraic/numeric verification' clause from verification.criteria, and deploy an actual machine verifier in verifiers/ instead of 'verifiers/pending/form-22000'."
+  },
+  "references": [
+    "https://doi.org/10.4007/annals.2011.173.3.11"
+  ]
+}

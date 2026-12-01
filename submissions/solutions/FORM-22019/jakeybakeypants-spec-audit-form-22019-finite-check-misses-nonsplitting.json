@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-22019",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-22019's exact-verification criterion does not bind an artifact to a theorem or quantify its scope. The reproduction gives two abelian extensions that agree pointwise on all 16,384 elements of a checked subgroup but have opposite splitting behavior: one has zero odd elements killed by doubling, and the other has 8,192. This is a counterexample to verification by exact subgroup checks, not a claim of acceptance by a deployed verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-22019-finite-check-misses-nonsplitting/verify_form_22019.py",
+  "spec_issue": {
+    "loophole": "The title and Geometry & Topology classification correctly describe Manolescu's paper, but the title names a published resolution, while the catalog marks the entry open and supplies no theorem to prove. The tier1_formal entry pairs a pending exact_numeric_verifier with criteria that allow exact algebraic or numeric verification without specifying what the calculation must establish. For the paper's nonsplitting result, the relevant assertion is that no element x of the integral homology cobordism group has both 2x = 0 and Rokhlin invariant 1: such an element is exactly the image of the generator under a section of the Rokhlin map to Z/2. The script proves that even an exhaustive, exact check on a subgroup where the map is surjective does not establish that assertion. On the same ambient group C4 x C2 x (C2)^12, the maps a mod 2 and (a+b) mod 2 agree on the 16,384-element subgroup b = 0. Both have 16,384 elements in the odd fiber and 16,384 elements killed by doubling on the full group, but the intersection of these sets has size zero for the first map and 8,192 for the second. Exactness alone therefore cannot certify the needed universal claim. The artifact establishes a specification gap, not a bypass of an implemented adapter.",
+    "proposed_fix": "If the intended task is formalization, label it as such and pin the exact theorem: define the integral homology cobordism group, connected-sum law and Rokhlin homomorphism, and require a kernel-checked proof that every class killed by doubling has Rokhlin invariant zero. If the intended target is nontriangulability in dimensions at least five, also pin the bridge theorem and require its hypotheses and conclusion to be checked. Replace the generic numeric adapter with a formal proof checker, or permit an exact algebraic certificate only with a checked theorem linking that certificate to the full cobordism group. Finite subgroup checks and marginal counts alone must not qualify. If the entry is intended to track new research rather than formalization, identify an open follow-up instead of listing the published result as open."
+  },
+  "references": [
+    "https://doi.org/10.1090/jams829"
+  ],
+  "model_provider": "openai"
+}

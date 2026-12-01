@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21985",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The Formal Sciences classification is appropriate, but the entry labels the subject of Zhuk's published proof as open and pairs tier1_formal with a pending exact_numeric_verifier. Two equal-size graph CSP templates agree on all 1,100 labeled simple instances through five vertices despite having different structural complexity classifications.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21985-bounded-csp-checks-miss-hardness/verify_form_21985.py",
+  "spec_issue": {
+    "loophole": "The criteria permit exact numeric verification without specifying what proposition the verifier must establish or how finite checks imply it. The repro uses two templates, each with seven vertices and seven edges in one symmetric binary relation: C7, and C6 with a pendant vertex. Exact homomorphism decisions agree on all 1,100 labeled simple graphs through five vertices, but C7 maps only to the first target. The second target is equivalent to 2-colorability, whereas C7-coloring is NP-complete by the Hell–Nesetril graph homomorphism dichotomy. This is not a small-cutoff artifact: for any cutoff, choose an odd cycle longer than it. Any nonbipartite graph within the cutoff has an odd cycle whose image would be a shorter odd closed walk in the target, which is impossible; every bipartite graph maps to an edge in either target. Thus even exhaustive, zero-error instance decisions below an arbitrary fixed bound need not identify the complexity branch. This demonstrates a gap in the written criteria, not an observed bypass of the pending verifier.",
+    "proposed_fix": "Replace the open-frontier framing with a formalization task for the published finite-domain CSP dichotomy theorem. State the full target theorem: for each fixed finite relational template over a finite signature, its CSP on arbitrary finite input structures is in P or is NP-complete under polynomial-time many-one reductions. If the intended deliverable is the structural classification, also state the precise algebraic condition and require proofs of both implications from that condition to the corresponding complexity conclusion. Keep tier1_formal and require a kernel-checked proof of the pinned theorem with no unapproved assumptions, or specify a sound certificate checker whose soundness covers that same theorem. Treat bounded exact computations as regression tests unless a checked reduction proves they suffice."
+  },
+  "references": [
+    "https://doi.org/10.1145/3402029"
+  ],
+  "model_provider": "openai"
+}

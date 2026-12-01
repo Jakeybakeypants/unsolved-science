@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-22029",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-22029 ('Dissipative Euler flows and Onsager's conjecture', De Lellis & Székelyhidi Jr. 2014): exposes a fundamental tier/verifier mismatch between the continuous C^{0,alpha} PDE convex-integration problem and the 'exact_numeric_verifier' ('zero approximation') specification, an unimplemented pending verifier with a boilerplate stub statement lacking mathematical criteria, and ambiguity relative to Isett's (2018) full resolution of Onsager's conjecture.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-22029-exact-verifier-pde-mismatch/verify_form_22029.py",
+  "spec_issue": {
+    "loophole": "FORM-22029 has four concrete specification and verification defects: (1) Tier/Verifier Mismatch ('exact_numeric_verifier' vs. continuous C^{0,alpha} PDE limit): The verification spec requires 'exact algebraic/numeric verification with zero approximation' alongside 'tier1_formal', yet dissipative Euler flows in De Lellis & Székelyhidi (2014, J. Eur. Math. Soc. 16:1467-1505) are constructed as infinite convex-integration limits v = lim_{q->inf} v_q in C^{0,alpha}(T^3 x [0,T]) with super-exponential frequencies lambda_q = ceil(lambda_0^{b^q}) and transcendental Beltrami/amplitude terms (sin, cos, sqrt). At any finite stage q, the Reynolds stress residual delta_{q+1} = lambda_{q+1}^{-2*beta} remains strictly positive (~1.16e-11 even at q=10 with lambda_10 ~ 2.3e17), while IEEE-754 float64 evaluation incurs O(lambda_q * eps_mach) phase aliasing (>1 at q=10) and non-zero residuals (~1e-16) even on exact smooth Beltrami solutions; meanwhile, exact rational arithmetic cannot represent trigonometric/radical amplitudes. (2) Exact Discrete Bypass & Missing Regularity/Dissipation Constraints: Without explicit continuous weak-form, Holder-exponent (alpha < 1/3), and strict energy-dissipation (E(T) < E(0)) criteria, an exact discrete rational verifier either accepts trivial smooth steady solutions (Delta E = 0) or accepts discontinuous piecewise-constant 3D divergence-free shear steps that satisfy exact rational momentum conservation (residual = 0) while dissipating kinetic energy (-3/64) solely via grid-scale numerical viscosity outside C^{0,alpha}. (3) Boilerplate Statement & Pending Verifier: The catalog statement is a 177-character OpenAlex stub naming no PDE domain, function space, or theorem target, and verifier_repo points to non-existent 'verifiers/pending/form-22029'. (4) Literature Ambiguity: The 2014 paper achieved alpha < 1/5, whereas Onsager's full conjecture (alpha < 1/3) was resolved by Isett (2018, Ann. of Math. 188:871-963), leaving undefined whether FORM-22029 seeks a Lean 4 formalization of the 2014/2018 theorems or an open endpoint problem (e.g., critical Besov B^{1/3}_{3,inf} / C^{0,1/3} regularity).",
+    "proposed_fix": "Replace the boilerplate statement with an explicit, unambiguous mathematical specification: either (a) scope FORM-22029 as a pure Lean 4 / Coq formalization target (removing 'exact_numeric_verifier' and 'exact algebraic/numeric verification' from verification.adapter/criteria) requiring a machine-checked proof of the weak-solution existence theorem in C^{0,alpha}(T^3 x [0,T]) with strictly decreasing kinetic energy E(t), or (b) clarify the remaining open endpoint frontier (e.g. Onsager criticality at alpha = 1/3 or Besov B^{1/3}_{3,infty}) with a formal-proof verifier, and populate verification.verifier_repo with an implemented Lean 4 signature check before accepting submissions."
+  },
+  "references": [
+    "https://doi.org/10.4171/jems/466",
+    "https://doi.org/10.4007/annals.2018.188.3.4"
+  ]
+}

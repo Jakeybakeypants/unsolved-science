@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-22013",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-22013 ('Artin's Primitive Root Conjecture – A Survey', doi:10.1515/integers-2012-0043): the catalog wraps a 112-page survey without specifying a concrete mathematical claim or domain exclusions, and pairs an asymptotic/infinite-prime number theory conjecture with an incompatible 'exact_numeric_verifier' allowing 'exact algebraic/numeric verification with zero approximation' as an alternative to a Lean 4 / Coq proof.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-22013-survey-exact-verifier-mismatch/verify_form_22013.py",
+  "spec_issue": {
+    "loophole": "FORM-22013 has three severe, code-demonstrable specification flaws. First, it ingests Pieter Moree's 2012 survey paper ('Artin's Primitive Root Conjecture – A Survey', Integers 12(6)) under a generic OpenAlex placeholder statement without isolating any concrete conjecture (classical single-base Artin conjecture, higher-rank Artin, near-primitive roots, or elliptic analogues) or stating required exclusions (a != -1 and a != m^2). Second, under verification.tier='tier1_formal', it sets verification.adapter='exact_numeric_verifier' (verifier_repo='verifiers/pending/form-22013') and defines criteria as 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. An exact finite numeric verifier cannot prove an asymptotic prime density lim_{x->inf} N_a(x)/pi(x) = delta(a) or infinite existence over all primes: as artifacts/verify_form_22013.py demonstrates up to X=100,000, Artin's constant A = prod_q (1 - 1/(q(q-1))) has strictly nonzero finite truncation error (~8.7e-7 at Q=10^5), every finite empirical ratio N_a(X)/pi(X) deviates strictly from delta(a) (e.g., by ~1e-3 to 1e-2), and finite existence checks N_a(X) > 0 even pass on excluded degenerate bases (N_{-1}(100000)=2, N_9(100000)=1). Third, the 'or' disjunction lets a submission bypass a formal Lean 4/Coq proof entirely via finite exact arithmetic.",
+    "proposed_fix": "Replace the survey placeholder with a concrete, self-contained formal statement of a single open problem from Moree (2012) — e.g., Artin's Primitive Root Conjecture for a specific valid base such as a = 2 (N_2(x) ~ A * x / ln(x), or even the unproved infinitude of primes p for which 2 is a primitive root) together with explicit exclusions (a != -1, a != m^2) and Hooley's entanglement factor c_a when stating the quantitative density. Remove 'exact_numeric_verifier' and the 'or exact algebraic/numeric verification' clause from verification.criteria, requiring a machine-checked formal proof (Lean 4 / Coq) with an implemented verifier in verifiers/ rather than a pending stub."
+  },
+  "references": [
+    "https://doi.org/10.1515/integers-2012-0043"
+  ]
+}

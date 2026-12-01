@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21992",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21992 (Berman-Boucksom-Jonsson, 'A variational approach to the Yau-Tian-Donaldson conjecture'): the statement is a generic catalog template with no concrete target, and the exact_numeric_verifier criteria accept any true exact identity, so the verifier cannot test the conjecture.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "FORM-21992 states no concrete problem: the statement is a template ('Peer-reviewed open frontier... Ready for anti-loophole formalization'). The paper's content, that uniform K-stability implies existence of a constant scalar curvature or Kahler-Einstein metric on Fano varieties, is already a proven theorem for the Fano uniform case, so the remaining open YTD scope is unspecified. The criteria ('Lean 4 / Coq proof or exact algebraic/numeric verification with zero approximation') pair tier1_formal with exact_numeric_verifier, but a universally quantified statement over all Fano manifolds cannot be checked by finite exact numerics. Any true rational identity, or a known solved case such as the exact zero barycenter of the P^2 anticanonical polygon, satisfies the criteria. The attached verify_form_21992.py demonstrates a mock verifier accepting trivial identities and the settled P^2 case, indistinguishable from real progress. The verifier_repo is also 'pending', so no checker exists to reject these.",
+    "proposed_fix": "Replace the template with a precise target, e.g. 'prove or refute YTD for a named class (Fano with automorphisms, or general polarized cscK, non-uniform K-polystability)', and state it as a Lean 4 theorem statement. Make the adapter a Lean proof checker (tier1_formal) rather than exact_numeric_verifier. If numeric certificates are wanted, require a specific family with a declared stability-threshold computation and reject trivial or already-known cases."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21992-ytd-no-concrete-target-exact-verifi/verify_form_21992.py",
+  "references": [
+    "https://doi.org/10.1090/jams/964"
+  ]
+}

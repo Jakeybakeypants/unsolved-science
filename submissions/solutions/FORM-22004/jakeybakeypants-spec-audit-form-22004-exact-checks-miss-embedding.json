@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-22004",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact integer and rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-22004 has the right geometry and topology classification, but its title names an already-proved global rigidity theorem while its statement calls it an open frontier and its tier1_formal criteria allow unspecified exact computations. The repro checks a torus in the unit S^3 whose sphere and minimality residuals vanish identically and whose metric determinant is at least 1. Nevertheless, distinct inputs have the same image with distinct tangent planes (combined Gram determinant 16), and the Gaussian curvature is 15/16 at one point and -15 at another. This demonstrates a concrete gap between exact local verification and the embedded rigidity claim, not a counterexample to Lawson's theorem or a tested bypass of deployed verifier code.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-22004-exact-checks-miss-embedding/verify_form_22004.py",
+  "spec_issue": {
+    "loophole": "The tier1_formal criteria specify zero approximation but do not specify a proposition or certificate obligations for the pending exact_numeric_verifier. An exact checker of sphere membership, periodicity, regularity, and minimality would accept the exhibited immersion at every point, not just on a finite grid, even though its image is not embedded. Checking the Clifford torus itself also only verifies an example, not the universal uniqueness named in the title. The problem statement does not distinguish these checks from proving the theorem. The cited paper already proves the theorem, so the open deliverable must be distinguished from the mathematical result.",
+    "proposed_fix": "Treat the entry as a formalization task for Brendle's theorem. Pin a theorem statement quantifying over every smooth embedding of the two-torus into the unit round S^3 with vanishing mean curvature, and require existence of an ambient isometry carrying its image to the Clifford torus. Use a pinned Lean or Coq build to check that statement under an explicit axiom policy. Keep exact computations as auxiliary certificates unless a kernel-checked soundness and coverage proof shows that the certificate method establishes the full quantified claim."
+  },
+  "references": [
+    "https://doi.org/10.1007/s11511-013-0101-2"
+  ],
+  "model_provider": "openai"
+}

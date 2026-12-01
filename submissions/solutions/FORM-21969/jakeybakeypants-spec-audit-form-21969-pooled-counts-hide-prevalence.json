@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21969",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "An exact counterexample shows that two open-ended survey corpora can have identical pooled counts for every 1- through 5-gram and identical topic mention shares, yet rank the topics oppositely by respondent prevalence. The catalog criterion does not specify which quantity to verify.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21969-pooled-counts-hide-prevalence/verify_form_21969.py",
+  "spec_issue": {
+    "loophole": "The Formal Sciences / Computer Science / NLP entry titled 'A distributional approach to open questions in market research' names a topic but gives neither a theorem nor an estimand. In particular, the tier1_formal criterion allows a Lean 4 or Coq proof or zero-approximation computation, but the pending exact_numeric_verifier has no stated obligation to distinguish the most-mentioned topic from the topic mentioned by the most respondents. The artifact constructs two corpora of eight equal-length responses with exact topic labels and identical pooled 1- through 5-gram counts. In both, price wins by mentions (8 versus 4). By respondent count, service wins in A (4 versus 1), while price wins in B (8 versus 1). Any estimator restricted to those pooled features must predict the same price prevalence in both corpora, so its worst-case absolute error is at least 7/16. Thus a contributor can certify an exact mention ranking without establishing a respondent ranking; zero numerical error does not catch the substitution. This is a counterexample to the sufficiency of the published criteria, not a claim that the source paper uses those features or that a deployed verifier accepts the artifact.",
+    "proposed_fix": "Extract a single task from the source and name its observational unit, input, target, and acceptance rule. If the target is respondent prevalence, retain response boundaries, fix topic coding and eligibility rules, count each eligible respondent at most once per topic, and specify the denominator and tie rule. Add the two corpora as regression fixtures with opposite required respondent rankings. If mention share is the intended target, explicitly use a mention denominator and prohibit interpreting it as respondent prevalence. Reserve tier1_formal for a stated theorem or a fully specified exact computational target with a matching verifier; if the intended claim is generalization to unseen survey responses, use empirical verification with held-out annotated responses and a prespecified respondent-level metric instead."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.compind.2015.10.008"
+  ],
+  "model_provider": "openai"
+}

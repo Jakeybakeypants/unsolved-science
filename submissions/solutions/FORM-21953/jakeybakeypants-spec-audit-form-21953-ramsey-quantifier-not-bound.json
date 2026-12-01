@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21953",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The published Tier 1 criteria require exact evidence but do not say what proposition that evidence must establish. An exact Ramsey calibration reproduces the consequence: one coloring of K8 meets the (3,4) target, another avoids it, and an exact argument establishes that the true threshold is 9.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21953-ramsey-quantifier-not-bound/verify_form_21953.py",
+  "spec_issue": {
+    "loophole": "Formal Sciences / Combinatorics is consistent with Ramsey theory, but the incomplete title ('On Some Open Questions for Ramsey and') and generic statement do not identify a particular source question or state its quantifiers. The tier1_formal criteria allow exact_numeric_verifier evidence with zero approximation without binding acceptance to a theorem or requiring coverage of its quantified cases. Exact evaluation of one coloring proves only an existential claim, not a Ramsey upper bound. The repro checks all 1,024 colorings of K5 for (3,3): 1,012 hit and 12 avoid. It checks all 32,768 colorings of K6, then uses that result and a degree-parity argument to certify R(3,4)=9. On K8 the all-red coloring has 56 red triangles, while a second explicit coloring has neither a red triangle nor a blue K4. Thus a witness-only reading gives a false upper bound despite exact arithmetic. These are calibration instances, not claims about which question the paper poses or about acceptance by the pending adapter.",
+    "proposed_fix": "Restore the full source title and identify the precise source question, splitting distinct questions into separate entries if needed. Publish the exact theorem, with the graph class, color and target conventions, parameter ranges, and quantifiers. For a finite Ramsey equality, require both an avoiding coloring at N-1 and a certificate that every admissible coloring at N hits a target. If the verifier uses symmetry reductions, check that they cover all cases and preserve the target predicate. Bind the Lean or Coq route to the published theorem and permit the exact numeric route at Tier 1 only when its certificate checker establishes the full claim. Treat isolated computations for an unbounded claim as partial results unless a checked reduction makes them sufficient."
+  },
+  "references": [
+    "https://openalex.org/W2186409386"
+  ],
+  "model_provider": "openai"
+}

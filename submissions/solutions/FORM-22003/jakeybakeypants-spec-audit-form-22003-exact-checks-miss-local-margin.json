@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-22003",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions.Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-22003 pairs a tier1_formal theorem in complex geometry with a pending exact_numeric_verifier and a criterion that does not specify what exact computation must certify. A rational-arithmetic counterexample shows why exact checks on a finite multiplier grid cannot verify strong openness: all six tested multipliers fail for a weight whose baseline mass is 129 and whose valid off-grid multiplier has mass 258.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-22003-exact-checks-miss-local-margin/verify_form_22003.py",
+  "spec_issue": {
+    "loophole": "The title and cited paper identify Guan and Zhou's proof of Demailly's strong openness conjecture, a theorem in complex geometry consistent with the Geometry & Topology classification, not an open numerical problem. The catalog nevertheless marks it open and lets 'exact algebraic/numeric verification with zero approximation' stand alongside a formal proof without requiring a certificate of the same quantified proposition. For the plurisubharmonic weight phi = a log|z| on the unit disk and f = 1, the normalized mass of exp(-2t phi) is 1/(1-at) when at < 1 and infinite otherwise. Six exact test weights all admit t = 65/64, but the admissible weight a = 128/129 defeats that common multiplier and all six grid values while admitting t = 257/256. For any finite grid above 1, placing 1/a strictly between 1 and the smallest grid value gives the same failure. Even exact truncated masses at the first failed multiplier are finite at each reported radius: at radius 2^(-129k) they equal 129(4^k - 1), which diverges in the limit. The reproduction demonstrates insufficiency of exact finite checks, not acceptance by the pending adapter.",
+    "proposed_fix": "Recast the entry as formalization of an already proved theorem. State the target on stalks: for every plurisubharmonic germ phi on a complex manifold and every holomorphic germ f at the same point, if |f|^2 exp(-2 phi) is integrable on some neighborhood, then there exist epsilon > 0 and a possibly smaller neighborhood on which |f|^2 exp(-2(1+epsilon) phi) is integrable. Allow epsilon and the neighborhood to depend on the germs. Keep tier1_formal and require kernel checking against a pinned theorem statement in Lean or Coq, or an exact certificate checker with a proved reduction to that same quantified target. Finite exponent grids, finite test families, and fixed-cutoff integral checks should be diagnostic only."
+  },
+  "references": [
+    "https://doi.org/10.4007/annals.2015.182.2.5"
+  ],
+  "model_provider": "openai"
+}

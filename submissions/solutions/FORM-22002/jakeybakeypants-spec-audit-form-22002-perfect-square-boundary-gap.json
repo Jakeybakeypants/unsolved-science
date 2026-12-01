@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-22002",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-22002 is correctly classified as combinatorics, but its title points to an already-published proof while the entry is marked open and does not state the theorem to verify. Exact tests restricted to nonsquare dimensions cannot distinguish Huang's published maximum-degree bound from a false strict version. The repro constructs strict-majority induced subgraphs in dimensions 4, 9, and 16 that separate the two predicates using integer arithmetic.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-22002-perfect-square-boundary-gap/verify_form_22002.py",
+  "spec_issue": {
+    "loophole": "Huang's theorem says that every induced subgraph on more than half the vertices of the n-cube has maximum degree at least sqrt(n). The tier1_formal entry names exact_numeric_verifier at a pending path and allows exact numerical verification without specifying the quantified proposition, its inequality, or what makes a numerical certificate universal. A check restricted to nonsquare dimensions gives identical results for degree >= sqrt(n) and the false degree > sqrt(n), even if it exhausts every eligible subset in every tested dimension: both cutoffs are floor(sqrt(n)) + 1 there. The repro labels each vertex by parity XOR the OR of all-ones block indicators and takes the larger label class. Exact enumeration gives (dimension, class size, maximum induced degree) of (4, 9, 2), (9, 257, 3), and (16, 32769, 4). All three satisfy the published bound and refute the strict variant. This demonstrates a gap in the written acceptance criteria, not acceptance by an implemented verifier.",
+    "proposed_fix": "Pin the checked proposition: for every integer n >= 1 and every S contained in {0,1}^n with |S| > 2^(n-1), there exists v in S with d_S(v)^2 >= n, where d_S counts vertices of S at Hamming distance one from v. For tier1_formal, require a kernel-checked proof of that exact proposition, or an exact certificate checked against a sound rule that establishes the same universal statement. A finite sweep, even with exact arithmetic, is only a regression test; include the square-dimension equality witnesses in that suite. Keep the combinatorics classification and label the entry as formalization of Huang's published theorem rather than an open conjecture."
+  },
+  "references": [
+    "https://doi.org/10.4007/annals.2019.190.3.6"
+  ],
+  "model_provider": "openai"
+}

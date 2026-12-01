@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21972",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "For FORM-21972's multiple-source adaptive-survey problem in Survey Methodology, the tier2_simulation criterion permits a reproducible baseline win without specifying whether the score measures respondents or the target population. The repro constructs two finite populations with identical linked source records. An estimator wins on respondent-mean squared error (0 versus 0.0225), but its full-population ranking reverses between the two populations.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21972-coverage-blind-baseline-win/verify_form_21972.py",
+  "spec_issue": {
+    "loophole": "The title covers multiple open questions, but the catalog statement selects no estimand or observation model. The tier2_simulation/docker_benchmark criterion requires beating a public baseline without defining the evaluation target, coverage assumptions, or who supplies scoring ground truth. In the repro, two overlapping sources jointly cover 50 of 100 frame units. The remaining 50 are unreachable by either source, so adaptive allocation between the sources cannot distinguish the two populations even with complete data from all reachable units. The same respondent estimate (0.20) beats an illustrative baseline (0.35) by 0.0225 on a respondent-mean score. On the full-population mean it wins in the first population (0.0100 versus 0.0625) and loses in the second (0.1600 versus 0.0625). The observable data yield 51 feasible population means from 0.10 to 0.60. The baseline is the midpoint and cannot be uniformly beaten in squared error over the indistinguishable endpoint populations: for any estimator, including a randomized one, endpoint-average risk equals 0.0625 plus its expected squared deviation from the midpoint. This is a counterexample to the sufficiency of the published criterion, not a claim that the pending adapter implements this proxy or uses this baseline.",
+    "proposed_fix": "Select one question from the source paper and specify the target population, estimand, source overlap and linkage rules, allowed adaptive actions and information, and budget. For a population-mean benchmark, give the evaluator full finite-population truth from evaluator-controlled simulations, keep unseen outcomes out of the submitted method's inputs, and publish the baseline and prespecified loss on the same held-out populations. State explicit identification assumptions for any point-estimation claim and justify how they cover units absent from all sources. If unrestricted zero coverage is in scope, require valid partial-identification bounds or define a minimax risk objective instead of treating a respondent-only score as evidence of population accuracy."
+  },
+  "references": [
+    "https://doi.org/10.1177/0282423x241235270"
+  ],
+  "model_provider": "openai"
+}

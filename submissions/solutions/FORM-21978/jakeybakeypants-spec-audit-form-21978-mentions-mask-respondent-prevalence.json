@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21978",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python standard-library exact rational arithmetic"
+  ],
+  "model": "codex-cli",
+  "summary": "The National Student Survey open-text NLP entry leaves the unit of analysis undefined. Two synthetic corpora have identical exact pooled topic counts, response counts, and response lengths, yet their respondent-level topic rankings reverse. Reporting the exact teaching mention share as teaching respondent prevalence produces an 80-percentage-point error in one corpus.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21978-mentions-mask-respondent-prevalence/verify_form_21978.py",
+  "spec_issue": {
+    "loophole": "The title identifies quantitative analysis of National Student Survey open-question responses, and the catalog classifies it under Formal Sciences, Computer Science, and Natural Language Processing. The statement supplies no estimand or unit of analysis. The tier1_formal tier and exact_numeric_verifier adapter ask for a formal proof or zero-approximation calculation without defining the observable to verify. Pooled topic-mention counts are therefore compatible with the written arithmetic requirement. In the reproduction, both corpora contain 10 respondents with one response each, nine labeled mentions per response, and identical pooled counts of nine teaching, nine support, and 72 other mentions. The share of teaching mentions is exactly 10% in both corpora, while the share of respondents mentioning teaching is 10% in one and 90% in the other. Support prevalence reverses, so the respondent-level topic ranking also reverses. This is a counterexample to the published criteria. The listed verifier is pending, so the reproduction makes no claim about acceptance by a running adapter.",
+    "proposed_fix": "Specify the survey wave, prompt, analysis cohort, topic definitions, and target estimand. For unweighted respondent-level prevalence among eligible respondents who answered the prompt, count each eligible respondent once per topic, divide by the number of distinct eligible respondents who answered, and define how to handle blank answers and duplicate records. Verify those counts exactly using respondent-linked topic labels. If the benchmark also evaluates NLP topic extraction, specify an empirical evaluation against held-out human annotations and report that result separately from the exact aggregation check."
+  },
+  "model_provider": "openai"
+}

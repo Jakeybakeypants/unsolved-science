@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21949",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21949 ('Predicting Closed Versus Open Questions Using Machine Learning for CQA Websites'): an empirical ML classification paper is paired with tier1_formal / exact_numeric_verifier requiring a Lean/Coq proof or zero-approximation numeric check. The statement is a generic template with no dataset, metric, split, or target. A stdlib repro shows that an always-open baseline gets high accuracy, and a fixed-set memorizer gets a perfect score that collapses to near-zero F1 on fresh samples.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "Tier/verifier mismatch plus missing constraints. FORM-21949 is an empirical machine-learning problem (classifying closed vs open questions on community QA sites, OpenAlex W2784686591), yet verification.tier is tier1_formal with adapter exact_numeric_verifier and criteria demanding a Lean 4/Coq proof or 'exact algebraic/numeric verification with zero approximation'. No theorem, dataset, train/test split, metric, class-prior handling, or numeric acceptance threshold is stated, and verifier_repo is 'pending'. The repro script (stdlib only) demonstrates three consequences on a synthetic CQA-like set with about 9% closed questions: (1) an always-open constant predictor reaches about 0.91 accuracy with 0 recall on closed questions, so accuracy-style metrics are gameable; (2) a lookup-table memorizer on the fixed-seed data scores exactly 1.0 accuracy and F1, which would pass a 'zero approximation' check, but scores near 0 F1 on 20 fresh resamples; (3) the baseline's accuracy varies across resamples by more than 0.01, so no single exact numeric target exists. A trivially true formal statement could also satisfy the Lean/Coq clause without addressing the scientific question, since no formal target is specified.",
+    "proposed_fix": "Reclassify as an empirical/benchmark tier (not tier1_formal) and replace exact_numeric_verifier with a held-out evaluation adapter. Specify a public dataset (e.g. a fixed StackExchange dump snapshot) with a temporal train/test split, hidden test labels, and class-imbalance-robust metrics (macro-F1, PR-AUC, recall on closed). Require a minimum margin over the majority-class and a duplicate-aware text-feature baseline, evaluated over multiple resamples with confidence intervals. Alternatively, formalize a precise mathematical sub-problem with an explicit theorem statement to be checked in Lean."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21949-ml-closed-question-tier-mismatch/verify_form_21949.py",
+  "references": [
+    "https://openalex.org/W2784686591"
+  ]
+}

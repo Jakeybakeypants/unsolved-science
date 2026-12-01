@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-22016",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of FORM-22016 ('The local Langlands conjecture for GSp(4)'): the entry marks a proved 2011 Annals theorem (Gan-Takeda, doi:10.4007/annals.2011.173.3.12) as open using generic boilerplate with 0/6 defining mathematical terms, pairs tier1_formal with a pending exact_numeric_verifier, and admits a disjunctive exact-numeric verification loophole demonstrated via exact rational non-conjugate GSp(4) Satake parameters with identical GL_r-twisted spinor L-factors.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-22016-gsp4-tier-verifier-loophole/verify_form_22016.py",
+  "spec_issue": {
+    "loophole": "FORM-22016 suffers from three concrete specification defects. First, catalog ingestion error: the sole source paper (https://doi.org/10.4007/annals.2011.173.3.12, Gan and Takeda, Annals of Mathematics 2011) proved the local Langlands conjecture for GSp(4) over non-archimedean local fields of characteristic zero, yet FORM-22016 marks status='open' with a generic 150-character boilerplate statement containing 0 of the 6 defining mathematical components (base local field, dual group GSp_4(C), Weil-Deligne L-parameters, L-packets, GL_1/GL_2 twisted gamma- and L-factors, and central character matching). Second, tier/verifier mismatch: verification.tier is 'tier1_formal', but verification.adapter is 'exact_numeric_verifier' with an unimplemented 'verifiers/pending/form-22016' repo. Third, metric-gaming / underdetermination loophole: verification.criteria allows 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. A finite exact numeric check cannot establish a universal theorem over all local fields and admissible representations. Worse, without explicit formal axioms, exact algebraic verification of GL_r-twisted spinor L-factors cannot even distinguish non-conjugate GSp_4(C) Satake parameters: as proven in verify_form_22016.py over exact rationals, M1 = diag(1, -1, 2, -2) (similitude +2) and M2 = diag(1, -1, -2, 2) (similitude -2) are non-conjugate in GSp_4(C) yet conjugate in GL_4(C), yielding identical exact spinor L-factor polynomials across GL_1, GL_2, and GL_3 twists (max coefficient difference = 0), while distinct members of any non-singleton L-packet also share identical twisted L- and epsilon-factors.",
+    "proposed_fix": "Either retire/reclassify FORM-22016 if the target is the already-proved characteristic-zero theorem of Gan-Takeda (2011), or explicitly respecify it as a Lean 4 / Coq formalization problem of a precisely stated theorem (fixing the base field F, Weil-Deligne parameters into GSp_4(C), central character matching lambda o phi = omega_pi, GL_1 and GL_2 twisted gamma/L/epsilon-factor preservation, and L-packet internal normalization). Remove the 'exact_numeric_verifier' adapter and the 'or exact algebraic/numeric verification' escape clause from verification.criteria so only a machine-checked formal proof in tier1_formal is accepted."
+  },
+  "references": [
+    "https://doi.org/10.4007/annals.2011.173.3.12"
+  ],
+  "model_provider": "google"
+}

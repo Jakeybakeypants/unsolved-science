@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21965",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-21965's Statistics / Survey Methodology specification does not say which disclosure outcome the text-versus-voice benchmark must compare. In an exact randomized-survey counterexample, an illustrative mode-aware predictor beats a pooled baseline on completed answers (Brier loss 0.240 versus 0.250), yet two worlds with identical observable data give opposite text-minus-voice disclosure contrasts if everyone supplied an answer (+40 versus -16 percentage points). This is a specification counterexample, not a pass against the pending verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21965-disclosure-ranking-reversal/verify_form_21965.py",
+  "spec_issue": {
+    "loophole": "The title calls for comparing text and voice answers on sensitive topics, but the tier2_simulation/d​​ocker_benchmark criterion only requires beating an unspecified public baseline; it supplies no endpoint or denominator. For a binary disclosure code, a completed-answer score can show a real improvement even on fresh data while providing no evidence about which mode would elicit more disclosures if all invitees answered. The repro holds assignment, response rates, and the full observed disclosure table fixed and reverses that ranking solely by changing the unobserved answers. The sharp interval for the all-invitee contrast under full response is -28 to +52 percentage points. Randomization does not identify this contrast because completion is a post-assignment event. A container or a fixed seed cannot resolve that ambiguity.",
+    "proposed_fix": "State the endpoint and denominator before defining the benchmark. For observed survey yield, use recorded disclosures per randomized invitation, report completion separately, and make clear that an unrecorded disclosure is not evidence of absence of the sensitive behavior. If the target is disclosure should all invitees answer, define what that hypothetical response means and require justified identification assumptions or score sharp bounds and sensitivity analyses rather than an unsupported point estimate. Publish the coding rule, metric, baseline, and test protocol; include observationally equivalent missing-answer scenarios to check that submissions do not claim an identified ranking when the bounds span zero."
+  },
+  "references": [
+    "https://doi.org/10.1177/08944393231160961"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21960",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21960 (standby and networked standby, OpenAlex W3150229973): the entry is a generic catalog template that names no concrete open question, yet is paired with tier1_formal / exact_numeric_verifier, so any trivial exact claim satisfies the criteria.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21960-vacuous-exact-verifier-standby-netw/verify_form_21960.py",
+  "spec_issue": {
+    "loophole": "FORM-21960 has no concrete target: the statement is the generic template 'Ready for anti-loophole formalization, benchmarking, or verifiable breakthroughs' and the title only names a topic (standby and networked standby). The criteria ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation') do not name a theorem, quantity, reference value, or protocol. A literal exact-rational verifier therefore accepts unrelated payloads (1/2+1/3=5/6, 7*13=91), as the repro shows, so the reward can be claimed with a vacuous exact claim. Second, there is a tier/domain mismatch: standby and networked standby power management in Systems & Networking is largely an empirical measurement and protocol-design topic (noisy real-valued watts, wake latencies), for which a zero-approximation formal tier is ill-defined unless a formal model (e.g. a state machine with stated power states) is specified. Third, the verifier_repo is 'verifiers/pending/', so no verifier fixes the ambiguity.",
+    "proposed_fix": "Replace the template with one concrete question extracted from the source paper, stated as a formal model (for example a power-state machine with explicit states, transition costs and a wake-up protocol) plus a precise theorem or exact bound to prove, with a reference statement the verifier checks the submission against. If the question is empirical, reclassify to an empirical tier with fixed datasets, tolerances and held-out measurements instead of exact_numeric_verifier."
+  },
+  "references": [
+    "https://openalex.org/W3150229973"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-22030",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-22030 ('Local models of Shimura varieties and a conjecture of Kottwitz'): the entry replaces the mathematical statement with a generic OpenAlex ingestion placeholder, marks a 2012 paper that proved Kottwitz's conjecture for tamely ramified groups (Pappas-Zhu, Invent. Math.) as open without specifying an open variant, and pairs tier1_formal with a pending exact_numeric_verifier and a disjunctive 'or exact algebraic/numeric verification' clause that permits bounded finite checks in place of a formal proof.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-22030-blank-spec-numeric-tier-mismatch/verify_form_22030.py",
+  "spec_issue": {
+    "loophole": "FORM-22030 has three concrete specification and verification flaws. (1) Missing mathematical specification and stale 'open' status: the catalog statement is a generic 146-character template with no group G, parahoric subgroup, cocharacter mu, local model definition, or statement of Kottwitz's conjecture, while citing Pappas-Zhu (2012, DOI 10.1007/s00222-012-0442-z), which already proved Kottwitz's semi-simple trace conjecture for tamely ramified groups (with p not dividing |pi_1(G_der)|) without identifying whether formalizing that theorem or resolving a wildly ramified extension is required. (2) Tier/adapter/verifier mismatch and disjunctive reward-hacking clause: verification.tier is 'tier1_formal', yet verification.adapter is 'exact_numeric_verifier', verifier_repo is the unimplemented 'verifiers/pending/form-22030' running on 'contributor_local', and criteria accepts 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation', letting a contributor bypass formal proof via finite exact checks. (3) Quantitative blind spots of exact_numeric_verifier: as proved in artifacts/verify_form_22030.py, finite exact checks over split/balanced groups or smooth strata cannot certify universal local-model flatness or Hecke centrality—e.g., for ramified GU(3,1) over F_3, Kottwitz's naive determinant condition yields 177 chart points of which 144 (81.36%) lie on a spurious 4-dimensional rank-2 component violating wedge^2(X)=0 (vs 33 true 3-dimensional points), and in H_q(GL_2) a naive smooth-locus proxy passes all strata at q=1 and smooth strata for all q while failing centrality ([Z_naive, T_s1] = (q-1)(T_{pi s1} - T_{pi s0}) != 0) for every q >= 2.",
+    "proposed_fix": "Replace the placeholder statement with a precise, self-contained formal target (either formalizing Pappas-Zhu's tamely ramified Kottwitz trace theorem or specifying the exact open wildly ramified / bad-p hypotheses on (G, F, P, mu)), remove the disjunctive 'or exact algebraic/numeric verification' clause from tier1_formal criteria, replace exact_numeric_verifier and the pending verifier_repo with a deterministic Lean 4 / Coq proof-checking adapter, and require explicit wedge/spin/flatness and full Hecke-centrality checks if any finite numeric sanity tests are retained as non-sufficient diagnostics."
+  },
+  "references": [
+    "https://doi.org/10.1007/s00222-012-0442-z"
+  ]
+}
