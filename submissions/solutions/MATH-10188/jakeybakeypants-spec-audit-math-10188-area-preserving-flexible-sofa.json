@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10188",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "summary": "The catalog leaves rigidity implicit. Under continuous area-preserving deformation, rectangles of arbitrarily large area can move between the two straight arms of the unit-width corridor and finish as congruent rectangles. The reproduction is supplied inline with this audit. Its intended repository path is submissions/solutions/MATH-10188/artifacts/jakeybakeypants-spec-audit-math-10188-area-preserving-flexible-sofa/verify_math_10188.py.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "The named moving sofa problem conventionally requires rigid motion, but the catalog statement and verification criteria omit that requirement. An exact certificate for continuous containment and area preservation can therefore establish feasibility under a strictly weaker model. In the corridor given by the union of x <= 1, 0 <= y <= 1 and 0 <= x <= 1, y >= 0, a shear and translation move a material rectangle of length L and width 1/2 along a parameter strip. The strip maps into the incoming arm by (s,r) -> (1-r+s,r) for s <= 0 and into the outgoing arm by (s,r) -> (1-r,r+s) for s >= 0. The maps agree at the seam, each has determinant 1, and the combined map is injective because s=x+y-1 determines the branch and r is recovered from its coordinates. These identities hold throughout the motion and give exact area L/2 at every time. The endpoint placements are congruent rectangles wholly in opposite straight arms, yet the squared distance between two material points falls from L^2 to L^2/2 at mid-motion. Arbitrarily large L gives unbounded area in the relaxed model.",
+    "proposed_fix": "Define the closed corridor explicitly and measure sofa area by two-dimensional Lebesgue measure. Require a compact connected planar set S and a continuous path g(t) in SE(2) with g(t)S contained in the corridor for every t in [0,1]. Require the two endpoint placements to lie wholly in the two respective straight arms beyond the corner. A certificate of optimality must establish feasibility of the claimed area and a matching upper bound over all admissible sofas and rigid paths."
+  },
+  "acknowledges": [
+    "MATH-10188/k-sandhu-spec-audit-moving-sofa"
+  ]
+}

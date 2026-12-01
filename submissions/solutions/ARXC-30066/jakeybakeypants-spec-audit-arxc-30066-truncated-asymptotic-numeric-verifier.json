@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXC-30066",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "summary": "Spec audit of ARXC-30066 (arXiv:2206.14431v1, 'Properly learning decision trees in polynomial time?'): the catalog statement is truncated mid-sentence ('In this...') and never defines the target (tree size s, error epsilon, query model, what 'polynomial' is in). The assigned exact_numeric_verifier / tier1_formal criteria cannot certify an asymptotic algorithmic claim; a repro script shows exhaustive 2^n-query learners achieve exact recovery on finite instances, and n^{O(log log n)} is numerically indistinguishable from low-degree polynomial at all realistic n.",
+  "date": "2026-06-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-arxc-30066-truncated-asymptotic-numeric-verifier/verify_arxc_30066.py",
+  "spec_issue": {
+    "loophole": "Three verified defects. (1) The statement ends mid-sentence at 'In this...' and omits the actual open question. It never specifies the size parameter s of the target tree, the accuracy epsilon, or in which parameters the running time must be polynomial (n only? poly(n,s,1/eps)?). Without these, 'polynomial time' is ill-defined: for s=O(1) or tiny s a trivial algorithm is already polynomial. (2) The verification block assigns tier1_formal / exact_numeric_verifier ('exact algebraic/numeric verification with zero approximation'), but the question is an asymptotic existence statement about algorithms (an upper bound for a learning problem over all n). No finite numeric certificate can establish it, and the verifier directory is only 'pending'. The repro shows an exhaustive-query proper learner (2^n membership queries) recovering every depth<=2 tree on n=6 variables exactly, so any finite-instance 'exact' check can be passed by an exponential-time brute-force method. It also shows the n^{O(log log n)} exponent stays <=6 for all n<2^64, so empirical runtime/numeric checks cannot distinguish the known bound from a polynomial one. (3) Without a formal Lean/Coq statement of the learning model (uniform distribution, membership queries, proper output, success probability), a 'formal proof' submission has no fixed theorem to be checked against, so a weakened or mis-stated theorem could be accepted.",
+    "proposed_fix": "Restore the full abstract and state the problem formally: for target decision trees of size s over {0,1}^n under the uniform distribution with membership queries, give a randomized algorithm that outputs a decision tree hypothesis of size s (or poly(s)) with error <= epsilon with probability >= 2/3, running in time poly(n, s, 1/epsilon) (specify the exact intended form, e.g. s=poly(n), epsilon constant). Replace exact_numeric_verifier with a Lean 4 theorem statement fixed in the verifier repo (model, query access, runtime bound as an explicit polynomial in n, s, 1/epsilon, plus a formalised proper-output requirement), and reject finite-instance or brute-force-only evidence."
+  },
+  "references": [
+    "http://arxiv.org/abs/2206.14431v1"
+  ],
+  "acknowledges": [
+    "ARXC-30066/phase-shift-lab-spec-audit-arxc-30066"
+  ]
+}

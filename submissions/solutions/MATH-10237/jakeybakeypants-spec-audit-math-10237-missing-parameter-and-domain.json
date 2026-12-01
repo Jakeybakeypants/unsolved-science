@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10237",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "summary": "Spec audit of MATH-10237 (Chvátal's toughness conjecture): the catalog statement drops the bound parameter t ('every -tough graph') and truncates inside raw wikitext ('{{citation'), omits the graph-toughness definition and |V(G)| >= 3 domain restriction (allowing K_1 and K_2 with tau = +inf as trivial counterexamples for every finite t), pairs a universal-existential graph conjecture with an incompatible 'exact_numeric_verifier' adapter, and misclassifies the problem under Optimization & Operations Research.",
+  "date": "2026-04-17",
+  "spec_issue": {
+    "loophole": "MATH-10237 suffers from four concrete specification and verification defects. (1) Broken mathematical statement and raw wikitext corruption: both the title and statement drop the toughness parameter t (rendering as 'every -tough graph') due to stripped LaTeX/HTML math markup, and the statement truncates mid-token at 'Hamiltonian{{citation' with an unclosed MediaWiki template. (2) Missing mathematical definitions and domain bounds: the spec neither defines t-toughness (for every vertex cut S with c(G - S) >= 2, |S|/c(G - S) >= t) nor restricts to finite simple graphs with |V(G)| >= 3. Under the standard cutset definition, K_1 and K_2 have no disconnecting vertex set S (tau = +inf >= t for every finite t) yet are non-Hamiltonian, trivially refuting the unguarded statement for any finite t. (3) Verifier adapter mismatch: the verification block specifies 'exact_numeric_verifier' alongside tier1_formal, but Chvátal's conjecture is an existential-universal quantified theorem over all finite graphs (exists t_0 > 0, forall G with |V(G)| >= 3, tau(G) >= t_0 => G is Hamiltonian); finite numeric checks can only refute specific candidate thresholds (e.g., Petersen graph has tau = 4/3 and is non-Hamiltonian) and cannot verify a general proof. (4) Subfield misclassification: Chvátal's toughness conjecture is a classic open problem in Graph Theory / Combinatorics, not Optimization & Operations Research.",
+    "proposed_fix": "Replace the corrupted statement with a complete, self-contained formalization: define finite simple graphs G = (V, E) with |V| >= 3, define toughness tau(G) = inf { |S| / c(G - S) : S subset V, c(G - S) >= 2 } (with complete graphs having tau(K_n) = +inf), and state the conjecture explicitly as: 'There exists a real number t_0 > 0 such that every finite simple graph G with |V(G)| >= 3 and tau(G) >= t_0 is Hamiltonian.' Change the primary verification adapter to a formal theorem prover (Lean 4 / Coq) for the full conjecture while optionally retaining exact finite-graph counterexample verification as a refutation check for specific t_0 bounds, and reclassify the subfield to Combinatorics / Graph Theory."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Subgraphs"
+  ],
+  "acknowledges": [
+    "MATH-10237/k-sandhu-spec-audit-chvatal-toughness"
+  ]
+}

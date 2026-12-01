@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10246",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "summary": "Spec audit of MATH-10246: the statement omits the |V(G)| >= 3 constraint (refuted by K2 vs E2 at n=2) and omits the degree-associated card condition defining the New Digraph Reconstruction Conjecture, collapsing it to the refuted plain digraph reconstruction conjecture (counterexamples already at n=2..4), while also retaining a raw '{{citation' wikitext artifact and misclassifying graph theory under Algebra.",
+  "date": "2026-04-17",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-math-10246-missing-order-ndrc-constraints/verify_math_10246.py",
+  "spec_issue": {
+    "loophole": "MATH-10246 has four concrete specification loopholes verified by exhaustive enumeration in verify_math_10246.py: (1) For the undirected Reconstruction Conjecture, the statement omits the essential vertex-order hypothesis |V(G)| >= 3 (and finiteness/simple-graph assumptions); at n=2, the complete graph K2 and empty graph E2 are non-isomorphic yet share identical vertex-deleted decks [K1, K1], trivially disproving the literal statement. (2) For the New Digraph Reconstruction Conjecture (NDRC), the statement claims both conjectures ask whether a graph is uniquely determined by its vertex-deleted subgraphs alone, omitting the required degree-pair annotations (out-degree d+(v), in-degree d-(v)) attached to each card D - v. Without degree-associated cards, NDRC collapses to the classical Digraph Reconstruction Conjecture, which is false even on small finite digraphs (verified exhaustively for n=2, 3, and 4, including explicit n=4 non-isomorphic digraphs with identical plain vertex-deleted decks but distinct NDRC degree-associated decks). (3) The statement conflates two distinct open problems into one entry and ends with an unparsed Wikipedia wikitext tag ('{{citation'). (4) The problem is misclassified under Algebra ('mathematics__algebra') instead of Combinatorics / Graph Theory, and lists 'exact_numeric_verifier' rather than a formal theorem-proving verifier.",
+    "proposed_fix": "Split MATH-10246 into two cleanly formalized problems (or explicitly state both hypotheses separately) with valid prose free of wikitext artifacts: (1) Undirected Reconstruction Conjecture: require G and H to be finite simple graphs with |V(G)| = |V(H)| >= 3 whose multisets of vertex-deleted induced subgraphs {G - v} and {H - v} are pairwise isomorphic. (2) New Digraph Reconstruction Conjecture (NDRC): require D1 and D2 to be finite simple digraphs whose multisets of degree-associated cards {(D - v, d+(v), d-(v))} are pairwise isomorphic. Reclassify subfield from Algebra to Combinatorics / Graph Theory and bind verification to formal proof (Lean 4 / Coq) rather than exact_numeric_verifier."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Subgraphs",
+    "https://en.wikipedia.org/wiki/Reconstruction_conjecture"
+  ],
+  "acknowledges": [
+    "MATH-10246/k-sandhu-spec-audit-reconstruction-conjecture"
+  ]
+}

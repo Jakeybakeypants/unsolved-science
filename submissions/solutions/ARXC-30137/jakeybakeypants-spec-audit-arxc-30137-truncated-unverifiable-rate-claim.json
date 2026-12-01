@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXC-30137",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "summary": "Spec audit of ARXC-30137 (arXiv:2607.02896v1, interaction in order-optimal 1-bit mean estimation): the statement is truncated at 'In the non-adaptive setting,...', omitting the clause that carries the open question, and the exact_numeric_verifier / 'zero approximation' criterion cannot certify an asymptotic minimax-rate claim. A runnable script shows that exact finite-n certificates pass a provably suboptimal rate.",
+  "date": "2026-08-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-arxc-30137-truncated-unverifiable-rate-claim/verify_arxc_30137.py",
+  "spec_issue": {
+    "loophole": "Two defects, both checkable from the catalog entry itself. (1) The statement is cut off mid-argument at 'In the non-adaptive setting,...'. The sentence that would give the non-adaptive result, which is the actual content of the question 'is interaction necessary?', is missing. The entry also never defines 'order-optimal', 'interaction', the finite-moment class or moment order, the 1-bit query model, or what counts as an answer (a lower bound, a matching non-adaptive protocol, or a separation). (2) The verification block assigns adapter 'exact_numeric_verifier' with criteria 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation', and verifier_repo is only 'verifiers/pending/arxc-30137'. 'Order-optimal minimax rate' is an asymptotic statement over an infinite class of distributions and all n, so no finite exact numeric check can decide it. The attached script shows this in exact integer arithmetic. The certificate 'R_bad(n) <= 2*R_opt(n)' with R_bad = n^(-0.99) and R_opt = 1/n holds for every tested n = 2^0..2^100 and fails only at 2^101, although R_bad is provably not order-optimal because the ratio n^(0.01) is unbounded. A ln(n) factor similarly passes a constant of 50 for all n up to about 5e21. A contributor can therefore submit a 'zero-approximation' numeric table for either answer (necessary or not necessary) that a numeric-only adapter would accept, because no formal predicate separates the claims.",
+    "proposed_fix": "Restore the full statement from arXiv:2607.02896v1, including the non-adaptive clause, and state the open question as a precise theorem-shaped target: fix the moment class (e.g. E|X|^k <= M), the loss, the 1-bit query model, and the definition of order-optimal as matching upper and lower bounds up to universal constants for all n. Replace exact_numeric_verifier with a Lean 4 / Coq statement skeleton, or with a tier that accepts only a proof or a checkable lower-bound construction. Do not accept finite numeric tables as evidence for an asymptotic rate claim."
+  },
+  "references": [
+    "http://arxiv.org/abs/2607.02896v1"
+  ],
+  "acknowledges": [
+    "ARXC-30137/phase-shift-lab-spec-audit-arxc-30137"
+  ]
+}

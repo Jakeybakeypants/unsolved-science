@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10218",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "summary": "Spec audit of MATH-10218 (Overfull Conjecture): the catalog statement uses the non-strict bound Delta(G) >= n/3 instead of strict Delta(G) > n/3 and omits the simple-graph hypothesis, making the literal statement false via explicit counterexamples (Petersen - v and Petersen + spoke matching).",
+  "date": "2026-04-01",
+  "spec_issue": {
+    "loophole": "MATH-10218 contains two critical mathematical specification defects that render the stated conjecture false and trivially disprovable as written. First, the statement asserts the equivalence for graphs with maximum degree Delta(G) >= n/3 (non-strict), whereas Chetwynd and Hilton's Overfull Conjecture requires the strict inequality Delta(G) > n/3. The simple graph G1 = Petersen - v has n = 9 vertices, |E| = 12 edges, and Delta(G1) = 3 = n/3; it is Class 2 (chi'(G1) = 4, since any 3-edge-coloring would force the three degree-2 neighbors of v to miss one edge color each, extending to a 3-edge-coloring of the Petersen graph), yet exhaustive subgraph checks confirm max(|E(G1[U])| - 3*floor(|U|/2)) = 0 across all 511 non-empty subsets, so G1 has no overfull subgraph. Second, the statement says 'a graph' without restricting to finite simple graphs. Allowing multigraphs admits G2 = Petersen + spoke matching (n = 10, |E| = 20, Delta(G2) = 4 > n/3), which is Class 2 (chi'(G2) = 5) while having max(|E(G2[U])| - 4*floor(|U|/2)) = 0 across all 1023 non-empty subsets and zero overfull subgraphs. Additionally, 'overfull', 'class 2', and 'n' are left undefined in the self-contained problem statement, and the title is truncated with an ellipsis.",
+    "proposed_fix": "Restate MATH-10218 precisely as: 'Let G be a finite simple graph with n = |V(G)| vertices and maximum degree Delta(G) > n/3 (strict inequality). Then G is Class 2 (i.e., its chromatic index satisfies chi'(G) = Delta(G) + 1) if and only if G contains an overfull subgraph S (meaning |E(S)| > Delta(S) * floor(|V(S)| / 2)) with Delta(S) = Delta(G).' Also remove the ellipsis truncation from the title."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Graph_coloring_and_labeling"
+  ],
+  "acknowledges": [
+    "MATH-10218/davegoldblatt-petersen-threshold"
+  ]
+}

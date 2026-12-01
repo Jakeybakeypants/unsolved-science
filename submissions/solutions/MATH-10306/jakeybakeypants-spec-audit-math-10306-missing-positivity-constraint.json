@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10306",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "summary": "Spec audit of MATH-10306 (Mahler's 3/2 problem): omitting the positivity constraint x > 0 makes the stated universal claim trivially false via the exact counterexample x = 0 (and for all x <= 0 under truncation-based fractional part), while the verification adapter 'exact_numeric_verifier' cannot verify universal real/natural-number quantification.",
+  "date": "2026-04-15",
+  "spec_issue": {
+    "loophole": "MATH-10306 has three concrete specification flaws. First, the statement asserts that 'no real number x has the property that the fractional parts of x(3/2)^n are less than 1/2 for all positive integers n', omitting Mahler's essential positivity requirement (x > 0). Without x > 0, x = 0 is a trivial exact counterexample: 0*(3/2)^n = 0 has fractional part 0 < 1/2 for all n >= 1 under every fractional-part convention, rendering any formalization of the literal statement (e.g., in Lean 4) provably false. Second, allowing x < 0 leaves 'fractional part' ambiguous: under truncation-based fractional part y - trunc(y), every x <= 0 satisfies {x(3/2)^n} <= 0 < 1/2 for all n >= 1 (infinitely many trivial counterexamples), whereas under floor-based fractional part y - floor(y), x < 0 translates to the complementary Z-number condition {-x(3/2)^n} > 1/2 (or 0 at integers). Third, the verification block pairs tier1_formal with adapter 'exact_numeric_verifier' and criteria allowing 'exact algebraic/numeric verification with zero approximation', which cannot establish a universal statement over uncountably many x in R and all positive integers n (while trivially refuting the flawed literal statement at x = 0). Additionally, the title truncates mid-sentence and the statement contains a grammatical fragment ('problem that no real number...').",
+    "proposed_fix": "Restrict the quantifier explicitly to positive real numbers (x > 0) and define fractional part unambiguously as {y} = y - floor(y) in [0, 1) (matching Mahler's 1968 definition of Z-numbers, with n >= 0 or n >= 1 stated clearly). Rewrite the title and statement as complete, untruncated mathematical sentences, and replace 'exact_numeric_verifier' / numeric verification criteria with a formal proof verifier (Lean 4 / Coq) capable of checking universal quantification over R_{>0} and N."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#General"
+  ],
+  "acknowledges": [
+    "MATH-10306/davegoldblatt-positive-z-intervals"
+  ]
+}

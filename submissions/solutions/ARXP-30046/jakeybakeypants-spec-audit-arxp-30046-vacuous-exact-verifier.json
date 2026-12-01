@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXP-30046",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "summary": "Spec audit of ARXP-30046 (arXiv:physics/0611245v3, kinetic wealth-exchange models). The statement truncates mid-list, no concrete open problem or target observable is formulated, and the 'zero approximation' exact_numeric_verifier cannot meaningfully test the stochastic models. Runnable stdlib-only repro: submissions/solutions/ARXP-30046/artifacts/jakeybakeypants-spec-audit-arxp-30046-vacuous-exact-verifier/verify_arxp_30046.py.",
+  "date": "2026-11-30",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-arxp-30046-vacuous-exact-verifier/verify_arxp_30046.py",
+  "spec_issue": {
+    "loophole": "ARXP-30046 wraps a review of several different kinetic wealth-exchange models (Angle, Bennati, Chakraborti-Chakrabarti, Dragulescu-Yakovenko) but the catalog statement is cut off at 'Dragulescu and Yakovenko...' and never poses a problem. The 'open problems' of the title are not stated. It fixes no model, no observable, and no acceptance predicate, yet requires tier1_formal / exact_numeric_verifier with 'zero approximation'. Three concrete consequences are reproduced in the script. (a) The only exactly checkable invariant, conservation of total money, is satisfied identically by a do-nothing 'null' model as well as by the integer Bennati-like and DY-like models, so a conservation or exact-arithmetic check cannot discriminate any submission. Any true exact identity, such as the CC mean-field second-moment fixed point M2/mu^2=(2+lam)/(1+2lam), which matches the Gamma law with n=(1+2lam)/(1-lam) exactly under Fractions, would satisfy the criteria while solving nothing. (b) The saving-propensity limits do not commute. At lam=1 the exact second-moment map is the identity (c=1, d=0), so every M2 is a fixed point and a start at M2/mu^2=2 stays at 2, while the lam->1 formula predicts 1 (delta distribution). The relaxation time diverges as ~1/(1-lam). A spec that does not state ergodicity, the order of limits, or the mean-field (pair-independence) assumption cannot say whether such results count. (c) The stationary distributions are statistical properties of stochastic dynamics. Monte Carlo results are inherently approximate (the script shows a nonzero deviation from the exact 1.25 at lam=0.5), which contradicts the 'zero approximation' criterion, and the finite-N/finite-t tolerance is unspecified.",
+    "proposed_fix": "Replace the truncated review abstract with one or more precisely stated problems, for example: 'for the CC model with saving propensity lam in [0,1) and N agents, prove the stationary marginal is Gamma with n=(1+2lam)/(1-lam) as N->infinity, or quantify the finite-N corrections', or a specific open question from the paper's concluding section. Name the model and the observable, state the order of limits (N->infinity, t->infinity, lam->1), and the independence/mean-field assumption. Give a verifier predicate that is exact (a Lean/Coq proof or rational-arithmetic moment identity for a specified model and statement) or, for simulations, an explicit statistical tolerance with a fixed seed protocol. Require rejection of the trivial no-trade model and conservation-only certificates."
+  },
+  "references": [
+    "http://arxiv.org/abs/physics/0611245v3"
+  ],
+  "acknowledges": [
+    "ARXP-30046/phase-shift-lab-spec-audit-arxp-30046"
+  ]
+}

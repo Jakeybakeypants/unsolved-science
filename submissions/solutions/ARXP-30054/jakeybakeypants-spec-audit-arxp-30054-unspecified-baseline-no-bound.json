@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXP-30054",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "summary": "Spec audit of ARXP-30054 (arXiv:2406.04492v1, quantum communication review). The statement is truncated mid-phrase at 'modernday...' and names no concrete open problem. The tier2 criterion 'objectively beating the public baseline' defines no baseline, metric, channel model, threat model or margin, and states no physical bound such as the PLOB secret-key capacity. A stdlib-only repro script shows a naive insecure key rate exceeding PLOB, and a best-of-1000-seeds gain over an identical-protocol baseline.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-arxp-30054-unspecified-baseline-no-bound/verify_arxp_30054.py",
+  "spec_issue": {
+    "loophole": "ARXP-30054 wraps a broad quantum-communication review (arXiv:2406.04492v1) and gives its tier2_simulation/docker_benchmark verifier no concrete task. (1) The statement is truncated mid-phrase ('...to replace modernday...') and formulates no problem. (2) The criterion 'objectively beating the public baseline' never defines the baseline, metric (key rate, fidelity, QBER, distance), channel/loss model, adversary model, finite-key treatment, or required margin. (3) No physical upper bound is imposed. The repro shows a weak-coherent source (mu=5) over a pure-loss channel (eta=1e-3) with sifting only reports about 1.7x the PLOB repeaterless secret-key capacity -log2(1-eta). That rate is insecure against photon-number-splitting attacks, yet a bare 'beat the baseline' test accepts it. (4) With 'fixed-seed' benchmarking and contributor_local compute, a submitter can pick the best of N seeds. Running the identical protocol under 1000 seeds gives a best-seed rate far above the seed-0 baseline, so zero algorithmic improvement counts as beating it. See the artifact script.",
+    "proposed_fix": "Replace the truncated review abstract with one concrete, self-contained problem, e.g. maximize the composable finite-key secret-key rate of a specified protocol over a specified lossy channel at fixed distances. Publish the baseline implementation and numeric values in the verifier repo, and fix the metric, channel and adversary models. Require rates at or below the PLOB bound with a security proof or a standard security-proof formula (privacy amplification, decoy-state bounds). Have the verifier choose hidden seeds, evaluate over many seeds, and require improvement beyond a stated confidence interval."
+  },
+  "references": [
+    "http://arxiv.org/abs/2406.04492v1"
+  ],
+  "acknowledges": [
+    "ARXP-30054/phase-shift-lab-spec-audit-arxp-30054"
+  ]
+}
