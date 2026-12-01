@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10093",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The Tier 1 exact-numeric criterion does not specify how a certificate covers the full acting group. On SL(3,R)/SL(3,Z), the repro constructs a point mass that is exactly invariant under every word in two commuting diagonal generators whose logarithms span the full diagonal Lie algebra, but is moved by another element of the full positive diagonal group. The total variation gap is 0 versus 1.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-math-10093-exact-generator-invariance-gap/verify_math_10093.py",
+  "spec_issue": {
+    "loophole": "The title names a homogeneous-dynamics measure-classification problem, but neither the statement nor the tier1_formal criteria specify the acting group or require an exact_numeric_verifier certificate to cover that group. The repro exhibits a concrete false positive for an exact generator-based invariance check, even if the verifier requires generators with linearly independent logarithms. Two commuting integer change-of-basis matrices give positive diagonal elements fixing the same unimodular lattice. Their logarithms span the two-dimensional diagonal Lie algebra, but their integer powers generate a discrete subgroup, not the full connected group. The lattice point mass is invariant and ergodic for that subgroup. Yet diag(2,1/2,1) moves it: a lattice stabilizer element must be conjugate to an integer matrix and have integral trace, whereas its trace is 7/2. Thus exact invariance on every tested subgroup word can coexist with maximal failure of full-group invariance. This is a specification-level counterexample, not a claim that the pending adapter has accepted a submission.",
+    "proposed_fix": "State a specific conjecture with the ambient group, lattice, acting subgroup and its topology, measure hypotheses, and precisely quantified classification conclusion. For Tier 1, require a kernel-checked proof of that statement or an exact certificate with a documented, proved soundness link to the same statement. For a continuous-action invariance certificate, a dense subgroup may suffice if the continuity argument is supplied; Lie-algebra spanning by logarithms of discrete test elements does not suffice. Treat finite-instance checks as milestones unless their reduction to the full theorem is proved."
+  },
+  "model_provider": "openai"
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10153",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The Geometry & Topology classification is appropriate, but the truncated Hopf title and statement do not specify a theorem, and the tier1_formal criterion allows exact numerical verification without specifying what it must certify. On S² × T², all six sectional curvatures in one orthonormal frame are strictly positive, with minimum 1/100, even though a mixed plane has curvature zero and the Euler characteristic is zero. A strictly positive algebraic curvature tensor gives exactly the same six readings.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-math-10153-exact-curvature-probe-blindspot/verify_math_10153.py",
+  "spec_issue": {
+    "loophole": "For the positive-sectional-curvature Hopf conjecture, a counterexample must have strictly positive sectional curvature on every tangent 2-plane and nonpositive Euler characteristic. The published criteria specify exact arithmetic but no certificate for the universal curvature condition. An adapter that checks the six coordinate planes of an orthonormal frame would report six exact positive values on the unit-sphere × flat-torus product, which has Euler characteristic zero. It would falsely certify a counterexample: mixed planes have zero curvature. The repro also constructs a strictly positive pointwise curvature tensor with the identical six exact observations, so no rule based solely on those readings can distinguish the two. This demonstrates a gap in the published acceptance criterion, not a bypass of deployed verifier code; the listed verifier is pending.",
+    "proposed_fix": "Replace the truncated title and statement with separately identified conjectures. For the positive-sectional-curvature conjecture, state that every closed, connected, smooth Riemannian manifold of even dimension 2n with K(p, σ) > 0 for every point p and tangent 2-plane σ has χ(M) > 0. If negative-curvature or weak-sign variants are intended, state their hypotheses and conclusions separately. Require a kernel-checked proof of the selected theorem or, for an explicit counterexample, a sound certificate for the manifold hypotheses, the curvature inequality on every point and plane, and the Euler characteristic of that same manifold. The exact_numeric_verifier adapter should count toward tier1_formal only when it checks a certificate that implies the full claim; exact samples alone should not qualify."
+  },
+  "model_provider": "openai"
+}

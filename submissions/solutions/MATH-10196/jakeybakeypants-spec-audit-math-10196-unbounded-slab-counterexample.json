@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10196",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "summary": "The catalog leaves boundedness implicit. Under the finite-halfspace definition of a convex polyhedron, the full-dimensional slab 0 <= z <= 1 has two facets at distance exactly one and no shared edge. It therefore has no connected edge-unfolding.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "The catalog quantifies over every convex polyhedron without explicitly requiring boundedness. Under the finite-halfspace definition, the slab 0 <= z <= 1 in R^3 has an interior ball of radius 1/2 and is full-dimensional. Its only facets are the parallel planes z = 0 and z = 1. Their exact separation is one, so they share no edge and the facet adjacency graph has two components. An edge-unfolding that retains both facets cannot be connected. The literal quantifier thus admits a negative answer even though the conjecture for bounded convex solids remains open.",
+    "proposed_fix": "Quantify over compact, full-dimensional convex polytopes in R^3. Define a net as a connected planar unfolding of the entire boundary obtained by cutting only along polytope edges, preserving each facet isometrically and keeping facet interiors pairwise disjoint. Require a counterexample to satisfy the domain restrictions and certify that every permissible edge-cut pattern fails to produce a valid net."
+  }
+}

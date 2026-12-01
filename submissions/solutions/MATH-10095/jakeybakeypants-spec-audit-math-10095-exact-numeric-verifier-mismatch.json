@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10095",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of MATH-10095 (MLC conjecture): demonstrates that pairing a universal topological conjecture with exact_numeric_verifier and an 'exact algebraic/numeric verification' criteria disjunction is structurally invalid, that the verifier repo is an unimplemented placeholder, that the formal statement lacks a Lean/Coq target signature, and that Complex Dynamics is misclassified under Applied Mathematics.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-math-10095-exact-numeric-verifier-mismatch/verify_math_10095.py",
+  "spec_issue": {
+    "loophole": "MATH-10095 has four concrete specification defects. (1) Tier/Adapter & Criteria Mismatch: verification.tier is 'tier1_formal', but verification.adapter is 'exact_numeric_verifier' and verification.criteria admits a disjunctive loophole ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'). Local connectivity of an uncountably infinite planar continuum (the Mandelbrot set M) is a topological property that cannot be verified or falsified by finite exact algebraic/numeric probes. As proven in verify_math_10095.py, a locally connected finite comb S_LC(M=25) and the non-locally-connected infinite comb S_nonLC exhibit 0 mismatches across all exact rational queries in [0,1]^2 with denominator <= 25 (0% distinguishability), and bounded-denominator Gaussian-rational probes stay strictly separated from non-hyperbolic boundary parameters while exact Fraction orbit bit-lengths grow as O(2^n). (2) Pending Verifier: verifier_repo points to 'verifiers/pending/math-10095' with no implemented checker. (3) Missing Formal Target & Polarity: the statement is an informal yes/no question ('MLC conjecture - is the Mandelbrot set locally connected?') without a formal definition of M (connectedness locus vs boundedness locus) or a fixed theorem/negation target in Lean 4 / Coq. (4) Subfield Misclassification: subfield is listed as 'Applied Mathematics' (mathematics__applied-mathematics) rather than Pure Mathematics / Dynamical Systems / Complex Dynamics, contradicting its own source anchor (#Dynamical_systems).",
+    "proposed_fix": "Restrict MATH-10095 strictly to a formal proof verifier (e.g., lean4_verifier) by removing 'exact_numeric_verifier' and the 'or exact algebraic/numeric verification' clause from verification.criteria. Provide a canonical Lean 4 (Mathlib) formalization defining MandelbrotSet := {c : Complex | Bornology.IsBounded (Set.range (fun n => (fun z => z^2 + c)^[n] 0))} and specifying the exact decidable-resolution target (LocallyConnectedSpace MandelbrotSet \\/ ~LocallyConnectedSpace MandelbrotSet, or separating MLC vs not-MLC). Replace the placeholder verifier_repo with an implemented Lean proof-checking pipeline, and reclassify subfield from 'Applied Mathematics' to 'Complex Dynamics' / 'Dynamical Systems' (Pure Mathematics)."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Dynamical_systems"
+  ]
+}

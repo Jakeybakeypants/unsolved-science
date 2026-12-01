@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10183",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "summary": "Spec audit of MATH-10183 (Kelvin problem / Weaire-Phelan optimality). The statement asks for minimum-surface-area partitions into equal-volume cells but never fixes the common cell volume or a scale-invariant normalisation, so the infimum is trivially 0 (cubes of side L give 3/L, and infinite slabs give 0). The verifier criteria ('exact algebraic/numeric verification with zero approximation') cannot certify the curved-face Weaire-Phelan or Kelvin areas or a global lower bound over all partitions of R^3. The repro script (stdlib only) is at submissions/solutions/MATH-10183/artifacts/jakeybakeypants-spec-audit-math-10183-kelvin-unfixed-volume-scale/verify_math_10183.py.",
+  "date": "2026-11-30",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-math-10183-kelvin-unfixed-volume-scale/verify_math_10183.py",
+  "spec_issue": {
+    "loophole": "The statement says 'minimum-surface-area partitions of space into equal-volume cells' but fixes neither the common cell volume nor a normalised objective such as area per unit volume at unit cell volume. Without that, the objective is scale-dependent. Cubes of side L have area/volume = 3/L, which tends to 0 as L grows, and slabs of infinite volume reach 0. Under a literal reading, the infimum is trivial and Weaire-Phelan cannot be optimal. The statement also omits the ambient dimension (R^3), the admissible cell classes (connected, bounded, finite-type or periodic, tiles allowed to be non-congruent) and the area-density definition as a limit over expanding regions. Second, the verification block asks for 'exact algebraic/numeric verification with zero approximation'. The flat truncated octahedron has dihedral angles of 109.47 and 125.26 degrees rather than the Plateau value of 120 degrees. The real Kelvin and Weaire-Phelan minimisers therefore have curved faces whose areas have no known exact closed form. In addition, optimality is a universal lower-bound claim over all partitions, which a finite exact numeric check cannot establish. A zero-approximation numeric verifier can only confirm upper bounds for specific structures, and it can never certify optimality. The repro script shows the 3/L scaling, the exact flat truncated-octahedron volume and area (32 and 53.57 at edge sqrt2, unit-volume area 5.3147 versus 6 for cubes), and the non-Plateau dihedral angles.",
+    "proposed_fix": "State the problem precisely: partitions of R^3 into connected cells of equal volume 1 (or the asymptotic area density, defined as a limit over expanding balls), objective = minimal surface area per unit volume, and say whether cells must be congruent (Kelvin's original conjecture, which Weaire-Phelan refutes) or may be of several types. Split the entry into two targets: (a) a counterexample-style upper-bound milestone, with a verifier that accepts a periodic structure with a rigorous interval-arithmetic bound on its area and volume and compares it against the Weaire-Phelan value of about 5.2885; (b) the open optimality claim, which should require a Lean/Coq proof and not an 'exact numeric' check. Replace the adapter's 'zero approximation' criterion with certified rigorous bounds, since the curved-face areas are not exactly representable."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/Kelvin_problem",
+    "https://en.wikipedia.org/wiki/Weaire%E2%80%93Phelan_structure",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Euclidean_geometry"
+  ]
+}

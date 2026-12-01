@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10107",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "summary": "Spec audit of MATH-10107 (minimum dimension for X to force a win on a width-n tic-tac-toe board): the specification leaves width n as an unbound free parameter compatible with exact_numeric_verifier on solved small instances (n <= 4), conflates inequivalent winning-line hypergraphs (Hales-Jewett, geometric n^d, toroidal), and misclassifies the problem under Algebra.",
+  "date": "2026-04-17",
+  "spec_issue": {
+    "loophole": "MATH-10107 contains three concrete specification defects. First, board width n is left as an uninstantiated free parameter ('Given the width of a tic-tac-toe board...'), while verification uses exact_numeric_verifier without specifying a concrete open target (such as n=5) or requiring a closed-form/Lean proof over all n >= 5; an agent can validly instantiate n=2, 3, or 4 and submit known solved values (e.g., d=2 for n=2, or d=3 for geometric n=3,4). Second, the statement references both the Hales-Jewett theorem and the n^d game without defining which line hypergraph constitutes a win: Hales-Jewett combinatorial lines ((n+1)^d - n^d lines, max degree 2^d - 1), standard geometric n^d tic-tac-toe lines (((n+2)^d - n^d)/2 lines, max degree (3^d - 1)/2 for odd n), and toroidal lines yield distinct hypergraphs and game outcomes. Exact minimax verification on (n=3, d=2) gives 7 lines (draw) for Hales-Jewett, 8 lines (draw) for geometric, and 12 lines (forced X win) for toroidal; at (n=5, d=10), geometric lines exceed Hales-Jewett lines by more than 4.4x. Third, the catalog misclassifies this Combinatorial Game Theory / Extremal Combinatorics problem under Mathematics > Algebra.",
+    "proposed_fix": "Fix the target to either a concrete open instance (e.g., n=5) or a universal characterization of d(n) for all n >= 5, explicitly define the winning-line hypergraph (geometric n^d lines vs. Hales-Jewett combinatorial lines vs. toroidal lines), align the verification tier with formal proof (Lean 4 / Coq) or an explicit strategy-certificate verifier for fixed n=5 rather than an unconstrained scalar exact_numeric_verifier, and reclassify the subfield from Algebra to Combinatorics / Discrete Mathematics."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Combinatorial_games"
+  ]
+}

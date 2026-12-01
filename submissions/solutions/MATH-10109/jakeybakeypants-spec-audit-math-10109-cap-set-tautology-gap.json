@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10109",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "summary": "Spec audit of MATH-10109 (Cap Set Problem in F_3^n): identifies (1) a formal tautology loophole where an exhaustive computable search over F_3^n satisfies 'as a function of n' without proving any closed-form or asymptotic bound, (2) a finite-horizon reward-hacking vector against exact_numeric_verifier using degree-6 interpolants over the only known exact values (n=0..6, OEIS A003142) that yield 0 error on known cases while failing catastrophically for n>=7, and (3) subfield misclassification under Analysis & PDEs.",
+  "date": "2026-04-20",
+  "spec_issue": {
+    "loophole": "MATH-10109 has three specification defects verified computationally. First (Formal Tautology), asking for 'the largest possible cap set, as a function of n' without restricting admissible representations (e.g., closed-form expression or asymptotic cap set constant lim_{n->infty} r_3(n)^{1/n}) allows a trivial exhaustive-search function f(n) = max{|S| : S <= F_3^n, no 3-AP} to be formally proved total and exact in Lean 4 / Coq without resolving any open bound. Second (Finite-Horizon Reward Hacking), pairing this with exact_numeric_verifier is vulnerable because exact values r_3(n) are only known for n=0..6 (1, 2, 4, 9, 20, 45, 112); arbitrary interpolating polynomials such as P_6(n) = sum_k Delta^k r_3(0) * C(n,k) or poisoned variants Q_6(n) = P_6(n) - c * prod_{k=0}^6 (n-k) achieve zero numeric error across all verifiable ground truth n=0..6 while predicting negative sizes at n=7 (Q_6(7) = -503,705 for c=100) or violating trivial exponential lower bounds {0,1}^n (P_6(25) = 2,178,196 << 2^25 = 33,554,432). Third (Metadata/Scope Defect), the problem is misclassified under 'Analysis & PDEs' (mathematics__analysis-pdes) with a source anchor to '#Combinatorial_games' rather than Combinatorics / Additive Combinatorics, and leaves ambiguous whether the target is exact r_3(n) for all n or the asymptotic growth constant c in [2.217389, 2.756].",
+    "proposed_fix": "Rewrite the problem statement to specify the exact mathematical target—either determining the asymptotic cap set capacity c = lim_{n->infty} r_3(n)^{1/n} or proving an explicit closed-form/tight non-search characterization of r_3(n) for all n >= 1—and forbid brute-force implicit definitions max{|S| : ...}. Require tier1_formal proofs to establish universal asymptotic or closed-form theorems for all n rather than finite-n exact_numeric_verifier checks on n <= 6, enforce structural invariants (supermultiplicativity r_3(m+n) >= r_3(m)*r_3(n) and r_3(n) >= 2^n), and reclassify the subfield from 'Analysis & PDEs' to 'Combinatorics' (or 'Discrete Mathematics & Combinatorics')."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Combinatorial_games",
+    "https://oeis.org/A003142"
+  ]
+}

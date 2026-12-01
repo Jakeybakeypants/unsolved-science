@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10108",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of MATH-10108 ('What is the outcome of a perfectly played game of chess?'): exposes a tier/adapter mismatch pairing tier1_formal with exact_numeric_verifier (allowing a 33.3% constant-guess pass rate and unspecified scalar encoding), an unresolvable ruleset ambiguity (50-move vs 75-move vs unlimited draw rules flip exact minimax outcomes), infeasible contributor_local exact numeric verification (~10^44.65 states), and subfield misclassification under Algebra instead of Combinatorial Game Theory.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-math-10108-chess-verifier-ruleset-ambiguity/verify_math_10108.py",
+  "spec_issue": {
+    "loophole": "MATH-10108 contains four coupled specification defects verified in artifacts/verify_math_10108.py. (1) Tier/Adapter Mismatch & Reward-Hacking Vector: verification.tier is 'tier1_formal' yet verification.adapter is 'exact_numeric_verifier' (with verifier_repo still 'verifiers/pending/math-10108') and verification.criteria uses a disjunction ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification'). Because the problem asks for a categorical 3-way game outcome {White_win, Draw, Black_win}, a scalar numeric verifier without proof-certificate checking admits a 33.33% single-submission guess pass rate (100% across 3 guesses) and leaves the numeric encoding unspecified across incompatible conventions ({+1, 0, -1} vs {1, 0.5, 0} vs {0, 1, 2}). (2) Ambiguous Ruleset: 'chess' is stated without specifying FIDE draw rules (claimable 50-move vs mandatory 75-move vs unlimited moves; 3-fold vs 5-fold repetition; infinite-play payoff). Exact Zermelo backward induction in the repro confirms that a 116-ply (58-move) forced win evaluates to Draw (0) under the 50-move limit (H=100) but White Win (+1) under the 75-move limit (H=150) or unlimited rules, matching known 8x8 FIDE endgames with DTM > 50 (e.g., KRB vs KR at 59 moves, KBB vs KN at 66 moves, and 7-piece endgames up to 549 moves). (3) Physically Infeasible Verification Path: 'exact algebraic/numeric verification' on contributor_local is ~10^19.15x beyond 1 exa-op/s-year for the ~4.5e44 state space alone. (4) Misclassification: the problem is cataloged under Algebra (mathematics__algebra) despite its source pointing to #Combinatorial_games.",
+    "proposed_fix": "1) Pin the exact formal ruleset in the statement (e.g., FIDE Laws of Chess including mandatory 75-move and 5-fold repetition rules, or explicitly specify pre-2014 / no-move-limit rules and castling/en-passant state tracking). 2) Require a formal machine-checked proof in Lean 4 or Coq (removing the 'or exact algebraic/numeric verification' disjunction and replacing 'exact_numeric_verifier' with a Lean 4 / Coq proof-checking adapter so scalar guesses from the 3-element outcome space cannot pass). 3) Define an explicit formal type for the outcome theorem (e.g., GameValue chess_initial_state in {WhiteWin, Draw, BlackWin}). 4) Reclassify the subfield from 'Algebra' (mathematics__algebra) to Combinatorial Game Theory / Discrete Mathematics."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Combinatorial_games",
+    "https://en.wikipedia.org/wiki/Solving_chess",
+    "https://en.wikipedia.org/wiki/Fifty-move_rule"
+  ]
+}

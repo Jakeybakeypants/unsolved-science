@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10193",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of MATH-10193 (ropelength vs crossing number): the universal asymptotic question is paired with an exact_numeric_verifier demanding zero approximation, which cannot decide it; the subfield is also misfiled under Number Theory.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-math-10193-ropelength-asymptotic-exact-mismatc/verify_math_10193.py",
+  "spec_issue": {
+    "loophole": "MATH-10193 asks whether minimum ropelength R(K) <= c*Cr(K) for a universal constant c over all knots, an infinite-family asymptotic claim. The catalog pairs it with tier1_formal / exact_numeric_verifier ('zero approximation'). (1) Tier/verifier mismatch: a numeric verifier only sees finitely many knots, and for every finite range both a linear model and the best known general upper-bound shape n*log^5(n) fit under a finite linear constant, so a numeric table cannot confirm or refute the claim (repro demonstrates this; the proven lower bound ~Cr^(3/4) is o(Cr) and likewise uninformative). (2) Ropelength is an infimum over C^{1,1} curves, so exact zero-approximation values are generally unavailable, and the constant c, the knot family quantifier (all knots vs. a family) and crossing number definition (minimal diagram) are unspecified. (3) The subfield is 'Number Theory' although the problem belongs to knot theory / geometric topology, and the source section is Euclidean geometry.",
+    "proposed_fix": "Restate as: 'Does there exist c>0 such that every knot K satisfies R(K) <= c*Cr(K)?' with c quantified, accept only a Lean 4/Coq proof (disproof via an explicit family with R/Cr unbounded, with a formal lower bound on R), drop exact_numeric_verifier or restrict it to checking explicit finite constructions as milestones, and reclassify the subfield to Geometry & Topology (knot theory)."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Euclidean_geometry"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10143",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of MATH-10143 (Ulam's packing conjecture): identifies four concrete specification defects—(1) omission of the packing regime (congruent vs. translative vs. lattice), proved with an exact rational counterexample where an equilateral triangular prism achieves congruent density 1.0 > pi/sqrt(18) yet translative/lattice density 2/3 < pi/sqrt(18); (2) omission of the conjectured extremal solid and dimension; (3) mismatch between a universal quantifier over all 3D convex bodies and exact_numeric_verifier; and (4) subfield misclassification under Analysis & PDEs.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-math-10143-ambiguous-packing-regime-verifier/verify_math_10143.py",
+  "spec_issue": {
+    "loophole": "MATH-10143 has four specification loopholes. First, the statement ('Ulam's packing conjecture about the identity of the worst-packing convex solid') omits whether 'packing' means congruent (isometric, rotation-allowed) packing, translative packing, or lattice packing, as well as the ambient dimension d=3. Our exact rational repro script constructs a 3D equilateral triangular prism P = T x [0,1] that achieves congruent packing density 1.0 > pi/sqrt(18) (approx. 0.74048, the ball's packing density), whereas its translative/lattice packing density is exactly 2/3 (approx. 0.66667, Fary's theorem), verified overlap-free across all lattice translates. Under translative or lattice packing, the ball is provably not the worst-packing convex solid. Second, the statement fails to specify the conjectured identity itself (whether the ball B^3 is the unique minimizer up to similarity/affinity). Third, verification.adapter is 'exact_numeric_verifier' accepting 'exact algebraic/numeric verification with zero approximation', which cannot verify a universally quantified claim over the infinite-dimensional space of all 3D convex bodies and defines no numeric input/output schema. Fourth, the problem is misclassified under 'Analysis & PDEs' rather than Discrete & Convex Geometry.",
+    "proposed_fix": "Rewrite the statement to formulate Ulam's conjecture explicitly for congruent (rigid-motion) packings of convex bodies in R^3: prove or refute whether the Euclidean ball B^3 strictly minimizes the maximum congruent packing density delta(K) over all compact convex bodies K subset R^3 with nonempty interior (or determine inf_K delta(K) and identify all minimizers up to similarity). Require a formal proof artifact (Lean 4 / Coq) or human-refereed mathematical proof rather than exact_numeric_verifier, and reclassify the subfield from 'Analysis & PDEs' to 'Geometry & Topology' (Discrete & Convex Geometry)."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Covering_and_packing"
+  ]
+}

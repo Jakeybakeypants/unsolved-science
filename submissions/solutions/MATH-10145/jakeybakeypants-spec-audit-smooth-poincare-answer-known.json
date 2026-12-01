@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10145",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of MATH-10145 (smooth/differential Poincare conjecture by dimension). The catalog statement is a vague 'for which dimensions' question marked open, but the answer is known in every dimension except n=4. The verifier rubric is also incompatible with the answer type. Repro script: submissions/solutions/MATH-10145/artifacts/jakeybakeypants-spec-audit-smooth-poincare-answer-known/verify_math_10145.py",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-smooth-poincare-answer-known/verify_math_10145.py",
+  "spec_issue": {
+    "loophole": "Three defects. (1) Status mismatch: the statement is 'For which dimensions ... is true?' and is marked open, but the smooth Poincare conjecture (every smooth homotopy n-sphere is diffeomorphic to S^n) is settled in every dimension except n=4. It holds exactly for n=1,2,3 (Perelman and earlier), 5,6 (Kervaire-Milnor, Smale), 12, 56 and 61 (Wang-Xu 2017). It fails for all other n>=5 (exotic spheres), including 62 (Kervaire invariant one) and 126 (Lin-Wang-Xu 2024). Only n=4 is open. The repro script recomputes |bP_{4k}| exactly from Bernoulli numbers, checks it against the published |Theta_n| table, and derives the true/false sets for n<=20. A contributor can therefore submit the known list as a 'complete' answer and the spec has no way to say that this is not a solution. (2) Undefined terms and answer format: 'differential Poincare conjecture' is never defined (smooth homotopy sphere vs diffeomorphism, versus other 'differentiable' sphere statements). It is not stated whether n=4 is required, whether trivial dimensions (0,1,2) count, or whether a partial set is accepted. The true set is finite while the false set is cofinite and infinite, so no finite numeric payload defines 'correct'. (3) Verifier mismatch: tier1_formal with exact_numeric_verifier and verifier_repo 'verifiers/pending' offers no machine-checkable target. A full answer needs a Lean/Coq proof about the smooth structure on S^4 or about Theta_n for all n, which an exact-numeric check cannot express. The effective problem is just 'is S^4 smoothly unique?', which is not what the title says.",
+    "proposed_fix": "Retitle and restate the problem as the single open case: 'Does S^4 admit a unique smooth structure up to diffeomorphism (smooth 4-dimensional Poincare conjecture)?' Define the smooth Poincare conjecture precisely and record the known classification (true exactly for n=1,2,3,5,6,12,56,61, false for all other n>=5, open only n=4) with citations. Replace exact_numeric_verifier with a formal-proof tier (Lean 4 statement that every smooth manifold homotopy equivalent to S^4 is diffeomorphic to S^4), or mark partial-credit milestones for restating known results."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/Exotic_sphere",
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Differential_geometry"
+  ]
+}

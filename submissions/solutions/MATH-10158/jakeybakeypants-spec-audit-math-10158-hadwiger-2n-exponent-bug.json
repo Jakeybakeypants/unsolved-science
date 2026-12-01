@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10158",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "summary": "Spec audit of MATH-10158 (Hadwiger covering conjecture): the catalog statement replaces 2^n with 2n due to HTML superscript stripping, making the literal statement trivially false for all n >= 3 (refuted by the unit hypercube [0,1]^n). It also omits the positive-homothety constraint on 'smaller copies', omits compactness on convex bodies, and misclassifies Discrete Geometry under Numerical Analysis & Scientific Computing.",
+  "date": "2026-04-12",
+  "spec_issue": {
+    "loophole": "MATH-10158 has four substantive specification defects. First, the statement reads 'at most 2n smaller copies' instead of 'at most 2^n smaller positive homothetic copies' (caused by stripping HTML <sup> tags during Wikipedia ingestion). Because any positive homothety lambda*[0,1]^n + t with 0 < lambda < 1 has L_infinity width lambda < 1 and distinct vertices of Q_n = [0,1]^n have L_infinity distance 1, each copy covers at most one vertex of Q_n; thus 2n copies cover at most 2n < 2^n vertices for every n >= 3 (e.g., for n=3, 6 < 8; for n=10, 20 < 1024), making the literal catalog statement trivially false. Second, 'smaller copies' omits the required positive-homothety condition (lambda*K + t, 0 < lambda < 1); allowing rotated copies lets just 4 rotated 0.99*Q_3 copies cover all 8 vertices of Q_3. Third, 'convex bodies' omits compactness/boundedness and nonempty interior, allowing unbounded convex sets (such as R^n) or degenerate cases to create ambiguity. Fourth, the catalog misclassifies a Discrete Geometry problem as 'Numerical Analysis & Scientific Computing' and assigns a pending 'exact_numeric_verifier' to a universal geometric theorem.",
+    "proposed_fix": "Rewrite the statement precisely: 'For every n >= 1 and every compact convex body K in R^n with nonempty interior, K can be covered by at most 2^n smaller positive homothetic copies lambda_i * K + t_i with 0 < lambda_i < 1 and t_i in R^n.' Reclassify the subfield from 'Numerical Analysis & Scientific Computing' to Discrete Geometry (or Geometry & Topology), and replace the pending exact_numeric_verifier requirement with formal proof verification (Lean 4 / Coq) for the universal theorem."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Discrete_geometry"
+  ]
+}

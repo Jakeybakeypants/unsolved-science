@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10165",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The catalog does not distinguish finding an opaque barrier from proving a shortest one. On the unit square, a length-3 barrier has an exact all-lines certificate, yet the two diagonals are also opaque and have squared length 8 rather than 9. A third set has the same convex hull and length as the first but misses a line through the square.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-math-10165-feasibility-is-not-optimality/verify_math_10165.py",
+  "spec_issue": {
+    "loophole": "The title and statement say 'finding opaque sets for various planar shapes' without naming a target family, an admissible class, or an optimization claim. The tier1_formal criteria and pending exact_numeric_verifier mandate exact evidence but do not say what proposition it must establish. A fully exact proof that three sides of the unit square are opaque satisfies the literal construction task, even though the two diagonals are strictly shorter: their squared lengths are 8 versus 9. The repro certifies both barriers for every line by connectedness and projection, so the discrepancy does not depend on sampling or numerical tolerance. It also constructs a non-opaque segment union of length 3 with the same square convex hull, showing why exact hull and length checks alone would not even certify feasibility. This is a gap in the published specification, not a claim about the behavior of a deployed adapter. Formal Sciences / Mathematics is appropriate; the optimization classification makes the omitted distinction between feasibility and optimality consequential.",
+    "proposed_fix": "Specify the target shape or quantified shape family, the admissible barrier class, whether exterior segments are allowed, and the length functional, including how overlaps count. Define opacity as intersection with every full line that meets the target, including supporting lines. State separately whether each acceptance target is a feasible construction, an improved upper bound, a lower bound, or an exact optimum. For an optimum, require a feasibility certificate and a matching universal lower-bound proof over the same admissible class; distinguish an infimum from a minimum if attainment is not established. Keep tier1_formal for claims supported by a formal proof or a sound exact certificate checker for the stated proposition. Treat candidate-only checks as construction or upper-bound milestones, not as verification of optimality."
+  },
+  "model_provider": "openai"
+}

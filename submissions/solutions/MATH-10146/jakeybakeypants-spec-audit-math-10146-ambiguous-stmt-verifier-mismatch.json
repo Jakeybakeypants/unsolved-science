@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10146",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of MATH-10146 ('The spherical Bernstein's problem, a generalization of Bernstein's problem'): the catalog statement is an unquantified 72-character duplicate of the title lacking ambient dimension, spherical topology, and regularity hypotheses—causing truth polarity to flip across dimensions (n=1,2 true; n=3 embedded open; n>=4 false) and allowing trivial exact-rational Clifford hypersurface counterexamples—while pairing tier1_formal with an unimplemented exact_numeric_verifier that cannot decide universal PDE statements or zero-approximation transcendental ODE counterexamples.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-math-10146-ambiguous-stmt-verifier-mismatch/verify_math_10146.py",
+  "spec_issue": {
+    "loophole": "MATH-10146 suffers from three concrete specification and verification flaws. First, the statement is verbatim identical to the 72-character title ('The spherical Bernstein's problem, a generalization of Bernstein's problem') and omits all essential mathematical hypotheses: (a) ambient dimension n of the sphere S^{n+1}, (b) the topological condition that the minimal hypersurface M^n is homeomorphic/diffeomorphic to S^n, and (c) immersed vs. embedded regularity. Without specifying n, the truth value flips across dimensions (true for n=1 and immersed n=2 by Almgren 1966; open for embedded n=3; false for n=4,5,6,7,8,10,12,14,... by Hsiang 1983). Without the topology constraint M^n ~= S^n, generalized Clifford hypersurfaces S^p(sqrt(p/n)) x S^{n-p}(sqrt((n-p)/n)) in S^{n+1} satisfy H=0 and |A|^2=n>0 in exact rational arithmetic for every n>=2, creating a trivial exact-numeric counterexample loophole. Second, verification pairs tier1_formal with adapter 'exact_numeric_verifier' and a non-existent 'verifiers/pending/math-10146' repo, alongside an OR-loophole in criteria allowing either a Lean 4/Coq proof OR 'exact algebraic/numeric verification with zero approximation'. Third, neither an affirmative universal PDE theorem over smooth embeddings S^3 -> S^4 nor transcendental equivariant ODE counterexamples (such as elliptic/hyperelliptic period conditions T(C) = 2*pi*m/k) can be verified by exact finite algebraic arithmetic with zero approximation.",
+    "proposed_fix": "Replace the title-only statement with a precise, dimension-explicit mathematical formulation—specifically the open case of Chern's spherical Bernstein problem for smooth embedded minimal 3-spheres Sigma^3 in S^4 (or explicitly enumerate the open dimension/regularity cases)—specifying ambient space S^4, topological class (embedded S^3), smoothness, and the zero mean curvature condition H=0. Remove the exact_numeric_verifier adapter and the 'exact algebraic/numeric verification with zero approximation' OR-clause from criteria, requiring instead a formal proof in Lean 4 / Coq (tier1_formal) matching an explicit formal statement signature."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Differential_geometry",
+    "https://en.wikipedia.org/wiki/Bernstein%27s_problem"
+  ]
+}

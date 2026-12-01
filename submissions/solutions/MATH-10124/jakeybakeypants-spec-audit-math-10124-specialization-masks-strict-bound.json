@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10124",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "summary": "The catalog omits the strict degree inequality and leaves unspecified how exact certificates must establish the very-general claim. Exact arithmetic certifies a minimum degree of 4 at multiplicity 1 on a 16-point grid, while the intended strict bound requires degree at least 5 for very general points.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "The catalog names very general points, but its verification criteria require only exactness and reproducibility from an algebraic or numeric certificate. They omit both the strict inequality and the obligation to justify the passage from checked configurations to the very-general claim. On a 4-by-4 grid of 16 distinct points, the degree-at-most-3 evaluation matrix has full column rank 10, and a quartic vanishes at all 16 points. This certifies a specialized minimum of 4 at multiplicity 1. Powers of the quartic have degree 4m and exact multiplicity m at every grid point, so they satisfy d^2 >= 16m^2 with equality and fail d^2 > 16m^2. An acceptance rule based on an exact minimum at arbitrary distinct points or on the weak inequality could therefore certify a different claim. This is a gap in the published criteria for the pending adapter.",
+    "proposed_fix": "State the equal-multiplicity conjecture over the complex projective plane. For every integer r >= 10 and m >= 1, at a very general ordered tuple of r distinct points, each nonzero homogeneous form of degree d vanishing to order at least m at each point must satisfy d^2 > r*m^2. Define very general as outside a countable union of proper Zariski-closed subsets of the configuration space. Require a complete solution to cover all r and m. For each exact certificate used in a proof, require a justified argument connecting it to the very-general statement for the parameters it covers. For example, a full-column-rank jet evaluation certificate at one specialization establishes generic nonexistence for fixed parameters by openness of full column rank."
+  }
+}

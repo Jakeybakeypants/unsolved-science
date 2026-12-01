@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10134",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The specification does not fix the base-field scope or distinguish regularity from smoothness over the base field. An exact characteristic-3 witness separates the two targets: its identity is a regular resolution, but no smooth birational model exists over the same field.",
+  "date": "2026-11-30",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-regular-versus-smooth-target/verify_math_10134.py",
+  "spec_issue": {
+    "loophole": "The criterion permits formal proof or exact algebraic verification but does not identify the proposition either must establish. In particular, it neither requires a perfect base field nor says whether the resolution source must be regular or smooth over that field. For k=F_3(t), take X=Spec(k[x]/(x^3-t)). Eisenstein at t makes the coordinate ring a field, so the identity is a proper birational morphism from a regular scheme. After the field extension t=a^3, the reproduction computes that x-a has nilpotency index 3. Since this is also the base change of the function field, no integral smooth k-scheme can be birational to X: smoothness would force its function field to be geometrically reduced. Thus exact certificates for the regularity target do not establish the smoothness target, and the unrestricted smoothness interpretation is false, not merely harder. This is a defect in the stated acceptance criterion, not a claim that a pending verifier currently accepts either certificate.",
+    "proposed_fix": "Publish a versioned theorem statement that fixes the base-field scope, input class, dimension quantifier, morphism requirements, and source predicate. If the intended target is smoothness over the base, restrict to perfect fields or explicitly delimit the inputs over imperfect fields, at least by requiring generic smoothness. If the intended target is regularity over arbitrary characteristic-p fields, require regularity of the source rather than smoothness over the base. Bind acceptance to that exact theorem statement and distinguish certificates for individual inputs from proofs of the universal claim."
+  }
+}

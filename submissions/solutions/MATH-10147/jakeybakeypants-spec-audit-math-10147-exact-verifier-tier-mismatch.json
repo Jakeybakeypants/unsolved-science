@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10147",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of MATH-10147 (Carathéodory conjecture): identifies a tier/verifier mismatch where verification.adapter='exact_numeric_verifier' and criteria allow 'exact algebraic/numeric verification with zero approximation' for a universal theorem over all closed convex C^2 surfaces in R^3, demonstrates exact rational/float failure modes on triaxial ellipsoids and trivial instance gaming on x^4+y^4+z^4=1, notes underspecified 'twice-differentiable' regularity vs C^2 smoothness, and flags subfield misclassification under Dynamical Systems instead of Differential Geometry.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-math-10147-exact-verifier-tier-mismatch/verify_math_10147.py",
+  "spec_issue": {
+    "loophole": "MATH-10147 has three concrete specification defects. (1) Tier/verifier mismatch and universal-quantifier gaming: the problem is a universally quantified conjecture over the uncountable infinite-dimensional space of closed convex C^2 surfaces in R^3, yet verification.adapter is set to 'exact_numeric_verifier' (with pending repo verifiers/pending/math-10147) and verification.criteria permits 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. No finite exact numeric verifier can prove a universal claim over all surfaces—checking a single surface such as x^4+y^4+z^4=1 trivially yields 6 exact rational flat umbilics (>=2) while verifying nothing universally. Conversely, on a generic rational ellipsoid x^2/9+y^2/4+z^2=1, the true umbilics (+/-sqrt(45/8), 0, +/-sqrt(3/8)) are irrational: exact Fraction evaluation proves H^2-K > 0 at every rational surface point, while IEEE-754 float64 yields nonzero surface/curvature residuals, violating 'zero approximation'. (2) Underspecified regularity: 'convex, closed, and twice-differentiable surface' omits regularity (regular immersion/embedding without singular points) and continuity of second derivatives (C^2 vs mere twice-differentiability or C^{1,1}, where principal curvatures can jump across a seam and invert k1-k2 without an umbilic). (3) Misclassification: subfield is listed as 'Dynamical Systems' (mathematics__dynamical-systems) despite the source link explicitly pointing to #Differential_geometry.",
+    "proposed_fix": "Restrict verification.adapter and verification.criteria for MATH-10147 to formal theorem-proving only (Lean 4 / Coq / Isabelle formalization of the universal theorem), removing 'exact_numeric_verifier' and the 'exact algebraic/numeric verification' clause from criteria. Tighten the statement to specify a closed, convex, regular C^2-embedded (or C^2-immersed) surface in R^3 (or explicitly clarify the required smoothness class such as C^2 vs C^3/analytic and whether flat umbilics count). Finally, reclassify subfield from 'Dynamical Systems' to 'Differential Geometry' (or Geometry & Topology)."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Differential_geometry",
+    "https://en.wikipedia.org/wiki/Carath%C3%A9odory_conjecture"
+  ]
+}

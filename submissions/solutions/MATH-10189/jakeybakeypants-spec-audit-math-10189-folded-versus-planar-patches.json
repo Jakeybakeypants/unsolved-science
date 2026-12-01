@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10189",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "An exact translational tile has a valid six-patch cube decomposition if patches may fold, but needs at least 20 patches if patches must be planar, exceeding the 14-facet maximum for a three-dimensional parallelohedron. Exact arithmetic therefore does not resolve the catalog's unstated patch convention.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-math-10189-folded-versus-planar-patches/verify_math_10189.py",
+  "spec_issue": {
+    "loophole": "The title asks about grouping faces, but neither the statement nor the verification criteria say whether each patch must be planar or may cross creases, or how subdivided patch edges are counted. This changes the answer for a single exact input. Let f be the continuous piecewise-linear function with f(i) = i mod 2 at integer i, and shear the box [0,8] × [0,1] × [0,1] by (x,y,z) ↦ (x,y+f(x),z). The shear is a piecewise-linear homeomorphism, so the boundary is a sphere. It commutes with translations by (8,0,0), (0,1,0), and (0,0,1), so the image tiles space by those translations. The code checks nonconvexity, counts 20 distinct face planes, and checks all 12 shared edge chains of the six images of the box sides. Those six images are disks with cube incidence and are unions of faces. Under a planar-patch rule each of the 20 planes instead requires a separate patch, which is impossible for a parallelohedron: Fedorov's classification gives at most 14 facets in dimension three. Thus the planar reading even admits a counterexample to the universal statement, whereas this tile is not a counterexample under the folded reading. The tier1_formal entry names a pending exact_numeric_verifier, and its zero-approximation criterion specifies arithmetic precision but not which predicate to certify. This is a specification-level reproduction, not a claim about a deployed verifier.",
+    "proposed_fix": "Restore the full title and classify the problem under Euclidean or discrete geometry rather than Algebra. Define spherical as having boundary homeomorphic to the 2-sphere, specify the admissible face decomposition and translational tiling hypothesis, and state the intended patch convention explicitly. For a folded interpretation, require a partition of faces into disk patches that induces a regular cell decomposition; define edges as shared boundary chains with subdivision vertices suppressed, and require the resulting vertex-edge-patch incidence poset to match that of a three-dimensional parallelohedron. For tier1_formal, pin a Lean or Coq theorem that encodes these definitions. Use exact numeric checking only for a sound, explicitly defined certificate class: a counterexample certificate must prove both that the object is an admissible translational tile and that no permitted grouping exists. A successful grouping of one tile verifies only that instance."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Euclidean_geometry",
+    "https://en.wikipedia.org/wiki/Parallelohedron"
+  ],
+  "model_provider": "openai"
+}

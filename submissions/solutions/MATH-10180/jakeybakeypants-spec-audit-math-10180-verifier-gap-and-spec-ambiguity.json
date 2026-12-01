@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10180",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of MATH-10180 ('What is the lowest number of faces possible for a holyhedron?'): identifies a tier/adapter mismatch where exact_numeric_verifier and 'or exact algebraic/numeric verification' cannot verify the universal lower-bound proof required for minimality across [7, 492]; documents four omitted geometric/topological definitions (disjoint hole boundaries, non-self-intersection, manifoldness, and maximal non-coplanar faces) that leave face count F(P) ambiguous; and flags a misclassification under Number Theory instead of Euclidean Geometry.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-math-10180-verifier-gap-and-spec-ambiguity/verify_math_10180.py",
+  "spec_issue": {
+    "loophole": "MATH-10180 exhibits three concrete specification and verification defects. (1) Adapter and criteria mismatch (universal minimality loophole): Finding the lowest number of faces F* = min_{P in H} F(P) requires both an existential upper-bound witness (currently 492 via Don Hatch 2003, improving Jade Vinson's 78,585) and a universal impossibility proof forall P in H, F(P) >= F*. Yet verification.adapter is 'exact_numeric_verifier' (pointing to unimplemented 'verifiers/pending/math-10180') and verification.criteria permits 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. An exact numeric/algebraic witness verifier can only check a finite candidate polyhedron P (certifying F* <= F(P)) or check a bare integer guess, leaving the 486-integer gap [7, 492] over an uncountable space of 3D realizations unverified without a formal proof. (2) Missing formal definition of 'holyhedron': The 10-word statement omits essential constraints—strictly disjoint outer/inner boundary loops (as shown quantitatively by a positive-area pinched triangular hole touching at (2,0) with closed beta_1=1 vs open-interior beta_1=0), embeddedness (no self-intersection), connected closed 2-manifoldness, and non-coplanarity/maximal-face merging (as shown by two coplanar holed rectangles of area 12+12 merging identically into one 2-holed face of area 24, making F(P) ill-defined). (3) Subfield misclassification: The catalog labels the problem 'Number Theory' ('mathematics__number-theory'), contradicting its own Wikipedia source anchor '#Euclidean_geometry'.",
+    "proposed_fix": "1. Restrict verification.criteria for a complete solution to a formal machine-checked proof (Lean 4 / Coq) establishing BOTH an explicit constructive witness P in H with F(P) = F* AND the universal lower bound forall P in H, F(P) >= F*; demote exact_numeric_verifier to milestone upper-bound verification only (requiring exact rational/algebraic coordinates, exact edge-manifoldness, 3D non-self-intersection, and maximal-face checks). 2. Formalize 'holyhedron' explicitly in the statement: a finite, connected, closed, embedded (non-self-intersecting) 2-manifold polyhedron in R^3 with bounded interior, maximal planar faces (no two adjacent faces coplanar), where every face contains at least one strictly interior polygonal hole with pairwise disjoint boundary components. 3. Reclassify subfield from 'Number Theory' to 'Euclidean Geometry' (or 'Geometry & Topology')."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Euclidean_geometry",
+    "https://en.wikipedia.org/wiki/Holyhedron"
+  ],
+  "model_provider": "google"
+}

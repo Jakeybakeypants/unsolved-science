@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10199",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of MATH-10199 ('Convex uniform 5-polytopes - find and classify the complete set of these shapes'): identifies an unbounded-set completeness loophole and tier/verifier mismatch where exact_numeric_verifier can validate finite coordinate sets (including infinitely many members of doubly-infinite prismatic/antiprismatic families) without verifying classification exhaustiveness, alongside a subfield misclassification under Algebra instead of Euclidean/Discrete Geometry.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-math-10199-unbounded-set-verifier-mismatch/verify_math_10199.py",
+  "spec_issue": {
+    "loophole": "MATH-10199 has three concrete specification and verification defects. First, the problem asks to 'find and classify the complete set of these shapes' without excluding or parameterizing infinite families: as verified constructively in artifacts/verify_math_10199.py, there are infinitely many distinct convex uniform 5-polytopes across doubly-infinite families such as {p} x {q} x {} (degree 5) and Antiprism(p) x {q} (degree 6) for all integers p, q >= 3, making any unparameterized finite enumeration impossible unless restricted to irreducible/non-prismatic uniform 5-polytopes. Second, verification.tier ('tier1_formal') and verification.adapter ('exact_numeric_verifier' with pending repo verifiers/pending/math-10199) conflict with the universal completeness requirement: exact_numeric_verifier can check zero-approximation rational or algebraic uniformity on any arbitrary finite subset (demonstrated with 2 exact Fraction polytopes and 35 distinct vertex-transitive 5-polytopes), yet it cannot prove exhaustiveness or detect missing non-Wythoffian uniform 5-polytopes (the genuine open part of the problem). Third, the catalog misclassifies the problem under subfield 'Algebra' (mathematics__algebra) despite its Euclidean geometry source.",
+    "proposed_fix": "1) Restrict the classification target explicitly to non-prismatic (irreducible) convex uniform 5-polytopes up to isometry (or require a symbolic/parametric schema covering all infinite prism/duoprism/antiprism families). 2) Require a machine-checked formal proof (Lean 4 / Coq) of both uniformity and exhaustiveness—specifically bounding non-Wythoffian vertex figures—rather than permitting standalone exact_numeric_verifier checks of finite coordinate lists. 3) Reclassify subfield from 'Algebra' to 'Geometry' / 'Euclidean & Discrete Geometry'."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Euclidean_geometry",
+    "https://en.wikipedia.org/wiki/Uniform_5-polytope"
+  ]
+}

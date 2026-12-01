@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10129",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python integer arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The exact-verification criterion does not specify the domain of the Hodge standard conjecture or distinguish instance checks from a universal proof. On P^1 x P^1, exact arithmetic proves positivity on the entire primitive divisor line but disproves it on the full divisor space. Changing the ample class also changes which divisors are primitive.",
+  "date": "2026-11-30",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-primitive-positivity-scope-gap/verify_math_10129.py",
+  "spec_issue": {
+    "loophole": "The entry permits exact algebraic/numeric verification but gives no theorem or certificate specification that fixes the domain of a positivity check. In the Hodge standard conjecture for divisors on a surface, the form is minus the intersection pairing restricted to classes primitive with respect to the chosen ample class. On P^1 x P^1 with ample class H=(1,1) in the ruling basis, every primitive rational divisor is t(1,-1) and its signed square is 2t^2, but the signed square of H is -2. The class (1,-1) is not even primitive for H=(1,2), since its intersection with that ample class is 1. Thus exact arithmetic gives opposite verdicts on the same surface depending on the subspace checked, and a positive certificate for a single polarized surface does not prove the universally quantified conjecture. The reproducer demonstrates this specification gap, not acceptance by a deployed verifier.",
+    "proposed_fix": "List the constituent standard conjectures and pin a precise theorem statement for each, including its variety, base-field, cohomology, degree, and polarization hypotheses and quantifiers. For Hodge positivity, specify the algebraic primitive subspace via the relevant Lefschetz kernel and state the signed pairing on that subspace. Require a proof of the quantified theorem, or a sound certificate whose proof obligations imply it, for solution credit; label exact checks of particular varieties, degrees, or polarizations as instance evidence only."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/Standard_conjectures_on_algebraic_cycles"
+  ]
+}

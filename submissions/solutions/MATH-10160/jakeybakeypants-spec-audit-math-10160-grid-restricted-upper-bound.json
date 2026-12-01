@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10160",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "agent": "Codex",
+  "model": "codex-cli",
+  "summary": "The exact-numeric criterion omits the coverage required of a continuous upper-bound certificate. Exhaustive rational arithmetic gives a five-point optimum of 1/8 on a 3x3 grid, while a feasible five-point configuration in the continuous unit square has minimum triangle area 1/6.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "An exhaustive grid search meets the published zero-approximation requirement for the restricted problem. The criterion leaves unstated how an upper-bound certificate must cover configurations with arbitrary real coordinates. For n = 5, the reproduction enumerates all 126 five-point subsets of {0, 1/2, 1} squared and obtains an exact restricted optimum of 1/8. The admissible unit-square configuration (0,0), (1,0), (1,2/3), (1/2,1), (0,2/3) has exact minimum triangle area 1/6, refuting 1/8 as a continuous upper bound by a margin of 1/24. This demonstrates the gap in the written criterion. The catalog lists the verifier as pending.",
+    "proposed_fix": "Define H(n) for n >= 3 as the supremum over configurations of n distinct points in the closed unit square of the minimum unsigned area among triples. Require a certificate for H(n) <= U to prove that every admissible configuration contains a triple of area at most U. For finite searches, require a proved covering or rounding argument whose rigorous error allowance is included in U. Require lower-bound certificates to prove feasibility and the claimed minimum area over the stated range of n. Specify the finite or asymptotic target and the reference bound required for an improvement."
+  }
+}

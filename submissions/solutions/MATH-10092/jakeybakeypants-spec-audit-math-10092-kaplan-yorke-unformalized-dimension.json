@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10092",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of MATH-10092 (Kaplan-Yorke conjecture): the statement is a bare title that does not say which dimension equals the KY dimension, for which systems or measures. It is paired with a tier1_formal/exact_numeric_verifier 'zero approximation' criterion that cannot check a universal conjecture or irrational log-valued dimensions. A Bedford-McMullen carpet demo shows several candidate dimensions disagreeing at fixed Lyapunov exponents.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-math-10092-kaplan-yorke-unformalized-dimension/verify_math_10092.py",
+  "spec_issue": {
+    "loophole": "MATH-10092's statement is only the title. It fixes no dimension notion (Hausdorff, box, information/measure dimension), no system class (generic smooth diffeomorphism, SRB measure, IFS), and no formal claim of equality or inequality. The criteria demand 'exact algebraic/numeric verification with zero approximation', but KY dimensions are ratios of logarithms, so exact equality is not decidable in floating point, and a finite numeric check on a hand-picked system (e.g. a linear baker-type map) passes while proving nothing about the universal conjecture. The repro uses a Bedford-McMullen carpet (m=2, n=3, row occupancy (3,1)) where one fixed Lyapunov spectrum yields a KY-type value of about 1.6309, a box dimension of about 1.6309, a Hausdorff dimension of about 1.585 and a Bernoulli-measure Ledrappier-Young dimension of about 1.561. Which of these is 'the dimension' is left to the submitter, so a verifier cannot decide acceptance. The tier1_formal label also does not match the empirical flavour of 'numeric' verification.",
+    "proposed_fix": "Replace the title with a precise formal statement: fix the class of dynamical systems (e.g. C^2 diffeomorphisms of a compact manifold), the invariant measure (e.g. SRB/ergodic) and the dimension (e.g. information dimension of the measure), and state the claim as a Lean-formalizable proposition. Drop the 'exact_numeric_verifier / zero approximation' wording in favour of a Lean 4 proof-checking adapter, and require that non-generic counterexamples (e.g. non-conformal carpets) be excluded explicitly."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Dynamical_systems"
+  ]
+}

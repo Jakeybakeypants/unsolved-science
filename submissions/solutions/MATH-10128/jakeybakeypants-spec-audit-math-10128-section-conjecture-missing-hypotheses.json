@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10128",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "summary": "Spec audit of MATH-10128 (Grothendieck's Section Conjecture): the problem statement omits essential hypotheses (hyperbolicity g >= 2, char(k) = 0, geometric connectedness, etale pi_1, and conjugacy-class equivalence) so the literal statement is provably false for genus-0 conics and char-p curves, and pairs a universal conjecture with exact_numeric_verifier.",
+  "date": "2026-04-16",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-math-10128-section-conjecture-missing-hypotheses/verify_math_10128.py",
+  "spec_issue": {
+    "loophole": "MATH-10128 has five concrete mathematical and verification specification defects: (1) No falsifiable claim: the statement is a bare noun phrase ('Section conjecture on splittings of group homomorphisms...') rather than a proposition specifying bijection, injectivity, or surjectivity between rational points and sections. (2) Missing hyperbolicity constraint (genus g >= 2): applied literally to all complete smooth curves, the genus-0 anisotropic conic x^2 + y^2 - 3z^2 = 0 over Q has |X(Q)| = 0 (no primitive solutions mod 9), yet pi_1^et(X_Qbar) = 1 gives |Sections| = 1 != 0; similarly genus-1 curves with non-trivial Tate-Shafarevich group fail. (3) Missing char(k) = 0 hypothesis: over finitely generated fields of characteristic p > 0, e.g. y^2 = x^6 - t*x + 1 over F_5(t) (smooth genus 2 since f - x*f' = 1), purely inseparable points P = (t^(1/5), 1) in X(k^(1/5))\\X(k) yield extra sections via G_{k^(1/5)} ~= G_k that do not come from X(k). (4) Missing conjugacy equivalence and geometric connectedness / profinite continuous homomorphisms: sections must be continuous splittings taken modulo conjugation by the geometric fundamental group Delta = pi_1^et(X_kbar) (as illustrated by 1 -> Z/3Z -> S_3 -> Z/2Z -> 1 having 3 raw splittings vs 1 conjugacy class), and X must be geometrically connected so the short exact sequence exists. (5) Verifier mismatch: the spec sets verification.adapter = 'exact_numeric_verifier' for a universal algebraic-geometry conjecture with no finite numeric test vector.",
+    "proposed_fix": "Rewrite the statement as a precise, self-contained proposition: let k be a field finitely generated over Q (char(k) = 0), and let X/k be a smooth, projective (complete), geometrically connected algebraic curve of genus g >= 2. Prove or refute that the canonical map X(k) -> Sec(pi_1^et(X) -> G_k) sending a rational point to the Delta-conjugacy class of its decomposition group splitting (where Delta = pi_1^et(X_kbar) and sections are continuous profinite homomorphisms) is a bijection (Grothendieck's Section Conjecture). Replace verification.adapter = 'exact_numeric_verifier' with a Lean 4 / Coq formal-proof adapter matching tier1_formal."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Algebraic_geometry",
+    "https://en.wikipedia.org/wiki/Section_conjecture"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10184",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The verification criterion specifies exact arithmetic but does not state what the certificate must prove. An exact optimum over disks is universal yet provably suboptimal over convex covers: a rational polygon inside the optimal disk already exceeds the area of the universal unit square by 4813/250000.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-math-10184-exact-restricted-optimum-gap/verify_math_10184.py",
+  "spec_issue": {
+    "loophole": "The tier1_formal entry pairs exact_numeric_verifier at a pending path with a criterion that prescribes exactness but gives no problem-specific acceptance predicate. In particular, it does not require a global lower bound over all convex universal covers, as distinct from exact optimality within the submitted shape family. The distinction produces a concrete false solution claim: planar Jung's theorem makes the disk of squared radius 1/3 universal, and a diameter-one equilateral triangle forces any covering disk to have at least that squared radius. The script checks the triangle certificate and shows that this globally optimal disk within its family contains a rational 16-gon of area 254813/250000. Yet a unit square is universal by the coordinate-span bound and has area 1. Thus even an exact certificate of universality, exact area, and exact family optimality does not settle the catalog problem. This is a gap in the written criterion, not a claim that an implemented adapter accepts the certificate.",
+    "proposed_fix": "Use the full title 'Lebesgue's universal covering problem'. Keep Formal Sciences / Mathematics and identify discrete or convex geometry as the primary subject, with optimization as a secondary tag if supported. Define universal(K) for compact convex K in the Euclidean plane by quantifying over every nonempty compact set of diameter at most one and requiring an admissible isometric copy inside K; state whether reflections are allowed. Require a checked proof of both universal(K) and area(K) <= area(L) for every compact convex L satisfying the same universality predicate. For tier1_formal, bind Lean or Coq submissions to that theorem. Retain an exact numeric adapter as a solution route only if it checks a sound certificate for both obligations, including any reduction to finitely many cases. Otherwise, classify exact upper bounds and restricted-family optima as milestones."
+  },
+  "model_provider": "openai"
+}

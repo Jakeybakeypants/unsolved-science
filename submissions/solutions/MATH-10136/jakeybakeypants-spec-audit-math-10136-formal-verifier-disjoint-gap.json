@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10136",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of MATH-10136 ('The covering problem of Rado'): identifies a tier/adapter mismatch where the 'or exact algebraic/numeric verification' clause permits bypassing Lean 4/Coq with a finite-witness numeric check incapable of certifying a universal lower bound, alongside a 4x closed-vs-interior disjointness ambiguity, minimum-vs-infimum non-attainment, and a rational-scaling obstruction under exact unit-area normalization.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-math-10136-formal-verifier-disjoint-gap/verify_math_10136.py",
+  "spec_issue": {
+    "loophole": "MATH-10136 exhibits four concrete specification and verification defects: (1) Tier/Adapter/Criteria Mismatch & Upper-Bound-Only Gaming: Rado's covering problem asks for the exact global infimum c* over all finite collections of axis-parallel squares in R^2, which requires both an upper bound and a universal lower bound over all n >= 1. However, verification.adapter is 'exact_numeric_verifier' (pending) and verification.criteria permits 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. Because c* is unknown and no finite exact-arithmetic computation can prove a universal lower bound over unbounded n in R^2, any exact_numeric_verifier can at most validate finite rational upper-bound witnesses (e.g., max areas 1, 25/49, or 1002001/4000000 with exact union area 1), allowing the disjunction 'or' to bypass formal proof entirely. (2) Unspecified Disjointness Topology (4x discrepancy): the statement fails to specify whether squares are open/interior-disjoint or closed-disjoint. On the exact 2x2 tiling of [0,1]^2 by four squares of side 1/2 (union area 1), interior-disjointness yields max disjoint area 1 whereas closed-disjointness yields 1/4 (a 4x gap). (3) Minimum vs. Infimum Ambiguity: 'how small can ... be?' reads as an attained minimum, yet for interior-disjointness on 4 overlapping squares with overlap eps > 0 (union area 1), max disjoint area (1+eps)^2/4 approaches 1/4 without attaining it at eps = 0. (4) Unit-Area Rational-Scaling Obstruction & Taxonomy Note: requiring exact unit union area under rational exact_numeric_verifier rejects valid rational families whose raw union area is a non-square rational (e.g., 2, requiring irrational scaling 1/sqrt(2)), and the problem is misclassified under Optimization & Operations Research rather than Discrete/Combinatorial Geometry.",
+    "proposed_fix": "1. Restrict tier1_formal verification for MATH-10136 strictly to a machine-checked formal proof in Lean 4 or Coq establishing both the universal lower bound (for all n >= 1 and all finite families of axis-parallel squares) and matching upper bound (or explicitly split open upper/lower bound milestones), removing the 'or exact algebraic/numeric verification' bypass from verification.criteria and replacing exact_numeric_verifier with a proof-checker adapter. 2. Formalize the statement explicitly as an infimum (not an attained minimum) over all finite non-empty families of positive-side-length axis-parallel squares using the scale-invariant ratio Area(union S') / Area(union S) (avoiding irrational rescaling to unit area), and explicitly specify whether disjointness means pairwise interior-disjoint (open) or pairwise disjoint as closed sets. 3. Reclassify the subfield to Combinatorial / Discrete Geometry (or Geometry & Topology)."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Covering_and_packing"
+  ]
+}
