@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20577",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python 3.12"
+  ],
+  "model": "codex-cli",
+  "date": "2026-12-01",
+  "summary": "FORM-20577 leaves the target theorem and its quantifiers unspecified while allowing exact numeric verification under tier1_formal. The reproduction checks all 36 possible power-orbit types through order 8 with exact arithmetic, yet an explicitly verified order-11 regular semigroup falsifies the tested identity on 10 of its 11 elements.",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20577-exact-check-misses-quantifier/verify_form_20577.py",
+  "spec_issue": {
+    "loophole": "The title identifies a collection of problems in regular semigroup theory. The Formal Sciences classification and catalog statement leave the theorem, input class, and quantifiers unspecified. The tier1_formal criteria accept zero-approximation algebraic or numeric verification via the pending exact_numeric_verifier adapter without specifying what would make a finite computation sufficient for a universal claim. For a diagnostic claim, exact arithmetic certifies x^8 = x^848 for every element of every semigroup of order at most 8. The cyclic group of order 11 is regular and falsifies the identity on 10 elements. The construction works at any positive cutoff B by replacing 8 with B, replacing 840 with lcm(1,...,B), and choosing a prime group order greater than B. This demonstrates a gap in the published acceptance criteria using a diagnostic identity. The identity is a test case for the audit, and no claim is made about the source paper's questions or the pending adapter's behavior.",
+    "proposed_fix": "Create a separate entry for each selected regular-semigroup question and state its hypotheses, quantifiers, and exact acceptance target, including any restriction on cardinality. For a universal tier1_formal claim, require a kernel-checked proof of the pinned statement. Permit a finite exact certificate when the target has an explicit finite scope or when a checked reduction proves that the certified cases suffice for the full statement. For a counterexample, require an exact certificate of the hypotheses and the failure of the pinned conclusion."
+  },
+  "references": [
+    "https://doi.org/10.1007/s002330010100"
+  ],
+  "model_provider": "openai"
+}

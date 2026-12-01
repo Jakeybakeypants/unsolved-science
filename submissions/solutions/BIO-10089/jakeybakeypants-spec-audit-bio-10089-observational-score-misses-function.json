@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10089",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "BIO-10089 asks what the avian glycogen body does, but its tier2_simulation criterion for the docker_benchmark adapter requires baseline outperformance without specifying a functional endpoint or what evidence would identify a causal role. An exact counterexample gives two models with identical observable distributions and identical improvements over an illustrative prediction baseline, yet causal risk differences of 9/16 and zero. The artifact tests the written specification; it does not claim to have run the pending adapter or beaten a deployed baseline.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-bio-10089-observational-score-misses-function/verify_bio_10089.py",
+  "spec_issue": {
+    "loophole": "The Life Sciences / Biology entry, classified as Bioinformatics & Computational Biology, asks about the physiological function of an avian spinal cord structure. Its tier2_simulation / docker_benchmark criterion does not name a target observable, causal estimand, or evidence that could distinguish a functional effect from association. The reproduction enumerates two illustrative models with full observational support: one in which glycogen-body state G affects a putative physiological readout Y, and one in which G and Y share a latent cause and G has no effect. They have exactly the same joint law of (G,Y). A probability forecast based on G reduces population Brier loss from 1/4 to 175/1024 in both models, while the interventional risk differences are 9/16 and zero. This equivalence persists on fresh independent observational test data, so changing the seed does not resolve it. The supplied entry identifies no concrete scored baseline or dataset; the counterexample shows that its written criterion permits a benchmark that rewards association without testing function.",
+    "proposed_fix": "Define a problem-specific milestone for a named physiological endpoint, species and context. Specify the causal contrast, the hypotheses it must distinguish, and the evidence or explicit identification assumptions needed for that distinction. For a causal benchmark, score predictions against independent intervention outcomes or other evidence that identifies the prespecified contrast, using a published baseline, metric, uncertainty requirement and acceptance threshold. If only observational data or synthetic labels are available, retain tier2_simulation for a narrower prediction or simulation milestone and do not treat a passing score as establishing the organ's function."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_biology#Non-human_organs_and_biomolecules"
+  ],
+  "model_provider": "openai"
+}

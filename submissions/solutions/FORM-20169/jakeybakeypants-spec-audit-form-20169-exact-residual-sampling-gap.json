@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20169",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "Exact arithmetic does not establish that a quaternion differential equation holds throughout its domain. The repro checks a false polynomial solution that satisfies the initial condition and all three exact sampled residual checks, but has unit state error at t=1/4. The construction works for any prescribed finite set of check points when candidate degree is unrestricted.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20169-exact-residual-sampling-gap/verify_form_20169.py",
+  "spec_issue": {
+    "loophole": "The title identifies a topic in Formal Sciences / Mathematics / Algebra, but the catalog statement does not select a particular open claim from the paper. The tier1_formal criterion allows exact algebraic/numeric verification with zero approximation, yet neither the criterion nor the pending exact_numeric_verifier specifies what must be proved or where the equation must hold. Thus the published wording does not distinguish exact finite residual checks from verification of an identity. For the illustrative quaternion IVP q' = i*q + j - t*k, q(0) = 0, the exact solution is t*j. Adding h(t)*j, where h is proportional to the product of (t-s)^2 over the check points s, leaves both the initial condition and every checked residual unchanged when zero is among the points. For checks at 0, 1/2 and 1, the repro normalizes h(1/4) to 1 and obtains residual components (-8/3, -1) in the (j, k) basis at that unchecked point. This is a counterexample to sufficiency of a check allowed by the wording, not a report of acceptance by a deployed verifier.",
+    "proposed_fix": "Select an explicit open claim from the cited paper and state its quantifiers, coefficient class, multiplication order, time domain, regularity assumptions and initial or boundary conditions. For a general algorithm claim, require a proof of correctness over the stated input class. For an individual polynomial solution certificate, check the initial or boundary conditions separately and verify that every quaternion component of the residual is the zero polynomial. Exact point checks may replace coefficient checks only if the verifier establishes a residual degree bound D and uses at least D+1 distinct points. Publish the adapter's certificate contract; keep finite test suites without a completeness argument separate from tier1_formal acceptance."
+  },
+  "references": [
+    "https://doi.org/10.3934/dcdss.2021162"
+  ],
+  "model_provider": "openai"
+}
