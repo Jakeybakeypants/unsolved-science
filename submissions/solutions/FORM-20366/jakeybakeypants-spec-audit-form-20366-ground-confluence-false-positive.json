@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20366",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "A terminating left-linear rewrite system is Church–Rosser on every ground term but fails Church–Rosser on terms with variables. The artifact checks 93,665 ordered ground peaks exactly and exhibits an unjoinable open-term peak. The ground result holds at every depth, so the wrong theorem can be proved formally as well as checked numerically.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20366-ground-confluence-false-positive/verify_form_20366.py",
+  "spec_issue": {
+    "loophole": "The title places the entry in formal computer science, specifically term rewriting, but names several open problems rather than a particular conjecture. The Software Engineering label and generic statement do not supply the missing theorem. The tier1_formal criteria permit a proof or zero-approximation numerical verification without stating which term universe the judgment ranges over, and the exact_numeric_verifier is listed at a pending path. For the left-linear rules f(x) -> a and f(x) -> x over the signature consisting of constant a and unary f, every ground term and every ground descendant has the form f^n(a) and reduces to a. Ground confluence, hence ground Church–Rosser, holds without any depth bound. But the open term f(x) rewrites to the distinct normal forms a and x, so unrestricted Church–Rosser fails. An exact ground-only checker, or a formalization whose term type has no variable constructor, can therefore establish the wrong property without numerical error. The artifact demonstrates the semantic gap, not acceptance by a deployed verifier.",
+    "proposed_fix": "Extract one named conjecture per entry and publish its exact quantified statement, including the admissible signatures and rewrite systems, the substitution and context semantics, and whether the judgment covers ground terms or all terms with variables. Classify it under term rewriting or theoretical computer science. For tier1_formal, publish a fixed Lean 4 or Coq theorem and require a kernel-checked proof of that statement. Retain an exact numeric adapter only if its checked certificates are proved sound for that same statement. Add the two-rule system in the artifact as a regression: the ground judgment must be true and the unrestricted judgment false."
+  },
+  "references": [
+    "https://openalex.org/W1519333444"
+  ],
+  "model_provider": "openai"
+}

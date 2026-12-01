@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20275",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "An exact finite-point test can give a perfect score to the identity map as a purported C1 linearization of a polynomial hyperbolic saddle that has no local C1 linearization. The artifact reproduces 343 exact matches and checks the polynomial identity connecting the probe-matching saddle to the resonant counterexample. This demonstrates a gap in the published acceptance criteria, not a bypass of an implemented verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20275-exact-samples-miss-resonance/verify_form_20275.py",
+  "spec_issue": {
+    "loophole": "The title and Formal Sciences / Dynamical Systems classification identify a survey topic, but the statement selects no theorem or quantified conjecture. The tier1_formal criteria allow zero-approximation numeric verification, and the pending exact_numeric_verifier specifies no certificate or requirement that exact checks imply the local conjugacy claim. For L(x,y,z)=(4x,2y,z/2), let F_g=(4x,2y+x*g(z),z/2). For any finite rational probe set, take g(z)=z times the product of (1-z/s) over its distinct nonzero z-coordinates. Then F_g=L at every probe and DF_g(0)=L. Yet the exact polynomial shear (x,y+x*h(z),z), with h_j=g_j/(2-4*2^(-j)) for j != 1 and h_1=0, conjugates F_g to F_z, where g(z)=z. To see why F_z cannot be C1-linearized, suppose a local C1 diffeomorphism conjugates it to L. Normalize its derivative at zero to the identity by composing with the inverse derivative, which commutes with L. Its second component k vanishes on the local x-axis by backward iteration and differentiability (the factor is (2/4)^m after m steps), and on the local z-axis by forward iteration and continuity. For fixed small positive X,Z, the orbit from (4^(-n)X,0,Z) ends at (X,n*2^(-n)*XZ/2,2^(-n)*Z) and stays local. The initial k is O(4^(-n)) by differentiability at (0,0,Z), so the final k is O(2^(-n)) by conjugacy. But dividing its first-order expansion at (X,0,0) by n*2^(-n) gives the nonzero limit (XZ/2)*partial_y k(X,0,0), a contradiction. Exact agreement on all prescribed probes therefore cannot establish even existence of a C1 linearization in this smooth hyperbolic subclass. The repro checks 343 probes without claiming the pending adapter actually uses point sampling.",
+    "proposed_fix": "Replace the survey placeholder with a specific source conjecture or theorem, stating the Banach space and map classes, regularity, spectral assumptions, and whether the conclusion is a local C1 diffeomorphism conjugating a map to its derivative at the fixed point. Pin tier1_formal to a named formal statement and an explicit proof policy. Permit the exact numeric adapter only for a specified certificate whose soundness implies that statement; pointwise equalities alone should count only if a proved reconstruction theorem makes them sufficient and the certificate also establishes the required regularity and local invertibility. Otherwise use exact point checks as diagnostics, not as grounds for marking the problem solved."
+  },
+  "references": [
+    "https://doi.org/10.11606/issn.2316-9028.v6i2p375-384"
+  ],
+  "model_provider": "openai"
+}

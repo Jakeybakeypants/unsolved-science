@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20474",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The title's educational effectiveness claim is not identified by the catalog's tier1_formal / exact_numeric_verifier criteria. A synthetic 100-learner example has an exact 25-percentage-point paired gain and an exact sign-test p-value below 0.001, yet the same complete observed data admit causal effects from −25 to +75 percentage points.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20474-exact-gain-causal-ambiguity/verify_form_20474.py",
+  "spec_issue": {
+    "loophole": "The title describes a mathematics-education intervention: geometry is the instructional content, while strengthening creative thinking is an empirical claim about learners. The Formal Sciences / Mathematics / Applied Mathematics entry names no theorem or empirical estimand. Its tier1_formal criteria accept exact arithmetic or a formal proof without specifying what proposition must be checked, and the exact_numeric_verifier is listed as pending. Thus the written criteria do not rule out substituting an exactly certified within-group gain for an intervention effect. In the synthetic repro, all 100 observed baseline and treated follow-up pairs are held fixed. The exact gain is +25 percentage points (35 improve, 10 decline), but three untreated follow-up assignments give effects of +75, 0, and −25 points on that same cohort. The two extreme assignments attain the sharp bounds for this binary endpoint without further assumptions. The exact paired test cannot distinguish these worlds because it sees only the same observed pairs. This is a counterexample to the sufficiency of the written criteria, not a claim about the source paper's study design or a bypass of a deployed verifier.",
+    "proposed_fix": "Classify the entry under mathematics education and use an empirical verification tier if the intended claim is effectiveness. Specify the module version, learner population, comparator, follow-up, scoring rubric, and causal estimand. Require an identification design, such as randomized assignment with a prespecified intention-to-treat analysis, and specify how the analysis handles clustering at the assignment level, missing outcomes, and uncertainty. Set the effect-size and uncertainty thresholds before data collection. Use exact arithmetic only to check reproducible calculations, not as a substitute for identification. If the intent is instead to verify a formal property of the geometry tasks, state the precise theorem and hypotheses and bind the formal checker to that theorem without awarding credit for educational effectiveness."
+  },
+  "references": [
+    "https://doi.org/10.23887/jippg.v7i3.85173"
+  ],
+  "model_provider": "openai"
+}

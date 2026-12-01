@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20816",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-20816 ('Some open problems of geometric origin', doi:10.4171/ggd/1020): the catalog entry uses a 21-word boilerplate stub with no concrete mathematical problem extracted, leaves verifier_repo pending, pairs tier1_formal with exact_numeric_verifier, and allows exact finite numeric verification to bypass Lean 4 / Coq formal proofs.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20816-stub-statement-and-tier-mismatch/verify_form_20816.py",
+  "spec_issue": {
+    "loophole": "FORM-20816 exhibits three concrete specification flaws verified by artifacts/verify_form_20816.py. First, unformalized multi-problem stub: despite the plural title 'Some open problems of geometric origin' (doi:10.4171/ggd/1020), the statement is a 157-character (21-word) generic boilerplate template containing zero mathematical definitions, quantifiers, or target conjectures, and verifier_repo points to an unimplemented placeholder ('verifiers/pending/form-20816'). Second, tier/adapter contradiction: verification.tier is 'tier1_formal', yet verification.adapter is 'exact_numeric_verifier' (which cannot typecheck Lean 4 or Coq proofs) and verification.criteria permits a disjunctive bypass ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'). Third, soundness and representability loophole: exact zero-approximation numeric verification over bounded instances passes 5/5 (100%, max_err=0) on false universal geometric claims (e.g., Moser's disk-partition conjecture n=1..5 before failing at n=6, and Fermat prime constructible polygons k=0..4 before failing at k=5), cannot represent transcendental geometric invariants such as pi or arccos(1/3)/pi with zero rational approximation error (nonzero error >1e-8 for all q<=10000), and lets any submitter pass the criteria with a self-selected trivial identity (e.g., Euler's V-E+F=2 on the 5 Platonic solids, 5/5 exact pass).",
+    "proposed_fix": "Replace the boilerplate stub with a single, self-contained open problem extracted from doi:10.4171/ggd/1020 with explicit definitions, domain, and universal/existential quantifiers. Align verification.tier ('tier1_formal') with a formal proof checker adapter (Lean 4 or Coq) and remove the disjunctive 'or exact algebraic/numeric verification' clause from verification.criteria; if an auxiliary exact numeric subproblem is desired, specify a decidable finite/symbolic schema and implement its concrete verifier under verifiers/ before accepting submissions."
+  },
+  "references": [
+    "https://doi.org/10.4171/ggd/1020"
+  ]
+}

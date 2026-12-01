@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21078",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21078: the catalog entry has no concrete statement, yet is assigned tier1_formal with exact_numeric_verifier. The title's 'informal notions' and 'current knowledge on X' are not formalizable. Bounded exact certificates cannot distinguish finite from infinite decidable sets (repro shows a false positive), and the truth of knowledge-dependent statements flips with the literature year.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21078-informal-knowledge-unverifiable-exa/verify_form_21078.py",
+  "spec_issue": {
+    "loophole": "FORM-21078 pairs a title about statements on decidable sets X of N that 'contain informal notions and refer to the current knowledge on X' with tier1_formal, adapter exact_numeric_verifier, and criteria 'Formal proof (Lean 4/Coq) or exact algebraic/numeric verification with zero approximation'. (1) The statement field is a generic template and names no concrete set X, claim, or input format, so exact_numeric_verifier (verifier_repo is only 'pending') has nothing to check. (2) The notions are informal and the truth of 'current knowledge' statements depends on the state of the literature at a date, not on X. They cannot be stated in Lean/Coq, and the same payload flips truth between years (repro demo 2). (3) Any 'exact numeric' certificate is a bounded enumeration. Three decidable sets (empty, a finite set beyond 10^6, and an infinite set starting at 10^9) give identical zero-approximation certificates on [0, 10^6] although only two are finite. A bounded-range verifier therefore accepts the false claim 'X is finite' (repro demo 1). A contributor can also swap in a trivially formalizable surrogate (such as a bounded check) and claim a pass. The tier, adapter and criteria do not match the problem as titled.",
+    "proposed_fix": "Replace the template with one concrete, fully formal problem. Name a specific decidable X by an explicit program or Diophantine/recursive definition, and state a single closed claim such as finiteness, a bound, or a membership property. Define 'current knowledge' predicates only as dated, citable bibliographic claims and reclassify them as a literature-survey tier, not tier1_formal. Require a Lean 4/Coq proof of the exact formal statement; drop exact_numeric_verifier unless the claim is a finite, bounded computation with an explicit declared bound and schema. Add a pinned statement hash to the verifier repo."
+  },
+  "references": [
+    "https://openalex.org/W7015484277"
+  ]
+}
