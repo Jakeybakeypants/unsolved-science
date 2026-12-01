@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10476",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The statement omits a separability convention. With ANR taken in the category of all metrizable spaces and manifold taken to require second countability, it has a dimension-one counterexample: an uncountable topological sum of real lines. The script checks exact separation, symmetry, and diagonal witnesses; the spec issue gives the argument for the full space.",
+  "date": "2026-11-30",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-missing-separability-in-hypotheses/verify_math_10476.py",
+  "spec_issue": {
+    "loophole": "The catalog does not specify whether its ANRs must be separable. Under the all-metrizable ANR convention and the second-countable manifold convention, let X consist of pairs (a,t) with a an infinite binary sequence and t real. Give X the metric d((a,t),(b,s)) = 1[a != b] + |t-s|. The fibers are clopen copies of R. Bitwise XOR on the indices and translation on R act transitively by isometries. The covering dimension is exactly 1: refine open covers separately on each clopen fiber for the upper bound, and use any closed fiber for the lower bound. For the ANR property, in any closed embedding A of X into a metric space, write A_i for the image of the i-th fiber. The open sets U_i = {z : dist(z,A_i) < dist(z,A minus A_i)/3} are pairwise disjoint and contain their respective fibers. Each A_i is closed in U_i, so its real coordinate extends continuously over U_i by the Tietze extension theorem. Mapping that coordinate back into A_i gives a retraction on U_i, and the retractions combine on the union of the U_i. Thus X is a homogeneous metrizable ANR of dimension 1. Diagonalization shows there are uncountably many indices, and their fibers are disjoint nonempty open sets. A second-countable space cannot have such a family, since each member would require a distinct basis element. Hence X is not a second-countable manifold. This refutes the broader reading, not the intended separable conjecture.",
+    "proposed_fix": "Explicitly state the intended ANR category and manifold convention in the catalog and formal theorem. In particular, if manifolds must be second countable, require X to be separable metrizable (equivalently, second countable for metrizable X). Specify covering dimension and any further hypotheses required by the cited formulation. Require the formal acceptance target to use those exact definitions so that a result proved or refuted under a different convention cannot count."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Topology"
+  ]
+}

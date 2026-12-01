@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10479",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of MATH-10479 (Hilbert-Smith conjecture): the catalog statement omits the hypothesis that the manifold is connected, so it is false as written. The p-adic integers Z_p act continuously and faithfully on the disjoint union of Z/p^n (a 0-manifold), and Z_p is compact but not Lie. Repro: submissions/solutions/MATH-10479/artifacts/jakeybakeypants-spec-audit-missing-connectedness-padic-counterexample/verify_math_10479.py",
+  "date": "2026-01-15",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-missing-connectedness-padic-counterexample/verify_math_10479.py",
+  "spec_issue": {
+    "loophole": "The statement reads 'if a locally compact topological group has a continuous, faithful group action on a topological manifold, then the group must be a Lie group.' It omits the standard hypothesis that the manifold is connected (the usual form is: a locally compact group acting faithfully on a connected manifold is Lie), and it is also silent on dimension and on second-countability. As written it is refuted by a simple counterexample. Let G = Z_p (the p-adic integers, compact and totally disconnected, with arbitrarily small nontrivial subgroups p^k Z_p, hence not Lie). Let X be the disjoint union over n>=1 of Z/p^n, a countable discrete space, which is a 0-dimensional topological manifold. Z_p acts by a.(n,x) = (n, x + a mod p^n). The action is continuous because each stabiliser p^n Z_p is open. It is faithful because a nonzero a has finite valuation v and moves points at level v+1. Replacing X by X x R or X x S^1 gives positive-dimensional counterexamples, since the components are separate. The verification block (tier1_formal, exact_numeric_verifier, 'Formal proof or exact algebraic/numeric verification') therefore accepts a trivial formal disproof of the stated sentence as a 'solution', while the real open problem (connected manifolds, equivalently no effective Z_p action on a connected manifold) is not what is specified. The attached script checks the action axioms, faithfulness and non-Lie-ness on truncations for p=2,3,5,7.",
+    "proposed_fix": "Restate the problem precisely: 'Let G be a locally compact topological group acting continuously and effectively (faithfully) on a connected topological manifold M (finite-dimensional, Hausdorff, second countable). Then G is a Lie group.' Optionally note the equivalent reduction (Newman, Yang, Gleason-Yamabe): it suffices to show that no effective action of Z_p on a connected manifold exists. Specify the formal target (e.g. a Lean 4 statement with ConnectedSpace M, ChargedSpace/manifold structure, ContinuousSMul, FaithfulSMul, and conclusion that G admits a Lie group structure compatible with its topology). Also specify that counterexamples on disconnected manifolds do not count, and add a verifier that rejects a proof relying on a disconnected or 0-dimensional manifold."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/Hilbert%E2%80%93Smith_conjecture"
+  ]
+}

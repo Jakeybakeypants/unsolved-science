@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10485",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The exact-numeric verification criterion does not specify what an exact certificate must prove. A finite 2-complex has exactly trivial reduced integral homology but has universal-cover second Betti number at least 59. Exact ordinary homology therefore cannot certify the ambient asphericity required by the conjecture.",
+  "date": "2026-11-30",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-exact-homology-false-positive/verify_math_10485.py",
+  "spec_issue": {
+    "loophole": "The pending adapter's criterion permits exact algebraic/numeric verification with zero approximation but gives no soundness condition linking its output to asphericity. The presentation complex for x^2 = y^3 = z^5 = xyz exposes the gap: its ordinary cellular boundary has determinant -1, so every reduced integral homology group vanishes, yet the complex is not aspherical. The common element h is central because it is a power of each generator. Killing h gives the standard (2,3,5) triangle group A5, whose order-60 permutation image the script enumerates. The full group is perfect by the determinant calculation. Transfer to the central index-60 subgroup <h> sends h to h^60 and must be trivial because its source is perfect and its target abelian. Thus <h> is finite and the full group has finite order N >= 60. Its simply connected universal cover has Euler characteristic N and second Betti number N - 1, hence nonzero pi_2 by Hurewicz. This is a false positive for an exact ordinary-homology check of the ambient premise, not a counterexample to Whitehead's conjecture or a claim about the behavior of an implemented verifier.",
+    "proposed_fix": "Require a kernel-checked proof of the full quantified statement or an exact certificate checked by a procedure with a stated and proved soundness theorem. For a proposed counterexample, require an explicit connected subcomplex and certify both ambient asphericity and subcomplex nonasphericity. For a connected CW complex of dimension at most two, the relevant homological test is whether H_2 of the universal cover vanishes, not whether ordinary H_2 of the base vanishes. A cellular certificate can use the boundary over the integral group ring of the actual fundamental group, with injectivity certified for the ambient complex and a nonzero kernel element certified for the subcomplex. Report bounded computations as bounded results unless a proved reduction makes them exhaustive."
+  }
+}

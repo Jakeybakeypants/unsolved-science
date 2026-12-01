@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-10053",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-10053 (Kuiper cliff): an explanatory, observationally defined astrophysics question is bound to a tier1_formal exact_numeric_verifier with zero-approximation criteria, so no meaningful pass condition exists. The 50 AU anchor matches no Neptune resonance (2:1 is ~47.7 AU), and no observable or completeness correction is defined, so flux-limited detection alone can produce a 4-5x apparent fall-off. Repro script: submissions/solutions/PHYS-10053/artifacts/jakeybakeypants-spec-audit-formal-verifier-explanatory-question/verify_phys_10053.py",
+  "date": "2026-06-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-formal-verifier-explanatory-question/verify_phys_10053.py",
+  "spec_issue": {
+    "loophole": "PHYS-10053 asks 'why' the Kuiper belt object count falls off beyond 50 AU, yet its verification block requires a Lean 4/Coq proof or exact numeric verification with zero approximation (verifier_repo is a pending stub). Three concrete defects follow, each shown in the repro script. (1) Verifier/problem mismatch: the cliff is an empirical, survey-dependent phenomenon with no formal theorem to prove. The only zero-approximation artifact available is a rational identity such as (a_2:1/a_Neptune)^3 = 4 from Kepler's third law. That identity passes an exact check but does not explain the cliff, and the actual radius 2^(2/3)*a_N is irrational, so it cannot be certified with zero approximation. (2) Wrong anchor: the statement says 50 AU, but the 2:1 Neptune resonance is at ~47.7 AU and the period ratio at 50 AU is ~2.14, matching no resonance. Real data place the edge near 47-48 AU, so an acceptance threshold at 50 AU is ambiguous. (3) No observable defined: the statement gives no size/magnitude cut, no survey-completeness correction, and no choice among differential counts, cumulative counts or surface density. Because flux scales as D^2/r^4, a uniform population with cumulative slope 3.5 shows detected counts falling by a factor of ~0.21 from 40 to 50 AU with no real cliff, so any raw-count 'fall-off' is indistinguishable from a selection effect.",
+    "proposed_fix": "Reclassify the problem as an empirical/modeling problem (e.g. a tier with a simulation or data-fit verifier) instead of tier1_formal exact_numeric. Replace the statement with a testable target: reproduce the debiased radial surface-density profile of the classical Kuiper belt, using a named survey such as OSSOS with its published survey simulator and characterization, to within stated uncertainties, locating the edge at ~47-48 AU (not 50). Give the size cut, completeness model, binning and accepted figure of merit (e.g. a chi-square or likelihood threshold), and state whether explanations such as the 2:1 resonance truncation, a primordial edge, or a distant planetary body must be distinguished."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_physics#Astronomy_and_astrophysics"
+  ]
+}
