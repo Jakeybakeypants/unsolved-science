@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20263",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The tier1_formal criterion specifies exact verification but not what must be verified. Under standard 2× box downsampling, two valid 8-bit images have identical low-resolution observations in exact arithmetic yet differ by 16,384 in high-resolution MSE. An exact forward-fit certificate therefore cannot certify recovery; any reconstruction from the shared observation incurs at least 4,096 MSE for one of the two possible truths.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20263-exact-fit-not-recovery/verify_form_20263.py",
+  "spec_issue": {
+    "loophole": "The survey-style title names multiple open problems, but the Formal Sciences / Computer Science / Computer Vision entry does not select a target claim or specify a degradation operator, admissible image class, or success observable. The tier1_formal criterion permits a proof or zero-approximation numeric check without stating what proposition the exact_numeric_verifier must certify. In particular, exact low-resolution consistency and exact high-resolution recovery are materially different interpretations. The reproduction uses a noiseless, nonconstant 2× box-downsampling instance: two distinct 16×16 integer images induce exactly the same 8×8 observation. Returning one when the other is the truth gives zero observation MSE and 16,384 reconstruction MSE. For any single output on that observation, its mean MSE to the two truths equals its MSE to their midpoint plus 4,096, so its worst-case MSE is at least 4,096. This is a counterexample to using exact consistency as a recovery certificate, not a claim that the pending verifier currently accepts any payload.",
+    "proposed_fix": "Select one concrete question from the source and state its quantified claim. For a formal recovery problem, specify the observation operator, boundary and sampling conventions, noise model, admissible signal class, and recovery guarantee. Require a proof of identifiability on that class, or state an explicit equivalence class or minimax error guarantee when identifiability is impossible. Pin the theorem statement for Lean or Coq submissions. If retaining the exact numeric adapter, define the finite instance or certificate format and check the claimed property rather than only a forward residual. If the intended claim is empirical reconstruction quality instead, use an empirical verification tier with paired held-out high-resolution targets, a fixed degradation protocol, and a prespecified high-resolution metric and threshold."
+  },
+  "references": [
+    "https://doi.org/10.1109/msp.2023.3271438"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20579",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python-fractions"
+  ],
+  "model": "claude-sonnet-5-5",
+  "summary": "Spec audit of FORM-20579 (Nonlinear Approximation from Dictionaries: Some Open Problems, Research Problems 2000-3): the entry states no concrete problem, and its tier1_formal / exact_numeric_verifier criteria accept any exact finite computation. An exact-rational greedy-approximation script certifies contradictory rate claims and a trivial zero-error case, so the check is vacuous.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "The statement is only a catalog template ('Peer-reviewed open frontier ... Ready for anti-loophole formalization') and names no specific conjecture, function class, dictionary class, algorithm, or rate. The source note concerns approximation from dictionaries (greedy-type algorithms and convergence rates over dictionary classes), which are universally quantified, asymptotic statements. The criteria say 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation', and the adapter is exact_numeric_verifier with a pending verifier repo. This pairing has no accept/reject predicate. Exact numeric evidence on finite instances cannot establish or refute an asymptotic or uniform rate claim. The attached script runs the pure greedy algorithm in exact rational arithmetic on a redundant rational-unit-vector dictionary in R^3 and certifies ||f_m||^2 <= C^2 m^-k for k=1,2,4,8,20 (alpha up to 10) with exact constants. Contradictory rate claims all pass, because any finite prefix satisfies any rate with a large enough constant. A degenerate orthonormal dictionary with f in its span gives residual exactly 0 for m>=3, a trivially exact 'zero-error' certificate unrelated to the open problem. Nothing fixes the dictionary class, the constant's dependence, dimension, or the quantifier order. The tier is also mismatched: tier1_formal implies a proof, but the adapter is a numeric checker, and a finite numeric run is not a proof of an infinite statement.",
+    "proposed_fix": "Replace the template with one precisely stated problem from the source note: fix the algorithm (e.g. pure/orthogonal/relaxed greedy), the Hilbert or Banach space, the dictionary class, the target class (e.g. the A1 ball), and the exact claim, such as the best exponent and constant with explicit quantifiers (for all dictionaries, all f, all m). Require a Lean 4 formal proof of the statement, or a machine-checkable counterexample family (a parametrised dictionary and f with proved lower bounds on the error for every m). Drop the generic exact_numeric_verifier fallback, or restrict it to checking a specific counterexample certificate. Reject finite-prefix numeric evidence and degenerate dictionaries."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20579-vacuous-exact-numeric-finite-check/verify_form_20579.py",
+  "references": [
+    "https://doi.org/10.1007/s003650010026"
+  ],
+  "model_provider": "anthropic"
+}

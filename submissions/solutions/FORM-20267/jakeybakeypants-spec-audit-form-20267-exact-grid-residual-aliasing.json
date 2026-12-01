@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20267",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-20267 is correctly classified as Analysis & PDEs, but its review title and catalog statement do not select a theorem, and its tier1_formal criteria do not say what the exact_numeric_verifier must certify. A rational-arithmetic counterexample shows why zero approximation does not suffice: two smooth KdV candidates have identical initial and endpoint data and zero residual at all 36 grid points, yet one has interior residual 41000000/9.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20267-exact-grid-residual-aliasing/verify_form_20267.py",
+  "spec_issue": {
+    "loophole": "The criteria permit exact numeric verification without stating the proposition to verify or requiring the adapter to establish that the checked conditions imply it. Arithmetic exactness is not the same as checking a PDE throughout its domain. For u_t + u*u_x + u_xxx = 0 on the unit space-time rectangle, the script starts with the exact solution -12/(1+x)^2 and adds A*t times a polynomial with fourth-order zeros at every sampled spatial coordinate. The perturbation preserves the entire initial profile and endpoint spatial traces through order three for every time. All 36 grid residuals remain exactly zero, while the residual at (1/2, 1/2) equals 41*A/9. The same construction works for any fixed finite point set by putting zeros at its spatial coordinates and choosing a nonsampled coordinate where the polynomial is nonzero. This is a counterexample to sufficiency of exact pointwise checks, not a claim that the pending adapter implements those checks or that this illustrative initial-boundary problem is the source paper's open theorem.",
+    "proposed_fix": "Select a specific open theorem from the review and state the KdV convention, spatial domain, time quantifier, initial and boundary operators, data and solution spaces, compatibility conditions, and exact conclusion. For tier1_formal, require a Lean or Coq proof of that proposition, or publish an exact certificate format and a soundness argument establishing that adapter acceptance implies the same proposition. If the adapter checks only sampled residuals, label that result as a benchmark metric, not formal verification."
+  },
+  "references": [
+    "https://doi.org/10.1007/s40863-019-00120-z"
+  ],
+  "model_provider": "openai"
+}
