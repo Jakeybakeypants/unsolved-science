@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21197",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-21197 (wind speed estimation at partially sampled/unsampled locations). The tier2_simulation/docker_benchmark criterion ('fixed-seed benchmark container objectively beating the public baseline') specifies no metric, data, split or baseline, and permits a fixed seed. A pure-stdlib repro shows a lookup-table container regenerating the fixed-seed held-out targets gets RMSE 0, below the noise floor, while failing on fresh seeds.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "The verification criterion for PHYS-21197 is only 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline.' It does not define (a) the dataset or data-generating process, (b) the error metric (RMSE, MAE, CRPS, etc.), (c) the 'public baseline' (IDW, kriging, persistence, a specific ML model), (d) the train/test split, or (e) the spatial holdout protocol separating 'partially sampled' from 'unsampled' locations. Because the benchmark is explicitly fixed-seed and the container runs on contributor_local compute, a submission can regenerate or embed the held-out targets and return them. In the repro, a synthetic wind field with 60 stations and 40 unsampled test locations is generated with seed 0. Inverse-distance weighting (the baseline) gets a nonzero RMSE near the 0.5 observation-noise floor, while a 'Memorizer' lookup table of the seed-0 test targets gets RMSE exactly 0.0, which is below the irreducible noise floor and therefore impossible for any honest estimator. The same artifact, evaluated on 200 fresh seeds (new station and test locations), is worse than the IDW baseline on almost all of them. So the criterion rewards seed memorization and test leakage, not spatial wind-speed estimation, and says nothing about generalization to unsampled sites.",
+    "proposed_fix": "Specify a concrete benchmark in verifiers/pending/phys-21197: a fixed public real-station wind dataset (e.g. ERA5 or MERRA-2 reanalysis plus station observations) and a named baseline (IDW and ordinary kriging with fixed hyperparameters). Hold out the test targets and keep them private on the verifier side, or at least draw them from a verifier-side secret seed. Use spatially blocked cross-validation or leave-station-out splits, with separate scores for partially sampled and fully unsampled sites. Fix the metric and require a margin over the baseline, with confidence intervals over many verifier-chosen seeds. Reject outputs whose error falls below the known observation-noise floor, and forbid network or file access to the test labels."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21197-fixed-seed-memorization-wind-benchm/verify_phys_21197.py",
+  "references": [
+    "https://doi.org/10.1016/j.enconman.2025.119555"
+  ]
+}

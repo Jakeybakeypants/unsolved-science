@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21195",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python stdlib"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The published criterion does not name an observable, allowing opposite rankings for the same reproducible framework simulation. A positive-stiffness square spring network exactly matches the reference hydrostatic energy curve and beats the baseline on bulk modulus, yet has 99% shear-modulus error versus the baseline's 25%. This is a counterexample to the published specification, not a claimed pass against the pending adapter.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21195-bulk-score-hides-shear/verify_phys_21195.py",
+  "spec_issue": {
+    "loophole": "The broad title is consistent with Computational Materials Science, but neither it nor the statement selects a target observable. The tier2_simulation criterion asks for reproducibility and an objective improvement over a public baseline without specifying the load cases, metric, or baseline artifact. The docker_benchmark record points to a pending verifier, so the published record does not resolve those choices. In the reproduction, a unit-area square spring framework with axial and diagonal stiffnesses ka and kd has isotropic-dilation energy (ka + 2 kd) times the squared linear dilation, but small-strain shear modulus kd. Consequently, even the entire noiseless dilation curve cannot identify the shear response. Against the same reference, the same candidate beats the baseline on bulk error (0% versus 16.67%) and loses on shear error (99% versus 25%), with roughly 100 times the reference shear compliance. Neither containerization nor additional hydrostatic test points resolve this ambiguity.",
+    "proposed_fix": "Extract one concrete modeling task from the source and publish the reference structures, load cases, boundary conditions, strain and modulus conventions, versioned baseline outputs, and exact acceptance thresholds before enabling docker_benchmark. If the task claims to predict in-plane linear elasticity, evaluate independent volumetric, deviatoric normal, and shear responses, with separate error limits so a bulk improvement cannot compensate for a failed shear prediction. If the intended target is hydrostatic response only, explicitly limit the claim to that observable and do not treat the result as identifying the elastic response."
+  },
+  "references": [
+    "https://doi.org/10.1098/rsta.2018.0220"
+  ],
+  "model_provider": "openai"
+}

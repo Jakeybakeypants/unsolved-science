@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21208",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of PHYS-21208 ('Open questions on the transfer of chirality'): the specification lacks a concrete target observable, omits joint yield/conversion constraints, leaves stage-1 kinetic/screening models non-identifiable against autocatalytic symmetry breaking, and points to a pending verifier without quantitative acceptance criteria.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21208-chirality-transfer-metric-gaming/verify_phys_21208.py",
+  "spec_issue": {
+    "loophole": "PHYS-21208 wraps a multi-topic 2021 perspective paper (DOI 10.1038/s42004-021-00614-y) under a generic statement and a pending verifier (verifiers/pending/phys-21208) with four concrete specification loopholes demonstrated in verify_phys_21208.py: (1A) Yield-unconstrained enantiomeric excess gaming: because no minimum conversion or chiral yield constraint is specified, selective depletion in kinetic resolution yields ee > 99.5% while total chemical yield collapses below 0.13%. (1B) Unbounded amplification ratio: measuring chirality transfer as ee_prod / ee_cat diverges above 9900x when Frank-type autocatalysis amplifies a racemic-level seed fluctuation (ee_seed = 1e-4) to ee > 99%. (2) Stage-1 screening non-identifiability: genuine catalyst-directed asymmetric induction (Model A, ee_cat = 1.0) and achiral catalysis plus autocatalytic symmetry breaking of a 1e-4 impurity/fluctuation (Model B) produce identical single-endpoint screening observables (ee = 0.80 at t*). (3) Observable conflation: without specifying chromatographic ee vs chiroptical rotation/[g-factor], Horeau-effect nonlinearity inflates apparent ee derived from specific rotation by >40% relative to true molar ee.",
+    "proposed_fix": "Replace the generic perspective summary with a single formal benchmark problem from 10.1038/s42004-021-00614-y and implement an executable verifier in verifiers/pending/phys-21208 that enforces: (1) a concrete primary observable (chromatographic molar enantiomeric excess ee alongside isolated chemical yield Y, requiring joint optimization such as effective chiral yield Y * ee >= threshold and Y >= Y_min); (2) statistical controls against stochastic symmetry breaking / trace chiral contamination (multiple independent runs from racemic controls, plus catalyst-ee sweep testing to bound amplification vs genuine linear induction); (3) multi-timepoint kinetic trajectory validation so Model A and Model B mechanisms are identifiable; and (4) explicit prohibition of substituting uncalibrated optical rotation or g-factor ratios for molar ee without nonlinear calibration."
+  },
+  "references": [
+    "https://doi.org/10.1038/s42004-021-00614-y"
+  ]
+}

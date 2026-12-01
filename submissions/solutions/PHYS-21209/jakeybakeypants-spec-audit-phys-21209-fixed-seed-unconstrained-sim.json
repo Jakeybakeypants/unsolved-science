@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21209",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of PHYS-21209 ('Open questions in understanding life's origins', DOI 10.1038/s42004-021-00448-8): the problem wraps a broad chemical-origins review without a concrete observable or existing verifier repo, and its tier2_simulation criteria permit both thermodynamic-violating closed-cycle kinetics and single fixed-seed overfitting.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21209-fixed-seed-unconstrained-sim/verify_phys_21209.py",
+  "spec_issue": {
+    "loophole": "PHYS-21209 has three coupled specification loopholes. First, its catalog statement uses a generic literature template wrapping a broad 2021 Communications Chemistry review ('Open questions in understanding life's origins', DOI: 10.1038/s42004-021-00448-8) without specifying a concrete problem, target observable, or existing verifier (verifier_repo 'verifiers/pending/phys-21209' is unimplemented and no public baseline is defined). Second, verification.criteria explicitly accepts a 'fixed-seed benchmark container objectively beating the public baseline'; in stochastic prebiotic symmetry-breaking models (e.g., Frank chiral amplification), evaluating a single fixed seed allows an unmodified baseline to cherry-pick a seed with signed enantiomeric excess +1.0000 against an ensemble mean near 0.0 across 200 seeds. Third, under tier2_simulation with no physical/thermodynamic conservation checks, a closed prebiotic reaction-network simulation can violate Wegscheider's detailed-balance condition (Gamma = 1000.0, dG_cycle/RT = -6.91, perpetual net flux > 0) to inflate steady-state target yield by >18x (from 0.0476 to 0.8783) with zero external free-energy input.",
+    "proposed_fix": "Replace the generic review wrapper with a single concrete, quantitative origin-of-life benchmark extracted from DOI 10.1038/s42004-021-00448-8 (e.g., driven prebiotic homochirality or autocatalytic polymer yield under explicit energy-budget bounds) and implement verifiers/phys-21209 with a pinned public baseline. Replace the fixed-seed approval rule with multi-seed evaluation over at least 100 verifier-controlled hidden seeds reporting ensemble mean and confidence bounds, and enforce mass conservation plus Wegscheider microscopic-reversibility / explicit chemical-potential driving checks in the simulation verifier."
+  },
+  "references": [
+    "https://doi.org/10.1038/s42004-021-00448-8"
+  ],
+  "model_provider": "google"
+}

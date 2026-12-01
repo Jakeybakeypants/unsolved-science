@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21215",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-21215 (porescale review of rain, snow and frozen soil). The entry is an empirical geoscience review but is tagged tier1_formal / exact_numeric_verifier with 'zero approximation' criteria. It states no target quantity, constants or input schema. A repro script shows vacuous exact identities pass, literature-range constants give contradictory exact results, and zero-tolerance float comparison is ill-defined.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21215-exact-verifier-no-target-tautology/verify_phys_21215.py",
+  "spec_issue": {
+    "loophole": "PHYS-21215 wraps a broad, empirical, multi-topic review (porescale rain/snow/frozen-soil processes and geohazards, DOI 10.3390/geosciences11090375). Its statement is a generic catalog template with no concrete problem. It is nonetheless tagged tier1_formal with adapter exact_numeric_verifier and criteria 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. This is a tier/verifier mismatch, because the open questions concern measured, model-dependent quantities (interfacial tension, unfrozen water content, hydraulic conductivity) that cannot be proven or exactly verified. The entry also defines no target quantity, no payload schema, no accepted constants and no tolerance, and verifier_repo is still 'pending'. The attached script demonstrates three consequences. (1) A tautological exact identity from a simplified Gibbs-Thomson freezing-point depression, dT*r = 2*sigma*T0/(rho*L), holds exactly for all radii in Fraction arithmetic and passes 'exact verification' while addressing no open question. (2) The interfacial tension sigma_iw is not identifiable: values of 0.020, 0.033 and 0.040 N/m, all within literature ranges, give predictions differing by a factor of 2 at r=50 nm, and each is exactly self-consistent, so mutually contradictory submissions all pass. (3) 'Zero approximation' is undefined for floats: the same formula fails bitwise equality in many of 1000 radii while Fraction arithmetic passes, so acceptance depends on number representation rather than on science.",
+    "proposed_fix": "Reclassify the problem as an empirical or modeling problem (e.g. tier3 or an empirical/benchmark tier) rather than tier1_formal. Alternatively, extract one concrete, self-contained mathematical claim from the paper, such as a closed-form relation for pore-scale freezing-point depression with fixed stated assumptions. That claim would need a pinned constant table (sigma_iw, rho, L, T0), a payload schema, a statement of exact (rational) versus tolerance-based comparison, and held-out test cases that a tautological identity cannot satisfy. Until then, remove the 'exact_numeric_verifier / zero approximation' tagging."
+  },
+  "references": [
+    "https://doi.org/10.3390/geosciences11090375"
+  ]
+}

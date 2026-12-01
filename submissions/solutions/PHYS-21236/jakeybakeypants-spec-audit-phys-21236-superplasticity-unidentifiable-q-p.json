@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21236",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python-stdlib"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-21236 (superplasticity of metallic alloys). The entry has no concrete problem, observable or numeric tolerance, and its tier3_hybrid_lab / protocol_peer_review verifier is pending. A stdlib-only script shows that activation energy and grain-size exponent are unidentifiable from a narrow test matrix, and that apparent Q differs by a factor m between constant-stress and constant-strain-rate analyses.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "The statement is a generic catalog template ('Ready for anti-loophole formalization') with no defined target quantity. The criteria ('reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review') name no observable, parameter, tolerance, dataset or alloy. The verifier is the unreviewed 'verifiers/pending/phys-21236'. Three exploits follow. (1) Unidentifiability: in the superplastic law rate = A*sigma^(1/m)*d^-p*exp(-Q/RT), a test matrix at one temperature and one grain size cannot separate A, Q and p. The repro shows Q=120 kJ/mol, p=2.0 and Q=310 kJ/mol, p=0.3 reproduce the data to ~1e-16 relative error (Jacobian rank 2 of 4), while a full T x d design gives rank 4 and rates differing by a large factor. A 'reproducible in-silico screening' therefore passes physically contradictory parameter sets. (2) Conflated observables: apparent activation energy at constant stress equals Q, but at constant strain rate it equals m*Q. For m=0.5 the two differ exactly 2x. Because the criteria do not say which is meant, both pass. (3) Tier/verifier mismatch: tier3_hybrid_lab requires lab confirmation, yet compute_runs_on is contributor_local and the adapter is free-form expert review. Nothing machine-checkable binds the claim, so a fixed-seed fit or a narrative can be accepted without a lab result.",
+    "proposed_fix": "Replace the template with a concrete problem taken from the source paper (doi 10.4028/www.scientific.net/msf.838-839.13). Name one alloy, one microstructure state and one target (for example m at a stated strain rate and temperature, or Q at constant stress, with the observable stated explicitly). Require a test matrix with at least 3 temperatures, 3 grain sizes and 5 strain rates, supplied as raw data. Require reported parameters with confidence intervals and a Jacobian-rank or profile-likelihood identifiability check. State the acceptance tolerance numerically, for example Q within 10% of a held-out dataset. Ship a real verifier that refits the submitted raw data on hidden test conditions, and give the expert-review adapter a rubric with objective pass/fail items."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21236-superplasticity-unidentifiable-q-p/verify_phys_21236.py",
+  "references": [
+    "https://doi.org/10.4028/www.scientific.net/msf.838-839.13"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21191",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "In a synthetic liner-failure risk benchmark, a lookup table scores zero Brier loss on a public fixed-seed panel and beats even the true conditional probabilities. Its expected loss is strictly worse on independent realizations of the same scenarios. The published criteria permit this benchmark design, and the reproduction demonstrates the specification gap without assuming a deployed verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21191-fixed-seed-outcome-memorization/verify_phys_21191.py",
+  "spec_issue": {
+    "loophole": "The title identifies landfill liner failure as a risk-analysis problem in Environmental Science, but the tier2_simulation criteria for the pending docker_benchmark accept improvement on a fixed-seed benchmark without requiring evaluation outcomes to be inaccessible to contributors. If the public seed and simulator determine the scored outcomes, a container can return precomputed 0 or 1 values keyed by scenario ID. The reproduction uses 10,000 synthetic scenarios with true failure probabilities of 1% or 5%. The table achieves zero public Brier loss and beats the oracle baseline that returns the true probabilities. Conditional on any memorized table, its expected Brier loss on independent realizations exceeds the oracle's by the mean squared difference between the table values and the true probabilities. A proper scoring rule and a strong baseline therefore still reward memorization under the permitted public-seed design.",
+    "proposed_fix": "For a probability-prediction benchmark, define the physical liner-failure endpoint, time horizon, scenario distribution, and permitted predictor inputs. Require the docker_benchmark verifier to lock the submitted container before generating or selecting held-out evaluation realizations with seeds and labels outside the container. Give the container only the permitted scenario inputs. Keep public fixed-seed runs for local reproduction and score both the locked submission and the frozen baseline on the same held-out realizations using a prespecified proper scoring rule and an uncertainty-aware improvement threshold."
+  },
+  "model_provider": "openai"
+}

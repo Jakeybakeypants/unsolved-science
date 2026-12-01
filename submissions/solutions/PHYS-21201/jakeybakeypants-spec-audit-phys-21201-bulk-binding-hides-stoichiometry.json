@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21201",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python fractions.Fraction"
+  ],
+  "model": "codex-cli",
+  "summary": "PHYS-21201 leaves the endpoint for protein–nanocluster interactions unspecified. The reproduction constructs two equilibrium models with identical bulk binding curves at every titration dose. At one matched dose, 90.0% versus 49.5% of clusters carry protein, and 0% versus 40.5% carry two proteins.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21201-bulk-binding-hides-stoichiometry/verify_phys_21201.py",
+  "spec_issue": {
+    "loophole": "The title and Physical Sciences / Materials Science classification identify a protein–nanomaterial topic, while the statement leaves the quantity to verify undefined. The tier3_hybrid_lab criteria for protocol_peer_review require reproducible screening and allow either experimental confirmation or expert review at stage two, with no rule tying the evidence to the claimed observable. A submission can screen a model with one binding site on every cluster and use a matching bulk titration as evidence for per-cluster occupancy. A population with half inactive clusters and half clusters with two independent sites of the same affinity produces exactly the same free and bound protein concentrations at every dose, including under protein mass balance. At 100 nM total clusters and 180 nM total protein, both models bind 90 nM protein, yet the double-occupancy fractions are 0% and 40.5%. More bulk titration points or replicates cannot distinguish these populations. The script proves the ambiguity in the published criteria without assuming a particular adapter implementation.",
+    "proposed_fix": "Specify the protein, nanocluster preparation, assay conditions, and endpoint for each concrete claim. For ensemble binding claims, define the bulk observable and its acceptance tolerance. For per-cluster stoichiometry or occupancy-distribution claims, require an independently calibrated measurement that resolves occupancy, with prespecified uncertainty and acceptance thresholds, or an analytical identifiability argument whose assumptions are independently supported. Clarify whether expert review certifies an analytical result or evaluates empirical evidence, and require qualifying measurements before awarding experimental confirmation."
+  },
+  "model_provider": "openai"
+}

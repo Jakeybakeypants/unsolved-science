@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21235",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python fractions.Fraction"
+  ],
+  "model": "codex-cli",
+  "summary": "The beam-energy-scan entry leaves the observable and inference assumptions unspecified. An exact rational counterexample gives two baryon-conserving event models with identical accepted net-proton distributions and opposite accepted net-baryon fourth-to-second cumulant ratios.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21235-proton-baryon-cumulant-ambiguity/verify_phys_21235.py",
+  "spec_issue": {
+    "loophole": "The title identifies a broad topic in high-energy nuclear physics. The catalog statement and tier1_formal criteria specify neither a target observable nor a theorem linking measured and inferred quantities. A submission could satisfy the stated exactness criterion by calculating the accepted net-proton C4/C2 and reporting it as the accepted net-baryon C4/C2. In the reproducer, each event contains four protons and four neutrons globally, with uncounted particles outside acceptance and zero antiparticles. Two models have the same complete accepted net-proton distribution, proton C4/C2 of -1/2, and mean accepted neutron count of 2. Their accepted net-baryon C4/C2 values are -1/2 and +1/2. Any exact check using only the proton distribution therefore gives identical evidence for two opposite baryon signs. Repeating the construction at any scan energy leaves the sign undetermined there. This demonstrates a gap in the written criteria. The adapter's runtime behavior was not tested.",
+    "proposed_fix": "State a concrete target and define the particle species, net-count convention, acceptance, event selection, scan energies, and cumulant estimator. For a net-baryon target inferred from proton observations, require explicit response assumptions and an identifiability result or bounds supported by independent constraints. Include the paired event models as a regression case and require the verifier to report an undetermined baryon sign when given only their shared proton distribution. Use the formal tier and exact adapter for a specified theorem or exact model calculation. For a claim about collision data, require a defined dataset and a verification criterion that accounts for statistical and systematic uncertainty."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.nuclphysa.2017.04.018"
+  ],
+  "model_provider": "openai"
+}

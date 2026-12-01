@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21252",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-21252 (dynamical ion correlations in polymer/membrane electrolytes review): the entry has no concrete observable or threshold. Its tier3_hybrid_lab/protocol_peer_review criteria let lab confirmation be replaced by expert review. A stdlib-only script shows that Nernst-Einstein and true Onsager transference numbers rank electrolytes oppositely.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21252-undefined-transference-observable/verify_phys_21252.py",
+  "spec_issue": {
+    "loophole": "The catalog statement is a generic template wrapping a review article (doi:10.1021/acs.jpclett.5c02006). It defines no measurable quantity, system, concentration or temperature, reference dataset, tolerance, or pass threshold. The verification criteria ('reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review') contain zero numeric tokens, and the 'or' lets the stated lab stage be replaced by expert opinion. verifier_repo is a 'pending' placeholder, so tier3_hybrid_lab/protocol_peer_review is effectively unfalsifiable. The topic itself, dynamical ion correlations, is where distinct observables are routinely conflated. The uncorrelated Nernst-Einstein/NMR transference number t_NE = Ls+/(Ls+ + Ls-) differs from the true Onsager transference number t_true = (L++ - L+-)/(L++ + L-- - 2L+-). The repro builds two physically valid (positive-definite Onsager matrix) electrolytes where A beats B under t_NE (0.30 vs 0.20) but loses under t_true (0.214 vs 0.227). A threshold of 0.25 passes A under one definition and fails it under the other. In 200 random physical electrolytes, a substantial fraction of pairs are ranked oppositely by the two metrics. A submitter can therefore report whichever definition favors their candidate and still satisfy the literal criteria.",
+    "proposed_fix": "Replace the review-level statement with one concrete, closed problem. Name the observable (for example the true cation transference number from Onsager coefficients in a specified reference frame, plus ionicity sigma/sigma_NE). Fix the electrolyte family, salt concentration, temperature and reference-frame convention. Supply a held-out reference dataset or simulation protocol with numeric tolerances and pass thresholds. Make lab confirmation mandatory (AND, not OR) with named measurement protocols (e.g. Bruce-Vincent plus electrophoretic NMR), or downgrade the tier to an honestly expert-reviewed one. Replace the pending verifier_repo with an executable checker that rejects submissions that do not state the definition used."
+  },
+  "references": [
+    "https://doi.org/10.1021/acs.jpclett.5c02006"
+  ]
+}

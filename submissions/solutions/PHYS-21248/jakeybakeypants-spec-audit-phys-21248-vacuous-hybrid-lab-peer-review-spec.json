@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21248",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python-numpy"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-21248 (defects and defect-mediated engineering of 2D materials). The entry is a generic template with no concrete problem. The criteria 'lab confirmation OR expert review' let a tier3_hybrid_lab item pass with no lab data. The in-silico stage defines no observable, and the verifier is pending. Contradictory claims about the same defect pass equally.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21248-vacuous-hybrid-lab-peer-review-spec/verify_phys_21248.py",
+  "spec_issue": {
+    "loophole": "PHYS-21248 wraps a broad review title ('challenges and open questions') in a catalog template and states no concrete, falsifiable problem. (1) The criteria read 'in-silico/analytical screening followed by experimental lab confirmation or expert review'. Logically this is stage1 AND (lab OR expert), so a tier3_hybrid_lab problem is satisfied by expert review alone with zero experimental data (the repro enumerates the truth table). (2) The in-silico stage defines no material, defect type, observable, reference data, tolerance, or seed, so any screening function returning True qualifies. (3) The adapter protocol_peer_review has verifier_repo 'verifiers/pending/phys-21248' (no verifier exists), and compute_runs_on is contributor_local, so outputs are self-reported. (4) Defect observables are ambiguous. For a neutral S vacancy in MoS2 the same total energies give formation energies of about 2.70 eV (S-rich) versus 1.25 eV (Mo-rich), a 1.45 eV spread (half the formation enthalpy of about -2.9 eV). The spread comes only from an unspecified chemical-potential reference. Charge state and Fermi level, and supercell size (a/L finite-size error), add further freedom. Contradictory claims therefore both pass.",
+    "proposed_fix": "Replace the template with one concrete problem drawn from the source paper (doi 10.3762/bjnano.17.31), for example the formation energy and charge-transition levels of a named defect in a named 2D host. Specify the chemical-potential limits, charge states, Fermi-level reference, supercell convergence threshold, functional, and tolerance against a fixed benchmark dataset. Make the lab stage mandatory (AND, not OR) with a pre-registered protocol and measurable acceptance threshold, or downgrade the tier to expert-review only. Ship the verifier in place of the 'pending' repo and require hidden test cases so that results are not self-reported."
+  },
+  "references": [
+    "https://doi.org/10.3762/bjnano.17.31"
+  ]
+}

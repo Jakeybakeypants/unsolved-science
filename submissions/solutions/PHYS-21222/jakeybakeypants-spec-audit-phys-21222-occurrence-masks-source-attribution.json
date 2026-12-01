@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21222",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python standard library"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "Exact-arithmetic counterexample for PHYS-21222: a fixed-seed dioxane occurrence model scores zero held-out concentration error in two observationally identical worlds, yet its attribution to one source is wrong by 80 percentage points in one world.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21222-occurrence-masks-source-attribution/verify_phys_21222.py",
+  "spec_issue": {
+    "loophole": "The title names both origin and occurrence, but the tier2_simulation / docker_benchmark criterion requires only reproducibility and a baseline win. It does not specify which observable or scientific claim must be tested. The title and supplied classification (Physical Sciences / Environmental Chemistry & Pollution) make a downstream mass-balance benchmark plausible, but a downstream concentration score cannot by itself validate origin. The repro uses two nonnegative upstream loads that mix before sampling and constructs two worlds with identical recorded operating signals, flows, and downstream concentrations on all 64 rows. The hard-coded split model beats a training-mean baseline and even the best constant on the held-out concentrations, with exactly zero MSE in both worlds. Its claimed 90% source-A share is correct in one world and 80 percentage points wrong in the other. Any estimator restricted to these observations must incur at least 40 percentage points of source-share MAE in one of the worlds. This is an identifiability failure that persists under reseeding, not a claim that the pending verifier has been run or that the synthetic loads describe German water supplies.",
+    "proposed_fix": "Define separate acceptance criteria for occurrence and origin. For occurrence, publish the prediction target, units, baseline, metric, improvement threshold, and held-out sampling protocol, and scope a passing container to occurrence only. For origin, define the source contribution estimand, require source-discriminating observations or independently justified identifying constraints, and score source-share accuracy separately on identifiable benchmark cases. Include paired cases with identical downstream observables but different true shares; require abstention or an uncertainty interval covering the admissible shares on those cases. Label recovery of simulated source shares as simulation evidence, not as empirical attribution for German water supplies."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.coesh.2022.100391"
+  ],
+  "model_provider": "openai"
+}

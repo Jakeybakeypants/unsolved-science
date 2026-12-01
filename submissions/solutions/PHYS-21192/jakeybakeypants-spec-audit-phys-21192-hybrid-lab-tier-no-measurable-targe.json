@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21192",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-21192 (CZTSSe from annealed co-sputtered precursors): the tier3_hybrid_lab / protocol_peer_review verification names no measurable target, makes the lab stage optional ('lab confirmation OR expert review'), and points to a pending verifier stub. A repro script shows lab-free submissions and physically impossible efficiency claims (-5% to 200%) are all accepted.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21192-hybrid-lab-tier-no-measurable-targe/verify_phys_21192.py",
+  "spec_issue": {
+    "loophole": "PHYS-21192 is tagged tier3_hybrid_lab with adapter protocol_peer_review, and its criteria read: 'Two-stage validation: reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review.' Three defects follow. (1) The second stage is a disjunction, so 'expert review' alone satisfies it. A submission with no experiment passes, and the lab requirement implied by the tier name is not enforced. (2) The criteria contain no measurable quantity: no absorber composition, annealing temperature or atmosphere, efficiency, Voc/Jsc/fill factor, bandgap, secondary-phase fraction, tolerance, or reference to the source paper's open questions. The repro gate never reads the claimed value, so 1001 claimed efficiencies from -5% to 200% are all accepted, including values that violate the Shockley-Queisser limit. (3) The 'in-silico / analytical screening' stage has no defined observable, so any script that reruns deterministically counts as reproducible. The verifier_repo is a pending stub, so nothing executable checks any of this. The statement is the generic catalog template and does not extract a concrete open question from the 2018 paper.",
+    "proposed_fix": "Replace the free-text criteria with a concrete, machine-checkable target extracted from the source paper, for example: absorber composition ranges (Cu/(Zn+Sn), Zn/Sn, S/(S+Se)), annealing profile, and a measured device metric such as certified efficiency with a stated uncertainty and threshold. Make the second stage a conjunction: lab data (raw J-V, EQE, XRD/Raman, composition) with provenance must be supplied, and expert review is added on top of it, not as an alternative. Define the in-silico stage by an observable, such as a predicted bandgap or defect formation energy compared with a reference within a stated tolerance. Add physical bounds, reject values outside [0, SQ limit], and ship a real verifier in place of the pending stub."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.solener.2018.04.024"
+  ]
+}

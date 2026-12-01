@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21234",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions.Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The tier1_formal criteria for 'Open questions about the effects of ground warming on infrastructure' specify how to verify an answer but not which physical claim to verify. An exact two-layer heat-conduction example holds surface warming, basal temperature, bulk thermal resistance, and boundary heat flux fixed while reversing layer order doubles thaw depth from 1/3 to 2/3 m and modeled settlement from 1 to 2 cm.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21234-layer-order-thaw-ambiguity/verify_phys_21234.py",
+  "spec_issue": {
+    "loophole": "The Climate Science & Climate Change entry calls for a proof or zero-approximation calculation via exact_numeric_verifier but names no observable, physical instance, or proposition. This lets a contributor choose an unstated physical input that changes the answer while retaining an exact certificate. In the repro, two initially frozen 1 m columns have the same two half-meter layers, with conductivities 1 and 3 W/(m K). Both have an initial uniform temperature of -1 C and are heated to a steady state with surface +1 C and base -1 C. The columns have identical bulk resistance (2/3 m^2 K/W) and final conductive flux (3 W/m^2), yet reversing layer order shifts the zero isotherm from 1/3 m to 2/3 m. Under the same stipulated 3% vertical strain in the thawed material, the respective settlements are exactly 1 and 2 cm. The code verifies an ambiguity in the written specification; it does not claim that a pending adapter accepted either answer or that this idealized strain law predicts field settlement.",
+    "proposed_fix": "Publish a named proposition or versioned benchmark instance before accepting solution claims. For an exact steady-state thaw or settlement task, fix the ordered stratigraphy and conductivity law, initial and boundary conditions, the thaw criterion, and, if settlement is scored, the mechanical law and loading assumptions. Specify the observable, units, and certificate checks; for this toy class the adapter can check boundary values, interface continuity and flux balance, and the zero-isotherm location against the published inputs using rational arithmetic. If only bulk measurements are given, ask for a bound over an explicitly defined admissible class rather than a unique depth or settlement. Reserve tier1_formal for the stated mathematical model; validate field predictions separately with observations and uncertainty-aware criteria."
+  },
+  "references": [
+    "https://doi.org/10.1038/s44284-024-00151-4"
+  ],
+  "model_provider": "openai"
+}

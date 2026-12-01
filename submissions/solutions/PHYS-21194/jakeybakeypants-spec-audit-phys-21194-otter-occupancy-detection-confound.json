@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21194",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python fractions"
+  ],
+  "model": "codex-cli",
+  "summary": "PHYS-21194 names a broad Neotropical otter ecology and biogeography topic under Physical Sciences, with Environmental Science and Conservation & Biodiversity as its field and subfield. Its tier2_simulation criterion and pending docker_benchmark adapter leave the scientific target and scored observable unspecified. An exact two-site counterexample shows that a model reversing the true occupancy ranking can improve expected single-visit detection Brier score from 0.17 to 0.16 while worsening expected occupancy Brier score from 0.24 to 0.36. The artifact demonstrates a specification-level failure under an admissible illustrative benchmark design. It was not executed in this audit.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21194-otter-occupancy-detection-confound/verify_phys_21194.py",
+  "spec_issue": {
+    "loophole": "The title and statement leave multiple scientific questions open, and the criterion asks only for reproducibility and improvement over a public baseline. If an otter distribution benchmark uses single-visit detections to score an occupancy claim, the observation probability at each site is the product of occupancy and conditional detectability. The two occupancy maps (0.8, 0.4) and (0.4, 0.8), paired with detectabilities (0.25, 0.5) and (0.5, 0.25), both predict detection probabilities (0.2, 0.2). Under independent sites they induce the same full distribution of single-visit detection records, so tools that score only those detections cannot distinguish the maps even with arbitrarily many comparable sites. Against the illustrative baseline that predicts detection probability 0.3 at both sites, either map improves expected detection Brier by 0.01. If the first map is true, the second map scores 0.36 on occupancy against the baseline's 0.24 and reverses the site ranking. A fixed seed or a reproducible Docker run cannot resolve this observational equivalence.",
+    "proposed_fix": "Define a single benchmark question and name the estimand, surveyed population, spatial unit, season, and observation process. For site occupancy in tier2_simulation, have the adapter generate held-out sites with evaluator-controlled seeds, keep latent occupancy labels private, and score submitted site occupancy probabilities against those labels with a proper scoring rule. Freeze the baseline, test scenarios, and required improvement before submissions. For a field-data benchmark based on detection histories, specify repeat visits within a closure period or independently calibrated detectability, state the observation-model assumptions, and limit scientific claims to what the design identifies. If single-visit data are the intended benchmark input and detectability is uncalibrated, frame the task as detection prediction."
+  },
+  "references": [
+    "https://doi.org/10.1007/s13364-017-0333-1"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21247",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The title asks about the origin of natural gas in the Upper Austrian Molasse Basin, but the published verification criterion does not require a benchmark to distinguish competing origins. An exact isotope mass-balance counterexample shows two models with identical methane amounts and bulk methane carbon-isotope ratios, zero isotope error versus an illustrative baseline's 14/3 per mil squared, and opposite dominant sources. Their microbial fractions differ by more than 59 percentage points at every sample.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21247-isotope-fit-origin-ambiguity/verify_phys_21247.py",
+  "spec_issue": {
+    "loophole": "The Physical Sciences domain is compatible with the topic, but the title describes basin-specific petroleum geochemistry, while the Chemical & Process Engineering label and generic statement identify no engineering objective or testable origin claim. The tier2_simulation and docker_benchmark pairing can make a score reproducible, but the stated criterion only requires beating a public baseline; it does not define the target observable, constrain source signatures independently, or require source attribution to be identifiable. The script constructs a methane-amount and bulk carbon-isotope benchmark permitted by that wording. Two globally fixed pairs of microbial and thermogenic signatures produce exactly the same measurements at three samples by isotope and methane mass balance. Both beat the illustrative baseline, yet one gives roughly 16–24% microbial methane and the other roughly 76–84%. Even a held-out sample with those same observables in the illustrated range cannot distinguish the two models. This is a counterexample to the published criterion, not a claim that the pending adapter accepted a submission or that either model describes the basin.",
+    "proposed_fix": "Extract one basin-specific source-attribution question from the paper and publish the data, sample splits, estimand, baseline, and acceptance metric. If the task is source attribution, independently constrain the source signatures and require evidence that the permitted model and observations identify the claimed source fractions at a specified tolerance. Add independently justified discriminating measurements or constraints where necessary, propagate their uncertainty, and accept an identified interval rather than a point or dominant-source claim when the admissible interval straddles 50%. Add the two-model fixture as a verifier regression test: the score may certify observable prediction, but must not certify source attribution for both incompatible models. If the task is solely prediction of measured quantities, narrow the title and verification claim accordingly."
+  },
+  "references": [
+    "https://doi.org/10.1007/s00501-011-0037-9"
+  ],
+  "model_provider": "openai"
+}

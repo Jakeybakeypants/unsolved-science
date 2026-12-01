@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21254",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-21254: the tier2_simulation/docker_benchmark criteria ('fixed-seed benchmark objectively beating the public baseline') name no concrete observable, baseline, metric or held-out seeds, so a seed-keyed solver can beat the baseline on the fixed seed while being worse on fresh seeds.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21254-fixed-seed-baseline-overfit/verify_phys_21254.py",
+  "spec_issue": {
+    "loophole": "The statement is a catalog template with no concrete problem about gas-phase molecule/cluster interaction dynamics. The criteria require a 'fixed-seed benchmark container objectively beating the public baseline', but define no observable, reference value, metric, tolerance, or baseline, and the verifier is only 'pending'. With one public fixed seed, a submission can hardcode a correction that cancels that seed's Monte Carlo noise. The repro uses a toy hard-sphere cross-section estimator (N=200): the seed-keyed solver has ~0 error on the fixed seed, beating the honest baseline, but its RMSE on 400 fresh seeds is worse than the baseline's (about sqrt(2) times). Fixed-seed scoring therefore rewards overfitting, not physics, and runs locally (contributor_local), so the container cannot be trusted either.",
+    "proposed_fix": "Replace the template with a concrete problem from the source paper: a named observable (e.g. a rate coefficient or cross-section), an analytic or literature reference with tolerance, and a pinned baseline with a numeric score. Score on hidden seeds drawn by the verifier at grading time with a statistical criterion (mean error over many seeds with confidence interval), and run the container verifier-side rather than contributor_local."
+  },
+  "references": [
+    "https://doi.org/10.1038/s42004-022-00646-y"
+  ]
+}

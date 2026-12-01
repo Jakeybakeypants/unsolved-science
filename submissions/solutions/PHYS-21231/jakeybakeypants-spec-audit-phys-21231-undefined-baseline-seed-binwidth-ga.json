@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21231",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-21231 (internal tidal waves and floating plastic debris): the tier2_simulation / docker_benchmark criteria ('beat the public baseline' with a fixed-seed container) define no baseline, observable, binning, seed policy, or significance test. A stdlib-only repro shows a no-op candidate beats the baseline by seed cherry-picking, and that the ranking of two models flips with the unspecified bin width.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21231-undefined-baseline-seed-binwidth-ga/verify_phys_21231.py",
+  "spec_issue": {
+    "loophole": "PHYS-21231 pairs an open-ended literature frontier (observational evidence and open questions on internal tidal waves concentrating and transporting floating plastic) with tier2_simulation / docker_benchmark and the criterion 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline.' The verifier_repo is 'verifiers/pending/phys-21231', so no public baseline exists. Nothing defines (a) the baseline model or its score, (b) the scored observable (surface concentration, convergence-zone enrichment, or net transport/flux are conflated), (c) the spatial binning or resolution, (d) the seed policy or ensemble size, or (e) a significance test. Repro (pure stdlib): (1) with identical null physics, the best of 200 seeds beats a seed-0 baseline on peak concentration factor even though the mean difference is pure noise, so a no-op candidate 'objectively beats' the baseline. (2) A narrow convergence line holding 30% of particles and a broad zone holding 60% swap rank between 50 bins and 5 bins, so the winner is set by a free analysis parameter. (3) A uniform-field baseline scoring 1.0 is beaten more than 5x by any clustering, so the unspecified baseline can be made arbitrarily weak. The criteria also require no comparison to the observational data in the source paper (doi 10.3389/fmars.2021.621062), and compute_runs_on is contributor_local, so results are not independently reproducible.",
+    "proposed_fix": "Publish the baseline (code, parameters, observed data and score) in verifiers/pending/phys-21231 before accepting submissions. Define one observable explicitly, for example enrichment of particle density within a stated distance of the internal-wave convergence line relative to the domain mean, at a fixed stated bin width or kernel bandwidth. Score over a verifier-chosen hidden ensemble of at least 100 seeds, with the same seeds used for baseline and candidate. Require a paired significance test (for example a 95% bootstrap confidence interval of the improvement above 0 and above a minimum effect size). Also require validation against the field observations in the source paper, and run the verifier on maintainer infrastructure rather than contributor_local."
+  },
+  "references": [
+    "https://doi.org/10.3389/fmars.2021.621062"
+  ]
+}

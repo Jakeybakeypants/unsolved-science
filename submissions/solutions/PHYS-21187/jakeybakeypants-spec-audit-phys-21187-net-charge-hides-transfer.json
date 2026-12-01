@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21187",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "Two charge-balance models give exactly the same net droplet charge at every time but differ by more than tenfold in cumulative forward charge transfer. The published two-stage criteria do not require an observable that distinguishes the models, so lab reproduction of the net charge curve cannot confirm a claim about the transfer mechanism.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21187-net-charge-hides-transfer/verify_phys_21187.py",
+  "spec_issue": {
+    "loophole": "The title 'Liquid slide electrification: advances and open questions' names a research area, not a testable claim. Neither the generic statement nor the Physical Sciences / Engineering / Biomedical Engineering label specifies whether success means predicting net droplet charge or identifying forward interfacial transfer. The tier3_hybrid_lab criteria for protocol_peer_review require reproducible screening followed by lab confirmation or expert review, but do not specify which observable must be confirmed. For a droplet with net charge q, take forward current I0 - alpha*q and passive return current beta*q. Then dq/dt = I0 - (alpha + beta)*q, so even a noiseless continuous net-charge trace identifies only the sum, not the two rates. The artifact compares self-limiting forward transfer with no return against constant forward transfer with a resistive return. After 2.5 s both yield 19.999092 pC net, yet the forward transfers are 19.999092 and 200 pC. Thus an experiment repeating only the screening observable could confirm the net-charge prediction while providing no evidence for the claimed transfer mechanism. This is a gap in the published criteria, not a demonstrated bypass of an implemented verifier.",
+    "proposed_fix": "Split the review entry into scoped questions and classify this one under soft-matter or interfacial physics unless a specific biomedical system is part of the claim. For a net-charge prediction, specify the liquid and substrate, slide conditions, charge-sensing location and timing, and an uncertainty-aware acceptance threshold; limit credit to that observable. For a forward-transfer or mechanism claim, also define the electrical boundary and require an independently calibrated return-current measurement or a controlled change to the return path that gives distinguishable predictions. Require the screening stage to demonstrate identifiability from the proposed measurements and the lab stage to test the discriminating observable. Expert review can validate an analytical result or assess the protocol, but should not substitute for experimental evidence of an empirical mechanism."
+  },
+  "references": [
+    "https://doi.org/10.1039/d4sm01289e"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21211",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions.Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The rough-bed river review is appropriately classified under Water Resources & Hydrology, but the tier1_formal criterion and exact_numeric_verifier adapter do not specify a predictive test. A rational-arithmetic example gives zero calibration error for two resistance laws across three roughness levels, yet the laws predict Darcy friction factors that differ by 36% at a new depth on the same reaches.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21211-exact-fit-stage-blindness/verify_phys_21211.py",
+  "spec_issue": {
+    "loophole": "The criterion requires zero approximation but names no target observable, calibration and test split, or flow-stage coverage. In the wide-channel, steady uniform-flow model, calibration at one depth identifies the resistance at that depth but not its depth dependence, even if bed roughness varies across reaches. The exact example holds topography and energy slope fixed within each reach and compares a stage-independent Manning coefficient with a stage-independent Darcy friction factor. Both reproduce the same three calibration velocities exactly at 1 m depth and satisfy the same force-balance relation. At depth (5/4)^6 m, the Manning closure gives 5/4 of the Darcy closure's velocity and 16/25 of its Darcy friction factor. An exact calibration check or proof of force-balance consistency cannot distinguish the two. This is a counterexample to the sufficiency of such checks, not a claim that the pending adapter has accepted a submission.",
+    "proposed_fix": "Select a concrete prediction task from the review. Define the target, for example Darcy friction factor f = 8 g R S_f / U^2 with specified reach averaging, hydraulic radius R, and energy slope S_f. Declare which topographic and hydraulic quantities are available at inference time, and do not provide the measured target velocity as a predictor when it is used to compute the reference friction factor. Require frozen models and held-out stages spanning relative submergence; also hold out whole reaches if claiming transfer across rivers. Publish the empirical loss, baseline, acceptance threshold, and treatment of measurement uncertainty. Use an empirical verification tier for predictive skill; reserve tier1_formal and the exact adapter for a separately stated mathematical claim under explicit assumptions."
+  },
+  "references": [
+    "https://doi.org/10.1002/esp.6016"
+  ],
+  "model_provider": "openai"
+}

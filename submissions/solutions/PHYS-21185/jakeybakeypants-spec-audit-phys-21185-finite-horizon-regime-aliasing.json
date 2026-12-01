@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21185",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python 3.12"
+  ],
+  "model": "codex-cli",
+  "summary": "Two deterministic ecological population models agree exactly through 512 updates but have different long-run outcomes. A decline-only forecast earns zero held-out prefix RMSE and beats a last-observation baseline on data from the persistent model, while falsely predicting a collapse. The repro demonstrates a scoring rule permitted by the published criteria.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21185-finite-horizon-regime-aliasing/verify_phys_21185.py",
+  "spec_issue": {
+    "loophole": "The title concerns long-lived transients in ecological models, and the Environmental Science and Ecology classification fits that subject. The catalog statement leaves the scientific target unspecified. The tier2_simulation criteria allow a reproducible simulation or fixed-seed container that beats a public baseline without defining the observable, horizon, score, or relationship between the score and the long-run ecological claim. The docker_benchmark path is listed as pending. The repro gives a concrete counterexample under a permitted prefix-RMSE benchmark. Two scalar ecological maps agree at every scored time, yet one tends to zero and crosses the collapse threshold of 0.125, while density compensation in the other yields a stable positive equilibrium of 0.4375. A model fitted to two observations of the persistent population beats a last-observation baseline with zero held-out error and still predicts collapse. The identical observations make the long-run outcome unidentifiable from the scored prefix, even with exact arithmetic and deterministic replay.",
+    "proposed_fix": "State the ecological prediction the benchmark rewards and bind the adapter to a versioned model suite, initial conditions, observables, baseline, and scoring rule. For a benchmark that distinguishes transient regimes from persistent ones, include matched-prefix systems with independently established asymptotic outcomes and require a score for those outcomes or for threshold-crossing probabilities over a declared follow-up window. Define how the score handles right-censored episodes and what information the solver receives. If the supplied observations admit multiple outcomes, allow a prediction that reports this ambiguity or supply model equations, longer observations, or perturbation data that distinguish the cases. Require separate evidence for asymptotic claims, such as an invariant-region or stability certificate under the stated model assumptions."
+  },
+  "model_provider": "openai"
+}

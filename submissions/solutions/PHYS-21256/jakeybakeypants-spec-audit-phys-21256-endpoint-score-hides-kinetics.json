@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21256",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "PHYS-21256's published criteria leave the scientific observable and baseline undefined. An illustrative endpoint benchmark gives two reversible kinetic models identical scores and a 0.05 improvement in absolute error over the illustrative baseline, despite more than a 200-fold difference in mean dwell time and an early-time occupancy gap above 0.21.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21256-endpoint-score-hides-kinetics/verify_phys_21256.py",
+  "spec_issue": {
+    "loophole": "Open Questions on the Origin of Life (OQOL) names a broad research topic. Its Physical Sciences / Physics & Astronomy / Biophysics classification leaves the system and observable unspecified. The tier2_simulation tier and docker_benchmark adapter with a pending verifier path supply an execution format, while the criterion to reproducibly beat a public baseline leaves the baseline, loss, observation times, and target claim undefined. An endpoint-only score is consistent with that wording. Starting from state 0 in a reversible two-state model, the state-1 occupancy is a/(a+b) times (1 minus exp(-(a+b)t)). At t=1, any total rate s greater than -log(0.75) permits strictly positive rates a and b that yield occupancy 0.25. The repro constructs two members of that family that tie at zero endpoint error and beat an illustrative baseline with 0.05 error, yet differ by more than 200-fold in mean state-1 dwell time. The score cannot identify the kinetics even with noiseless data and exact reproducibility. This is a counterexample to the published criteria's sufficiency using an illustrative benchmark. The supplied entry identifies the verifier as pending.",
+    "proposed_fix": "Define one concrete biophysics question under the catalog title and state whether the claim concerns endpoint occupancy, kinetics, or another observable. Publish the benchmark contract and pin the baseline implementation, data, initial conditions, units, scoring rule, and acceptance threshold. For a kinetic claim under the reversible two-state model, require measurements at multiple distinct positive times or dwell-time data. Specify sampling and uncertainty tolerances and check that the design can distinguish rates over the allowed parameter range. For a claim about occupancy at a single time, limit the accepted conclusion to that observable."
+  },
+  "model_provider": "openai"
+}

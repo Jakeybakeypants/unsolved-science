@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21245",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "PHYS-21245's published simulation criterion leaves the ecological endpoint unspecified. In an exhaustive equal-budget landscape example, five of six restoration plans beat the corridor baseline on restored area, and all five leave the focal patches disconnected. The area-maximizing plan doubles restored area while dropping focal patch connectivity from 1 to 0.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21245-area-gain-masks-fragmentation/verify_phys_21245.py",
+  "spec_issue": {
+    "loophole": "The title identifies landscape-scale compensation and the field identifies conservation and biodiversity, but the catalog statement leaves the ecological outcome undefined. The tier2_simulation criterion requires a reproducible simulation or fixed-seed container that beats a public baseline without specifying the score, budget, or ecological feasibility constraints. The docker_benchmark adapter names an execution format, and the supplied verifier path is marked pending. The repro gives a deterministic counterexample to the sufficiency of the published criterion. Under an admissible area-only score, five of six equal-cost plans beat a corridor-restoring baseline, although each leaves the focal patches disconnected. The baseline is the only connecting plan. This is a counterexample to the catalog specification, with no claim about the behavior of an implemented verifier.",
+    "proposed_fix": "State a concrete compensation problem with a defined ecological endpoint, eligible actions, common cost budget, and baseline under the same constraints. For a corridor benchmark, define habitat and adjacency for the focal species, identify the focal patches, and require their connectivity as a feasibility condition before comparing any secondary score such as restored area. Publish the authoritative scoring rule, baseline, and evaluation instances, and have the adapter recompute feasibility and score from the submitted restoration plan."
+  },
+  "model_provider": "openai"
+}

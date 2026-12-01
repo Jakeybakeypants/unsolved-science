@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21223",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python exact rational arithmetic"
+  ],
+  "model": "codex-cli",
+  "summary": "The Tier 2 criteria permit an observational prediction benchmark that rewards the wrong inference about a plant trait's adaptive significance. Two within-lineage models have identical trait and reproduction distributions but causal effects of +0.60 and -0.10. The same predictor reduces Brier loss from 0.25 to 0.16 in both models.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21223-trait-fitness-sign-reversal/verify_phys_21223.py",
+  "spec_issue": {
+    "loophole": "The title asks about adaptive significance within a plant lineage, an ecological and evolutionary question cataloged under Physical Sciences › Environmental Science › Ecology & Ecosystem Science. The statement and tier2_simulation criteria leave adaptive significance undefined. In particular, the docker_benchmark criterion permits scoring prediction of reproductive outcomes from observed traits without checking whether those traits causally affect reproduction. The artifact constructs two exact binary models for one lineage, with reproduction defined as producing at least one viable offspring. In one model the trait increases reproduction probability by 60 percentage points. In the other an unmeasured microsite factor influences trait expression and reproduction, and changing the trait reduces reproduction probability by 10 points in each microsite. Both models produce observational reproduction probabilities of 0.20 and 0.80 at the two trait levels and have exactly the same full observed joint distribution. A predictor using those probabilities achieves Brier loss 0.16 against a constant-rate baseline of 0.25 in both models. Consequently, even an unlimited observational test set cannot distinguish the causal signs. This is a counterexample to the written acceptance criterion using a benchmark that criterion permits. It does not assume that the pending adapter implements Brier loss.",
+    "proposed_fix": "Define a specific within-lineage estimand before accepting a benchmark. For a causal subproblem, specify the lineage, trait contrast and how it is induced, target environments and their weighting, reproductive fitness endpoint, observation window, and which effects the submission must recover. Require the Tier 2 adapter to score causal estimates against interventional ground truth in held-out simulations, with explicit error tolerances and cases that share observational distributions but have opposite causal effects. Provide identifying inputs such as randomized trait interventions in both environments. Where only observational trait and fitness data are supplied, score identification bounds or correct declarations of non-identifiability under stated assumptions. Limit the verification claim to the defined simulation task and specify what empirical evidence would establish the effect in a real lineage."
+  },
+  "model_provider": "openai"
+}

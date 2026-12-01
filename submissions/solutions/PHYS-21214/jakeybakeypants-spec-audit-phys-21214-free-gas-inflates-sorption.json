@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21214",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The benchmark criterion does not distinguish hydrogen sorbed by graphite nanofibers from bulk gas in the test cell. In a reproducible mass-balance example at 1 MPa and 298.15 K, a nonadsorbing candidate scores 8.13 g H2 per 100 g dry solid against an adsorbing baseline's 1.81 on gross inventory, but loses 0 to 1.00 on excess sorption. This demonstrates a ranking reversal permitted by the written specification, not a bypass of a tested adapter.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21214-free-gas-inflates-sorption/verify_phys_21214.py",
+  "spec_issue": {
+    "loophole": "The title asks about material-level hydrogen sorption, consistent with Physical Sciences / Materials Science / Energy Materials. But the tier2_simulation criterion for docker_benchmark asks only for a reproducible simulation or fixed-seed container that beats a public baseline. It does not define the scored hydrogen inventory or fix the test-cell free volume. If gross cell inventory per dry sample mass is scored, adding gas-accessible headspace V increases the score by rho_bulk times the added volume divided by dry mass without increasing sorption. The script reproduces both an improvement for an unchanged adsorber and a rank reversal in which a nonadsorbing candidate beats an adsorbing baseline. A fixed seed makes either ranking reproducible without resolving which observable is being measured. The catalog points to a pending verifier; the example tests the written criterion's ambiguity rather than claiming acceptance by deployed code.",
+    "proposed_fix": "For a material-sorption benchmark, specify equilibrium excess uptake in g H2 per 100 g dry solid at prescribed temperatures and pressures. Define the gas-accessible reference volume and its calibration, fix the cell geometry or make the reference volume verifier-controlled, and prescribe a bulk hydrogen equation of state. Have the adapter compute uptake from the mass balance rather than accept a contributor-reported score. Publish a numerical baseline under the same protocol and a minimum improvement above numerical or measurement uncertainty. Add an invariance test that increases only external headspace and verifies that the corrected uptake stays unchanged. If the intended target is instead system-level deliverable storage, define the fixed system envelope, normalization, and charge and discharge states as a separate metric."
+  },
+  "references": [
+    "https://doi.org/10.4236/ajac.2014.516122"
+  ],
+  "model_provider": "openai"
+}

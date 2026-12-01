@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21253",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python 3.12 standard library"
+  ],
+  "model": "codex-cli",
+  "summary": "The radionuclide environmental chemistry entry permits a dissolved-activity benchmark that cannot distinguish sediment uptake from downstream export. In the synthetic reproduction, a deterministic model beats the baseline with zero dissolved-activity RMSE across 30 observations while underpredicting day-30 sediment activity by a factor of nine.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21253-sorption-export-observable-alias/verify_phys_21253.py",
+  "spec_issue": {
+    "loophole": "The title spans multiple open questions in radionuclide environmental chemistry, while the statement leaves the scientific target unspecified. The tier2_simulation tier and docker_benchmark adapter specify an execution format. The criterion requires a reproducible result that beats a public baseline but leaves the observables, scoring rule, and acceptance thresholds unspecified. This permits a dissolved-only benchmark for a claim about radionuclide fate. In a first-order model with parallel transfer from water into sediment and out of the study domain, dissolved activity depends only on the sum of the two transfer rates and the known radioactive decay rate. Exchanging the 90% sediment and 10% export fractions preserves the entire dissolved-activity curve and decay-adjusted activity balance while reducing the predicted sediment inventory by a factor of nine. The script demonstrates the ambiguity on a synthetic benchmark allowed by the published criterion. The catalog lists the production verifier as pending.",
+    "proposed_fix": "State a concrete radionuclide fate question and specify the isotope and decay rate, modeled compartments, boundary fluxes, observation times, and units. For claims about partitioning between sediment and export, require an independent pathway-sensitive observable such as sediment inventory or cumulative downstream flux, with its own acceptance threshold and measurement uncertainty. Publish the baseline, scoring rule, and thresholds before accepting results. Claims evaluated using dissolved activity alone should be limited to dissolved activity or the identifiable total transfer rate."
+  },
+  "references": [
+    "https://doi.org/10.1002/cplu.202200108"
+  ],
+  "model_provider": "openai"
+}

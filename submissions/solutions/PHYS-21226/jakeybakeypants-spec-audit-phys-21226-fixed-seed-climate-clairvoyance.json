@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21226",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-21226 advertises anticipatory climate steering, but its tier2_simulation/docker_benchmark criterion does not distinguish a causal controller from a schedule that memorizes future disturbances on a public fixed-seed run. A minimal quantitative counterexample scores 0.200 versus the causal baseline's 1.000 on public replay, but has exact expected loss 1.800 versus 1.000 on independent disturbances.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21226-fixed-seed-climate-clairvoyance/verify_phys_21226.py",
+  "spec_issue": {
+    "loophole": "For this Physical Sciences / Environmental Science / Sustainability Science entry, effective climate steering depends on what the controller can know before acting. The published tier2_simulation criterion allows a fixed-seed benchmark that beats a public baseline without specifying the observation-action order, protecting evaluation disturbances, or requiring out-of-sample performance. Docker packaging alone does not prevent a submission from shipping a table keyed only by time. In the counterexample, the controller chooses a bounded corrective action u before a normalized climate shock w is realized and is scored on (w-u)^2 + 0.25*u^2. For independent symmetric shocks, every causal policy has conditional expected loss 1 + 1.25*u^2, so the zero-action baseline is optimal. A table computed from the public evaluation trajectory scores 0.200 against 1.000 but scores 1.800 in exact expectation on fresh shocks. This is a counterexample to the published acceptance criterion, not a claimed bypass of the pending adapter or a result about a calibrated climate model.",
+    "proposed_fix": "Publish the simulator, exact loss, baseline, action bounds, and controller information set, including the order of observations, actions, and disturbance realization. In the Docker benchmark, freeze the submitted image before selecting evaluation trajectories, keep the simulator and evaluation seeds outside the image, and provide only permitted observations through a stepwise interface. Use public fixed seeds for development and regression tests, not for acceptance. Compare the frozen policy and baseline on the same independent held-out trajectories using a preregistered sample size, improvement threshold, and paired trajectory-level uncertainty rule. Archive the seeds and simulator version for independent replay after scoring, and retire disclosed seeds from future acceptance tests."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.scitotenv.2016.10.086"
+  ],
+  "model_provider": "openai"
+}

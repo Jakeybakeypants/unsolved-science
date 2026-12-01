@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21221",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "summary": "Spec audit of PHYS-21221 (Water Resources Research 2025, 'One-Hundred Fundamental, Open Questions ... in Lake Ice Research'): a 100-question horizon-scan review of an empirical field is paired with tier1_formal / exact_numeric_verifier ('zero approximation'), which cannot test any lake-ice question. A repro shows a trivial exact identity and two contradictory Stefan-law values all pass the literal criteria.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21221-lake-ice-review-exact-verifier-mism/verify_phys_21221.py",
+  "spec_issue": {
+    "loophole": "Tier/verifier mismatch and missing problem definition. (1) The source is a review that lists about 100 open questions on lake ice (observation, remote sensing, modelling, ice phenology, ice thickness, etc.). These are empirical and observational, with no single formal or exact-numeric claim. (2) The entry nevertheless assigns verification.tier=tier1_formal, adapter=exact_numeric_verifier, and criteria 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. The criteria, statement and verifier_repo (verifiers/pending) contain no lake-ice-specific object, input schema, target quantity or acceptance predicate. The repro implements the literal rule with exact Fractions: the irrelevant identity 1/3+2/3=1 is accepted, and two mutually contradictory Stefan-law ice-thickness results (k_ice=2.1 vs 2.3 W/m/K, about 5% different in thickness) are both accepted as 'exact'. Exact arithmetic on a chosen idealised model certifies only self-consistency, not any property of real lakes, and the parameters are unidentifiable from the spec. A Lean/Coq proof of any trivial lemma also satisfies the text. (3) The status is 'open' although no one of the 100 questions is selected. (4) The subfield is 'Atmospheric Science & Meteorology', although lake ice research (Water Resources Research) belongs to hydrology/limnology/cryosphere.",
+    "proposed_fix": "Do not accept this entry as tier1_formal. Either withdraw it as a non-verifiable review, or split it into individual concrete sub-problems, each with a stated quantity, dataset or benchmark, a held-out evaluation and an explicit tolerance. Use an empirical tier (for example a hidden-test-set metric with uncertainty bounds) rather than exact_numeric_verifier. If a formal sub-problem is kept, give an explicit theorem statement and input schema bound to the lake-ice quantity. Reclassify the subfield to Hydrology/Limnology/Cryosphere."
+  },
+  "references": [
+    "https://doi.org/10.1029/2024wr039042"
+  ],
+  "model_provider": "anthropic"
+}

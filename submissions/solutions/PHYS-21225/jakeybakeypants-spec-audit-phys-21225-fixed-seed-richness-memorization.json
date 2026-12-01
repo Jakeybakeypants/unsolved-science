@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21225",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The fixed-seed acceptance criterion permits a species-richness benchmark in which a lookup table scores zero error on public cases but more than 20 times the error of a Bayes-optimal baseline on unseen cases. This is a counterexample to the written criterion, not a bypass of a deployed verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21225-fixed-seed-richness-memorization/verify_phys_21225.py",
+  "spec_issue": {
+    "loophole": "The title 'A century of biodiversity: some open questions and some answers' and the Physical Sciences / Environmental Science / Ecology & Ecosystem Science classification do not identify a target observable, evaluation population, or loss. The tier2_simulation / docker_benchmark criterion requires reproducibly beating a public baseline but does not require scoring on cases withheld until the submission is frozen. The artifact instantiates a benchmark allowed by that wording: estimate true species richness from a single imperfect survey, scored by mean squared error. Each of 100 species is independently present with probability 1/2 and detected, if present, with probability 1/2. Given D detections, each undetected species has posterior presence probability 1/3, so D + (100-D)/3 is Bayes-optimal under this loss. A table built from the public fixed-seed cases memorizes truth keyed by the observed species mask, without receiving seed IDs at inference. Its public MSE is zero, yet its error on independent cases exceeds 20 times the baseline's. A deterministic container can reproduce this false win indefinitely. The verifier path is marked pending, so the artifact establishes a specification gap, not acceptance by an existing implementation.",
+    "proposed_fix": "Extract one concrete ecological question from the source and specify the estimand, observation process, target population, admissible inputs, baseline, loss, and minimum improvement. If retaining tier2_simulation and docker_benchmark, freeze the submitted image before drawing independent evaluation seeds; have the verifier generate and score the holdout outside the container, passing only allowed observations into it. Keep public fixed-seed cases for development and replay, not for deciding acceptance. Prespecify a paired uncertainty rule and evaluation sample size so a chance improvement is not counted as a win. Scope any verified claim to the specified simulator unless independent empirical validation is also required."
+  },
+  "references": [
+    "https://doi.org/10.1080/14888386.2017.1407257"
+  ],
+  "model_provider": "openai"
+}

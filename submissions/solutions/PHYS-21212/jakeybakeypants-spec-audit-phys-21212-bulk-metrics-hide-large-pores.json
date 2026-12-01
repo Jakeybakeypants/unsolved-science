@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21212",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "For PHYS-21212, the Materials Science / Biomaterials entry on electrospun web structure, an exact geometric counterexample shows that two webs can match bulk porosity, projected open fraction, and mean projected pore area while differing 81-fold in largest projected pore area. The tier3_hybrid_lab criteria and protocol_peer_review adapter do not specify an observable that would distinguish them.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21212-bulk-metrics-hide-large-pores/verify_phys_21212.py",
+  "spec_issue": {
+    "loophole": "The title calls for estimating web structure, but the statement and two-stage verification criteria define neither the target observable nor an error threshold. A contributor can choose aggregate targets, reproduce them analytically, and seek expert review without testing whether the model estimates the openings in the web. The artifact constructs two idealized orthogonal fiber webs with identical diameter, total fiber length, orientation counts, thickness, bulk porosity, projected open fraction (0.81), projected pore count (100), and mean projected pore area (8100 square micrometers). Yet their largest projected pores are 8100 and 656100 square micrometers, and their largest inscribed diameters are 90 and 810 micrometers. Even a lab check limited to those aggregates would not distinguish the models. This demonstrates non-identifiability under an aggregate-only protocol allowed by the written criteria, not acceptance by a deployed verifier.",
+    "proposed_fix": "Define the structural observable before submissions are scored. For a projected-opening benchmark, define a pore as a connected region of unobstructed normal-incidence projection, specify imaging resolution, segmentation, field size, and treatment of boundary-touching pores, and evaluate both projected open fraction and an upper-tail statistic such as the fraction of open area in pores exceeding a fixed inscribed diameter. Preregister tolerances and replicate counts, and score predictions on held-out images from independently fabricated mats. Use protocol_peer_review to approve the protocol or an analytical milestone; require measured evidence for tier3_hybrid_lab claims about fabricated webs rather than treating expert review as a substitute."
+  },
+  "references": [
+    "https://doi.org/10.1515/aut-2018-0021"
+  ],
+  "model_provider": "openai"
+}

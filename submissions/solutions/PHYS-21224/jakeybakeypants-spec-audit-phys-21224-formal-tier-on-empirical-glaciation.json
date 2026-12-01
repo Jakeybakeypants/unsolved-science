@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21224",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-21224 ('The Late Pleistocene Multifold Glaciation in the Alps: Updates and Open Questions'). The problem is an empirical Quaternary geology/glaciology chronology question. It is catalogued as tier1_formal with the exact_numeric_verifier adapter and 'zero approximation' criteria, and it is placed under Atmospheric Science & Meteorology. The statement defines no target quantity, input schema or ground truth. A stdlib-only repro shows that an exact-rational verifier accepts a vacuous tautology, accepts two mutually contradictory glaciation chronologies, and rejects genuinely consistent dating results that agree within uncertainty.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21224-formal-tier-on-empirical-glaciation/verify_phys_21224.py",
+  "spec_issue": {
+    "loophole": "PHYS-21224 pairs an empirical, observation-driven topic (the number, timing and extent of Late Pleistocene Alpine glaciations, inferred from moraines, OSL/cosmogenic/radiocarbon ages and sediment records) with verification.tier=tier1_formal, adapter=exact_numeric_verifier and criteria 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. The statement is a generic template with no concrete claim, target quantity, input schema or reference dataset. This produces three defects, demonstrated by the repro script. (1) Vacuous acceptance: any tautology such as 1=1 satisfies an exact check and has no connection to glaciation or the source paper. (2) No ground truth: a 4-advance chronology and a 3-advance chronology, each with self-chosen durations that sum exactly to a self-chosen total, both pass although they contradict each other. (3) Tier mismatch: dated glacial landforms carry measurement uncertainty, so 'zero approximation' is not meaningful. Two labs reporting 24.3 and 25.1 ka, which agree within their combined uncertainty, fail exact equality, while rounding both to 25 ka or dropping the uncertainty passes. The subfield is also misclassified as Atmospheric Science & Meteorology, where it belongs in Quaternary geology/glaciology/paleoclimate.",
+    "proposed_fix": "Reclassify the problem from tier1_formal/exact_numeric_verifier to an empirical tier, for example a statistical or dataset-benchmark adapter. Fix a public reference dataset of Alpine glacial chronologies (published ages with 1-sigma uncertainties and stratigraphic ordering constraints). Define one concrete target, such as the number and timing of advances, with a tolerance based on the stated uncertainties, and require a hold-out evaluation with a fixed schema. Reject payloads that are tautologies, that are not tied to the dataset, or that drop uncertainties. Fix the subfield to Quaternary geology/glaciology or paleoclimatology. Alternatively, if a formal tier is intended, state a precise mathematical model (for example a specific ice-flow or mass-balance inequality) with explicit hypotheses to prove."
+  },
+  "references": [
+    "https://openalex.org/W7214693205"
+  ]
+}

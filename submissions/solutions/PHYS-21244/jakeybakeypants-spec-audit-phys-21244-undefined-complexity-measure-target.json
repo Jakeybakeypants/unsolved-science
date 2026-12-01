@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21244",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-21244 (Complexity Measures in automatic design and analysis of robot swarms, Frontiers in Robotics and AI 2019). The statement is a generic template with no formal target, yet the entry is tier1_formal with exact_numeric_verifier. The complexity measure is unidentified: four standard measures give contradictory rankings of the same toy controllers. The exact-verification criteria also accept any trivial self-chosen identity.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "PHYS-21244 wraps a perspective/survey paper on complexity measures for robot swarm design (doi 10.3389/frobt.2019.00130). Its statement is only a template ('Peer-reviewed open frontier ... Ready for anti-loophole formalization') and defines no object, measure, quantity, or theorem. Despite that, verification.tier is tier1_formal and the adapter is exact_numeric_verifier, with criteria 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. Two concrete defects follow. (1) Non-identifiability: 'complexity measure' is never fixed. The attached repro builds four toy finite-state swarm controllers and computes num_states, num_edges, cyclomatic complexity, and edge density in exact rational arithmetic. These measures give contradictory pairwise orderings. For example, complete3 has fewer states than ring6_chord (3<6) but higher cyclomatic complexity (5>3). Any 'exact' result is therefore relative to an arbitrary choice. (2) Verifier/tier mismatch and trivial acceptance: the source question is about empirical and design-level swarm complexity (behavioural, collective, and design complexity), which cannot be settled by a tier1 formal proof or an exact numeric identity. With no fixed claim, a verifier that checks only a contributor-stated identity accepts vacuous claims such as 1/3+1/6=1/2 or 'num_states of A equals 2'. The repro shows these all pass. verifier_repo 'verifiers/pending/phys-21244' also holds no verifier, so nothing binds submissions to the source question.",
+    "proposed_fix": "Replace the template with one concrete, self-contained problem from the paper. Fix the formal object (for example a finite-state or behaviour-tree swarm controller class with explicit semantics), fix one or more named complexity measures with exact definitions, and state a precise theorem or checkable property (for example that measure X is monotone or invariant under a defined controller transformation, or an exact bound with a witness family). Ship the verifier with a canonical statement file (Lean statement or exact instance format) and reject submissions whose claim does not match it. If the question is empirical, downgrade the tier to an empirical/statistical adapter with a pre-registered metric, held-out swarm tasks, and several seeds."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21244-undefined-complexity-measure-target/verify_phys_21244.py",
+  "references": [
+    "https://doi.org/10.3389/frobt.2019.00130"
+  ]
+}

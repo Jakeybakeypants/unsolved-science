@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21229",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "model_provider": "openai",
+  "summary": "PHYS-21229 specifies exact arithmetic without specifying a scientific acceptance test. Two exact, synthetic high-pressure phase models give XeO the same elemental formation enthalpy of -2 per formula unit. XeO lies on the modeled convex hull in one case and 1 energy unit per formula above it in the other. The reproduction isolates the missing constraint on competing phases.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21229-elemental-reference-stability-gap/verify_phys_21229.py",
+  "spec_issue": {
+    "loophole": "The title covers multiple questions in high-pressure noble-gas chemistry. The Physical Sciences classification and the Earth & Planetary Sciences / Geophysics & Seismology placement identify subject areas but leave the target observable, chemical system, and pressure unspecified. The tier1_formal criteria and exact_numeric_verifier adapter specify proof or arithmetic exactness while leaving the scientific proposition undefined. For a compound-stability claim, a contributor could prove a negative formation enthalpy relative to the elements without considering decomposition into other compounds. The reproduction uses rational arithmetic and convex energy-volume curves at the same positive pressure. It keeps the elements and XeO fixed and changes only the energy of the competing XeO2 phase. Both models give a formation enthalpy of -2 per XeO formula unit, but the balanced reaction 2 XeO → Xe + XeO2 costs 2 energy units in one model and releases 2 in the other. The second model fails the full hull test over the declared phases despite passing the elemental-reference test exactly. This is a counterexample to the sufficiency of the published criterion. It uses synthetic thermodynamics and establishes no actual adapter behavior or material phase prediction.",
+    "proposed_fix": "For a phase-stability benchmark, define a specific chemical system, candidate composition, pressure or pressure interval, temperature, thermodynamic potential, and reference model. Specify the competing phases for a model-relative claim and require a certificate that the candidate is on the lower convex hull against every allowed stoichiometrically balanced mixture. State how ties are handled and require a coverage argument for any claim beyond the declared phase set. Use tier1_formal and exact_numeric_verifier for an explicitly defined exact model or a rigorous enclosure certificate. For physical predictions based on numerical calculations or experiments, define uncertainty and acceptance thresholds and use a verification tier appropriate to that evidence."
+  },
+  "references": [
+    "https://doi.org/10.1038/s42004-022-00631-5"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21199",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-21199 (driving-licence visual requirements across Europe, Front. Hum. Neurosci. 2022). The entry pairs a template statement with no stated problem with a tier1_formal / exact_numeric_verifier, which has no target. The repro shows that mutually contradictory claims all pass a literal zero-approximation check, and that acuity notations (decimal, Snellen, logMAR) cannot be compared exactly.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21199-vacuous-exact-verifier-vision-polic/verify_phys_21199.py",
+  "spec_issue": {
+    "loophole": "PHYS-21199 has three defects. (1) Tier/verifier mismatch and vacuity: the source is a policy/clinical-vision review of driving-licence visual standards with 'open questions on adequacy'. The catalog statement is generic boilerplate and defines no formal proposition, target quantity, or dataset. The verification block asks for a Lean/Coq proof or 'exact algebraic/numeric verification with zero approximation' (tier1_formal, exact_numeric_verifier), and verifier_repo 'verifiers/pending/phys-21199' is a placeholder. With no target, any self-chosen identity passes; the repro shows 1/2==2/4, 'threshold=1/2' and the contradictory 'threshold=4/5' are all verified. (2) Where the paper's quantities are concrete, exact verification is ill-defined. Licensing thresholds are given in decimal acuity, Snellen fractions and logMAR. Decimal 0.5 = 20/40 = 6/12 exactly, but the conventional logMAR 0.3 gives 10^-0.3 = 0.50119, and log10(2) is irrational, so no finite-decimal logMAR equals 0.5. Decimal 0.63, Snellen 20/32 (0.625) and logMAR 0.2 (0.6310) differ by about 1%. A zero-tolerance check would accept or reject the same regulation depending on notation, and no canonical conversion or rounding convention is specified. (3) The 'adequacy' questions are empirical (crash risk, visual-function epidemiology), so a formal or exact verifier cannot test them. The domain 'Physical Sciences' / Engineering is also a poor fit for a vision-science and human-neuroscience paper.",
+    "proposed_fix": "Re-tier the problem to an empirical or expert-review tier, or replace it with a precisely stated computational sub-question. Examples: a specified table of national acuity/visual-field thresholds with a canonical unit (decimal acuity as exact rationals, with a stated logMAR conversion and rounding rule), plus a held-out crash or visual-function dataset with a pre-registered metric and tolerance. Drop 'zero approximation' unless the claim is purely rational. Replace the boilerplate statement with an explicit problem. Publish the verifier in verifiers/ with test vectors that reject contradictory or trivial claims. Reclassify the domain to vision science / public health or human factors."
+  },
+  "references": [
+    "https://doi.org/10.3389/fnhum.2022.927712"
+  ]
+}

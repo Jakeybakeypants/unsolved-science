@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21198",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions.Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-21198 is correctly classified as Nuclear Physics, but its review title and generic tier1_formal criteria never specify what an exact result must establish. A rational-arithmetic counterexample shows why this matters: two neutron-decay parameter points agree exactly on the leading-order total rate while predicting different beta asymmetries and different values of |V_ud| squared.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21198-neutron-rate-parameter-degeneracy/verify_phys_21198.py",
+  "spec_issue": {
+    "loophole": "The title names a broad beta-decay review, and the statement supplies no particular theorem, observable, or parameter-inference target. The tier1_formal criteria permit an exact algebraic or numerical check, but the exact_numeric_verifier entry at a pending path specifies neither the quantity to check nor the claim a match would certify. For a concrete neutron-decay example, the leading-order reduced unpolarized rate is R = |V_ud|^2(1 + 3 lambda^2), where lambda is the signed axial-to-vector coupling ratio. For each admissible lambda, choosing |V_ud|^2 = R/(1 + 3 lambda^2) yields zero rate residual. The repro gives two points with 0 < |V_ud|^2 < 1 that have identical R in exact arithmetic but differ in |V_ud|^2 by more than 0.005 and in the leading beta asymmetry A0 by more than 0.001. An exact rate check therefore cannot certify a determination of either coupling. The published criteria do not distinguish a rate identity from a parameter determination; the repro establishes that specification gap, not acceptance by a deployed verifier.",
+    "proposed_fix": "Split the review entry into concrete questions and specify the model, observable, admissible parameter domain, and exact proposition or numerical predicate for each. For a formal neutron-decay target, publish the precise theorem and use a proof-checking adapter, or restrict the exact numeric adapter to a fully specified algebraic predicate whose scope does not exceed what it checks. For empirical extraction of |V_ud| and lambda, require independent information such as the beta asymmetry or an external lambda constraint, specify radiative and recoil corrections and the joint uncertainty model, and score agreement on both the rate and the independent constraint. Use an empirical verification tier for a claim about measured couplings rather than treating zero arithmetic residual as evidence of identification."
+  },
+  "references": [
+    "https://doi.org/10.1146/annurev-nucl-121423-100730"
+  ],
+  "model_provider": "openai"
+}
