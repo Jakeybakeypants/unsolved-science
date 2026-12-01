@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20899",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python-fractions"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-20899 (arXiv:0911.5252, Hamiltonian formulation of GR 50 years after Dirac). The entry has no concrete formal claim, so its tier1_formal / exact_numeric_verifier criteria accept any true exact identity, including contradictory answers to the title question. It also has a tier/adapter mismatch, a pending verifier, and a subfield misclassification. A stdlib Fraction script demonstrates this.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "PHYS-20899's statement is a generic template and its title is an open question ('do unsolved problems still exist?'), not a checkable proposition. The criteria ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation') name no theorem, target quantity, input format, or acceptance predicate. A verifier implementing them literally passes anything whose residual is exactly zero. The repro shows that (a) an exact rational check that Schwarzschild time-symmetric data satisfies the Hamiltonian constraint (R3=0) passes, (b) the vacuous identity 1/3+2/3=1 passes, and (c) the contradictory claims 'unsolved problems still exist' and 'no unsolved problems remain' both pass with identical evidence, because the claim text is never consulted. Only arithmetic falsehoods (a perturbed psi with nonzero residual) are rejected. Additional defects: tier1_formal (Lean/Coq proof) is paired with an exact_numeric_verifier adapter, and the 'or' conflates machine-checked proof with numeric spot checks. verifier_repo points to verifiers/pending/phys-20899, so no verifier exists. The subfield 'Astrophysics & Cosmology' misclassifies a canonical-GR / Dirac-ADM constraint-algebra paper, which belongs under gravitation / mathematical physics.",
+    "proposed_fix": "Replace the title question with a specific formal proposition from arXiv:0911.5252, for example a precise statement about closure of the hypersurface-deformation (Dirac) algebra of ADM constraints or the Hamiltonian formulation of a stated gauge-fixing or boundary-term problem, with fixed symbols and a Lean 4 theorem statement to be proved. Make the adapter a Lean/Coq proof checker matching tier1_formal, or declare tier2 with an exact-symbolic adapter that takes a fixed target expression and rejects identities that do not reference it. Ship the verifier before listing the problem as open, and reclassify the subfield to Gravitation / Mathematical Physics (gr-qc)."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20899-claimless-exact-verifier-trivial-pa/verify_phys_20899.py",
+  "references": [
+    "https://doi.org/10.48550/arxiv.0911.5252"
+  ]
+}

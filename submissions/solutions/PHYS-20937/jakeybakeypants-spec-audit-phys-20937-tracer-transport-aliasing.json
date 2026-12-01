@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20937",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The PHYS-20937 criteria never specify which ionic transport observable must agree across the two validation stages. An exact lattice-hop counterexample gives two models with identical single-ion displacement laws and tracer diffusivities but a tenfold difference in ionic conductivity.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20937-tracer-transport-aliasing/verify_phys_20937.py",
+  "spec_issue": {
+    "loophole": "The broad title 'Diffusion in Ionic Solids: Unsolved Problems' and the Electronic Materials classification do not distinguish tracer diffusion from collective charge transport. The tier3_hybrid_lab criteria and protocol_peer_review adapter name two validation stages but do not require both to assess the same observable, or require expert review to justify substituting one observable for another. The repro compares two reversible, zero-drift lattice-hop models of two equal-charge mobile ions on separate periodic sublattices, with the same total Poisson hop-event rate and hop length. Sign-reversal symmetry balances forward and reverse transitions. The per-ion jump laws match exactly, so the full single-ion displacement laws match at every lag, not just their MSD slopes. Yet the inter-ion displacement cross moment changes from 0 to -9/10 per event. The collective Einstein estimate of conductivity, scaled by volume times thermal energy, falls from 1/3 to 1/30: zero tracer error can hide 90% conductivity error. Thus a reproducible analytical screen and lab confirmation confined to tracer data cannot validate a conductivity claim. This is a gap in the published acceptance criteria, not a demonstrated bypass of reviewer judgment or an implemented verifier.",
+    "proposed_fix": "Extract a concrete, source-backed task and name the material, mobile species, state conditions, and target observable. For tracer diffusion, specify the single-ion MSD estimator and require a tracer-specific comparison. For ionic conductivity, specify the collective charge-displacement Einstein estimator (including inter-ion cross terms), or an equivalent current-correlation estimator, and require an independent conductivity measurement under matched conditions. Predeclare the uncertainty and acceptance rule for the same observable in both stages. If expert review substitutes for lab confirmation, state what independent evidence is required and label review-only outcomes separately from experimental confirmation."
+  },
+  "references": [
+    "https://doi.org/10.4028/www.scientific.net/ddf.83.207"
+  ],
+  "model_provider": "openai"
+}

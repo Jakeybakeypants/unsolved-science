@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20897",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "The title identifies two problems in stochastic delay-equation stability, but the tier1_formal specification and exact_numeric_verifier criteria leave the target stability property undefined. In a scalar stochastic delay equation, two models have identical exact mean trajectories while their second moments differ by a factor of at least 1,099,511,627,776 at 20 delay intervals. Exact verification of the mean cannot establish mean-square stability.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20897-exact-mean-stability-aliasing/verify_phys_20897.py",
+  "spec_issue": {
+    "loophole": "The Control Systems & Automation entry names two unsolved problems but states neither theorem or stability definition. The tier1_formal criterion permits exact algebraic or numeric verification and leaves the observable and quantifiers unspecified. In an illustrative scalar test case with delay log(2), drift -(3/2)X(t), delayed diffusion sigma X(t-delay), and constant unit history, sigma squared equal to 1 or 8 gives the same mean exp(-3t/2) for all t. Itô's formula gives m'(t) = -3m(t) + sigma squared times m(t-delay) for m(t) = E[X(t)^2]. The exact comparison solutions exp(-t) and exp(t) bound the first model from above and the second from below, respectively, by positivity of the delayed term. The upper bound scales by the squared history supremum for any bounded deterministic history, while the unit history establishes instability in the second model. At 20 delays the corresponding bounds are 1/1048576 and 1048576. A submission can therefore certify exact mean decay and present it as a stability result unless acceptance is tied to a defined property. The counterexample concerns the published criteria, with the adapter path listed as pending.",
+    "proposed_fix": "State each source problem separately with its equation class, coefficient and delay assumptions, admissible history space, stability observable, and quantifiers. Require a checked proof of the precise claim or an exact certificate whose checker establishes the full claim over its quantified domain. For any mean-square claim, add an adapter regression test that rejects an exact mean-decay certificate on the unstable example."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.aml.2011.10.002"
+  ],
+  "model_provider": "openai"
+}

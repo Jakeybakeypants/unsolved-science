@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20891",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-20891 (chorus-wave structuring behind pulsating aurora): the empirical, measurement-driven question is assigned tier1_formal / exact_numeric_verifier with no formal statement, target quantity or input schema. The repro (stdlib only) shows contradictory hypotheses and a physics-free identity all pass an exact-rational verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20891-tier1-formal-mismatch-chorus-empiri/verify_phys_20891.py",
+  "spec_issue": {
+    "loophole": "PHYS-20891 is an observational plasma-physics question (what produces and controls the spatiotemporal structuring of magnetospheric chorus waves driving pulsating aurora); the source title itself says it is 'in need of new measurements'. The catalog nonetheless assigns verification.tier=tier1_formal, adapter=exact_numeric_verifier, with criteria 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. The statement is a generic template and defines no formal proposition, target observable, input schema, parameter values, or acceptance predicate. Consequences, demonstrated in the repro: (1) any exact identity (e.g. 1/2+1/3==5/6) passes as 'verification', including for two physically contradictory answers (ULF/density-controlled vs intrinsic nonlinear self-organization) and for a physics-free claim, so the verdict carries zero information; (2) an exact rational cyclotron-resonance-energy calculation 'verifies' for arbitrary unspecified B, N, w/Omega_e, with accepted values spanning more than 10x, so parameters are unidentifiable; (3) exact zero-approximation verification cannot settle an empirical causal question, a tier/verifier mismatch. The verifier_repo is also only 'pending'.",
+    "proposed_fix": "Reclassify from tier1_formal to an empirical/data-based tier, or replace the problem with a concrete formalizable sub-claim from the source paper (e.g. a specific dispersion-relation or resonance-energy theorem with fixed parameters and a stated Lean proposition). For an empirical version, specify a public dataset (e.g. Arase/THEMIS/ground all-sky imager events), a target observable such as chorus modulation period vs ULF/density metrics, a held-out test split, and a statistical acceptance threshold. Reject submissions that lack a problem-specific predicate linking the exact check to the stated question."
+  },
+  "references": [
+    "https://doi.org/10.3389/fspas.2022.1059039"
+  ]
+}

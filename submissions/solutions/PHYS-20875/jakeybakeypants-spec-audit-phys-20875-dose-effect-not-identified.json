@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20875",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The published criterion does not distinguish predicting a medical outcome from estimating the causal effect of radiation dose. A synthetic counterexample beats a prevalence baseline on both exact population Brier loss and a fixed-seed sample while leaving the causal risk difference unidentified: two observationally identical models give 4.8 and 0 percentage points.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20875-dose-effect-not-identified/verify_phys_20875.py",
+  "spec_issue": {
+    "loophole": "The title concerns medical consequences of Chernobyl, but the Environmental Chemistry & Pollution classification and generic statement specify neither a health endpoint nor whether the target is prediction or causal attribution. The tier2_simulation / docker_benchmark criterion requires reproducibility and baseline improvement without defining what score or evidence would establish a medical consequence. The artifact constructs two synthetic dose–outcome models with exactly the same observed joint distribution: one has a 4.8-percentage-point causal risk difference, and the other has zero because the association is entirely due to an unmeasured common cause. The optimal observational predictor lowers Brier loss from 0.056400 to 0.055824 in both worlds and also wins on identical fixed-seed samples. Thus even population-optimal prediction cannot establish which causal claim is correct. This is a counterexample to the sufficiency of the written criterion, not a claim about Chernobyl data or acceptance by the pending verifier.",
+    "proposed_fix": "Define a single task with an explicit population, dose contrast, health endpoint, and follow-up window. If the target is prediction, publish the evaluation data protocol, score, baseline, and acceptance threshold, and label success as predictive rather than causal. If the target is causal attribution, define the interventional estimand and require an identifying design with stated assumptions or partial-identification bounds. For a simulation benchmark, score submitted causal estimates or intervals against organizer-owned interventional ground truth; include observationally equivalent scenarios and require bounds or an explicit non-identification result when the supplied inputs cannot distinguish them. Treat simulation performance as evidence about the method, not as verification of a real-world medical effect."
+  },
+  "references": [
+    "https://doi.org/10.1007/s10512-012-9607-5"
+  ],
+  "model_provider": "openai"
+}

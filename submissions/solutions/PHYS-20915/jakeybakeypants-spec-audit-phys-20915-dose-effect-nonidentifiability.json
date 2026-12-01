@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20915",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "Two synthetic radiation-health models have exactly the same observed dose and outcome distribution. Both improve Brier loss from 3/16 to 11/64 against an illustrative pooled-risk baseline, yet their causal risk differences are 25 and zero percentage points. The tier2_simulation and docker_benchmark criteria leave the scientific endpoint and estimand unspecified, so observational prediction skill can satisfy a benchmark consistent with the written criteria while leaving radiation-attributable harm unidentified.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20915-dose-effect-nonidentifiability/verify_phys_20915.py",
+  "spec_issue": {
+    "loophole": "The title points to health consequences among overexposed people after Chernobyl, while the Environmental Chemistry & Pollution entry specifies no cohort, exposure contrast, health endpoint, follow-up window, or estimand. The tier2_simulation and docker_benchmark criterion requires reproducibility or a fixed seed and improvement over a public baseline, but leaves the baseline and scoring target undefined. In the repro, one model gives dose a causal effect and the other assigns dose and outcome through a hidden common cause. Both doses occur in both latent strata, and the models assign exactly the same probabilities to every observed dose-outcome pair. A dose-conditioned predictor beats a pooled-risk baseline by 1/64 in population Brier loss under either model, even though the true causal contrast differs by 25 percentage points. A fresh observational holdout or a different random seed cannot distinguish these models from dose and outcome alone. The baseline is illustrative and the repro tests the written criterion's ambiguity.",
+    "proposed_fix": "Choose one radiation-health question from the source and specify the target cohort, dose definition and contrast, clinical endpoint, follow-up window, and estimand. For a causal task, specify the identification assumptions, the data or study design that support them, and how to report bounds or sensitivity to unmeasured confounding when point identification is unavailable. If tier2_simulation is retained, use the Docker adapter to score the specified causal estimand on held-out scenarios with known interventional truth, including scenarios with identical observable distributions and different causal effects when only bounds are identifiable. Publish the baseline, metric, uncertainty requirements, and pass threshold. If the endpoint is observational prediction, state that aim explicitly and evaluate held-out predictive performance for the defined cohort."
+  },
+  "model_provider": "openai"
+}

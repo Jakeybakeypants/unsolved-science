@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20919",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "A deterministic cylindrical-shell calculation shows that omitting nonaxisymmetric modes raises the reported critical load by more than fivefold with no change in geometry, material, or loading. If the benchmark rewards a higher reported buckling load without independently checking admissible modes, it rewards a less accurate and unconservative prediction.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20919-buckling-mode-omission/verify_phys_20919.py",
+  "spec_issue": {
+    "loophole": "The title covers several shell-structure problems and is consistent with Civil & Structural Engineering, but neither the title nor the statement selects a benchmark task. The tier2_simulation criterion for docker_benchmark requires reproducibility or a fixed seed and a baseline win without defining the observable, score direction, or admissible perturbations. For a natural buckling-load benchmark, the artifact holds the shell and axial load case fixed and changes only the modes searched. The axisymmetric-only calculation reports more than five times the baseline load, but the baseline explicitly identifies an admissible nonaxisymmetric mode that buckles below one fifth of the claimed load. An analytic lower bound brackets the true minimum of the stated Donnell model within 1% of the baseline, so this is not merely disagreement between two numerical solvers. Both calculations are deterministic. This demonstrates an ambiguity in the published criterion, not a bypass of a deployed verifier; the catalog points to a pending adapter path.",
+    "proposed_fix": "Select a concrete task from the source and distinguish prediction accuracy from design improvement. For a linear buckling prediction task, fix the governing model, geometry, material, supports, load path, units, and admissible perturbation space, including nonaxisymmetric modes. Have the adapter compare the submitted critical load against an independently computed, converged lowest critical load using a stated error tolerance rather than rewarding larger reported values. Include a regression case whose critical mode is nonaxisymmetric. If the task instead optimizes a shell design, enforce common material and mass constraints and have the adapter recompute the load for each submitted geometry with the same independent evaluator."
+  },
+  "references": [
+    "https://openalex.org/W2266317899"
+  ],
+  "model_provider": "openai"
+}

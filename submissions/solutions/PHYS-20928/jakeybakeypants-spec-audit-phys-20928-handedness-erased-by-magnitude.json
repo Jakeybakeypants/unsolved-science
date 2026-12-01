@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20928",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python exact integer arithmetic"
+  ],
+  "model": "codex-cli",
+  "summary": "The title identifies the origin of molecular chirality as a broad topic in Physical Sciences and Biophysics. The tier2_simulation criteria leave the target observable unspecified. Exact enumeration shows that a simulator that forces one handedness can match every absolute enantiomeric-excess trajectory of a mirror-symmetric reference and beat an illustrative racemic baseline with zero magnitude error, while shifting the mean signed excess from zero to above 0.9.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20928-handedness-erased-by-magnitude/verify_phys_20928.py",
+  "spec_issue": {
+    "loophole": "The tier2_simulation entry names docker_benchmark at a pending verifier path and requires reproducibility or a fixed-seed baseline improvement without defining the observable, experimental conditions, baseline, or acceptance metric. A benchmark using absolute enantiomeric excess is compatible with those written criteria. The repro enumerates the endpoint law of a symmetric absorbing random walk that starts racemic. A candidate maps the signed excess x to abs(x) at every step. This keeps the initial condition and the entire magnitude trajectory identical for every coin sequence, while introducing an explicit handedness bias at zero. The candidate scores zero paired magnitude MSE against the reference and strictly beats a constant racemic predictor on that metric. Its probability of negative signed excess is zero, its mean signed excess exceeds 0.9, and its signed endpoint distribution differs from the reference by more than 0.45 in total variation. The example demonstrates ambiguity in the published acceptance criterion using a toy reference and illustrative baseline.",
+    "proposed_fix": "State one concrete simulation claim about chirality, including the initial state, validated dynamics or reference data, and the presence or absence of a chiral bias. Define signed enantiomeric excess as (N_R minus N_S) divided by (N_R plus N_S) for a specified stereochemical labeling. For claims about spontaneous symmetry breaking in mirror-symmetric conditions, require both an amplification criterion and agreement with a signed reference distribution across independent runs. Specify the baseline, sample sizes, tolerance, and statistical acceptance rule. Use the Docker adapter to apply that rule to signed trajectories from verifier-controlled seeds. For claims about externally biased selection, specify the expected signed response under reversal of the bias."
+  },
+  "references": [
+    "https://doi.org/10.1002/ange.200805910"
+  ],
+  "model_provider": "openai"
+}

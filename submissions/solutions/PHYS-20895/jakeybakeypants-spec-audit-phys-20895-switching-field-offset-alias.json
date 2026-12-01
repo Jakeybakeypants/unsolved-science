@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20895",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-20895's inverse-square ferroelectric field-law claim is not identifiable under a confirmation protocol permitted by the published criteria. A biased inverse-field activation law exactly matches an inverse-square log-switching-time law at three applied fields, yet predicts a switching time more than ten times different at a fourth field. This is a synthetic counterexample to the verification specification, not a reanalysis of the cited paper.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20895-switching-field-offset-alias/verify_phys_20895.py",
+  "spec_issue": {
+    "loophole": "The title names a 1/E² law in ferroelectrics, but the Physical Sciences / Materials Science catalog statement does not define the response or distinguish applied from effective field. The tier3_hybrid_lab criteria and protocol_peer_review adapter require reproducible screening and lab confirmation or expert review, but specify neither a field design nor a test against a competing law. For the concrete interpretation of inverse-square activation in log switching time, the repro constructs a competing inverse-field law with a constant opposing field offset. It matches all three synthetic confirmation values to floating-point precision at normalized applied fields 0.95, 1.00, and 1.05, while differing by more than a factor of ten in switching time at 0.60. All tested effective fields are positive. Repeating measurements at the same three settings cannot distinguish the predicted means. Thus independent replication at those settings could confirm the predictions without confirming the exponent; the repro does not claim that a live adapter accepted a submission.",
+    "proposed_fix": "Specify the exact observable and transformation to which the law applies, including the switching-time statistic if one is used, and define whether E is applied or effective field. For empirical verification, specify material, temperature, and switching protocol, and independently measure or bound the internal-field offset rather than leaving it implicit. Preregister held-out fields at which the inverse-square law and plausible alternatives, including an offset inverse-field law, predict differences resolvable at the expected measurement uncertainty. Require a prespecified comparison on those data and report an inconclusive result when the curves cannot be distinguished. Expert review can assess an analytical derivation and its assumptions, but should not substitute for discriminating evidence when the claim is empirical."
+  },
+  "references": [
+    "https://doi.org/10.1134/s0021364018160026"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20912",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-20912 points to the 1986 remote-sensing principles but does not specify which unresolved question the benchmark should answer. A deterministic counterexample shows that an imaging benchmark can improve RMSE from 1 to 0 while reducing the sensed State's access from 20/20 requests to 0/20. A candidate that preserves access receives exactly the same imaging score.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20912-sensing-score-ignores-access/verify_phys_20912.py",
+  "spec_issue": {
+    "loophole": "The title points to the 1986 UN Principles Relating to Remote Sensing of the Earth from Outer Space. Principle XII concerns the sensed State's access to data about its territory on a non-discriminatory basis and on reasonable cost terms. The Physical Sciences / Applied Physics & Instrumentation classification suggests a sensor-performance task, but the statement does not identify a physical observable or a policy question. The tier2_simulation / docker_benchmark criterion merely requires beating a public baseline, without specifying a metric, baseline, or access constraint. The repro supplies a deterministic RMSE benchmark as one completion of that rule: a selective-denial candidate beats the baseline (RMSE 0 versus 1), while serving the sensed State 0/20 matched requests and the comparator 20/20. Changing only the access policy restores 20/20 service with no change in the score. Thus a version of the benchmark consistent with the published criterion can reward a regression directly relevant to the named principles. The repro does not claim that the pending adapter implements RMSE or has accepted either candidate.",
+    "proposed_fix": "Extract one concrete unresolved question from the source and align the title, domain, and verification with it. If the target is Principle XII access, define the eligible parties, data products, request and cost conditions, and an explicit acceptance rule. For example, include matched requests for the same already-produced data and make denial to the entitled sensed State a hard failure rather than a penalty that better image quality can offset. Use simulation to verify the specified operational behavior, not to adjudicate legal interpretation. If the target is instead a physical retrieval problem, retitle the entry accordingly and publish the observable, units, forward model, evaluation cases, metric, and versioned baseline before awarding simulation credit."
+  },
+  "references": [
+    "https://doi.org/10.6007/ijarbss/v7-i7/3116",
+    "https://docs.un.org/en/A/RES/41/65"
+  ],
+  "model_provider": "openai"
+}

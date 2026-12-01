@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20896",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-20896 (fire and explosion safety of LPG and LNG, 2014). The statement is a generic catalog template with no concrete problem, observable or acceptance threshold. The tier3_hybrid_lab criteria allow 'lab confirmation or expert review', so no lab stage is enforced. The verifier is a pending stub with a subjective peer-review adapter. The title lumps LPG and LNG, which have different hazard physics. The source DOI URL has a trailing period.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "1) The statement ('Peer-reviewed open frontier ... Ready for anti-loophole formalization') names no concrete unsolved problem, observable, scenario, or numeric acceptance threshold; the repro script finds zero physical terms in statement plus criteria. 2) verification.tier is tier3_hybrid_lab, but the criteria read 'experimental lab confirmation or expert review'. The disjunction lets expert review alone satisfy stage 2, so the lab tier is not enforced, and LPG/LNG explosion experiments are hazardous and not something a contributor_local run can supply. 3) The adapter is protocol_peer_review with verifier_repo 'verifiers/pending/phys-20896' (a stub), so there is no deterministic pass/fail and any narrative payload is unfalsifiable. 4) The title bundles LPG (pressurised, flash/BLEVE-driven; propane at 20 C flashes about 0.33 of its mass) with LNG (refrigerated at -162 C; flash fraction about 0). Without a fixed fuel, scenario and metric, a result for one fuel can be passed off as a result for the other. 5) The source DOI URL in sources and agent_prompt_hint ends with a trailing period ('...42-50.'), which is not part of the DOI and may break resolution. The subfield 'Environmental Engineering' also fits a fire/explosion process-safety problem poorly.",
+    "proposed_fix": "Replace the template statement with one concrete problem from the source paper, with the fuel (LPG or LNG), scenario (e.g. BLEVE overpressure at a given distance, LNG pool-fire radiative flux, rapid phase transition), inputs and a numeric acceptance rule (target quantity, tolerance, reference dataset or model). Split LPG and LNG into separate problems or milestones. Either make the verifier a deterministic in-silico check against stated reference values (tier 2) or require a named lab dataset (replace 'or expert review' with 'and'). Replace the pending stub with a real verifier. Fix the DOI URL to https://doi.org/10.18322/pvb.2014.23.4.42-50 and consider reclassifying the subfield to process or fire safety engineering."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20896-lpg-lng-unspecified-lab-tier-gap/verify_phys_20896.py",
+  "references": [
+    "https://doi.org/10.18322/pvb.2014.23.4.42-50"
+  ]
+}

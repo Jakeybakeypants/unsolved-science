@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20877",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-20877 ('Integrable models in statistical mechanics: the hidden field with unsolved problems'): the entry is a generic catalog template that states no concrete problem, yet is paired with tier1_formal / exact_numeric_verifier and generic 'exact algebraic/numeric verification' criteria. A stdlib-only repro (Fractions) shows trivial or degenerate Yang-Baxter solutions (R=I, R=P, R=f(u)I, even R=0) and arbitrary eta pass exact verification.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "PHYS-20877 wraps a 1999 review-style title (DOI 10.1142/s0217751x99001834) in a boilerplate statement ('Ready for anti-loophole formalization...') that names no model, conjecture, quantity or target. Its verification block pairs tier 'tier1_formal' with adapter 'exact_numeric_verifier' and criteria 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. This conflates two different tiers: a formal proof of a stated theorem, and an exact numeric check of an unspecified identity. The verifier_repo is a pending placeholder, so nothing defines what is checked. Because no target is fixed, any true exact identity from integrable statistical mechanics is acceptable. The repro verifies the Yang-Baxter equation in exact rational arithmetic for Yang's rational R-matrix with several arbitrary eta values (the coupling is unidentified). It also passes degenerate R-matrices: R=Identity, R=Permutation, R(u)=(u^3+5)*Identity, and even R(u)=0. All satisfy the equation exactly, so a submission can clear the gate while saying nothing about any unsolved problem. The check does reject a perturbed R, so it is not vacuous, but correctness is relative to a self-chosen target. There is no specified model (six-vertex, eight-vertex, XXZ, etc.), no non-degeneracy or regularity requirement (R(0) proportional to P, unitarity, crossing), no specific unsolved quantity (e.g. a correlation function, a partition function, a Bethe-ansatz completeness statement), and no required Lean theorem statement.",
+    "proposed_fix": "Replace the generic template with one concrete open problem extracted from the source paper, stated as a precise theorem or computable quantity (specific model, Hamiltonian or R-matrix family, parameter regime, and the exact quantity or conjecture to settle). Split the verification into a formal tier whose criteria give a fixed Lean 4 theorem statement to be proved without sorry/axioms, or an exact-numeric tier with a fixed input schema, fixed model and parameters, nondegeneracy requirements (R(0) proportional to P, unitarity, crossing, nonzero and non-scalar R), and held-out parameter points chosen by the verifier. Until the verifier_repo exists, mark the problem as not machine-verifiable."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20877-untargeted-exact-verifier-trivial-p/verify_phys_20877.py",
+  "references": [
+    "https://doi.org/10.1142/s0217751x99001834"
+  ]
+}

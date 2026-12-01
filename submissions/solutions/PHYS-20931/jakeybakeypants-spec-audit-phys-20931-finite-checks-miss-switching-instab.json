@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20931",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-20931 is classified under Control Systems & Automation, but its collection-level title and generic tier1_formal criteria specify no theorem for the pending exact_numeric_verifier. An exact rational switched-system counterexample demonstrates why arithmetic exactness does not close this gap: all 2,046 nonempty products of length at most 10 are Schur stable, yet a repeated length-21 product grows by more than 6/5 per period.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20931-finite-checks-miss-switching-instab/verify_phys_20931.py",
+  "spec_issue": {
+    "loophole": "The catalog makes zero approximation an acceptance criterion without specifying the proposition, admissible dynamics, or quantifiers. For a concrete control-theory distinction, the artifact takes A = a[[1,1],[0,1]] and B = [[0,0],[1/N,0]], where a = 1-1/(4N). Every word containing B has spectral radius equal to the product of k*a^k/N over the cyclic runs of k copies of A between successive Bs, by rank-one factorization; words containing only A have spectral radius a^length. Thus every word of length at most N is Schur stable, but A^(2N)B has spectral radius 2*a^(2N) > 1 by strict Bernoulli inequality. This holds for every positive integer N, not just the exhaustively checked N=10. An exact certificate for stability of all periodic words up to a declared cutoff is therefore not a certificate for stability under arbitrary switching. The published criteria do not identify a theorem that would distinguish the two deliverables. This is a counterexample to the sufficiency of bounded exact checking, not a claim that the pending adapter runs such a check or that the linked source asserts the false implication.",
+    "proposed_fix": "Split the collection-level entry into source-pinned problems and publish the exact proposition for each, including the input class, admissible controls or switching laws, assumptions, and quantifiers. If a target concerns arbitrary-switching exponential stability, specify a uniform bound over all admissible words and require a proof of it or a machine-checked certificate with a proved soundness implication. Label bounded product enumeration as a bounded result unless a completeness theorem for the stated input class bridges the cutoff. Keep tier1_formal pending until the Lean or Coq theorem and trusted assumptions are pinned, or the exact adapter has a published input contract and sound acceptance condition for that same proposition."
+  },
+  "references": [
+    "https://doi.org/10.1109/tac.2005.846593"
+  ],
+  "model_provider": "openai"
+}

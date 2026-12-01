@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20940",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "Two one-joint exoskeleton models agree on unassisted muscle torques and on net joint torque at every matched assistance command, yet prescribe opposite assistance settings for the same muscle-effort objective. A policy that eliminates modeled effort in one doubles it in the other. The published criteria do not require evidence that distinguishes these responses before expert review can substitute for lab confirmation.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20940-hidden-co-contraction/verify_phys_20940.py",
+  "spec_issue": {
+    "loophole": "The Biomedical Engineering classification fits the subject, but the title makes a claim about the status of experiment-free learning without stating a concrete task or defining what must be experiment-free. The tier3_hybrid_lab criteria and protocol_peer_review adapter allow reproducible in-silico screening followed by expert review instead of a lab test, without specifying an observable that can distinguish human responses. For a positive inverse-dynamics torque demand d and motor assistance s*d, model A has extensor/flexor torques ((1-s)*d, 0) and model B has (d, s*d). Both have the same baseline muscle torques and the same human net torque (1-s)*d at every assistance setting, so even exact kinematics and motor torque cannot distinguish them. For the same squared muscle-torque effort proxy, their normalized costs are (1-s)^2 and 1+s^2. The simulator for A can reproducibly make full assistance appear to eliminate effort, while full assistance doubles effort under B. With no way to distinguish the two responses, every fixed fraction incurs at least 25% of baseline effort in regret in one model. This is a counterexample to the sufficiency of the published criteria, not a claim that a deployed adapter accepts the artifact or that the proxy measures metabolic cost.",
+    "proposed_fix": "Replace the title-level claim with a specific task, assistance limits, target population, and primary endpoint with a prespecified comparator and acceptance threshold. Define which data are prohibited for controller development, fitting, and personalization; distinguish those restrictions from independent evaluation. For an empirical human-benefit claim, require held-out assisted-condition measurements of the named endpoint against the comparator, with prespecified uncertainty and safety criteria. Do not allow expert review of a simulator alone to substitute for such evidence. For an analytical-only claim, specify the admissible human-response class and the information given to the learner, and require either identifiability for the objective or a uniform regret bound across observationally equivalent responses."
+  },
+  "references": [
+    "https://doi.org/10.64898/2026.06.16.731058"
+  ],
+  "model_provider": "openai"
+}

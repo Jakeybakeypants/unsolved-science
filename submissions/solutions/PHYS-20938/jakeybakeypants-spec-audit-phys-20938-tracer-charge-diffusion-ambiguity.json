@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20938",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-20938 leaves the transport observable unspecified. Two reversible ion-hopping models have identical equilibrium distributions and identical single-ion trajectory laws, yet their collective charge diffusivities and conductivities differ by a factor of 199. Reproducible simulation followed by tracer-only confirmation cannot distinguish them.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20938-tracer-charge-diffusion-ambiguity/verify_phys_20938.py",
+  "spec_issue": {
+    "loophole": "The title identifies a family of fast-ion transport questions, not a specific observable. The Physical Sciences / Materials Science classification is appropriate, but the Metallurgy & Alloy Design label does not identify a conductor or transport mechanism. The tier3_hybrid_lab criterion and protocol_peer_review adapter allow reproducible screening followed by lab confirmation or expert review without specifying what either stage must validate. The exact counterexample uses two equal-charge ions on separate periodic channels. Both models have the same uniform equilibrium and the same full unwrapped path law for either tagged ion: unit jumps to the left and right at rate 100 each. Both therefore give tracer diffusivity 100, even with unlimited single-ion data. Concerted hops in the same direction versus opposite directions give collective charge diffusivities of 199 versus 1, using Var[sum of unwrapped ion displacements]/(2 N t) at equilibrium. At equal charge, density and temperature this is also a 199-fold conductivity gap. A tracer-only simulation and tracer-only confirmation can thus agree perfectly while leaving charge transport unidentified. This is a counterexample to the sufficiency of the published criteria, not a claim that the pending adapter was run or that reviewers must accept a tracer-only submission.",
+    "proposed_fix": "Extract a specific open claim from the source and name the conductor or model, mobile species, state conditions and target observable. If both tracer and charge transport are in scope, define and score them separately, with explicit displacement or current estimators, normalization, uncertainty and acceptance thresholds. A conductivity claim should require a collective charge-current calculation and an independent conductivity measurement in the relevant regime; tracer agreement alone must not count as conductivity validation. If expert review substitutes for laboratory confirmation, record it as review rather than experimental confirmation and state which claim it can validate. Add the two-model counterexample as a regression test for any charge-transport verifier."
+  },
+  "references": [
+    "https://doi.org/10.4028/www.scientific.net/ddf.83.235"
+  ],
+  "model_provider": "openai"
+}

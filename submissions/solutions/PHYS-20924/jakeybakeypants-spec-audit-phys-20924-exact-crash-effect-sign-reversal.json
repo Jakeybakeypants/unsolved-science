@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20924",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "Two finite transportation safety scenarios have identical observed crash counts and trip denominators but opposite effects from applying a safety measure to all trips. Exact arithmetic verifies the observed 1-percentage-point reduction in both scenarios, even though the measure causes a 1-percentage-point increase in one. The audit demonstrates a gap in the written criteria, not an acceptance test against an implemented verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20924-exact-crash-effect-sign-reversal/verify_phys_20924.py",
+  "spec_issue": {
+    "loophole": "The title, 'The Unsolved Problem of Traffic Accidents Worldwide,' identifies a transportation engineering topic but no observable or intervention estimand. The tier1_formal criteria and exact_numeric_verifier adapter require exactness without stating what proposition or quantity must be verified. A submission could prove an exact association and present it as an intervention benefit, with no written identification requirement to rule out that interpretation. The repro constructs two finite populations with identical full observed tables: 20 crashes per 1,000 untreated trips and 10 per 1,000 treated trips. The exact observed difference is minus 1 percentage point in both, but the treat-all versus treat-none difference is minus 1 percentage point in one and plus 1 in the other. Even complete knowledge of this observed table cannot determine the causal sign. This is a counterexample to the adequacy of the published criteria, not a claim that the pending adapter accepts a specific payload.",
+    "proposed_fix": "State a concrete question from the source and specify whether the target is descriptive, predictive, or causal. For a causal target, define the intervention, comparator, crash outcome, exposure unit, target population, and time horizon. Require a design or explicit identification assumptions sufficient for the claim, along with uncertainty or partial-identification bounds when warranted. Keep tier1_formal and exact_numeric_verifier for a precisely stated theorem or exact finite-data calculation with a fixed input contract; use empirical verification for claims about real-world intervention effectiveness. Do not treat exact agreement with observed crash counts as evidence of a causal effect."
+  },
+  "references": [
+    "https://doi.org/10.32936/pssj.v3i3.116"
+  ],
+  "model_provider": "openai"
+}

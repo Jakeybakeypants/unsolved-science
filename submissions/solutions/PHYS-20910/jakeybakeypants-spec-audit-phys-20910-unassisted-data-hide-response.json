@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20910",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-20910 does not require its verifier to distinguish a simulator fit to unassisted gait from a model that predicts the response to assistance. Two torque-sharing models agree exactly on all unassisted observations, yet the controller selected by one gives a normalized cost of 0.10 in its own simulator and 7.30 in the other. The artifact also proves an exact worst-case excess-cost floor of 0.40 for baseline-only selection of a fixed assist fraction.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20910-unassisted-data-hide-response/verify_phys_20910.py",
+  "spec_issue": {
+    "loophole": "The title asks for experiment-free learning of exoskeleton assistance, a Biomedical Engineering problem. The tier3_hybrid_lab criterion and protocol_peer_review adapter permit expert review instead of lab confirmation but do not specify what evidence that review must use to check the predicted response to assistance. In particular, the criterion does not rule out reproducible screening in a contributor-chosen simulator validated only on unassisted gait, followed by review of that same evidence. The artifact gives a counterexample: human and device torques sum to the task demand, and an assistance-induced effort term vanishes at zero device torque. Two values of its coefficient yield identical unassisted torque and effort traces for every demand but shift the optimal device share from 0.90 to 0.10. The first world's policy appears to reduce cost by 90% but raises it to 7.30 times baseline in the second. More unassisted observations cannot distinguish the two. This is an evidence gap in the written criteria, not a claim that a live verifier accepted the submission or that the example coefficients describe real users.",
+    "proposed_fix": "Define 'experiment-free' for training and personalization separately from verification: specify whether existing assisted data, target-user unassisted data, or online adaptation are allowed. For an empirical human-benefit claim, freeze the controller and analysis before testing on independent assisted outcomes that do not feed back into learning. Specify the population, device and gait conditions, primary human outcome, comparator, safety limits, and a prespecified effect and uncertainty threshold. Expert review may assess qualifying independent evidence but should not substitute review of baseline-only simulations for that evidence. If only simulation or an analytical certificate is available, label the result as an in-silico milestone, state the admissible assisted-response models explicitly, and score the controller on held-out models or by a worst-case bound."
+  },
+  "references": [
+    "https://doi.org/10.64898/2026.04.01.715109"
+  ],
+  "model_provider": "openai"
+}

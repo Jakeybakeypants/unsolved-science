@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20881",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The catalog permits a radius-only benchmark for a problem titled droplet heating and evaporation. In a standard lumped droplet case, a candidate matches the full reference radius and mass histories exactly but is 15 K wrong at half-life and violates the energy balance by more than 50% of the latent power. The script demonstrates a specification loophole, not acceptance by the pending verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20881-evaporation-score-hides-heating/verify_phys_20881.py",
+  "spec_issue": {
+    "loophole": "Droplet heating and evaporation fits the stated Physical Sciences and Mechanical Engineering classification, but the title names two distinct observables and the criterion does not say which must be verified. A tier2_simulation docker_benchmark can satisfy the written baseline-comparison criterion with a deterministic radius-squared score alone. Under that score, the reproduced candidate ties the exact coupled reference and beats an illustrative nonzero-error baseline, despite sharing the reference initial conditions and then departing from its thermal evolution. At half-life it is 15 K too hot, its reported temperature implies about 173% more evaporation than its radius history supplies, and its energy imbalance exceeds 50% of latent power. Checking mass in addition to radius would not catch it: with fixed liquid density, both are determined by the same radius history. A fixed seed and a reproducible container do not resolve this observability gap. The verifier path is marked pending, so this is a counterexample to the sufficiency of the written criterion, not a claim about an implemented scorer or an official baseline.",
+    "proposed_fix": "Select a concrete task from the source and publish its governing model or experimental regime, initial and boundary conditions, material and transport properties, reference data, and baseline. If the task covers coupled heating and evaporation, require separate pass thresholds for radius or mass and an independently referenced temperature observable, plus mass and energy balance checks using the stated model and predeclared tolerances. Do not allow a better radius score to compensate for a failed thermal or conservation check. If the intended task verifies evaporation only, narrow the title and acceptance claim accordingly."
+  },
+  "references": [
+    "https://doi.org/10.1615/computthermalscien.2012006265"
+  ],
+  "model_provider": "openai"
+}

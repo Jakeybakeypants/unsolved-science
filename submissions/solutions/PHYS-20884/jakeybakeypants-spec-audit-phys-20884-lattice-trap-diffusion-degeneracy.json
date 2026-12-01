@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20884",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "For Hydrogen Diffusion in Metals - Unsolved Problems, the Materials Science classification is appropriate, but the written verification criteria do not distinguish effective transport from intrinsic lattice diffusion. The reproduction constructs two reversible-trapping models with identical transient total-hydrogen profiles, inventories, and fluxes, yet tenfold different lattice diffusivities.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20884-lattice-trap-diffusion-degeneracy/verify_phys_20884.py",
+  "spec_issue": {
+    "loophole": "The tier3_hybrid_lab criteria for the protocol_peer_review adapter require reproducible analytical or in-silico screening followed by lab confirmation or expert review, but specify neither the diffusion quantity to verify nor evidence that identifies it. In a dilute, fast-equilibrium trapping model, C_trap = beta*C_lattice, so the measured total concentration evolves with D_eff = D_lattice/(1+beta), and the flux is minus D_eff times the total-concentration gradient. With the same imposed total-concentration boundary conditions and initial profile, (D_lattice, beta) = (2e-10 m^2/s, 1) and (2e-9 m^2/s, 19) give identical total profiles, integrated uptake, and flux for all times. A submission could therefore present a reproducible fit and matching lab measurements as confirmation of intrinsic D_lattice when the evidence identifies only D_eff. More precise measurements of the same observables under that protocol do not break the degeneracy. The reproduction demonstrates insufficiency of the written criteria, not acceptance by an implemented verifier.",
+    "proposed_fix": "Define a concrete benchmark for a specified material state, temperature, geometry, and charging protocol. State whether the target is D_eff or D_lattice, and specify whether the boundary conditions and measurements concern total hydrogen, lattice hydrogen, or hydrogen activity. For D_eff, require reported uncertainty and agreement with a prespecified observable and tolerance. For D_lattice, additionally require an independent constraint on trap storage or an absolute flux measurement under independently calibrated lattice-concentration boundary conditions. In the demonstrated model, steady absolute flux under a known lattice-concentration difference identifies D_lattice, while the transient then identifies beta. Require the lab or expert reviewer to check this identifiability condition rather than treating reproducibility or fit quality as sufficient."
+  },
+  "references": [
+    "https://doi.org/10.4028/www.scientific.net/ddf.83.87"
+  ],
+  "model_provider": "openai"
+}

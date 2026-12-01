@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20901",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-20901 (liquid metal penetration in metallic polycrystals). The statement is a generic catalog template with no concrete problem. The tier3_hybrid_lab / protocol_peer_review pairing has no machine verifier (verifiers/pending), and its 'lab confirmation or expert review' clause lets the lab stage be skipped. A stdlib-only script shows that the penetration observable, the kinetic exponent and seed choice are all undefined or unidentifiable.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "PHYS-20901 gives no concrete, checkable problem. The statement is a boilerplate sentence. verification.criteria says 'reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review', but it defines no observable, no metric, no tolerance, no dataset, no seed policy and no materials system (which solid/liquid pair, which temperature). The tier is tier3_hybrid_lab, yet the 'or expert review' clause makes the lab stage optional, and the verifier_repo is a pending placeholder, so nothing is machine-checkable. The repro script (stdlib only) shows three consequences. (1) 'Penetration depth' is ambiguous. With lognormally distributed grain-boundary diffusivities, max penetration is about 14x the median, so the same simulation satisfies very different claims. (2) The kinetic exponent is unidentifiable. Over one decade of time with 15% noise, L~t^0.5 and L~t^0.6 are both accepted at 2 SE in most datasets, so mechanisms cannot be told apart. (3) A fixed-seed 'reproducible' screen can be gamed. A seed is found whose fit lands on the wrong exponent 0.6 with noise-consistent residuals even though the data were generated with 0.5.",
+    "proposed_fix": "Replace the template with one concrete problem from the source paper (doi:10.1051/jp4:20020336), for example a specified solid/liquid couple, temperature and grain-boundary class. Define the observable precisely (for example maximum intergranular penetration depth vs time, and the GB-resolved penetration rate). Fix the dataset, the metric and the tolerance. Require held-out data or multiple seeds reported with confidence intervals, and a pre-registered exponent test with enough time range and replicates to separate candidate mechanisms. Make the experimental confirmation mandatory for tier3, or downgrade the tier to expert review only. Provide a real verifier in place of the pending placeholder."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20901-liquid-metal-penetration-unidentifi/verify_phys_20901.py",
+  "references": [
+    "https://doi.org/10.1051/jp4:20020336"
+  ]
+}

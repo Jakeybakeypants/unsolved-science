@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20929",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-20929 asks how to preserve nutrient-poor, species-rich meadows in the long term, but its published simulation criterion does not require a horizon or a test for delayed nutrient release. A deterministic ecology counterexample shows a management package winning in every scored year through year 20, yet leaving 2 target meadow species versus 10 under the baseline by year 100. The same package in a higher-buffer soil has identical benchmark-period observations but retains 12 species at year 100.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20929-delayed-nutrient-breakthrough/verify_phys_20929.py",
+  "spec_issue": {
+    "loophole": "The catalog places the problem under Physical Sciences / Environmental Science / Ecology & Ecosystem Science. Its title asks for long-term protection of both low nutrient availability and species richness, but tier2_simulation with docker_benchmark requires only a reproducible simulation or fixed-seed benchmark that beats a public baseline. The published criterion does not bind the horizon, nutrient constraints, or soil-buffer assumptions. In the counterexample, a restoration package adds two specialist species and an ongoing nutrient input. Soil nutrient stock follows S(t+1) = 0.98*S(t) + input, with labile nutrient defined as the stock above buffer capacity. Through year 20, soils with buffer capacities 20 and 60 produce identical stock, labile nutrient and specialist counts under the package. Both beat the baseline 12 to 10 on specialist richness in every scored year with no increase in labile nutrient. In the low-buffer soil, breakthrough occurs in year 26 and specialist richness drops to 2, reversing the baseline ranking. The high-buffer soil retains 12 because its capacity exceeds the limiting stock of 50. Thus even exact replay of the illustrative early trajectories cannot distinguish outcomes on opposite sides of the long-term objective. This is a counterexample to the sufficiency of the written criterion, not a claim that the pending verifier accepts this script.",
+    "proposed_fix": "Publish a verifier-owned baseline, matched site and management assumptions, and an explicit protection horizon tied to soil nutrient turnover and plausible breakthrough times. Require separate pass conditions for labile nutrient and retention of a predeclared native meadow specialist assemblage; do not permit gains on either endpoint to offset failure on the other. Measure or bound buffer capacity and nutrient loading independently of the scored trajectories, and test performance on held-out combinations of those parameters. If the claim extends beyond the simulated horizon, require a justified bound on future nutrient accumulation or breakthrough. Use the container to verify performance under those declared model assumptions, and keep field confirmation separate from simulation credit."
+  },
+  "references": [
+    "https://openalex.org/W1136251997"
+  ],
+  "model_provider": "openai"
+}

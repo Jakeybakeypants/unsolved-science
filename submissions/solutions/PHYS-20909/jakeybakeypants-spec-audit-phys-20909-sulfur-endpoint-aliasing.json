@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20909",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The two-stage criterion does not distinguish confirmation of bulk sulfur endpoints from confirmation of native sulfur speciation. Two nonnegative mixtures agree exactly on both complete-oxidation endpoints and across five dilutions, yet differ fourfold in sulfite concentration.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20909-sulfur-endpoint-aliasing/verify_phys_20909.py",
+  "spec_issue": {
+    "loophole": "The broad sulfur-chemistry title and Physical Sciences > Chemistry > Analytical Chemistry classification do not identify a target quantity. The tier3_hybrid_lab criteria for protocol_peer_review require reproducible screening followed by lab confirmation or expert review, but do not say whether the second stage must test the quantity claimed or merely reproduce a proxy. Consider a candidate that claims native sulfite concentration but screens a proposed composition using complete-oxidation stoichiometry, then confirms the same endpoints in the lab. In sulfate/sulfite/thiosulfate order, the mixtures (2,16,1) and (8,4,4) mM both yield 20 mM sulfate after complete oxidation and 40 mM electron equivalents. Their endpoint predictions also agree at every common dilution, so independent lab replication of these endpoints cannot resolve the 16 versus 4 mM sulfite ambiguity. The repro proves non-identifiability under this endpoint scheme, not that speciation is the source paper's intended challenge or that an actual reviewer would accept the claim.",
+    "proposed_fix": "Extract a specific challenge from the cited source and state the claimed quantity, admissible sample class, measurement model, and acceptance tolerance. Require protocol_peer_review to check that the confirmation evidence can discriminate admissible alternatives that differ on the claimed quantity by more than the tolerance; replication of a non-identifying proxy does not count. For the three-species example, a validated native sulfate measurement adds an independent equation to the two bulk endpoints and makes the ideal system full rank. Require uncertainty and selectivity checks before applying this result to real samples. If the tier allows expert review instead of an experiment, specify what evidence the reviewer must inspect and distinguish review-only outcomes from lab-confirmed outcomes."
+  },
+  "references": [
+    "https://doi.org/10.1080/10426509108045702"
+  ],
+  "model_provider": "openai"
+}

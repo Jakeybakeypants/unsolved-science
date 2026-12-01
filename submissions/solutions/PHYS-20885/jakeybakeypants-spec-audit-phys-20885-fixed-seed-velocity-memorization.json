@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20885",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "PHYS-20885 allows a fixed-seed container to beat a public baseline without requiring independent evaluation. The synthetic fault-velocity repro shows that memorizing public station targets gives zero public RMSE and worsens predictions of both the noise-free velocity field and independent observations.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20885-fixed-seed-velocity-memorization/verify_phys_20885.py",
+  "spec_issue": {
+    "loophole": "The broad global-tectonics title fits Earth & Planetary Sciences and Volcanology & Tectonics, but it leaves the tier2_simulation docker_benchmark without a specified tectonic observable or evaluation split. The fixed-seed criterion permits scoring on the same public targets available during development. In a synthetic implementation consistent with that wording, an arctangent fault-velocity baseline predicts the exact underlying field, while a frozen station-to-target lookup reproduces the noisy public observations with zero RMSE. With independent zero-mean observation noise, the lookup's expected held-out MSE exceeds the baseline's by exactly the mean squared noise memorized from the public targets. The script quantifies this reversal and illustrates a loophole in the published criteria. The catalog points to a pending verifier and supplies no implementation to test.",
+    "proposed_fix": "Specify one tectonic prediction task and define the target observable, units, geometry, observation model, baseline, metric, and minimum improvement before accepting submissions. If the task claims recovery of a latent velocity field, score that field directly on synthetic cases with known truth. If it claims prediction of observations, score predictions on held-out observations and use held-out geometries or stations when the claim extends to those settings. Keep public fixed-seed cases for development and replay. Evaluate the frozen container on independent cases with targets kept outside the container, and aggregate paired improvements across cases under a prespecified acceptance rule."
+  },
+  "model_provider": "openai"
+}

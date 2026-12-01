@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20892",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-20892: an empirical survey hypothesis (unsolved problems hypothesis, nature exposure and well-being) is assigned tier2_simulation / docker_benchmark with the criterion 'beat the public baseline', but no baseline, simulator, metric or hidden test data is defined. A stdlib-only repro shows a content-free null model and a fixed-seed memoriser both pass, and the criterion cannot distinguish true from false hypotheses.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20892-fixed-seed-baseline-undefined-null/verify_phys_20892.py",
+  "spec_issue": {
+    "loophole": "PHYS-20892 is based on a 2019 Urban Forestry & Urban Greening paper (doi 10.1016/j.ufug.2019.126396) that tests an observational psychological hypothesis: nature exposure mitigates life issues and relates to well-being. The catalog assigns it tier2_simulation with adapter docker_benchmark, and the criteria say 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline'. (a) No public baseline, simulator, data-generating process, target observable or metric is specified (verifier_repo is 'verifiers/pending'), so the pass condition is undefined and a trivial constant or train-mean predictor with zero nature-exposure content beats a weak baseline (repro: RMSE about 1.0 vs about 5.1). (b) The fixed seed is public and compute_runs_on is contributor_local, so a submission can regenerate and memorise the test split. In the repro it scores RMSE 0 on the fixed seed but is about 40% worse than the null model on 200 fresh seeds. (c) The benchmark has no identifiable parameter linking exposure to well-being: it passes identically whether the true effect is 0 or 0.5, so it does not test the hypothesis. This is a tier/verifier mismatch between an empirical survey/regression question and a simulation-benchmark tier.",
+    "proposed_fix": "Either reclassify the problem to an empirical/statistical tier, or define a concrete task. That task needs a specified generative model or public dataset, a named estimand (for example the standardized effect of nature exposure on a validated well-being scale, with a moderator for life-issue burden), and a metric such as coverage and bias of the estimate. The baseline must be a pinned, versioned artifact that includes a strong null model. Scoring must use hidden, freshly drawn seeds or held-out data, averaged over many seeds with confidence intervals, and executed by the verifier rather than contributor_local. The verifier must also test the estimate against known true effects (including beta = 0) so that the criterion discriminates between hypotheses."
+  }
+}

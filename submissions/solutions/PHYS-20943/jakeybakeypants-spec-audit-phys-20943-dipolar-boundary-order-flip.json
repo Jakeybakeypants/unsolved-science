@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20943",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions.Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "Two periodic two-in/two-out pyrochlore states have equal cubic bulk dipolar energies, but their exact energy difference is +8/3 or -8/3 in units of mu0 times the squared spin moment divided by the primitive-cell volume, depending on the vacuum slab normal. The catalog's exact verification criterion does not specify the boundary convention needed to choose between these opposite rankings.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20943-dipolar-boundary-order-flip/verify_phys_20943.py",
+  "spec_issue": {
+    "loophole": "The dipolar spin-ice entry is correctly classified under Condensed Matter Physics, but its title and generic statement do not identify an observable or prescribe the macroscopic boundary condition for the long-range interaction. The tier1_formal criterion and exact_numeric_verifier adapter require zero approximation without specifying the dipolar zero mode. The repro uses two translation-invariant ice-rule states related by exchanging x and y. This symmetry makes their cubic bulk energies identical, yet their net moments point along different axes. The vacuum slab demagnetizing energy per unit volume is mu0 times the squared normal magnetization divided by two. In the macroscopic slab limit, the resulting per-cell energy difference is exactly +8/3 for an x-normal slab and -8/3 for a y-normal slab in the stated units. These are opposite answers to the same pairwise energy-ordering question under two boundary choices left open by the entry. This demonstrates underdetermination in the written specification, not acceptance by a live verifier or a claim about the global ground state.",
+    "proposed_fix": "State a concrete theorem or observable and define the pyrochlore Hamiltonian, lattice and spin conventions, permitted states, and finite-size or thermodynamic-limit protocol. For dipolar energy claims, specify the boundary and summation prescription, including the k=0 term: for example, periodic Ewald with a conducting exterior and zero surface term, or vacuum with a named demagnetization tensor and sample-shape limit. If shape independence is the claim, quantify over shapes and state any zero-magnetization restriction. Make the formal statement and exact verifier check the same convention and add the two ice-rule states in the repro as a boundary-sensitive regression case."
+  },
+  "references": [
+    "https://doi.org/10.1088/1361-648x/ad1ca6"
+  ],
+  "model_provider": "openai"
+}

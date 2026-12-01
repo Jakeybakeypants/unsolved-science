@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20902",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-20902 (polymer network dynamics, tier2_simulation / docker_benchmark): the criterion 'fixed-seed benchmark objectively beating the public baseline' names no baseline, observable, metric or held-out seeds. The stdlib-only repro shows a physics-free memorizer and a seed-shopped wrong model both 'beating' a true-physics baseline.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20902-undefined-baseline-fixed-seed-gamin/verify_phys_20902.py",
+  "spec_issue": {
+    "loophole": "PHYS-20902 is a 2001 literature review ('Unsolved problems in the theory of dynamics in homogeneous and heterogeneous polymer networks'). It is assigned tier2_simulation / docker_benchmark with the criterion 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline.' The statement is a generic catalog template and states no concrete problem. There is no definition of the polymer network model (crosslink density, functionality, heterogeneity distribution, chain model), the observable (stress-relaxation modulus G(t), segmental MSD, NMR/dielectric correlation function, or terminal time), the error metric, the 'public baseline' (verifiers/pending/phys-20902 is a placeholder), the seed policy, or any held-out parameter sets. Under a fixed-seed benchmark the noise realization is deterministic, so a candidate can regenerate it and return it as its 'prediction'. In the repro this gives fixed-seed MSE 0 against about sigma^2 for the true-physics baseline, but about 2*sigma^2 on held-out seeds. A physically wrong model (stretched exponential beta=0.5 against a true single exponential) also beats the true-physics baseline on some seeds, so a contributor can search for a seed that certifies it. Because compute runs on contributor_local and the container is contributor-supplied, nothing prevents hard-coded outputs or seed selection. Different observables of homogeneous versus heterogeneous networks are also not distinguished.",
+    "proposed_fix": "Replace the review with one concrete problem, for example predicting the stress-relaxation modulus G(t) or terminal relaxation time of a specified bond-fluctuation or Kremer-Grest end-linked network as a function of crosslink density and heterogeneity. Publish the baseline model and its score. Define the metric, for example log-space RMSE of G(t) over a fixed time grid with bootstrap confidence intervals. Evaluate on verifier-held secret seeds and parameter sets, with the seed count fixed in advance. Require the candidate to beat the baseline by a margin of several standard errors on held-out seeds. Run the candidate in a sandbox with no access to the benchmark generator, and add an analytic limit check (Rouse and Zimm scaling, gel point, plateau modulus G0 = nkT) as a physics sanity test."
+  },
+  "references": [
+    "https://doi.org/10.1002/1521-3900(200106)171:1<69::aid-masy69>3.0.co;2-w"
+  ]
+}

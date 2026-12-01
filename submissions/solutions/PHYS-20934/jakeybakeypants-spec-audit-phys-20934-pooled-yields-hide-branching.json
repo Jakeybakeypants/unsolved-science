@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20934",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The tier2_simulation criterion does not specify whether a docker_benchmark must distinguish ddµ from pdµ. A deterministic competing-rates example beats a public-style baseline on pooled yield at 606 composition/time conditions while predicting an 87.5% dd share where the reference predicts 50%. This demonstrates non-identifiability under a score permitted by the written criterion, not a bypass of a deployed verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20934-pooled-yields-hide-branching/verify_phys_20934.py",
+  "spec_issue": {
+    "loophole": "The title names distinct ddµ and pdµ catalysis processes in D2 and H/D mixtures, but the statement names no target observable, and the tier2_simulation criterion for docker_benchmark only requires reproducibility or a fixed seed and improvement over a public baseline. It does not exclude a score on pooled first-fusion yield. In the reproduction, with deuterium fraction x, the reference hazards are x squared and x(1-x); the candidate adds 3x squared(1-x) squared to the first and subtracts it from the second. Both hazards remain nonnegative, and the perturbation vanishes at both pure endpoints. With the same loss hazard, the pooled time-dependent yield depends only on the sum of the two fusion hazards, so the two models agree for every composition and time, not just on the evaluation grid. Yet at x=0.5 the candidate shifts the dd share from 50% to 87.5% while beating a baseline whose rates are uniformly 10% too low. The pending verifier path supplies no acceptance rule in the provided spec that rules this out. The field and subfield are also misclassified: this is muon-catalyzed fusion, not mineralogy or petrology.",
+    "proposed_fix": "Classify the entry under nuclear or atomic and molecular physics, and turn the project-style title into a concrete benchmark task. If the task is to predict both channels, define the channel-resolved observables, their units and normalization, the mixture conditions and time windows, and how detector response, backgrounds, and uncertainties are handled. Pin the reference data and baseline, and require separate acceptance thresholds for both channels on mixed-composition cases rather than allowing a pooled score to compensate for a wrong branching prediction. If only pooled observations are available, scope the claim to pooled yield unless independent measurements or justified model constraints identify the branching. Implement these checks in the pinned Docker verifier before treating a reproducible run as evidence that the scientific criterion is met."
+  },
+  "references": [
+    "https://doi.org/10.1007/bf02227667"
+  ],
+  "model_provider": "openai"
+}

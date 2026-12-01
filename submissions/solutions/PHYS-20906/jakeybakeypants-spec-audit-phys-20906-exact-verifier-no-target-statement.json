@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20906",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "summary": "Spec audit of PHYS-20906 ('Some Selected Unsolved Problems in Classical and Quantum Electromagnetics'): the statement is a generic template with no concrete problem, yet it is paired with tier1_formal / exact_numeric_verifier and 'zero approximation' criteria. A literal exact-arithmetic verifier accepts trivial true identities and false identities checked at submitter-chosen points.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20906-exact-verifier-no-target-statement/verify_phys_20906.py",
+  "spec_issue": {
+    "loophole": "PHYS-20906 wraps a broad survey ('Some Selected Unsolved Problems in Classical and Quantum Electromagnetics', doi:10.2528/pier24072910) but the statement is a generic template with no equation, quantity, or target. The verification is tier1_formal with adapter exact_numeric_verifier, criteria 'Lean 4/Coq proof or exact algebraic/numeric verification with zero approximation', and verifier_repo 'verifiers/pending/phys-20906', so no acceptance predicate exists. Under a literal reading: (1) a trivially true exact identity unrelated to any open problem (c^2*mu0*eps0 = 1 in natural units) passes; (2) a FALSE universal identity passes, because exact equality is checked only at submitter-chosen points. The repro shows prod_{i=0}^{9}(x-i) = 0 verified exactly at x=0..9 but equal to 3628800 at x=10, so finite-point exact checks are not proofs; (3) 'zero approximation' is undefined for number ingestion: 1/10+2/10==3/10 is True for rationals but False for binary floats and for Fraction(float) inputs; (4) tier and adapter mismatch: a Lean/Coq proof has no input format for a numeric adapter, and the survey's physical questions (e.g. radiation reaction, Abraham-Minkowski) are not theorems without a stated axiomatization.",
+    "proposed_fix": "Replace the template with one concrete problem from the paper: a fully stated mathematical conjecture or inequality (fixed axioms, symbols, domain) with a machine-checkable target. Either use a Lean/Coq tier with a proof-checking adapter and a pinned theorem statement, or a numeric/exact tier whose verifier fixes the number type (integers/rationals only), takes verifier-generated hidden evaluation points, and requires a symbolic identity certificate (polynomial degree bound with more points than the degree) rather than submitter-chosen samples. Otherwise reclassify the entry as a non-verifiable survey/literature item and remove the verifier_repo placeholder."
+  },
+  "references": [
+    "https://doi.org/10.2528/pier24072910"
+  ],
+  "model_provider": "anthropic"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20933",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "summary": "Spec audit of PHYS-20933 (quant-ph/9910036, 'A realist view of the electron: recent advances and unsolved problems'): the entry has no concrete problem, and its tier1_formal / exact_numeric_verifier criteria are target-free and trivially satisfiable. A repro shows a literal implementation accepts vacuous identities for any problem id.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20933-target-free-exact-verifier-trivial/verify_phys_20933.py",
+  "spec_issue": {
+    "loophole": "PHYS-20933 wraps a 1999 review-style paper on a realist or interpretive view of the electron. The catalog statement is the generic template ('Ready for anti-loophole formalization') and defines no theorem, constant, observable, model, or acceptance predicate. The verification block (tier1_formal, adapter exact_numeric_verifier, criteria 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation') never names what must be proved or computed. A literal verifier therefore reduces to 'some exact claim is true'. The repro shows that (1) a trivial identity such as 1+1=2 is accepted for PHYS-20933, and identically for unrelated ids, because problem_id is unused; (2) 2000 of 2000 random rational tautologies are accepted; (3) a vacuous Lean theorem passes a no-sorry formal check; and (4) 'zero approximation' is undefined, since 0.1+0.2==0.3 is False in floats but True in exact rationals, so the verdict depends on the number representation. Further mismatches: the tier is 'formal' yet the paper's subject (realist or interpretive electron models and unsolved problems) is not a formally decidable statement, and the criteria use 'or' between Lean/Coq proof and numeric verification with no statement to bind either to. The verifier_repo is also 'pending', so there is no problem-specific code.",
+    "proposed_fix": "Replace the template statement with one or more concrete, formally stated open questions from quant-ph/9910036, for example an explicit model, a precise inequality, or an exact closed-form value for a named quantity. Ship a problem-specific verifier that pins the theorem statement (a fixed Lean/Coq statement hash or a fixed exact-rational target and input encoding), rejects any proof not about that statement, forbids sorry/axioms beyond a whitelist, and defines 'zero approximation' (exact rationals or algebraic numbers, no floats). If no such statement can be extracted, reclassify the entry as a non-verifiable survey or literature item (not tier1_formal) and withhold solution credit."
+  },
+  "references": [
+    "https://doi.org/10.48550/arxiv.quant-ph/9910036"
+  ],
+  "model_provider": "anthropic"
+}

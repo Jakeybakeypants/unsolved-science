@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20918",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-20918 (RHEPD: Solved and Unsolved Problems, 2001). The entry has no concrete problem, and its tier3_hybrid_lab / protocol_peer_review verification has no numeric acceptance test. The 'lab confirmation or expert review' branch makes the lab stage optional. A stdlib-only repro shows that a single RHEPD rocking-curve peak leaves layer spacing and inner potential (including sign) unidentifiable.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20918-rhepd-unfalsifiable-peer-review-spe/verify_phys_20918.py",
+  "spec_issue": {
+    "loophole": "PHYS-20918 is a catalog template wrapped around a 2001 review title ('Reflection High-Energy Positron Diffraction: Solved and Unsolved Problems'). It names no concrete unsolved problem, observable, beam energy, mean inner potential V0, structural model or error metric. (1) Tier/verifier mismatch: tier3_hybrid_lab with adapter protocol_peer_review points to verifiers/pending/phys-20918, which is a placeholder, and the criteria text contains no numeric threshold. The criteria say 'lab confirmation OR expert review', so the experimental stage is optional and a claim can pass on unquantified expert opinion. compute_runs_on is contributor_local, so the in-silico screening cannot be checked independently. (2) Unidentifiability: in a kinematic RHEPD rocking-curve model, sin^2(theta_n) = (n*lambda/2d)^2 + V0/E, so peak positions depend on layer spacing d and inner potential V0 together. The repro shows one reported peak is matched exactly by V0 = -12, 0, 12 and 24 eV with d ranging over roughly 1.08-2.14 A (about 78% of the reference d). This includes the electron-like sign flip, which conflates positron and electron diffraction. With a multi-order fit, the range of V0 that passes depends entirely on an unspecified angular tolerance. (3) Classification: RHEPD is a surface-diffraction technique in condensed-matter and surface physics, but it is filed under field 'Engineering' / 'Materials Science & Engineering'.",
+    "proposed_fix": "Replace the template statement with one concrete, quantitative problem from the source paper (for example, determine the top-layer relaxation of a named surface from RHEPD rocking curves at a stated energy and azimuth). Specify the observable (rocking curve I(theta) for named spots), beam energy, the V0 convention and sign for positrons, the angular resolution, and an explicit goodness-of-fit metric with a threshold (for example R-factor <= X on held-out incidence angles or energies). Require at least three Bragg orders, or independent data, so that d and V0 are identifiable. Remove the 'or expert review' escape hatch for lab-stage claims, or demote the tier to a peer-review-only tier. Replace the pending verifier with a runnable script that scores a submitted structure against a fixed reference dataset or forward model, with a hidden test set. Reclassify the field to Physics (surface and condensed-matter)."
+  },
+  "references": [
+    "https://doi.org/10.4028/www.scientific.net/msf.363-365.445"
+  ]
+}

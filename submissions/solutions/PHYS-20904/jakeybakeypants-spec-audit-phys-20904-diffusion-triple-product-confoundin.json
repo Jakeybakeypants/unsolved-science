@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20904",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "PHYS-20904 leaves the target observable unspecified. A synthetic Harrison type-B tracer-tail example in metallurgy shows that two grain-boundary diffusivities differing by a factor of 100 yield the same normalized tail and the same inferred triple product within the asymptotic model.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20904-diffusion-triple-product-confoundin/verify_phys_20904.py",
+  "spec_issue": {
+    "loophole": "The title identifies grain-boundary diffusion and the Materials Science classification fits, but the catalog does not specify which transport quantity a submission must determine. The tier3_hybrid_lab criteria for protocol_peer_review allow reproducible screening followed by lab confirmation or expert review without saying which observable the second stage must distinguish. In the standard Harrison type-B asymptotic tail relation, with anneal time and bulk diffusivity known, the log-slope determines P = s * delta * D_gb, where s is the segregation factor and delta is the effective boundary width. The repro fixes delta at 0.5 nm and compares s = 1 with D_gb = 1e-9 m^2/s against s = 100 with D_gb = 1e-11 m^2/s. Both produce P = 5e-19 m^3/s and the same normalized tail at all depths in that model. Reproducing the tail in a lab or having an expert recompute its slope therefore leaves a 100-fold ambiguity in D_gb. This is a gap in the published acceptance criteria and the example tests the asymptotic observable.",
+    "proposed_fix": "For a diffusion-inference submission, require the protocol to name its target observable, units, material and boundary conditions, applicable diffusion regime, and numerical acceptance tolerance with uncertainty. For normalized type-B tail evidence, accept a claim for P with uncertainty. Require independent constraints on s and delta, with their uncertainty propagated to D_gb, or a validated measurement protocol that independently identifies D_gb before accepting a claim for that diffusivity. Require the lab or expert stage to check those constraints for the quantity claimed."
+  },
+  "model_provider": "openai"
+}

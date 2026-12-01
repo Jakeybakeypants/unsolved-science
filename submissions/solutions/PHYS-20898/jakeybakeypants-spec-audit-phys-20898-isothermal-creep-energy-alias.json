@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20898",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "For PHYS-20898's single-phase metallic creep topic, two Arrhenius power-law models with activation energies of 100 and 200 kJ/mol give the same entire isothermal stress-rate curve at 800 K, yet differ by over 20-fold at 1000 K. The stated tier3_hybrid_lab protocol_peer_review criteria leave this ambiguity unresolved when a claim concerns activation energy or temperature-dependent prediction.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20898-isothermal-creep-energy-alias/verify_phys_20898.py",
+  "spec_issue": {
+    "loophole": "The title identifies a power-law creep topic in Materials Science & Engineering, while the catalog statement defines no concrete observable or test domain. The tier3_hybrid_lab criterion allows experimental confirmation or expert review after reproducible screening, but the protocol_peer_review specification gives neither route a temperature-coverage or identifiability requirement. For a steady-state law rate = A*(stress/reference stress)^n*exp(-Q/(R*T)), the transformation Q -> Q + dQ and A -> A*exp(dQ/(R*T0)) preserves the rate at every stress at T0. Consequently an isothermal screen and an independent isothermal lab replication can agree exactly while leaving Q arbitrary, even with noiseless measurements. The synthetic reproduction demonstrates this for n = 5 and a 100 kJ/mol energy shift, with more than 20-fold disagreement at a second temperature. It demonstrates a gap in the written criteria, rather than a decision by a deployed verifier.",
+    "proposed_fix": "State the concrete claim and target observable, such as steady-state strain rate, and define the material, sample condition, and stress-temperature domain. For claims about activation energy or temperature transfer, require data at multiple temperatures within a documented common creep regime and require both review routes to check identifiability and parameter uncertainty. For the two-parameter Arrhenius temperature dependence at fixed stress, require at least two distinct fitting temperatures and an independent held-out temperature for transfer claims, with a predeclared rate metric and tolerance. Scope isothermal evidence to isothermal claims."
+  },
+  "references": [
+    "https://doi.org/10.2320/materia.49.49"
+  ],
+  "model_provider": "openai"
+}

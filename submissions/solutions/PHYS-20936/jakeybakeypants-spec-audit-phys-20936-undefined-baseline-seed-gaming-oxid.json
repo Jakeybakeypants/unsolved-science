@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20936",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-20936 (Diffusion in Oxides): the tier2 docker_benchmark criteria name no observable, system, baseline or tolerance, so fixed-seed selection and tracer vs random-walk diffusion conflation can both 'beat the baseline'.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20936-undefined-baseline-seed-gaming-oxid/verify_phys_20936.py",
+  "spec_issue": {
+    "loophole": "PHYS-20936 ('Diffusion in Oxides - Unsolved Problems', 1992 source) uses the generic tier2_simulation/docker_benchmark criterion 'fixed-seed benchmark container objectively beating the public baseline'. No public baseline, oxide, defect mechanism, observable (tracer D*, chemical D, ionic conductivity), temperature range, or error tolerance is defined, and verifier_repo is 'pending'. Two demonstrable exploits: (1) fixed-seed overfitting: an identical unbiased random-walk estimator of D (true 0.5) varies seed to seed (sd ~0.1 at 50 walkers x 50 steps), so scanning seeds yields a run exceeding truth by >10% with no physics; (2) observable conflation: tracer diffusion D* = f*D_rw with vacancy-mechanism correlation factor f = 0.467 (square), 0.5 (diamond), 0.727 (bcc), 0.781 (fcc), so reporting the uncorrelated random-walk D overstates tracer diffusivity by 28-114% and can 'beat' any baseline that is tracer-based. The accompanying script reproduces both with stdlib only.",
+    "proposed_fix": "Specify a concrete oxide system and mechanism (e.g. vacancy diffusion of O2- in a named fluorite lattice), the exact observable (tracer D* from MSD with Haven ratio or f stated), the temperature grid, a published numerical baseline with a source and uncertainty, and a pass rule such as agreement within a stated error across several verifier-chosen hidden seeds (mean and confidence interval, not a single fixed seed). Ship the verifier in verifiers/ before listing the problem as verifiable."
+  },
+  "references": [
+    "https://doi.org/10.4028/www.scientific.net/ddf.83.259"
+  ]
+}

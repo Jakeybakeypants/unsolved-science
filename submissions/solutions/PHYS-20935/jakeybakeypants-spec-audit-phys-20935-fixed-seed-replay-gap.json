@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20935",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The written Tier 2 criterion permits a public fixed-seed Docker benchmark to mistake replay for predictive accuracy. On a 4,096-case quantum-optics example, a frozen lookup table reduces public-suite MSE to zero but scores more than 2.5 times worse than the same baseline on a disjoint suite.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20935-fixed-seed-replay-gap/verify_phys_20935.py",
+  "spec_issue": {
+    "loophole": "The title describes several quantum-optics notes, and the Atomic, Molecular & Optical Physics classification is consistent with that scope, but neither identifies a particular claim or observable to score. The tier2_simulation criterion allows a fixed-seed container that beats a public baseline, and the contributor-local docker_benchmark specification does not require any scoring inputs to be withheld from artifact preparation. A public fixed-seed suite is therefore compatible with the written criterion. In the reproduction, the observable is a single-photon Mach–Zehnder output-port probability as a function of phase. A frozen table reproduces all public answers exactly; at scoring time it only performs a lookup and returns zero for unknown phases. Under the identical MSE and baseline, it wins on the public suite but loses on a disjoint suite. The uniform-phase population MSE of the zero fallback is 3/8 versus 1/8 for the constant-1/2 baseline. This is a counterexample to the sufficiency of the written criterion, not a claim that the pending adapter implements the example or has accepted the replay.",
+    "proposed_fix": "Select a specific open claim from the notes and publish its physical regime, observable, reference procedure, baseline, scoring metric, and required improvement. Keep public fixed-seed cases for development. For a predictive simulation claim, lock the submitted artifact before drawing fresh cases from a declared test distribution, and have a maintainer-controlled evaluator score both artifact and baseline on the same undisclosed inputs. Retain seeds and inputs for post-run audit; use fresh draws for subsequent submissions. If only a fixed finite suite is supported, label the result as performance on that suite, not as verification of a general simulation or resolution of the open claim."
+  },
+  "references": [
+    "https://doi.org/10.1007/bf01135868"
+  ],
+  "model_provider": "openai"
+}

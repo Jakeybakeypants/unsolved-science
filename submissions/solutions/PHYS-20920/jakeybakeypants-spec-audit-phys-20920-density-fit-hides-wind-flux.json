@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20920",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The catalog does not specify which solar-wind quantity must be inferred or which SOHO observable must constrain it. An exact counterexample gives two outward winds with identical density and pressure profiles but a factor-of-two difference in mass flux. Both satisfy the same steady spherical polytropic equations, so exact verification of the equations and a density fit cannot certify mass-flux recovery.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20920-density-fit-hides-wind-flux/verify_phys_20920.py",
+  "spec_issue": {
+    "loophole": "The title asks what SOHO can tell us about solar-wind expansion, a plasma-physics inverse problem, but the catalog statement names no target quantity, observation, forward operator, or boundary data. The tier1_formal criterion and exact_numeric_verifier label require exactness without specifying what the certificate must establish. In the counterexample, rho = r^(-2), p = r^(-3)/3, and GM = 1 on a radial shell. Every positive constant speed satisfies steady spherical mass and momentum conservation and the same polytropic closure: the pressure acceleration cancels gravity, and the mass flux per solid angle is the chosen speed. Speeds 1 and 2 thus give exactly the same density-based predictions for fixed composition and viewing geometry while differing by 100 percent in mass flux. A certificate checking exact equation residuals and density agreement cannot distinguish them. This demonstrates a gap in the published criteria, not a bypass of the pending adapter or a claim that all SOHO observables are insensitive to speed.",
+    "proposed_fix": "State a single target claim and pin the admissible wind model, boundary data, and observation operator. If the target is mass flux, require an independent speed-sensitive measurement or a justified boundary flux constraint, and check that alternatives with materially different flux cannot fit within the declared uncertainty. For an observational benchmark, specify the SOHO data products, calibration, uncertainty model, and scoring rule and use an empirical verifier. Keep tier1_formal only for a precisely stated conditional theorem, such as identifiability under specified measurements and assumptions; make the adapter verify that theorem rather than just an exact fit."
+  },
+  "references": [
+    "https://doi.org/10.1007/bf00777888"
+  ],
+  "model_provider": "openai"
+}

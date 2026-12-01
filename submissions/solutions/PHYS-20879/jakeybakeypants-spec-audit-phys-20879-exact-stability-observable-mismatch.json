@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20879",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions.Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-20879 is correctly classified under Control Systems & Automation, but its umbrella title covers multiple stability and optimal-control questions and its verification criteria specify exactness without specifying a claim. The reproduction uses exact rational arithmetic to show that two scalar Itô systems have identical mean trajectories and both decay almost surely, yet have opposite mean-square stability verdicts and finite versus infinite expected quadratic cost.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20879-exact-stability-observable-mismatch/verify_phys_20879.py",
+  "spec_issue": {
+    "loophole": "The catalog statement does not select a theorem from the cited paper or identify a stability observable. The tier1_formal criteria allow a formal proof or zero-approximation numeric verification, but the exact_numeric_verifier is listed as pending and no checked predicate is specified. For dX = -X dt + b X dW, starting at 1, b=1 and b=2 have exactly the same mean exp(-t) and negative almost-sure log growth rates, while their second moments are exp(-t) and exp(2t). An exact certificate of mean decay therefore cannot distinguish these opposite mean-square verdicts. The gap is in the published acceptance specification; this is not a claim that a deployed verifier accepted either certificate.",
+    "proposed_fix": "Split the source's open questions into individually stated targets. For each target, fix the dynamics and noise law, admissible initial conditions, and the precise stability predicate and quantifiers. For an optimal-control target, also fix the admissible policy class, objective including expectation and horizon, and required optimality guarantee. Bind tier1_formal acceptance to the stated theorem: either check a Lean or Coq proof of that theorem, or publish an exact certificate format and checker with a soundness argument showing that acceptance implies the theorem. Do not treat exact checks of finite instances or of a different moment as proof of a universal claim."
+  },
+  "references": [
+    "https://doi.org/10.3390/math10030474"
+  ],
+  "model_provider": "openai"
+}
