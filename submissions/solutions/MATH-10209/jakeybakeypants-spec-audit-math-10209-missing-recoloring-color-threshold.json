@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10209",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "The Combinatorics & Discrete Mathematics classification fits Cereceda's conjecture. The title and statement contain a stray citation marker and omit the palette threshold. Exact enumeration shows that this omission changes whether the diameter is finite, and that silently dropping unreachable pairs can report a diameter of zero for a disconnected recoloring graph.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-math-10209-missing-recoloring-color-threshold/verify_math_10209.py",
+  "spec_issue": {
+    "loophole": "The catalog gives no required palette size k, no move rule, and no treatment of unreachable coloring pairs. Every path on n >= 2 vertices is 1-degenerate. At k=2 it has exactly two proper colorings, both isolated because changing any vertex alone creates a monochromatic edge. A verifier that maximizes over reachable pairs, including each state paired with itself, reports an exact maximum of 0 despite an unreachable pair. At k=3, exact enumeration gives 3*2^(n-1) colorings and one connected component for each tested n from 2 through 6. Thus admitting k=2 can yield a spurious refutation, while silently dropping unreachable pairs can make the same invalid instance pass a finite diameter bound. The tier1_formal criterion allows exact numeric verification without requiring that the checked claim cover all graph sizes. The listed adapter is pending, so the repro demonstrates the specification ambiguity rather than observed behavior of a deployed verifier.",
+    "proposed_fix": "Remove the stray citation marker and state the conjecture for all finite simple undirected d-degenerate graphs G on n vertices and all integers k >= d+2. Define the reconfiguration graph on all proper colorings from a fixed palette of k labels, with adjacency given by changing exactly one vertex. Require that for each d there exist a constant C_d independent of G, n, and k such that every pair of proper colorings is joined by at most C_d*n^2 moves. An unreachable pair violates any finite diameter bound for an eligible instance. For the formal tier, require a proof or an exact certificate with a checked argument establishing the quantified claim. Use finite enumerations to verify explicitly scoped milestones."
+  },
+  "model_provider": "openai"
+}

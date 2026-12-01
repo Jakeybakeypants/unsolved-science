@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21882",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python fractions.Fraction"
+  ],
+  "model": "codex-cli",
+  "summary": "FORM-21882 leaves the signal class and available spline coefficients unspecified. A rational counterexample gives identical values for 19 exact linear-spline measurements on two signals with different jump sets. The same obstruction applies to any fixed finite family of piecewise-linear spline wavelet probes when the admissible class includes arbitrary step signals.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21882-finite-spline-jump-ambiguity/verify_form_21882.py",
+  "spec_issue": {
+    "loophole": "The title concerns determining function jumps by spline wavelets, a problem consistent with Analysis & PDEs. The catalog statement supplies no theorem, admissible function class, or measurement family. The tier1_formal criteria permit exact numerical verification, and the exact_numeric_verifier adapter points to a pending path. A verifier that checks only a fixed finite list of exact coefficients can accept an incorrect jump set. The script uses linear spline hats as explicit probes and computes all integrals with rational arithmetic. A signal with signed jumps 1, -3, 3, -1 matches the zero signal on all 19 probes. A finer probe separates them by 1/128. For any fixed finite family of piecewise-linear spline wavelets with a common knot-free interval, place three adjacent equal-width boxes inside that interval with heights 1, -2, 1. Their zeroth and first moments vanish, so every such probe has exactly zero inner product with this nonzero jump signal. This is a specification-level counterexample to fixed finite coefficient verification for unrestricted step signals.",
+    "proposed_fix": "State the exact theorem, including the signal class, spline wavelet family, scale and translation indices available to the solver, boundary conventions, and whether the target is jump locations, signed jump sizes, or both. For tier1_formal, require a machine-checked proof of the quantified claim or an exact certificate checked against an explicitly specified finite domain. If the intended task uses finitely many coefficients, restrict the admissible jump model and require a proof that equality of those coefficients implies equality of the requested jump data throughout that model."
+  },
+  "model_provider": "openai"
+}
