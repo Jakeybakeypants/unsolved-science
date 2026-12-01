@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20817",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "For the Biomaterials entry on molluscan shell mineralization, the audit demonstrates that even exact bulk calcite and aragonite measurements plus exact layer masses cannot verify which polymorph was deposited in which layer. A synthetic 60-time-point example gives zero measurement discrepancy despite a 90-percentage-point error in inner-layer aragonite.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20817-bulk-phase-layer-ambiguity/verify_phys_20817.py",
+  "spec_issue": {
+    "loophole": "The title covers multiple shell-mineralization questions, but the catalog does not select an observable. For a claim about layer-specific polymorph deposition, tier3_hybrid_lab and its protocol_peer_review adapter require reproducible screening followed by lab confirmation or expert review, yet the published criteria do not require either stage to distinguish the claimed spatial allocation from its reverse. The repro constructs two nonnegative, mass-balanced calcite/aragonite deposition histories with identical bulk masses of both phases and identical mineral masses in both layers at all 60 time points. One inner layer is 95% aragonite and the other is 5%. Even noiseless measurements of all four quantities leave inner-layer aragonite anywhere from 0% to 100%. Thus agreement with a bulk phase assay plus layer mass measurements can confirm the reported totals while leaving the spatial claim untested. This is a counterexample to the sufficiency of the published criteria, not evidence that a deployed verifier accepts the submission.",
+    "proposed_fix": "Split the catalog entry into claim-specific tasks. For spatial polymorph allocation, define the species and shell region, how layers are delimited, and the target phase mass fraction in each layer. Require the screening stage to report a prediction for each layer, and require independent layer-resolved phase measurements with stated spatial resolution, cross-layer contamination limits, uncertainty, and prespecified per-layer acceptance tolerances. Expert review may assess whether the evidence meets those requirements, but bulk agreement alone should count only as confirmation of a bulk claim."
+  },
+  "references": [
+    "https://doi.org/10.3389/fmars.2022.874534"
+  ],
+  "model_provider": "openai"
+}

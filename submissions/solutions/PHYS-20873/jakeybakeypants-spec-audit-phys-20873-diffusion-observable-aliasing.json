@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20873",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions.Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "An exact rational counterexample shows why the catalog's zero-approximation rule cannot substitute for specifying which semiconductor diffusion observable must be verified. Two positive intrinsic diffusivity laws give identical composition evolution for every initial profile under the same binary interdiffusion model, yet predict opposite lattice-marker velocities.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20873-diffusion-observable-aliasing/verify_phys_20873.py",
+  "spec_issue": {
+    "loophole": "The title and Condensed Matter Physics classification identify a research area but not a theorem or observable. The tier1_formal criteria allow an exact proof or computation without specifying what proposition the exact_numeric_verifier must check. For an idealized, equal-site-volume binary semiconductor alloy, write x for the fraction of A and D_A and D_B for the intrinsic diffusivities. Compare (D_A,D_B) = (1+x/2, 1/2+x/2) with (1-x/2, 3/2-x/2). Both pairs stay positive for all x in [0,1], and both have the exact same interdiffusivity (1-x)D_A+xD_B = 1 throughout that interval. Hence even an exact check of the entire composition field cannot distinguish them. At composition 1/2 and gradient 1/4, both predict the same lab-frame A flux of -1/4, but their lattice-marker velocities are +1/8 and -1/8 in the same normalized units. A composition-only exact check can therefore certify a collective diffusion claim while leaving an intrinsic transport claim unresolved. The repro tests this distinction, not acceptance by the pending adapter.",
+    "proposed_fix": "Select a concrete question from the cited work and specify the material or model class, transport frame, observable, assumptions, initial and boundary conditions, and quantifiers. If only interdiffusivity is requested, explicitly limit the claim to collective transport. If both intrinsic diffusivities are requested under the binary model, require an independent marker-velocity constraint at a known nonzero composition gradient over the target composition range: the profile gives (1-x)D_A+xD_B, while marker velocity divided by gradient gives D_A-D_B. Publish the formal proposition or exact certificate predicate for the adapter. If acceptance depends on measured profiles or marker displacements rather than idealized exact inputs, use a separate empirical protocol with explicit measurement uncertainties and acceptance tolerances."
+  },
+  "references": [
+    "https://doi.org/10.4028/www.scientific.net/ddf.83.189"
+  ],
+  "model_provider": "openai"
+}

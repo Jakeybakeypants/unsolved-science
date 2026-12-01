@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20863",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-20863 does not specify what a benchmark must measure to establish a meaningful reduction in animal-product consumption. A fixed-seed counterexample gives two interventions identical meat-eating frequency records and a 42.86% improvement over the same baseline, yet one reduces total animal-product mass by 28.57% while the other increases it by 28.57%.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20863-frequency-portion-score-reversal/verify_phys_20863.py",
+  "spec_issue": {
+    "loophole": "The Sustainability Science title asks for meaningful reductions in meat and animal-product consumption, but the tier2_simulation / docker_benchmark criterion only asks for reproducible baseline outperformance. It does not define the consumption endpoint, so a benchmark based on meat-eating days is consistent with the written criterion. In the repro, both interventions cut meat-eating days from seven to four per person, with exactly the same person-day indicators. Keeping portions at 100 g cuts weekly meat intake from 700 g to 400 g; increasing portions to 250 g raises it to 1,000 g. Other animal-product intake stays at 350 g per week, so total animal-product mass falls from 1,050 g to 750 g in one case and rises to 1,350 g in the other. No scoring rule that observes only those frequency records can distinguish the two. This is a counterexample to the published criterion, not a claim that the pending verifier implements a frequency score.",
+    "proposed_fix": "Define the primary endpoint before publishing the baseline: specify product categories, measurement units, population, follow-up window, comparator, and a minimum meaningful reduction. If the goal is lower intake by mass, require portion-sensitive grams consumed per person over that window, report meat separately from total animal products, and test increased portions and substitution across product categories. Treat frequency as a secondary measure. If the goal is environmental impact instead, specify and verify that endpoint separately. Limit tier-2 acceptance to the stated simulation result; require empirical evidence for claims about real-world intervention effects."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.appet.2025.108233"
+  ],
+  "model_provider": "openai"
+}

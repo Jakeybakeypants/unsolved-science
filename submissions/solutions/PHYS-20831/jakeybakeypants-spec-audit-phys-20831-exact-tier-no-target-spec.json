@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20831",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python-fractions"
+  ],
+  "model": "claude-sonnet-5-5",
+  "summary": "Spec audit of PHYS-20831 (plasmasphere refilling, 2016 review): the entry is tagged tier1_formal / exact_numeric_verifier but states no concrete theorem or target. Plasmasphere refilling is an empirical, observational and kinetic-modelling problem, so zero-approximation exact verification is a tier mismatch. A repro shows an exact rational verifier accepting two contradictory refilling claims.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "PHYS-20831 uses a generic catalog template ('Ready for anti-loophole formalization') and pairs it with tier1_formal, adapter exact_numeric_verifier, and criteria demanding a Lean/Coq proof or exact algebraic verification with zero approximation. The source (Unsolved problems in plasmasphere refilling, doi:10.1002/2015ja022279) concerns observational and kinetic questions (refilling rates, ionospheric outflow, wave and electric-field effects) that are inherently empirical. No formal target, parameter set, or acceptance predicate is defined. Any self-consistent exact identity then satisfies the criteria. The repro computes the exact dipole flux-tube volume integral (cos^7 integral = 32/35) in rational arithmetic and shows two claims with densities differing 100x (refill times differing exactly 100x) both pass an exact verifier, because only internal consistency t = n*V/flux is checked and nothing ties it to data or to a stated open question. The tier is therefore mismatched and the verifier is vacuous.",
+    "proposed_fix": "Choose one concrete problem from the source (e.g. a specific refilling-rate scaling law with defined L-shell, density, flux and boundary conditions) and state it as a precise formal theorem if tier1_formal is retained. Otherwise reclassify to an empirical tier with a tolerance-based verifier against a named dataset (e.g. held-out satellite density observations, with declared error metrics and multiple seeds or events), and remove the 'zero approximation' criterion."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20831-exact-tier-no-target-spec/verify_phys_20831.py",
+  "references": [
+    "https://doi.org/10.1002/2015ja022279"
+  ],
+  "model_provider": "anthropic"
+}

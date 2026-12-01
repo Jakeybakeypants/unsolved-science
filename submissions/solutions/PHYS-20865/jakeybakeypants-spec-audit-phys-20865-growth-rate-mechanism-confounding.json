@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20865",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The catalog criteria do not require evidence that distinguishes a proposed alumina plasma-CVD growth mechanism from a competing mechanism. In a synthetic steady-state deposition model, surface-limited and transport-limited parameterizations give identical growth rates across an entire precursor concentration sweep but predict growth rates differing by 50% after a controlled transport perturbation.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20865-growth-rate-mechanism-confounding/verify_phys_20865.py",
+  "spec_issue": {
+    "loophole": "The title names a broad set of alumina plasma-CVD problems, and the Materials Science & Engineering classification is appropriate. The defect is in acceptance: tier3_hybrid_lab and protocol_peer_review are compatible in principle, but the stated two-stage criteria let a contributor use a reproducible growth-rate fit for screening and confirm the same observable in the lab, without requiring evidence that distinguishes the claimed mechanism. For a first-order surface reaction coupled to precursor transport, steady-state flux is bulk concentration divided by (1/k_surface + 1/k_transport). A concentration sweep at fixed coefficients identifies only that sum. The repro swaps coefficients 1.25 and 5, producing identical flux at all 64 tested concentrations, while changing the surface share of total resistance from 80% to 20%. Doubling only the transport coefficient yields fluxes of 1.111111 and 1.666667 in normalized units. Thus even noiseless held-out measurements from the original sweep cannot adjudicate the mechanism. This is a counterexample to the sufficiency of the written criteria, not a claim about the source paper's data or a live verifier bypass.",
+    "proposed_fix": "Extract a specific question from the source and distinguish predictive growth-rate claims from claims about the rate-limiting mechanism. For mechanism claims, require a preregistered discriminator: for example, an independently calibrated transport perturbation with surface conditions controlled, or an independent constraint on the near-surface precursor concentration. Specify the operating regime, competing hypotheses, measurement uncertainties, and a decision rule that can return inconclusive. Require expert review to assess equivalent discriminating evidence rather than waive it; otherwise credit the result only as a growth-rate fit within the tested regime."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.vacuum.2005.08.018"
+  ],
+  "model_provider": "openai"
+}

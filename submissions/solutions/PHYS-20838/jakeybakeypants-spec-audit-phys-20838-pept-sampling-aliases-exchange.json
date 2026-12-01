@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20838",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python 3.12"
+  ],
+  "model": "codex-cli",
+  "summary": "PHYS-20838 asks about PEPT mixing in stirred vessels, but its tier2_simulation criteria leave the sampling schedule and transport observable unspecified. A synthetic example shows that a stationary predictor can beat an illustrative position baseline at every sampled time while missing all inter-zone tracer exchange halfway between samples.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20838-pept-sampling-aliases-exchange/verify_phys_20838.py",
+  "spec_issue": {
+    "loophole": "The Physical Sciences / Chemical & Process Engineering classification fits the title, but the tier2_simulation criterion for the pending docker_benchmark adapter only asks for a reproducible baseline improvement. It does not fix an observable, sampling schedule, or admissible circulation timescale. Two tracers completing one vertical revolution per second return to their starting locations at every integer-second sample. At those timestamps a stationary predictor has zero position RMSE in exact arithmetic and beats an illustrative 0.01 m biased baseline. Half a second after initialization both reference tracers have crossed the midplane, while neither stationary tracer has done so. The sampled position metric cannot identify even this elementary transport observable. The reproduction establishes a specification ambiguity using synthetic trajectories and a surrogate scorer. The supplied metadata gives no implemented scoring rule or public baseline to test.",
+    "proposed_fix": "Publish the reference conditions, baseline, scoring code, and acceptance thresholds. For a benchmark targeting inter-zone transport, define zones, tracer initialization, lag times, and a transition fraction with a required error tolerance. Score that observable against an independent reference with enough temporal resolution for the declared circulation timescales. If the benchmark also scores sampled position error, require the transport tolerance independently. Use held-out sampling phases and operating conditions to test generalization. State whether the reference is simulated or measured, and require independent PEPT data with reported measurement uncertainty for any claim of experimental validation."
+  },
+  "model_provider": "openai"
+}

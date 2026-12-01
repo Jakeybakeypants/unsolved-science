@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20837",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The baseline-only criterion permits a ternary Maxwell–Stefan benchmark that cannot see one binary diffusivity. A candidate with a 100-fold error in that diffusivity scores zero training RMSE, beats an illustrative baseline, and overpredicts the amplitude of an independent diffusion mode by more than 160%.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20837-ternary-diffusion-blind-mode/verify_phys_20837.py",
+  "spec_issue": {
+    "loophole": "The title and chemistry classification identify multicomponent diffusion, but the catalog statement does not specify the result to verify. The tier2_simulation tier and docker_benchmark adapter are compatible with reproducible numerical testing; neither makes the stated criterion, beating a public baseline, sufficient. With D13 = D23 and symmetric initial data x1 = x2, the ternary Maxwell–Stefan solution has J1 = J2. The 1–2 friction term x1 J2 − x2 J1 then vanishes identically, so even complete concentration and flux trajectories cannot distinguish a positive D12 of 0.01 from 1. The reproduced candidate beats an illustrative baseline whose common diffusivity D13 = D23 is wrong, yet fails on an antisymmetric perturbation of the same mixture. This is a specification-level counterexample using a benchmark allowed by the stated criterion, not a claimed pass against the pending verifier.",
+    "proposed_fix": "Extract the source paper’s exact target and state which observables or transport parameters the benchmark must validate, along with the governing equations, flux frame, admissible inputs, and boundary conditions. If the target includes ternary transport beyond the symmetric mode, require independent composition perturbations, including opposite perturbations of species 1 and 2 at fixed species 3, and score each required mode against explicit reference tolerances before comparing with the baseline. If parameter recovery is claimed, check that the chosen observables identify those parameters over the declared regime, or limit credit to the identifiable predictions. Publish the public baseline and have the adapter evaluate held-out cases not available for container fitting."
+  },
+  "references": [
+    "https://doi.org/10.1002/aic.690470508"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20839",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-20839 specifies exact verification but does not define what must be inferred about GaN defect luminescence. An exact rate-equation counterexample gives identical absolute photoluminescence, including saturation and transients, for defects with 90% versus 10% internal radiative yield. Zero numerical residual cannot establish which decay channel dominates.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20839-exact-luminescence-fit-degeneracy/verify_phys_20839.py",
+  "spec_issue": {
+    "loophole": "The title and condensed-matter classification identify a topic, not a specific claim. The tier1_formal criteria and pending exact_numeric_verifier specify how exactly to check a result but not which observable or physical conclusion to check. For a single GaN defect band modeled by independent two-state centers, let N be the active-center count, n the excited population, u the excitation rate per empty center, and kr and knr the radiative and nonradiative rates. The absolute photon rate J = kr*n obeys J' = u*N*kr - (u + kr + knr)*J. Starting from empty centers, all pump-dependent intensities, saturation curves, and transients depend only on N*kr and kr+knr. The artifact gives two positive parameter sets with identical values of both combinations and therefore zero residual for every common pump waveform. With the same normalized band lineshape their spectra also coincide. Yet the internal radiative yields are 9/10 and 1/10, reversing which channel dominates; at matched photon output their nonradiative event rates differ by a factor of 81. An exact fit to these observables can therefore support opposite physical interpretations if fit is mistaken for identification. This is a counterexample to that acceptance rule, not evidence of acceptance by a deployed verifier or a fit to published GaN data.",
+    "proposed_fix": "Select a specific defect band and state the claim, measurement conditions, observables, and admissible model before defining acceptance. For a formal rate-model task, require a proof of the identifiable parameter combinations or require independently known active-center count N to infer kr from saturation and knr from the decay lifetime. For an empirical GaN mechanism claim, specify the experimental dataset, independent constraints on active-center count or excited population, and uncertainty-aware acceptance criteria. Reserve exact verification for the stated mathematical result; do not treat an exact photoluminescence fit as validation of the physical mechanism."
+  },
+  "references": [
+    "https://doi.org/10.3390/solids6030052"
+  ],
+  "model_provider": "openai"
+}

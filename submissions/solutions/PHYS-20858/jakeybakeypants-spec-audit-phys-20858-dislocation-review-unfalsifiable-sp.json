@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20858",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-20858 (2005 Tetsu-to-Hagane review on dislocation theory of metal strength): the entry wraps a broad review with a generic template statement, no concrete problem, and a tier3_hybrid_lab / protocol_peer_review verifier with no observable, tolerance or baseline. A stdlib-only script shows rival hardening laws and degenerate parameters both pass a 3 percent screen.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "PHYS-20858 wraps a broad review of dislocation theory and metal strength, and its statement is only the generic template 'Ready for anti-loophole formalization'. No concrete open problem is stated. The verification block (tier3_hybrid_lab, adapter protocol_peer_review, verifier_repo verifiers/pending/phys-20858) asks for 'reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review'. It fixes no observable, material, temperature, strain rate, dislocation-density range, error tolerance, acceptance threshold or baseline, and the verifier is only a pending stub. The attached script (stdlib only) demonstrates two consequences. (1) Rival hardening laws are conflated: on 1e14-4e14 m^-2 data with 0.5% scatter, a Taylor sigma=s0+k*sqrt(rho) fit and a physically different linear-in-rho fit both pass a 3% screen, yet extrapolate to 1e16 m^-2 with a stress ratio above 1.5. (2) Parameters are not identifiable: alpha=0.3,M=3.06 and alpha=0.6,M=1.53 give identical stress, because only the product alpha*M is observable. The in-silico stage can therefore be passed by a model chosen after the fact, and the second stage is an unstructured subjective review.",
+    "proposed_fix": "Replace the review abstract with one concrete, quantitative open problem from the paper, e.g. predict the yield stress of a named alloy at stated temperature and strain rate over a stated dislocation-density range. Specify the observable, units, held-out test data and error tolerance, and require reporting of the identifiable parameter combinations (e.g. alpha*M). Require that a submitted model be tested on out-of-range extrapolation points against a baseline, not just in-range fit. Add a machine-checkable verifier in verifiers/phys-20858 instead of 'pending' and subjective peer review, or reclassify the entry as a literature review with no verifiable problem."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20858-dislocation-review-unfalsifiable-sp/verify_phys_20858.py",
+  "references": [
+    "https://doi.org/10.2355/tetsutohagane1955.91.5_445"
+  ]
+}

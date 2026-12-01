@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20847",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python 3.12"
+  ],
+  "model": "codex-cli",
+  "summary": "The fixed-seed acceptance criterion permits benchmarks with recoverable target spectra. In a synthetic two-line electron beam ion trap spectrum, replaying the fixed Poisson count vector achieves zero scored error and beats a baseline that predicts the exact physical mean in every bin. On independent counts from the same spectrum, replay has strictly higher expected error. The script demonstrates the specification gap using synthetic data because the verifier path is marked pending.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20847-fixed-seed-spectrum-replay/verify_phys_20847.py",
+  "spec_issue": {
+    "loophole": "The title covers multiple solved and unsolved problems in spectra of multi-electron ions, and the atomic, molecular and optical physics entry leaves the ion, conditions and target observable unspecified. Its tier2_simulation criteria allow a reproducible simulation or a fixed-seed container that beats a public baseline. The docker_benchmark adapter and contributor-local compute setting leave target recoverability and independent scoring unspecified. For an admissible benchmark that scores per-bin squared error on a recoverable fixed Poisson count vector, a container can store and return that vector regardless of the physical inputs. It scores zero error against a positive error for the exact conditional-mean predictor. On independent counts, the replay's expected per-bin MSE is the mean Poisson variance plus the fixed vector's mean squared deviation from the physical means, while the exact predictor incurs only the variance. This is a counterexample to the published acceptance criterion. Behavior of the pending adapter remains unverified.",
+    "proposed_fix": "Select a specific unresolved EBIT spectroscopy task and specify the ions, beam conditions, instrument response, target observable, baseline and scoring rule. State whether the target is expected binned intensity or a predictive count distribution, and define the corresponding loss, acceptance margin and uncertainty procedure. Freeze the submitted container before evaluation. Score it on evaluator-controlled cases with held-out physical conditions and independent noise draws, keeping realized targets and any seeds that reveal them outside the candidate container. Use a separate fixed public seed for local development and record the evaluation seeds for reproducibility."
+  },
+  "model_provider": "openai"
+}

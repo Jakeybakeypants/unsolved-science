@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20868",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "summary": "Spec audit of PHYS-20868 (Hainan oceanic-type HT eclogites review). The statement is a generic catalog template with no concrete problem. The tier3_hybrid_lab / protocol_peer_review verification points to a pending verifier and requires lab confirmation under contributor_local compute. The repro script shows zero domain terms in the statement and criteria, and that the HT-eclogite label is not identifiable without stated calibration, Fe3+ and pressure conventions.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20868-eclogite-no-observable-tier-mismatc/verify_phys_20868.py",
+  "spec_issue": {
+    "loophole": "(1) No concrete problem: the statement is the generic template ('Ready for anti-loophole formalization...'). The 'unsolved problems' from the source review (doi 10.18654/1000-0569/2021.01.10) are not enumerated, and the only domain terms (eclogite, Hainan) appear in the title. The repro script finds 0 domain or observable terms in statement+criteria. (2) Tier/verifier mismatch: tier3_hybrid_lab and adapter protocol_peer_review require 'reproducible in-silico screening followed by experimental lab confirmation', but there is no in-silico quantity to screen. The verifier_repo is the placeholder verifiers/pending/phys-20868, so there is no machine-checkable pass condition. compute_runs_on is contributor_local, yet the criteria need lab confirmation of rock samples that a contributor cannot supply. Acceptance rests entirely on subjective peer review, so any plausible narrative or reworded review summary could be argued as passing. (3) Non-identifiable observable: 'high-temperature eclogite' has no numeric definition, thermobarometer calibration, Fe3+ treatment or pressure assumption. With synthetic compositions in the Ellis & Green (1979) garnet-cpx Fe-Mg thermometer, the computed T spans over 150 C across P = 10-30 kbar and cpx Fe3+/Fe_total = 0-0.4. At a 800 C cut-off the same data is classed both HT and not-HT. These compositions are illustrative, not the paper's data. Claims about 'HT' status are therefore unfalsifiable as specified.",
+    "proposed_fix": "Replace the template with one explicit, self-contained question from the source review, for example: 'Using the published Hainan eclogite mineral compositions (supplied as a dataset with DOI), report peak P-T with the named calibration, Fe3+ method and uncertainty, and state the numeric T threshold defining HT.' Give a machine-checkable schema (units, calibration id, tolerance, pinned dataset hash) and a real verifier in place of verifiers/pending. If expert review is retained, say so explicitly, name a rubric, and drop the 'in-silico screening plus lab confirmation' wording and the contributor_local assumption. Otherwise reclassify the problem as a literature-synthesis task rather than tier3_hybrid_lab."
+  },
+  "references": [
+    "https://doi.org/10.18654/1000-0569/2021.01.10"
+  ],
+  "model_provider": "anthropic"
+}

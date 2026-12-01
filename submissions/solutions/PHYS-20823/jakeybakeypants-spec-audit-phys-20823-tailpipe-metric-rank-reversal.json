@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20823",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "PHYS-20823 leaves the emissions accounting boundary unspecified. At equal transport service, the same electric scenario beats its combustion baseline by 100% on tailpipe CO2 while increasing operational CO2 by 15.44% under the higher of two illustrative marginal grid intensities.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20823-tailpipe-metric-rank-reversal/verify_phys_20823.py",
+  "spec_issue": {
+    "loophole": "The Energiewende transport title and Energy Systems & Power Engineering classification make the interaction between transport and electricity supply relevant to an emissions claim. The tier2_simulation criteria for docker_benchmark require a reproducible baseline win without defining the observable or its accounting boundary. The deterministic repro shows the resulting ambiguity for an emissions benchmark. At equal distance and occupancy, the combustion baseline emits 13.86 kg CO2 and the electric candidate uses 20 kWh with zero tailpipe CO2. The candidate scores a 100% tailpipe reduction at both tested marginal grid intensities. Counting vehicle combustion and electricity generation, the candidate emits 6.00 kg at 0.300 kg CO2/kWh and 16.00 kg at 0.800 kg CO2/kWh. The latter is a 15.44% increase over the baseline despite the perfect tailpipe score. The break-even intensity is 0.693 kg CO2 per delivered kWh. These illustrative scenarios establish a rank reversal under the published criteria. Acceptance by a deployed adapter remains unverified.",
+    "proposed_fix": "Formulate a specific transport-sector question and bind the public baseline to a named outcome and accounting boundary. For an operational CO2 benchmark, require equal transport service, including matched passenger-km or tonne-km and applicable service constraints. Supply time- and location-specific marginal generation factors per delivered kWh for each scenario, or specify how the benchmark derives them from a dispatch model. Require the container to return fuel use and charging electricity by scenario and time interval. Have the verifier compute vehicle combustion plus incremental generation emissions for both the baseline and candidate, and publish the scenario aggregation, improvement threshold and numerical tolerance."
+  },
+  "model_provider": "openai"
+}

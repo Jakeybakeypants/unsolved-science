@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20866",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The tier2_simulation criterion for this Sardinian elephant paleontology entry requires a baseline win but does not specify whether the benchmark must predict recovered fossils or identify a past population property. A Poisson-thinning counterexample gives two populations with opposite majority forms and exactly the same recovered-count distribution. A fixed-seed predictor beats an illustrative baseline in both worlds while its inferred pre-recovery share is wrong by 60 percentage points in one.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20866-fossil-recovery-confounds-abundance/verify_phys_20866.py",
+  "spec_issue": {
+    "loophole": "The title identifies the Sardinian elephant problem, but neither the Paleontology statement nor the tier2_simulation/docker_benchmark criterion defines the scientific claim a baseline win would verify. For example, consider a benchmark scoring the composition of recovered fossils from two distinguishable forms in a single sampling stratum. Even with error-free identification, pre-recovery Poisson means (400, 100) and recovery probabilities (0.20, 0.20) induce exactly the same independent recovered-count law as means (100, 400) and recovery probabilities (0.80, 0.05): Poisson means (80, 20). The total pre-recovery mean is also the same, but the true A share reverses from 80% to 20%. The repro beats a balanced predictor on fixed-seed fossil log loss in both worlds; interpreting that win as evidence of pre-recovery dominance gives the wrong majority in the second world. This is an exact identifiability failure for that observable, so new seeds or more counts alone do not fix it. The example demonstrates what the published criterion fails to rule out; it does not claim to have run the pending adapter or identified its actual baseline.",
+    "proposed_fix": "State a source-grounded scientific question and specify the target, observation unit, admissible evidence, benchmark data, baseline, metric, and acceptance threshold. If the target concerns the original population, distinguish it from the composition of recovered material and require independent evidence or justified bounds on differential recovery. Require reported uncertainty or an identified set, and do not accept a majority claim if both majority directions remain compatible with the evidence. If only fossil prediction is verifiable, label the tier2 result as a predictive milestone rather than a resolution of the paleontological question."
+  },
+  "references": [
+    "https://openalex.org/W2790596544"
+  ],
+  "model_provider": "openai"
+}

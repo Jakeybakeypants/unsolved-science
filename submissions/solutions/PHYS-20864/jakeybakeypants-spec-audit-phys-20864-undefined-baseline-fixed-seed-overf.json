@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20864",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-20864 (microcrystalline silicon defects/grain boundaries review): the tier2_simulation/docker_benchmark criterion ('fixed-seed benchmark objectively beating the public baseline') names no baseline, metric, dataset or held-out seeds, and the verifier repo is pending. A stdlib-only repro shows a memorised lookup table beats Arrhenius and constant baselines on the fixed seed, then loses on fresh seeds. It also shows grain size and doping are unidentifiable in the depletion-limited Seto regime.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20864-undefined-baseline-fixed-seed-overf/verify_phys_20864.py",
+  "spec_issue": {
+    "loophole": "PHYS-20864 wraps a 2011 review of 'solved and unsolved problems' in microcrystalline silicon but states no concrete problem. Its criterion, 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline', defines no public baseline, no observable or metric (mobility, photoconductivity, Eb, RMSE), no dataset or simulator, and no held-out seeds. The verifier_repo is 'verifiers/pending/phys-20864', so nothing exists to check against. Repro (stdlib only): (1) on a fixed-seed synthetic ln-mobility benchmark, a zero-physics lookup table that memorises the seed's noise gets RMSE 0 and 'beats' both a constant baseline and an Arrhenius/Seto baseline. On 200 fresh seeds it is worse than the Arrhenius fit (about 0.07 vs 0.05) and worse against the noiseless truth. (2) A wrong-physics linear-in-T model beats the constant baseline but not the Arrhenius one, so pass/fail depends on the unspecified baseline. (3) In the depletion-limited Seto regime Eb = q^2 L^2 N/(8 eps), so (L=50 nm, N=1e17 cm^-3) and (L=100 nm, N=2.5e16 cm^-3) give identical transport curves (max |delta ln mu| below 1e-9). Grain size and doping are therefore unidentifiable from transport data alone, and any 'defect/grain-boundary parameter recovery' target is ill-posed. The metadata is also inconsistent: domain 'Physical Sciences' with field 'Engineering / Energy Systems & Power Engineering', for a condensed-matter transport paper. The 'beat the baseline' wording suits an optimisation benchmark, not a review of open physical questions.",
+    "proposed_fix": "Replace the generic criterion with one concrete problem, for example predicting dark conductivity and photoconductivity vs temperature and illumination for a specified grain-boundary barrier model. Publish a versioned dataset or simulator, an explicit named baseline (e.g. the Seto model with fitted parameters), a metric with a numeric margin and uncertainty, and a hidden held-out set or fresh random seeds drawn at verification time. Require reporting only identifiable parameter combinations (such as L^2*N) or add independent constraints (grain-size measurement, doping). Finally, check the verifier_repo before the problem is marked as verifiable, and reclassify the subfield to condensed-matter or photovoltaic materials physics."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.jnoncrysol.2011.09.033"
+  ]
+}

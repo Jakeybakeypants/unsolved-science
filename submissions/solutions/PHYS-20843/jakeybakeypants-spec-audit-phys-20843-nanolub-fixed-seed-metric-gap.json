@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20843",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of PHYS-20843 ('Developments and unsolved problems in nano-lubrication'): identifies three concrete specification loopholes—(1) generic survey wrapper with pending verifier and no specified observable or physical constraints, (2) uncoupled single-metric gaming where drag reduction collapses load-carrying film thickness, and (3) fixed-seed overfitting under local compute.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20843-nanolub-fixed-seed-metric-gap/verify_phys_20843.py",
+  "spec_issue": {
+    "loophole": "PHYS-20843 has three concrete specification and verification flaws. First, the statement is a generic 163-character catalog template wrapping a 2001 review paper (OpenAlex W2352543334) without specifying a governing mathematical model, target observable, boundary conditions, or baseline implementation, while verification.verifier_repo points to an unimplemented 'verifiers/pending/phys-20843' and runs locally ('contributor_local'). Second, the criteria ('Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline') do not couple friction/drag reduction with minimum film thickness, load-carrying capacity, or physical parameter bounds; as shown in verify_phys_20843.py, tuning Navier slip length from 0.2 nm to 20.0 nm reduces viscous friction by >91% while collapsing film thickness from 1.45 nm to 0.25 nm (solid-on-solid seizure). Third, allowing a 'fixed-seed benchmark container' without held-out seeds or out-of-distribution loads permits direct memorization of stochastic asperity/thermal noise: a 24-harmonic zero-mean policy fitted on seed=42 cuts trajectory loss by >75% on the fixed seed while degrading mean loss by >50% across 50 held-out seeds.",
+    "proposed_fix": "Replace the generic review template with a concrete, self-contained nano-lubrication benchmark problem (e.g., thin-film modified Reynolds + solvation/disjoining pressure + stochastic Greenwood-Williamson contact) hosted in an implemented verifier repo rather than contributor_local. Enforce multi-objective physical constraints requiring simultaneous satisfaction of minimum film thickness (h_min >= h_crit), positive viscosity/dissipation, and load-carrying equilibrium alongside friction reduction. Replace fixed-seed evaluation with randomized multi-seed evaluation on hidden server-side seeds across out-of-distribution normal loads, sliding speeds, and temperatures."
+  },
+  "references": [
+    "https://openalex.org/W2352543334"
+  ],
+  "model_provider": "google"
+}

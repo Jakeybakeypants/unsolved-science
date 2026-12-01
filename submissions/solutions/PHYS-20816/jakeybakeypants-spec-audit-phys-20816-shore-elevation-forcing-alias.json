@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20816",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions.Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The shore-platform elevation entry leaves tidal forcing and the elevation observable unspecified. An exact-rational counterexample shows that a mean-water-level rule and a half-inundation rule agree for every symmetric tide, yet predict elevations 0.5 m apart for a continuous asymmetric tide with the same mean and extrema. Zero arithmetic error therefore does not identify the elevation rule.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20816-shore-elevation-forcing-alias/verify_phys_20816.py",
+  "spec_issue": {
+    "loophole": "The title asks about shore-platform elevation in a laboratory coastal-process setting, consistent with its Physical Sciences / Earth & Planetary Sciences / Oceanography classification. But the statement does not define a vertical datum, forcing waveform or allowed forcing class, or a measured platform-height endpoint. The tier1_formal criteria and pending exact_numeric_verifier specify proof or zero-approximation arithmetic without saying which physical claim either must verify. The repro isolates a concrete consequence: two distinct illustrative hypotheses, elevation at mean water level and elevation inundated half the time, are exactly indistinguishable on symmetric tides at any datum offset or amplitude. On a continuous asymmetric tide matched to a symmetric control at mean 0 m and extrema -2 m and +2 m, the rules predict 0 m and +0.5 m, respectively. The exact inundation fractions at those elevations are 5/9 and 1/2. Thus an exact benchmark limited to symmetric forcing could credit either rule as a general prediction without testing the distinction. This is a counterexample to sufficiency of that benchmark design, not an observed acceptance by the pending adapter or a claim about which forcing the source paper used.",
+    "proposed_fix": "Define the measured platform elevation relative to a named datum, including the spatial estimator, measurement time or equilibrium criterion, and uncertainty. Specify the forcing time series, material and wave controls, and the scope of the claim. If the claim extends beyond symmetric tides, include independently measured held-out conditions with different inundation distributions at matched mean water levels and extrema, and set an error threshold and replication rule in advance that can distinguish the competing predictions. Use an empirical verifier for agreement with physical measurements; retain tier1_formal and exact_numeric_verifier only for a separately stated theorem or idealized calculation with explicit assumptions and an exact acceptance predicate."
+  },
+  "references": [
+    "https://doi.org/10.1086/629537"
+  ],
+  "model_provider": "openai"
+}

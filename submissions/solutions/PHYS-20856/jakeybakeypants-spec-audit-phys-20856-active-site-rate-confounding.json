@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20856",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-20856 is appropriately classified as Polymer Chemistry, but its broad title and generic two-stage criterion do not specify what a kinetic submission must identify. In a reversible active/dormant model, two parameter sets give identical monomer, conversion, and consumption-rate curves at 2,004 time/concentration pairs, despite an eightfold difference in intrinsic propagation constants and active-center concentrations. Repeating the same bulk measurements in a lab does not resolve the ambiguity.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20856-active-site-rate-confounding/verify_phys_20856.py",
+  "spec_issue": {
+    "loophole": "The tier3_hybrid_lab criterion, implemented in the specification as protocol_peer_review with a pending verifier, does not require the second stage to distinguish competing parameterizations. A contributor could claim to have identified an intrinsic propagation constant by fitting monomer depletion and reproducing conversion curves at new initial monomer concentrations. In a controlled model with conserved total chain centers and reversible active/dormant exchange initialized at equilibrium, those observables depend only on k_prop times the active-center concentration. The repro gives k_prop values of 80 and 10 L/(mol s), paired with active fractions of 10% and 80%, yielding exactly the same decay constant of 0.08 1/s. Conversion and consumption rate are derived from the same depletion curve and add no independent constraint. Thus reproducible screening and even independent replication of those observables could validate the fit without validating the claimed parameter. This is a counterexample to the published acceptance wording, not a claim about a live verifier or the source paper's experiments.",
+    "proposed_fix": "Split the broad literature entry into source-linked questions and specify the chemical system, conditions, target quantities, observables, and acceptance thresholds for each. For an intrinsic propagation-rate claim, require a structural identifiability argument and uncertainty bounds under the stated model, supported by independent evidence that breaks the rate/active-population confounding, such as a calibrated measurement of active-center concentration under the same conditions. If only bulk kinetics are measured, credit the effective rate, not the intrinsic constant or active fraction. Define what expert review can establish and distinguish review of a model or protocol from experimental confirmation."
+  },
+  "references": [
+    "https://doi.org/10.1002/masy.19981320114"
+  ],
+  "model_provider": "openai"
+}

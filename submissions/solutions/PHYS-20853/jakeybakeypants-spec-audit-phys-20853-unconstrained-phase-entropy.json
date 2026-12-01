@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20853",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The title and Physical & Theoretical Chemistry classification are consistent with a solid–liquid equilibrium problem, but the tier2_simulation criteria do not require evidence that distinguishes a transferable melting-point prediction from a fit to public compounds. A synthetic thermodynamic reproduction gives two models that both beat a 25 K public baseline with essentially zero public MAE yet disagree by 450 K on an unscored compound, despite identical phase enthalpy and heat-capacity curves.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20853-unconstrained-phase-entropy/verify_phys_20853.py",
+  "spec_issue": {
+    "loophole": "The published criterion permits a reproducible simulation or fixed-seed container that beats a public baseline, but does not define the scored compounds, calibration data, or an independent test. For separate pure salts at fixed pressure, adding a constant to the liquid molar entropy shifts its Gibbs energy by a term linear in temperature without changing the liquid enthalpy or heat capacity. An offset on an unscored salt is therefore invisible to public melting-point scoring, even if enthalpy and heat-capacity curves are also checked. The reproduction constructs two thermodynamically consistent models with positive heat capacities and positive latent heat that match every synthetic public melting point but put the unscored transition at 1050 K and 1500 K. They even predict opposite stable phases at 1200 K. This demonstrates an ambiguity in the written acceptance criterion, not a bypass of a deployed verifier: the docker_benchmark adapter points to a pending verifier path, and the supplied record specifies no actual baseline or test set.",
+    "proposed_fix": "Define the target as equilibrium melting of specified anhydrous LnCl3 compositions at a stated pressure. Identify the stable solid phase and state how to handle decomposition, solid–solid transitions, and uncertain or discordant measurements. Publish the allowed calibration inputs, baseline, error metric, and pass margin. If the claim is transfer to unmeasured compositions, evaluate a frozen container on independently measured, blinded compounds and prohibit per-test-compound calibration to the target. For claims of a physical explanation, also require independent constraints on relative phase entropy or free energy and evidence of solid–liquid coexistence; enthalpy and heat capacity alone do not fix the entropy offset. Label public-only fits as calibration milestones rather than predictive solutions."
+  },
+  "references": [
+    "https://doi.org/10.1007/s10973-005-0936-7"
+  ],
+  "model_provider": "openai"
+}

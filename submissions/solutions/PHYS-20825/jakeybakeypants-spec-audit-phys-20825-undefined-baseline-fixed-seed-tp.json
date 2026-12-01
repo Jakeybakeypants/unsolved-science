@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20825",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "summary": "Spec audit of PHYS-20825 (proactive assessment of transformation products in the water cycle). The tier2_simulation/docker_benchmark criterion ('fixed-seed benchmark container objectively beating the public baseline') names no baseline, dataset, metric, or held-out seeds. A stdlib-only repro shows a seed-memorizing lookup scores 1.0 on the fixed seed and loses to the baseline on fresh seeds. It also shows the baseline-vs-trivial ranking flips between accuracy and recall.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "The catalog statement is a generic template and the paper (Environ. Int. 2016, doi:10.1016/j.envint.2016.11.003) is a strategy/review article on proactive assessment of transformation products (TPs) with a combined in vitro/in silico approach. It states no single quantitative target. The verification block (tier2_simulation, docker_benchmark, verifier_repo verifiers/pending/phys-20825, criteria 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline') has no concrete 'public baseline', no dataset of parent compounds and TPs, no endpoint (toxicity, persistence, formation probability, detection), no metric, and no held-out or hidden seed policy. The verifier is also still 'pending'. Two exploits follow, both demonstrated in the repro. (1) Fixed-seed memorization: because the seed is fixed and public, a submission can embed the answer table. In the toy benchmark it scores 1.0 against a baseline of about 0.85, while on 20 fresh seeds it falls below the baseline. (2) Metric ambiguity: 'beating the baseline' is undefined, so the ranking flips with the metric. A trivial flag-everything predictor has recall 1.0 and beats the baseline on recall but loses on accuracy. The criterion therefore cannot distinguish genuine progress on TP hazard prediction from overfitting or metric selection, and tier2 compute_runs_on=contributor_local means the contributor controls the container, seed and reported numbers.",
+    "proposed_fix": "Replace the template criterion with a concrete task, for example predicting a named TP endpoint (such as a toxicity or biotransformation label) from a specified public dataset of parent/TP pairs with a fixed train/test split by parent compound. Pin the baseline implementation and version (for example a named QSAR model or a majority-class model) and one primary metric (for example AUPRC or MCC with a confidence interval). Evaluate on hidden seeds or a held-out set that is not shipped in the container. Forbid embedding test labels and require bootstrap significance over many seeds. Run the verifier on maintainer infrastructure rather than contributor_local, or require a reproducible log with a pinned container digest."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20825-undefined-baseline-fixed-seed-tp/verify_phys_20825.py",
+  "references": [
+    "https://doi.org/10.1016/j.envint.2016.11.003"
+  ],
+  "model_provider": "anthropic"
+}

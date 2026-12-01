@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20822",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "For PHYS-20822, a rank-deficient stress–exposure design lets two haemolysis laws agree exactly on every tested condition yet differ eightfold when duration is varied independently. The published criteria do not require the screening or confirmation stages to distinguish these laws.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20822-stress-duration-rank-defect/verify_phys_20822.py",
+  "spec_issue": {
+    "loophole": "The title identifies mechanical circulatory support device haemolysis, consistent with its Biomedical Engineering classification, but neither the statement nor the tier3_hybrid_lab criteria defines a target observable or an identifying validation design for predictive claims. The protocol_peer_review adapter is described only by a requirement for reproducible screening followed by lab confirmation or expert review. For the admissible example H = C*s^alpha*t^beta, where H is a haemolysis fraction and s and t are normalized stress and exposure duration, any design with s*t = 1 identifies only alpha minus beta, not the two exponents separately. The stdlib reproduction shows rank 2 of 3 and equal predictions up to rounding for exponent pairs (2.5, 1.0) and (1.75, 0.25) at five distinct conditions. At 100 Pa and 160 ms they predict fractions of 0.0016 and 0.0002, an eightfold difference. Even a blinded, independently replicated lab test restricted to the same stress–duration curve cannot distinguish the models. This is a counterexample to the sufficiency of the written criteria, not a claim that an implemented verifier accepted a submission.",
+    "proposed_fix": "For predictive submissions, preregister the haemolysis observable and assay normalization, the supported stress and exposure range, the applicable loading histories, and the error metric and acceptance threshold. Require an identifiability check for any claimed physical parameters: for this power law, the columns for the intercept, log stress, and log duration must have full rank and adequate precision under the planned measurement noise. Reserve independent stress–duration combinations for blinded lab validation, including changes in duration at fixed stress. If the available data identify only a composite parameter, restrict acceptance to that parameter and predictions on the tested curve. Use expert review to assess analytical claims or protocol quality, not as a substitute for lab confirmation of empirical predictions."
+  },
+  "references": [
+    "https://doi.org/10.1177/0267659120931307"
+  ],
+  "model_provider": "openai"
+}

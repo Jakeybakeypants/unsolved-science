@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20835",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "A synthetic heterogeneous-catalysis counterexample shows that analytical screening and held-out conversion measurements can agree to floating-point precision while supporting intrinsic turnover claims that differ twentyfold and fall on opposite sides of an illustrative acceptance threshold.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20835-intrinsic-turnover-not-identified/verify_phys_20835.py",
+  "spec_issue": {
+    "loophole": "The broad title 'Unsolved problems in catalysis' and the Physical Sciences / Materials Science / Nanomaterials & Nanotechnology classification do not select a catalyst, reaction, or observable. The tier3_hybrid_lab criteria under protocol_peer_review require a reproducible screen followed by lab confirmation or expert review, but do not require either stage to identify the quantity claimed. For a supported catalyst with first-order batch kinetics, the conversion curve depends on active-site density times intrinsic turnover, not on either separately. A contributor could fit that product, assume a twentyfold smaller active-site density, and report twentyfold greater turnover without changing any predicted conversion. The script fits 12 synthetic screening observations and reproduces 12 held-out conversions at different temperatures, catalyst masses, and times to floating-point precision; the indistinguishable models yield 1 versus 20 per second and disagree on an illustrative 10-per-second gate. This is structural non-identifiability, not overfitting or measurement noise. The reproduction demonstrates a gap in the published criteria, not acceptance by a deployed verifier.",
+    "proposed_fix": "Define a scoped reaction, catalyst, operating conditions, primary observable, units, normalization, and acceptance threshold before submissions. If the claim is intrinsic turnover, require an independently constrained count of catalytically relevant sites under operating conditions, or another measurement shown to break the site-density/turnover symmetry. Require the confirmation protocol to carry site-count and rate uncertainty through to the threshold decision and check that the rate is not transport-limited. If the site count cannot be identified, restrict acceptance to an explicitly mass-normalized activity claim. Specify what evidence the expert-review alternative must inspect so it cannot substitute a conversion fit for evidence identifying intrinsic turnover."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.cattod.2010.03.015"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20841",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "A deterministic classification counterexample shows that assigning each fossil taxon to its own group can beat a baseline under pairwise accuracy. The singleton submission scores 95.96% and recovers zero reference groups, while the baseline scores 94.95% and recovers 15 of 20 groups.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20841-singleton-taxonomy-score-gaming/verify_phys_20841.py",
+  "spec_issue": {
+    "loophole": "The Bactritoidea and Ammonoidea review title identifies a paleontological classification topic. The tier2_simulation criterion and docker_benchmark adapter leave the prediction target, taxonomic rank, reference groupings, score, and baseline unspecified. A deterministic benchmark using ordinary pairwise agreement (the unadjusted Rand index for partitions) fits the published criterion. In the synthetic repro, 4,750 of 4,950 taxon pairs belong to different reference groups. A trait-free singleton partition gets every one of these pairs right and every same-group pair wrong. It beats a baseline that merges five reference groups by 50 correct pairs, even though that baseline recovers every same-group pair and 15 of 20 exact groups. The result demonstrates a ranking failure in a benchmark allowed by the written criterion. The catalog points to a pending verifier, so the repro uses a synthetic reference and baseline.",
+    "proposed_fix": "Define the taxonomic question, observation unit, and target rank or hierarchy. Publish an evaluator-controlled protocol with a versioned reference dataset, explicit handling of disputed placements and missing characters, and a named baseline. If the intended output is a partition of fossil taxa, require minimum same-group recall and improvement over the baseline on a precision-recall score for same-group pairs. Report exact group recovery alongside those checks. If the intended output is a phylogeny, specify the required tree representation and validate its clades with a topology-aware score. Use the container to reproduce evaluator-owned scoring, with acceptance thresholds fixed before submissions."
+  },
+  "references": [
+    "https://doi.org/10.1134/s0031030106020055"
+  ],
+  "model_provider": "openai"
+}

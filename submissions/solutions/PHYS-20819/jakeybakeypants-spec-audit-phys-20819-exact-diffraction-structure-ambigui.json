@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20819",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "Exact integer arithmetic exhibits two inequivalent periodic surface motifs with identical kinematic diffraction intensities at every reciprocal order. PHYS-20819 does not distinguish certifying an exact fit from certifying recovery of a unique surface structure.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20819-exact-diffraction-structure-ambigui/verify_phys_20819.py",
+  "spec_issue": {
+    "loophole": "The broad title and condensed-matter classification point to surface structure determination, but the statement does not select a concrete inverse problem. The tier1_formal criteria permit exact numerical verification via the named exact_numeric_verifier adapter without specifying the forward model, measured observable, admissible structures, or whether acceptance certifies a fit or unique recovery. In a kinematic model of a periodic surface row with identical scatterers, the artifact gives two six-site motifs whose integer cyclic autocorrelations agree at all 40 lags. Their Fourier transforms, hence their diffraction intensities, agree exactly at every reciprocal order. The motifs are not related by any translation or reflection, and a symmetry-invariant three-site count distinguishes them. An exact intensity-fit check would therefore accept the alternate motif even if the task intended recovery of the generating structure. This is a counterexample to the adequacy of the published criteria, not a claim about the implementation of the pending adapter or about all surface diffraction modalities.",
+    "proposed_fix": "Extract a single task from the source and specify the forward model, observables, admissible structures, symmetry quotient, and acceptance predicate. If the task is unique recovery, require a checkable injectivity or instance-specific uniqueness certificate under those assumptions, or specify additional observations that resolve ambiguity. If the task is exact fitting, explicitly permit distinct consistent structures and do not label a fit as unique recovery. Reserve zero-error verification for defined exact instances; for empirical measurements specify a noise model, uncertainties, and a statistical acceptance rule, and assign a tier matching that evidence."
+  },
+  "references": [
+    "https://doi.org/10.1016/s0039-6028(01)01534-5"
+  ],
+  "model_provider": "openai"
+}

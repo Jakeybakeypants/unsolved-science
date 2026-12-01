@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20842",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions.Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "An exact rational counterexample shows that the effects component of this polar-cap plasma-physics problem is not identified by exact agreement with observations: two models match the full joint distribution of channel occurrence and a subsequent disturbance, yet their causal risk differences are +1/2 and -1/16. The audit concerns the published specification, not a deployed verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20842-exact-fit-reverses-effect/verify_phys_20842.py",
+  "spec_issue": {
+    "loophole": "The title asks about mesoscale polar cap flow channels' structure, propagation, and effects on space weather disturbances, but the catalog does not distinguish an observed association from a causal effect. The tier1_formal criterion and exact_numeric_verifier adapter specify arithmetic or proof exactness without specifying the scientific claim to verify. The repro models a channel indicator X, a subsequent disturbance indicator Y, and an unobserved upstream driving state U that can affect both. Both models match every cell of P(X,Y) exactly and give the same observed risk difference of +1/2, while intervening on X gives a risk difference of +1/2 in one model and -1/16 in the other. Thus, an exact observational-fit check could accept opposite effect claims, even with the population distribution known and no sampling or rounding error. This is a specification counterexample, not a claim about measured polar cap data or an implemented adapter.",
+    "proposed_fix": "Separate structure, propagation, and disturbance effects into explicitly scored tasks. For disturbance effects, define the channel detection rule, disturbance observable, lag, target population, and whether the estimand is predictive or causal. If predictive, use a prespecified score on held-out events with uncertainty reporting. If causal, define the intervention and require a defensible identification design or explicit assumptions about upstream drivers, with sensitivity bounds when the effect is not point-identified. Reserve tier1_formal and the exact adapter for a specified mathematical claim, such as an identification result under stated assumptions; evaluate real-data claims with an empirical protocol that accounts for measurement and sampling uncertainty."
+  },
+  "model_provider": "openai"
+}

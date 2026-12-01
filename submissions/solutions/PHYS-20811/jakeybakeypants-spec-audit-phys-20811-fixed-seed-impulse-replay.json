@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20811",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-20811's tier2_simulation criterion permits a fixed-seed score improvement without requiring out-of-sample prediction. In a synthetic implementation of that criterion, replaying displacement histories while ignoring the applied impulse beats the public baseline at 0% versus 4.76% relative error, then loses at 50% versus 4.76% when the impulse is doubled on the same beams.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20811-fixed-seed-impulse-replay/verify_phys_20811.py",
+  "spec_issue": {
+    "loophole": "The review title is consistent with the Civil & Structural Engineering classification, but neither the title nor the catalog statement selects a single impact-response task. The tier2_simulation criterion delegates acceptance to a docker_benchmark and expressly allows a fixed-seed container to beat a public baseline without specifying a test split or requiring the submitted predictor to respond to independently varied loads. Deterministic replay meets that literal test under a benchmark that scores only public seeded cases. The repro uses a linear first-mode beam model, where the full post-impact displacement history is proportional to the input impulse for fixed modal mass and stiffness. Each public beam has one impulse, so a replay predictor keyed only by beam parameters scores zero error on the entire public history while ignoring the impulse input. Doubling the impulse produces exactly 50% relative L2 error despite the baseline retaining its 4.76% error. This is a counterexample to the sufficiency of the published criterion, not a claim that the pending adapter implements this metric or exposes reference traces.",
+    "proposed_fix": "Extract a specific prediction task from the review before defining acceptance. Specify beam and load inputs, applicability regime, target observables and units, reference data, baseline version, and the exact metric and improvement threshold. Keep public development cases, but freeze submissions before the adapter evaluates independent cases, including multiple independently chosen impacts for each held-out beam configuration. For a declared linear impulse-response subset, additionally require the change in predicted displacement under paired impulse scaling to match the reference within a stated tolerance. Apply that scaling check only in the linear regime; use appropriate references for nonlinear impact cases."
+  },
+  "references": [
+    "https://doi.org/10.1177/1369433221997716"
+  ],
+  "model_provider": "openai"
+}

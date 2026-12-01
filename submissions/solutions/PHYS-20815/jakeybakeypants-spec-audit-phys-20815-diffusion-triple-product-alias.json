@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20815",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The verification criteria do not distinguish intrinsic grain-boundary diffusivity from the triple product measured by Harrison B-regime tracer-tail slopes. The script demonstrates that two parameter sets with the same boundary width and a tenfold difference in diffusivity yield indistinguishable normalized tails at three anneal times under the standard asymptotic slope law.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20815-diffusion-triple-product-alias/verify_phys_20815.py",
+  "spec_issue": {
+    "loophole": "The broad review title and Materials Science classification are consistent with grain-boundary diffusion, but neither the statement nor the tier3_hybrid_lab criteria for protocol_peer_review specify which transport quantity must be established. In the Harrison B-regime asymptotic tracer-tail method, the slope of log concentration against depth raised to the 6/5 power determines P = s * delta * D_gb, where s is the segregation factor and delta is the effective boundary width. It does not separately determine intrinsic D_gb. A submission could fit the tails in a reproducible screen, then reproduce the same tail slopes in a lab or have them reviewed, and claim confirmation of a specific D_gb without ever constraining s * delta. The repro uses s = 2 and 20, D_gb = 1e-15 and 1e-16 m^2/s, and the same delta = 0.5 nm. Both give P = 1e-24 m^3/s; the normalized model tails agree at all sampled depths across three durations satisfying the stated B-regime checks. This is a counterexample to identifiability under the written criteria, not a claim about acceptance by a deployed verifier or equality of full experimental profiles.",
+    "proposed_fix": "Define a specific target before screening: P for a B-regime tail benchmark, or intrinsic D_gb for a diffusivity benchmark. Specify the tracer, material and boundary population, temperature, observable, regime tests, tail-fitting window, and acceptance tolerance with uncertainty. For D_gb, require an independent constraint on s * delta with propagated uncertainty, or a separately validated protocol that identifies D_gb, such as an appropriate C-regime measurement. Have the protocol_peer_review rubric reject intrinsic-diffusivity claims supported only by repeated B-regime slope fits. State whether stage two establishes experimental confirmation or only expert assessment of the analysis."
+  },
+  "references": [
+    "https://doi.org/10.4028/www.scientific.net/ddf.309-310.1"
+  ],
+  "model_provider": "openai"
+}

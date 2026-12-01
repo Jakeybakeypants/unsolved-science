@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20836",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-20836 (partial denitrification/anammox nitrogen removal): the docker_benchmark criteria name no public baseline, no plant model, no metric (NH4 vs TN removal) and use a fixed seed, so a memorized open-loop schedule beats baseline in-seed yet loses out-of-sample. Repro is stdlib-only.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20836-fixed-seed-undefined-baseline-tn/verify_phys_20836.py",
+  "spec_issue": {
+    "loophole": "The verification criteria ('Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline') under tier2_simulation/docker_benchmark leave the task unidentifiable. (1) No public baseline is named; verifier_repo is 'verifiers/pending', so no model, parameters, or score exists. (2) The statement is a generic catalog template and does not define the scientific problem from the source paper (partial denitrification/anammox wastewater nitrogen removal): no kinetic model (e.g. ASM/anammox stoichiometry), influent profile, or objective. (3) The metric is undefined and observables can be conflated: NH4-only removal vs total nitrogen removal. With anammox stoichiometry (1.32 NO2 and 0.26 NO3 per NH4), NH4 removal can be 100% while TN removal is only ~88.8%, so a contributor can report whichever looks better. (4) 'Fixed-seed' with compute on contributor_local lets a submission memorize the disturbance realization. In the repro, an open-loop dose schedule copied from seed 0 cuts mean effluent TN by more than 50% versus baseline on that seed, yet is worse than baseline on 200 fresh seeds (wins in a minority of them, higher mean effluent TN). The criteria cannot distinguish genuine control or process improvement from seed overfitting.",
+    "proposed_fix": "Publish the baseline in the verifier repo with code and a recorded score. Specify the process model (reactor configuration, ASM/anammox kinetics and stoichiometry, temperature, influent NH4/NO2/NO3/COD time series). Define one primary metric (e.g. flow-weighted effluent TN in mg N/L, with NH4, NO2, NO3 reported separately and an N2O/COD-use constraint). Require held-out seeds drawn by the verifier at grading time (at least 100), with a paired-test pass rule (e.g. mean improvement over the baseline with a 95% CI excluding 0) and a ban on open-loop schedules indexed by seed or time step. Run the verifier on trusted compute, not contributor_local."
+  }
+}

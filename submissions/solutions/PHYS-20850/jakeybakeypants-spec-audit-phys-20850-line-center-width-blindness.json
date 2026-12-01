@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20850",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-20850 does not specify which near-threshold spectroscopic observable a benchmark must verify. A deterministic counterexample improves line-center RMSE from 0.1 meV to zero while making every intrinsic linewidth 100 times too large and every inferred lifetime 100 times too short.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20850-line-center-width-blindness/verify_phys_20850.py",
+  "spec_issue": {
+    "loophole": "The N2 and CO near-threshold spectroscopy title is consistent with the physical and theoretical chemistry classification, but it does not select a specific unresolved observable. The tier2_simulation criteria and pending docker_benchmark adapter require reproducibility or fixed-seed baseline improvement without naming the target quantity or acceptance metric. A center-only RMSE benchmark is therefore consistent with the written criteria. For an isolated Lorentzian resonance, the center and intrinsic full width at half maximum are independent: changing the width leaves the center score exactly unchanged. In the synthetic reproduction, a candidate beats a baseline on centers (0 versus 0.1 meV RMSE) even though it worsens intrinsic width RMSE from zero to over 5 meV and shortens the inferred lifetimes by a factor of 100. This demonstrates a specification-level acceptance ambiguity, not acceptance by a deployed verifier or a fit to real N2 or CO data.",
+    "proposed_fix": "Select a specific unresolved question from the source and name the molecule, isotopologue, threshold, resonance assignments, and target observables. Publish versioned reference data, units, uncertainties, a frozen baseline, and per-observable acceptance thresholds. If the milestone is about line centers only, label it as such and do not award credit for accurate line shapes or lifetimes. If intrinsic widths are part of the claim, score them independently so center improvement cannot compensate for width failure. Specify the instrumental response and require adequate resolution to identify intrinsic widths, or report bounds for unresolved lines. Have the adapter compute these scores from submitted predictions rather than accepting a container's self-reported score."
+  },
+  "references": [
+    "https://doi.org/10.1098/rsta.1997.0074"
+  ],
+  "model_provider": "openai"
+}

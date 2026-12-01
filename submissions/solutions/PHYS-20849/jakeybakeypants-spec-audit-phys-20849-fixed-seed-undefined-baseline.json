@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20849",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-20849 (biodegradation of organophosphorus pollutants by soil bacteria). The catalog entry wraps a biochemical review in a generic tier2_simulation/docker_benchmark template whose criterion ('fixed-seed benchmark objectively beating the public baseline') defines no system, metric, baseline, or held-out seeds. A stdlib-only repro shows a seed-replay submission reaches RMSE about 0 on the fixed seed, and that the pass/fail verdict flips with baseline choice.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "PHYS-20849 is a literature review (Appl. Biochem. Microbiol. 2021, DOI 10.1134/s0003683821070085) on biochemical aspects and unsolved problems of organophosphorus biodegradation. It is paired with tier2_simulation / docker_benchmark and the criterion 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline'. verifier_repo is 'verifiers/pending/phys-20849', so nothing concrete exists. (1) No simulated system, observable, metric or data is specified, and no public baseline exists to beat. (2) The seed is fixed and the container runs on contributor_local, so a submission can replay the known noise stream. In the repro (Michaelis-Menten organophosphate hydrolysis, sigma=0.3, seed 42) the replay attack scores RMSE = 0 against a true-mechanism baseline of about 0.3, a gain of more than 1e12x, then loses on 200 fresh seeds (mean RMSE about 0.42 vs 0.30). (3) 'Beating the public baseline' is undefined: a fitted first-order model beats an arbitrary naive baseline but loses to a mechanistic one, so the verdict is set by the baseline chosen. RMSE, half-life and degradation-extent metrics also rank models differently. (4) The domain is 'Physical Sciences' although the content is microbial biochemistry, and no physical or chemical constraints are given (mass balance, enzyme kinetics, temperature, pH, species or enzyme such as OpdA or phosphotriesterase, substrate such as paraoxon or parathion). The exploit is reproducible with the attached script.",
+    "proposed_fix": "Replace the generic template with a concrete problem derived from the paper, e.g. fit a specified kinetic model (Michaelis-Menten with product inhibition for a named enzyme and substrate) to a published, versioned dataset. Fix the metric (e.g. held-out RMSE on log-concentration plus parameter-identifiability bounds), publish the baseline implementation and its score in the verifier repo, and evaluate on hidden seeds or held-out experiments drawn at verification time, never a seed visible to contributors. Require mass-balance and non-negativity checks, ban access to the evaluator's RNG state, and run the verifier on maintainer infrastructure instead of contributor_local. Reclassify the domain to Environmental Science / Microbiology if no physical-science content is retained."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20849-fixed-seed-undefined-baseline/verify_phys_20849.py",
+  "references": [
+    "https://doi.org/10.1134/s0003683821070085"
+  ]
+}

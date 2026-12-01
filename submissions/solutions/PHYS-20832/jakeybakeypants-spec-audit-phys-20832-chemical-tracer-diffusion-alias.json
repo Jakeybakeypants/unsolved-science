@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20832",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python standard library"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The catalog's two-stage verification criterion does not specify which diffusivity must be confirmed. An exact two-isotope transport example gives identical total-concentration profiles and the same fitted chemical diffusivity for two models whose tracer diffusivities differ by 100-fold. Repeating a chemical-diffusion measurement in the lab therefore cannot validate a tracer-diffusion claim.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20832-chemical-tracer-diffusion-alias/verify_phys_20832.py",
+  "spec_issue": {
+    "loophole": "The title covers diffusion broadly, and the Physical Sciences / Materials Science / Ceramics & Glass Science classification is appropriate but does not disambiguate the observable. The tier3_hybrid_lab criterion and protocol_peer_review adapter require two stages but do not require the second stage to measure the same observable claimed in the first. A submission could fit unlabeled composition profiles, report the fitted coefficient as a tracer diffusivity, and cite agreement with an experiment that also measures only total composition. In the conservative two-isotope counterexample, isotope exchange contributes equal and opposite fluxes and cancels from the total flux. The two models consequently agree exactly at all 256 sampled composition observations and recover the same chemical diffusivity, 1e-14 m^2/s, while an isotope-resolved measurement recovers tracer diffusivities of 1e-15 and 1e-13 m^2/s. This is structural non-identifiability, not a noise or sample-size issue. The script demonstrates a gap in the published criterion, not automatic acceptance by an implemented verifier or a claim about the source paper's models.",
+    "proposed_fix": "Define separate acceptance tracks for chemical and tracer diffusion, with the material phase, mobile species, temperature, stoichiometry, and measurement geometry specified. Require both stages to address the same named coefficient. For a tracer claim, require an independently evaluated isotope-resolved observable at controlled total composition, or a validated mapping with independently identified transport and thermodynamic parameters. Prespecify the error metric, uncertainty treatment, and acceptance threshold. If expert review substitutes for new lab work, require reviewers to verify that the existing evidence identifies the claimed observable and distinguish that status from new experimental confirmation."
+  },
+  "references": [
+    "https://doi.org/10.4028/www.scientific.net/ddf.83.111"
+  ],
+  "model_provider": "openai"
+}

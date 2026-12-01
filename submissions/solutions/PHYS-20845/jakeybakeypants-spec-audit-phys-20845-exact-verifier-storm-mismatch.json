@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20845",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of PHYS-20845 ('Ionospheric F-Region Storms: Unsolved Problems'): the catalog pairs an unformalized, empirical magnetosphere-ionosphere-thermosphere literature survey with tier1_formal and exact_numeric_verifier ('zero approximation'), lacks an implemented verifier (verifiers/pending/phys-20845), and leaves coupled storm drivers unidentifiable across scalar observables.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20845-exact-verifier-storm-mismatch/verify_phys_20845.py",
+  "spec_issue": {
+    "loophole": "PHYS-20845 exhibits three concrete specification defects. First, tier/verifier mismatch: 'Ionospheric F-Region Storms: Unsolved Problems' (2006 open-frontier review in Plasma/Space Physics) concerns coupled empirical phenomena driven by neutral composition ([O]/[N2]), prompt penetration and disturbance dynamo electric fields, neutral winds, and noisy ionosonde/TEC measurements, yet verification.tier is 'tier1_formal' and verification.adapter is 'exact_numeric_verifier' requiring 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. Any physically realistic PDE solver of F-region transport has nonzero numerical truncation error (demonstrated at ~0.5-3% across grid refinements) and observational models have empirical noise, making zero-approximation acceptance impossible except on trivialized closed-form surrogates. Second, missing problem statement and unimplemented verifier: the catalog statement is a generic 2-sentence template with no governing equations, datasets, initial/boundary conditions, or quantitative targets, and verifier_repo points to 'verifiers/pending/phys-20845'. Third, parameter non-identifiability: without fixing multi-observable joint constraints (e.g., NmF2, hmF2, [O]/[N2], and vertical drift simultaneously), an electrodynamic/wind uplift storm (wd = +25 m/s) and a neutral composition loss-rate perturbation (beta_scale != 1, wd = 0) produce the exact same Total Electron Content (TEC) to <1e-12 relative error while differing in hmF2 by tens of kilometers.",
+    "proposed_fix": "Replace the generic template with a specific, self-contained benchmark problem extracted from OpenAlex W160867714 (e.g., data-assimilative forecasting or coupled PDE inversion of storm-time NmF2, hmF2, and TEC over named geomagnetic storm events with fixed train/test storm splits). Reclassify verification.tier from 'tier1_formal' to an empirical/numerical tier ('tier2_empirical' or numerical tolerance verifier) with explicit RMSE/skill-score thresholds and multi-observable identifiability constraints (jointly evaluating NmF2, hmF2, and TEC rather than a single scalar), and implement the corresponding verifier before accepting solutions."
+  },
+  "references": [
+    "https://openalex.org/W160867714"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20824",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-20824 (Industrial brownfields in post-socialist cities, Resita vs Pancevo): the tier2_simulation / docker_benchmark criteria ('fixed-seed benchmark beating the public baseline') name no simulator, observable, metric, baseline or data, and the source is a qualitative urban-geography case study. A stdlib-only repro shows that a hard-coded fixed-seed answer beats the baseline but fails on fresh seeds, and that pass/fail flips with the choice of baseline.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "PHYS-20824 wraps a qualitative comparative urban-geography case study (Resita, Romania vs Pancevo, Serbia; Urban Studies 2016) in verification tier2_simulation / adapter docker_benchmark with criteria 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline.' Four defects follow. (1) No public baseline exists: verifier_repo is 'verifiers/pending/phys-20824', so 'beating the baseline' is undefined. The repro shows the same submission passes against a random-order baseline and fails against a ratio-greedy baseline. (2) Fixed-seed overfitting: nothing forbids a submission from hard-coding the optimum for the single fixed seed. The repro's memorized solution beats the baseline on the fixed seed, then loses to greedy on average over 300 fresh seeds. (3) No observable, metric, units or data are specified, and no empirical data or parameters for either city are supplied. Synthetic instances cannot be identified with Resita or Pancevo, so the benchmark cannot tell a model of those cities from arbitrary numbers. (4) Tier/domain mismatch: the source finding is a qualitative policy and governance analysis (post-socialist deindustrialisation, ownership, remediation), filed under 'Physical Sciences > Environmental Science' with a simulation tier. It does not have a natural exact or simulation verifier.",
+    "proposed_fix": "Either reclassify the problem as a qualitative or literature-synthesis item with human review, or define a concrete quantitative task. A concrete task needs: published open datasets for both cities (brownfield inventory, contamination, area, ownership, remediation cost); one precise metric (for example the remediation-prioritisation benefit under a stated budget); a pinned, versioned public baseline implementation with its score recorded in the verifier repo; hidden held-out instances or multiple randomized seeds that are evaluated outside the submission and aggregated with a confidence interval; a ban on embedding precomputed outputs; and a stated minimum improvement margin."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20824-fixed-seed-undefined-baseline-brown/verify_phys_20824.py",
+  "references": [
+    "https://doi.org/10.1177/0042098016655057"
+  ]
+}

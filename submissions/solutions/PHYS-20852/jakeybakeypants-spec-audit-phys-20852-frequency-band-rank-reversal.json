@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20852",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-20852 leaves the excitation band unspecified. Two passive isolators with the same mass and static stiffness reverse rank under the same exact peak-transmissibility metric: the candidate improves on the illustrative baseline by more than 40% on 40–50 rad/s but has more than 3.5 times the baseline peak on 5–50 rad/s. The script computes continuous-band maxima analytically, so the reversal is not a grid or random-seed artifact.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20852-frequency-band-rank-reversal/verify_phys_20852.py",
+  "spec_issue": {
+    "loophole": "The title identifies a passive vibration isolation research area, and the Mechanical Engineering classification fits, but neither defines what operating range an isolator must protect. The tier2_simulation criterion requires a reproducible simulation or fixed-seed container beating a public baseline without specifying the excitation band. A docker_benchmark adapter can enforce a chosen band, but the catalog points to a pending verifier path and does not say which band to enforce. The repro keeps the plant, baseline, admissibility conditions, and scoring formula identical. Reducing positive damping beats the illustrative baseline by more than 40% on a band above resonance, yet makes the peak more than 3.5 times worse when the band includes resonance. This is a counterexample to the written criterion, not a claim of acceptance by a deployed verifier.",
+    "proposed_fix": "Choose a concrete isolation task from the cited work and publish the intended operating envelope before scoring: excitation type, frequency band, load and amplitude ranges as applicable, and the exact output observable and aggregation. Freeze a versioned baseline and verifier-owned test protocol, and apply identical plant and admissibility constraints to both designs. If resonance lies in the intended envelope, require a separate resonance-region peak limit or a no-regression check there; if it does not, explicitly restrict the verified claim to the tested band. Link the tier2_simulation entry to a working docker_benchmark verifier that enforces these rules."
+  },
+  "references": [
+    "https://doi.org/10.5890/jand.2012.09.002"
+  ],
+  "model_provider": "openai"
+}
