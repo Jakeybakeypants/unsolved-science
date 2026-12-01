@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20432",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-20432 (Comment on Wood et al. 2011 'Hyperresolution global land surface modeling'). The entry is a hydrology commentary with no formal or exact-numeric claim, yet it is tagged tier1_formal with exact_numeric_verifier. A literal implementation of the criteria accepts tautologies and fabricated exact water-budget closures, while real model outputs can never satisfy 'zero approximation'.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "PHYS-20432 is a 2012 Water Resources Research comment on the Wood et al. hyperresolution land surface modelling grand challenge (about 1 km down to 100 m global land modelling). The catalog statement is a generic template and states no concrete, checkable claim. It is paired with tier1_formal, adapter exact_numeric_verifier, and criteria 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. The verifier_repo is 'verifiers/pending/phys-20432', so no verifier exists. (1) Vacuous satisfiability: with no target quantity, claim schema or dataset, any tautology such as 2=2 or 1/3=2/6 passes an exact check, and a trivial Lean theorem satisfies the formal route. (2) Tautological metric: a water-budget closure P-E-R=dS passes exactly for any inputs if dS is defined as the residual. In the repro, 1000/1000 random and even physically impossible (negative evaporation or runoff) budgets pass. (3) Ambiguity in 'zero approximation': float and exact-rational semantics give opposite verdicts on 0.1+0.2=0.3. (4) Tier/verifier mismatch: hyperresolution land surface modelling and its critique concern empirical, resolution-dependent, uncertain geophysical quantities (parameter uncertainty, forcing data, observability at 100 m to 1 km). These are never exactly equal, so a genuine contribution cannot meet the criterion while a vacuous one can. The tier conflates a formal-proof standard with an empirical modelling and monitoring question, and the impact_rank 'nobel' is unsupported by any formal statement.",
+    "proposed_fix": "Withdraw the tier1_formal/exact_numeric_verifier assignment for PHYS-20432 and reclassify it as an empirical or benchmark tier. Replace the template statement with a concrete, self-contained task, for example: given a fixed public dataset (named forcing, gauge discharge and GRACE storage), predict basin-scale runoff and storage at specified resolutions (1 km vs 100 m) and score against held-out observations with a stated metric (e.g. KGE/NSE), tolerance and hidden test split. Require that water-budget closure use independently measured terms rather than a residual-defined term. If a formal tier is kept, specify an exact theorem or identity (explicit hypotheses, Lean statement skeleton, rational inputs) that is non-trivial and tied to the source paper, and publish the verifier before opening the problem."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20432-tier1-formal-vacuous-hydrology-comm/verify_phys_20432.py",
+  "references": [
+    "https://doi.org/10.1029/2011wr010982"
+  ]
+}

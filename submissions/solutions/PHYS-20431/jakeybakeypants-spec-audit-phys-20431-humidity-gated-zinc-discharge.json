@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20431",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12 standard library"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "A charge- and energy-balanced countermodel produces 144 microwatts continuously for 24 hours in humid air and zero in a matched dry run, while consuming 3.513 mg of zinc. The result shows that continuous loaded output plus a dry control does not identify atmospheric water as the energy source. PHYS-20431's verification criteria do not require a test that distinguishes the two mechanisms.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20431-humidity-gated-zinc-discharge/verify_phys_20431.py",
+  "spec_issue": {
+    "loophole": "The title claims continuous electricity generation from atmospheric water, but the generic statement and tier3_hybrid_lab / protocol_peer_review criteria prescribe a review process without specifying an energy-source attribution test. An ideal humidity-gated zinc-air cell supplies a flat 1.2 V into 10 kilohms for 24 hours at 80% relative humidity and zero output at 20%, with identical initial zinc and load. Faraday accounting gives 12.4416 J delivered at the expense of about 3.513 mg of zinc. The net reaction is Zn + 0.5 O2 -> ZnO: humidity enables conduction in the model, but zinc oxidation supplies the energy. Adding zinc extends the apparent continuous operating window without changing the mechanism. This is a non-identifiability result for electrical output and humidity controls, not a claim that an implemented verifier accepts the device. It is a Materials Science & Engineering issue because a sacrificial device material can supply the measured output.",
+    "proposed_fix": "Define the environmental energy input and system boundary before screening. Require time-resolved power into a specified load and an energy budget that bounds contributions from electrode reactions, stored charge, reactant depletion, and external inputs. For a cyclic claim, verify that relevant material inventories and stored-energy states return within declared tolerances across cycles; for steady operation, account for material and energy fluxes. Predeclare a duration and uncertainty-based acceptance rule: the lower bound on delivered energy, after accounting for auxiliary inputs, must exceed the upper bound attributable to non-target sources. Require the hybrid lab stage to review controlled measurements that support those bounds; expert review of a model alone should not be equivalent to experimental confirmation."
+  },
+  "references": [
+    "https://doi.org/10.1002/adma.202211165"
+  ],
+  "model_provider": "openai"
+}

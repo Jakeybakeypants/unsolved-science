@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20437",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python-stdlib"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-20437 (The grand challenge of cellulosic biofuels, doi:10.1038/nbt.3976): the tier2_simulation/docker_benchmark criterion 'fixed-seed benchmark objectively beating the public baseline' defines no baseline, metric, units, margin, or held-out seeds, and the statement is a generic catalog template. A stdlib-only toy repro shows a memorized fixed-seed policy beats the baseline on the fixed seed while losing on fresh seeds.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "PHYS-20437 is verified by 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline' (tier2_simulation, docker_benchmark, verifier_repo verifiers/pending/phys-20437, compute on contributor_local). No concrete scientific target is stated (e.g. minimum ethanol selling price, sugar yield, enzyme loading, techno-economic model), no public baseline is identified, no metric, units or improvement margin is given, and the seed is fixed with no held-out seeds. A submission can therefore memorize the fixed seed's stochastic feedstock sequence and 'beat' the baseline without any real process improvement. The attached repro (verify_phys_20437.py) models per-batch optimal enzyme loading with noise: a lookup-table policy scores about 1.0 on the fixed seed versus about 0.91 for the mean-setpoint baseline, but on 20 held-out seeds it scores about 0.82, worse than the baseline. Because compute runs on the contributor's machine, the container could also hardcode results. The criterion does not distinguish genuine improvement from seed overfitting.",
+    "proposed_fix": "Specify a concrete simulation model (e.g. a published techno-economic cellulosic ethanol model) with named baseline, metric (e.g. MESP in USD/gal), units, and a minimum improvement margin with a confidence bound. Evaluate on secret held-out seeds and feedstock draws chosen by the verifier, run the container in the verifier's own sandbox with the model fixed, and require the baseline to be a pinned, versioned artifact in verifiers/phys-20437."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20437-fixed-seed-undefined-baseline/verify_phys_20437.py",
+  "references": [
+    "https://doi.org/10.1038/nbt.3976"
+  ]
+}

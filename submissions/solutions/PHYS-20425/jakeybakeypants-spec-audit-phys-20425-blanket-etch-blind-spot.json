@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20425",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions.Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "An exact rational counterexample shows that even a complete blanket-film etch curve cannot identify patterned-feature performance: two transport-limited models agree at every blanket etch time but predict depths of 80 and 50 nm in the same 20 nm trench after 10 s, giving opposite decisions for a 70 nm target.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20425-blanket-etch-blind-spot/verify_phys_20425.py",
+  "spec_issue": {
+    "loophole": "The title identifies a broad plasma-etch manufacturing topic, but the statement supplies no manufacturing observable, geometry, or acceptance threshold. The Physical Sciences / Engineering classification is plausible; the statement gives no aerospace-specific application to justify Aerospace Engineering or narrow the scope. The tier1_formal criteria allow Lean/Coq proofs or zero-approximation checks, while the listed exact_numeric_verifier is pending and no reference equations or data are specified. A contributor could choose an exact blanket-depth verification target and present it as evidence for patterned etch performance without satisfying any geometry-sensitive test required by the text. In the illustrative model d + beta*d^2/(2*w) = r0*t, beta drops out in the blanket limit, so even perfectly observed blanket trajectories cannot identify it. At a common rate of 10 nm/s, beta values 1/8 and 4/5 both give exactly 100 nm on a blanket film after 10 s, but give exactly 80 and 50 nm in a 20 nm trench. They reach 70 nm in 273/32 and 84/5 seconds respectively. Both models pass any check based solely on their common blanket curve. This is a counterexample to the sufficiency of blanket-only verification, not a claim that a deployed adapter accepted a submission.",
+    "proposed_fix": "Extract a single manufacturing task and classify it under semiconductor manufacturing or plasma processing unless an aerospace application is explicitly part of the task. For a patterned-depth prediction task, specify the material stack, feature geometry and pattern density, process conditions, depth observable, time budget, and acceptance thresholds. Require geometry-sensitive calibration and separate held-out patterned measurements, with a predefined error metric, measurement uncertainty, and decision rule. Use an empirical verifier for predictive manufacturing claims. If retaining tier1_formal, name a specific theorem or exact benchmark under fixed model assumptions, publish the corresponding proof checker or numeric reference inputs, and explicitly limit acceptance to that model rather than treating arithmetic exactness as physical validation."
+  },
+  "references": [
+    "https://doi.org/10.1088/0022-3727/47/27/273001"
+  ],
+  "model_provider": "openai"
+}

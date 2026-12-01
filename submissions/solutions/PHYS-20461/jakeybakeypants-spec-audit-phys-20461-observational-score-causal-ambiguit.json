@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20461",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "Two parasite-microbiome models make identical observational predictions and both beat an illustrative baseline, yet disagree by 64 percentage points on the effect of changing microbiome state. The published verification criteria do not distinguish predictive success from causal identification.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20461-observational-score-causal-ambiguit/verify_phys_20461.py",
+  "spec_issue": {
+    "loophole": "The title names an umbrella parasite-microbiome research program, and the Physical Sciences / Environmental Science / Ecology classification does not specify an outcome or estimand. Under tier2_simulation with docker_benchmark, the published criterion requires beating a public baseline but does not specify what must be estimated. The exact repro uses a binary microbiome state M and parasite phenotype Y. In one model M directly affects Y; in the other an unobserved ecological factor affects both. Their full observational joint distributions are identical. Both obtain Brier loss 0.1476 versus 0.2500 for an illustrative prevalence baseline, yet the intervention risk difference is 0.64 in one model and zero in the other. Their predictions match on every observational input, so changing the seed or adding observational holdouts cannot resolve the ambiguity. This demonstrates a gap in the written criteria, not a pass against the pending verifier or its actual baseline.",
+    "proposed_fix": "Select one challenge and define the population, measured microbiome state, parasite outcome, and primary estimand. For observational prediction, publish the baseline, scoring rule, held-out sampling unit, and pass margin, and limit credit to prediction. For a causal simulation task, define the intervention and target risk difference, and score submitted effect estimates against known interventional ground truth on held-out simulator scenarios. Include observationally matched scenarios with different effects, and provide interventional data or explicitly sufficient identifying assumptions so the task is solvable. State that passing the simulation demonstrates recovery under the specified simulator assumptions, not causality in a real ecosystem."
+  },
+  "references": [
+    "https://doi.org/10.1371/journal.ppat.1008028"
+  ],
+  "model_provider": "openai"
+}

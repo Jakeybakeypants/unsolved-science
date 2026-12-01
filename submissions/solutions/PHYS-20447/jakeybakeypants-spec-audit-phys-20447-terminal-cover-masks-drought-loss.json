@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20447",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The tier-2 criterion does not say which rangeland resilience outcome must beat the public baseline. In a paired simulation, two policies have identical final perennial cover and each beats baseline by 10 percentage points on every trial. Yet one increases the probability of two consecutive drought years below the cover threshold from 5% to 40%, while the other reduces it to 0%. The script establishes the ranking reversal by exact enumeration and reproduces it on a fixed-seed sample.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20447-terminal-cover-masks-drought-loss/verify_phys_20447.py",
+  "spec_issue": {
+    "loophole": "The Environmental Science / Soil & Land Use entry titled 'Grand Challenges for Resilience-Based Management of Rangelands' does not select a management objective from that broad scope. Its tier2_simulation / docker_benchmark criterion asks for a reproducible or fixed-seed result beating a public baseline but does not specify the baseline policy, the ecological outcome, or the observation window. An endpoint-only benchmark consistent with that wording rewards a policy that recovers by the final observation after substantially more sustained low-cover events than the baseline. Even comparing the full terminal-cover distribution cannot distinguish the two candidate policies in the repro: their terminal cover matches trial by trial. This is a counterexample to the sufficiency of the published criterion, not a claim that the pending verifier currently implements an endpoint score or accepts either policy.",
+    "proposed_fix": "Publish a versioned benchmark for a specific management objective, with a common simulator, initial states, disturbance distribution, action constraints, and executable public baseline policy. If the objective is to avoid sustained drought degradation while retaining recovery, predeclare a site-justified cover threshold and duration, define the observation horizon and terminal recovery metric, and require both a prespecified recovery improvement and noninferiority on sustained low-cover risk. Specify a paired acceptance rule and uncertainty bounds for sampled scenarios, or compute the risks exactly for an enumerated scenario distribution. Have the adapter score submitted policies using verifier-owned trajectories rather than contributor-selected summaries."
+  },
+  "references": [
+    "https://doi.org/10.2111/rem-d-12-00072.1"
+  ],
+  "model_provider": "openai"
+}

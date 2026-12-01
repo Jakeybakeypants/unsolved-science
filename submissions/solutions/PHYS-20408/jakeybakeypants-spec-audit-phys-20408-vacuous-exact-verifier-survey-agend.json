@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20408",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-20408 (Annual Reviews in Control 2017 research agenda, 'Systems & Control for the future of humanity'). The entry wraps a broad agenda/survey paper with no concrete formal claim, yet is assigned tier1_formal with exact_numeric_verifier and generic zero-approximation criteria. A literal verifier accepts any true exact arithmetic identity as a solution regardless of problem id, and cannot ingest the Lean/Coq proofs the criteria also allow. The attached script demonstrates this.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "PHYS-20408 pairs a survey/research-agenda paper (Annual Reviews in Control, 2017) with tier1_formal, adapter exact_numeric_verifier and the generic criterion 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. No target proposition, input domain, quantity, or acceptance predicate is defined, since the paper lists grand challenges and states no theorem or conjecture. (1) Vacuous acceptance: the only checkable property is exact arithmetic truth of the submitted payload. The repro shows 1/2+1/2=1, a textbook exact Lyapunov certificate for a toy 2x2 system, and 2000 random exact identities are all ACCEPTED, with identical verdicts across 51 unrelated problem ids. Only false arithmetic is rejected. A 'solution' (+500) could therefore be minted trivially without addressing any challenge from the paper. (2) Tier/adapter mismatch: the criteria allow Lean 4/Coq proofs, but the declared adapter is a numeric verifier, and a Lean-style payload cannot be ingested (ERROR in the repro). The verifier_repo is also only 'verifiers/pending/phys-20408', so no checker exists. (3) The statement is the generic catalog template ('Ready for anti-loophole formalization') with no problem content. impact_rank 'nobel' is unjustified for an agenda paper, and the 'Physical Sciences' domain label for control engineering is questionable.",
+    "proposed_fix": "Reclassify the entry as a non-verifiable survey (tier3/community review) or replace it with one or more specific formal sub-problems drawn from the paper, for example a stated stability or robustness theorem for a named control class. Each should come with a precise formal statement (Lean/Coq theorem signature, or a fixed instance family with a defined exact predicate), a reference checker in verifiers/, and explicit rejection of trivial or problem-independent identities. Make the adapter consistent with the accepted proof format (a Lean checker rather than numeric), and revise the impact_rank and the statement text to reflect the actual content."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20408-vacuous-exact-verifier-survey-agend/verify_phys_20408.py",
+  "references": [
+    "https://doi.org/10.1016/j.arcontrol.2017.04.001"
+  ]
+}

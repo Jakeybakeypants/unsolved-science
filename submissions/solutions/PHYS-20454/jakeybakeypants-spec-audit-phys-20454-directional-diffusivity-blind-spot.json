@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20454",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python standard library"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The tier2_simulation criterion requires beating a public baseline but does not specify a physical observable or require tests that distinguish physically different models. A standard-library reproduction constructs a heat-transport benchmark allowed by the written criterion: a model with 90% too little x-direction diffusivity beats the baseline on the entire public temperature field yet has 56.8% relative error on an independent directional test that the baseline predicts exactly. This is a counterexample to the written criterion, not a claim about an implemented verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20454-directional-diffusivity-blind-spot/verify_phys_20454.py",
+  "spec_issue": {
+    "loophole": "The broad title and Applied Physics & Instrumentation classification do not identify a particular scientific claim, and the statement does not fill that gap. The tier2_simulation / docker_benchmark criterion permits a reproducible fixed-seed score against a public baseline without specifying what the score must distinguish; the listed verifier path is pending. For periodic heat transport with diagonal diffusivity (Dx, Dy), a Fourier mode with wavevector (kx, ky) decays at rate Dx*kx^2 + Dy*ky^2. A public fixture using only wavevectors (k,k) measures Dx + Dy, even if it scores the full temperature field at every time. The true pair (1,1) and the incorrect pair (0.1,1.9) are therefore indistinguishable on that fixture. The incorrect pair beats a baseline with diffusivities (1,1.2) on the public score, but on an x-only mode at time 0.5 its relative L2 error is exp(0.45)-1, about 56.8%, while the baseline has zero error. Changing the seed for amplitudes and phases alone cannot fix the blind spot.",
+    "proposed_fix": "Extract a specific source-grounded research question before assigning a simulation benchmark. Publish the governing equations, parameter domain, initial and boundary conditions, target observables, reference data, scoring rule, and absolute acceptance tolerances. If the task is directional heat transport, require identifiable test excitations: for a diagonal diffusivity tensor, the rows (kx^2, ky^2) must span two dimensions, with adequate conditioning at the specified noise level. For example, include independent x- and y-directed tests and score each direction separately on verifier-controlled cases. Use the container for reproducibility, but require physical accuracy in addition to public baseline improvement."
+  },
+  "references": [
+    "https://doi.org/10.1063/1.2963009"
+  ],
+  "model_provider": "openai"
+}

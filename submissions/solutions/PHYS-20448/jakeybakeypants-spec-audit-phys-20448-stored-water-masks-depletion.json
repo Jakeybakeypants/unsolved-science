@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20448",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The continuous atmospheric water harvesting entry does not require reviewers to distinguish water removed from air during a test from water drawn from initial device inventory. An exact mass-balance reproduction gives identical 48-hour delivery traces and 2.4 kg of product for two systems, even though one harvests 2.4 kg from air and the other harvests none.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20448-stored-water-masks-depletion/verify_phys_20448.py",
+  "spec_issue": {
+    "loophole": "The title identifies continuous atmospheric water harvesting, a water-balance problem consistent with Environmental Engineering. But the tier3_hybrid_lab criterion for protocol_peer_review specifies a validation sequence, not the quantity that must be validated. It does not require a device boundary, initial and final water inventories, or evidence attributing delivered water to atmospheric uptake during the test. Reproducible screening followed by a lab test that confirms outlet delivery can therefore confirm the wrong observable: at the same incoming vapor flux, a harvester and a preloaded dispenser both deliver 50 g every hour for 48 hours, but their net atmospheric uptake is 2400 g versus 0 g. Preload scales with test duration, so merely extending a finite outlet-only test does not resolve the ambiguity. The script demonstrates the specification gap, not acceptance by an implemented verifier; a reviewer could impose a water balance, but the published criterion does not require one.",
+    "proposed_fix": "Require both validation stages to evaluate net atmospheric water delivered across a declared device boundary, not gross outlet volume. Predeclare operating conditions, the test window, a minimum net production rate, an inventory tolerance, and a mass-balance uncertainty limit. For cyclic devices, test over complete cycles after conditioning and require the initial and final device water inventories to agree within tolerance, including water held in sorbents, plumbing, and reservoirs. Meter or rule out non-atmospheric water inputs, account for non-product water losses, and corroborate device water balance with measured inlet and exhaust vapor fluxes or an equivalent independently auditable attribution method. Require the lower uncertainty bound on net atmospheric production to meet the target; expert review should assess the same evidence rather than waive it."
+  },
+  "model_provider": "openai"
+}

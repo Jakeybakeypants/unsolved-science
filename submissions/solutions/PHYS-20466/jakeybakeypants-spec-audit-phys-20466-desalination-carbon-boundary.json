@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20466",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python fractions.Fraction"
+  ],
+  "model": "codex-cli",
+  "summary": "The catalog title calls for more desalinated water and less carbon, but the Environmental Science entry leaves the emissions boundary and denominator unspecified. An exact water, salt, and electricity accounting example shows two candidates with identical membrane observables and 25% more product water. Both reduce membrane emissions and plant emissions per cubic metre, while whole-plant emissions per matched feed batch fall by 8 kg CO2e for one candidate and rise by 8 kg CO2e for the other.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20466-desalination-carbon-boundary/verify_phys_20466.py",
+  "spec_issue": {
+    "loophole": "The tier1_formal and exact_numeric_verifier criteria specify proof format and arithmetic precision but leave the comparison baseline, emissions boundary, and carbon metric open. In the reproducible example, a baseline yields 40 m3 of product per 100 m3 of feed, and both candidates yield 50 m3 at the same product salinity. Both candidates lower membrane electricity from 160 to 150 kWh. At a shared grid factor of 2/5 kg CO2e per kWh, membrane emissions fall from 64 to 60 kg CO2e for both. Auxiliary electricity changes the whole-plant totals from 72 kg CO2e for the baseline to 64 and 80 kg CO2e for the two candidates. The 80 kg candidate can still claim lower whole-plant carbon intensity, exactly 8/5 versus 9/5 kg CO2e per m3. Thus a submission can prove a favorable inequality by selecting its system boundary or denominator after seeing the result. This counterexample establishes ambiguity in the published criteria. Acceptance by an implemented adapter was not tested.",
+    "proposed_fix": "Publish a fixed baseline, matched feed conditions and comparison interval, minimum product-water quality, and a precise definition of eligible product volume. Declare the emissions inventory boundary and required inputs, including auxiliary electricity for a whole-plant operational claim. Specify whether the acceptance inequality applies to total CO2e over the matched interval, CO2e per cubic metre of qualifying product, or both, and require the verifier to calculate the declared metrics from the inventory. For a formal benchmark, publish the exact mathematical model and its assumptions. If the benchmark is meant to establish a real-plant improvement, require measurement provenance and a decision rule that accounts for uncertainty."
+  },
+  "model_provider": "openai"
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20452",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "PHYS-20452 leaves the scientific meaning of international impact undefined. In a synthetic benchmark, conditioning on exposure cuts Brier loss by 25% against an unconditional baseline. Exhaustive enumeration of 256 counterfactual completions shows that the same observations and scores are compatible with average causal effects from -25 to +75 percentage points.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20452-impact-sign-unidentified/verify_phys_20452.py",
+  "spec_issue": {
+    "loophole": "The title identifies international impacts of the Grand Challenges for Engineering, and the Physical Sciences and Industrial & Manufacturing Engineering labels classify the entry. The statement names no unit of analysis, exposure, outcome, time horizon, or estimand. The tier2_simulation and docker_benchmark criteria require reproducibility and a baseline win while leaving the scored quantity unspecified. A benchmark based on observed outcome prediction can therefore reward an exposure association even if the claimed causal effect has the opposite sign. The synthetic reproduction gives identical observed rows and Brier scores under causal effects of -25 and +50 percentage points, while the exposure-conditioned predictor beats the example baseline by 25%. Exact enumeration gives sharp finite-sample bounds of -25 to +75 percentage points under consistency alone for the synthetic binary outcomes. This demonstrates a gap in the published criteria using an illustrative score and baseline. The pending adapter's acceptance behavior is unverified.",
+    "proposed_fix": "Define impact as descriptive, predictive, or causal and specify the countries or institutions, exposure, outcome, measurement window, and target population. Publish the dataset or simulator, metric, baseline implementation, and acceptance threshold. For a causal benchmark, define the intervention, comparison, estimand, identification assumptions, and treatment of cross-border spillovers. In simulation, score the estimated causal effect against the simulator's known intervention effect across cases with different confounding and spillover patterns. With observational data, require justified identification or evaluate uncertainty bounds, and credit a directional claim only when its accepted bounds exclude zero. Align the verification tier and adapter with the evidence available for the chosen task."
+  },
+  "model_provider": "openai"
+}

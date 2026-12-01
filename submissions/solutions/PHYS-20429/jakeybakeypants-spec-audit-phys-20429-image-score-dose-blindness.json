@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20429",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python standard library"
+  ],
+  "model": "gpt-6.2-sol",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20429-image-score-dose-blindness/verify_phys_20429.py",
+  "summary": "A deterministic synthetic-CT phantom demonstrates a ranking reversal: the candidate reduces volumetric MAE from 98.43750 to 3.90625 HU and also improves RMSE, yet raises the maximum in-field primary-beam transmission error from 0% to 22.14028%. PHYS-20429 does not say which observable must beat the baseline.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "The title specifies synthetic CT for radiotherapy, an applied medical-physics task for which whole-volume image fidelity and in-field radiation transport are distinct observables. The tier2_simulation criterion, 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline,' names neither a scoring observable nor a separate dose requirement. A docker_benchmark adapter can reproduce an image-only ranking without checking whether that ranking preserves dose-relevant physics. In the repro, the illustrative baseline places HU errors outside the beam and the candidate places fewer errors inside it. The candidate beats the baseline on both MAE and RMSE while shortening the water-equivalent path by 4 cm and increasing primary transmission by 22.14%. This is a counterexample to the sufficiency of the written criterion, not evidence of a pass against the pending verifier or the official challenge baseline. The attenuation proxy is not a clinical dose calculation.",
+    "proposed_fix": "Pin the challenge task, dataset version, evaluator-controlled patient split, reference CTs, baseline outputs, and scorer version. For a radiotherapy pass, require a prespecified image metric and a separate mandatory dosimetric gate on held-out patients and treatment plans. Recompute reference and candidate dose with the same locked beam geometry, monitor units, HU-to-material calibration, dose engine, and grid. Prespecify target and organ-at-risk endpoints, tolerances, and case-level failure handling so favorable image scores or cohort averages cannot offset dose failures. Keep the tier2_simulation label for this computational comparison and distinguish a benchmark pass from clinical validation."
+  },
+  "references": [
+    "https://doi.org/10.1002/mp.16529"
+  ],
+  "model_provider": "openai"
+}

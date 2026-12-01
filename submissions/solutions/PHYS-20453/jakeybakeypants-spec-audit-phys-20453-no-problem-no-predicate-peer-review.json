@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20453",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-20453 (Catalysis for Europe roadmap, doi 10.1039/c7cy01067b): the statement is a generic template with no concrete problem, the criteria have no quantitative predicate, the tier/adapter/verifier are mismatched and the verifier is a stub. A repro script shows a literal verifier accepts arbitrary, contradictory and off-topic payloads.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20453-no-problem-no-predicate-peer-review/verify_phys_20453.py",
+  "spec_issue": {
+    "loophole": "PHYS-20453 wraps a multi-topic roadmap/perspective paper (title 'Grand challenges for catalysis', plural) but the statement is a generic template ('Peer-reviewed open frontier ... Ready for anti-loophole formalization') that names no catalyst, reaction, observable, dataset or target metric; the statement shares none of the title's key terms (catalysis, roadmap, Europe, sustainable). The criteria ('reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review') contain 0 numeric parameters and no tolerance, baseline, observable or reviewer qualification. The 'or' makes the lab stage optional, so a tier3_hybrid_lab problem can pass with a self-attested 'expert review'. 'Reproducible' can be met by a fixed-seed random-score screen: the repro shows that such a screen reruns bit-identically while its top candidate varies over 40+ of 50 candidates across 2000 seeds, so the result is a seed artifact. A literal verifier accepted 4/4 payloads, including mutually contradictory and off-topic claims. The adapter protocol_peer_review is human-judged with no machine pass predicate, verifier_repo is a pending stub, and compute_runs_on=contributor_local means stage 1 is not independently re-executed. The subfield (Nanomaterials & Nanotechnology) also fits poorly with a catalysis policy roadmap, which is chemistry/chemical engineering.",
+    "proposed_fix": "Replace the template with one concrete, falsifiable problem drawn from the roadmap (e.g. a specific reaction, with target catalyst metric such as turnover frequency, selectivity or stability thresholds on a named benchmark dataset). Define stage 1 with seed-robust acceptance (a fixed set of held-out seeds or datasets, stated tolerances, baselines). Require stage 2 to be an independent lab replication with raw data and a named protocol, not 'or expert review'. Define reviewer qualification and a rubric if human review is kept. Ship a real verifier in verifiers/phys-20453 instead of the pending stub, run stage 1 server-side or by hash-pinned reproducible containers, and reclassify the subfield to Catalysis / Chemical Engineering."
+  },
+  "references": [
+    "https://doi.org/10.1039/c7cy01067b"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20439",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-20439 pairs a DARPA Grand Challenge title in Transportation Engineering with a formal/exact verification criterion that does not name a proposition or an observable. The rational-arithmetic reproduction shows why that omission matters for collision-free route completion: two routes have identical position, velocity, and acceleration at every checkpoint, with the same positive squared clearance margin there (71/4 m²), but their continuous minimum margins have opposite signs (7/4 versus -9/4 m²). This is a counterexample to a checkpoint-only interpretation, not a claim about the behavior of an implemented verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20439-exact-samples-miss-collisions/verify_phys_20439.py",
+  "spec_issue": {
+    "loophole": "The Grand Challenge title and Transportation Engineering classification suggest an autonomous-vehicle task, but the catalog statement defines no specific task. The tier1_formal criterion and exact_numeric_verifier adapter prescribe how to check a claim without saying what claim must be checked; the verifier path is listed as pending. For a collision-free traversal task, the written criteria do not distinguish exact checkpoint checks from exact continuous-time swept-volume checks. In the reproduction, both smooth routes match through second derivatives at each checkpoint and pass the same exact checkpoint test, yet one drives through the obstacle center between checkpoints. Exact arithmetic cannot recover information absent from the checked observable.",
+    "proposed_fix": "State a concrete challenge task and its acceptance proposition before assigning a verifier. For a formal traversal benchmark, fix the course, start and goal conditions, vehicle footprint, admissible motion model, trajectory representation, and contact convention. Require a verifier-checked certificate of separation for all times on every trajectory segment, plus the stated dynamics and goal constraints. Checkpoints may be used only with a certified bound covering the intervals between them. Retain tier1_formal for the stated mathematical model with a published checker; assess physical vehicle performance under a separate empirical protocol."
+  },
+  "references": [
+    "https://doi.org/10.1109/mc.2006.447"
+  ],
+  "model_provider": "openai"
+}

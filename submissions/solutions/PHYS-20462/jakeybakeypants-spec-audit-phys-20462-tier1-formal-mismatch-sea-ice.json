@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20462",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-20462 (Arctic sea-ice change, 2010 review): the catalog assigns tier1_formal / exact_numeric_verifier (Lean/Coq or zero-approximation proof) to an empirical observational climate problem with no formal statement. A stdlib-only repro shows that the observable (extent vs area), dataset, threshold and period are unspecified and give materially different trends, that exact-equality checks overfit to a fixed realization, and that exact recomputation accepts fabricated data.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20462-tier1-formal-mismatch-sea-ice/verify_phys_20462.py",
+  "spec_issue": {
+    "loophole": "PHYS-20462 pairs an empirical, observational grand-challenge review (Arctic sea-ice change, DOI 10.3189/002214311796406176) with verification.tier=tier1_formal, adapter=exact_numeric_verifier, and criteria 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. The statement is a generic template and defines no theorem, observable, dataset, threshold, period or tolerance. The repro (stdlib only) shows: (1) observable conflation: on one synthetic concentration field, the sea-ice extent trend (15% threshold) and the sea-ice area trend differ by a factor above 1.2, yet the spec never says which is meant; (2) fixed-realization overfitting: an exact-equality claim computed on one realization fails on another realization of the same process, so 'zero approximation' is incompatible with noisy observations, while a hard-coded constant passes on the data it came from; (3) no ground truth: exact rational recomputation 'verifies' a fabricated series (slope exactly -5), so the verifier checks arithmetic self-consistency rather than physical truth; (4) float-to-Fraction conversion is itself inexact (Fraction(0.15) != 3/20), so threshold-based quantities are not exact anyway. A formal proof or exact verification therefore cannot establish any scientific claim about Arctic sea-ice change, and the tier/adapter is mismatched.",
+    "proposed_fix": "Reclassify to an empirical tier (e.g., tier3 statistical/empirical) or replace the problem with a concrete formalizable sub-problem (e.g., a stated sea-ice thermodynamic or energy-balance model with a provable property). Specify the observable (extent vs area vs volume), dataset and version (e.g., NSIDC passive microwave), concentration threshold, region, period, trend estimator, and uncertainty or tolerance. Require held-out data or multiple realizations with tolerance-based acceptance. Drop 'zero approximation' for observational quantities."
+  },
+  "references": [
+    "https://doi.org/10.3189/002214311796406176"
+  ]
+}

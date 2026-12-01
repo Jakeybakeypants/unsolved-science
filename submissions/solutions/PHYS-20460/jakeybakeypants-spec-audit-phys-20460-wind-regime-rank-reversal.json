@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20460",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-20460 does not specify which wind regimes determine whether a small turbine beats the baseline. In a deterministic annual-energy comparison, the same candidate gains 48.86% under one wind histogram and loses 29.24% under another with the same mean wind speed and annual hours.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20460-wind-regime-rank-reversal/verify_phys_20460.py",
+  "spec_issue": {
+    "loophole": "The title covers multiple small-wind-turbine challenges, but the Energy Systems & Power Engineering entry does not select an engineering objective or operating regime. The tier2_simulation criterion asks for a reproducible simulation or fixed-seed container beating a public baseline, but neither that criterion nor the pending docker_benchmark reference specifies a scoring wind distribution. Even after choosing annual energy production as the objective and holding both turbine power curves, rotor area, nameplate rating, air density, speed bins, and annual hours fixed, changing only the frequencies of the same three wind speeds reverses the ranking: +48.86% versus -29.24%. Both histograms average 8 m/s. A contributor-selected regime can therefore make the same candidate appear superior without changing the turbine; a fixed seed makes that choice repeatable but does not make it comparable. This is a counterexample to the written acceptance criterion, not an observed pass through an implemented verifier.",
+    "proposed_fix": "Split the broad review entry into concrete engineering challenges. For an annual-energy challenge, define net electrical energy at a specified measurement boundary and fix turbine class, site conditions, rated-power constraints, evaluator-owned wind profiles or a prescribed sampling distribution, site weights, the baseline version, and the minimum improvement. Have the docker_benchmark adapter supply the same profiles to candidate and baseline and compute energy and the cross-site score outside the submitted container. If the claim is intended to generalize beyond the published sites, use evaluator-selected holdout profiles and predefine the uncertainty and per-site acceptance rules."
+  },
+  "references": [
+    "https://doi.org/10.5194/wes-7-2003-2022"
+  ],
+  "model_provider": "openai"
+}

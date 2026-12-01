@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20469",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-20469 (Perspective on computational chemistry software and three grand challenge cases): the entry pairs a broad perspective article with tier1_formal / exact_numeric_verifier 'zero approximation' criteria but defines no target quantity, schema or tolerance. The repro shows vacuous claims pass, an exact-rational variational helium energy (1.5 eV off) passes, and float summation order changes verdicts.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "PHYS-20469 wraps a 2018 perspective article (doi 10.1063/1.5052551) on computational chemistry software and three molecular-science grand challenges. The statement is a generic template with no concrete problem. The verification block claims tier1_formal with adapter exact_numeric_verifier and criteria 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation', but (a) no target quantity, reference value, input schema or claim format is defined, so the claimant chooses both sides of the equality and trivial identities (1+1=2, E(H 1s) = -1/2 Hartree) satisfy the criteria while being unrelated to the paper's challenges; (b) 'zero approximation' conflates exact arithmetic with exact physics: the exact rational variational helium energy -729/256 Hartree passes although it is about 0.056 Hartree (1.5 eV) from the near-exact -2.903724 Hartree, and real computational-chemistry results (basis sets, SCF thresholds, floating point) are inherently approximate, so the tier is mismatched with the subject; (c) 'exact numeric' leaves number format undefined: float sums [1e16,1,-1e16] vs [1e16,-1e16,1] give 0.0 vs 1.0 (exact value 1) and 0.1+0.2 != 0.3, so verdicts depend on order and representation; (d) the 'or' between a Lean/Coq proof and numeric check lets contributors pick the weakest path, and the verifier_repo is 'pending' with compute running on contributor_local, so nothing is independently checkable; (e) a computational-software perspective is filed under Statistical Mechanics & Thermodynamics. The repro script demonstrates (a)-(c) quantitatively.",
+    "proposed_fix": "Replace the review-level entry with one concrete, self-contained problem from the paper, for example a named molecular benchmark (specified geometry, basis set and method) with a published reference energy. State the target quantity and units, the required input JSON schema, the number format (rationals or fixed-precision decimals with an explicit tolerance and rigorous error bound), and a required summation or interval-arithmetic procedure. Drop the 'zero approximation' wording unless a formal statement is provided, or move the problem to an empirical or tolerance-based tier. Require a Lean/Coq statement fixed in the verifier repo, not chosen by the submitter, and reclassify the subfield to Chemical Physics or Computational Chemistry."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20469-vacuous-exact-verifier-no-target/verify_phys_20469.py",
+  "references": [
+    "https://doi.org/10.1063/1.5052551"
+  ]
+}

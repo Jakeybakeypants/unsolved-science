@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20424",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "PHYS-20424's published green chemistry verification criterion leaves the waste accounting boundary unspecified. A deterministic mass-balanced example delivers the same amount of equivalent product by both routes. The candidate reduces manufacturing waste per kilogram by 90% while increasing combined upstream and manufacturing waste per kilogram by 108%. The boundary alone reverses which route beats the baseline.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20424-upstream-waste-boundary-gaming/verify_phys_20424.py",
+  "spec_issue": {
+    "loophole": "The title spans sustainability in R&D and manufacturing, and the catalog classifies the entry under Physical Sciences, Environmental Science, and Sustainability Science. Neither the title nor the statement defines a process, functional unit, or accounting boundary. The tier2_simulation criterion asks for a reproducible simulation or fixed-seed container that beats a public baseline. The docker_benchmark adapter name and pending verifier path supply no scoring contract. In the two-stage mass-balance example, each route delivers 100 kg of equivalent product. The baseline generates 5 kg of upstream waste and 20 kg of manufacturing waste. The candidate generates 50 kg upstream and 2 kg in manufacturing. Minimizing waste per kilogram of product under a manufacturing-only boundary gives 0.02 versus 0.20 and favors the candidate. Including both stages gives 0.52 versus 0.25 and favors the baseline. Both scores are reproducible and use the same routes and output. The counterexample demonstrates an acceptance ambiguity in the published criterion.",
+    "proposed_fix": "Define a concrete green chemistry benchmark task, publish the reference route and fixtures, and freeze the functional unit, product quality requirements, system boundary, waste accounting rules, and improvement threshold before accepting submissions. For a total process waste benchmark, require upstream intermediate production and final manufacturing inventories for both routes. Have the docker_benchmark verifier validate the stage inventories against the prescribed model and mass balances, recompute the normalized score using verifier-owned accounting, and compare it with the pinned baseline. State which sustainability claim that score supports."
+  },
+  "model_provider": "openai"
+}

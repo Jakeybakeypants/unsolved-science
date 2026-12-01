@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20407",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "date": "2026-12-01",
+  "summary": "For a downstream PHA recovery claim under Grand Challenges for Industrializing Polyhydroxyalkanoates (PHAs), exact mass balances show that identical feed and product weight measurements can hide a 50-percentage-point difference in polymer recovery. A worse process can appear to beat a baseline by retaining more non-PHA solids.",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20407-pha-gravimetric-recovery-ambiguity/verify_phys_20407.py",
+  "spec_issue": {
+    "loophole": "The Physical Sciences / Materials Science / Polymers & Soft Materials classification fits downstream PHA recovery, but the tier3_hybrid_lab criteria and protocol_peer_review adapter specify a review sequence without defining what must be measured. For a recovery claim, the criteria do not rule out using dry recovered solids divided by feed PHA as the screening metric, then confirming the same weights in the lab or reviewing their reproducibility. Two mass-balanced cases have identical observations: 100 g dry feed containing 60 g PHA, 60 g dry product, and 40 g dry discard. The product can contain 54 g or 24 g of PHA, making true recovery and product purity 90% or 40%, respectively, while the proxy is 100% in both cases. In fact, these observations alone permit true recoveries from 33.33% to 100%. A baseline with 42 g PHA in 50 g dry product scores only 83.33% on the proxy but beats the poor candidate on both true recovery (70% versus 40%) and purity (84% versus 40%). Repeating the same gravimetry with perfect precision cannot resolve this ambiguity. This is a counterexample to the written criteria's sufficiency, not a claim that a deployed adapter or reviewer has accepted the proxy.",
+    "proposed_fix": "For downstream recovery claims, define the feed and product streams and dry-mass basis, and bind both stages to two separate endpoints: product PHA mass divided by feed PHA mass (recovery), and product PHA mass divided by dry product mass (purity). Require a validated, matrix-appropriate PHA-specific assay or an equivalently validated compositional measurement for feed and product. Compare against a named baseline under matched feed conditions with a prespecified minimum purity, recovery improvement, and uncertainty rule. Use expert review alone to assess the analytical screen or protocol, not to label a recovery improvement experimentally confirmed without compositional evidence."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.tibtech.2020.11.010"
+  ],
+  "model_provider": "openai"
+}

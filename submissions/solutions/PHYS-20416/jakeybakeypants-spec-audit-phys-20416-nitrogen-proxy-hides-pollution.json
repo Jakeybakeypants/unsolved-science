@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20416",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "A deterministic two-field counterexample shows that scoring aggregate harvest and fertilizer input can reward a reform that more than doubles nitrogen leaching. Two reforms tie exactly on both scored totals, yet one reduces leaching and the other increases it.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20416-nitrogen-proxy-hides-pollution/verify_phys_20416.py",
+  "spec_issue": {
+    "loophole": "The title requires food security and environmental sustainability, but the published tier2_simulation criterion for the docker_benchmark adapter only requires reproducible baseline improvement. It does not define environmental endpoints, their spatial resolution, or non-regression constraints. A benchmark consistent with that wording can score higher total harvest and lower total fertilizer nitrogen while omitting where nitrogen is applied. The repro holds land area and crop response fixed and swaps two field-level application rates across soils with different modeled leaching risk. Both reforms improve harvest from 6.303 to 7.429 tonnes and reduce fertilizer input from 120 to 110 kg N. Yet one cuts modeled leaching from 13.325 to 9.700 kg N, while the other raises it to 32.800 kg N. No score using only the two aggregate inputs can distinguish the reforms, regardless of weighting or seed. This demonstrates a gap in the published acceptance rule, not a bypass of a deployed verifier or an empirical claim about China.",
+    "proposed_fix": "For the simulation tier, publish the executable adapter, reference baseline, fixed scenario inputs, and verifier-owned equations or validated models for every scored endpoint. Define a food adequacy target and require explicit absolute environmental endpoints rather than treating fertilizer input as a substitute for pollution. For nitrogen, specify the accounting boundary and enforce both an aggregate load criterion and preregistered receptor-level limits or non-regression constraints. Have the adapter compute those outcomes from spatially resolved decisions, reject infeasible submissions before ranking them, and include the tied-proxy pair as a regression test. Describe a pass as success on the specified simulation, not proof of national sustainability."
+  },
+  "references": [
+    "https://doi.org/10.1126/sciadv.1400039"
+  ],
+  "model_provider": "openai"
+}

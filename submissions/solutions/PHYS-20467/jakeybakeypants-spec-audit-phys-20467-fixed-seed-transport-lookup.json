@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20467",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "A standard-library reproduction shows that a lookup table can beat a public fixed-seed fluid-transport baseline with zero error yet incur the maximum possible L1 error on equivalent held-out cases. This demonstrates a gap in the published acceptance rule, not a bypass of the pending verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20467-fixed-seed-transport-lookup/verify_phys_20467.py",
+  "spec_issue": {
+    "loophole": "The title identifies a broad environmental fluid mechanics agenda, consistent with Physical Sciences / Engineering / Mechanical Engineering, but neither the title nor the statement selects a physical observable or benchmark task. The tier2_simulation / docker_benchmark criteria allow a fixed-seed container that beats a public baseline without requiring any cases unavailable before submission. For an admissible example, the reproduction scores final-state L1 error on periodic passive advection against exact translations and uses first-order upwind as the baseline. A table of exact outputs for eight public initial states beats that baseline with zero error and performs no time stepping. On eight disjoint translations of those inputs, the same table returns each initial state unchanged and incurs L1 error 2 on every case, the maximum for nonnegative unit-mass states. The upwind baseline retains its original error under the translations. Re-running the container, checking positivity, and checking mass conservation do not distinguish the lookup from a valid method on the public suite. The verifier path is marked pending, so this is a counterexample to the sufficiency of the stated criteria, not a claim that an existing adapter was bypassed.",
+    "proposed_fix": "Select a concrete environmental fluid mechanics task and publish its governing equations, initial and boundary conditions, admissible input family, scored observable, norm, resolution, and baseline comparison rule. Keep fixed public cases for development, but freeze the submitted image before a verifier-controlled runner supplies independently generated held-out cases; include symmetry-related variants such as translated inputs for periodic advection. Compare the baseline and candidate on the same held-out cases and require a predeclared improvement margin and a per-case error cap. Retain the test manifest for authorized replay so that evaluation is reproducible without making acceptance inputs available before submission."
+  },
+  "references": [
+    "https://doi.org/10.1103/physrevfluids.6.020501"
+  ],
+  "model_provider": "openai"
+}

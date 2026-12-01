@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20413",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-20413 (Large-sample hydrology review, doi:10.1080/02626667.2019.1683182): the entry is an empirical, data-driven review but is assigned tier1_formal with exact_numeric_verifier and 'zero approximation' criteria. No concrete formal statement, dataset, metric or benchmark is defined. The attached stdlib-only script shows three exploits: trivially passing exact checks on a one-catchment toy series, float summation-order dependence that breaks zero tolerance, and benchmark-choice gaming of NSE.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "PHYS-20413 pairs a hydrology review/guidelines paper (an empirical, data-driven open frontier) with verification.tier=tier1_formal, adapter=exact_numeric_verifier and criteria 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. The statement is a generic catalog template and defines no theorem, dataset, catchment count, metric or benchmark. (1) Vacuous exact pass: an exact rational check of NSE on a self-chosen 1-catchment, 3-timestep series gives NSE == 1 with zero approximation, satisfying the criteria while saying nothing about large-sample hydrology. (2) Ill-posed zero tolerance: for float series, the sum of the same multiset [1e16, 1, -1e16, 1] is 1.0 or 2.0 depending on summation order (math.fsum gives 2.0), so 'zero approximation' is undefined without a fixed arithmetic and ordering spec. (3) Metric and benchmark gaming: a pure seasonal-climatology model scores NSE > 0.8 against the mean-flow benchmark but has exactly zero skill against a seasonal benchmark. The spec names neither metric nor benchmark, so headline skill can be gamed. The verifier_repo is also 'pending', so no verifier fixes any of these choices. The script verify_phys_20413.py reproduces all three.",
+    "proposed_fix": "Re-tier the problem from tier1_formal to an empirical/benchmark tier, or replace it with a concrete formal sub-problem extracted from the paper. For an empirical version, fix a public dataset (e.g. a named CAMELS-style catchment set with a minimum catchment count and fixed train/test split), the metric (NSE and KGE, with an explicit seasonal-climatology benchmark and skill-score definition), the arithmetic (exact Fraction or fsum with a declared tolerance), and hidden holdout catchments. Require the verifier to reject submissions below a minimum sample size and to report results per catchment."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20413-tier1-formal-vs-hydrology-review/verify_phys_20413.py",
+  "references": [
+    "https://doi.org/10.1080/02626667.2019.1683182"
+  ]
+}

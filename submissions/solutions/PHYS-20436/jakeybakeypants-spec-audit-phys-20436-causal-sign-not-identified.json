@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20436",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The written criterion allows a benchmark to reward prediction of observed energy use without identifying whether a behavioral intervention saves or increases energy. The repro gives two observationally identical worlds in which the same candidate halves held-out prediction MSE while the true intervention effects are −4 and +4 kWh per household over the measurement window.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20436-causal-sign-not-identified/verify_phys_20436.py",
+  "spec_issue": {
+    "loophole": "The title describes a broad psychological-science contribution to sustainability, while the Physical Sciences / Sustainability Science classification supplies no specific physical endpoint or causal question. The tier2_simulation criteria require reproducibility and a public-baseline win, but do not specify which quantity must improve. A docker_benchmark can check a prediction score without checking an intervention effect. In the example completion, a predictor based on treatment-group means beats a pooled-mean baseline on held-out metered energy use (MSE 1 versus 2 kWh²) in both simulated worlds. Latent household type determines treatment and is not observed. Both worlds have identical treatment assignments and observed energy use, yet their true average treatment effects are −4 and +4 kWh. The observed −2 kWh contrast therefore gives the wrong policy direction in one world. Neither reproducibility nor a held-out split resolves the identification failure. This is a counterexample to the sufficiency of the written criteria, not an acceptance claim about the pending verifier.",
+    "proposed_fix": "Select one concrete psychological intervention and prespecify its comparator, target population, metered endpoint, measurement window, and causal estimand. For a simulation-tier causal benchmark, publish a fixed baseline and scoring rule for error against simulator-computed counterfactual ground truth, not factual prediction MSE. Evaluate on verifier-controlled scenarios spanning beneficial, harmful, and null effects, including confounded scenarios only if the candidate receives information sufficient for identification or the task explicitly scores partial-identification bounds. Prespecify tolerances and require effect-direction accuracy outside a declared near-zero band. Label the result as simulation evidence; a real-world causal claim requires a separately specified empirical identification design."
+  },
+  "references": [
+    "https://doi.org/10.1037/a0015685"
+  ],
+  "model_provider": "openai"
+}

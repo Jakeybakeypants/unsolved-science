@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20434",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-20434 does not fix the mass basis for a battery specific-energy comparison. The synthetic repro holds both cells' discharge traces and masses fixed: A beats B by 31.00% per kilogram of cathode active material but trails B by 39.18% per kilogram of complete cell. Reproducing the calculation or confirming the discharge measurements does not resolve which cell wins.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20434-mass-basis-rank-reversal/verify_phys_20434.py",
+  "spec_issue": {
+    "loophole": "The title 'Addressing the Grand Challenges in Energy Storage' and the Materials Science & Engineering classification fit the subject but do not specify a target or even the level of the system being evaluated. For a battery specific-energy claim, the tier3_hybrid_lab criteria and protocol_peer_review adapter specify a review sequence, not whether terminal discharge energy is to be divided by cathode-active mass or complete-cell mass. Both quantities can be correctly computed and reviewed from the same evidence, but they answer different questions. The repro integrates two synthetic full-cell discharges at C/5 over the same 4.2–3.0 V window. A scores 683.08 versus B's 521.43 Wh/kg on cathode-active mass, but only 88.80 versus B's 146.00 Wh/kg on complete-cell mass. A contributor can therefore select the favorable metric after seeing the data and report a reproducible improvement that does not hold at the cell level. This is a counterexample to a determinate comparison under the written criteria, not a claim that an implemented adapter accepts either submission.",
+    "proposed_fix": "Split the broad entry into concrete challenges. For a cell-level specific-energy challenge, predeclare the comparator, minimum improvement, and primary endpoint: integrated terminal discharge energy divided by the measured mass of the complete assembled cell, including both electrodes, collectors, electrolyte, separator, casing and tabs. Require the same mass boundary and a predefined discharge protocol for candidate and comparator, including voltage window, rate, temperature and conditioning. Prespecify replicate counts and an uncertainty-based decision rule. Report cathode-active-mass results separately and do not let them satisfy the cell-level threshold. Require both verification stages to apply the same endpoint and comparator. Record expert-only assessment separately from experimental confirmation so the tier does not imply that a lab test occurred."
+  },
+  "references": [
+    "https://doi.org/10.1002/adfm.201203058"
+  ],
+  "model_provider": "openai"
+}

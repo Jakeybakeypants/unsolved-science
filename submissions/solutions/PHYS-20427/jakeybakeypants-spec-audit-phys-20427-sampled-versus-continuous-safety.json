@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20427",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The Transportation Engineering entry on autonomous-car safety specifies exact arithmetic but not the safety predicate. A rational counterexample gives two trajectories with identical sampled positions and velocities: one intersects a disk for one quarter of the test horizon, while the other maintains at least one quarter unit of continuous clearance.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20427-sampled-versus-continuous-safety/verify_phys_20427.py",
+  "spec_issue": {
+    "loophole": "The title names autonomous-car safety and behavior, but the statement does not identify a safety property or a mathematical vehicle and environment model. The tier1_formal criterion permits a Lean 4 or Coq proof or a zero-approximation calculation, while exact_numeric_verifier is listed as pending and no predicate is specified for it to enforce. For collision exclusion, checking exact clearance at sample times and proving clearance throughout the horizon are different obligations. The repro constructs a point-vehicle scene in which the trajectories have identical endpoint positions and velocities and both pass the same exact sampled clearance check. The straight trajectory nevertheless intersects the closed obstacle over [3/8, 5/8], while the detour has certified continuous clearance of at least 1/4. A verifier that uses the sampled predicate would therefore certify the colliding trajectory. This is a counterexample to an underspecified acceptance rule, not a claim that a deployed adapter accepts the submission.",
+    "proposed_fix": "Extract one concrete task from the paper and identify the required theorem or certificate in the catalog. If the task is collision exclusion, fix the input instances or quantify over an explicit admissible class; specify vehicle footprint, obstacle geometry and motion, trajectory or interpolation semantics, time horizon, and whether contact counts as collision. For a continuous-time claim, require a certificate covering every instant, including between samples, and publish the checker and its accepted certificate format. If the intended task is only sampled or empirical, state that narrower claim and align the tier and adapter with the evidence actually checked."
+  },
+  "references": [
+    "https://doi.org/10.1109/jproc.2006.888394"
+  ],
+  "model_provider": "openai"
+}

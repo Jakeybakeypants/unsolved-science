@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20414",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The PHYS-20414 criterion does not prevent a thermal-storage controller from winning by consuming unpriced initial heat. An exact-arithmetic reference case scores 0 versus 80 kWh of electricity over 24 hours, but uses 180 versus 160 kWh when both policies serve the same loads and finish with equal inventories.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20414-thermal-storage-inventory-gaming/verify_phys_20414.py",
+  "spec_issue": {
+    "loophole": "The title 'Five thermal energy grand challenges for decarbonization' covers multiple Energy Systems & Power Engineering tasks, but the entry does not select a task or name a metric or baseline. For a thermal-storage dispatch task within that scope, the tier2_simulation criterion allows a reproducible fixed-horizon electricity comparison without requiring terminal inventory matching or charging for depletion. With identical equipment, initial inventory and hourly heat delivery, a candidate empties a 300 kWh thermal store with 80% discharge efficiency and beats an 80 kWh electricity baseline with a score of zero. Restoring the store while continuing to meet load reverses the result: 180 versus 160 kWh at equal total heat delivery and equal terminal inventory. Determinism and the docker_benchmark adapter do not prevent this scoring error. The reproduction is a counterexample to the published criterion, not an acceptance test against a deployed verifier; the listed verifier path is pending.",
+    "proposed_fix": "Define and version a specific storage-dispatch task and its public reference controller. Have the adapter independently calculate metered electricity from dispatch under fixed equipment, initial state, load and supply-temperature requirements; reject hourly service violations and energy-balance violations. For a repeatable operating benchmark, require the same specified terminal storage state for both policies within a published tolerance, including temperature or other state variables that determine usable heat when appropriate. If the task intentionally permits net depletion, instead specify and apply the same externally defined restoration protocol or terminal valuation to both policies. Add a regression test that rejects or fully charges the stock-dumping policy in the artifact."
+  },
+  "references": [
+    "https://doi.org/10.1038/s41560-020-0675-9"
+  ],
+  "model_provider": "openai"
+}

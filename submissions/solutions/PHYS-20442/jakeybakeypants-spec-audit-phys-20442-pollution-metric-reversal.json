@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20442",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python Fraction"
+  ],
+  "model": "codex-cli",
+  "summary": "PHYS-20442 permits opposite exact verdicts on the same water-pollution scenario. Harvest rises from 100 to 120 kg and both the arithmetic mean of daily outlet concentrations and pollutant export per kilogram of food fall. Total pollutant export rises from 2000 to 2200 g under the identical daily discharge schedule. The verification criteria leave the choice of pollution metric open.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20442-pollution-metric-reversal/verify_phys_20442.py",
+  "spec_issue": {
+    "loophole": "The title calls for more food and low pollution. In the catalog's Physical Sciences, Environmental Science, and Water Resources & Hydrology setting, daily mean concentration, pollutant export per unit of food, and total pollutant export are distinct observables. The statement and criteria supply no pollutant, system boundary, aggregation rule, or required comparison against a baseline. For one outlet over two equal-length days, the exact counterexample holds daily discharge fixed at 100 and 300 m3. Harvest rises by 20%, the arithmetic mean of daily concentrations falls from 6 to 4 mg/L, and export intensity falls from 20 to 55/3 g/kg. Yet total export rises by 10% and flow-weighted concentration rises from 5 to 11/2 mg/L. A contributor can obtain an exact favorable verdict by choosing either of the first two pollution metrics. The tier1_formal criteria and exact_numeric_verifier adapter require exactness but leave the acceptance predicate undefined. The script demonstrates conflicting verdicts under plausible interpretations of the published criteria.",
+    "proposed_fix": "Specify the pollutant and harvested-food measure, the matched baseline and candidate conditions, the spatial boundary and covered outlets, and the accounting interval. For a benchmark targeting lower total waterborne export, define load as the sum over outlets of the integral of discharge times concentration over that interval. Fix a minimum food increase and a minimum absolute export reduction before submissions. Have the exact adapter compute or verify both inequalities using benchmark-defined inputs and aggregation. If load is inferred from field samples, specify temporal coverage, the load estimator, and the uncertainty rule, and use an empirical verification tier for that claim."
+  },
+  "references": [
+    "https://doi.org/10.2134/jeq2015.02.0078"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20451",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "For PHYS-20451, “Update on Grand Challenge Competition to Predict in Vivo Knee Loads,” an exact total-load match does not verify medial and lateral tibiofemoral contact forces. A synthetic gait-cycle reproduction swaps two positive compartment force curves, retaining zero total-load RMSE while incurring about 662 N RMSE per compartment. The Physical Sciences / Engineering / Biomedical Engineering classification fits; the gap is in what the hybrid verification protocol requires reviewers to measure and score.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20451-total-load-masks-compartments/verify_phys_20451.py",
+  "spec_issue": {
+    "loophole": "The tier3_hybrid_lab entry uses protocol_peer_review and requires reproducible screening followed by lab confirmation or expert review, but it does not bind either stage to separately labeled medial and lateral tibiofemoral contact-force references. The title's broad wording leaves room to interpret 'knee loads' as only their sum. Summation is invariant to a compartment swap at every sample, so even noiseless experimental confirmation of the total curve cannot resolve the ambiguity. The reproduction shows zero total-load error alongside about 0.828 body weights of RMSE per compartment and a reversal of the axial contact-force moment in a stated two-compartment geometry. This is a counterexample to a total-only implementation allowed by the catalog wording, not a claim that the original competition or a deployed verifier accepts swapped predictions.",
+    "proposed_fix": "State the required medial and lateral force time series explicitly, including side and compartment labels, units, sign conventions, normalization, and gait-cycle alignment. Bind the adapter to a versioned scoring protocol. Require predictions to be locked before access to held-out instrumented-knee reference measurements and require each compartment to meet prespecified error limits separately, with the aggregation rule and reference uncertainty stated. Report total-force performance as a secondary result, not a substitute. In the hybrid tier, expert review may audit the protocol and evidence, but should not be recorded as experimental confirmation when compartment-resolved measurements are absent."
+  },
+  "references": [
+    "https://doi.org/10.1115/1.4023255"
+  ],
+  "model_provider": "openai"
+}

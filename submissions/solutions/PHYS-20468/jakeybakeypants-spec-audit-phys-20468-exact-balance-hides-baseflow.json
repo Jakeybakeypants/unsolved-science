@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20468",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The Water Resources & Hydrology classification fits the title, but the tier1_formal / exact_numeric_verifier criteria name no hydrologic observable or proposition to verify. An exact rational counterexample gives identical effective water inputs, total storage, and outlet discharge while attributing 10% versus 90% of outlet flow to groundwater. This is a specification counterexample, not a test of the pending adapter.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20468-exact-balance-hides-baseflow/verify_phys_20468.py",
+  "spec_issue": {
+    "loophole": "The criteria require zero approximation but do not specify what scientific claim must be established. A submission could prove exact aggregate water balance without identifying which pathways carry the water, and the published criteria give no basis for deciding whether that result addresses the global water-system challenge. In the repro, two nonnegative surface/groundwater reservoir models use the same recession fraction k and the same initial total storage, but route different fractions of effective input to groundwater. Summing their equations gives Q_t = k S_t and S_{t+1} = S_t + R_t - Q_t, where S is total storage, Q is outlet flow and R is effective input. The routing fraction drops out for every input sequence, not just the eight-step test. The two models match every aggregate observation exactly but yield a ninefold difference in groundwater discharge. Neither exact arithmetic nor additional samples of those same aggregate observables resolves the ambiguity within this model class.",
+    "proposed_fix": "State a specific claim before assigning a verification tier. For an exact subproblem, publish the system boundary, admissible model class, inputs, observable map, and a fixed theorem or numeric target. If the target is aggregate conservation, explicitly limit credit to conservation. If it is groundwater contribution, require an identifiability proof under declared assumptions or publish independent pathway-sensitive observations and an uncertainty-aware acceptance rule. Use formal or exact verification for the mathematical claim and a separate empirical criterion for agreement with measured hydrology."
+  },
+  "references": [
+    "https://doi.org/10.1088/1748-9326/3/1/010202"
+  ],
+  "model_provider": "openai"
+}

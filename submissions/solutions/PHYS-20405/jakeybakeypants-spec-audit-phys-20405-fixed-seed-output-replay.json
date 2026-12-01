@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20405",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "The Tier 2 criterion permits a fixed-seed Docker benchmark without requiring independent test cases. In a well-mixed air-pollution box model, a cached predictor achieves zero public RMSE and beats a numerical baseline, then has over 100 times the baseline error on unseen cases from the same distribution.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20405-fixed-seed-output-replay/verify_phys_20405.py",
+  "spec_issue": {
+    "loophole": "The title covers air pollution and climate change, while the Environmental Chemistry & Pollution classification supplies context without defining a scored observable or prediction task. The tier2_simulation criterion explicitly permits a fixed-seed benchmark container that beats a public baseline and never requires evaluation on fresh inputs. Docker packaging and repeated local runs allow a deterministic lookup table to reproduce its perfect public score. The repro instantiates a physically meaningful pollutant concentration target with an analytic reference, a 100-step Euler baseline, and RMSE. Replaying the precomputed outputs for 128 public cases yields zero RMSE. A second seed changes only the cases, producing no cache hits and over 100 times the baseline RMSE. This is a counterexample to the sufficiency of the written acceptance criterion under public deterministic test inputs. The repro uses an illustrative scorer because the catalog lists the adapter repository as pending.",
+    "proposed_fix": "Define a concrete scientific task, including its observables, units, evaluation horizons, admissible inputs, reference outputs, metric, baseline version, and minimum improvement. Keep public fixed-seed cases for development. Require the Docker submission to accept evaluator-supplied cases and have an independent evaluator freeze the submitted image digest before selecting private test inputs. Score the frozen image and the pinned baseline on the same held-out cases using an evaluator-controlled harness. Record the image digest, generator version, and seed for reproducibility, and use fresh private cases for subsequent scored submissions."
+  },
+  "model_provider": "openai"
+}

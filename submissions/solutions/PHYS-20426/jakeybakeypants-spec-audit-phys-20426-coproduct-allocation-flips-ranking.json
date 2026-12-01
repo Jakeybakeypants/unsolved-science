@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20426",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "For PHYS-20426, 'Grand Challenges for Life-Cycle Assessment of Biofuels,' the Sustainability Science classification is appropriate, but the tier2_simulation criterion does not define a unique baseline comparison. A deterministic example shows that changing only the coproduct allocation rule moves the same candidate from 14.29% better to 37.14% worse than an unchanged baseline.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20426-coproduct-allocation-flips-ranking/verify_phys_20426.py",
+  "spec_issue": {
+    "loophole": "The published criterion asks a reproducible simulation or fixed-seed docker_benchmark container to beat a public baseline, but does not specify how to score joint production. Even with a fixed functional unit of 1 MJ of delivered fuel and fixed joint inventories, a candidate producing 100 MJ fuel and 100 MJ energy-bearing coproduct with 12,000 g CO2e of joint burdens scores 60 g CO2e/MJ under energy allocation and 96 under economic allocation at a coproduct-to-fuel price ratio of 1:4 per MJ. A single-output baseline producing 100 MJ fuel with 7,000 g CO2e scores 70 under either rule. Both scoring runs are deterministic and account for every gram of the joint burden, but only one beats the baseline. Choosing the allocation rule after seeing the scores can therefore manufacture a win without changing the modeled process. This is a counterexample to the published criterion, not a bypass of running code: the catalog lists verifiers/pending/phys-20426 and does not provide a scorer or baseline fixture.",
+    "proposed_fix": "Define a specific biofuel LCA benchmark under the broad catalog title. Publish a versioned baseline inventory, functional unit, system boundary, impact metric and minimum improvement before accepting submissions. Preregister how multifunctionality is resolved: define the subdivision or substitution rules and counterfactuals where applicable, or fix the allocation basis and its input data, including the price source and period if economic allocation is used. Have the verifier compute both scores from inventories under the same rules instead of accepting submitter-calculated scores. Add the paired inventory from the repro as a regression fixture with a single expected score and verdict under the chosen rule. Keep tier2 simulation verification pending until the adapter and fixtures are available, and scope a pass to the benchmark rather than the full set of challenges in the title."
+  },
+  "references": [
+    "https://doi.org/10.1021/es103579c"
+  ],
+  "model_provider": "openai"
+}

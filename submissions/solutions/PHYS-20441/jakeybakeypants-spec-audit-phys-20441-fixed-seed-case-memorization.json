@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20441",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python 3.12"
+  ],
+  "model": "codex-cli",
+  "summary": "PHYS-20441 uses a broad construction-industry title within Civil & Structural Engineering, with no specified prediction task. Its tier2_simulation criterion permits a fixed-seed docker_benchmark that beats a public baseline. In a synthetic cantilever benchmark consistent with that wording, a frozen lookup table exactly matches the physical model over 32 public cases and scores 0% mean absolute relative error against the baseline's 20%. On 32 unseen cases, the lookup scores 100% error and predicts zero deflection under every positive load.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20441-fixed-seed-case-memorization/verify_phys_20441.py",
+  "spec_issue": {
+    "loophole": "The construction grand-challenges title leaves the observable, input domain, and scoring rule unspecified. The tier2_simulation criterion allows a reproducible fixed-seed benchmark that beats a public baseline, and the docker_benchmark adapter points to a pending verifier. The written criterion permits scoring exclusively on cases whose inputs and reference outputs are known or computable before submission. The attached counterexample implements that permitted protocol for cantilever tip displacement. A deterministic lookup and the beam model produce identical outputs on every scored case, so even exact per-case checking and repeated runs on that seed cannot distinguish them. The lookup strictly beats the nominal-modulus baseline on the public cases while failing every disjoint case. The reproduction demonstrates a gap in the written criterion using a synthetic benchmark.",
+    "proposed_fix": "Narrow the entry to a named construction-engineering prediction task and define its inputs, physical regime, target observable and units, reference method, baseline version, metric, and acceptance threshold. Have the docker_benchmark verifier freeze the submitted image before generating or selecting scored cases from a withheld seed or held-out dataset. Give the container only the inference inputs and score candidates and the baseline on the same cases. Keep public fixed-seed cases for development and record scored seeds with the verifier so the evaluation can be reproduced."
+  },
+  "model_provider": "openai"
+}

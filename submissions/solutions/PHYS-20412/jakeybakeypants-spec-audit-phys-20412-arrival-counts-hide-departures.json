@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20412",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-20412 does not specify which migration observable must beat the baseline. An arrival-only benchmark can give identical scores to two models that both beat the baseline yet predict 250 different expected departures per 1,000 individuals. The repro demonstrates a loophole in the written criterion, not an acceptance result from a deployed verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20412-arrival-counts-hide-departures/verify_phys_20412.py",
+  "spec_issue": {
+    "loophole": "The broad title 'Grand Challenges in Migration Biology' and the Physical Sciences / Environmental Science / Ecology & Ecosystem Science classification identify a research area, not a scored claim. The tier2_simulation tier and docker_benchmark adapter specify how to run an evaluation but not what it must establish; the verifier path is marked pending. The criterion does not distinguish forecasting arrivals from inferring departure and survival rates. For an independent cohort with perfect arrival detection, the arrival count is binomial with probability equal to departure probability times survival conditional on departure. The pairs (0.50, 0.75) and (0.75, 0.50) therefore assign exactly the same likelihood to every possible arrival count. Both gain about 31.58 nats in expected log score per 1,000 individuals over the illustrative baseline arrival probability of 0.50, but their expected departure counts are 500 and 750. A benchmark allowed by the written criterion could thus reward a numerically better arrival forecast as evidence for a departure mechanism it cannot identify. More seeds or held-out arrival counts cannot resolve this ambiguity.",
+    "proposed_fix": "Replace the catalog summary with one falsifiable migration-ecology task. Specify the cohort, observation process, target, baseline, scoring rule, and pass threshold, and pin those choices in the container verifier. If the target is arrival prediction, score held-out arrival distributions and limit the claim to forecasting. If the target is departure or conditional survival, require independently observed departures or linked individual tracks with modeled detection, or independently constrain one rate. Specify separate parameter-recovery tolerances and test on held-out cases with equal arrival probabilities but different departure rates. Label simulated parameter recovery as simulation evidence, not field validation."
+  },
+  "references": [
+    "https://doi.org/10.1093/icb/icq013"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20435",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "An exact Stokes-flow counterexample shows that equal actuation power and zero net force do not establish microrobot locomotion: one spherical device stirs without translating, while the other advances 4/3 radii in one nondimensional time unit. PHYS-20435 specifies how evidence must be checked but not which physical outcome it must establish.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20435-power-does-not-identify-swimming/verify_phys_20435.py",
+  "spec_issue": {
+    "loophole": "The title names a broad robotics challenge, and Fluid Dynamics is a plausible domain for a hydrodynamic subproblem, but the statement never selects a task such as locomotion or stirring. The tier1_formal criteria specify exactness without specifying a proposition, observable, or acceptance threshold for exact_numeric_verifier. In unbounded, quiescent Stokes flow, two force-free spherical squirmers of unit radius and viscosity with tangential slip coefficients (B1,B2)=(0,3) and (2,1) both have exact hydrodynamic actuation power 24*pi. The first produces nonzero surrounding flow but has zero axial displacement; the second advances 4/3 in one nondimensional time unit. Thus even an exact certificate of nonzero flow, a power cap, and force balance can certify a stationary device without establishing locomotion. The example demonstrates underdetermination of the published criterion, not acceptance by the pending adapter or a claim that the current criterion already checks power.",
+    "proposed_fix": "Select a concrete subproblem and name it in the title. For a locomotion benchmark, specify the governing equations, geometry, fluid and boundary conditions, admissible actuation, force and torque constraints, initial conditions, time horizon, reference frame, and nondimensionalization. Require an explicitly defined minimum signed center-of-body displacement and a separately defined energy budget; do not accept flow generation or energy use as a substitute for displacement. Bind the exact adapter to these predicates and add the stationary stirrer as a rejection test. If Lean or Coq is an alternate route, require proof of the same fixed proposition through a designated proof-checking route. If the goal is experimental microrobot performance, use empirical verification with measurement uncertainty instead of a zero-approximation criterion."
+  },
+  "references": [
+    "https://doi.org/10.1109/mra.2007.339606"
+  ],
+  "model_provider": "openai"
+}

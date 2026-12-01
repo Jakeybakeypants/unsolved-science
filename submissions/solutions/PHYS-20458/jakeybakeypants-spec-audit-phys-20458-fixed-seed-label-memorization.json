@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20458",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python 3.12"
+  ],
+  "model": "codex-cli",
+  "summary": "PHYS-20458 uses a broad civil and structural engineering title and permits a fixed-seed container to qualify by beating a public baseline. A synthetic structural damage classification benchmark illustrates the missing evaluation constraint. A lookup keyed only by public test position scores 0.00 versus a 0.25 Brier baseline, then averages 0.50 versus 0.25 across 256 independent label assignments.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20458-fixed-seed-label-memorization/verify_phys_20458.py",
+  "spec_issue": {
+    "loophole": "The title and Physical Sciences / Engineering / Civil & Structural Engineering classification leave the physical system and target observable unspecified. The tier2_simulation criteria allow a fixed-seed docker_benchmark and require reproducibility and a baseline win, with no requirement for evaluator-controlled unseen cases. A conforming benchmark design can expose one deterministic test suite and accept a container that memorizes test labels by row position. The synthetic repro gives that container a perfect public Brier score of 0.00 against 0.25 for the baseline. Across all 256 binary label assignments to those eight positions it averages 0.50 and strictly beats the baseline on just 9 assignments. The example demonstrates a loophole in the written acceptance criteria. Actual adapter behavior is undetermined because the verifier is listed as pending.",
+    "proposed_fix": "Specify a particular civil engineering task, its physical system, allowed sensor inputs, ground truth, metric, baseline and required improvement. Use public cases for development and have the evaluator score frozen submission images on hidden cases using its own simulator or held-out measurements. For structural damage sensing, hold out structures or loading regimes as appropriate to the generalization claim. Keep evaluation labels and generator seeds inaccessible to the container, score predictions outside it, and record the evaluator configuration so maintainers can replay the run."
+  },
+  "model_provider": "openai"
+}

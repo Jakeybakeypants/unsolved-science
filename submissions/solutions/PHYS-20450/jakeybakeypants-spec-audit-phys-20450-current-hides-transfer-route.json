@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20450",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python exact rational arithmetic"
+  ],
+  "model": "codex-cli",
+  "summary": "PHYS-20450 permits a total-current benchmark that cannot identify extracellular electron-transfer routes. In an exact synthetic counterexample, a candidate beats the illustrative baseline by reducing normalized absolute current error from 20% to 0%, while reversing the direct and mediated transfer shares from 90/10 to 10/90.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20450-current-hides-transfer-route/verify_phys_20450.py",
+  "spec_issue": {
+    "loophole": "The electromicrobiology title and Environmental Chemistry & Pollution classification encompass mechanistic questions about how microorganisms transfer electrons to electrodes. The tier2_simulation criterion for the docker_benchmark adapter requires beating a public baseline but leaves the scientific claim and scoring observable unspecified. It therefore permits scoring only total current, which is the sum of direct and soluble-mediator currents. The repro gives two nonnegative, electron-balanced flux partitions with identical total current at all donor levels in a shared donor-limited model. Across 16 levels, a candidate with the wrong dominant route scores 0% normalized absolute current error against 20% for an illustrative baseline, even though its direct-transfer share is off by 80 percentage points. An ideal route-selective diagnostic differs ninefold. The ambiguity is structural and persists under seed changes or additional measurements of the same total-current response. This is a counterexample to the published acceptance criterion using a synthetic benchmark, with the listed verifier path still pending in the supplied spec.",
+    "proposed_fix": "State a concrete target and the claims that a passing benchmark supports. For a mechanistic target, define direct and mediated fluxes, prescribe boundary conditions and electron balance, and score total current and at least one independently route-sensitive observable with prespecified tolerances against a common reference. If using a perturbation as that observable, specify how the reference accounts for flux redistribution and unintended effects on the other route. Require the verifier to reject the swapped-share counterexample. For a current-prediction target, define the operating envelope, held-out conditions, baseline and error metric, and scope acceptance to current prediction."
+  },
+  "model_provider": "openai"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20463",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-20463 (sodium-ion separator grand-challenges review): the entry wraps a perspective article with no concrete problem, and its verification criteria have no observable, threshold or dataset. Stage 2 is 'lab confirmation OR expert review', so tier3_hybrid_lab collapses to pure peer review, and the verifier is still pending. The attached script demonstrates weight- and threshold-dependence of any 'screening' outcome.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20463-unfalsifiable-review-or-gate-no-met/verify_phys_20463.py",
+  "spec_issue": {
+    "loophole": "PHYS-20463 is based on a review/perspective paper (Nano Today 2024, 'Functional separator materials of sodium-ion batteries: Grand challenges and industry perspectives') and the statement is the generic catalog template, so no single falsifiable problem is posed. The criteria ('reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review') contain zero numeric tokens and name no observable (ionic conductivity, electrolyte uptake, thermal shrinkage, porosity, tensile strength, Na-cell cycle life/capacity retention), no baseline (e.g. polyolefin or glass-fiber separator), no dataset, no tolerance and no cell protocol. Stage 2 is a disjunction, so 'expert review' alone satisfies a nominally tier3_hybrid_lab problem, and verifier_repo is still under verifiers/pending, so nothing is machine-checked. The repro shows that with synthetic candidates the 'best separator' changes under different multi-property weightings (several distinct winners across 5000 random weight vectors), the pass count ranges from 0 to nearly all depending on unstated thresholds, and a fabricated self-reported candidate that dominates all real ones cannot be rejected. Acceptance is therefore unfalsifiable and gameable, and the problem is non-identifiable.",
+    "proposed_fix": "Replace the review wrapper with one concrete target: for example, a separator that reaches at least X mS/cm ionic conductivity with Y% or less shrinkage at 150 C and at least Z% capacity retention after N cycles in a specified Na-ion full cell (cathode, anode, electrolyte, areal loading, temperature, C-rate), versus a named commercial baseline measured in the same lab. Require raw data (EIS, DSC/TMA, cycling files) with replicate counts and uncertainty. Make the lab stage mandatory (AND, not OR) with independent replication. If it stays a peer-review item, relabel it as a non-machine-verifiable tier and publish an explicit rubric with weights fixed in advance. Remove the pending verifier or implement it."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.nantod.2024.102175"
+  ]
+}

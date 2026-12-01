@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20406",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-20406's tier2_simulation criterion permits a fixed-seed benchmark without requiring independent evaluation. In a wind-turbine yaw benchmark consistent with that criterion, an episode-index lookup table wins by 35.05 percentage points of normalized power on public replay but loses by 8.70 points in exact expected power under the same wind distribution.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20406-fixed-seed-yaw-memorization/verify_phys_20406.py",
+  "spec_issue": {
+    "loophole": "The title covers design, manufacture, and operation; the Energy Systems & Power Engineering classification is appropriate, but neither identifies a benchmark task. The tier2_simulation criterion allows a fixed-seed container to beat a public baseline without saying whether the scored wind cases must be independent of public development cases. In the repro's reduced-order yaw task, each episode requires choosing a bounded yaw before an independent, equiprobable wind direction of -30 or +30 degrees is revealed. The score is mean cos(yaw minus wind) cubed. With no advance wind information, the expected score at yaw y is cos(y) times cos(30 degrees) cubed, so zero yaw is optimal. Yet a lookup table keyed only by episode index scores 1.000000 against 0.649519 on the public replay, then 0.562500 against 0.649519 in the exact population calculation. The scoring rule, action bounds, and wind distribution are unchanged; the apparent improvement comes entirely from memorizing the evaluated cases. This is a counterexample to the published acceptance criterion, not a claimed pass against the pending docker_benchmark verifier.",
+    "proposed_fix": "Split the broad entry into named benchmark tasks. For an operational yaw task, specify the wind-case distribution, episode timing, controller observations, yaw and slew limits, power metric, and pinned baseline. Keep public seeds for development and replication, but have a trusted benchmark runner score a frozen container on independently generated, nonpublic wind cases under the same observation rules as the baseline. Withhold seed and future wind data from the controller. Predeclare the case count and a paired improvement threshold with uncertainty across independent wind cases; do not accept a public fixed-seed win alone."
+  },
+  "references": [
+    "https://doi.org/10.5194/wes-8-1071-2023"
+  ],
+  "model_provider": "openai"
+}

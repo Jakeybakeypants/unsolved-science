@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20459",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "A deterministic wind-siting counterexample shows that PHYS-20459's published acceptance criterion can rank the same candidate above or below the same baseline. With identical turbine capacity and grid constraints, the candidate raises gross annual wind potential by 11.11% while serving 66.67% less load.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20459-gross-yield-ranking-reversal/verify_phys_20459.py",
+  "spec_issue": {
+    "loophole": "The title, 'Tackling grand challenges in wind energy through a socio-technical perspective,' and the Physical Sciences / Environmental Science / Sustainability Science classification establish a broad scope but do not select a performance objective. The tier2_simulation criterion requires 'objectively beating the public baseline' without fixing the observable or its accounting boundary. In the deterministic repro, both siting options use one identical 3 MW turbine on the same isolated grid without storage or export. The candidate strictly wins on gross annual generation potential (14,600 versus 13,140 MWh), yet strictly loses on electricity delivered to load (3,650 versus 10,950 MWh) and increases both curtailment and unserved energy. These are opposite verdicts on identical inputs and baseline; reproducibility and a docker_benchmark adapter cannot resolve the choice of metric. The artifact establishes ambiguity in the published criterion, not acceptance by the pending verifier.",
+    "proposed_fix": "Define a bounded wind-energy subproblem before awarding simulation-tier credit. For a load-serving siting benchmark, publish the baseline, time-aligned wind and demand inputs, turbine and dispatch rules, and common capacity, budget, grid, storage, export, and siting constraints. Have the verifier independently compute annual electricity delivered to load after curtailment, specify the required improvement and numerical tolerance, and report gross potential separately. If credit is meant to cover a socio-technical claim, specify the social outcomes and their feasibility thresholds explicitly; otherwise label the benchmark as a technical milestone."
+  },
+  "references": [
+    "https://doi.org/10.1038/s41560-023-01266-z"
+  ],
+  "model_provider": "openai"
+}

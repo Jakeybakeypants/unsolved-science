@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20428",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-20428 (microplastic pollution, immune and reproductive impacts, review paper): tier2_simulation / docker_benchmark criteria ask to beat an undefined 'public baseline' with a fixed-seed benchmark. The repro shows a zero-science memorizer beating every baseline on the fixed seed and failing on fresh seeds, and shows endpoint cherry-picking.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20428-undefined-baseline-seed-gaming/verify_phys_20428.py",
+  "spec_issue": {
+    "loophole": "PHYS-20428 wraps a broad 2020 review on the immune and reproductive impacts of microplastics in marine organisms. The catalog statement is a generic template and states no concrete problem. The verification block (tier2_simulation, docker_benchmark, verifier_repo 'verifiers/pending/phys-20428') asks for a 'reproducible simulation or fixed-seed benchmark container objectively beating the public baseline'. That text defines no baseline, no observable, no metric, no dataset, no held-out seeds and no acceptance threshold. The repro (stdlib only) uses a toy dose-response benchmark with an immune and a reproductive endpoint. (1) A candidate containing no science, which hard-codes the fixed-seed benchmark output, scores RMSE 0 and beats every candidate baseline on the fixed seed. On 300 fresh seeds it loses to the linear-refit and true-curve baselines in at least 95% of runs, so fixed-seed verification cannot detect overfitting. (2) Whether it beats a weak zero-effect baseline depends on which baseline is picked, so the outcome is set by an undefined choice. (3) Because the observable is unspecified, the same candidate beats the same baseline in about 100% of runs on the immune endpoint and loses in about 100% on the reproductive endpoint, so a submitter can report only the favourable endpoint. This also shows a tier/verifier mismatch: the source paper is a qualitative biological review of in vivo toxicology, with no simulable mechanistic model or ground truth defined, yet it is assigned a simulation tier that supposedly objectively verifies a breakthrough.",
+    "proposed_fix": "Replace the template with one concrete, self-contained quantitative problem derived from the source paper, for example a dose-response or effect-size meta-analysis target for a named endpoint (a named immune biomarker or reproductive outcome, species, particle size/polymer, exposure range). Pin the dataset and baseline by version and hash. Define a single primary metric with a numeric acceptance threshold and uncertainty. Evaluate on hidden or freshly drawn seeds and held-out data, requiring a win on a pre-specified fraction of seeds with a confidence interval. Require all pre-specified endpoints to be reported and corrected for multiplicity. Alternatively, reclassify the entry as an empirical or wet-lab-prediction problem rather than a simulation benchmark."
+  }
+}

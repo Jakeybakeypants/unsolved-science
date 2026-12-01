@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20464",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12 exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The Physical Sciences / Ecology & Ecosystem Science entry names a broad radar-aeroecology research agenda but does not specify which ecological observable the tier2_simulation docker_benchmark must verify. For a concrete migration target, bird-count passage rate, the repro gives two physically distinct worlds with identical calibrated, Doppler-resolved mean backscatter and true rates of 1,872 and 7,488 birds/hour. Every common point estimate incurs at least 60% relative error in one world.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20464-radar-count-scale-ambiguity/verify_phys_20464.py",
+  "spec_issue": {
+    "loophole": "The stated criterion requires reproducibility or fixed-seed baseline superiority but specifies neither the target observable nor what calibration information the docker_benchmark receives. For bird-count flux, calibrated mean backscatter in a resolved velocity bin is proportional to number density times mean per-bird radar cross-section. Quadrupling density and quartering cross-section preserves every observed bin in the repro even with exact passage velocities, while quadrupling count flux. A fixed-cross-section inverse has 0% error in the world matching its calibration and 75% error in the indistinguishable alternative. Consequently, a benchmark that fixes one calibration can reward recovery under that simulator assumption without verifying that count flux is identifiable from the stated radar inputs. This is a counterexample to the sufficiency of the published criterion, not a claimed run against the pending adapter.",
+    "proposed_fix": "Split the broad entry into a named task and specify the estimand, units, radar products, auxiliary inputs, baseline, score, and pass threshold. For count flux, define the counting plane and interval and require independently justified radar-cross-section calibration or auxiliary observations that constrain the density scale. Test on held-out calibration and class mixtures, not merely new random seeds within one calibration. If the allowed inputs do not identify count flux, score uncertainty intervals against declared cross-section bounds or choose a distinct, identifiable target such as backscatter-weighted passage. Label a tier2_simulation pass as recovery under the declared observation model, not validation on field data."
+  },
+  "references": [
+    "https://doi.org/10.1111/ecog.04083"
+  ],
+  "model_provider": "openai"
+}

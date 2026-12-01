@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20438",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-20438 does not distinguish better performance with an exoskeleton from recovery without it. A reproducible knee-extension model gives identical recorded results in two cases where unassisted performance changes in opposite directions.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20438-assistance-masks-recovery/verify_phys_20438.py",
+  "spec_issue": {
+    "loophole": "The title spans prosthetics, exoskeletons, and rehabilitation within Biomedical Engineering, but tier3_hybrid_lab with protocol_peer_review specifies only a validation workflow, not which observable supports which claim. In the repro, raising exoskeleton assistance from 10 to 30 N m reduces assisted knee-torque tracking RMSE from 9.618 to 0 N m in two cases with identical baseline and assisted follow-up records, including separate human and device torques. Yet with assistance removed at follow-up, RMSE falls from 19.519 to 0 N m in one case and rises from 19.519 to 23.431 N m in the other. The device keeps voluntary demand below both follow-up capacities, so even exact confirmation of the assisted measurements cannot identify the direction of unassisted change. The published criteria do not require the measurement that distinguishes these cases. This is an ambiguity in the written acceptance criteria, not a demonstrated pass against the pending adapter.",
+    "proposed_fix": "Define separate acceptance criteria for device-on functional benefit and retained unassisted improvement. For device-on benefit, specify the task, comparator, assistance settings, endpoint, and success threshold. For retained improvement, require the same standardized device-off task at baseline and at a prespecified follow-up with a defined washout where relevant, a clinically meaningful threshold, and an uncertainty rule. Require a suitable control condition for claims that the intervention caused recovery. The protocol review should reject device-on tracking results as standalone evidence of unassisted recovery, regardless of whether those results were reproduced in simulation or in the lab."
+  },
+  "references": [
+    "https://doi.org/10.1109/mra.2007.339622"
+  ],
+  "model_provider": "openai"
+}

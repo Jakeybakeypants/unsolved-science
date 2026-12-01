@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20411",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "summary": "Spec audit of PHYS-20411 (critical review of contaminants of emerging concern in aquatic food webs). The tier2_simulation/docker_benchmark criterion 'fixed-seed benchmark objectively beating the public baseline' names no baseline, metric, seed policy or held-out data. A stdlib-only repro shows a zero-science memorised-noise submission beats a perfect-knowledge oracle on a fixed seed but loses on fresh seeds.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "PHYS-20411 wraps a qualitative critical review (doi:10.1002/etc.4290, Grand challenges in assessing adverse effects of contaminants of emerging concern on aquatic food webs) in a generic tier2_simulation / docker_benchmark template. The verification criterion 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline' leaves five things undefined: (1) no public baseline exists (verifier_repo is verifiers/pending), (2) no scoring metric or observable (single-species toxicity vs food-web-level endpoints, bioaccumulation, community structure are all conflated), (3) no ground-truth data, (4) no held-out or randomised seed policy, and (5) no uncertainty or significance threshold. Because the container is fixed-seed and contributor-local (compute_runs_on: contributor_local), a submission can memorise the seeded realisation. The repro script (stdlib only) builds a toy Hill dose-response benchmark with Gaussian noise (sigma=0.15). A submission replaying the fixed-seed noise gets RMSE 0.0 on seed 42, beating even an oracle that knows the exact generating curve (RMSE about 0.15, the irreducible noise floor) and a constant baseline (about 0.3). Over 200 fresh seeds the same submission has mean RMSE of about 0.21, roughly 40% worse than the oracle. 'Objectively beating the baseline' is therefore satisfiable with no scientific content, and the pass/fail outcome depends entirely on the unspecified baseline choice. The domain label 'Physical Sciences' and the nobel impact rank are also unsupported by any concrete, checkable target.",
+    "proposed_fix": "Replace the template with a concrete, self-contained task from the review, for example predicting a specified food-web endpoint (such as biomass or trophic transfer of a named contaminant) from a published, version-pinned dataset. Specify the exact metric and the public baseline (code and hash), and score on hidden held-out data or on seeds drawn by the verifier at run time rather than by the contributor. Require a multi-seed significance test with a pre-registered margin. Forbid embedded ground truth or seed-specific lookup tables, and have the verifier re-run submissions on unseen perturbations. Alternatively, reclassify the entry as a non-verifiable literature review until such a task exists."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20411-undefined-baseline-fixed-seed-hack/verify_phys_20411.py",
+  "references": [
+    "https://doi.org/10.1002/etc.4290"
+  ],
+  "model_provider": "anthropic"
+}
