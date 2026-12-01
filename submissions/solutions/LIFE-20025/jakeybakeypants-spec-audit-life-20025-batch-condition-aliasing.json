@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "LIFE-20025",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "A synthetic microarray example shows that a genuine fourfold condition effect and a batch-only effect can produce identical labeled expression data. The catalog's two-stage verification criterion leaves the condition effect unidentified when both stages rely on the same confounded design.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-life-20025-batch-condition-aliasing/verify_life_20025.py",
+  "spec_issue": {
+    "loophole": "The broad microarray title and Genetics & Genomic Medicine classification give context but leave the target estimand unspecified. For a differential-expression claim, the tier3_hybrid_lab criterion and protocol_peer_review adapter require reproducible screening followed by lab confirmation or expert review, with no stated requirement to distinguish the biological condition from processing batch. In the reproduction, all 12 labeled log2 expression values match exactly between a model with a true +2 log2 condition effect and a model with zero condition effect and a +2 log2 batch effect. Both give the same pooled fourfold contrast, and the design matrix has rank 2 out of 3. Review of those observations or confirmation that repeats the same condition-to-batch assignment cannot distinguish the two models. The reproduction demonstrates an ambiguity in the published acceptance criterion.",
+    "proposed_fix": "Define a differential-expression benchmark with an explicit within-batch condition contrast on the log2 scale. Require condition and batch metadata and require the prespecified contrast to be estimable under the stated adjustment model. For an additive batch model, reject designs where condition is collinear with the batch indicators, and include a batch-only negative control in the analytical screen. Require either a confirmation design with both conditions represented within processing batches or expert review of independent evidence that identifies the same contrast. Prespecify the effect-size and uncertainty thresholds and multiplicity control for multi-gene claims."
+  },
+  "model_provider": "openai"
+}

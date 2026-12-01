@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20735",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "The oncology entry leaves prediction and causal effect estimation interchangeable under its tier2_simulation baseline criterion. Two synthetic models have exactly the same observed treatment and breast cancer outcome distribution. A treatment-stratified predictor improves the Brier score from 0.029100 to 0.028956 in both, while the true causal risk difference is +2.40 percentage points in one and −0.60 in the other.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20735-confounding-reverses-effect/verify_hlth_20735.py",
+  "spec_issue": {
+    "loophole": "The title identifies breast cancer after radioiodine treatment of differentiated thyroid cancer in young females. The Oncology classification fits, but the catalog statement does not specify whether the task is to predict diagnoses or estimate cancers attributable to treatment. The tier2_simulation criterion and pending docker_benchmark adapter specify only reproducibility and improvement over a public baseline. The exact-arithmetic witness constructs two synthetic worlds with the same joint distribution of treatment and diagnosis, including observed risks of 1.80% without treatment and 4.20% with treatment. The same treatment-stratified predictor beats a pooled-risk baseline on Brier score in both worlds. The true intervention effects have opposite signs. Thus a predictive benchmark consistent with the published criterion could reward an association even when interpreting it as a treatment effect gets the direction wrong. The witness demonstrates the ambiguity in the stated criterion using an illustrative baseline and metric.",
+    "proposed_fix": "Specify a single primary task. For a causal simulation, define the eligibility criteria and age range, radioiodine exposure and comparator, time zero, follow-up horizon, breast cancer endpoint, handling of competing death, and target marginal causal risk difference. Have the Docker adapter score estimated effects against simulator intervention truth across prespecified scenarios, including a sign reversal with identical observables. Provide identifying information, such as measured confounders and adequate treatment overlap, for point-estimation scenarios. For scenarios with observationally equivalent opposite effects, require bounds or a declaration of nonidentifiability. If the task is prognostic, define the prediction time, outcome horizon, held-out population, metric, and baseline, and limit the claim to predictive performance."
+  },
+  "model_provider": "openai"
+}

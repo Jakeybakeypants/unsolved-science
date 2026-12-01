@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "LIFE-20039",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "LIFE-20039 does not require a dynamics-sensitive observable for a kinetic claim. The standard-library repro constructs two reversible conformational models with exactly the same equilibrium populations but a 100-fold difference in mean first-passage time. Thus even exact agreement with an equilibrium population measurement cannot validate the claimed timescale.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-life-20039-equilibrium-masks-dynamics/verify_life_20039.py",
+  "spec_issue": {
+    "loophole": "The Molecular Dynamics simulation of biosystems title and Biochemistry classification are compatible with both equilibrium and kinetic claims, but neither the statement nor the tier3_hybrid_lab criteria names the observable to be verified. The protocol_peer_review adapter calls for reproducible screening followed by lab confirmation or expert review, without requiring either stage to test the claimed kinetics. A submission could therefore present a reproducible equilibrium calculation and an independent lab measurement of those same populations as evidence for a kinetic claim. The repro shows why that evidence is insufficient: both reversible models match the reference populations with exactly zero total variation error, yet their mean A-to-B first-passage times are 10 and 1000 time units, and their conditional occupancy probabilities at lag 10 differ by more than 0.30. This is a counterexample to the sufficiency of the written criteria, not a claim that an actual reviewer would accept the submission.",
+    "proposed_fix": "Define a concrete biosystem and distinguish equilibrium targets from kinetic targets. For kinetic claims, predefine the state boundaries, starting ensemble, physical time units, kinetic observable, independent reference, and an acceptance tolerance that accounts for uncertainty in both model and reference estimates. Require protocol_peer_review to assess that kinetic endpoint explicitly in both stages. If only equilibrium populations are checked, limit the verified claim to equilibrium populations."
+  },
+  "model_provider": "openai"
+}

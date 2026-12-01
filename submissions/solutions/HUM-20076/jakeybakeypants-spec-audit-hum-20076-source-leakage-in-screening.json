@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HUM-20076",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "A synthetic corpus demonstrates that a reproducible literary benchmark can score 200/200 on held-out passages by memorizing source labels, then fall to 100/200 on unseen sources. HUM-20076 leaves the unit of validation and expert acceptance criteria unspecified.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hum-20076-source-leakage-in-screening/verify_hum_20076.py",
+  "spec_issue": {
+    "loophole": "The title 'Introduction: Open Questions, Opaque Transmissions' and the Arts & Humanities classification under Literary Theory & Criticism identify a topic. The catalog statement does not specify a textual claim, corpus, or intended scope of inference. The tier3_hybrid_lab criteria under protocol_peer_review require reproducible screening followed by lab confirmation or expert review, but give no rule for distinguishing passages from independent sources in the screen or requiring reviewers to check that distinction. The synthetic example tests a plausible corpus-based operationalization. A predictor using only memorized source labels gets 200/200 on a passage split with 100 shared sources and 100/200 on an equally sized, balanced test with zero shared sources. Both screens are reproducible. The 50-point gap demonstrates how a screen can reward source recognition when the submitted claim concerns unseen sources. This is a counterexample to the sufficiency of the written criteria, using a synthetic corpus with no dependency on an implemented adapter.",
+    "proposed_fix": "State the literary claim, corpus, and scope of inference. For empirical claims about unseen sources, define source groups in advance, keep each group in a single partition, and specify the metric, baseline, and acceptance threshold before scoring. Require the expert reviewer to inspect the partition and confirm that the evidence supports the stated scope. For a claim about a fixed text or corpus, specify the textual evidence and expert review rubric. Define the lab-confirmation branch only for a named measurable hypothesis with a corresponding protocol."
+  },
+  "references": [
+    "https://doi.org/10.3366/para.2017.0233"
+  ],
+  "model_provider": "openai"
+}

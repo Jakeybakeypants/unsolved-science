@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20743",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of HLTH-20743 ('Ongoing Studies/Open Questions in Europe', Oncology): exposes fixed-seed benchmark gaming and contributor-local unverifiability in a generic literature wrapper lacking a concrete problem statement, clinical endpoint, baseline, or implemented verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20743-fixed-seed-benchmark-gaming/verify_hlth_20743.py",
+  "spec_issue": {
+    "loophole": "HLTH-20743 suffers from three compounding specification loopholes. First, its verification criteria explicitly accept a 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline' executed on 'contributor_local' while verifier_repo ('verifiers/pending/hlth-20743') is unimplemented. As demonstrated quantitatively in the attached script, a fixed-seed oncology benchmark allows a memorizing/overfit lookup model to beat a genuine clinical prognostic baseline by a huge margin on the fixed seed while collapsing near chance (0.50 AUROC) on fresh held-out seeds; likewise, contributor-local execution without locked server-side seeds permits a pure random-noise predictor to beat the baseline via seed cherry-picking. Second, the catalog entry wraps a 2015 hematologic oncology overview/conference abstract ('Ongoing Studies/Open Questions in Europe', Clinical Lymphoma, Myeloma and Leukemia, 0 citations) using a generic template without extracting any concrete clinical hypothesis, mathematical model, cohort specification, or target metric (e.g., C-index, AUROC, OS/PFS hazard ratio). Third, classifying a clinical literature overview under tier2_simulation/docker_benchmark without a specified dataset, baseline implementation, or multi-seed out-of-sample protocol allows arbitrary synthetic self-grading.",
+    "proposed_fix": "1) Replace the generic template with a concrete, self-contained oncology/hematology problem extracted from doi:10.1016/j.clml.2015.08.025 (or mark it as a clinical prediction/study-design task if no simulation formulation exists). 2) Implement verifiers/pending/hlth-20743 with a locked public baseline, explicit clinical endpoint and discrimination/calibration metrics (e.g., held-out AUROC/C-index and calibration slope), and mandatory multi-seed evaluation on hidden server-side test seeds rather than single fixed-seed contributor-local evaluation."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.clml.2015.08.025"
+  ]
+}

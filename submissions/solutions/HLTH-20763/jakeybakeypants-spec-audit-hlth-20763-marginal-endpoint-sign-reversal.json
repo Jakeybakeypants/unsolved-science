@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20763",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The particle-therapy trial entry does not specify which clinical estimand its simulation must verify. An exact synthetic counterexample shows that a benchmark can reward better prediction of both tumor control and serious toxicity separately while giving the same score in two worlds where the treatment effect on tumor control without serious toxicity is −3 and +6 percentage points.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20763-marginal-endpoint-sign-reversal/verify_hlth_20763.py",
+  "spec_issue": {
+    "loophole": "The title, 'TU‐G‐BRB‐02: Clinical Trials in Particle Therapy ‐ Open Questions,' names a clinical research area rather than a single question. The Health Sciences / Medicine & Clinical Sciences / Radiology & Medical Imaging classification is compatible with the topic but does not specify a trial endpoint. The tier2_simulation criterion for docker_benchmark asks only for reproducible baseline improvement and defines neither the estimand nor the score. A permissible benchmark design could score tumor control and freedom from serious toxicity separately. The repro gives two exact synthetic worlds with identical arm-specific marginals for both endpoints and the same marginal Brier improvement (0.16125 to 0.16000), but with opposite effects on tumor control without serious toxicity. Even with the comparator's joint outcome rate known exactly, the particle arm marginals leave the joint effect bounded only between −5 and +10 percentage points. This is non-identifiability, not seed variance: additional runs scored on the same marginals cannot determine the sign. The repro demonstrates a gap in the written criterion, not acceptance by the pending verifier.",
+    "proposed_fix": "Extract one concrete trial question and preregister the population, treatment arms, follow-up horizon, endpoint definition, effect contrast, and handling of missing outcomes and competing events. If the target is tumor control without serious toxicity, require paired patient-level outcomes or an explicitly justified joint model, and score the prespecified joint contrast against a versioned baseline on independent evaluation cases. If only marginal evidence is available, require valid effect bounds and do not accept a directional claim when they span zero. Publish the simulator, data contract, metric, and pass threshold before scoring. Label tier2_simulation results as evidence about the stated simulator, not as clinical confirmation."
+  },
+  "references": [
+    "https://doi.org/10.1118/1.4925747"
+  ],
+  "model_provider": "openai"
+}

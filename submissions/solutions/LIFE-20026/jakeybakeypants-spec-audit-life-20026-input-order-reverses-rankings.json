@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "LIFE-20026",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python 3.12"
+  ],
+  "model": "codex-cli",
+  "summary": "Two exact four-worker schedules reverse their performance ranking when the same 16 synthetic pairwise distance jobs are reordered. Both return every correct answer and perform 400 comparisons. Under a deterministic unit-cost model, each schedule can report either 4.000x or 1.031x speedup. The published verification criteria leave the workload ordering and aggregation rule unspecified.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-life-20026-input-order-reverses-rankings/verify_life_20026.py",
+  "spec_issue": {
+    "loophole": "The title covers several unspecified parallel bioinformatics problems, and the Life Sciences / Genetics & Genomic Medicine classification does not identify a computational task or workload. The tier3_hybrid_lab criteria allow reproducible local screening followed by expert review through protocol_peer_review without specifying who controls benchmark inputs, their order, or the performance metric. A contributor can select a favorable ordering and document it so the reported result is reproducible. The synthetic example keeps the task, exact outputs, total work, worker count, and serial baseline fixed. Reordering alone swaps the schedules' makespans of 100 and 388 unit-cost comparisons. This demonstrates an ambiguity in the published criteria. Acceptance by an implemented adapter was not tested.",
+    "proposed_fix": "Define each eligible algorithmic problem and its correctness criteria. Use a reviewer-controlled benchmark with a prescribed input-order policy, worker budgets, a serial baseline, and a fixed rule for aggregating scores across workloads and orderings. Require reviewers to rerun correctness and performance checks and report scores for all prescribed cases. For purely computational claims, define how expert review evaluates the algorithmic evidence. Reserve experimental confirmation for claims that depend on a biological outcome."
+  },
+  "references": [
+    "https://doi.org/10.1007/s12539-009-0004-7"
+  ],
+  "model_provider": "openai"
+}

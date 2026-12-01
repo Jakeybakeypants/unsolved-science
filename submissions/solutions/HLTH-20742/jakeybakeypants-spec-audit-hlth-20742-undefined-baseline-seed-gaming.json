@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20742",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20742 (NGS molecular diagnosis of primary hypertriglyceridemias). The verification block (tier2_simulation / docker_benchmark) says only 'fixed-seed benchmark container objectively beating the public baseline', but defines no dataset, metric, baseline value, hold-out split or significance test. A stdlib repro shows a zero-information random-score model reaches AUC ~0.80 on a fixed 60-patient cohort by seed search, while its held-out AUC is ~0.50.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "The catalog statement is a generic template and the criteria 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline' contain no concrete task. There is no defined dataset (cohort, gene panel, variant-calling pipeline, or simulated genotype-phenotype model), no metric (diagnostic yield, AUC, sensitivity/specificity), no numeric 'public baseline' (none is cited from the source paper, and the verifier_repo is only 'verifiers/pending'), no train/hold-out separation, and no multiple-testing or significance rule. Because the benchmark is fixed-seed and the contributor runs the container locally (compute_runs_on: contributor_local), a submitter can search over seeds and report the best one. The repro script generates a fixed 60-patient cohort (15 positives) and scores it with pure random numbers. Over 3000 seeds the best noise 'model' reaches AUC >= 0.75 (about 0.80), which beats chance and any baseline below that value, while the same scores evaluated on 2000 fresh label-permuted cohorts average about 0.50. Since the baseline is not fixed, the same submission passes or fails depending on which baseline the verifier author later picks. The criteria also do not distinguish between the diagnostic yield of NGS in a small preliminary cohort and the predictive performance of any model, so these observables can be conflated.",
+    "proposed_fix": "Replace the template with a concrete, self-contained task drawn from the source paper (for example: given a simulated or public cohort of hypertriglyceridemia patients with variants in LPL, APOC2, APOA5, GPIHBP1 and LMF1, classify pathogenic versus benign variants or predict a monogenic cause). Pin the dataset by hash and the metric (e.g. AUROC with a bootstrap CI). State the baseline numerically and ship its code. Evaluate on a held-out set with secret or verifier-generated seeds, require beating the baseline with a lower CI bound above it across many seeds, and forbid seed choice by the submitter. Declare the tier honestly: if there is no executable verifier, mark the entry as unverifiable rather than tier2_simulation."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20742-undefined-baseline-seed-gaming/verify_hlth_20742.py",
+  "references": [
+    "https://doi.org/10.1016/j.numecd.2016.11.093"
+  ]
+}

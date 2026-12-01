@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "LIFE-20024",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "The published LIFE-20024 criteria leave missing clinical outcomes unaddressed. A synthetic swine rectal prolapse recurrence study with equal follow-up in both arms shows a 10-percentage-point reduction among assessed animals, while the same observed data permit a 12-percentage-point increase across all animals assigned to the study. The artifact computes exact bounds without assuming a missingness mechanism.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-life-20024-missing-recurrence-reverses-effect/verify_life_20024.py",
+  "spec_issue": {
+    "loophole": "The title and Veterinary Clinical Sciences & Surgery classification identify the condition and domain, but the statement does not specify a clinical endpoint or target population. Even after choosing recurrence by a fixed follow-up visit as the endpoint, the tier3_hybrid_lab criteria for protocol_peer_review require reproducible screening followed by lab confirmation or expert review without specifying the analysis population or the treatment of unobserved outcomes. A contributor could report only animals with observed outcomes and present the resulting difference as evidence of benefit in all assigned animals. With 8/80 versus 16/80 observed recurrences and 100 animals assigned per arm, the complete-case difference is -10 percentage points. The exact full-cohort bounds are -28 to +12 percentage points. The upper bound occurs if the 20 unassessed treated animals all recurred and the 20 unassessed controls did not. Both completions preserve the observed counts and the equal follow-up rates. This demonstrates non-identifiability under the published criteria. No adapter implementation or actual acceptance decision was tested.",
+    "proposed_fix": "For comparative recurrence claims, require reviewers to verify a prespecified recurrence definition, assessment window, analysis population, effect measure, and decision threshold. Require arm-level counts of assigned animals, assessed animals, observed recurrences, and unavailable outcomes, with a prespecified approach to outcomes such as death that can preclude recurrence assessment. Require sensitivity analysis over justified missing-outcome scenarios and a prespecified uncertainty rule. If the conclusion changes across those scenarios, record the full-cohort claim as inconclusive unless additional evidence resolves the missing-outcome assumptions."
+  },
+  "model_provider": "openai"
+}

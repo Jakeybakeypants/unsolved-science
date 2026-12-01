@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "LIFE-20021",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of LIFE-20021 (ChIP-seq TF binding site mapping perspective): the tier3_hybrid_lab/protocol_peer_review criteria are a generic template with no observable, null model, FDR definition, control or threshold. A stdlib simulation shows an uncontrolled global-Poisson screen and an input-controlled screen both claim BH FDR 5%, yet the realized FDR differs several-fold, and the spec cannot distinguish them.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-life-20021-no-metric-unspecified-null-fdr/verify_life_20021.py",
+  "spec_issue": {
+    "loophole": "LIFE-20021 wraps a 2012 perspective on ChIP-seq (experimental design, data analysis, open problems) but states no concrete problem. Its verification (tier3_hybrid_lab, adapter protocol_peer_review, verifier_repo verifiers/pending/life-20021, compute_runs_on contributor_local) uses the generic criteria 'reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review'. The criteria contain no digits and omit the control or input sample, the null model, the FDR definition, replicate concordance (IDR), thresholds, dataset, and seed. The attached repro simulates 20,000 genomic windows with 200 true sites and a shared open-chromatin background bias. A global-Poisson-null caller and an input-control local-lambda caller both report BH FDR of 5%. The global-null caller has a realized FDR far above the nominal 5% (roughly 0.3-0.6 across seeds), while the control-aware caller stays much closer to nominal. Because the spec fixes no metric, either submission counts as a reproducible screen, and the miscalibrated one reports more 'binding sites'. The lab stage is not machine-enforced (verifier is pending, runs locally), so the in-silico claim is effectively self-reported and unfalsifiable. Per-seed choice is also unconstrained, so a contributor can cherry-pick a favorable seed.",
+    "proposed_fix": "Replace the template with a concrete formal task, for example: given a named public ChIP-seq dataset (ENCODE accession with matched input and at least two replicates), call peaks against a specified held-out truth set such as orthogonal-assay or motif-validated sites. Fix the metric (precision/recall at a stated FDR, calibration error of the reported FDR against a permuted or spiked-in null) and the control-handling rules, and require hidden-seed or held-out evaluation with multiple seeds. Supply a real verifier in verifiers/life-20021 and mark the lab-confirmation stage as a separate milestone, not a machine tier."
+  }
+}

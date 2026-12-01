@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "LIFE-20038",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of LIFE-20038 (Varroa destructor review, 2005): the entry has no concrete problem, observable, endpoint or threshold, and its tier3_hybrid_lab / protocol_peer_review verifier is pending with unexecutable in-silico criteria. A stdlib-only repro shows one intervention scoring improved or worsened depending on which Varroa observable is chosen.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-life-20038-varroa-no-observable-hybrid-tier/verify_life_20038.py",
+  "spec_issue": {
+    "loophole": "LIFE-20038 wraps a 2005 review ('recent advances and open problems') in a generic template statement and defines no concrete open problem. verification.criteria ('reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review') names no observable (phoretic mites per 100 bees, brood-cell infestation, total colony mite load, colony survival, acaricide efficacy), no baseline, no effect size or threshold, no colony or sample size, no season or region, and no resistance-management constraint. The adapter is protocol_peer_review and verifier_repo is 'verifiers/pending/life-20038', so the promised reproducible in-silico stage has no executable check, and the 'or expert review' branch lets stage 2 be satisfied by opinion. The tier is therefore mismatched with the adapter. The repro uses a two-compartment phoretic/brood Varroa model where raising the brood-invasion rate lowers the phoretic fraction of mites (about 0.69 to 0.52) and early phoretic load, yet raises the colony growth rate (0.026 to 0.049 per day) and total mite load. The same intervention is therefore improved under one observable and worsened under another, and any claim can be defended as passing. Observable conflation and missing identifiability make the criteria unfalsifiable.",
+    "proposed_fix": "Replace the template with one concrete question taken from the source review, such as 'a treatment that reduces total mites per colony (alcohol wash plus brood uncapping) by at least X% versus untreated controls at day 42, in at least N colonies per arm, with a preregistered primary endpoint and secondary colony-survival endpoint'. Specify the observable, sampling method, baseline, threshold, and a power calculation. Provide a deterministic in-silico stage with a stated model and fixed parameter ranges, or drop the in-silico claim. Reclassify the verifier so the tier matches the adapter, and require preregistered raw data deposition instead of open-ended expert review."
+  },
+  "references": [
+    "https://openalex.org/W2560307806"
+  ]
+}

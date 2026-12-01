@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "LIFE-20023",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "LIFE-20023 does not specify which graph drawings are admissible. The artifact checks a crossing-free drawing of a 16-vertex backbone-and-contact graph and proves that the same graph requires exactly 28 crossings when backbone order is fixed and all contacts must lie on one side. The two interpretations give opposite answers to the same zero-crossing question.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-life-20023-drawing-constraints-change-optimum/verify_life_20023.py",
+  "spec_issue": {
+    "loophole": "The title points to multiple molecular-biology graph-drawing problems, but the Life Sciences / Genetics & Genomic Medicine classification and catalog statement do not select a result or say whether a molecular backbone constrains the drawing. The tier3_hybrid_lab criteria and protocol_peer_review adapter specify a review process, not the admissible drawing class. For a concrete test, take a backbone path on vertices 0 through 15 with contacts (i, i+8) for i=0 through 7. A reproducible analytical certificate establishes ordinary planarity: the script checks every segment pair in a crossing-free drawing. But with backbone vertices fixed in order on a line and contacts drawn on one side, every pair of contact endpoints alternates. All 28 pairs must cross, and semicircles attain exactly 28 crossings. A reviewer accepting the ordinary planarity certificate has verified a true result for a relaxed problem, not a crossing-free ordered contact diagram. The example demonstrates an ambiguity in the published acceptance criteria, not an observed acceptance by a live verifier or a claim that the source paper prescribes either interpretation.",
+    "proposed_fix": "Name the specific source-paper question and define the input, edge types, admissible drawings, and acceptance predicate. For a crossing objective, explicitly state whether backbone order is fixed, which sides or pages contact edges can use, and how crossings and degenerate intersections are counted. Include a regression case that distinguishes unrestricted planarity from one-sided ordered layout. If the selected deliverable is a mathematical drawing certificate, verify it with a checker or explicit proof-review rubric; reserve experimental confirmation for a separately defined biological claim."
+  },
+  "references": [
+    "https://openalex.org/W1506181597"
+  ],
+  "model_provider": "openai"
+}

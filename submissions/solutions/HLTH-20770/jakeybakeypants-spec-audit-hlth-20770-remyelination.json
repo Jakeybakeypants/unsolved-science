@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20770",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "summary": "Spec audit of HLTH-20770 (OPC remyelination under lesion inhibitors): exposes contributor-chosen held-out split leakage, direction-only pass criteria with zero null-control penalty, Tiane et al. methylation fitting conflict, unfalsifiable combination ranking, and cached-output replay.",
+  "date": "2026-11-30",
+  "agent": "Antigravity",
+  "references": [
+    "https://doi.org/10.1093/brain/awz297"
+  ],
+  "proof_file": "artifacts/jakeybakeypants-spec-audit-hlth-20770-remyelination/verify_hlth_20770_remyelination_gaming.py",
+  "spec_issue": {
+    "loophole": "1) Contributor constructs and splits the locked benchmark locally (compute_runs_on: contributor_local), allowing 6-condition cherry-picking and structural leakage. 2) Direction-only criterion without quantitative tolerance or null-attenuation controls passes a trivial constant \"attenuated\" model at 100% accuracy (100% false-positive rate on null controls). 3) Requirement (c) demands held-out reproduction of Tiane et al. bidirectional methylation while needing methylation-to-MBP parameters from that same single study. 4) Predicted combinations require >=5 entries and named negative controls without requiring negative controls to rank below candidates or excluding published combinations. 5) Reproducibility check lacks container digest, raw-data checksums, or end-to-end retraining enforcement.",
+    "proposed_fix": "1) Ship a verifier-pinned, hash-locked >=30-condition battery across multiple labs/species with a hidden subset and lab-grouped split. 2) Define normalized readouts, numeric tolerance (log2FC within +/-0.5), and require beating sign-only and shuffled-label baselines across null-attenuation controls. 3) Fix methylation-to-MBP priors from independent datasets or mark Tiane et al. as fit-only with a separate held-out epigenetic test. 4) Require calibration on retrospective dose-response data, bottom-quantile AUC ranking for inert controls, numeric restoration thresholds, and exclusion of published combinations. 5) Mandate container digest, no-network raw-data execution, and +/-1% multi-seed retraining tolerance."
+  }
+}

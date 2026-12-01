@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20755",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "The tier2_simulation criterion for this Health Sciences case-report entry leaves the clinical endpoint unspecified. Two synthetic cohorts have identical progression observations and the same baseline improvement from 0.25 to 0.16 in Brier loss, yet their histologic transformation risks rank the patient groups in opposite orders. The script demonstrates a defect in the published criterion using a constructed benchmark.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20755-progression-transformation-alias/verify_hlth_20755.py",
+  "spec_issue": {
+    "loophole": "The title asks about malignant behavior, while the statement and tier2_simulation criteria leave open whether the target is clinically aggressive progression or histologically confirmed malignant transformation. A docker_benchmark configured to score progression can satisfy the stated fixed-seed baseline criterion without measuring transformation. The reproduction gives two synthetic worlds with identical observed group and progression labels, even under the assumption that every transformed case progresses. A progression predictor beats a constant baseline in both worlds by 0.09 Brier loss. Transformation rates in groups 0 and 1 are 5% and 70% in world A and 15% and 5% in world B. The risk ordering reverses. Any group 1 transformation-risk estimate derived from the common observations must err by at least 32.5 percentage points in one world. Docker reproducibility cannot recover the omitted endpoint. This counterexample concerns the written acceptance criterion for the pending adapter.",
+    "proposed_fix": "State one primary clinical endpoint and estimand, including the target population, time origin, and follow-up horizon. If the target is histologic malignant transformation, define diagnostic adjudication, require transformation-specific reference labels, and specify how the benchmark handles unbiopsied cases and incomplete follow-up. Score the declared estimand using a fixed metric and public baseline on independent evaluation data, with an acceptance threshold specified in advance. If only simulated reference labels exist, limit the verified claim to recovery under the stated simulator assumptions. Require independent clinical evidence for empirical claims about transformation."
+  },
+  "model_provider": "openai"
+}

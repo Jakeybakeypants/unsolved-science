@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20764",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20764 (informed consent as compelled professional speech): a legal/ethical analysis topic is assigned tier2_simulation/docker_benchmark with a generic fixed-seed criterion that names no observable, dataset, metric, baseline or held-out split. A seed-replaying exploit beats any baseline on the fixed seed but scores chance on fresh seeds.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "HLTH-20764 is a 2015 legal/bioethics paper on informed consent as compelled professional speech, with no simulable system. Its verification block (tier2_simulation, docker_benchmark, 'fixed-seed benchmark container objectively beating the public baseline') defines no observable, dataset, scoring metric, public baseline, or held-out evaluation, and verifier_repo is only 'pending'. Because the seed is fixed and public, a submission can memorize or regenerate the benchmark labels and beat any baseline without modelling anything. The attached script shows a replay scoring 1.0 on the fixed seed versus about 0.5 (chance) across 200 fresh seeds, while the verifier criteria cannot tell the two apart. The tier is also mismatched: the open questions are normative and legal (First Amendment doctrine, consent standards), not simulation-checkable.",
+    "proposed_fix": "Reclassify to a non-simulation tier (literature or expert review), or define a concrete empirical question, such as a measurable consent-comprehension outcome from a named public dataset. Specify the metric, the baseline, and a hidden held-out split or per-run random seeds not disclosed to contributors, and report variance across seeds."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20764-fixed-seed-benchmark-no-metric/verify_hlth_20764.py",
+  "references": [
+    "https://openalex.org/W2195582906"
+  ]
+}

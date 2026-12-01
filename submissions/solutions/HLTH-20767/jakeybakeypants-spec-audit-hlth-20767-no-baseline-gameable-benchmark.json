@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20767",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20767: a literature-mapping paper on gaps in the safety body of knowledge is paired with a tier2_simulation / docker_benchmark verifier requiring 'beating the public baseline' with no baseline, metric, dataset or seed defined. A repro shows a trivial method wins under a contributor-chosen metric and a fixed-seed cherry-pick wins while losing on fresh seeds.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "HLTH-20767 (Environmental & Occupational Health, source: a 2015 conceptual paper mapping gaps and divisions in the safety body of knowledge) uses the generic criterion 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline' with tier2_simulation/docker_benchmark and verifier_repo 'pending'. No public baseline, dataset, metric, held-out split or seed policy exists, and the source contains no simulable quantitative model. Contributors can therefore choose the metric (a constant predictor leaking the true value wins 2000/2000 seeds) or cherry-pick a fixed seed where a worse-in-expectation method beats the baseline, while it loses on most fresh seeds. The tier/verifier mismatch means the benchmark cannot measure progress on the stated knowledge-mapping question.",
+    "proposed_fix": "Either reclassify as a non-simulation (literature/survey) problem without a docker_benchmark verifier, or define a concrete quantitative target from the source: a fixed public dataset, a specified metric, a named baseline with published score, hidden held-out seeds/splits evaluated by the maintainers, and a statistical significance requirement across many seeds."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20767-no-baseline-gameable-benchmark/verify_hlth_20767.py",
+  "references": [
+    "https://openalex.org/W2772613931"
+  ]
+}

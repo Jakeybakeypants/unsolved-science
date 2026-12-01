@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "LIFE-20014",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of LIFE-20014 ('The combinatorics of discrete time-trees: theory and open problems'): demonstrates a tier/verifier mismatch (assigning a pure mathematical phylogenetics paper to tier3_hybrid_lab with an unimplemented pending verifier and wet-lab confirmation criteria), an underspecified 23-word stub statement that fails to select a specific open problem or tree-space metric (NNI vs. RNNI vs. DtT_m, verified quantitatively on n=4,5), and a subfield misclassification under Genetics & Genomic Medicine.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-life-20014-ambiguous-tree-space-and-tier/verify_life_20014.py",
+  "spec_issue": {
+    "loophole": "LIFE-20014 exhibits three concrete specification defects relative to its source paper (Gavryushkin & Drummond, J. Math. Biol. 2017, DOI: 10.1007/s00285-017-1167-9): (1) Tier, adapter, and verifier mismatch: verification.tier is 'tier3_hybrid_lab' with adapter 'protocol_peer_review', verifier_repo 'verifiers/pending/life-20014', and criteria requiring 'experimental lab confirmation or expert review', even though every open problem in the paper is purely mathematical/combinatorial (e.g., algorithmic complexity of RNNI/DtT distance, exact graph diameters, cluster/convexity properties) with no wet-lab observable and no active machine verifier. (2) Unspecified open problem and conflated tree spaces: the 23-word generic statement ('Peer-reviewed open frontier...') omits which open problem is posed and fails to fix the discrete time-tree model or move set. Exact enumeration in verify_life_20014.py shows that for n=4 and n=5 leaves, unranked NNI (15 and 105 trees), ranked RNNI (18 and 180 trees), and m-interval discrete time-trees DtT_m (e.g., |DtT_m(4)| = 0, 3, 27, 90 for m=1..4, excluding all caterpillar topologies at m=2) have distinct cardinalities, diameters, and distances (e.g., pairs with d_NNI=0 have d_RNNI>0, and pairs with d_NNI=1 have d_RNNI>1), enabling arbitrary choice of favorable conventions. (3) Subfield misclassification: discrete time-tree combinatorics belongs to mathematical phylogenetics / computational biology rather than 'Genetics & Genomic Medicine'.",
+    "proposed_fix": "Replace the generic stub statement with a single concrete, formal open problem from Gavryushkin & Drummond (2017) (for example, resolving the exact computational complexity or diameter of RNNI or DtT_m for fixed discretization rules), explicitly specifying the tree-space definition, move set, and acceptance criteria. Reassign verification.tier from 'tier3_hybrid_lab' to an exact mathematical/algorithmic verification tier (e.g., Lean 4 formal proof or exact combinatorial/complexity-reduction verifier instead of 'verifiers/pending/life-20014' and wet-lab confirmation), and reclassify the subfield from 'Genetics & Genomic Medicine' to 'Bioinformatics & Computational Biology' or 'Mathematics'."
+  },
+  "references": [
+    "https://doi.org/10.1007/s00285-017-1167-9"
+  ]
+}

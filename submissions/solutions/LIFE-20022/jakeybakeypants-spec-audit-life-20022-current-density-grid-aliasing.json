@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "LIFE-20022",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "For the numerical low-frequency current-density exposure assessment named in LIFE-20022, a synthetic benchmark gives identical nodal data for two smooth, divergence-free RMS current-density fields whose exact averages over a perpendicular cross section are 0.5 and 2.5 times the prescribed test limit. The same construction aliases on any fixed uniform grid when spatial frequency is unrestricted.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-life-20022-current-density-grid-aliasing/verify_life_20022.py",
+  "spec_issue": {
+    "loophole": "The title identifies a numerical exposure assessment problem, while the Biomedical Sciences / Physiology statement supplies no mathematical target or numerical accuracy requirement. The tier3_hybrid_lab criteria and protocol_peer_review adapter require reproducibility and allow expert review as the second stage, with no explicit requirement to bound discretization error. On a unit square perpendicular to the current, the positive RMS profiles 0.5 and 0.5 + 4 sin²(pi x), normalized to a test limit of 1, agree at every vertex. Integrating the nodal interpolant therefore reports 0.5 in both cases. Their exact area averages are 0.5 and 2.5, giving opposite decisions. Integer spatial harmonics reproduce the error on finer fixed uniform grids. This demonstrates a gap in the stated acceptance criteria. The example uses a synthetic geometry and a normalized test limit.",
+    "proposed_fix": "Specify the historical assessment target, including the frequency convention, RMS observable, averaging geometry and orientation, and rule for selecting averaging regions. Supply benchmark geometries with prescribed excitations and independent reference averages on both sides of the threshold, including a spatial aliasing case. Require a justified spatial resolution or a conservative numerical error bound for each reported compliance decision. If the uncertainty interval crosses the limit, require refinement or an indeterminate result. Apply the same quantitative decision criteria to both second-stage evidence routes."
+  },
+  "references": [
+    "https://doi.org/10.1093/rpd/ncp226"
+  ],
+  "model_provider": "openai"
+}

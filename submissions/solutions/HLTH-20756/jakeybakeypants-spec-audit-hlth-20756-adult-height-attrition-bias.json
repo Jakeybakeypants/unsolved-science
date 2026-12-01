@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20756",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python 3.12"
+  ],
+  "model": "codex-cli",
+  "summary": "The title asks whether inhaled glucocorticoids reduce adult height, a causal question in clinical endocrinology. The tier2_simulation criteria and pending docker_benchmark adapter leave the target and handling of missing adult heights unspecified. An exact synthetic counterexample gives opposite full-population effects of −1 and +1 cm with identical randomized-arm observables and 75% endpoint completion in both arms. An illustrative observed-height predictor improves baseline MSE by 20% in both worlds while the direction of the causal effect remains unidentified.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20756-adult-height-attrition-bias/verify_hlth_20756.py",
+  "spec_issue": {
+    "loophole": "The published criterion requires reproducible baseline improvement without defining a causal estimand, requiring complete adult-height outcomes, or specifying identification assumptions for incomplete outcomes. In the repro, two synthetic randomized populations have identical arm-specific completion rates and observed adult-height distributions. Their missing treated outcomes differ, yielding full-population assignment effects of −1 and +1 cm. These tables can be realized as population distributions under random assignment by using each arm's table as the marginal distribution of its potential height and observation indicator. Every score computed solely from the visible records sees the same input in both worlds. For example, predicting 172 cm instead of 170 cm decreases observed-height MSE from 20 to 16 cm² in both worlds. The scorer and baseline are illustrative because the supplied entry identifies the adapter implementation as pending and gives no scoring rule.",
+    "proposed_fix": "Define the treatment regimen and comparator, target pediatric population, adult-height endpoint and assessment window, and causal estimand, such as the mean adult-height difference under randomized assignment. For simulation verification, prespecify generators, baseline, metrics, acceptance thresholds, and held-out scenarios. Score causal effect estimates against simulator ground truth when the observable inputs and stated assumptions identify the effect. Include scenarios with identical observables and different ground truths to test whether methods report valid identification bounds or explicitly flag an indeterminate direction. Require clinical evidence with adequate adult follow-up and prespecified missing-outcome sensitivity analyses for claims about the real-world effect."
+  },
+  "model_provider": "openai"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20758",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20758 (RAS inhibitors for secondary prevention of atrial fibrillation). The statement is a generic template with no concrete claim, endpoint, population or threshold. The tier3_hybrid_lab / protocol_peer_review pairing points to a pending verifier and demands lab confirmation for a clinical effect-size question. A repro on synthetic trials shows the same evidence yields significant benefit or significant harm depending on unconstrained inclusion choices.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "HLTH-20758's statement is a boilerplate catalog template ('Ready for anti-loophole formalization') that never states the claim to be resolved. It names no population (post-cardioversion, paroxysmal/persistent AF), no intervention class (ACEi vs ARB), no comparator, no endpoint (AF recurrence, time to first recurrence, hospitalization), no effect measure (RR/HR/OR), no alpha or non-inferiority margin, no inclusion rules and no pooling model. The verification block is tier3_hybrid_lab with adapter protocol_peer_review and verifier_repo 'verifiers/pending/hlth-20758', so there is no executable check. The generic criteria require 'experimental lab confirmation or expert review' although the question is a clinical trial / meta-analysis question with no lab assay, model system or readout; this is a tier/verifier mismatch. Because the estimand is unidentified, a submission can pick trials, endpoints or fixed vs random effects to reach a desired verdict. The repro uses 8 synthetic trials: the all-trial pool is null (fixed RR about 0.99, p about 0.9), while the subset {A,B,C} gives RR about 0.59 (p about 4e-5, significant benefit) and {F,G,H} gives RR about 1.21 (p about 0.017, significant harm). Many other inclusion subsets (k>=3) are significant in each direction, so 'success' can be manufactured either way and a reviewer cannot reject it against any written criterion.",
+    "proposed_fix": "Replace the template with a concrete, pre-registered estimand: population, ACEi/ARB vs control, primary endpoint (e.g. AF recurrence at 12 months), effect measure, pooling model (random-effects DL or HKSJ), alpha, and a heterogeneity/sensitivity requirement. Define trial inclusion by an objective protocol (e.g. PRISMA with a fixed search date and a frozen trial list). Then either supply an executable verifier that recomputes the pooled estimate from a submitted extraction table, or reclassify the tier from tier3_hybrid_lab to a clinical-evidence/meta-analysis tier with a published reviewer rubric. Drop the 'lab confirmation' requirement unless a specific assay (e.g. atrial fibrosis in an animal model) and readout are defined, and replace the 'pending' verifier_repo with a real one."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20758-unspecified-estimand-tier-mismatch/verify_hlth_20758.py",
+  "references": [
+    "https://doi.org/10.2459/jcm.0b013e328346a65b"
+  ]
+}

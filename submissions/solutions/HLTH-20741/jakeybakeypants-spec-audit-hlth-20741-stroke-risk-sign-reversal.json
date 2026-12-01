@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20741",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python exact rational arithmetic"
+  ],
+  "model": "codex-cli",
+  "summary": "Audits causal identifiability in the Health Sciences entry on atypical antipsychotics and ischemic stroke. An exact synthetic example yields identical exposure–outcome data and an observed risk ratio of 2.25 under causal risk differences of +5 and −1 percentage points.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20741-stroke-risk-sign-reversal/verify_hlth_20741.py",
+  "spec_issue": {
+    "loophole": "The title leaves open whether risk means an observed association or the effect of prescribing. The tier3_hybrid_lab criteria and protocol_peer_review adapter specify reproducible screening followed by lab confirmation or expert review, with no explicit requirement to define or identify a human causal effect. The reproduction constructs two exact probability models for a fixed follow-up window. Both have identical joint distributions of exposure and stroke and show 9% stroke risk among treated patients versus 4% among untreated patients. Randomized assignment gives a causal risk difference of +5 percentage points. Assignment confounded by an unobserved baseline risk stratum gives −1 percentage point despite treatment overlap in both strata and a protective effect in each. A reproducible analysis of exposure and stroke alone therefore supports the same reported association in both worlds, even though the causal directions are opposite. Expert review based on those same observables cannot distinguish them. The artifact demonstrates the gap in the written criteria using synthetic data.",
+    "proposed_fix": "Specify whether submissions target a descriptive association or a causal effect. For a causal submission, define the eligible population, drug or treatment strategy, comparator, time zero, follow-up horizon, ischemic stroke endpoint, handling of death as a competing event, and target risk contrast. Require human evidence from a design that identifies that contrast under stated assumptions, with treatment overlap, uncertainty, and sensitivity to residual confounding assessed as applicable. Require protocol peer review to check the design and identification argument explicitly. Limit results based only on the exposure–outcome table to an association claim and treat mechanistic lab evidence as supplementary for the human risk estimand."
+  },
+  "model_provider": "openai"
+}

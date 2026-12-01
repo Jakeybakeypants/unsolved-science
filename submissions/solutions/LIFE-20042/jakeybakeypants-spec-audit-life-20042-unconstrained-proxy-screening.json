@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "LIFE-20042",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of LIFE-20042 ('The role of citizen science in addressing grand challenges in food and agriculture research', DOI 10.1098/rspb.2018.1977): the entry wraps a broad 2018 synthesis/review paper in a generic placeholder statement with an unimplemented verifier (verifiers/pending/life-20042) and no pre-registered target observable, null model, or observer-effort controls, enabling >60% null false-positive Stage-1 pass rates via proxy shopping and >90% via citizen-science observer-effort confounding, plus a Stage-2 expert-review disjunction bypass.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-life-20042-unconstrained-proxy-screening/verify_life_20042.py",
+  "spec_issue": {
+    "loophole": "LIFE-20042 exhibits four concrete specification flaws. First, the source (Ryan et al. 2018, Proc. R. Soc. B, 10.1098/rspb.2018.1977) is a broad synthesis/perspective paper on citizen science in food and agriculture, yet the catalog statement is a generic placeholder ('Peer-reviewed open frontier...') with no concrete mathematical or experimental problem, no defined dataset, and an unimplemented verifier ('verifiers/pending/life-20042'). Second, Stage 1 of verification.criteria ('reproducible in-silico / analytical screening') specifies no pre-registered primary outcome, statistical test, or multiple-testing correction, permitting proxy shopping across candidate agro-ecological metrics (demonstrated in verify_life_20042.py: >60% false-positive pass rate at p<0.05 across M=20 null metrics). Third, citizen-science agricultural/ecological records suffer from strong spatial and reporting observer-effort confounding; without mandatory effort-offset or negative-control conditioning, a zero-effect citizen-science variable passes naive Stage-1 screening in >90% of null trials with inflated apparent slope (~0.26). Fourth, tier3_hybrid_lab ('experimental lab confirmation or expert review') creates a disjunctive bypass where non-experimental 'expert review' substitutes for falsifiable field/lab validation.",
+    "proposed_fix": "Replace the generic placeholder with a concrete, falsifiable problem extracted from 10.1098/rspb.2018.1977 (e.g., quantifying observer-bias-corrected species/pest detection sensitivity or yield-prediction calibration on a specific held-out citizen-science agriculture cohort). Require: (1) a single pre-registered primary observable and held-out test split with explicit multiple-testing bounds (FWER/FDR <= 0.05); (2) mandatory observer-effort normalization / negative-control covariates in Stage-1 analytical screening; and (3) removal of the disjunctive 'or expert review' clause for tier3_hybrid_lab claims (or reclassification of purely analytical benchmarking to tier2_empirical with an implemented automated verifier)."
+  },
+  "references": [
+    "https://doi.org/10.1098/rspb.2018.1977"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20747",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "Exact synthetic counterexample: two populations have identical observed treatment and one-year survival counts, but treatment improves survival by 10 percentage points in one and worsens it by 10 in the other. A treatment-conditioned predictor beats the best constant Brier baseline in both. The published criterion does not distinguish predictive accuracy from evidence of comparative treatment benefit.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20747-survival-score-hides-harm/verify_hlth_20747.py",
+  "spec_issue": {
+    "loophole": "The title identifies a European elderly newly diagnosed multiple myeloma population and a set of open questions, not a single clinical estimand. Health Sciences / Oncology is appropriate, but the tier2_simulation / docker_benchmark criterion requires only reproducibility and a public-baseline win; it does not specify what the score must establish. For a comparative-treatment interpretation, the artifact gives two exact 4,000-record observed tables that are identical when frailty is unrecorded, even though both arms have positive assignment probability within each frailty stratum. Observed one-year survival is 80% with treatment and 30% with standard care in both worlds. A calibrated conditional predictor reduces Brier loss from 0.2475 to 0.1850 in both, but the common policy of choosing the arm with higher predicted survival costs 10 percentage points of survival in the harmful world. No score on the observed treatment-survival table can distinguish the two worlds. This demonstrates a gap in the published acceptance criterion, not a bypass of an implemented verifier or a claim about real myeloma treatments.",
+    "proposed_fix": "Select one clinical question and define eligibility, treatment strategies, time zero, endpoint, follow-up, and the estimand before specifying a baseline. If the task is treatment selection in simulation, score treatment-effect error or policy regret against evaluator-held interventional ground truth across prespecified held-out scenarios, including worlds with identical observed distributions and opposite treatment effects. For such pairs, either provide identifying information or require the output to report nonidentifiability rather than choose an arm. Specify the baseline, metric, and passing threshold. Keep Docker verification scoped to performance under the stated simulation assumptions; a real-world comparative-effectiveness claim needs randomized evidence or a defensible causal identification design with uncertainty and sensitivity analysis."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.clml.2015.08.049"
+  ],
+  "model_provider": "openai"
+}

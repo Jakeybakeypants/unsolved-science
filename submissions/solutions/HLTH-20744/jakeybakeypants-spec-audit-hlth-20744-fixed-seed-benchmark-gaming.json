@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20744",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of HLTH-20744 ('Ongoing Studies/Open Questions in Asia Pacific'): the entry wraps a generic 2015 oncology conference summary without specifying a clinical endpoint, dataset, metric, or public baseline, while its tier2_simulation criteria ('fixed-seed benchmark container' on contributor_local with a pending verifier) directly enable fixed-seed cherry-picking and overfitting that beat the baseline in-sample while failing out-of-sample.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20744-fixed-seed-benchmark-gaming/verify_hlth_20744.py",
+  "spec_issue": {
+    "loophole": "HLTH-20744 has three compounding specification loopholes. First, the catalog statement is an unformalized boilerplate summary referencing a 2015 conference article ('Ongoing Studies/Open Questions in Asia Pacific', 0 citations, DOI 10.1016/j.clml.2015.08.050) without defining any concrete oncology prediction/simulation task, clinical cohort, endpoint, evaluation metric, or public baseline. Second, verification.criteria explicitly accepts a 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline' while verification.verifier_repo is still unimplemented ('verifiers/pending/hlth-20744') and verification.compute_runs_on is 'contributor_local'. Third, as demonstrated quantitatively in verify_hlth_20744.py, allowing a contributor-selected fixed-seed benchmark lets either (a) a zero-signal random predictor cherry-pick a favorable fixed seed to beat the true baseline by a wide margin while performing at chance out-of-sample, or (b) a model overfit to a single fixed seed on contributor_local while degrading below the public baseline across unseen seeds.",
+    "proposed_fix": "Extract a concrete, falsifiable oncology modeling or simulation problem from DOI 10.1016/j.clml.2015.08.050 (or mark the entry non-benchmarkable if it is only a regional conference overview), specify a locked dataset/simulator, clinical endpoint, primary metric, and exact public baseline, and replace fixed-seed contributor_local criteria with a sealed verifier container in verifiers/ that evaluates submissions across multiple held-out seeds/cohorts with confidence intervals and minimum effect-size thresholds."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.clml.2015.08.050"
+  ]
+}

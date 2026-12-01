@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "LIFE-20045",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of LIFE-20045 ('Grand challenges for the 21st century: what crop models can and can't (yet) do'): the catalog entry wraps a 2020 review paper into a generic template with a pending verifier, contributor-local screening, no target observable or metric, no out-of-distribution (OOD) climate holdout, and no parameter-identifiability constraints, enabling equifinal overfitting and pooled-site R^2 metric gaming.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-life-20045-missing-ood-and-identifiability/verify_life_20045.py",
+  "spec_issue": {
+    "loophole": "LIFE-20045 exhibits three concrete specification and verification loopholes: (1) Under-specified review ingestion: the statement summarizes a broad crop-modeling review (Stöckle & Kemanian 2020) without defining a concrete target observable (e.g., yield anomaly, transpiration, or soil N), dataset, or baseline model to beat. (2) Unconstrained local in-silico screening and parameter equifinality: verification relies on `verifiers/pending/life-20045` with `compute_runs_on: contributor_local` and allows `expert review` in place of experimental validation, without requiring out-of-distribution (OOD) extreme-climate holdouts or parameter-identifiability checks (condition number / Fisher information bounds). As proven in `verify_life_20045.py`, collinear thermal/heat-stress covariates in historical crop data produce a poorly conditioned design matrix (cond > 2000), allowing equifinal parameter vectors separated by large L2 norms to pass historical screening with near-identical RMSE (~0.15 t/ha, R^2 > 0.99) while diverging catastrophically under OOD drought + heat-shock extremes. (3) Pooled metric gaming: without requiring within-site weather-anomaly R^2, a completely weather-blind site-mean lookup achieves pooled historical R^2 > 0.95 despite having 0.000 within-site predictive skill.",
+    "proposed_fix": "Replace the generic review wrapper with a concrete benchmark task from Stöckle & Kemanian (2020)—such as out-of-distribution crop yield prediction under compound heat-shock and water-stress regimes—and implement a locked verifier in `verifiers/life-20045` that enforces: (a) strict temporal/climatic OOD cross-validation splits isolating extreme heat/drought site-years from calibration data; (b) mandatory within-site anomaly metrics (within-site R^2 and extreme-tail RMSE) alongside pooled metrics; (c) parameter-identifiability and physical-plausibility bounds (positive condition-number/regularization checks and non-negativity/monotonic heat-stress constraints); and (d) explicit separation between in-silico benchmark verification and wet-lab/field-trial confirmation rather than allowing unverified expert review as a fallback."
+  },
+  "references": [
+    "https://doi.org/10.1017/s0021859621000150"
+  ]
+}

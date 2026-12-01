@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20766",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20766: the tier2_simulation/docker_benchmark criteria ('beat the public baseline' on a fixed-seed container) define no model, metric, baseline value, mandate-effect parameters or seed protocol. The source is a policy news piece, not a simulation target. A stdlib-only repro shows a null policy beating a fixed-seed baseline by over 90% through seed selection, and the mandate verdict flipping with an unspecified backlash parameter.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20766-no-metric-fixed-seed-baseline-gamin/verify_hlth_20766.py",
+  "spec_issue": {
+    "loophole": "HLTH-20766 is a catalog item derived from a JAMA Health Forum news-style piece on whether COVID-19 vaccine mandates by employers and colleges should be used more widely. It is a policy and ethics question, yet it is paired with tier2_simulation / docker_benchmark and the criterion 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline'. The spec defines no epidemic model, no outcome metric (attack rate, peak prevalence, deaths, uptake), no public baseline value, no mandate-effect parameters (coverage, compliance, backlash/uptake displacement), no number of replicates, and the verifier_repo is only a pending placeholder. Repro results: (A) in a deterministic SIR model the same mandate beats the voluntary-uptake baseline when backlash h is 0 to 0.2 and loses when h is 0.4 to 0.6, so 'beating the baseline' is unidentifiable without fixed parameters. (B) In a stochastic SIR model a null candidate with identical policy and parameters, choosing the best of 300 seeds, reports more than a 90% lower attack rate than a fixed-seed baseline run, while its true mean effect is zero. Individual seeds beat the baseline in a large share of cases. A fixed-seed benchmark thus rewards seed search and early-extinction noise instead of any real intervention effect. Because compute runs on the contributor's machine, nothing prevents seed selection or tuning the metric.",
+    "proposed_fix": "Replace the news-commentary item with a concrete, well-posed problem, for example estimating the causal effect of institutional vaccine mandates on uptake from a named public dataset, and move it to a tier matching its evidence type. If a simulation tier is kept, specify the model equations, parameter priors including mandate coverage, compliance and backlash, a single pre-registered outcome metric, and a numeric baseline computed by the verifier. Require at least 1000 verifier-chosen hidden seeds and compare the mean with a confidence interval, with a minimum effect size and a null-policy control that must not pass. Run the verifier on maintainer infrastructure."
+  },
+  "references": [
+    "https://doi.org/10.1001/jamahealthforum.2021.0874"
+  ]
+}

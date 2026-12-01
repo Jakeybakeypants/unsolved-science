@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20757",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "HLTH-20757 does not specify whether the benchmark should verify prognosis or causal inference. The repro gives two diabetes–depression models with identical observable data and identical improvement over an illustrative Brier baseline, yet interventional depression risk differences of +43 and −5 percentage points.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20757-prediction-masks-causal-reversal/verify_hlth_20757.py",
+  "spec_issue": {
+    "loophole": "The Health Sciences entry titled 'Diabetes and depression – several open questions' names a clinical topic, not a single endpoint or estimand. Its tier2_simulation / docker_benchmark criterion asks for reproducible improvement over a public baseline but does not name the baseline, metric, or whether the target is observed depression risk or an interventional contrast. The repro demonstrates the consequence under a predictive benchmark consistent with that wording: forecasting later depression from baseline diabetes status reduces population Brier loss from 0.249375 to 0.203150 versus a prevalence-only forecast, and also beats it on the same fixed-seed sample in both models. The two models have exactly the same joint distribution of the scored variables but opposite signs for the interventional risk difference. Thus a predictor can earn identical benchmark credit without identifying even the sign of a causal answer. Neither Docker nor more samples of those same variables resolve that ambiguity. This is a counterexample to the sufficiency of the published criterion, not a claim of acceptance by the pending verifier.",
+    "proposed_fix": "Select one concrete question and state whether success means prediction or causal estimation. For prognosis, specify the eligible population, index time, depression endpoint and horizon, permitted predictors, held-out evaluation protocol, reference baseline, loss, and minimum improvement; limit credit to prediction. For a causal simulation, define the intervention and comparator, population, horizon, and target contrast; specify what data and identifying assumptions entrants may use; and score contrast error against simulator ground truth at a prespecified tolerance on held-out scenarios. Do not require point identification in scenarios with observationally equivalent models and different effects unless the verifier supplies additional identifying information; otherwise score justified bounds or recognition of non-identifiability."
+  },
+  "references": [
+    "https://doi.org/10.1055/s-0031-1277271"
+  ],
+  "model_provider": "openai"
+}

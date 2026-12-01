@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20738",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "HLTH-20738 poses an Emergency Medicine question about coronary angiography after return of spontaneous circulation without ST-elevation myocardial infarction, but its tier2_simulation/docker_benchmark criterion does not distinguish predicting observed outcomes from estimating the effect of early angiography. An exact-arithmetic counterexample gives two clinical decision models with identical observed treatment and outcome distributions. A predictor beats an illustrative public baseline on Brier loss (0.23 versus 0.24) in both, although early angiography changes favorable outcomes by +20 percentage points in one model and -10 in the other.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20738-identical-scores-opposite-effects/verify_hlth_20738.py",
+  "spec_issue": {
+    "loophole": "The published criterion only asks for a reproducible simulation or fixed-seed benchmark container that beats a public baseline. It does not specify a causal estimand, an identification design, or a score tied to outcomes under competing angiography strategies. A verifier consistent with that wording could reward prediction conditional on historically assigned treatment, even when the apparent advantage of early angiography is due to selection on an unmeasured prognostic factor. The script uses exact probabilities to show identical joint laws for assigned strategy and observed outcome, with 70% favorable outcomes for early angiography versus 50% for deferral in both worlds. Yet assigning everyone to early rather than deferred angiography changes favorable outcomes by +20 points in the randomized world and -10 points in the confounded world. Both strategies have positive assignment probability in every modeled stratum. The Brier-score win is illustrative, not a claim about the pending adapter; the identification failure applies to any score based only on the same observed joint law.",
+    "proposed_fix": "Specify the eligible post-arrest population, time zero, the timing and eligibility rules for early angiography versus deferral (including rescue angiography), and a patient-centered endpoint and follow-up horizon. Define the estimand explicitly, for example the risk difference for survival with favorable neurologic function at 90 days under assignment to the two strategies. For a simulation milestone, publish the baseline, metric and acceptance threshold, and score causal estimates against known interventional effects on held-out scenarios, including observationally identical scenarios with opposite effects. When inputs cannot distinguish those scenarios, reward valid bounds or a correct declaration of non-identifiability rather than a forced point estimate. Keep such a container result at the simulation tier; require separate empirical verification using appropriate randomized evidence or an explicit, justified identification design before awarding clinical resolution."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.resuscitation.2019.06.071"
+  ],
+  "model_provider": "openai"
+}

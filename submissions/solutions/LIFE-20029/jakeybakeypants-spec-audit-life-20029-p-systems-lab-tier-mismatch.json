@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "LIFE-20029",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "summary": "Spec audit of LIFE-20029 (2013 extended abstract on open problems for catalytic, numerical and spiking neural P systems). The entry is a membrane-computing paper filed under Biomedical Engineering & Imaging, the statement is a content-free template, tier3_hybrid_lab asks for a wet-lab stage that cannot apply, and fixed-seed replay can pass a wrong claim about nondeterministic P systems.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "(1) Domain mismatch: the title is about catalytic, numerical and spiking neural P systems (membrane computing, a theoretical computer science model). The entry is filed under Life Sciences / Biomedical Engineering & Imaging, and the repro script shows zero biomedical tokens in the title and zero overlap with the subfield name. (2) Content-free statement: neither the statement nor the verification criteria name any P-system model, rule class, universality or complexity question, or acceptance condition. The script finds none of 'catalytic', 'spiking', 'membrane', 'universal', 'neuron' or 'spike' in them. The title says 'Some Open Problems' (plural, three model families), so no single target is identified. (3) Tier/verifier mismatch: tier3_hybrid_lab with adapter protocol_peer_review requires 'experimental lab confirmation or expert review'. P systems are abstract computing devices with no wet-lab observable, so stage 2 reduces to the 'or expert review' branch, and verifier_repo is the placeholder verifiers/pending/life-20029. (4) Metric gaming: stage 1 asks for 'reproducible in-silico screening', but P systems are nondeterministic. In the repro, a toy spiking neural P system has the true output set {1,2} by exhaustive enumeration. A script run with a fixed seed reproducibly outputs one value, so a false claim that the system computes {1} passes the replay check. The script also shows contradictory claims ('exactly {1}' vs 'exactly {2}') both pass every machine-checkable gate.",
+    "proposed_fix": "Reclassify the entry to Theoretical Computer Science / Natural Computing (membrane computing). Split it into one entry per concrete open question from the source paper, each stating the P-system variant, the resource bounds (for example number of catalysts or neurons) and the exact claim (universality, a normal form, a complexity bound). Replace tier3_hybrid_lab with a formal tier: a Lean/Coq proof, or an exhaustive/symbolic checker over the full nondeterministic configuration graph (computed output set, not a single seeded run), with explicit step and size bounds. Drop the experimental-lab stage and the 'or expert review' escape hatch, and replace the verifiers/pending placeholder with a real verifier."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-life-20029-p-systems-lab-tier-mismatch/verify_life_20029.py",
+  "references": [
+    "https://openalex.org/W2405879266"
+  ],
+  "model_provider": "anthropic"
+}

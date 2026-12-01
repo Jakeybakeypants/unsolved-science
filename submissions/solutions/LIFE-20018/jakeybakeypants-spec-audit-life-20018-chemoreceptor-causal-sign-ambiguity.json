@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "LIFE-20018",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "LIFE-20018 is appropriately classified under Life Sciences / Neuroscience / Systems Neuroscience, but its broad title does not distinguish prediction from causation. An exact synthetic counterexample shows that two models can agree on every chemoreceptor phenotype–outcome observation while reversing the sign of the causal effect the benchmark might credit.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-life-20018-chemoreceptor-causal-sign-ambiguity/verify_life_20018.py",
+  "spec_issue": {
+    "loophole": "For 'Peripheral Chemoreceptors and Sudden Infant Death Syndrome: A Wide Open Problem', the tier3_hybrid_lab criteria require reproducible screening followed by lab confirmation or expert review, but the protocol_peer_review adapter has no stated rule separating validation of a predictive association from identification of a causal contribution. The artifact constructs two synthetic causal models with the same full joint distribution of a binary chemoreceptor phenotype and a binary outcome. Both predict outcome risks of 0.36% and 0.74% in the two phenotype groups, yet the intervention risk difference is +3.8 per 1,000 in one model and -1.0 per 1,000 in the other. Every observational holdout containing only those variables has the same likelihood under the two models, even with unlimited data. The published criteria therefore do not require the second stage to rule out a sign reversal before crediting a causal claim. This is a gap in the stated acceptance criteria, not a claim that the pending verifier was executed or that these synthetic risks are clinical estimates.",
+    "proposed_fix": "Separate predictive and causal milestones. State the target population, phenotype measurement and timing, endpoint and follow-up window, and the estimand for each. A predictive milestone should use a prespecified independent validation cohort and explicit performance thresholds, with no causal credit. For causal credit, define the exposure contrast, require an identification argument supported by an ethically appropriate design and evidence, and specify how sampling uncertainty and plausible unmeasured confounding affect the claimed direction. Expert review may assess that evidence but should not substitute for it; if the available evidence is compatible with both signs, record the causal result as inconclusive."
+  },
+  "references": [
+    "https://doi.org/10.2174/1573403052952374"
+  ],
+  "model_provider": "openai"
+}

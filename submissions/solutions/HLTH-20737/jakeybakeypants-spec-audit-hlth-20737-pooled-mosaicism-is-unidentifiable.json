@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20737",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The title places HLTH-20737 in clinical preimplantation genetic testing, but its tier2_simulation criteria do not say whether the docker_benchmark should score pooled chromosome dosage or cell-level mosaicism. The repro constructs two biopsies with identical pooled read distributions but abnormal-cell fractions of 0% and 100%. A predictor can therefore score zero copy-number error on the example while failing to distinguish the two cell states.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20737-pooled-mosaicism-is-unidentifiable/verify_hlth_20737.py",
+  "spec_issue": {
+    "loophole": "The requirement to objectively beat a public baseline does not bind the simulator, labels, or score to a specific clinical interpretation task. In an unbarcoded pooled-read model with equal contribution per chromosome copy, six AB cells and a mixture of three A cells and three ABB cells both contribute six A and six B copies of the target chromosome. With the remaining genome unchanged, the full pooled read laws are identical under this model, even with perfect haplotype assignment and arbitrarily deep sequencing. Yet the fraction of cells abnormal for that chromosome is 0 versus 1. The repro demonstrates 128 matched observation pairs, zero pooled copy-number MAE for an always-disomic predictor, and an exact 50% Bayes accuracy ceiling for distinguishing the two biopsy states under equal priors. A fixed seed makes the benchmark reproducible but cannot recover information absent from its inputs. This is an ambiguity in the written acceptance criterion, not a claimed bypass of the pending adapter.",
+    "proposed_fix": "Specify the estimand and unit of analysis before awarding benchmark credit. If the target is pooled chromosome dosage, define the observation model, labels, metric, and frozen baseline, and explicitly exclude claims about cell-level mosaicism or embryo-wide status. If the target is biopsy mosaicism, require independently established cell-resolved labels and either informative additional measurements or a scoring rule that explicitly permits calibrated uncertainty or abstention on non-identifiable cases. Include dosage-matched control mixtures in a benchmark-owned held-out test set, fix the metric and acceptance threshold before evaluation, and reserve clinical claims for validation against independent reference data."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.rbmo.2019.04.090"
+  ],
+  "model_provider": "openai"
+}

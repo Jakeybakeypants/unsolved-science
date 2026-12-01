@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20739",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python-stdlib"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20739 (palliative patient status definition, a conceptual clinical question). The tier2_simulation/docker_benchmark entry requires beating a public baseline on a fixed-seed benchmark, but no simulator, metric, data, or baseline is defined, and the source question is definitional, not numeric. A stdlib repro shows a fixed-seed label lookup scores 1.0 and beats the majority baseline, yet falls below baseline on fresh seeds. Two reasonable definitions of palliative status also disagree on a large share of an identical cohort.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "HLTH-20739 is paired with tier2_simulation / docker_benchmark and the criterion 'fixed-seed benchmark container objectively beating the public baseline', but the entry specifies no simulator, outcome metric, dataset, or baseline (verifier_repo is 'pending'). The source paper is about how to define and use 'palliative patient status', which is a definitional clinical question with no numeric ground truth. Consequences demonstrated in the repro: (1) a fixed seed lets a submission hard-code the benchmark labels and reach accuracy 1.0, beating a majority-class baseline (about 0.6-0.7) with no clinical model, while on fresh seeds the same submission falls below the baseline; (2) the target label depends on an unspecified definition of palliative status, and two reasonable definitions (prognosis <= 12 months versus prognosis <= 6 months or >= 3 comorbidities) disagree on a large fraction of an identical cohort and give different prevalences, so scores are not comparable; (3) the tier is mismatched, because a definitional question cannot be checked by a simulation benchmark.",
+    "proposed_fix": "Replace the tier with a rubric or literature-grounded check, or define an explicit operational definition of palliative status (prognosis horizon, criteria, instrument) and a named public dataset or simulator. Specify the metric and baseline, evaluate on hidden or multiple randomized seeds with a held-out split, and require reporting of results under each candidate definition."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20739-palliative-fixed-seed-no-baseline/verify_hlth_20739.py",
+  "references": [
+    "https://doi.org/10.35339/ic.5.1.19-24"
+  ]
+}

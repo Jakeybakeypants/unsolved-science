@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "LIFE-20027",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "LIFE-20027 does not specify which diagnostic claims require which comparator groups. For an ATTR cardiomyopathy differential-diagnosis claim, the synthetic repro shows that an identical perfect ATTR-versus-nonamyloid screen is compatible with referral specificity and AUROC of either 1.00 or 0.50 when light-chain cardiac amyloidosis is absent from validation.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-life-20027-missing-al-comparator/verify_life_20027.py",
+  "spec_issue": {
+    "loophole": "The ATTR cardiomyopathy title and Life Sciences / Biomedical Sciences / Physiology classification identify the disease area, but the statement fixes no clinical task, target population, or comparator set. The tier3_hybrid_lab criterion asks for reproducible screening followed by experimental lab confirmation or expert review; it does not require either route under protocol_peer_review to supply independent outcome data on the comparator groups needed for a diagnostic claim. A submission can choose a narrower ATTR-versus-nonamyloid screen and report perfect discrimination without testing whether the score distinguishes ATTR from immunoglobulin light-chain (AL) cardiac amyloidosis. The repro gives two synthetic score distributions that agree on every observed score and label but yield referral specificity and AUROC of 1.00 versus 0.50 at the same fixed comparator mix. The 50% AL share among negatives is illustrative, not a prevalence estimate. This demonstrates non-identifiability under the written criteria, not acceptance by a tested verifier.",
+    "proposed_fix": "Define a concrete diagnostic milestone with an intended referral population, an independently adjudicated reference standard, required ATTR, AL, and nonamyloid groups, and a threshold locked before evaluation. Require held-out sensitivity and comparator-specific specificity with confidence intervals and prespecified acceptance bounds. If reporting pooled metrics, prespecify the target comparator weights. Limit expert review without independent outcome evidence to protocol or screening credit; award diagnostic validation only after the held-out evidence meets the specified criteria."
+  },
+  "references": [
+    "https://doi.org/10.17802/2306-1278-2024-13-3-92-104"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20740",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20740 (pulmonary hypertension and exercise training review). The statement is a generic catalog template with no concrete endpoint, effect size, alpha, or multiplicity rule. The criteria let lab confirmation be replaced by expert review, and the tier3_hybrid_lab / protocol_peer_review adapter has no executable verifier. A stdlib repro shows a null effect passing a nominal 5% screen in about 34% of attempts by endpoint choice alone and about 99.9% with endpoint-by-seed shopping.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "HLTH-20740 specifies no estimand, population (PH group, WHO class), exercise protocol, primary endpoint, effect size, alpha, sample size, multiplicity correction, or pre-registered seed/data-split. Its criteria say 'in-silico / analytical screening followed by experimental lab confirmation or expert review', so stage 2 can be met by expert review alone with no experimental data. The verifier_repo is 'pending' and the adapter is protocol_peer_review, so nothing machine-checks stage 1. Code demonstration (verify_hlth_20740.py, stdlib only): with a true effect of exactly zero and n=12 per arm, a submitter who reports the best of 8 plausible PH endpoints (6MWD, peak VO2, mPAP, PVR, WHO-FC, NT-proBNP, QoL, RV function) gets p<0.05 in about 33.7% of attempts. Re-running 20 seeds on one endpoint gives about 64%. Combining 8 endpoints with 20 seeds gives about 99.9%. The (lab OR expert) gate returns True with lab_confirmed=False. A null result can therefore be accepted as a verified in-silico finding with an expert sign-off and no lab confirmation.",
+    "proposed_fix": "Replace the template with one concrete, pre-registered question: a named population, exercise intervention and comparator, a single primary endpoint (e.g. change in 6-minute walk distance at 12 weeks), a minimum clinically important difference, alpha, power and sample size, a Holm/Bonferroni rule for secondary endpoints, and a fixed public dataset or held-out split with a verifier-chosen seed. Change 'or expert review' to a required, independently registered experimental or clinical-data confirmation (AND), and ship a deterministic verifier in verifiers/hlth-20740 that recomputes the statistic from submitted raw data, or reclassify the problem as non-machine-verifiable."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20740-endpoint-and-seed-shopping/verify_hlth_20740.py",
+  "references": [
+    "https://doi.org/10.2174/1573398x14666180129162008"
+  ]
+}

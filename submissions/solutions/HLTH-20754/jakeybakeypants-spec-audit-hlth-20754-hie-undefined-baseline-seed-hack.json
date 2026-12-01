@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20754",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20754 (2014 trade-press article on health information exchange sustainability). The entry pairs a non-computational, who-pays policy question with tier2_simulation/docker_benchmark criteria ('fixed-seed benchmark beating the public baseline') that define no simulator, metric, baseline, or seed policy. A stdlib-only repro shows a no-op candidate beating a baseline by seed search, and the winning funding model flipping with the stakeholder metric.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20754-hie-undefined-baseline-seed-hack/verify_hlth_20754.py",
+  "spec_issue": {
+    "loophole": "HLTH-20754 is a 2014 trade-press headline about health information exchanges (HIEs): 'who will pay for them is still an open question'. It is tagged tier2_simulation / docker_benchmark with the criterion 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline'. (1) No simulator, state space, parameters, objective metric or 'public baseline' is defined. verifier_repo is 'pending' and the statement is only a catalog template. (2) Fixed-seed overfitting: if the baseline is a stochastic score at a fixed seed, an identical no-op policy beats it by searching seeds. In the repro, a policy identical to the baseline scores above it on a large share of 2000 seeds, with a best-of-2000 gain over baseline. On 1000 held-out seeds the mean difference is statistically indistinguishable from the true mean gap and about half the seeds fail to beat it. (3) Unidentifiable observable: 'who pays' is a distributional question. In a toy world with fixed costs and benefits, total surplus ties exactly between hospital-funded and insurer-funded models, while hospital net favors insurer-funded and insurer net favors hospital-funded. The 'winner' depends only on which undefined metric the verifier picks, so the benchmark can be gamed by choosing the metric. (4) The tier does not fit: the claim is an empirical, policy-economic question about real HIE finances, not something a self-authored simulation can settle. A simulation win says nothing about real-world HIE sustainability.",
+    "proposed_fix": "Either reclassify the entry as a literature or policy item with no machine-verifiable tier, or publish a concrete spec before opening it. That spec needs a named public dataset of HIE costs and revenues (e.g. state HIE financial reports), an explicit stakeholder-level objective (e.g. operator break-even probability under a stated payer mix), and a frozen baseline score with confidence interval. It should be scored on a hidden, pre-registered set of held-out seeds or scenarios, require a statistically significant margin over the baseline across many seeds, and report all stakeholder-level metrics rather than a single scalar."
+  },
+  "references": [
+    "https://openalex.org/W2407929617"
+  ]
+}

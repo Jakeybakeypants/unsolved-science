@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "LIFE-20034",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "Two deterministic, halting spiking neural P systems receive opposite exact-match verdicts for the same illustrative numeric target depending on whether output means total spikes or elapsed ticks between the first two spikes. LIFE-20034's review criteria do not select either decoder or require one to be fixed before evaluation.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-life-20034-spike-output-decoder-ambiguity/verify_life_20034.py",
+  "spec_issue": {
+    "loophole": "The plural title names a family of application problems rather than a specific task. The Life Sciences / Biomedical Engineering & Imaging classification does not identify a biomedical endpoint or define how a formal spike trace maps to a measured or computed result. The tier3_hybrid_lab criteria and protocol_peer_review adapter require reproducible screening followed by lab confirmation or expert review, but do not require a common output decoder. The artifact isolates this ambiguity with two valid zero-delay systems that both halt. For an illustrative target of 2, A emits at ticks 0 and 1 and passes exact total-count scoring but fails first-pair interval scoring. B emits at tick 0 and every tick from 2 through 10001 and passes interval scoring but misses the count target by 9999 spikes. Reproducing the complete traces does not resolve the verdict, and increasing the initial stock in B increases the count error without changing its interval score. The target is a counterexample to the sufficiency of the published criteria, not a claim about a task in the source paper or a bypass of a deployed verifier.",
+    "proposed_fix": "Extract a specific application problem from the source and publish its input encoding, admissible system rules and timing, output decoder, termination and malformed-output handling, and acceptance rule before evaluating candidates. For a formal computational claim, require independent verification against that fixed contract and distinguish exact trace checks from proof of a general claim. If a separate biomedical application warrants hybrid lab validation, specify the measured endpoint, observation window, and how the measurement maps to the preregistered decoder; do not let the second stage change the scored observable."
+  },
+  "references": [
+    "https://openalex.org/W3140681310"
+  ],
+  "model_provider": "openai"
+}
