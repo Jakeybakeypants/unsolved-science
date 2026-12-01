@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30047",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of ARXM-30047 (arXiv:1106.1310v1, survey on ample fields): the entry wraps a survey with no single concrete open problem, and pairs tier1_formal with exact_numeric_verifier, which cannot express ampleness, an infinite statement about points on curves. A repro shows trivial exact identities satisfy the criteria and a bounded point-count check wrongly certifies finite fields as ample.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "The statement is a generic survey abstract and names no concrete open problem. The criteria accept any exact algebraic/numeric verification with zero approximation, so any true identity such as 1/3+2/3=1 satisfies them with no link to ample fields. The tier1_formal tier and exact_numeric_verifier adapter also mismatch the subject: ampleness (every smooth curve with a K-point has infinitely many) is an infinite universal statement that finite numeric checks cannot express. Any bounded point-count threshold wrongly accepts finite fields: the conic x^2+y^2=1 over F_10007 has 10006 points, exceeding a threshold of 1000, yet finite fields are never ample. The repro demonstrates both exploits.",
+    "proposed_fix": "Replace the survey abstract with specific open problems from arXiv:1106.1310v1 stated as precise formal propositions, for example a particular field-theoretic conjecture about ample fields. Require a Lean 4 or Coq proof checked against a fixed theorem statement, drop exact_numeric_verifier, and reject finite-truncation or sampled witnesses as evidence for infinite-point-set claims."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-arxm-30047-ample-fields-survey-no-target/verify_arxm_30047.py",
+  "references": [
+    "http://arxiv.org/abs/1106.1310v1"
+  ]
+}

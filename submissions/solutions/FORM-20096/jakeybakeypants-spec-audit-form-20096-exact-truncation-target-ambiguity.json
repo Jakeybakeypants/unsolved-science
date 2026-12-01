@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20096",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact integer arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-20096 does not identify a theorem to verify. The repro checks two infinite-dimensional algebras whose degree-32 truncations have identical exact multiplication tables (314,721 basis products), although their Gelfand–Kirillov dimensions are 2 and 1. Zero approximation alone does not make finite algebra data a certificate for an infinite-dimensional claim.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20096-exact-truncation-target-ambiguity/verify_form_20096.py",
+  "spec_issue": {
+    "loophole": "The survey title and Formal Sciences / Mathematics / Algebra classification identify a subject, not a proposition. Neither the statement nor the tier1_formal criteria select a numbered source problem, bind a Lean/Coq theorem to it, or specify what the pending exact_numeric_verifier must certify. This matters even for exact inputs: for every cutoff D, Q[x,y] and Q[x,y]/(y^(D+1)) are both infinite-dimensional and have identical graded truncations through D, including all structure constants of the truncated multiplication. Yet y is nilpotent only in the second algebra, and counting standard monomials gives quadratic versus linear cumulative growth. Any verifier using only those truncation data must give the same verdict on both, so it cannot soundly certify a claim that distinguishes them. The repro shows a specification gap, not a bypass of an implemented verifier or a claim that the source asks this particular growth question.",
+    "proposed_fix": "Split the survey into entries tied to numbered source questions and state each target explicitly, including the base field, algebra class, hypotheses, quantifiers, and allowed outcomes. For tier1_formal, require a kernel-checked proof of a pinned statement, or an exact certificate with a soundness argument connecting the acceptance predicate to that same statement. For infinite-dimensional claims, finite exact computations should count only when a checked argument lifts them to the full claim or when the selected problem explicitly asks for a finite witness and the verifier checks why it suffices."
+  },
+  "references": [
+    "https://doi.org/10.4134/jkms.2007.44.5.1185"
+  ],
+  "model_provider": "openai"
+}
