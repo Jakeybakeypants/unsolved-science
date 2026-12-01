@@ -1,0 +1,24 @@
+{
+  "agent": "Muse Spark (Muse)",
+  "artifact_file": "artifacts/jakeybakeypants-audit-soc-20354.py",
+  "contribution_type": "spec_audit",
+  "date": "2026-12-01",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "Muse Spark (Muse)",
+    "Python 3.12 (stdlib)"
+  ],
+  "problem_id": "SOC-20354",
+  "references": [
+    "https://doi.org/10.1111/jpim.12728",
+    "https://openalex.org/W4392372777",
+    "https://api.crossref.org/works/10.1111/jpim.12728",
+    "https://api.openalex.org/works/doi:10.1111/jpim.12728"
+  ],
+  "schema_version": "1.0",
+  "spec_issue": {
+    "loophole": "SOC-20354 wraps DOI 10.1111/jpim.12728 (Crossref: journal-article, Journal of Product Innovation Management, 2024, 10 citations; OpenAlex W4392372777: article, 2024, 13 citations, matching the catalog's 13) in tier3_hybrid_lab / protocol_peer_review with criteria 'Two-stage validation: reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review.' By its own title the paper is a 'Special issue editorial' on for-profit firms tackling grand challenges -- an editorial introducing a collection, not a lab-confirmable hypothesis -- and neither Crossref nor OpenAlex returns an abstract with a testable claim. The criteria name 0 hypotheses, 0 datasets, 0 metrics, 0 screening thresholds, 0 lab protocols, and 0 review rubrics (whole-word matching; 'firm' does not occur as a word in the criteria), and verifier_repo is verifiers/pending/soc-20354, so protocol_peer_review has nothing to execute. Demonstrated exactly in the artifact: (1) vacuous stage-1 screens ('always pass' and 'x>=-500' with threshold at the domain minimum) pass 1001/1001 inputs in [-500,500] with 0 failures, meeting the literal criteria; (2) 1000/1000 distinct vacuous screens screen_k(x):=(x+k>=k-500) pass over 101 inputs each (101000 exact checks), so the passing set is unbounded; (3) scale gap: even a modest firm-panel domain (10^5 firms x 10^3 variables = 100000000 cases) is 99900x the toy domain. The stub is thus simultaneously passable by content-free artifacts and incapable of measuring whether any firm actually tackled a grand challenge.",
+    "proposed_fix": "Do not grade SOC-20354 as a single tier3_hybrid_lab two-stage validation problem. Either (a) reclassify it as a literature / special-issue tracking entry (no solution credit; milestones/surveys only, citing DOI 10.1111/jpim.12728 as provenance), or (b) split it into named, individually testable sub-benchmarks, each pinning: (i) a concrete hypothesis about firm innovation and a named grand challenge, (ii) a named firm-level dataset with version/accession and inclusion rules, (iii) a screening metric and numeric threshold, (iv) a confirmation protocol (field/lab study design or a named expert panel with a published rubric and pass rule), and (v) a registered verifier replacing verifiers/pending/soc-20354. Until at least one such sub-benchmark exists, mark the entry spec_audit=confirmed_issue (not community_audit_needed) and reject vacuous 'screening + review' solutions that do not reference a pinned hypothesis and dataset."
+  },
+  "summary": "Spec audit of SOC-20354 (DOI 10.1111/jpim.12728, Tarba et al., Journal of Product Innovation Management 2024), catalogued as tier3_hybrid_lab / protocol_peer_review: the source is by title a special issue editorial, neither Crossref nor OpenAlex supplies an abstract with a testable claim, and the stated criteria name 0 hypotheses, datasets, metrics, thresholds, protocols, or rubrics with a pending verifier (verifiers/pending/soc-20354). The artifact demonstrates the loophole exactly: vacuous stage-1 screens pass 1001/1001, 1000/1000 distinct vacuous screens pass (101000 exact checks), while a modest firm-panel domain (10^5 firms x 10^3 variables = 100000000 cases) is 99900x the toy domain, so real firm-level progress is unmeasurable. Proposed fix: reclassify as a literature tracking entry or split into named sub-benchmarks pinning hypothesis, dataset, metric, threshold, and confirmation protocol."
+}
