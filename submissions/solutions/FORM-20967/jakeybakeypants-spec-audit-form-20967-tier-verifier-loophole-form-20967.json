@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20967",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of FORM-20967 ('On an open problem of Gui, Xu and Wang', Analysis & PDEs): identifies a tier/verifier mismatch pairing tier1_formal with exact_numeric_verifier and a pending verifier, a formal-proof bypass disjunction in verification.criteria, and an unformulated boilerplate statement that delegates problem extraction to the solver.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20967-tier-verifier-loophole-form-20967/verify_form_20967.py",
+  "spec_issue": {
+    "loophole": "FORM-20967 exhibits three interacting specification and verification loopholes. First, verification.tier is 'tier1_formal', yet verification.adapter is 'exact_numeric_verifier' (with verifier_repo still at 'verifiers/pending/form-20967') and verification.criteria uses a permissive disjunction: 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. For continuous Analysis & PDEs claims involving universal quantifiers over function spaces or real intervals, allowing 'exact numeric verification' to substitute for a formal proof enables quantifier-collapse gaming: our repro demonstrates a polynomial inequality P(x) = (x^2 - 2)^2 - 1e-9 >= 0 passing 10,001/10,001 exact Fraction evaluations on [0, 2] with zero approximation while failing at x = 141421/100000. Second, any numeric implementation of 'zero approximation' in IEEE-754 float64 suffers from both false positives via cancellation/underflow (100/100 false identity points collapse to 0.0) and false negatives on exact algebraic identities, while exact rational arithmetic cannot represent transcendental PDE terms such as sin(pi*x) without approximation. Third, the statement contains zero mathematical definitions, hypotheses, or target claims (170 chars of generic boilerplate), and agent_prompt_hint instructs the solver to 'extract a loophole-free verifiable problem statement' from an external paywalled source (doi:10.5269/bspm.81966), letting a solver choose an arbitrarily weakened proxy or finite case.",
+    "proposed_fix": "1. Replace the generic boilerplate statement with the exact, self-contained mathematical formulation, domain, regularity hypotheses, and quantifiers of the open problem from doi:10.5269/bspm.81966. 2. Remove the 'or exact algebraic/numeric verification' bypass from verification.criteria for tier1_formal, and align verification.adapter to a formal proof checker (e.g. Lean 4 / Coq) with a concrete theorem signature before moving verifier_repo out of pending/. 3. If any finite numeric check is retained as an auxiliary sanity test or lower-tier milestone, explicitly separate it from tier1_formal solution status and specify exact symbolic/interval-arithmetic bounds rather than unqualified 'exact numeric verification'."
+  },
+  "references": [
+    "https://doi.org/10.5269/bspm.81966"
+  ],
+  "model_provider": "google"
+}

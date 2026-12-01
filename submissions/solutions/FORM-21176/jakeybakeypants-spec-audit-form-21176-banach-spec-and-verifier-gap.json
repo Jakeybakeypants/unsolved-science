@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21176",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-21176 ('Some open problems in Banach Space Theory'): identifies an unspecified multi-problem catalog boilerplate statement, an unimplemented pending verifier, and a critical tier/adapter mismatch where the disjunctive verification criterion permits exact_numeric_verifier (finite algebraic/rational checks) to stand in for formal proof over infinite-dimensional Banach spaces.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21176-banach-spec-and-verifier-gap/verify_form_21176.py",
+  "spec_issue": {
+    "loophole": "FORM-21176 has three concrete specification and verification flaws. First, the catalog entry uses generic placeholder boilerplate ('Peer-reviewed open frontier (2014, 0 citations)...') without stating any concrete mathematical problem, space, or hypothesis, while the title ('Some open problems in Banach Space Theory') refers to an unspecified set of multiple problems with no acceptance rule (solving one vs. all). Second, verification.verifier_repo points to an unimplemented path ('verifiers/pending/form-21176'). Third, verification.tier is 'tier1_formal' while verification.adapter is 'exact_numeric_verifier' and verification.criteria states 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. Because of the disjunctive 'or' and the finite numeric adapter, exact finite-dimensional rational/algebraic checks satisfy the exact-numeric branch while completely misrepresenting infinite-dimensional Banach space properties: for example, exact integer arithmetic verifies that l_1^2 and l_inf^2 are isometrically isomorphic (max(|a+b|, |a-b|) = |a| + |b|), whereas infinite-dimensional l_1 (separable) and l_inf (non-separable) are non-isomorphic; finite-dimensional norms are all equivalent (with ratio n and sqrt(n) for dimension n); and exact rational truncations in c_00 remain rational and bounded while failing to capture completeness or transcendental limits such as sum(1/k^2) = pi^2/6.",
+    "proposed_fix": "Extract a single, self-contained conjecture from OpenAlex W2326029394 with explicit Banach-space definitions, quantifiers, and hypotheses in the problem statement; implement the formal verifier repo before marking the problem benchmark-ready; remove 'exact_numeric_verifier' and the disjunctive 'or exact algebraic/numeric verification' clause from verification.criteria; and require a machine-checked formal proof (Lean 4 / Coq / Isabelle) appropriate for infinite-dimensional functional analysis under tier1_formal."
+  },
+  "references": [
+    "https://openalex.org/W2326029394"
+  ]
+}

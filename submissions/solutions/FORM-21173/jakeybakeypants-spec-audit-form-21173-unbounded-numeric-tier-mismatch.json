@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21173",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of FORM-21173 ('On an ERDÖS’S Open Problem'): identifies an ungrounded generic catalog statement with zero mathematical predicate or disambiguation, a tier1_formal vs. exact_numeric_verifier mismatch with a disjunctive numeric bypass in verification.criteria, and a pending local-only verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21173-unbounded-numeric-tier-mismatch/verify_form_21173.py",
+  "spec_issue": {
+    "loophole": "FORM-21173 has three interacting specification defects. First, neither the title ('On an ERDÖS’S Open Problem') nor the 161-character boilerplate statement specifies which Erdős problem is targeted, nor does it state any mathematical predicate, domain, or quantifiers (0 predicate tokens). Second, verification.tier is 'tier1_formal', yet verification.adapter is 'exact_numeric_verifier' and verification.criteria explicitly permits 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. For universal number-theoretic statements, finite exact arithmetic cannot establish formal truth: as demonstrated in verify_form_21173.py, exact zero-approximation checks pass 100% on large prefixes before failing (e.g., 62/62 odd integers in [3, 125] satisfy n = p + 2^k before failing at n = 127; 2129/2129 odd composites in [9, 5775] satisfy n = p + 2a^2 before failing at n = 5777; 5/5 Fermat numbers F_0..F_4 are prime before failing at F_5 = 4294967297). Third, verification.verifier_repo ('verifiers/pending/form-21173') is unimplemented and verification.compute_runs_on is 'contributor_local', leaving both the problem interpretation and numeric check contributor-controlled.",
+    "proposed_fix": "Extract the exact open problem statement and formal mathematical theorem/conjecture from OpenAlex W67264377, replace the generic boilerplate statement with a self-contained quantified formulation, require a machine-checked formal proof (Lean 4 or Coq) or a verified finite counterexample for tier1_formal by removing the disjunctive 'or exact algebraic/numeric verification' clause, and implement a pinned, deterministic verifier in verifiers/form-21173."
+  },
+  "references": [
+    "https://openalex.org/W67264377"
+  ],
+  "model_provider": "google"
+}

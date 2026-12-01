@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21094",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python"
+  ],
+  "model": "claude-sonnet-5-5",
+  "summary": "Spec audit of FORM-21094: the title states that the problems cannot be formalized in ZFC because they depend on current knowledge about a computable set X, yet the entry is assigned tier1_formal with exact_numeric_verifier and criteria requiring a Lean/Coq proof or exact numeric check. The statement is a generic template with no concrete problem, and the verifier_repo is pending. A repro shows finite exact checks cannot separate sets of different cardinality, and the ZFC reading is trivial by excluded middle.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "Tier/verifier mismatch and missing problem definition. (1) The title says the problems cannot be formalized in ZFC because they refer to current knowledge about a computable set X, but verification.tier is tier1_formal and the criteria demand a Lean 4/Coq proof or exact numeric verification, so no valid submission can exist for the stated problem. (2) The statement is a generic template ('Ready for anti-loophole formalization') that names no concrete set X, claim, or acceptance predicate, and verifier_repo is 'verifiers/pending/form-21094'. (3) Any formalization either collapses to a trivial statement or is checked only on finitely many values. The repro (verify_form_21094.py) shows two computable sets, X = Goldbach counterexamples and Y = X union {10^12}, that agree on every n < 20000 but differ at 10^12, so an exact finite numeric check cannot separate them. It also shows that 'there exists an algorithm outputting card(X)' is true by case split for any X with card in {0,1}, so the ZFC reading carries no information. A predicate like 'is known as of date t' depends on external time-varying knowledge and not on the submitted payload, so the verdict is not reproducible. Any submission, such as a trivial Lean lemma or a finite-range numeric identity, could be marked as passing.",
+    "proposed_fix": "Reclassify the entry as non-machine-verifiable (for example a literature or curated-judgement tier with human review) or replace it with a concrete formalizable problem, such as a specific set X given by a program, a precise claim about X (finiteness, bound, or decidability) and a fixed Lean statement. If the epistemic content is kept, define an explicit knowledge-state input (dated bibliography or a formal model of knowledge) and a deterministic acceptance predicate. Remove the exact_numeric_verifier adapter until a verifier exists, and replace the template statement with the actual problem from the source paper."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21094-zfc-unformalizable-vs-formal-tier/verify_form_21094.py",
+  "references": [
+    "https://openalex.org/W3025344200"
+  ],
+  "model_provider": "anthropic"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21121",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-21121 ('On some open problems of number theory'): identifies an unformulated plural catalog statement paired with an unimplemented pending verifier and a tier1_formal vs exact_numeric_verifier OR-bypass that admits bounded finite-prefix verification of false universal number-theory claims as well as float64 precision collapse.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21121-tier1-numeric-verifier-gap/verify_form_21121.py",
+  "spec_issue": {
+    "loophole": "FORM-21121 has three coupled specification defects. First, the statement is a generic catalog placeholder referencing a plural-titled paper ('On some open problems of number theory', DOI 10.5486/pmd.2018.7983) without naming a single concrete conjecture, quantifier, or domain, while verification.verifier_repo points to an unimplemented 'verifiers/pending/form-21121'. Second, verification.tier is 'tier1_formal' yet verification.adapter is 'exact_numeric_verifier' and verification.criteria accepts 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. In number theory, universal or non-existence claims over infinite integer domains cannot be established by finite numeric evaluation: our reproduction shows exact integer checks pass 100% on bounded prefixes of false claims (5/5 Fermat numbers F_0..F_4 before F_5 = 641 * 6700417; 40/40 primes for n^2+n+41 before n=40 yields 41^2; and 100,000/100,000 non-solutions for x^2 - 61*y^2 = 1 before minimal y = 226,153,980). Third, exact_numeric_verifier does not specify arbitrary-precision rational/integer types, and IEEE-754 float64 silently corrupts exact residuals once x^2 > 2^53 (demonstrated on the x^2 - 61*y^2 = 1 witness where float64 fails to recover residual 1).",
+    "proposed_fix": "Extract one specific, self-contained mathematical conjecture from DOI 10.5486/pmd.2018.7983 with explicit quantifiers and domains. Remove the permissive 'or exact algebraic/numeric verification' clause for universally quantified claims under tier1_formal, requiring a machine-checked Lean 4 / Coq proof instead of exact_numeric_verifier (or restrict exact_numeric_verifier strictly to constructive finite counterexamples verified with arbitrary-precision integers/rationals only, and implement verifiers/form-21121 before accepting solutions)."
+  },
+  "references": [
+    "https://doi.org/10.5486/pmd.2018.7983"
+  ]
+}

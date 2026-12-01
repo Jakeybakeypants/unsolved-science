@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21188",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of FORM-21188 ('On Curto's open problem'): the catalog statement is an empty boilerplate template lacking mathematical definitions or quantifiers, the verifier is an unimplemented pending placeholder running contributor-local, and the tier1_formal specification pairs with exact_numeric_verifier and disjunctive criteria ('or exact algebraic/numeric verification'), allowing finite exact-rational checks to satisfy the spec without proving a universal theorem.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21188-tier-verifier-empty-statement/verify_form_21188.py",
+  "spec_issue": {
+    "loophole": "FORM-21188 suffers from three coupled specification and verification defects. First, the statement field ('Peer-reviewed open frontier (2013, 0 citations) in Mathematics > Algebra. Ready for anti-loophole formalization, benchmarking, or verifiable breakthroughs.') contains zero mathematical content: it omits the domain objects, hypotheses, quantifiers, and claim of Curto's open problem from JMAA (2013), delegating the entire problem definition to an external paywalled DOI. Second, verification.tier is 'tier1_formal', but verification.adapter is 'exact_numeric_verifier' and verification.verifier_repo is 'verifiers/pending/form-21188' with compute_runs_on set to 'contributor_local', leaving no independent machine verifier. Third, verification.criteria accepts 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. For a universal operator-theoretic/moment-matrix conjecture, permitting exact rational/algebraic verification on finite bounded instances creates a tier-bypass exploit: as demonstrated in verify_form_21188.py using exact rational arithmetic, finite Hankel positivity checks pass 100% (3/3) up to order 3 with zero approximation error even when positivity fails at order 4 (det_4 = -1).",
+    "proposed_fix": "Replace the boilerplate catalog statement with a self-contained formal mathematical formulation extracted from doi:10.1016/j.jmaa.2013.02.056 specifying all objects, quantifiers, and equivalence/flatness/subnormality conditions. Require a real Lean 4 or Coq proof-checker adapter (removing 'exact_numeric_verifier' and the disjunctive 'or exact algebraic/numeric verification' clause from tier1_formal criteria, unless the formal task is explicitly an existential counterexample with a deterministic independent verifier), and implement an automated CI verifier before accepting solution claims."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.jmaa.2013.02.056"
+  ],
+  "model_provider": "google"
+}
