@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21860",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact integer arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The catalog offers exact numerical verification for a finite-section stability question but does not require a uniform bound on inverse norms. An exact convolution example matches the identity at every section size through any prescribed cutoff and has determinant one at every size, yet its section inverse norms grow without bound.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21860-exact-sections-miss-stability/verify_form_21860.py",
+  "spec_issue": {
+    "loophole": "The title asks about finite-section stability, a uniform operator-norm property, but the catalog's tier1_formal criteria allow exact algebraic/numeric verification without specifying what the exact_numeric_verifier must certify. On bilateral square-summable sequences, let S be the unit shift and take A = I + 2 S^d. The full convolution operator is invertible: factor out 2 S^d and apply the geometric-series inverse to I + S^(-d)/2. On consecutive windows, sections of sizes at most d are exactly identity matrices. Every section is unit triangular, so every determinant is exactly one, but at size md+1 an inverse entry has magnitude 2^m, a lower bound on the inverse operator norm. The identity is stable, while A is not. For any finite size cutoff, choosing d at least that large makes the entire inspected matrices identical, not just selected metrics. This is a counterexample to interpreting exact finite checks, or even exact invertibility of every section, as a stability certificate. It is not a claimed counterexample to the paper's unstated operator class or an observed bypass of the pending adapter.",
+    "proposed_fix": "Extract the source's precise conjecture, including the admissible operator class, ambient normed space, truncations, and quantifier order. For a stability claim, require a proof or a sound exact certificate of eventual invertibility with a finite uniform inverse-norm bound over all sufficiently large sections. Allow an exact numerical certificate at tier1_formal only if a proved reduction makes the finite checks sufficient under the stated hypotheses. Otherwise label finite-size results as diagnostics, not verification of stability."
+  },
+  "references": [
+    "https://doi.org/10.1007/s00020-012-2015-3"
+  ],
+  "model_provider": "openai"
+}

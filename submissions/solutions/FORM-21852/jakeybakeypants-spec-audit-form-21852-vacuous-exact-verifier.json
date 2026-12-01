@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21852",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python-fractions"
+  ],
+  "model": "claude-sonnet-5-5",
+  "summary": "Spec audit of FORM-21852 (arXiv:2211.04094, French National 3D Data Repository for Humanities): the entry is a descriptive repository and data-curation report, but it is assigned tier1_formal with exact_numeric_verifier. No formal statement, target quantity or input schema exists, and verifier_repo is a pending placeholder. The attached script shows that the stated criteria accept any true exact identity.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21852-vacuous-exact-verifier/verify_form_21852.py",
+  "spec_issue": {
+    "loophole": "Tier/verifier mismatch with a vacuous acceptance predicate. FORM-21852 is derived from a descriptive paper on features, feedback and open questions of a French 3D humanities data repository (Databases & Information Retrieval). The open questions concern metadata, formats, preservation and interoperability, and none of them is a theorem or exact numeric quantity. The entry is nonetheless tier1_formal with adapter exact_numeric_verifier, and its criteria read 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. The statement is the generic catalog template and gives no target, instance, input schema or expected value, and verifier_repo 'verifiers/pending/form-21852' is a placeholder. A literal implementation of the criteria (exact Fraction equality) never reads the problem id or paper content. The reproduction script shows that it accepts arbitrary true identities (2000/2000 random rational identities, plus trivial sums) identically for FORM-21852 and unrelated problem ids. A contributor could therefore submit a trivially true exact-arithmetic payload or an unrelated Lean lemma and satisfy the stated criteria without addressing any open question from the source paper. A 'verified' result would carry no scientific content.",
+    "proposed_fix": "Either (a) reclassify the problem to a non-formal tier such as a rubric or expert-review tier with an explicit empirical or qualitative adapter, or (b) formalize one concrete, checkable question from arXiv:2211.04094, such as a metadata-schema conformance or format-conversion invariant. Option (b) requires a stated theorem or instance set, a machine-readable input schema, expected outputs, and a verifier that binds the payload to that instance (for example a hash of the instance plus a problem-specific check). Until then, the exact_numeric_verifier should reject payloads that do not reference the problem's declared instance, and the verifier_repo placeholder should be implemented before the problem is marked open for verified solutions."
+  },
+  "references": [
+    "https://doi.org/10.48550/arxiv.2211.04094"
+  ],
+  "model_provider": "anthropic"
+}

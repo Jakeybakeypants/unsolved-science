@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21872",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "summary": "Spec audit of FORM-21872 (Prompt-Enhanced Generation for Multimodal Open QA): an empirical ML problem is assigned tier1_formal and exact_numeric_verifier with Lean/Coq or zero-approximation criteria. No dataset, metric, split, or threshold is defined, so exact arithmetic certifies gameable empirical claims. The repro uses stdlib only.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "FORM-21872 is derived from an applied machine-learning paper on prompt-enhanced generation for multimodal open-ended question answering (Electronics 2024, 13(8), 1434). It is assigned tier1_formal with adapter exact_numeric_verifier and criteria 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. The statement is a generic catalog template that contains no theorem, no dataset, no metric, no data split, no baseline and no threshold. Three concrete problems follow, all demonstrated in verify_form_21872.py. (1) Metric ambiguity: on the same six predictions, exact rational arithmetic gives strict EM = 1/6, normalized EM = 5/6 and token F1 = 17/18, so 'exact' verification does not fix what is being measured. (2) Contributor-controlled evaluation: with compute_runs_on = contributor_local and no fixed benchmark, a verifier that recomputes a score exactly accepts a lookup-table model that scores 1 on a contributor-supplied 20-item set (and a trivial 1-item set), while the same model scores 0 on held-out questions. (3) No input-isolation rule: a 'prompt enhancement' that appends the gold answer to the prompt achieves exact accuracy 1 on held-out questions. The tier and adapter therefore mismatch the problem: nothing in this empirical task can be formally proven or exactly verified without a pinned dataset and metric, and the verifier certifies memorization or leakage as success.",
+    "proposed_fix": "Either reclassify the problem as an empirical tier with a pinned public benchmark (named dataset version, hash-fixed held-out split not available to contributors, one specified metric such as SQuAD-normalized EM or VQA accuracy, seeds, a baseline, and a minimum improvement with a confidence interval), run by the maintainers in a sandbox that forbids gold access in prompts. Or replace the problem with a formal statement, such as a provable property of a prompt-augmentation operator, that a Lean or Coq checker can actually verify. Remove the generic zero-approximation criterion for this task."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21872-mmqa-exact-verifier-mismatch/verify_form_21872.py",
+  "references": [
+    "https://doi.org/10.3390/electronics13081434"
+  ],
+  "model_provider": "anthropic"
+}

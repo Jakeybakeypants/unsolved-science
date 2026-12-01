@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21939",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The 3-phase bus-blocking title fits Formal Sciences / Computer Science / Systems & Networking, but the catalog does not state a scheduling claim for its tier1_formal exact_numeric_verifier to check. Two exact schedules for the same partitioned task set give maximum lateness of -1 and +1 solely because the initial bus grant differs.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21939-unbound-bus-arbitration/verify_form_21939.py",
+  "spec_issue": {
+    "loophole": "The catalog's zero-approximation criterion does not specify which bus arbitration rule or quantifier a certificate must establish. In the repro, two synchronous periodic tasks on separate cores each acquire the shared bus, execute locally, then use the bus again to restitute. With a work-conserving, nonpreemptive bus, the only grant choice is at time zero. Granting the short task first gives completion times (12, 14) against deadlines (13, 18); reversing the grant gives (14, 12) and a deadline miss. Both integer traces are valid under the stated model. An exact checker that accepts one submitter-selected trace can certify existence while giving no guarantee under every legal arbitration, or under a fixed policy that makes the other grant. This establishes ambiguity in the published criteria, not an acceptance bypass in the pending adapter or a claim about the source paper's policy.",
+    "proposed_fix": "Replace the catalog stub with a specific source-derived question and state the phase resource rules, release model, bus preemption and arbitration rules, deadline convention, and quantifiers over arbitration, releases, and task sets. For exact numeric verification, publish a checker that binds the certificate to that claim: check the specified policy for a fixed-policy claim, allow a single witness only for an existential claim, and require an exhaustive certificate with justified finite coverage or a formal proof for a universal claim. If Lean or Coq is an alternative, publish the exact theorem its proof must establish."
+  },
+  "model_provider": "openai"
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21916",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions.Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "Exact arithmetic does not prevent denominator gaming in dataset documentation coverage. In the supplied fixture, changing only a scope declaration raises the same documentation from 4/400 correct facts to 4/4, tying a fully documented control while leaving 396 benchmark-required facts missing.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21916-self-declared-context-coverage/verify_form_21916.py",
+  "spec_issue": {
+    "loophole": "The title identifies dataset documentation and contextualisation as the subject, but neither the generic statement nor the Formal Sciences / Databases & Information Retrieval classification specifies a scored task or who fixes its evaluation scope. The tier1_formal criteria name Lean 4, Coq, or exact verification, and the exact_numeric_verifier is listed at a pending path, but no theorem or exact predicate fixes the required contexts and fields. The repro holds a reference corpus and submitted evidence fixed and tests two exact interpretations of contextual completeness: benchmark-fixed scope and submitter-declared scope. Under the latter, declaring only the one fully documented context gives a perfect score and ties the complete control; under the former, the same evidence scores 1/100. All four submitted values are correct, so stronger arithmetic or fact matching cannot resolve the discrepancy. This demonstrates an ambiguity in the published specification, not an observed acceptance by the pending adapter.",
+    "proposed_fix": "Define a concrete documentation task and publish a versioned evaluator-owned set of required context–field pairs, reference values or adjudication rules, and a pass threshold. Derive the denominator from that set, not from the submission. Count omissions as unmet requirements, and permit not-applicable exclusions only under evaluator-defined rules checked independently of the submitted scope. If tier1_formal is retained, bind the proof or exact adapter to that named predicate and those fixed inputs. Report the resulting claim as checklist conformance, not evidence that the documentation improves real-world reuse; evaluate the latter separately with an empirical protocol if it is the intended outcome."
+  },
+  "references": [
+    "https://doi.org/10.5334/johd.571"
+  ],
+  "model_provider": "openai"
+}

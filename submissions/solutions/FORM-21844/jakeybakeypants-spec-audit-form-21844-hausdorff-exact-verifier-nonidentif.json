@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21844",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21844 (Hausdorff moment problem open questions): the entry has no concrete problem, and tier1_formal / exact_numeric_verifier with 'zero approximation' cannot assess numerics questions. Repro (stdlib only) shows a 7-atom rational discrete measure matches Lebesgue moments exactly up to degree 7, and that exact rational solves of the Hilbert system pass trivially while float64 fails at n=14.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21844-hausdorff-exact-verifier-nonidentif/verify_form_21844.py",
+  "spec_issue": {
+    "loophole": "FORM-21844 uses a generic catalog template ('Ready for anti-loophole formalization') and states no concrete question from the source paper on open questions in analysis and numerics of the Hausdorff moment problem. The paired verification (tier1_formal, exact_numeric_verifier, 'Formal proof or exact algebraic/numeric verification with zero approximation') has two defects, demonstrated in the repro. (1) Non-identifiability: finite exact moment data does not determine the measure. A 7-atom discrete measure with rational nodes k/6 and positive rational weights reproduces the Lebesgue moments 1/(k+1) exactly (Fraction equality) for k=0..7, and differs only at k=8. A verifier that checks exact moment equality accepts it as 'reconstructing' the measure, though it is a different object from Lebesgue measure. (2) Tier/verifier mismatch: the open questions concern ill-posedness, stability, conditioning and convergence of numerical reconstruction. The moment (Hankel) matrix of Lebesgue measure on [0,1] is the Hilbert matrix. Exact rational arithmetic solves the n=14 system with error exactly 0, so a 'zero approximation' check passes trivially. float64 elimination on the same system gives an O(1) or larger error, so any real numerical method is rejected by definition. The criterion therefore rewards trivial exact computation and cannot measure the numerical-analysis content.",
+    "proposed_fix": "Replace the template with one concrete theorem-level statement from the paper, e.g. a precise bound on the stability or convergence rate of a named reconstruction scheme, formalized in Lean 4 with explicit hypotheses (measure class, moment order n, noise level epsilon, norm). If a numerical claim is intended, change the tier to an empirical or tolerance-based verifier with stated error metrics, held-out test measures and a stated conditioning regime. If exact verification is kept, require uniqueness assumptions (a full moment sequence, or a density in a specified class) and ask for a certificate that is not satisfied by the discrete-measure counterexample."
+  }
+}

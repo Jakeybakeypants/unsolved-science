@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21845",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-21845 assigns a Tier 1 exact numeric adapter to a Geometry & Topology entry titled '20 Open questions about deformations of compactifiable manifolds' without specifying which theorem the adapter must certify. The repro gives two families whose compactifications agree at 16 exact probes, including 64 local Taylor coefficients, but have different j-invariants at another smooth fiber. Exact arithmetic does not turn those checks into a proof about the whole deformation.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21845-exact-fibers-miss-deformation/verify_form_21845.py",
+  "spec_issue": {
+    "loophole": "The title identifies 20 questions, but the statement and verification criteria bind neither the Lean/Coq proof nor the exact_numeric_verifier certificate to a numbered question, a quantified conclusion, or a coverage rule. In particular, the numeric route requires zero approximation without defining what makes an exact check sufficient for a global deformation claim. The repro uses Legendre elliptic curves over the complex parameter line with singular fibers excluded. Removing the point at infinity gives compactifiable fibers with the displayed smooth projective completions. A constant family and a non-isotrivial family have identical fiber equations and parameter jets through order three at all 16 probes, yet at s=16 their smooth completions have j-invariants 1728 and 21952/9. Raising the multiplicity of the product of linear factors extends the construction to any prescribed finite set of probes and jet orders in this family class. This is a counterexample to treating exact finite checks as a global certificate, not a claim that isotriviality is one of the paper's questions or that the pending adapter accepts this input.",
+    "proposed_fix": "Give each source question a stable ID and a self-contained target specifying the admissible manifolds, compactifications, deformation bases, equivalence relation, and quantifiers as applicable. State which question IDs must be resolved for entry-level credit. For Tier 1, check a formal proof against the catalog-defined theorem, or bind the exact adapter to a specified certificate format with a proof that acceptance implies that theorem. If sufficiency relies on a finite reduction, state and check its hypotheses, such as degree bounds and probe coverage. Treat exact examples or probe checks without that implication as evidence, not Tier 1 verification."
+  },
+  "references": [
+    "https://doi.org/10.1007/s40863-021-00213-8"
+  ],
+  "model_provider": "openai"
+}

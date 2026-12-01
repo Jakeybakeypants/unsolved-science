@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21946",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-21946 ('An open question of Corteel, Lovejoy and Mallet'): the catalog entry omits the mathematical problem statement, leaves verifier_repo pending, and mismatches tier1_formal with a disjunctive exact_numeric_verifier criterion that fails to rule out finite-range counterexamples.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21946-unstated-spec-and-numeric-bypass/verify_form_21946.py",
+  "spec_issue": {
+    "loophole": "FORM-21946 exhibits three concrete specification defects. First, the statement is a generic 139-character literature placeholder ('Peer-reviewed open frontier (2017, 0 citations)...') containing zero mathematical symbols, quantifiers, parameters, or conjecture statements, so there is no self-contained predicate to prove or test. Second, verification.verifier_repo points to 'verifiers/pending/form-21946', meaning no machine verifier exists. Third, verification.tier is 'tier1_formal' (requiring a universally quantified machine-checked proof), yet verification.adapter is 'exact_numeric_verifier' and verification.criteria accepts 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. In partition and q-series number theory, finite exact integer verification cannot establish universal identities or inequalities: our repro script shows two distinct generating functions matching with exact 0/1 Fraction error across all 101 terms n in [0, 100] yet diverging on 50/50 terms in [101, 150] (growing to error p(49) = 173525 at n = 150).",
+    "proposed_fix": "Extract the exact mathematical statement, variable domains, and universal quantifiers from the Corteel-Lovejoy-Mallet 2017 source paper (OpenAlex W2748229653) directly into spec.statement; replace the disjunctive 'or exact algebraic/numeric verification' clause in verification.criteria with a mandatory formal Lean 4 / Coq theorem statement matching tier1_formal (restricting exact_numeric_verifier solely to sanity-checking small cases); and implement the corresponding formal verifier at verifiers/form-21946."
+  },
+  "references": [
+    "https://openalex.org/W2748229653"
+  ]
+}

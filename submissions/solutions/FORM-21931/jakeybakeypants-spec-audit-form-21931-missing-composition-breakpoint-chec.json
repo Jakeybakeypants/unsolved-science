@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21931",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-21931 permits zero-approximation numeric verification without defining what certifies an identity over an interval. A rational piecewise-linear example in the decreasing height-one setting passes exact equality at every supplied knot of F and G, yet G cubed differs from F by 1/12 at an omitted composition knot. The reproduction tests the published criterion, not a deployed verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21931-missing-composition-breakpoint-chec/verify_form_21931.py",
+  "spec_issue": {
+    "loophole": "The title and Dynamical Systems classification identify the mathematical setting, but the statement does not give the theorem or its quantifiers. The tier1_formal criterion permits an exact_numeric_verifier at a pending path and specifies zero approximation, not how an exact computation establishes the claimed identity. The artifact isolates a concrete distinction: F maps [0,1] onto [1/2,1], both F and its square have exactly the turning point 1/2, and both F and the candidate G decrease on [1/2,1]. An exact check of G cubed = F at all six distinct endpoints and breakpoints of the supplied functions reports zero residual. At x=1/6, which is created by pulling a knot back through the composition, G cubed is 7/8 and F is 19/24. The exact global maximum residual is 1/12. Thus exact arithmetic at every supplied knot is not an exact certificate of the iterative-root identity. This is a counterexample to a plausible interpretation of the published criterion, not a claim about what a deployed adapter accepts or which root orders the source theorem quantifies over.",
+    "proposed_fix": "State the source theorem explicitly, including the domain, piecewise monotonicity and height definitions, the interval on which decreasing behavior is required, admissible root orders and heights, and all quantifiers. Keep tier1_formal only for a kernel-checked proof of that statement or a sound exact decision procedure for a precisely declared claim class. For rational piecewise-linear instance certificates, construct every iterate's partition by recursively pulling back outer knots through each inner affine piece. Check the identity at every endpoint of the common refinement with F; the difference is affine on each cell, so those exact checks certify the whole interval. Verify the hypotheses separately and do not treat finitely many certified instances as proof of a universal theorem."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.jmaa.2025.129517"
+  ],
+  "model_provider": "openai"
+}

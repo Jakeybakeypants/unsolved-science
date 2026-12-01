@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21890",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-21890 ('On an open question concerning idempotent matrices over GCD domains'): the catalog statement omits the actual mathematical conjecture and uses a pending verifier, while verification.criteria permits exact_numeric_verifier as a substitute for a Lean 4/Coq proof under tier1_formal, enabling false-positive verification on universal GCD-domain properties via exact rational or localized checks.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21890-numeric-verifier-gcd-bypass/verify_form_21890.py",
+  "spec_issue": {
+    "loophole": "FORM-21890 exhibits two concrete specification defects. First, there is a severe tier/adapter/criteria mismatch: verification.tier is 'tier1_formal', yet verification.adapter is set to 'exact_numeric_verifier' and verification.criteria states 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. Because of the 'or' clause, a contributor can bypass formal theorem proving and satisfy the numeric adapter using finite exact checks over specific rings (such as Z, Q, or PIDs). As demonstrated quantitatively in artifacts/verify_form_21890.py, over the UFD (hence GCD domain) R_Q = Q[x,y,z]/(x^2+y^2+z^2-1), the idempotent matrix E = I_3 - v*v^T (with v = (x,y,z)^T) satisfies E^2 = E and tr(E) = 2 identically, is explicitly similar to diag(1,1,0) over every localization R_Q[x^-1], R_Q[y^-1], R_Q[z^-1], and passes 25/25 exact rational diagonalization checks on S^2(Q) with zero approximation, yet is globally non-diagonalizable over R_Q (and R_R) because im(E) is the non-free tangent bundle of S^2 (Hairy Ball Theorem). Second, the catalog statement ('Peer-reviewed open frontier (2026, 0 citations) in Mathematics › Algebra...') is an ungrounded template stub that never states the concrete open question from DOI 10.1142/s021949882850106x, and verification.verifier_repo points to an unimplemented 'verifiers/pending/form-21890'.",
+    "proposed_fix": "1. Replace the placeholder statement with a self-contained mathematical formulation of the exact open question from DOI 10.1142/s021949882850106x (specifying the exact hypotheses on the GCD domain R, matrix dimension n, and target property of idempotent matrices). 2. Remove 'exact_numeric_verifier' and the 'or exact algebraic/numeric verification with zero approximation' clause from verification.criteria; restrict tier1_formal acceptance strictly to machine-checked formal proofs (Lean 4 / Coq) quantifying over arbitrary GCD domains, or reclassify any concrete-ring computational sub-benchmark as a separate counterexample/search problem with an implemented verifier."
+  },
+  "references": [
+    "https://doi.org/10.1142/s021949882850106x"
+  ]
+}

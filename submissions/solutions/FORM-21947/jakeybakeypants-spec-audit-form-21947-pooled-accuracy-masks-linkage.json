@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21947",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The acceptance criteria do not distinguish beating a pooled prediction baseline from showing that open-question responses add information about cognitive style beyond cohort. An exact 200-record counterexample scores 82% against an illustrative 50% baseline despite zero conditional mutual information and zero attainable accuracy gain over a cohort-only predictor.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21947-pooled-accuracy-masks-linkage/verify_form_21947.py",
+  "spec_issue": {
+    "loophole": "The title describes triangulating cognitive styles with open-question survey responses in HCI, but the Formal Sciences catalog statement defines no statistical target, and the tier2_simulation criterion for docker_benchmark asks only for reproducibility and a public-baseline win. It does not require the baseline or scoring rule to distinguish participant-level evidence from cohort-level association. In the artifact, each cohort has a different dominant style and response code, yet response and style are exactly independent within each cohort. A response-only rule still scores 82% versus 50% for a constant baseline. A second construction preserves both cohort-by-style and cohort-by-response margins but has perfect within-cohort linkage and 0.469 bits of conditional mutual information. The cohort-only rule scores 90% in both constructions, but the response adds zero attainable accuracy in the first and 10 percentage points in the second. These are exact synthetic counterexamples to the sufficiency of the written criterion, not claims about the source data or a successful run against the pending verifier.",
+    "proposed_fix": "State whether the scientific target is marginal agreement, incremental participant-level evidence beyond specified covariates, or qualitative triangulation. For an incremental prediction task, specify the independently measured style outcome, response coding, eligible covariates, sampling unit, and target population. Freeze preprocessing and compare a covariate-plus-response model with a covariate-only baseline on the same held-out participants using a prespecified metric, minimum gain, and uncertainty criterion. Where the design supports exchangeability, include a within-stratum response-shuffle negative control. Publish the dataset or generator, split policy, baseline, and scoring rule with the adapter. Limit tier2_simulation claims to the declared synthetic data regimes; require independent participant data to substantiate an empirical HCI claim."
+  },
+  "references": [
+    "https://openalex.org/W2901168109"
+  ],
+  "model_provider": "openai"
+}

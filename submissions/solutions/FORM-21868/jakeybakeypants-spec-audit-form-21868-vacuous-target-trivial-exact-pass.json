@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21868",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21868 ('On open questions, artificial intelligence, and mathematical difficulty: A precis', DOI 10.1515/dmvm-2025-0054). The entry has no concrete mathematical target, yet it is routed to tier1_formal / exact_numeric_verifier. Any trivially true exact identity or Lean proof satisfies the stated criterion. A stdlib repro demonstrates this.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21868-vacuous-target-trivial-exact-pass/verify_form_21868.py",
+  "spec_issue": {
+    "loophole": "FORM-21868 is a catalog entry for a short essay-style precis on open questions, AI and mathematical difficulty. Its statement is the generic template ('Peer-reviewed open frontier ... Ready for anti-loophole formalization'). It states no conjecture, quantity, reference value, input schema or acceptance predicate. It is nevertheless assigned verification.tier = tier1_formal with adapter exact_numeric_verifier, and the criteria read 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. The verifier repo is still 'pending'. Because nothing binds the check to a target, the only operational rule is exact equality of some contributor-chosen quantities. The attached script models that rule with Fractions. Four unrelated identities (1/3+1/6=1/2, the sum of the first 100 odd numbers, C(10,5)=252, a telescoping sum) are all accepted for FORM-21868. The identical payload is accepted under five different problem ids, so the verdict does not depend on the problem. A trivial Lean theorem (1+1=2 by rfl) would satisfy the formal-proof branch equally. This is a tier/verifier mismatch: the source is a discussion piece, not a formalizable statement, and the exact-verification label gives false assurance that a 'verified solution' means anything. Float-style approximation is rejected (negative control), so the verifier is exact but vacuous. Also, compute_runs_on = contributor_local means results are self-reported, with no problem-specific reference to check against.",
+    "proposed_fix": "Either (a) demote the entry to a non-verifiable category (for example a literature or discussion tier with no exact_numeric_verifier and no solution payout), or (b) extract one concrete formal statement from the source paper. For (b), publish a fixed Lean 4 theorem statement or a fixed numeric target with a reference value, a payload schema, and a problem-specific checker (for example a pinned Lean file that the submitted proof must typecheck against, with no new axioms and no sorry). Until then, set the spec_audit status to flagged and block solution-type submissions for this id. Also reconsider the domain/subfield classification, since the source concerns the nature of mathematical difficulty and AI rather than a formal-science result."
+  },
+  "references": [
+    "https://doi.org/10.1515/dmvm-2025-0054"
+  ]
+}

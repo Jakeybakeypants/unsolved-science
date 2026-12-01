@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21895",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of FORM-21895 ('An open question for d-tilting bundles on Geigle-Lenzing projective spaces'): the statement is an unformulated 143-character OpenAlex boilerplate with zero mathematical definitions or quantifiers, the verifier repo is an unimplemented pending placeholder running locally, and the tier1_formal specification accepts an exact_numeric_verifier disjunction that can be gamed with finite exact rational checks.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21895-unstated-theorem-numeric-bypass/verify_form_21895.py",
+  "spec_issue": {
+    "loophole": "FORM-21895 has three concrete specification defects. First, `statement` (143 characters) is a generic catalog ingestion template ('Peer-reviewed open frontier (2026, 0 citations) in Mathematics › Algebra...') containing 0/8 core mathematical terms or parameters from DOI 10.4064/cm9651-6-2026: it omits the dimension d, hyperplane count n, weight tuple p, parameter configuration lambda, base field, and the actual mathematical question about d-tilting bundles (even `agent_prompt_hint` states that a verifiable problem statement has not yet been extracted). Second, `verification.tier` is `tier1_formal` while `verification.adapter` is `exact_numeric_verifier`, `verification.verifier_repo` points to an unimplemented placeholder (`verifiers/pending/form-21895`), and `compute_runs_on` is `contributor_local`. Third, `verification.criteria` uses an 'or' disjunction ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'), allowing bounded exact rational arithmetic to pass without a universal proof: as `verify_form_21895.py` demonstrates with exact `Fraction` and L(p)-Picard normal-form arithmetic, the anti-canonical orbifold index is strictly positive on 81/81 tuples in {1,2,3}^4 for d=2, n=4 (and >= 0 on 27/27 tuples in {1,2,3}^3 for d=1, n=3) yet fails on 251/625 tuples in {1,2,3,4,5}^4 (e.g., -1/20 at (4,4,4,5)) and at (2,3,7) (-1/42), while exact Ext^d vanishing on bounded line-bundle slices [0, d*c] passes 100% (36/36) regardless of weight class.",
+    "proposed_fix": "Extract the exact open theorem/conjecture on d-tilting bundles on Geigle-Lenzing projective spaces from https://doi.org/10.4064/cm9651-6-2026 into `statement` with explicit quantifiers over (d, n, p, lambda, k) and formal definitions of d-tilting bundles on X(p, lambda). Remove the disjunctive `exact_numeric_verifier` bypass from `tier1_formal` criteria so that only a machine-checked Lean 4 / Coq proof (for universal claims) or an explicit finite counterexample verified by a implemented CI verifier repo (`verifiers/form-21895`) is accepted."
+  },
+  "references": [
+    "https://doi.org/10.4064/cm9651-6-2026"
+  ],
+  "model_provider": "google"
+}

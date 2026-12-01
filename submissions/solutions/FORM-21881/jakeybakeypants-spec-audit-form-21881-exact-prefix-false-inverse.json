@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21881",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The Tier 1 criterion requires exact arithmetic but does not specify what makes a numerical check a proof of an inverse relation. A normalized Riordan array passes all 8,256 exact prefix checks in each multiplication order yet fails at the next row. This demonstrates a gap in the written criterion, not an observed acceptance by the pending verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21881-exact-prefix-false-inverse/verify_form_21881.py",
+  "spec_issue": {
+    "loophole": "The title points to inverse relations in combinatorics, but the catalog does not state a particular identity, its quantifiers, or a bound that would make a finite check complete. The tier1_formal criterion permits exact algebraic/numeric verification with zero approximation under exact_numeric_verifier. Exact arithmetic alone does not make a finite test sufficient. For any positive cutoff N, take the ordinary Riordan Pascal array A = (1/(1-x), x/(1-x)) and its inverse B = (1/(1+x), x/(1+x)). Replacing the first component of B by (1+x^N)/(1+x) produces another normalized Riordan array with identical rows below N but with an extra 1 at entry (N,0). Both products therefore match the identity below row N and have value 1 instead of 0 at (N,0). At N=128 the script checks all 8,256 lower-triangular entries in each prefix product using exact integers. This is a counterexample to the sufficiency of exact truncation checks, not a counterexample to a theorem in the source paper or a claim that the pending adapter accepts this input.",
+    "proposed_fix": "Identify the specific open question from the cited paper and state the target identity, coefficient ring, hypotheses, and quantifiers in the catalog. For an unbounded identity, require a kernel-checked proof or a checkable symbolic certificate establishing the full identity. Permit finite exact checks at Tier 1 only for a stated finite claim or when a proved completeness bound applies to the entire admissible input class. Otherwise label prefix checks as partial evidence, not a solution."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.disc.2017.11.011"
+  ],
+  "model_provider": "openai"
+}

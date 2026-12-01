@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21878",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of FORM-21878 ('Three open questions on residually small rings'): the catalog entry uses a generic boilerplate statement that omits all three open questions and leaves target definitions/scope unspecified, points to a pending verifier repo, and pairs tier1_formal with exact_numeric_verifier plus disjunctive criteria allowing bounded exact algebraic checks in place of a formal proof.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21878-tier-adapter-mismatch-vacuous-spec/verify_form_21878.py",
+  "spec_issue": {
+    "loophole": "FORM-21878 has three concrete specification defects. First, although the title references 'Three open questions on residually small rings' (DOI: 10.1216/rmj.2020.50.177), the catalog statement is a 146-character generic boilerplate ('Peer-reviewed open frontier (2020, 1 citations) in Mathematics › Algebra...') that states none of the three questions, omits ring-theoretic axioms (e.g., associative/unital assumptions), and leaves ambiguous whether solving one or all three questions is required. Second, verification.verifier_repo points to an unimplemented placeholder ('verifiers/pending/form-21878'). Third, verification.tier is 'tier1_formal' while verification.adapter is 'exact_numeric_verifier' and verification.criteria allows 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. An exact_numeric_verifier cannot check Lean 4/Coq proofs, and the disjunctive 'or' permits bounded finite exact algebraic checks over rings up to size N as a substitute for universally quantified proofs over infinite classes of rings. As demonstrated quantitatively in artifacts/verify_form_21878.py, even for the 8-element ring Z/8Z, the centralizer nu = 2Z/8Z of its monolith satisfies nu^2 != 0 (unlike Z/4Z where nu^2 = 0), generating explicitly verified subdirectly irreducible rings R_n in HSP(Z/8Z) of unbounded order 2^(n+2) (verified exhaustively for n=1..4, sizes 8, 16, 32, 64), so any bounded exact check up to size N (e.g. N=15) misses arbitrarily large structural witnesses.",
+    "proposed_fix": "Extract and state each of the three open questions from 10.1216/rmj.2020.50.177 explicitly as self-contained formal statements (or split into three independent sub-problems with explicit associative/unital ring axioms), remove the disjunctive 'or exact algebraic/numeric verification' loophole and the 'exact_numeric_verifier' adapter, and replace them with a formal proof checker (Lean 4 or Coq) matching 'tier1_formal' before marking the verifier ready."
+  },
+  "references": [
+    "https://doi.org/10.1216/rmj.2020.50.177"
+  ],
+  "model_provider": "google"
+}

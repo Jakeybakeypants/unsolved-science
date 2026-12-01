@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21876",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of FORM-21876 ('A Survey on Valdivia Open Question on Nikodým Sets'): identifies a tier/adapter mismatch assigning exact_numeric_verifier (and permitting exact numeric verification) to an infinite-algebra functional analysis question, an empty boilerplate problem statement with a pending verifier, and a subfield misclassification under Analysis & PDEs.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21876-nikodym-finite-verifier-mismatch/verify_form_21876.py",
+  "spec_issue": {
+    "loophole": "FORM-21876 has three concrete specification defects. First, verification.adapter is set to 'exact_numeric_verifier' and verification.criteria permits 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation', alongside an unimplemented verifier_repo ('verifiers/pending/form-21876') and contributor_local execution. However, Valdivia's open question on Nikodým sets concerns infinite sigma-algebras and infinite-dimensional spaces of finitely additive measures. As proved quantitatively in verify_form_21876.py using exact rational arithmetic, on every finite Boolean algebra A_n = 2^{1..n}, the prefix family N_n = {{1..k} : 1 <= k <= n} has full rank n and satisfies the finite Nikodým property (pointwise bound 1 on N_n implies exact uniform bound n on A_n), so finite exact numeric checks pass at every n; yet in the infinite limit on 2^N, the extended sequence {mu_n} remains bounded by 1 on every A in N while max_E |mu_n(E)| = n and ||mu_n||_TV = 2n - 1 diverge to infinity. Second, the catalog statement is a generic 2-sentence placeholder ('Peer-reviewed open frontier (2022, 1 citations)...') with no formal definition of the conjecture, ambient algebra, or measure class from the cited survey (DOI 10.3390/math10152660). Third, the entry misclassifies Nikodým sets / barrelledness of measure spaces under 'Analysis & PDEs' instead of Functional Analysis / Measure Theory.",
+    "proposed_fix": "Replace the boilerplate statement with a self-contained formal theorem/conjecture statement extracted from DOI 10.3390/math10152660 specifying the exact Boolean/sigma-algebra, measure space, and Nikodým-set definitions. Change verification.adapter from 'exact_numeric_verifier' to a formal proof assistant verifier (Lean 4 / Coq) and remove the 'exact algebraic/numeric verification' clause from verification.criteria so finite-dimensional numeric tests cannot be submitted as solutions. Finally, reclassify the subfield from 'Analysis & PDEs' to Functional Analysis / Measure Theory."
+  },
+  "references": [
+    "https://doi.org/10.3390/math10152660"
+  ],
+  "model_provider": "google"
+}

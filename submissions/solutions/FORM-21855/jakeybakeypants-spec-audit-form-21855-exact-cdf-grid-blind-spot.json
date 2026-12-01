@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21855",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions.Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-21855's title and probability-theory classification identify the beta=6 Tracy-Widom law, but the tier1_formal entry does not specify what the exact_numeric_verifier must certify about that law. An exact rational construction gives a distinct CDF that agrees with F6 at all 15 checked quantiles and agrees identically in both tails, yet has Kolmogorov distance 1/256 from F6. The construction generalizes to any finite set of CDF point checks.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21855-exact-cdf-grid-blind-spot/verify_form_21855.py",
+  "spec_issue": {
+    "loophole": "The zero-approximation criterion specifies arithmetic precision, not the claim or the coverage required for acceptance. For any m finite CDF point checks, their F6 probability levels leave a gap of width d at least 1/[2(m+1)] inside [1/4, 3/4]. On a gap (a,b), let T(p)=p+d*t^2*(1-t)^2 with t=(p-a)/d, and use the identity elsewhere. T is increasing and fixes every checked level, so G=T composed with F6 is a proper CDF that matches every checked value and both tails exactly. At the quantile corresponding to the gap midpoint, G differs by d/16; continuity of F6 ensures that level is attained. The repro uses 15 exact quantile levels and shows a distance of 1/256 without approximating F6. This is a counterexample to the sufficiency of exact finite point checks, not a claim that the pending adapter already accepts such a submission.",
+    "proposed_fix": "State the precise open claim from the cited source, define F6 with explicit ensemble and soft-edge normalization conventions, and bind both verification routes to that same proposition. Require a proof-kernel check or an exact certificate with a proved implication to the full claim. For a proposed CDF identity, require equality on the entire specified domain; if the certificate uses a differential characterization, require the boundary conditions and a uniqueness argument identifying the normalized F6 law. Treat finite exact CDF checks as regression tests, not as tier1_formal acceptance evidence."
+  },
+  "references": [
+    "https://doi.org/10.48550/arxiv.1812.00522"
+  ],
+  "model_provider": "openai"
+}

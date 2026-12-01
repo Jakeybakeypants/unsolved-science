@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21847",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The Probability Theory classification is appropriate, but the survey title and catalog statement do not select a theorem. The tier1_formal entry allows exact numeric verification without specifying what it must certify. For the hierarchical recursion, the repro gives two rational input laws with identical exact survival probabilities, means, and capped distributions at generations 0 through 12, yet one has zero limiting free energy and the other has strictly positive limiting free energy.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21847-exact-prefix-phase-alias/verify_form_21847.py",
+  "spec_issue": {
+    "loophole": "The criterion specifies zero approximation, not a theorem, an admissible class, or a sound certificate for an infinite-generation claim. In the recursion X_next = max(X + independent_copy(X) - 1, 0), let d = 51(1 + 13*2^14). Law A has mass 51/d at 14; law B has masses 50/d at 13 and 1/d at 64; both put the remaining mass at zero. The repro verifies exact equality of the law capped at 13-n and of the uncapped mean for every n from 0 through 12. The cap is positive throughout, so survival agrees too. Nevertheless, A has Delta = E[(X-1)2^X] = 0. For H(z) = E[z^X], the recursion gives Delta_next = H(2)Delta, and Delta = 0 implies E[X] <= 1, so A has zero limiting free energy. For B, a leaf of value 64 forces the generation-23 root to be at least 41. A two-term inclusion-exclusion bound gives E[X_23] > 615/32; E[X_next] >= 2E[X]-1 then gives limiting free energy greater than 583/268435456. Thus exact finite-prefix agreement cannot certify even the phase, let alone a critical asymptotic. This is a counterexample to the finite-prefix interpretation of the published criterion, not a claim that the pending adapter was run or accepts either law.",
+    "proposed_fix": "Extract and state one named conjecture from the source, including the recursion, the admissible initial laws and criticality or moment conditions, and the exact observable and quantifiers. At tier1_formal, require a checked proof of that statement, or an exact certificate whose soundness for the full statement has itself been proved. If the intended adapter only compares exact finite-generation outputs, make that a separate finite benchmark with specified inputs, observables, and horizons; passing it must not count as resolving an asymptotic conjecture."
+  },
+  "references": [
+    "https://openalex.org/W2615366655"
+  ],
+  "model_provider": "openai"
+}

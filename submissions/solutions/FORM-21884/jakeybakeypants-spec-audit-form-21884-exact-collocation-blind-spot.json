@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21884",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The Formal Sciences / Analysis & PDEs classification fits the survey title, but the entry specifies no theorem for its tier1_formal adapter to certify. An exact rational counterexample shows why zero approximation alone cannot substitute for global verification: two nonnegative C² functions agree in value and PDE residual at all 513 grid nodes and satisfy the same boundary data, yet one has residual −8,388,609 between nodes.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21884-exact-collocation-blind-spot/verify_form_21884.py",
+  "spec_issue": {
+    "loophole": "The survey title names multiple open questions, while the catalog statement selects none. The tier1_formal criteria allow an exact_numeric_verifier but do not specify what a numeric certificate must establish beyond zero approximation. As a representative non-Lipschitz elliptic example, take u'' = sqrt(u) on (0,1), with u(0)=0 and u(1)=1/2304. The reference u=(max(x−1/2,0))^4/144 solves the equation globally. For any uniform grid with n≥4 subdivisions, adding the bump [4t(1−t)]^4 for 0<t=nx−1<1, and zero elsewhere, preserves nonnegativity, C² regularity, both boundary values, and every sampled value and residual. At the midpoint of the bump, the residual is exactly −32n²−1. The same construction can be placed in an unsampled interval of the reference solution's zero region for any fixed finite sampling set. This is a counterexample to exact point checks as proof, not a claim that the pending adapter runs those checks or that this example is an open question from the source.",
+    "proposed_fix": "Select a specific open question from the source and state the quantified theorem, operator, domain, boundary conditions, admissible nonlinearities, function space, and solution concept. Keep tier1_formal only if Lean/Coq checks that exact theorem or an exact checker validates a certificate with a soundness argument linking acceptance to the full theorem. For a piecewise-polynomial classical-solution certificate, for example, verify full domain coverage, symbolic identities and sign conditions on every piece, interface regularity, and boundary conditions. Do not accept exact residual checks at finitely many points unless a separately verified restriction makes those checks sufficient for the claimed identity."
+  },
+  "model_provider": "openai"
+}

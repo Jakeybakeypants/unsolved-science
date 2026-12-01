@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21934",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "An exact binomial trial-design counterexample shows that identical shrinking enrollment, identical type-I error, and even identical observed response-count distributions can result from different planning decisions: a larger assumed response or a lower target power. The catalog's exact-verification criterion does not distinguish an internally valid design calculation from an evidence-backed explanation of a clinical-trial trend.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21934-accrual-power-confounding/verify_form_21934.py",
+  "spec_issue": {
+    "loophole": "The title asks about explanations for shrinking lung cancer trial sample sizes, but the Formal Sciences / Applied Mathematics entry supplies neither a mathematical proposition nor an empirical identification rule. The tier1_formal / exact_numeric_verifier criterion requires zero approximation but does not say which observations or planning inputs must be matched. In the repro, two stylized single-arm binary-endpoint histories use the same exact 5% type-I error and produce the same pair of minimum sample sizes. One raises the assumed response rate at fixed 80% target power; the other keeps the assumed response rate fixed and lowers target power from 80% to 60%. With the same true response rate, their joint distributions of observed response counts have exact total variation zero. Thus a submission could reproduce the size decline exactly under a preferred explanation without providing evidence that distinguishes it from the alternative. This is a counterexample to identification from the specified information, not a claim about the source trials or an acceptance test against the pending adapter.",
+    "proposed_fix": "Separate the formal sample-size calculation from the empirical explanation. For tier1_formal, state the theorem or exact numerical target and fix the trial design, endpoint, null and planning alternative, type-I error, target power, and definition of sample size. For the clinical-trial trend, use an empirical verification tier with a versioned cohort and protocol-derived planning inputs; distinguish planned enrollment, actual enrollment, and evaluable sample size. Require an explicit identification strategy and uncertainty analysis for any attribution, and accept non-identification rather than a unique explanation when the necessary planning inputs are unavailable."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.ejca.2024.113527"
+  ],
+  "model_provider": "openai"
+}

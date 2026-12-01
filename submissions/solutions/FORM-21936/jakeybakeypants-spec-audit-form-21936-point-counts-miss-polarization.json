@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21936",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The number-theory classification fits the title, but the catalog does not select a theorem or specify when an exact computation proves it. Over F5, a genus-two Jacobian and a product-polarized elliptic square have identical Weil polynomials and identical point counts over every finite extension, although only the former is a Jacobian with its stated principal polarization.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21936-point-counts-miss-polarization/verify_form_21936.py",
+  "spec_issue": {
+    "loophole": "The plural title and catalog statement do not select a specific open question. The tier1_formal criteria allow exact algebraic or numeric verification, but the pending exact_numeric_verifier has no stated acceptance predicate identifying which invariant proves which claim. In particular, an exact Weil-polynomial match can certify membership in an isogeny class containing a Jacobian, but it cannot certify that a specified principally polarized surface is a Jacobian. The repro counts points on the smooth projective models of E: y^2 = x^3 + 1 and C: y^2 = x^6 + 1 over F5 and F25. Newton identities and the functional equation give the same Weil polynomial, T^4 + 10T^2 + 25, for J(C) and E x E. Their point counts as abelian varieties agree over every finite extension. Yet the canonical theta divisor of the genus-two Jacobian is geometrically irreducible (it is a translate of the Abel-Jacobi image of C), while the product theta divisor has two components. Reducibility is invariant under polarized isomorphism, so the product with its stated polarization is not a polarized genus-two Jacobian. This is a counterexample to a numeric acceptance rule left open by the specification, not a claimed bypass of a running verifier.",
+    "proposed_fix": "Split the source into individually quantified problems and publish a precise acceptance predicate for each. Distinguish existence of a Jacobian in an isogeny class from recognition of a given principally polarized abelian variety, and state the base field and equivalence relation. For positive polarized recognition, require a smooth projective curve and a certificate of an isomorphism carrying the given polarization to the canonical one, or a formally justified equivalent criterion. Retain tier1_formal only where the stated theorem is kernel-checked or where the exact certificate checker is justified as sufficient for the full claim. Add the same-polynomial, different-polarization pair as a regression test if the adapter handles polarized recognition."
+  },
+  "references": [
+    "https://doi.org/10.1007/s10013-023-00612-8"
+  ],
+  "model_provider": "openai"
+}

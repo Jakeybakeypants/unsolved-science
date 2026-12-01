@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21858",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-21858 ('Some open questions in hydrodynamics', Analysis & PDEs): identifies a tier/adapter/statement mismatch where a generic multi-question literature stub lacks any concrete PDE theorem or non-triviality constraint and pairs tier1_formal with a pending exact_numeric_verifier requiring 'zero approximation', enabling trivial/collocation zero-residual exploits while rejecting standard continuous hydrodynamic PDE evaluations.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21858-hydrodynamics-exact-verifier-gap/verify_form_21858.py",
+  "spec_issue": {
+    "loophole": "FORM-21858 suffers from three interlocking specification defects. First, the catalog statement is an unformalized boilerplate stub ('Peer-reviewed open frontier (2014, 2 citations) in Mathematics › Analysis & PDEs') referencing an open-ended survey title ('Some open questions in hydrodynamics', arXiv:1409.2336) without specifying which hydrodynamic equation (e.g., Euler, Navier-Stokes, Burgers), domain, boundary/initial data, function space, or open conjecture must be proved. Second, verification pairs tier1_formal and criteria requiring 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation' with adapter 'exact_numeric_verifier' (stubbed at verifiers/pending/form-21858). For continuous PDEs over infinite-dimensional spaces, any finite-set exact numeric verifier can be trivially gamed: as demonstrated quantitatively in verify_form_21858.py, both the trivial zero solution and any scaled triple-root collocation polynomial u(x) = C * prod_j (x - x_j)^3 yield an exact Fraction(0, 1) PDE residual at all M verification nodes while having large non-zero continuous residual off-node. Third, non-trivial hydrodynamic fields (e.g., Taylor-Green vortices) involve transcendental functions and continuous derivatives that cannot be numerically evaluated with 'zero approximation' in IEEE-754 floating-point or finite-difference grids.",
+    "proposed_fix": "Replace the generic boilerplate statement with a single, self-contained open conjecture extracted from arXiv:1409.2336 specifying the exact governing PDE, domain, initial/boundary conditions, regularity class, and target theorem. Remove 'exact_numeric_verifier' and require formal proof-assistant verification (Lean 4 / Coq) under tier1_formal—or, if an empirical benchmark is intended, downgrade the tier to an empirical/numerical PDE benchmark with explicit L^2/H^s error tolerances, mesh-refinement convergence criteria, and non-triviality norm bounds."
+  },
+  "references": [
+    "https://doi.org/10.48550/arxiv.1409.2336"
+  ]
+}

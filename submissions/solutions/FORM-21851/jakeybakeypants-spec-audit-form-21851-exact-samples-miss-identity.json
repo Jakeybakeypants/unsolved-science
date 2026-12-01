@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21851",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The tier1_formal entry's exact_numeric_verifier criterion specifies zero approximation but not how to certify a global iterative identity. For a height-one piecewise-monotone interval map that is increasing on the lap containing its image, a false square-root candidate passes 1,025 exact rational point checks yet has a certified global residual of 1/16,384.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21851-exact-samples-miss-identity/verify_form_21851.py",
+  "spec_issue": {
+    "loophole": "In this Formal Sciences / Dynamical Systems entry, the title identifies the increasing case, but the statement does not specify the theorem to be verified. The numeric alternative to formal proof requires zero approximation without stating that iteration identities must be certified over the entire interval. The repro isolates that gap using a necessary condition for any square-root witness: R(R(x)) = F(x) for every x. Its target has one turning point in both F and F squared, so its nonmonotonicity height is one, and F is increasing on the lap containing its image. The false candidate changes a genuine root only inside a gap between probes on the decreasing lap, preserving monotonicity on each lap and the image. Both roots map into the unchanged increasing lap, so the false iterate agrees exactly outside the gap but differs inside it. The construction works for any finite set of rational probes by selecting a gap on the decreasing lap. This demonstrates a gap in the published acceptance criteria, not an observed acceptance by the pending adapter or a counterexample to the source theorem.",
+    "proposed_fix": "State the source problem as an explicit theorem or decision problem, with its interval, height definition, meaning of increasing case, admissible root class, iteration orders, and quantifiers. For tier1_formal, require a checked proof of that statement or an exact certificate whose checker establishes the same obligations; explicitly exclude pointwise test suites as certificates of a global identity. For rational piecewise-linear witnesses, build the full composition partition using the candidate's knots and their preimages at each composition step, refine it by the target's knots, and verify equality on every cell. This certifies the witness identity only; any general existence or nonexistence claim still needs a proof covering its full stated class."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.jmaa.2023.127405"
+  ],
+  "model_provider": "openai"
+}

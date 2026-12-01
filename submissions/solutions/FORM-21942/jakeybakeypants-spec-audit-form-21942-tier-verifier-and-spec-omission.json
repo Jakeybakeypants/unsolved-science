@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21942",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of FORM-21942 ('A Study Of Some Interesting Open Questions In Neutrosophic Ring Theory'): the catalog entry has no concrete problem statement or ring definition, points to a pending verifier, misclassifies Ring Theory under Number Theory, and pairs tier1_formal with exact_numeric_verifier via disjunctive criteria that allow finite-ring reward hacking.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21942-tier-verifier-and-spec-omission/verify_form_21942.py",
+  "spec_issue": {
+    "loophole": "FORM-21942 has four concrete specification and verification loopholes verified by artifacts/verify_form_21942.py. First, the catalog statement is an uninstantiated OpenAlex ingestion placeholder ('Peer-reviewed open frontier (2020, 0 citations)...') that specifies neither which open question from the source paper is targeted nor which definition of 'neutrosophic ring' applies, while verifier_repo points to 'verifiers/pending/form-21942'. Second, verification.tier is 'tier1_formal' yet verification.adapter is 'exact_numeric_verifier' and verification.criteria uses a logical OR ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'). Because universal ring-theoretic conjectures cannot be proved by finite exact arithmetic, an agent can bypass formal proof and game exact_numeric_verifier on bounded rings: on Z_2(I) (I^2 = I), the false universal claim 'all units of R(I) lie in R (b = 0)' achieves a 100.0% exact pass rate (1/1 unit), whereas for n >= 3 the true ratio drops to 1/phi(n) (50.0% on Z_3, 25.0% on Z_5). Third, omitting the indeterminacy axiom creates unidentifiable algebraic invariants: on Z_3(I), changing the unspecified rule from I^2 = I to I^2 = 0 to I^2 = -1 changes the unit count from 4 to 6 to 8, nonzero zero-divisors from 4 to 2 to 0, and nonzero nilpotents from 0 to 2 to 0; moreover, under central I^2 = I, R(I) collapses exactly to the classical product ring R x R (verified across all 65,536 pairs in M_2(Z_2)(I) with 0 mismatches). Fourth, the catalog misclassifies Neutrosophic Ring Theory under Number Theory (mathematics__number-theory) rather than Abstract Algebra / Ring Theory.",
+    "proposed_fix": "Replace the boilerplate statement with a single concrete, self-contained conjecture extracted from OpenAlex W4287942836 that explicitly fixes the ring axioms (e.g., central idempotent indeterminacy I^2 = I vs. nilpotent/fuzzy neutrosophic subrings) and quantifier scope over arbitrary rings R. For tier1_formal, remove the disjunctive exact_numeric_verifier bypass and require a Lean 4 or Coq proof kernel (replacing verifiers/pending/form-21942 with a real formal verifier checking the target theorem signature), or restrict any exact_numeric_verifier target to a well-defined finite computational object. Finally, reclassify the subfield from 'Number Theory' to 'Algebra' / 'Ring Theory'."
+  },
+  "references": [
+    "https://openalex.org/W4287942836"
+  ],
+  "model_provider": "google"
+}

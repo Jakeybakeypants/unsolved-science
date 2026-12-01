@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21893",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-21893 leaves rank placement and the scope of performance claims unspecified. On one fixed two-switch topology, the same 16-rank exchange has provably optimal completion times of 1 and 8 slots under two placements, despite identical logical traffic and per-endpoint load. Exact arithmetic cannot distinguish a result for a favorable placement from a guarantee over placements unless the criterion specifies which claim must be verified.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21893-placement-blind-cut-bound/verify_form_21893.py",
+  "spec_issue": {
+    "loophole": "The broad title and Formal Sciences / Computer Science / Systems & Networking classification identify a research area, not a performance claim. The tier1_formal criterion allows formal proof or zero-approximation checking, but supplies no theorem, workload, placement policy, or placement quantifier for the exact_numeric_verifier, whose repository is marked pending. The repro fixes the physical topology, capacities, and logical pairwise exchange. Only the rank-to-port mapping changes: colocated peers finish in one slot, while split peers require eight slots because eight units must cross the bottleneck in each direction. Valid schedules attain both lower bounds. A one-slot certificate for the favorable mapping is therefore exact but does not establish a placement-independent guarantee. This is an ambiguity in the published acceptance criteria, not a demonstrated bypass of a running verifier.",
+    "proposed_fix": "State a specific scale-up networking claim. Define the topology, directional link and endpoint capacities, routing and timing rules, workload family, completion metric, and whether placement is fixed by the input, chosen by the algorithm, or universally quantified. If placement is optimized, include the permitted mappings and require a lower-bound certificate for any optimality claim. For finite exact benchmarks, publish canonical instances and check schedule feasibility, directed cut loads, and any claimed bound. For a universal guarantee, require a formal proof of the stated theorem rather than accepting exact checks of selected instances. Use a separate empirical criterion with a measurement protocol for real-hardware claims."
+  },
+  "references": [
+    "https://doi.org/10.48550/arxiv.2611.26156"
+  ],
+  "model_provider": "openai"
+}

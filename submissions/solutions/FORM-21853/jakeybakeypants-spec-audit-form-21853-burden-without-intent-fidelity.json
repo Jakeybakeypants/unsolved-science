@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21853",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The stated benchmark can reward fewer actions without requiring that VR responses convey what users mean. On 8,192 exhaustive synthetic trials per system, an intent-blind interface cuts actions by 83.33% and matches both completion and per-prompt response histograms, while best-possible recovery of user intent falls from 100% to 1.5625%.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21853-burden-without-intent-fidelity/verify_form_21853.py",
+  "spec_issue": {
+    "loophole": "For the HCI task named in the title, a low-burden response must still communicate the user's intended answer. The tier2_simulation criteria require only that a reproducible simulation or fixed-seed container beat a public baseline; they do not define burden, distinguish submission from successful communication, or require a fidelity gate. The repro crosses 64 intended meanings with 64 unrelated cues for each of two prompts. A six-action baseline transmits the intended meaning; a one-action interface submits a canned answer selected only by the unrelated cue. Both complete every trial and have identical response histograms within each prompt, yet the shortcut conveys zero bits about intent conditional on the prompt. Even the optimal decoder given the prompt and submitted response succeeds only at chance. Thus an actions-plus-completion score favors the shortcut, and an aggregate output-distribution check cannot detect it. This is a counterexample to the published acceptance criteria's sufficiency, not a claim that the pending docker_benchmark adapter was run or accepts this artifact.",
+    "proposed_fix": "Publish a task-specific baseline, target population, and burden endpoint, and make improvement conditional on preserving response fidelity on the same held-out prompt-intent trials. In simulation, score each response against the assigned intent using a published semantic rubric that accepts equivalent phrasings; count skips and irrelevant replies as failures rather than completions. Require a prespecified fidelity noninferiority margin and a minimum burden improvement, evaluated with paired uncertainty bounds when trials are sampled. Use a held-out evaluation set independent of development seeds. Limit tier2_simulation claims to the specified simulated endpoint; validate perceived burden and communicative fidelity with a paired VR user study before claiming improvement for real users."
+  },
+  "references": [
+    "https://doi.org/10.48550/arxiv.2104.12020"
+  ],
+  "model_provider": "openai"
+}

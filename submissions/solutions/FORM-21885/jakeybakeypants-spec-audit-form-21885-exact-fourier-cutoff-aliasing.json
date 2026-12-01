@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21885",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python integer and rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "For every positive Fourier cutoff, a nonzero periodic Hill potential has exactly the same compressed matrix as the free operator, yet the full operator has a different two-step Fourier coefficient and a strictly negative lowest eigenvalue. Zero arithmetic error does not establish that the checked matrix represents the operator identity.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21885-exact-fourier-cutoff-aliasing/verify_form_21885.py",
+  "spec_issue": {
+    "loophole": "The title and Analysis & PDEs classification identify an operator-theoretic topic, but do not specify which open identity is to be proved. The tier1_formal criteria allow exact algebraic or numeric verification through exact_numeric_verifier without specifying what makes a finite computation exhaustive. On the 2π-periodic domain, take H = -d²/dx² + 2 cos(Kx) + 2 cos((K+1)x), with K = 2N+1 and N >= 1. Every entry of the compression to Fourier modes -N through N equals the free matrix exactly. Squaring that compression gives a zero coefficient from mode 0 to mode 1. For the full operator, the same coefficient of H² is 2: the exact two-step walks through -K and K+1 each contribute 1. The repro also gives a strictly negative rational Rayleigh quotient for H, whereas the compressed matrix has lowest eigenvalue zero. Thus an exact certificate for the finite matrix need not certify even the corresponding low-mode identity for the full operator. This is a counterexample to the sufficiency of the published criterion, not a claim that the pending adapter was run or accepts this input.",
+    "proposed_fix": "Name and state one source conjecture per entry, including the potential class, period, boundary conditions, identity, and all index ranges and quantifiers. Require a checked proof of that statement, or an exact certificate paired with a proved finite reduction. For a finite-order Fourier-walk computation, require a proof that the checked modes include every contributing intermediate mode for the specified endpoints, harmonic support, and walk length. A numerically exact cutoff check without such a completeness argument should count only as evidence for the finite instance, not as a tier1_formal solution."
+  },
+  "references": [
+    "https://doi.org/10.1007/s00020-012-2016-2"
+  ],
+  "model_provider": "openai"
+}

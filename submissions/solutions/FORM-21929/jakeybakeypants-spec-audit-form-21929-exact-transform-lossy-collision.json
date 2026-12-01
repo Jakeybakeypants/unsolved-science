@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21929",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The published criteria do not bind an exact certificate to a specific image-processing claim. The repro certifies full Krawtchouk-transform invertibility over the rationals while showing that two distinct 8-bit images agree on 63 of 64 coefficients. Any decoder using only those retained values has pixel MSE of at least 16,129 on one of the two images.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21929-exact-transform-lossy-collision/verify_form_21929.py",
+  "spec_issue": {
+    "loophole": "The Ukrainian title identifies image processing with Krawtchouk polynomials but does not state the open question. Formal Sciences / Mathematics / Analysis & PDEs is a classification, not a definition of the target. The tier1_formal criteria accept a formal proof or zero-approximation verification without naming the proposition either must establish; the exact_numeric_verifier is listed at a pending path with no published input contract in the entry. This lets a submission offer an exact but nonresponsive certificate, such as full-basis invertibility, without a stated rule distinguishing it from evidence for reconstruction after coefficient selection. The repro verifies the full inverse identity exactly and exhibits two 8-by-8 images with identical coefficients through total degree 13, differing only in the degree-14 coefficient. Their pairwise pixel MSE is 64,516, so a decoder given only the shared coefficients must incur MSE of at least 16,129 on one image. The example demonstrates that the two claims are mathematically distinct; it does not claim that the source paper requires this truncation or that a deployed verifier accepts the certificate.",
+    "proposed_fix": "Extract the specific open question from the source and publish it as an explicit proposition or benchmark contract. Define the admissible images, transform parameters and normalization, coefficient set, decoder inputs, and the exact property or error bound to be established, as applicable. Require each proof or exact certificate to establish that same target. For a finite exact check, publish the input schema and justify why the checked cases exhaust the stated scope. If the intended result is empirical image quality instead, use an empirical verification tier and specify the evaluation data, metric, and acceptance threshold separately from transform exactness."
+  },
+  "references": [
+    "https://doi.org/10.31471/2304-7399-2025-21(79)-126-133"
+  ],
+  "model_provider": "openai"
+}

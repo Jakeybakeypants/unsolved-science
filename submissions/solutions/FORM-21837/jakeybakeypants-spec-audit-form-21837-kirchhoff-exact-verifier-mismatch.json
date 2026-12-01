@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21837",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of FORM-21837 ('On an Open Question of Ricceri Concerning a Kirchhoff-Type Problem'): the catalog entry omits the mathematical PDE statement and quantifier structure, relies on a non-existent pending verifier with local-only execution, and mismatches tier1_formal infinite-dimensional Sobolev PDE theory with an exact_numeric_verifier ('zero approximation') that accepts trivial/manufactured rational polynomials while rejecting discretized continuous solutions.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21837-kirchhoff-exact-verifier-mismatch/verify_form_21837.py",
+  "spec_issue": {
+    "loophole": "FORM-21837 exhibits three coupled specification defects. First, the statement uses only a generic catalog placeholder ('Peer-reviewed open frontier (2019, 4 citations) in Mathematics > Analysis & PDEs...') without specifying Ricceri's Kirchhoff-type PDE, domain Omega, Sobolev space H_0^1(Omega), nonlinearity assumptions on f(x,u), or universal/existential quantifiers. Second, verification pairs tier1_formal with adapter 'exact_numeric_verifier' and criteria 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation', while pointing to a pending verifier (verifiers/pending/form-21837) and contributor_local execution. Third, as demonstrated quantitatively in verify_form_21837.py, 'exact algebraic/numeric verification with zero approximation' is mathematically mismatched to an infinite-dimensional PDE existence/multiplicity conjecture: trivial u=0 and cherry-picked rational polynomial manufactured instances pass with exact 0/1 residual in rational arithmetic without proving the universal conjecture, whereas genuine continuous Kirchhoff eigenfunctions involve transcendental nonlocal norms (pi^2/2) whose finite-difference discretizations produce nonzero O(h^2) residuals (e.g. >3e-3 even at N=200).",
+    "proposed_fix": "Extract the exact mathematical theorem/conjecture from the 2019 source paper (https://openalex.org/W7215272378) into the statement—explicitly defining the Kirchhoff operator, domain, boundary conditions, function space, parameter ranges, and quantifiers—and restrict verification.tier='tier1_formal' to a dedicated formal proof adapter (e.g. lean4_proof_verifier or coq_proof_verifier) with a concrete theorem signature rather than exact_numeric_verifier."
+  },
+  "references": [
+    "https://openalex.org/W7215272378"
+  ],
+  "model_provider": "google"
+}

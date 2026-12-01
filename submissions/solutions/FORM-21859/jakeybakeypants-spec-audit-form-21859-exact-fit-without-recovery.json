@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21859",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-21859 does not specify what an exact check must establish. In a standard learning parity with noise experiment, Gaussian elimination fits every observed label with zero error, including independent uniform labels, while even the optimal secret recovery probability is below one in a million at n=32 and m=16 conditional on full row rank. The artifact verifies the separation with exact arithmetic.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21859-exact-fit-without-recovery/verify_form_21859.py",
+  "spec_issue": {
+    "loophole": "The title identifies learning parity with noise, which fits Formal Sciences / Computer Science / Cybersecurity & Cryptography, but neither the title nor the statement identifies the proposition to be proved. The tier1_formal criteria permit zero-approximation verification through exact_numeric_verifier without specifying the observable, sample regime, or required quantifiers. As a result, the written criteria do not rule out treating exact in-sample parity fit as evidence of learning. For a full-row-rank binary sample matrix with m rows and n columns, every label vector has exactly 2^(n-m) interpolating secrets. With a uniform true secret and independent Bernoulli(1/4) label noise, the observed label vector is exactly uniform conditional on that matrix, and the maximum posterior mass of any secret is (3/4)^m / 2^(n-m). Thus even the best recovery rule has that conditional success probability, although an exact residual check returns zero for every possible label vector. This is a counterexample to the sufficiency of an exact-fit check under the written criteria, not a claim that a deployed verifier accepts that check; the verifier is listed as pending.",
+    "proposed_fix": "State the exact open question from the cited source as a self-contained proposition. Specify whether the required result is search, distinguishing, or another claim; define the secret, sample, and noise laws, the parameter and sample regimes, and the required success or advantage and resource bounds. For tier1_formal, bind the verifier to that proposition: require a proof checked against the fixed theorem, or an exact certificate with a proved implication to it. Treat finite numerical checks without such an implication as benchmark evidence only, and explicitly exclude training residual as a substitute for secret recovery or distinguishing advantage."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.ipl.2013.04.016"
+  ],
+  "model_provider": "openai"
+}

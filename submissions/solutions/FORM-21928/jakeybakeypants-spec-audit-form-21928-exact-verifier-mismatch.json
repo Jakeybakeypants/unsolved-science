@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21928",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21928 (nested vegetation plot data to Darwin Core / Humboldt extension). The entry is a data-standards mapping question but is assigned tier1_formal / exact_numeric_verifier with no formal target. A repro shows that exact numeric checks (row count, cover sums) pass a lossy flat mapping that cannot distinguish two different nested designs.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21928-exact-verifier-mismatch/verify_form_21928.py",
+  "spec_issue": {
+    "loophole": "FORM-21928 is a biodiversity-informatics schema-mapping question (Darwin Core / Humboldt extension for nested vegetation plots), but it is assigned tier1_formal with adapter exact_numeric_verifier and criteria 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. The statement is a generic catalog template with no theorem, invariant, or numeric quantity to verify. Any exact numeric check derivable from it (record counts, sums of cover) is insensitive to the actual difficulty, which is preserving nesting (parentEventID, sampling area/size). The repro builds two different nested designs (E1 inside E2 inside E3, versus E1 and E2 as sibling subplots of E3) with identical occurrences. A lossy flat mapping that keeps only eventID, taxon and cover gives byte-identical output for both and the same exact row count and Fraction cover sum. The true species-area curves differ ({1:2,10:3,100:4} vs {10:3,100:4}), so the mapping is non-injective and loses the observable of interest. Summing flat cover across nested events also double-counts relative to the top-plot total. A submission could therefore satisfy an exact numeric verifier while being scientifically wrong, and the Lean/Coq alternative has nothing to formalize.",
+    "proposed_fix": "Reclassify away from tier1_formal/exact_numeric_verifier (e.g. to a schema-conformance tier with a rubric-based or round-trip verifier). Alternatively, state a formal target: a mapping f from nested plot datasets to Darwin Core + Humboldt records that is injective on a defined schema (a lossless round-trip, i.e. decode(encode(D)) = D exactly, including parentEventID and sampling area), plus conformance to the published term lists, tested against a fixed hidden suite of nested designs (Whittaker, sibling subplots, multi-scale quadrats). Require explicit handling of double counting across nested scales."
+  },
+  "references": [
+    "https://doi.org/10.3897/biss.9.182514"
+  ]
+}

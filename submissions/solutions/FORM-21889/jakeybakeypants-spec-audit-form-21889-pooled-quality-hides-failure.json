@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21889",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact rational enumeration"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "An exact discrete image-diffusion counterexample separates reduced denoiser-call count and perfect pooled image quality from conditional fidelity. Two shortcuts reduce the count from eight calls to one and match the entire pooled target distribution, yet one violates the requested condition on every output.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21889-pooled-quality-hides-failure/verify_form_21889.py",
+  "spec_issue": {
+    "loophole": "The Computer Vision title 'Understanding Diffusion Acceleration: Methods, Trade-Offs, and Open Questions' does not state what an acceleration method must preserve. The tier1_formal criteria and pending exact_numeric_verifier require zero approximation but do not define the target observable, so exactness does not distinguish pooled image quality from conditional fidelity. In the repro, an absorbing-mask diffusion on binary images has two one-call shortcuts to an eight-call reverse baseline. Both have zero pooled total variation from the target; the condition-flipping shortcut even matches every proper pixel-subset marginal within each condition, yet its full conditional total variation is 1 for both conditions and its condition accuracy is 0%. The exact counts show that a verifier checking call count and the pooled law would accept both shortcuts. This is a counterexample to that interpretation of the published criteria, not a claim that the pending adapter has been run or accepts a payload.",
+    "proposed_fix": "State a concrete acceleration task and declare whether it is conditional or unconditional. For an exact conditional milestone, fix the forward process, reference reverse law, admissible conditions, and cost unit, and require the full conditional output law to match the reference for every admissible condition, rather than checking the pooled law or low-order projections. Keep tier1_formal and exact_numeric_verifier for a precisely stated theorem or a finite exact check. If the intended claim concerns image quality or wall-clock speed on real models, use an empirical tier with specified baselines, held-out conditions, quality thresholds, timing protocol, and uncertainty reporting."
+  },
+  "model_provider": "openai"
+}
