@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "CS-10024",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python 3.12"
+  ],
+  "model": "codex-cli",
+  "summary": "The CS-10024 title leaves the optimization target undefined. The reproducer checks 6,561 exact integer matrix pairs and counts arithmetic operations for two correct algorithms. Strassen uses fewer scalar multiplications on 2×2 inputs (7 versus 8), while classical multiplication uses fewer total unit-cost arithmetic operations (12 versus 25). The same total-operation model also reverses the ranking as matrix size increases for the two specified implementations.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-cs-10024-exactness-misses-cost-model/verify_cs_10024.py",
+  "spec_issue": {
+    "loophole": "The Computer Science classification is appropriate, but the title and statement leave the coefficient domain, input family, cost model, and meaning of fastest unspecified. The tier1_formal criteria allow exact algebraic or numeric verification through an exact_numeric_verifier without requiring a cost or optimality certificate. A submission could demonstrate zero product error and advertise the favorable 7-versus-8 multiplication count while claiming fastest even though the same method takes 25 versus 12 total arithmetic operations at that size. Under the stated pure-recursion and classical operation counts, the total-operation ranking reverses between sizes 512 and 1024. This is a counterexample to inferring a speed ranking from exact output agreement or an unspecified operation count. The adapter path is pending, so the repro establishes ambiguity in the written criteria rather than acceptance by a deployed verifier.",
+    "proposed_fix": "State a concrete target, such as determining the asymptotic arithmetic exponent for square matrix multiplication over a specified field. Define the allowed algorithm model, the operations charged, and the quantifiers over matrix sizes and inputs. For tier1_formal, require universal correctness and a certified complexity bound under that model. Require a matching lower bound for an optimality claim, and evaluate upper-bound improvements as milestones. Use exact numeric checks as supporting evidence, or require a sound certificate checker whose acceptance establishes the stated theorem."
+  },
+  "model_provider": "openai"
+}

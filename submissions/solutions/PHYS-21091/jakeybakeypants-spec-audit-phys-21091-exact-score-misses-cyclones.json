@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21091",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python fractions.Fraction"
+  ],
+  "model": "codex-cli",
+  "summary": "The title spans several atmospheric-science questions, but the tier1_formal criteria and exact_numeric_verifier adapter specify no proposition or empirical acceptance metric. For the prediction branch, an exact rational counterexample gives identical 99% accuracy to forecasts that detect zero versus all cyclone events. One extra false alarm makes accuracy prefer the zero-detection forecast while the critical success index still prefers the forecast that detects every event. The script uses synthetic cases to demonstrate an ambiguity in the published criteria. The pending verifier implementation was not tested.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21091-exact-score-misses-cyclones/verify_phys_21091.py",
+  "spec_issue": {
+    "loophole": "The physical-sciences classification under Atmospheric Science & Meteorology is consistent with the title. The title covers dynamics, prediction, climatology and impacts, while the statement and tier1_formal criteria leave the target claim and acceptance predicate unspecified. For a binary prediction task, exact accuracy and exact critical success index are both computable by an exact numeric adapter, yet can rank the same forecasts in opposite orders. On 10,000 cases with 100 cyclone events, an always-quiet forecast scores 99% accuracy and 0 event detection. A forecast with 100 true positives and 100 false positives also scores 99% accuracy, with 100% event detection and a critical success index of 1/2. One extra false positive lowers its accuracy to 9899/10000 while its critical success index remains 100/201, above the always-quiet score of 0. Rational arithmetic eliminates rounding, leaving the outcome dependent on a metric choice the spec does not prescribe.",
+    "proposed_fix": "Define a concrete prediction benchmark with a fixed cyclone event and matching rule, spatial domain, forecast lead times, reference labels, and a held-out evaluation split grouped by storm or season. Prespecify the baseline, event-detection requirement, false-alarm bound, thresholds, and uncertainty procedure. Use empirical verification for claims about forecast skill, with exact rational scoring where applicable. Reserve tier1_formal for separately stated propositions whose assumptions and proof or exact certificate are defined."
+  },
+  "model_provider": "openai"
+}

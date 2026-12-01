@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20528",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "date": "2026-12-01",
+  "summary": "FORM-20528 specifies exact verification without defining the claim to verify. An exhaustive binary-code example shows that two codes of identical length and dimension both satisfy exact injectivity, while only one uniquely corrects every single-bit error.",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20528-encoding-distance-predicate-gap/verify_form_20528.py",
+  "spec_issue": {
+    "loophole": "The Formal Sciences classification under Cybersecurity & Cryptography fits the title, which covers both isogeny-based and code-based cryptosystems. The catalog marks the statement as missing. The tier1_formal criteria permit a formal proof or zero-approximation verification, but give the pending exact_numeric_verifier no named proposition or acceptance predicate. In the code-based branch, a contributor could present exhaustive injectivity as exact evidence of encoding correctness without addressing error correction. The repro enumerates two binary length-six, dimension-two codes with four distinct encodings each. Their minimum distances are 1 and 3. Under at most one bit error, the distance-1 code has four ambiguous received words and the distance-3 code has zero. The all-zero word alone is compatible with three messages in the distance-1 code. This demonstrates a gap in the published acceptance criteria. The repro models the distinction between predicates and makes no claim about acceptance by a deployed verifier.",
+    "proposed_fix": "Give each entry one explicit theorem or computational decision problem and bind the verifier to that claim. If the code-based target includes unique decoding under up to t adversarial bit errors, specify the code family, alphabet, parameter ranges and error model. Require a checkable certificate that every pair of distinct codewords has distance at least 2t+1, or a formal proof of the stated decoding property. If the claim concerns a particular decoder, verify its behavior on the stated domain. Define any cryptographic security claim separately with its security game and quantifiers. Use the formal tier only when proof checking or a sound exact certificate establishes the full stated claim."
+  },
+  "model_provider": "openai"
+}

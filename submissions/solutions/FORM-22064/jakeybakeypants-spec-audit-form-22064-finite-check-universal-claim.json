@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-22064",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python exact integer arithmetic"
+  ],
+  "model": "codex-cli",
+  "summary": "FORM-22064 is correctly classified as Number Theory. Its title points to Zaremba's conjecture, but its statement gives no mathematical target and its tier1_formal criteria allow exact numeric verification without specifying the required coverage. The repro constructs and checks 1,000 exact continued-fraction witnesses for a bounded claim and shows where that certificate stops.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-22064-finite-check-universal-claim/verify_form_22064.py",
+  "spec_issue": {
+    "loophole": "The catalog leaves the denominator quantifier and partial-quotient bound unstated. Its tier1_formal criteria list exact numerical verification as an alternative to a formal proof and pair it with exact_numeric_verifier, without requiring a proof that the checked cases cover the universal claim. The repro gives a reproducible certificate covering every denominator from 1 through 1000, using reduced fractions whose finite simple continued fractions have positive partial quotients at most 5. Every check uses integers. Denominator 1001 has a valid witness that the original certificate omits, exposing the coverage gap without claiming a counterexample to the conjecture. This demonstrates ambiguity in the published acceptance criteria. The listed verifier path is pending, so the repro does not establish that a deployed adapter accepts the certificate.",
+    "proposed_fix": "State the target explicitly. For every integer q >= 2, there exists an integer 1 <= p < q with gcd(p, q) = 1 and a finite simple continued fraction for p/q whose positive partial quotients all lie in {1, 2, 3, 4, 5}. Specify that a representation ending in 1 is allowed. Handle q = 1 separately with 1/1. For tier1_formal solution credit, require a kernel-checked proof of that quantified statement. Permit finite exact computation as a proof component when a checked reduction establishes that the computed cases suffice. Use exact_numeric_verifier for bounded milestones with an explicit denominator interval, coverage checks, and integer verification of every witness."
+  },
+  "references": [
+    "https://doi.org/10.4007/annals.2014.180.1.3"
+  ],
+  "model_provider": "openai"
+}

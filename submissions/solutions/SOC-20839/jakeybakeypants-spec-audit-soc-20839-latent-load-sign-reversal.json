@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20839",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The Social Sciences / Educational Psychology entry has a broad cognitive-load title, but its tier3_hybrid_lab criteria and protocol_peer_review adapter specify a review process without defining an estimand or requiring evidence that identifies it. An exact randomized-design counterexample shows that two models can agree on the full distribution of three observed proxies in all four experimental cells while assigning opposite effects to the same format change on intrinsic load: +1 versus -1 latent standard deviations.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20839-latent-load-sign-reversal/verify_soc_20839.py",
+  "spec_issue": {
+    "loophole": "The stated stages can establish that a model is reproducible and that its observable predictions replicate without establishing the sign of a reported latent-load effect. For a concrete candidate task under the broad title, the artifact constructs two Gaussian measurement models for a randomized 2-by-2 task-complexity and presentation-format experiment. Both use three strictly positive proxy loadings on each factor, full-rank loading matrices, and unit within-cell latent variances. Both agree that higher complexity increases intrinsic load and the format change increases extraneous load. An orthogonal transformation leaves every conditional proxy mean and covariance exactly unchanged, so the full observed laws agree, yet the format effect on intrinsic load reverses from +1 to -1 within-cell latent SD. A contributor could select the factor orientation that supports the desired conclusion without changing any in-silico fit or observable replication result. This demonstrates a gap in the published criterion, not a claim that a live verifier or expert would accept either submission.",
+    "proposed_fix": "Turn the broad entry into a specific task and preregister the population, interventions, outcome measures, and primary estimand. If the target is a component-specific effect, require a justified identifying measurement design before either experimental confirmation or expert review can validate the claim. For example, require an independently calibrated intrinsic-load indicator with a fixed positive loading, no extraneous-load loading or direct format effect, and an invariant intercept across cells. Under those assumptions its randomized mean contrast identifies the sign of the intrinsic-load effect. Require reviewers to evaluate the calibration and invariance evidence, and report sampling uncertainty separately from identification. If such assumptions cannot be justified, score the randomized effects on named observable endpoints and do not credit a component-specific sign claim."
+  },
+  "references": [
+    "https://openalex.org/W2369304167"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-22054",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "The exact numeric acceptance criterion leaves symbolic initial data and universal quantification unspecified. In the A1 × A1 Dynkin Y-system, an exact period-2 check at (1, 1) has zero residual, while the same check at (2, 3) has exact residual 8/3. The reproduction demonstrates an acceptance ambiguity in the published criteria. The listed verifier is pending.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-22054-fixed-point-periodicity-check/verify_form_22054.py",
+  "spec_issue": {
+    "loophole": "The title names a periodicity conjecture in algebra, but the catalog statement supplies no recurrence, range of diagrams or initial data, or required shift identity. The tier1_formal criteria allow exact numeric verification with zero approximation, and the exact_numeric_verifier adapter has no specified coverage or certificate requirements. In the A1 × A1 specialization, empty adjacency products give Y(t+1)Y(t-1)=1, so the two-step map sends (a,b) to (1/a,1/b). Testing only (1,1) gives exact equality after two steps, even though (2,3) becomes (1/2,1/3), with maximum coordinate error 8/3. Thus a reproducible, zero-approximation check can accept a false universal shift identity under a literal reading of the criteria.",
+    "proposed_fix": "State the admissible Dynkin diagram pairs, the precise Y-system recurrence and indexing conventions, the generic initial data, and the required shift identity, including any diagram involution if a half-period is claimed. For tier1_formal, require a checked proof of that exact theorem or a sound exact certificate whose verification entails the same quantified claim. A symbolic certificate should establish the rational-function identity in independent initial variables and cover the full stated family. If the adapter checks finite numeric specializations, require a proved completeness bound and admissible evaluation points before accepting those checks as a proof."
+  },
+  "model_provider": "openai"
+}

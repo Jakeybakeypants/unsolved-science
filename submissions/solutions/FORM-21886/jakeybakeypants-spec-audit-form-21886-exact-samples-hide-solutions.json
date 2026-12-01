@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21886",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "FORM-21886 names pseudomonotone variational inequalities but supplies no theorem. Its tier1_formal criterion allows exact numeric verification without specifying what makes that verification exhaustive. An exact rational reproduction gives two continuous pseudomonotone operators with identical values at 65 grid points and identical grid-restricted solution sets, yet opposite solution membership at 1/128.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21886-exact-samples-hide-solutions/verify_form_21886.py",
+  "spec_issue": {
+    "loophole": "The title identifies a variational-inequality topic within Formal Sciences, but the Computer Science catalog statement supplies no theorem, admissible operator class, quantifiers, or target conclusion. The tier1_formal criterion permits exact numeric verification through a pending exact_numeric_verifier without requiring a certificate that covers the claim's full domain. On [0,1], the reproduction compares the constant operator 1 with a squared polynomial that equals 1 on the 65-point grid and vanishes at 1/128. Both are continuous and pointwise pseudomonotone: if F(x)(y-x) >= 0, then for y >= x nonnegativity gives F(y)(y-x) >= 0; for y < x the premise forces F(x) = 0, which alone would be insufficient. Accordingly, the squared-polynomial example demonstrates the sampling ambiguity for continuous nonnegative operators, but requires a pseudomonotonicity-preserving modification to establish the claim for the catalog's operator class.",
+    "proposed_fix": "State the precise open claim, the definition of pseudomonotonicity, the feasible sets and operator hypotheses, and every quantified conclusion. Require a checked proof or an exact certificate coupled to a soundness argument covering the full quantified domain. If the adapter only performs exact checks on a finite set of instances, define the finite task explicitly and report its result as instance verification."
+  },
+  "model_provider": "openai"
+}

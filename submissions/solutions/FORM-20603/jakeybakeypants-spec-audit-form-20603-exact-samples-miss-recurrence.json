@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20603",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python fractions.Fraction"
+  ],
+  "model": "codex-cli",
+  "summary": "FORM-20603 pairs tier1_formal with exact_numeric_verifier and permits zero-approximation numeric verification without stating a theorem or requiring proof that the evaluated cases cover its domain. An exact rational perturbation preserves every value queried by eight checks of Nielsen's beta recurrence but gives an exact recurrence residual of -11 at the next unchecked argument.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20603-exact-samples-miss-recurrence/verify_form_20603.py",
+  "spec_issue": {
+    "loophole": "The title names Nielsen's beta function and the Formal Sciences classification is consistent with mathematical analysis, but the catalog statement supplies no particular conjecture, domain, or quantifiers. The tier1_formal criteria allow exact numeric verification alongside Lean 4 or Coq without requiring a completeness argument for numeric checks, and the exact_numeric_verifier path is listed as pending. The script illustrates the gap using the defining recurrence beta(x)+beta(x+1)=1/x for x>0. Adding the polynomial -product(x-k, k=1 through 9)/9! preserves all nine function values used by the eight exact recurrence checks at x=1 through 8. At x=10 the residual is exactly -11 and the perturbed value is strictly below -9/10, whereas Nielsen's beta is positive there. The construction extends to any finite set of queried arguments by placing roots at those arguments. This is a counterexample to the sufficiency of exact sample checks under the written criteria. The recurrence is an illustration, and the audit makes no claim about which conjecture the source paper poses or how an implemented verifier behaves.",
+    "proposed_fix": "State one source conjecture explicitly, including the definition of Nielsen's beta function, all variable domains, assumptions, quantifiers, and the exact conclusion. For tier1_formal, require a kernel-checked proof of that statement or an exact certificate checked against a sound reduction to finite obligations that provably cover the stated domain. If the adapter only evaluates point samples, publish the sample task as a benchmark with its own acceptance criteria and award formal solution credit only for a proof or complete certificate."
+  },
+  "model_provider": "openai"
+}

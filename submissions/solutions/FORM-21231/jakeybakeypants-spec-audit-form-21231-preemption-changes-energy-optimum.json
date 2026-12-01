@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21231",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "FORM-21231 leaves preemption unspecified. For the same two jobs on a single variable-speed processor with quadratic power, exact verification gives minimum energies of 3 with preemption and 9/2 without it. The artifact checks schedules attaining both lower bounds using rational arithmetic.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21231-preemption-changes-energy-optimum/verify_form_21231.py",
+  "spec_issue": {
+    "loophole": "The title covers multiple power-aware scheduling models in Computer Science / Systems & Networking, while the catalog statement fixes no schedule model or target claim. The tier1_formal criterion requires exactness and allows a Lean 4 or Coq proof, while the pending exact_numeric_verifier adapter has no stated input contract or acceptance predicate. A contributor could choose the preemptive model and certify an energy budget that is impossible under nonpreemptive semantics. On a single variable-speed processor with power s^2, take A with release 0, deadline 3 and work 2, and B with release 1, deadline 2 and work 1. Scheduling A, B, A in consecutive unit intervals at speed 1 reaches energy 3, the lower bound from 3 units of work over 3 units of time. Without preemption, either job order confines all processing to a span of at most 2, yielding a lower bound of 9/2 by Cauchy–Schwarz. Running A then B at speed 3/2 attains that bound. The exact feasibility verdict for budget 3 therefore depends on a model choice left open by the specification. The reproduction demonstrates ambiguity in the published criteria using an illustrative instance.",
+    "proposed_fix": "State a specific scheduling claim with explicit quantifiers and define processor count, speed domain, release dates, deadlines, work, preemption rules and costs, the power law, and the objective. For exact numeric verification, publish a certificate format and checker that bind the instance and scheduling semantics, check work and deadline feasibility, and require a lower-bound certificate for claims of optimality. If formal proofs are accepted, publish the canonical Lean 4 or Coq theorem statement and specify the proof-checking route."
+  },
+  "model_provider": "openai"
+}

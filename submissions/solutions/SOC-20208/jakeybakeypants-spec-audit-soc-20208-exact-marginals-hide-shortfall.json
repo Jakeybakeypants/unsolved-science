@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20208",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python fractions.Fraction"
+  ],
+  "model": "codex-cli",
+  "summary": "Audited SOC-20208, Conceptual modelling for simulation: Progress and grand challenges, in Operations & Supply Chain Management. Two exact rational simulation models agree on both input marginals and mean net demand while differing by 50 percentage points in shortfall risk and five units in expected unmet demand. The catalog's exactness requirement leaves the target quantity and its identifying assumptions unspecified.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20208-exact-marginals-hide-shortfall/verify_soc_20208.py",
+  "spec_issue": {
+    "loophole": "The title names a broad conceptual-modelling agenda in an appropriate operations domain. The statement supplies no specific model, target observable, or required relationship between inputs and outputs. The tier1_formal criteria specify proof or zero-approximation arithmetic, and the pending exact_numeric_verifier entry supplies no stated acceptance predicate. In a one-period demand-capacity model, two joint distributions have identical exact demand and capacity marginals and zero mean net demand. Pairing demand and capacity at equal values gives zero expected unmet demand. Pairing low demand with high capacity and vice versa gives five units of expected unmet demand and a one-half probability of a shortfall of at least ten units. An exact check limited to the shared summaries would therefore accept both models despite their different operational predictions. This counterexample establishes underidentification in a plausible formalization of the catalog entry.",
+    "proposed_fix": "State a concrete modelling challenge, define the allowed inputs and target output, and publish the adapter's acceptance predicate. For a shortfall benchmark, supply the joint demand-capacity law or explicitly require sharp bounds over all couplings consistent with the supplied marginals. Under the two marginals in this repro, the sharp ranges are zero to one-half for the probability of a shortfall of at least ten units and zero to five for expected unmet demand. An exact finite benchmark can check rational outputs on instances with identical marginals and distinct joint laws. If the intended task is empirical validation, specify observed outcomes, a validation protocol, and a statistical acceptance rule under an empirical verification tier."
+  },
+  "references": [
+    "https://doi.org/10.1080/17477778.2019.1604466"
+  ],
+  "model_provider": "openai"
+}

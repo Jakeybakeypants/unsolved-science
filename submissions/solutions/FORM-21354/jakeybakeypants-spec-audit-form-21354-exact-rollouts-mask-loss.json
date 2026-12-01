@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21354",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "FORM-21354 requires exact verification but leaves the computer Go objective undefined. In a synthetic adversarial search tree, exhaustive rational arithmetic ranks a forced-loss move first under uniform opponent replies, while minimax selects a guaranteed draw. The two choices differ by 1/2 point in worst-case value.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21354-exact-rollouts-mask-loss/verify_form_21354.py",
+  "spec_issue": {
+    "loophole": "The title and Computer Science / AI classification identify Monte Carlo tree search in computer Go. The tier1_formal criterion and exact_numeric_verifier adapter specify arithmetic exactness without defining the opponent model or the quantity to verify. This leaves room to submit an exact rollout-policy score as evidence of adversarial move quality. The reproduction exhaustively enumerates all replies in a synthetic game tree. Uniform replies give the risky move 15/16 and the safe move 1/2. A minimizing opponent forces the risky move to score 0, while the safe move still scores 1/2. The ranking reverses with zero sampling error. This is a counterexample to the written criterion's ability to distinguish the two claims. The listed verifier path is pending, so acceptance by an implementation is untested.",
+    "proposed_fix": "State a concrete claim and define the Go rules, board and position scope, repetition history, komi, terminal scoring, and opponent quantifier or policy. For an adversarial Tier 1 task, bind acceptance to a proof or exact certificate for the specified minimax claim, including every legal opponent reply at opponent nodes. For an empirical MCTS strength task, define the opponent suite, compute budget, outcome metric, and statistical acceptance threshold, then use a verification tier and adapter that support that protocol."
+  },
+  "model_provider": "openai"
+}

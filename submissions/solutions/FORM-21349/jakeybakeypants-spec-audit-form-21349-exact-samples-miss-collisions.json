@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21349",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "An exact rational counterexample to waypoint-only verification for symbolic robot motion. Two twice-continuously differentiable trajectories have the same start, goal, and nine exact waypoint positions. Both have a minimum sampled squared clearance margin of 241/256, yet one passes through the center of an obstacle at t=1/16 while the other has a global minimum margin of 15/16.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21349-exact-samples-miss-collisions/verify_form_21349.py",
+  "spec_issue": {
+    "loophole": "The title identifies a broad robot planning and control challenge under Formal Sciences, Computer Science, and AI & Machine Learning. The missing statement leaves the robot model, trajectory semantics, and correctness predicate undefined. The tier1_formal criteria permit zero-approximation numeric verification, and the pending exact_numeric_verifier adapter has no stated obligation to check continuous-time safety. The repro shows that exact endpoint and waypoint checks cannot distinguish a safe trajectory from a collision. Its polynomial deviation fits inside one sample interval and has zero value and first two derivatives at the interval boundaries. The same construction fits inside a gap in any fixed finite sample schedule when the trajectory class permits such deviations. This is a counterexample to an acceptance rule the catalog leaves open, with no claim about the behavior of a deployed verifier.",
+    "proposed_fix": "Specify a concrete robotics problem with a robot and obstacle model, admissible controls and trajectories, time domain, start and goal conditions, and precise safety obligations. For continuous geometric planning, define the trajectory or its interpolation and require a certificate of collision separation over every time interval. For rational piecewise-polynomial motion, an exact checker can verify the sign of the separation polynomial over each full segment. If the formal tier accepts both prover and numeric submissions, require each route to establish the same stated predicate and document its certificate format and checker."
+  },
+  "model_provider": "openai"
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-22070",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python exact rational arithmetic"
+  ],
+  "model": "codex-cli",
+  "summary": "The Tate conjecture for K3 surfaces over finite fields asks for a spanning statement about divisor cycle classes. FORM-22070's tier1_formal criteria allow exact algebraic or numeric verification without specifying how to check that the submitted divisors span. On a smooth quartic K3 over F_5, one rational line gives a valid exact rank-1 intersection certificate, while the intersection matrix of 16 rational lines has exact rank 10.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-22070-cycle-rank-completeness-gap/verify_form_22070.py",
+  "spec_issue": {
+    "loophole": "The Number Theory classification is consistent with the arithmetic-geometric title. The statement supplies no theorem, and the tier1_formal criteria for the pending exact_numeric_verifier specify exact arithmetic without defining the proposition that must be verified. A check that accepts an exact rank computation for the submitted divisor classes can certify rank 1 from a single line of self-intersection -2 on the smooth quartic x^4 - y^4 + z^4 - w^4 = 0 over F_5. The reproduction constructs 16 lines over the same field and computes their intersection matrix over the rationals. Its rank is 10, giving a lower bound of 10 on the dimension of the Frobenius-fixed divisor cycle-class span. Even the target for this one surface therefore cannot be spanned by the rank-1 witness. The reproduction is a counterexample to the sufficiency of the stated criterion under this interpretation. Adapter acceptance is untested because the catalog entry lists the verifier as pending.",
+    "proposed_fix": "State the codimension-one claim explicitly for every smooth projective K3 surface X over each finite field k in the intended characteristic range. For a prime ell distinct from the characteristic, require the divisor cycle-class map from Pic(X) tensored with Q_ell onto H^2_et(X over an algebraic closure of k, Q_ell(1)) fixed by Frobenius to be surjective. For tier1_formal, require a checked proof of that quantified statement or a sound certificate whose checked conclusion implies it. If finite-instance verification is supported, define it as a milestone and require exact evidence that the independent k-rational divisor classes reach a certified upper bound on the dimension of the Frobenius-fixed space for that same X and k. An independently certified characteristic polynomial of untwisted Frobenius gives such an upper bound through the algebraic multiplicity of the eigenvalue |k|, with Frobenius conventions specified."
+  },
+  "model_provider": "openai"
+}
