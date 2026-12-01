@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20756",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "In this Chemical & Process Engineering problem, dissolved nutrient removal is not the same as nutrient recovery into a harvested product. An exact nitrogen and phosphorus mass-balance simulation shows that a removal-based benchmark can reward a 30-percentage-point improvement while actual harvested recovery falls by 43.5 points. Two runs with identical dissolved endpoints also differ 16-fold in harvested recovery.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20756-removal-masks-harvest-loss/verify_phys_20756.py",
+  "spec_issue": {
+    "loophole": "The title calls for nutrient recovery, but the tier2_simulation criterion only asks for a reproducible simulation or fixed-seed container that beats an unspecified public baseline. It does not say whether the score measures disappearance from the dissolved phase or export into a recovered product. The exact mass-balance counterexample uses the same feed and accounting horizon for three cases. For each of N and P, a poor-harvest run scores 90% dissolved removal versus 60% for the illustrative baseline, yet exports only 4.5% of the feed in harvested biomass versus 48% for the baseline. Another run with exactly the same dissolved endpoint exports 72%. Every case closes the elemental balance: the unharvested nutrient remains in biomass inside the system. Neither deterministic replay nor balance closure identifies recovery from dissolved measurements alone. This demonstrates a gap in the written acceptance criterion, not a bypass of an implemented docker_benchmark adapter; the listed verifier is pending.",
+    "proposed_fix": "Define a concrete recovery task and freeze the feed, accounting horizon, product outlet, and public baseline. For each target element, score net feed-derived mass exported in a qualifying harvested product divided by elemental feed mass; exclude initial inoculum inventory, retained biomass, and other non-product streams. Specify product eligibility and any allowed N/P trade-offs before evaluation. Have the adapter recompute recovery from benchmark-defined stream and inventory outputs, reject balances outside a published tolerance, and report dissolved removal separately. Keep the tier2_simulation result explicitly scoped to the declared model and benchmark."
+  },
+  "references": [
+    "https://doi.org/10.61186/jrr.2308.1019"
+  ],
+  "model_provider": "openai"
+}

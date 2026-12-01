@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20791",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python 3.12"
+  ],
+  "model": "codex-cli",
+  "summary": "The Mechanical Engineering entry on fuel droplet heating and evaporation leaves the scored observable unspecified. A deterministic benchmark using diameter-squared RMSE can award a strict baseline win to a model that predicts zero heating and misses the final droplet temperature by 196.34 K. The analytic counterexample tests a benchmark permitted by the published criteria. The listed Docker verifier is pending.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20791-diameter-score-hides-heating/verify_phys_20791.py",
+  "spec_issue": {
+    "loophole": "The tier2_simulation criterion for the docker_benchmark adapter requires a reproducible baseline improvement without specifying the observable or any minimum heating accuracy. In the supplied prescribed-regression case, diameter squared follows a linear evaporation law and the lumped droplet temperature relaxes exponentially toward the bath temperature. The baseline underestimates the diameter-squared regression rate by 10 percent. A candidate that uses the exact regression rate and holds temperature at its initial value improves diameter-squared RMSE from about 4.63e-8 m² to zero, despite a final temperature error of 196.34 K and a nonzero sensible-energy residual. Reproducibility and Docker packaging leave this scoring gap intact. The example establishes a loophole in the written criteria. The pending adapter's actual scoring behavior is unverified.",
+    "proposed_fix": "Define a concrete droplet benchmark with specified fuels, initial conditions, ambient conditions, reference trajectories, and a versioned baseline. For a claim covering both heating and evaporation, require separate pass thresholds for temperature and diameter or mass histories, with the temperature observable defined explicitly as a bulk or surface quantity. Evaluate both histories over a prescribed interval and publish energy-balance residual tolerances where the reference case supplies the necessary fluxes. Require the Docker adapter to enforce each threshold before awarding baseline-improvement credit."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.fuel.2017.01.048"
+  ],
+  "model_provider": "openai"
+}

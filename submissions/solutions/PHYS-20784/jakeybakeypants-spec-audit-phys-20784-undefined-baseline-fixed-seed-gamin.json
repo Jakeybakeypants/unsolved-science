@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20784",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-20784: the entry is a bibliometric/economic-style literature topic on space-industry trends, but is paired with tier2_simulation/docker_benchmark criteria ('fixed-seed benchmark beating the public baseline') that define no simulator, observable, metric, baseline or held-out seeds. A stdlib-only repro shows a hard-coded fixed-seed memorizer and a null baseline perturbation can both 'beat' the baseline.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "PHYS-20784 pairs a literature-derived topic (trends in space-industry scientific and technological development; the source DOI 10.24891/ea.19.6.996 appears to be an economics-journal analysis rather than a physical model) with tier2_simulation / docker_benchmark and the criterion 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline.' Nothing defines a simulator, target observable, scoring metric, the 'public baseline' artifact, a minimum margin, or held-out seeds/data. The verifier_repo is 'verifiers/pending', so nothing is verifiable. Under this wording, a fixed-seed benchmark is gameable. In the attached stdlib-only repro, a constant that hard-codes the fixed seed's hidden parameter gets error 0 versus the baseline's nonzero error on that seed, so it 'beats' the baseline. On 2000 fresh seeds it is more than 3x worse than the baseline. Separately, pure-noise perturbations of the baseline 'beat' it on the fixed seed in a large fraction of 64 tries (selection by seed/candidate search), yet have a ~50% win rate on fresh seeds (a coin flip). The tier is also mismatched: the topic has no identifiable physical dynamics to simulate, so 'beating the baseline' is arbitrary.",
+    "proposed_fix": "Either reclassify the entry (economics/scientometrics, tier for literature or data-analysis claims) or define a concrete problem: a specified simulator or dataset with a pinned public baseline implementation and version/hash, a single scalar metric with direction, a minimum effect size, and evaluation on hidden or freshly drawn seeds (e.g. >=100 held-out seeds, with a paired test or confidence interval excluding zero). Forbid hard-coded seed-specific outputs, require the container to run offline with the seed supplied by the verifier at run time, and replace 'verifiers/pending' with an actual verifier before the entry is marked open for solution."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20784-undefined-baseline-fixed-seed-gamin/verify_phys_20784.py"
+}

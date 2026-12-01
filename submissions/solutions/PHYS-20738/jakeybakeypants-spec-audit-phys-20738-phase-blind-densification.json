@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20738",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "For a densification challenge under 'Grand challenges in ceramics processing,' the tier3_hybrid_lab criteria do not require the protocol_peer_review adapter to distinguish bulk density normalized by a fixed reference from the actual solid volume fraction. An idealized silica counterexample has identical immersion and gas-pycnometry readings for two specimens whose solid volume fractions differ by 16.64 percentage points.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20738-phase-blind-densification/verify_phys_20738.py",
+  "spec_issue": {
+    "loophole": "The Ceramics & Glass Science classification is appropriate, but the broad title and two-stage criteria leave the densification observable and its reference density unspecified. The artifact models two SiO2 bodies with nominal pore-free densities of 2.20 g/cm³ (silica glass) and 2.65 g/cm³ (quartz). They have the same dry mass, exterior volume and accessible pore volume. Ideal immersion and intact-specimen gas pycnometry therefore give identical readings: both methods are insensitive to how the inaccessible volume is split between solid and sealed pores. Normalizing both bulk densities by the glass reference gives 98.00% for both, while the actual solid volume fractions are 98.00% and 81.36%. Both would pass an illustrative 95% fixed-reference threshold even though only one meets a 95% solid-volume target. This is a counterexample to a protocol permitted by the published criteria, not a claim that the catalog sets a 95% cutoff or that a live verifier accepted either specimen. Repeating the same measurements in a lab, or reviewing their reproducibility, does not resolve the ambiguity.",
+    "proposed_fix": "For any densification claim, define relative density as solid volume divided by exterior specimen volume and predeclare the threshold, baseline, and uncertainty rule. Require an independent estimate of the pore-free density of the actual processed phase assemblage, for example from measured phase fractions and validated phase densities or from sample preparation shown to expose formerly sealed pores without altering the phases. Combine that estimate with measured bulk density to obtain total porosity, and report open and closed fractions separately when either is used as an endpoint. Require the adapter to check these inputs and the resulting uncertainty against the threshold; expert review of repeatability alone should not count as experimental confirmation."
+  },
+  "references": [
+    "https://doi.org/10.3389/fceic.2023.1136720"
+  ],
+  "model_provider": "openai"
+}

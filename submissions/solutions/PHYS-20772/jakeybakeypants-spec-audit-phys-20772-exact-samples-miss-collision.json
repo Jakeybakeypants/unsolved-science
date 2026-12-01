@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20772",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "For the Prospect Eleven catalog entry, an exact-arithmetic counterexample shows that sampled clearance and continuous collision freedom can give opposite verdicts even when all logged positions, velocities, and accelerations agree.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20772-exact-samples-miss-collision/verify_phys_20772.py",
+  "spec_issue": {
+    "loophole": "The title names Princeton's 2005 DARPA Grand Challenge vehicle, and Engineering / Transportation Engineering is a reasonable classification. But the statement does not identify an open claim about the vehicle, and the tier1_formal criteria specify proof format or exact arithmetic without stating what must be proved. In particular, the pending exact_numeric_verifier has no stated requirement distinguishing exact clearance of logged states from clearance throughout a run. The repro isolates this ambiguity in an illustrative vehicle-center model: two twice-continuously-differentiable runs agree at all four logged times in position, velocity, and acceleration, satisfy the same speed and acceleration bounds, and both have exact sampled minimum squared obstacle distance 26 m². For a squared exclusion radius of 1/4 m², their continuous minima are 1 m² (clear) and 0 m² (collision). Thus, even an exact checker of every logged state cannot certify the latter property from those states alone. This demonstrates a specification gap, not acceptance by a deployed adapter or a claim about what happened in the 2005 race.",
+    "proposed_fix": "Replace the generic statement with a single source-linked claim and an explicit acceptance predicate. If the formal target is obstacle avoidance, pin the course, footprint, dynamics, initial conditions, and uncertainty assumptions; define clearance over the entire swept footprint, not only at sample times. Require the adapter to check a proof or sound interval-by-interval certificate of that predicate. Sampled states alone should not qualify unless coupled with certified between-sample bounds sufficient to establish clearance. If the intended target is empirical Grand Challenge performance instead, specify the course or test distribution, measured outcomes, and pass thresholds, and use empirical verification rather than presenting an exact trace check as a formal guarantee."
+  },
+  "references": [
+    "https://doi.org/10.1002/rob.20141"
+  ],
+  "model_provider": "openai"
+}

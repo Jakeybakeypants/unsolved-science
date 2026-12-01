@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20805",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "An exact counterexample distinguishes two targets left unspecified by the Venus cloud entry: column composition and layer-resolved composition. Two cloud profiles have identical bulk acid fractions and direct-beam transmission spectra in the stated observation model, yet their lower-layer acid fractions differ by 15 percentage points.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20805-cloud-layer-order-ambiguity/verify_phys_20805.py",
+  "spec_issue": {
+    "loophole": "The title covers multiple planetary atmospheric chemistry questions, but neither the catalog statement nor the tier1_formal criteria specifies a target observable, phase, altitude range, or observation operator. In particular, an exact_numeric_verifier that checks a cloud-column fit cannot certify layer-resolved cloud composition. The reproduction swaps equal column masses of two aerosol populations between the 50–55 km and 55–60 km layers. With altitude-independent mass extinction for each population and the same gas background, direct-beam optical depths and hence transmissions are identical at every wavelength, regardless of the two populations' extinction spectra. Both profiles have 82.5% bulk acid by mass, but their lower layers have 75% versus 90%. The ambiguity survives exact arithmetic and arbitrarily many wavelengths under this operator. This is a counterexample to identifiability from a column-only check, not a claim that the pending verifier implements that check or that actual Venus observations are limited to it.",
+    "proposed_fix": "Choose one source-derived planetary atmospheric chemistry question. If the target is bulk cloud composition, define the aerosol phase, mass-fraction basis, and integration bounds, and limit credit to that column quantity. If the target is a vertical profile, specify the altitude bins, admissible physical profiles, and observations or independently justified constraints that distinguish the swapped profiles. Require the verifier to report unresolved ambiguity rather than accept the fitted profile as unique. Use exact formal verification for a specified mathematical claim such as identifiability under stated assumptions; assess empirical Venus composition with a named dataset, a fixed forward model and uncertainty-aware acceptance criteria."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.pss.2006.04.019"
+  ],
+  "model_provider": "openai"
+}

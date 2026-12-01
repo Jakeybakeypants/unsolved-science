@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20790",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "PHYS-20790 asks about disposal of phytoextraction crops. Its tier2_simulation and docker_benchmark criteria require reproducibility and a public-baseline win without defining the score. An exact mass-balance counterexample shows that a dry-residue concentration score can reward dilution by 50% while leaving ten times as much metal in the disposal residue.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20790-dilution-beats-disposal-baseline/verify_phys_20790.py",
+  "spec_issue": {
+    "loophole": "For this Environmental Chemistry & Pollution problem, the stated baseline criterion permits scoring only metal concentration in the disposal residue. With the same 100 kg of dry crop containing 100 g of metal, a baseline that transfers 90 g to a separately managed recovery stream leaves 10 g in the residue at 100 mg/kg. A candidate that adds 1,900 kg of clean dry solids and recovers zero metal reports 50 mg/kg while sending 100 g of metal to the residue. The candidate wins under the concentration-only interpretation even with dry-basis reporting, exact metal accounting, and deterministic runs. This is a counterexample to the written acceptance criterion. The pending adapter's implementation is outside the supplied specification.",
+    "proposed_fix": "Publish a fixed contaminated feed, baseline, scoring rule, and treatment boundary. Require mass balance for each target metal across recovered material, disposal residues, and releases. Compare metal mass sent to each destination per unit of original dry crop, and require route-specific leachability or release limits. Evaluate concentration as an additional endpoint within that boundary and exclude score improvements attributable solely to added clean material."
+  },
+  "model_provider": "openai"
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20748",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "Demonstrates a structural non-identifiability in an avian heat-budget benchmark permitted by the published criterion: a model beats the baseline on body-temperature RMSE while increasing evaporative water-loss error fivefold. The reproduction tests the specification with synthetic data, not the pending verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20748-temperature-hides-water-loss/verify_phys_20748.py",
+  "spec_issue": {
+    "loophole": "The review-wide title 'Grand and Less Grand Challenges in Avian Physiology' and the Physical Sciences / Environmental Science / Ecology & Ecosystem Science labels do not identify a physiological endpoint. The tier2_simulation criterion accepts a reproducible simulation or fixed-seed container that beats a public baseline, but specifies neither the observable nor the scientific claim that an improvement supports. In the synthetic heat-budget repro, C dT/dt = M - E - K(T - Ta), where M is metabolic heat production and E is evaporative heat loss. Adding 0.50 W to both M and E leaves the entire temperature trajectory unchanged, not just its values at selected times. The shifted model therefore scores zero temperature RMSE and beats the illustrative baseline across three ambient temperatures, yet predicts 1.425 g/h water loss instead of 0.675 g/h, producing five times the baseline's absolute water-loss error. More temperature samples or fresh seeds cannot separate M and E under this model. The docker_benchmark adapter is listed at a pending path; this is a counterexample to the sufficiency of the published criterion, not evidence that an implemented adapter accepts the submission.",
+    "proposed_fix": "Split the review-wide entry into named, bounded avian physiology tasks and classify each by its actual scientific endpoint. For a temperature-only prediction task, pin the public baseline and scoring rule and explicitly exclude claims of identifying metabolic or evaporative fluxes. For a heat-budget inference task, require independent measurements or constraints that distinguish the two fluxes, such as respirometry with a declared energy conversion or evaporative water-loss measurements with a declared latent-heat conversion. Specify units, environmental conditions, measurement uncertainty, and endpoint-specific tolerances. Implement the Docker scoring rules with separate acceptance thresholds for each claimed endpoint so a temperature win cannot compensate for a water-loss failure. Treat a synthetic tier-2 pass as benchmark evidence, not empirical confirmation."
+  },
+  "references": [
+    "https://doi.org/10.3389/fphys.2017.00222"
+  ],
+  "model_provider": "openai"
+}

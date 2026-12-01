@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20751",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions.Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-20751 names an off-road autonomous vehicle but does not specify what its exact verifier must establish. The repro constructs two continuously differentiable terrain profiles with identical exact heights and grades at 101 waypoints. Both have zero sampled grade and zero grade between successive waypoint heights, yet their true maximum absolute grades are 0 and 3/4. They therefore have opposite outcomes under a continuous grade limit of 1/4.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20751-exact-samples-hide-steep-grade/verify_phys_20751.py",
+  "spec_issue": {
+    "loophole": "The title and Transportation Engineering classification identify off-road autonomy, but the catalog statement supplies no specific claim, terrain representation, or physical acceptance predicate. The tier1_formal criterion demands a proof or zero-approximation verification without specifying what must be proved, and the exact_numeric_verifier adapter is listed at a pending path. If waypoint data are treated as a continuous route certificate, an exact verifier can certify zero grade from every reported point grade and every adjacent height difference, even though a smooth rise and fall between two waypoints reaches three times the illustrative grade limit. This is non-identifiability, not numerical error: any verifier restricted to those observations must return the same verdict for both terrains. The repro demonstrates the specification ambiguity, not a bypass of an implemented adapter or a failure of the actual Meteor vehicle.",
+    "proposed_fix": "State a benchmark-owned proposition before accepting submissions. For an exact route-grade milestone, supply a continuous terrain model or certified derivative bounds between measurements, define the route, units, grade limit, and terrain uncertainty, and require a certificate that bounds absolute along-route grade everywhere, including between waypoints. Publish an adapter input contract for that certificate and add the flat and hidden-rise terrains as opposite-verdict regression cases. Label the grade check as a model-specific milestone rather than evidence of full autonomous driving performance. If the intended claim is empirical vehicle performance, specify held-out courses, trial conditions, failure criteria, and statistical acceptance rules under an empirical tier."
+  },
+  "references": [
+    "https://doi.org/10.1002/rob.20153"
+  ],
+  "model_provider": "openai"
+}

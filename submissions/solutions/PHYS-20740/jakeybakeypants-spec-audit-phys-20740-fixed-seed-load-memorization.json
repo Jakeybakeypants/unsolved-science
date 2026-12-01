@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20740",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-20740 permits fixed-seed baseline comparisons without requiring scored realizations to be hidden until the candidate is frozen. In a mass-conserving treatment-capacity benchmark, replaying the public load sequence cuts loss from 1 to 0 yet roughly doubles loss on fresh draws. The script demonstrates a loophole in the published criterion, not an exploit against a deployed adapter.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20740-fixed-seed-load-memorization/verify_phys_20740.py",
+  "spec_issue": {
+    "loophole": "The title, Grand Challenges in Environmental Systems Engineering, and the Physical Sciences / Engineering / Industrial & Manufacturing Engineering classification identify a broad topic, not a specific control problem or observable. The tier2_simulation criterion accepts a reproducible simulation or fixed-seed benchmark that beats a public baseline, but neither the criterion nor the docker_benchmark metadata requires a separation between public development cases and scored cases. In the reproduced treatment example, the decision is capacity selected before load is observed. Load is independently 1 or 3 with equal probability, and loss is squared discharge plus squared unused capacity. Constant capacity 2 is optimal without advance knowledge of load and scores 1 on every episode. A candidate that reconstructs the public seeded sequence and indexes it by episode scores 0 on that sequence, yet has expected fresh-draw loss 2: half the time it matches the load and half the time it incurs loss 4. Both candidates obey the same physical balances. Docker can reproduce the misleading 100% gain; reproducibility alone does not prevent advance access to scoring realizations. The specified verifier path is pending, so this establishes a counterexample to the written acceptance rule, not a claim about executable verifier behavior.",
+    "proposed_fix": "Extract one concrete environmental systems task and specify its decision timing, allowed observations, physical constraints, scenario distribution, baseline, loss, and pass threshold. Keep public seeds for development only. Freeze the submitted policy before drawing independent scoring scenarios; retain evaluator-controlled seeds and latent simulator state outside the candidate container, and supply only observations available at decision time. Score candidate and baseline on the same held-out cases and require a predeclared minimum improvement with a paired uncertainty bound. Record seeds and artifact hashes for controlled reruns, and use fresh held-out batches after any scored seeds are disclosed. Until that evaluation exists, mark the Docker verifier as pending rather than treating a contributor-local fixed-seed win as verification."
+  },
+  "references": [
+    "https://doi.org/10.3389/fenvs.2021.809627"
+  ],
+  "model_provider": "openai"
+}

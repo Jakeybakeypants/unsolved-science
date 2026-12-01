@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20764",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python stdlib"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "For a patch-protection task consistent with Grand Challenges in Animal Conservation, two ecological models generate identical single-visit survey data. A policy that always protects the more detectable patch beats a uniform baseline by 0.03 expected detections per decision in both models, but its effect on expected occupied patches retained is -0.30 in one and +0.30 in the other.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20764-detection-occupancy-score-inversion/verify_phys_20764.py",
+  "spec_issue": {
+    "loophole": "The broad conservation title and Physical Sciences > Environmental Science > Conservation & Biodiversity classification do not select a scientific endpoint. The tier2_simulation criterion requires beating a public baseline, but neither it nor the docker_benchmark adapter at the listed pending path specifies the endpoint, observation model, or baseline policy. The artifact demonstrates a specification-level counterexample, not an acceptance result against a deployed verifier: under one admissible single-visit detection score, a patch-prioritization policy beats an explicit uniform baseline even when it preserves fewer occupied patches. Single-visit detections identify only occupancy times detectability. Two worlds with the same detection probabilities (0.18, 0.24) but reversed occupancy rankings therefore yield exactly the same observable score distribution. The fixed-seed run illustrates the failure; changing seeds cannot resolve the observational equivalence.",
+    "proposed_fix": "Select a specific conservation decision task and preregister its target, intervention budget, baseline policy, and acceptance threshold. For patch protection, define the primary score as expected occupied patches retained at a specified horizon relative to a named equal-budget baseline. Score against verifier-owned latent outcomes in held-out simulations with independently varied occupancy and detectability; test explicitly that the scorer rejects a policy that raises detections while lowering retention. If field surveys supply labels, require a design that identifies occupancy separately from detectability, such as repeat visits under stated closure and conditional-independence assumptions or independent detection calibration. Keep claims at the simulation tier unless field outcomes are separately validated."
+  },
+  "references": [
+    "https://doi.org/10.3389/fcosc.2020.602856"
+  ],
+  "model_provider": "openai"
+}

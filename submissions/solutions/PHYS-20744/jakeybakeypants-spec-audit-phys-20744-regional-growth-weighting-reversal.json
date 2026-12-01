@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20744",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-20744 does not specify how economy-level growth is aggregated. Holding the baseline and GDP trajectories fixed, the candidate reduces zero-growth error from 1 to 0 percentage points under an equal-weight mean of economy growth rates, but increases it from 1 to 8 points under growth of the regional total. The artifact proves the ranking reversal with exact arithmetic.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20744-regional-growth-weighting-reversal/verify_phys_20744.py",
+  "spec_issue": {
+    "loophole": "The title names a regional zero-growth challenge, but the Physical Sciences / Environmental Science / Sustainability Science classification and statement do not identify a growth observable. Even if real GDP is chosen for a benchmark, growth of the regional total and the mean growth of member economies are different targets. The tier2_simulation criterion requires objectively beating a public baseline but does not fix which target is scored. The same candidate beats the same baseline on the equal-weight score while missing zero regional growth by 8 percentage points. Splitting the larger reporting unit into nine equal parts changes the equal-weight score from 0 to 8 points without changing either regional total. A fixed seed and docker_benchmark packaging reproduce the calculations but cannot resolve the choice of estimand. This is a specification-level counterexample, not a claim that the pending verifier accepts the candidate.",
+    "proposed_fix": "State the source-derived observable, geographic coverage, horizon, and whether the target is the regional total or the typical member economy. If the intended target is zero growth of regional real GDP over one year, prescribe a common constant-price unit and score abs(sum(end GDP) / sum(start GDP) - 1) on fixed membership with positive starting total. Publish the baseline, acceptance tolerance, and verifier-owned scoring function. Add a test requiring the regional-total score to be invariant when one reporting unit is split into parts that preserve its start and end totals."
+  },
+  "model_provider": "openai"
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20759",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "For PHYS-20759, a mass-balanced CO2/N2 membrane simulation shows that changing only membrane area can beat a baseline on permeate purity while recovering less than 10% of feed CO2, versus more than 80% for the baseline. This is a ranking ambiguity in the published criterion, not a bypass of an implemented verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20759-purity-recovery-rank-reversal/verify_phys_20759.py",
+  "spec_issue": {
+    "loophole": "The title covers membrane gas separation broadly, and the Chemical & Process Engineering classification is appropriate, but neither the title nor the statement specifies a separation duty or objective. The tier2_simulation criterion calls for a reproducible simulation or fixed-seed container that objectively beats a public baseline; the docker_benchmark adapter and pending verifier path do not identify a score, baseline instance, or operating constraints. The repro uses a steady-state, perfectly mixed binary membrane stage with finite permeate pressure and linear partial-pressure-driven fluxes. At the same feed composition and flow, pressure ratio, and membrane permeances, reducing area lowers stage cut from 40% to 2%. Both designs conserve each species and have positive fluxes, yet purity and recovery rank them in opposite order. A purity-only check rewards the low-throughput candidate, whereas the same check with an illustrative 80% recovery floor rejects it. Reproducibility or a fixed seed cannot resolve this missing definition of improvement.",
+    "proposed_fix": "Select a specific separation duty and publish the feed conditions, permitted operating envelope, membrane model, baseline configuration, and numerical acceptance rule. For a CO2-capture benchmark, define purity as the permeate CO2 mole fraction and recovery as captured CO2 molar flow divided by feed CO2 molar flow. For example, score purity only among candidates that meet a predeclared minimum recovery and throughput at the declared feed rate and satisfy the same pressure, membrane-area, and energy limits as the baseline. Have the evaluator recompute both observables and verify component balances from submitted operating points, using published tolerances. Retain tier2_simulation and docker_benchmark for a runnable comparison against the pinned baseline; until then, mark machine verification as pending."
+  },
+  "references": [
+    "https://doi.org/10.11113/amst.v26n2.240"
+  ],
+  "model_provider": "openai"
+}

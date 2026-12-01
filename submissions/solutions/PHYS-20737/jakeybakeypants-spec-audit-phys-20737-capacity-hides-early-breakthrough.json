@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20737",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python fractions.Fraction"
+  ],
+  "model": "codex-cli",
+  "summary": "The adsorptive-membrane entry specifies exact verification without choosing a performance observable. Two continuous, monotone, mass-balanced outlet profiles have identical 24-hour uptake and terminal concentration, yet reach 10% breakthrough at 8.8 and 2.4 hours. An exact capacity check cannot distinguish their opposite outcomes under an illustrative six-hour service requirement.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20737-capacity-hides-early-breakthrough/verify_phys_20737.py",
+  "spec_issue": {
+    "loophole": "The title and Environmental Science classification identify the water-treatment application, while the catalog statement leaves the treatment objective undefined. The tier1_formal criteria and exact_numeric_verifier label prescribe exactness without specifying which observable or claim must be verified. The repro constructs two continuous, nondecreasing outlet-to-inlet concentration profiles at the same flow, inlet concentration, and membrane mass. Exact integration gives 12 mg/g captured after 24 hours and a terminal concentration ratio of 1 for both. The first 10% breakthrough occurs at 8.8 hours for one and 2.4 hours for the other, so only one meets an illustrative six-hour minimum. A capacity-only formalization therefore gives equal credit to profiles with different service outcomes. This demonstrates under-specification in the catalog criteria. The listed verifier path is pending, and the repro does not claim acceptance by a deployed adapter.",
+    "proposed_fix": "State a concrete membrane-performance objective and define its observables. For a service-life benchmark, fix the contaminant, feed composition, flow, membrane mass, concentration threshold, observation window, and rule for determining the first threshold crossing. Check the breakthrough requirement independently of any capacity requirement. Retain tier1_formal and exact_numeric_verifier for a defined mathematical problem with explicit assumptions and exact inputs. For physical membrane performance, specify a measurement protocol, replication, uncertainty, and an uncertainty-aware acceptance rule."
+  },
+  "references": [
+    "https://doi.org/10.11113/amst.v27n2.270"
+  ],
+  "model_provider": "openai"
+}

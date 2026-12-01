@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20745",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "Exact rational counterexample to inferring continuous aircraft separation from sampled flight states. Two bounded, twice continuously differentiable trajectory pairs have identical sampled positions, velocities, and accelerations and both report 40 m sampled clearance. Their continuous minimum clearances are 40 m and 0 m, giving opposite verdicts at an illustrative 20 m threshold.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20745-sampled-separation-blind-spot/verify_phys_20745.py",
+  "spec_issue": {
+    "loophole": "The NASA AAM/UAM Grand Challenge title fits Aerospace Engineering, but the catalog does not identify a particular mathematical claim, operational scenario, or observable. For a concrete UAM separation task, the tier1_formal criterion and exact_numeric_verifier label specify exact arithmetic or proof without defining whether separation is required at sample times or throughout the flight. The artifact exhibits two trajectory pairs that agree exactly at all four sample times even through acceleration, yet one has 40 m continuous minimum clearance and the other collides between samples. The collision case stays below 13 m/s and 3 m/s^2. Thus exact samples do not identify the continuous-time safety verdict, and a correct proof of the sampled predicate cannot certify it. This is a specification counterexample, not a claimed bypass of the pending adapter or a claim about NASA's own acceptance criteria.",
+    "proposed_fix": "First name the specific source-derived challenge. If the challenge is separation assurance, define the coordinate frame, protected geometry, threshold and equality convention, time horizon, admissible trajectories, and any observation or tracking uncertainty. For tier1_formal, require a proof or exact certificate of the stated clearance predicate over the entire horizon. For example, for rational piecewise-polynomial paths, verify the squared-distance bound on every segment, including endpoints and all interior critical points. If only sampled flight logs are supplied, require a justified intersample bound or label the result empirical sampled clearance rather than a formal continuous-time safety guarantee."
+  },
+  "references": [
+    "https://openalex.org/W3170926176"
+  ],
+  "model_provider": "openai"
+}

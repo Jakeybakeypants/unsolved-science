@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20753",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-20753 (ultrahigh-loading Li-S batteries): the entry is a generic template with no concrete target, the verifier is pending, and the tier/adapter (tier3_hybrid_lab + protocol_peer_review) has no machine-checkable criteria. Repro shows two cells that both meet '>10 mg/cm2' differ by more than 2x in cell-level Wh/kg depending on unspecified E/S and Li excess.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20753-li-s-no-metric-threshold-pending-ve/verify_phys_20753.py",
+  "spec_issue": {
+    "loophole": "PHYS-20753's statement is only the catalog template and verification.criteria ('Two-stage validation: reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review.') contains zero numeric thresholds, while verifier_repo is verifiers/pending/phys-20753 and compute_runs_on is contributor_local. Nothing defines: whether the >10 mg/cm2 loading refers to sulfur or total cathode (7.5 mg/cm2 sulfur at 70 wt% is 10.7 mg/cm2 cathode), electrolyte-to-sulfur ratio, N/P ratio, sulfur utilisation, cycle life, rate, or whether the metric is areal capacity, gravimetric or cell-level energy. The repro model shows two cells both at 10.1 mg/cm2 sulfur with cell-level energy differing by more than 2x (lean E/S=3 and Li 2x vs flooded E/S=15 and Li 6x), and a 9.99 vs 10.01 mg/cm2 boundary with no tolerance. The 'expert review' stage is unbounded, so a submission claiming any metric can be accepted or rejected arbitrarily; tier3 with a pending verifier cannot be auto-verified.",
+    "proposed_fix": "Replace the template with a concrete target: define loading as sulfur mass per geometric electrode area, fix E/S (e.g. <=4 uL/mg), N/P ratio, pouch or coin format, minimum areal capacity (e.g. >=8 mAh/cm2 at 0.1C), cycle count and retention, and report cell-level Wh/kg including electrolyte, anode and current collectors. Provide a JSON schema for raw cycling data and a verifier that recomputes these metrics, or reclassify as a literature/expert-review item until then."
+  },
+  "references": [
+    "https://doi.org/10.1002/adfm.202531587"
+  ]
+}

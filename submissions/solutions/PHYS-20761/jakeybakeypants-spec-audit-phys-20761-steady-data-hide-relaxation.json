@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20761",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "Two passive soft-material models agree exactly on instantaneous modulus and zero-shear viscosity but differ by more than 350-fold in their one-second relaxation modulus. PHYS-20761 does not require its analytical screen and its lab or expert review to test the same scientific claim, so confirming the shared measurements need not validate the claimed transient behavior.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20761-steady-data-hide-relaxation/verify_phys_20761.py",
+  "spec_issue": {
+    "loophole": "The umbrella title 'Grand Challenges in Soft Matter' and the Physical Sciences / Materials Science / Polymers & Soft Materials classification identify a relevant research area, but the statement does not name a material, loading history, or target observable. The tier3_hybrid_lab criteria for protocol_peer_review require a reproducible screen followed by lab confirmation or expert review without specifying what the second stage must confirm. A contributor could screen a model for stress retention and present exact agreement on easier rheological measurements as confirmation. The repro shows why those checks are insufficient: two positive generalized Maxwell spectra have exactly the same instantaneous modulus and zero-shear viscosity, hence the same steady stress at every shear rate in the linear model, but disagree on whether more than 10% of the initial modulus remains after one second. No tighter tolerance or additional steady shear rate can distinguish them. This is a counterexample to the adequacy of the written criteria, not a claim about acceptance by a deployed verifier or about what the source paper requires.",
+    "proposed_fix": "Split the umbrella entry into separately reviewable claims. For a stress-retention claim, preregister the material and conditioning, temperature, strain amplitude and rise time, target time or time window, and error or uncertainty rule. Require the analytical screen and the independent second stage to address the same transient observable; for example, score the normalized modulus at one second on held-out step-strain traces, with an inconclusive result when its uncertainty interval straddles the threshold. Treat agreement on steady viscosity and instantaneous modulus as auxiliary evidence only. Expert review may assess the inference from qualifying measurements, but a review of model reproducibility alone should not count as empirical confirmation."
+  },
+  "references": [
+    "https://doi.org/10.3389/frsfm.2021.811842"
+  ],
+  "model_provider": "openai"
+}

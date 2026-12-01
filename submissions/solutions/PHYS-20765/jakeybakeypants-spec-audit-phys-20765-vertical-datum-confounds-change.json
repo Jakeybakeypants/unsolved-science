@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20765",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "The published criteria for this airborne Earth observation entry permit a reproducible screen against survey-derived elevation differences without requiring an independent vertical reference. The repro constructs two physically different worlds with identical survey grids. A submission scores zero survey RMSE in both and makes a 20 cm physical error, equivalent to 200 m³ over the test footprint, in one world.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20765-vertical-datum-confounds-change/verify_phys_20765.py",
+  "spec_issue": {
+    "loophole": "The grand-challenges title and the Physical Sciences, Earth & Planetary Sciences, Geology & Geochemistry classification leave the target observable unspecified. Repeat-survey terrain change fits that scope. Its survey-derived elevation difference is the sum of physical surface change and any epoch-to-epoch vertical datum shift. A 20 cm physical rise with a stable datum and stationary terrain with a +20 cm datum shift produce identical baseline and follow-up grids. Copying the grid difference scores zero RMSE against a reference derived from those same grids, yet incurs 20 cm physical RMSE and 200 m³ volume error in the stationary world. By the triangle inequality, every estimate based only on the identical grids incurs at least 10 cm physical RMSE in one of the two worlds. The tier3_hybrid_lab criteria require reproducible screening followed by lab confirmation or expert review. They omit any requirement for independent vertical evidence in either route, and the protocol_peer_review adapter lets a reviewer assess the supplied survey products without resolving the ambiguity. The repro establishes non-identifiability under the published specification without assuming the behavior of the pending verifier.",
+    "proposed_fix": "Create a task-specific remote-sensing benchmark for repeat-survey terrain change within Earth & Planetary Sciences, with a title that names that observable. Define the target as physical elevation change in a shared vertical datum at a specified grid resolution and survey interval. Require documented datum transformations and independent stable controls or external elevation references. Reserve validation controls and change measurements from algorithm fitting and registration, specify benchmark coverage and reference uncertainty, and publish numerical acceptance thresholds for signed vertical bias and physical-change RMSE on held-out measurements. Include unchanged terrain with an imposed epoch shift as a negative control. For tier3_hybrid_lab and protocol_peer_review, require both confirmation routes to assess the same independently referenced evidence and apply the same acceptance thresholds."
+  },
+  "model_provider": "openai"
+}

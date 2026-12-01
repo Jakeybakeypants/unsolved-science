@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20752",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-20752 (SynthRAD2025 synthetic CT challenge): the tier2_simulation/docker_benchmark criterion ('fixed-seed benchmark container objectively beating the public baseline') names no metric, dataset, baseline, split or seed policy. A stdlib-only repro shows a candidate that wins on HU MAE yet loses ~30x on a dose-relevant water-equivalent-path-length error, and a memorising lookup that wins on the fixed seed but is >10x worse on fresh data.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20752-synthrad-unspecified-metric-seed-le/verify_phys_20752.py",
+  "spec_issue": {
+    "loophole": "The verification criterion 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline' is a generic template. (1) No metric is defined: SynthRAD2025 reports image-similarity metrics (MAE in HU, PSNR, SSIM) and dose/geometric metrics (gamma pass rate, DVH, segmentation Dice), which can rank models differently. In the repro a soft-tissue-only predictor beats a displaced-bone baseline on MAE yet has about 30x larger water-equivalent-path-length error, so it 'beats the baseline' or loses depending on the unstated metric. (2) No dataset, anatomical sites (head/thorax/abdomen), MR vs CBCT task, baseline model or baseline score is pinned. (3) 'Fixed-seed' with contributor_local compute and no hidden held-out split lets a lookup-table memoriser score near-zero MAE on the fixed-seed test set while being more than 10x worse than the baseline on any fresh seed. The tier2_simulation label also mismatches a real-patient image benchmark, since no simulation is defined.",
+    "proposed_fix": "Specify the exact dataset version and task (e.g. SynthRAD2025 Task 1 MR-to-CT, per anatomical site), the primary metric with aggregation (e.g. mean MAE in HU within the body mask plus dosimetric gamma pass rate, with a pass threshold on both), the public baseline name with its committed numeric score, and a required margin with confidence interval. Evaluate on a hidden held-out split, or on multiple verifier-chosen seeds and splits not available to the contributor, and forbid test-set lookup. Reclassify the tier or adapter to match an empirical imaging benchmark."
+  }
+}

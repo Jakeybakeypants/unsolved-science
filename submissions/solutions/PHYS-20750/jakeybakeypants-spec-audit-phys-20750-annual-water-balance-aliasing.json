@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20750",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python integer dynamic programming"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The Water Resources & Hydrology entry specifies exact arithmetic but no hydrologic acceptance target. In a reservoir counterexample, two inflow sequences with identical annual totals and monthly inflow histograms both admit a zero-residual annual certificate claiming 100% demand coverage, yet their exact feasible coverage is 100% and 50%.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20750-annual-water-balance-aliasing/verify_phys_20750.py",
+  "spec_issue": {
+    "loophole": "The initiative-wide title, 'ACS Global Water Initiative: The Grand Challenge Of Water', does not identify a single mathematical claim. The Environmental Science / Water Resources & Hydrology placement is compatible with the example, but the tier1_formal / exact_numeric_verifier pairing and zero-approximation criterion specify how to check a claim without specifying what claim counts. In particular, nothing distinguishes an exact aggregate water-balance equality from a certificate of time-resolved demand service. The repro fixes monthly demand at 10, reservoir capacity at 10, and initial and final storage at zero. Alternating wet/dry inflows and six dry months followed by six wet months have identical annual supply of 120 and the same monthly inflow histogram. An aggregate-only check reports zero residual for a claim of 120 delivered and zero spilled in either case. Exact monthly optimization delivers 120 in the alternating case but only 60 in the dry-first case: there is no water in the first six months, and later releases cannot serve expired demand. Thus the annual interpretation can overstate service by 50 percentage points without any numerical error. This is an ambiguity in the published acceptance contract, not a bypass of a deployed adapter; the listed verifier path is pending.",
+    "proposed_fix": "Replace the initiative-level entry with a named, source-grounded subproblem and specify its observable, inputs, admissible model, and acceptance threshold. If the target is reservoir demand service, bind submissions to ordered inflow and demand fixtures, define within-period timing and whether unmet demand expires, and verify period-by-period mass balance, storage bounds, delivery bounds, nonnegative spill, and initial and terminal storage. Define the service metric explicitly and, if optimality is claimed, require a matching upper-bound certificate as well as a feasible schedule. Add the two inflow orderings as a regression test. Keep the exact adapter for a specified exact mathematical benchmark; if the actual claim is about observed water-system performance, use empirical validation with uncertainty rather than treating exact arithmetic as evidence of physical validity."
+  },
+  "references": [
+    "https://doi.org/10.1021/cen-09120-comment"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20742",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The tier-2 criterion does not distinguish fixed-time removal from equilibrium sorption. In a mass-conserving batch model, a candidate beats an illustrative baseline on all 32 fixed-time cases while underestimating the equilibrium partition coefficient ninefold and losing at both 300 minutes and equilibrium.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20742-endpoint-masks-equilibrium/verify_phys_20742.py",
+  "spec_issue": {
+    "loophole": "The title 'Grand Challenges in Sorption Technologies' and the Environmental Chemistry & Pollution classification do not select a scientific observable. The tier2_simulation criterion asks for reproducible baseline improvement, while the docker_benchmark adapter and pending verifier path do not specify the endpoint, protocol, or metric. In an endpoint-only benchmark consistent with that text, a positive-rate, mass-conserving reversible batch model exactly reproduces 40% removal at 60 minutes for every initial concentration in the linear regime, beating an illustrative baseline that predicts 39%. Yet the candidate predicts 50% equilibrium removal instead of 90% and a partition coefficient of 1 instead of 9 L/g. The baseline has the correct equilibrium and is much more accurate at 300 minutes. Adding more seeded concentrations at the same contact time cannot distinguish the candidate from the reference. This demonstrates an ambiguity in the published criteria, not a bypass of an implemented verifier.",
+    "proposed_fix": "Replace the umbrella criterion with a named sorption task and publish the sorbate, sorbent, solution conditions, batch geometry, units, reference data or simulator, baseline, metric, and pass threshold. If the claim is only fixed-time removal, state that scope and do not credit equilibrium or kinetic inference. If the claim includes equilibrium or kinetics, require independently scored equilibrium observations with a defined equilibration criterion and time-course observations at multiple contact times. Test parameter identifiability under the chosen model and sampling design before freezing the benchmark."
+  },
+  "references": [
+    "https://doi.org/10.3389/fenvc.2020.00006"
+  ],
+  "model_provider": "openai"
+}

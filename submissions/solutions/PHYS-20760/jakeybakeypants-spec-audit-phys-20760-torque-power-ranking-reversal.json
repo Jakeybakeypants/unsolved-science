@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20760",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-20760 does not specify whether beating the baseline means producing more shaft torque or extracting more shaft power. A deterministic same-rotor benchmark gives a candidate 83.33% more mean torque but 69.44% less mean shaft power than the illustrative baseline, with stable operating points below the Betz limit.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20760-torque-power-ranking-reversal/verify_phys_20760.py",
+  "spec_issue": {
+    "loophole": "The wind-turbine title and Energy Systems & Power Engineering classification do not determine whether the target is shaft torque, shaft power, or energy yield. The tier2_simulation criterion asks for a reproducible or fixed-seed win over a public baseline but does not name the scoring observable or constrain rotor speed. The docker_benchmark adapter specifies a way to run a benchmark, not how to rank submissions. The repro holds the rotor, aerodynamic curve, and wind cases fixed and varies only the generator load law. The slower controller wins by 83.33% on mean torque but loses by 69.44% on mean shaft power because power is torque times angular speed. Both load laws give stable equilibria, and the model's peak power coefficient is 0.45. Reproducibility therefore cannot resolve the ranking ambiguity. This is a counterexample to the published criterion's sufficiency, not evidence that the pending verifier accepts either controller.",
+    "proposed_fix": "Define one concrete benchmark objective before awarding credit. For energy capture, specify the measured shaft or electrical output, score time-integrated output over prescribed wind cases with published weights, and impose common rotor, drivetrain, and operating limits. If torque is the intended objective, compare it at prescribed matched wind and shaft-speed operating points, or state an explicit speed and minimum-output envelope. Pin the baseline implementation and version, define the required improvement and numerical tolerance, and have the adapter calculate the score from verifier-controlled cases rather than accept a contributor-selected metric."
+  },
+  "references": [
+    "https://openalex.org/W4288044221"
+  ],
+  "model_provider": "openai"
+}

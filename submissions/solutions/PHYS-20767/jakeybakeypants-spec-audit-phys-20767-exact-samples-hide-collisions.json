@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20767",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The DARPA Grand Challenge oral-history entry specifies an exact verification tier but no route-completion predicate. An exact rational counterexample shows that two trajectories can have identical sampled positions, velocities, and finish times while one collides for half a time unit and the other has certified positive clearance.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20767-exact-samples-hide-collisions/verify_phys_20767.py",
+  "spec_issue": {
+    "loophole": "The title identifies an oral history of the DARPA Grand Challenge, and Transportation Engineering is a plausible classification, but neither defines what scientific claim the benchmark accepts. The tier1_formal criteria permit a formal proof or an exact numerical check, while the exact_numeric_verifier points to a pending path and specifies no predicate, trajectory representation, or time quantifier. For the source-relevant task of verifying a collision-free route completion, this leaves exact sampled completion and continuous collision-free completion unresolved. The repro constructs two continuously differentiable rational trajectories with identical position and velocity records at t=0,4,8,12 and the same finish. The straight trajectory is inside a closed obstacle for exactly half a time unit; the detour stays at least 1/4 distance away in the L-infinity norm. A verifier that sees only the sampled records must return the same result for both, regardless of arithmetic precision. This demonstrates a gap in the published criteria, not an acceptance result from a deployed verifier or a claim about the historical race.",
+    "proposed_fix": "Do not score the oral-history entry as a Tier 1 problem until it states a concrete claim and implements its verifier. If the intended benchmark is exact route certification, publish the course, vehicle footprint, closed obstacle sets, finish rule, admissible trajectory representation, and motion constraints. Require collision avoidance at every time through the finish, not just at telemetry ticks. For a restricted model using rational piecewise-polynomial trajectories and polygonal configuration-space obstacles, use a sound exact interval or polynomial certificate checker and include the colliding trajectory from this repro as a rejection test. If the goal is instead empirical driving performance, specify test courses, metrics, and uncertainty under an empirical verification tier."
+  },
+  "references": [
+    "https://openalex.org/W2763146562"
+  ],
+  "model_provider": "openai"
+}

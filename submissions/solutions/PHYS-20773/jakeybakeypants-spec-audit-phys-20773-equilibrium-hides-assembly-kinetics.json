@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20773",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python standard library"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-20773's two-stage criterion does not distinguish equilibrium validation from kinetic validation. A standard-library repro shows that two reversible association models have exactly the same equilibrium bound fraction at every total concentration but differ by a factor of one million in their time to reach half equilibrium. An analytical equilibrium fit followed by independent equilibrium measurements cannot validate an absolute assembly rate.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20773-equilibrium-hides-assembly-kinetics/verify_phys_20773.py",
+  "spec_issue": {
+    "loophole": "The title covers multiple challenges in supramolecular polymer science, and the Physical Sciences / Chemistry classification is compatible with that scope, but the statement selects no specific claim or observable. The tier3_hybrid_lab criterion and protocol_peer_review adapter allow analytical screening followed by lab confirmation or expert review without requiring either stage to test the quantity being claimed. For an absolute assembly-rate claim, a submission could present an exact equilibrium fit in stage one and independent equilibrium confirmation in stage two. In the reversible association step A + A <-> D, multiplying both rate constants by the same factor preserves their ratio and every equilibrium bound fraction, while rescaling the entire time course. The repro gives a zero equilibrium discrepancy and a millionfold difference in the time to reach half equilibrium. This is an identifiability failure in the published criterion, not a demonstrated acceptance by a deployed verifier.",
+    "proposed_fix": "Split the umbrella entry into claim-specific tasks and define what each validation stage must establish. For an absolute assembly-rate task, predeclare the materials, conditions, initial state, observable, time origin, units, sampling window, and uncertainty-aware acceptance threshold. Require independently acquired or held-out time-resolved data that can discriminate models with identical equilibria but different rate scales. Allow expert review to assess the analysis or independently verify existing kinetic evidence, but not to substitute equilibrium agreement for evidence of an absolute rate. Label equilibrium-only evidence as such."
+  },
+  "references": [
+    "https://doi.org/10.31635/ccschem.026.202607756"
+  ],
+  "model_provider": "openai"
+}

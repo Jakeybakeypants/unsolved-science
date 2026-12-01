@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20785",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python 3.12"
+  ],
+  "model": "codex-cli",
+  "summary": "The tier2_simulation criterion allows reproducible fixed-seed results to count as evidence of improvement without requiring performance on unseen instances. In a constructed single-machine scheduling benchmark, a 16-entry lookup table matches the optimal scheduler and beats the public baseline by 4 time units per instance, yet loses to that baseline by 4 time units on all 1,008 held-out instances.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20785-public-seed-schedule-memorization/verify_phys_20785.py",
+  "spec_issue": {
+    "loophole": "The Grand Challenges and Scholars Program title and the Physical Sciences / Industrial & Manufacturing Engineering labels do not define an engineering task, observable, or instance population. The tier2_simulation criterion and docker_benchmark adapter allow a fixed-seed container to beat a public baseline, with no stated requirement to score unseen instances after the submission is fixed. Reproducibility alone cannot distinguish a public-instance lookup table from a policy that generalizes. In the attached counterexample, the public and held-out partitions contain both job orderings for each duration pair, and every pair has the same eight-unit duration gap. The lookup policy has mean excess completion cost 0 on the public set and 8 on the entire held-out complement. The baseline scores 4 on both sets, while shortest-first scores 0 on both. This demonstrates a loophole in the written acceptance criterion using a constructed benchmark. The catalog points to a pending verifier and supplies no implemented scoring protocol.",
+    "proposed_fix": "State a concrete engineering problem linked to the source, with the allowed inputs, feasible outputs, objective and units, target instance distribution, and versioned baseline. Keep public fixed-seed cases for development. Require the verifier to freeze the submitted container before exposing any scored instances, then give it fresh instances through a documented interface. Compute feasibility and objective values outside the submitted container and run the baseline on the same instances. Publish the aggregation rule and minimum required improvement. If the score is used to claim improvement over a sampled population, predefine a paired uncertainty criterion. Record evaluation seeds for authorized replay after scoring and use fresh seeds for later submissions."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.eng.2020.06.001"
+  ],
+  "model_provider": "openai"
+}

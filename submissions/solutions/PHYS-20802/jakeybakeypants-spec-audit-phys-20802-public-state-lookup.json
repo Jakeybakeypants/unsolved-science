@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20802",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20802-public-state-lookup/verify_phys_20802.py",
+  "summary": "PHYS-20802 allows a fixed-seed baseline win without requiring evaluation at unseen physical conditions. In an oxide tracer-diffusion fixture, a lookup table exactly matches all 24 public reference values and beats a physics-based baseline, yet has 100% relative RMSE on all 189 held-out conditions, where the baseline does better. The artifact demonstrates a gap in the published criterion, not a bypass of a deployed verifier.",
+  "spec_issue": {
+    "loophole": "The title covers point defects and transport broadly, and the Energy Materials classification is appropriate, but the statement does not select an oxide system or a transport observable. The tier2_simulation criterion allows a fixed-seed benchmark container that beats a public baseline without requiring private test conditions, a specified error metric, or evidence that the container computes the observable beyond the scored cases. The docker_benchmark adapter specifies how code runs, not what it establishes; the listed verifier path is pending. The artifact constructs a benchmark permitted by the written criterion: a fixed-seed public set for tracer diffusivity under a dilute, uncorrelated vacancy-jump model. A lookup-only candidate is indistinguishable from the exact reference at every public input and strictly beats a baseline with a slightly miscalibrated migration barrier. Its relative RMSE is 100% on the disjoint remainder of the same physical grid. Exact agreement on the public set makes the loophole independent of the choice among scores that strictly reward pointwise error reduction.",
+    "proposed_fix": "Narrow the title and statement to a specific oxide, defect regime, and open transport claim before enabling tier-2 credit. Define the observable and units explicitly, distinguishing tracer diffusivity from conductivity-derived or chemical diffusivity. Specify the physical input ranges, reference provenance and uncertainty, baseline, metric, and minimum improvement. Freeze the submitted image before the verifier selects hidden physical conditions within the claimed domain, and require the improvement on those conditions. Use public fixed-seed cases for reproducibility checks, not as the sole acceptance test; changing the random seed without changing the scored physical conditions does not address this lookup example."
+  },
+  "references": [
+    "https://doi.org/10.1016/s0022-3697(97)00205-9"
+  ],
+  "model_provider": "openai"
+}

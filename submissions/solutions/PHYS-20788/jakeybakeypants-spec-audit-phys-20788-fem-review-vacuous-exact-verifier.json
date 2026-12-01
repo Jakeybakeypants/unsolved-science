@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20788",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-20788 (finite element method review, 2000): the entry wraps a broad review with no concrete formal statement, pairs it with tier1_formal / exact_numeric_verifier whose 'zero approximation' criterion is vacuous (trivial exact FEM identities pass) yet unsatisfiable for real FEM discretization-error claims. Exact-rational repro included.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20788-fem-review-vacuous-exact-verifier/verify_phys_20788.py",
+  "spec_issue": {
+    "loophole": "PHYS-20788 has a tier/verifier mismatch and no identifiable target. (1) The statement is the generic catalog template and never states a concrete problem; the source is a survey of achievements and open problems of the finite element method, so there is no theorem, number or object for verifiers/pending/phys-20788 to check. (2) The criteria are a disjunction ('Formal proof (Lean 4 / Coq) OR exact algebraic/numeric verification with zero approximation'), which conflates two different verification regimes under one tier1_formal/exact_numeric_verifier label. (3) With no target quantity, any trivially true exact computation passes. The repro solves -u''=f with linear elements in exact Fractions and shows nodal values equal the exact solution for n=2..40 with zero error, which a submitter could present as an 'exact numeric verification' while solving nothing from the review. (4) For the observable that actually matters in FEM, discretization error, 'zero approximation' is unsatisfiable: the exact H1-seminorm error for the same problem is 1/(12 n^2) > 0 for every n. Nodal error and energy error are distinct observables on the same FE solution and the spec never says which is checked. (5) The domain/subfield ('Computer & Software Engineering') misclassifies a numerical analysis / computational mechanics topic.",
+    "proposed_fix": "Replace the review with one or more concrete, self-contained problems, such as a specific a-posteriori estimator reliability/efficiency constant bound for a named element family and norm, or a locking-free convergence rate statement, with an explicit formal statement. Specify the exact observable (norm, mesh family, data), and a verifier input schema. Split the criteria into a single regime: either a Lean/Coq proof of a named theorem, or exact rational certificates for a stated inequality with explicit hypotheses. Reject trivial instances by requiring a parametric family or nontrivial inequality. Reclassify the subfield to Numerical Analysis / Computational Mechanics."
+  },
+  "references": [
+    "https://doi.org/10.1002/(sici)1097-0207(20000110/30)47:1/3<9::aid-nme793>3.0.co;2-p"
+  ]
+}

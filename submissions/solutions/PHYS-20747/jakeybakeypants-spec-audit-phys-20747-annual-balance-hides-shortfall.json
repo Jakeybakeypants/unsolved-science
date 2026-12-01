@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20747",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python integer arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "Exact integer counterexample for PHYS-20747: two seasonal inflow schedules have the same annual supply, annual demand, and inflow multiset, yet their minimum irrigation shortfalls are 0 and 50 out of 120 units under identical storage constraints. The published verification criteria do not specify a target that distinguishes an exact annual balance from seasonal water adequacy.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20747-annual-balance-hides-shortfall/verify_phys_20747.py",
+  "spec_issue": {
+    "loophole": "The title 'Food Security as a Water Grand Challenge' identifies a topic in Environmental Science / Water Resources & Hydrology, but neither the title nor the statement defines a claim to verify. The tier1_formal criteria specify exactness, not a theorem or acceptance predicate. In particular, exact_numeric_verifier has no specified basis for rejecting a zero annual water-balance residual offered as a certificate of irrigation adequacy. The artifact holds seasonal demands, storage capacity, annual supply, and the inflow multiset fixed, changing only when the water arrives. Both annual residuals are exactly zero, but with capacity 30 and cyclic storage, the shifted schedule can deliver at most 20 + 30 = 50 of the 100 units needed in the first season. A feasible schedule attains that bound and meets the second season's demand, proving a minimum annual shortfall of 50 versus zero for the aligned schedule. Irrigation adequacy is itself only one component of food security. This demonstrates non-identifiability under an exact aggregate check, not acceptance by a deployed verifier; the listed repo is pending.",
+    "proposed_fix": "If retaining tier1_formal and exact_numeric_verifier, scope the task explicitly to a water-resources subproblem. Publish fixed time-indexed rational inflows and demands, storage capacities and boundary conditions, loss and spill rules, and a canonical predicate such as whether a feasible schedule keeps every period's unmet demand at or below a stated threshold. Require the adapter to recompute period-by-period mass balance, storage bounds, and shortfall from the submitted witness, rather than accepting an annual residual. If the intended outcome is real-world food security, define the outcome, data, and uncertainty protocol and use empirical verification instead of treating exact arithmetic on a water balance as evidence for that broader claim."
+  },
+  "references": [
+    "https://doi.org/10.1111/j.1936-704x.2018.03293.x"
+  ],
+  "model_provider": "openai"
+}

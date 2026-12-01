@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20777",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The published Tier 2 criterion does not require independent evaluation or restrict policies to information available at planting. In a synthetic cultivar-choice benchmark, a policy keyed to a public weather tape beats the baseline by 18.18% on the fixed benchmark but loses by 4.55% when weather is independent of episode ID.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20777-fixed-seed-weather-leakage/verify_phys_20777.py",
+  "spec_issue": {
+    "loophole": "The title covers multiple agroecological design and assessment challenges. The Environmental Science / Sustainability Science classification is consistent with that scope, but neither it nor the statement specifies a decision task or estimand. For the tier2_simulation tier, the docker_benchmark criterion permits a fixed-seed comparison without requiring the evaluation weather to be independent of the submitted policy or defining what information is available at planting. The repro constructs a concrete benchmark allowed by that wording: an episode-ID lookup reconstructed from the public tape scores 6.50 versus 5.50 t/ha, even though the baseline is optimal in expectation when weather is unknown at planting. Crossing every ID with both weather outcomes removes the leaked association and reverses the result: 5.25 versus 5.50 t/ha. This is a counterexample to the written acceptance criterion, not a claim that the adapter listed under the pending verifier path was run or accepts the artifact.",
+    "proposed_fix": "Select one source-grounded decision task and publish its decision timing, admissible observations, environmental scenario distribution, resource and sustainability constraints, baseline, and scoring rule. Keep fixed public seeds for development only. For acceptance, freeze the submitted policy before a maintainer-controlled runner evaluates it on independent weather realizations paired with the baseline. Expose only information available at the decision time, and keep simulator seeds and future weather outside the policy container. Require a prespecified improvement margin and, if estimating performance from sampled scenarios, quantify uncertainty in the paired improvement. Retain the held-out scenario manifest and container digest for independent reproduction."
+  },
+  "references": [
+    "https://doi.org/10.3389/fagro.2024.1384376"
+  ],
+  "model_provider": "openai"
+}

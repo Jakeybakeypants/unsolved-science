@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20741",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "For the dual-layer hollow-fibre membrane challenge in Materials Science / Energy Materials, a deterministic two-path transport model shows why an unspecified oxygen-flux benchmark can reward bulk leakage. A leaky candidate and a genuinely improved membrane both report 20% more outlet oxygen than the illustrative baseline, but the leaky candidate transports 80% less oxygen selectively and produces only 24.18% oxygen in the dry outlet.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20741-leak-inflated-oxygen-flux/verify_phys_20741.py",
+  "spec_issue": {
+    "loophole": "The published tier2_simulation criterion for the docker_benchmark adapter requires beating a public baseline but identifies neither the baseline nor the observable being compared; verifier_repo points to a pending path. For an oxygen-separation benchmark consistent with the title and domain, total outlet O2 and selectively transported O2 are distinct observables. In a binary-air model with a perfectly oxygen-selective layer and a parallel bulk leak, the outlet O2 flux is the selective flux plus 0.21 times the leak flux. The exact-arithmetic repro constructs a leaky design and a genuinely improved design with identical outlet O2 flux (1.2 versus an illustrative baseline of 1.0). Their selective fluxes are 0.2 and 1.2, respectively. A comparator using raw outlet O2 passes both; one using selective O2 rejects the leaky design. Neither Docker reproducibility nor a fixed seed resolves this deterministic ambiguity. This is a counterexample to the adequacy of the published criterion, not a claim that a deployed checker accepts the candidate.",
+    "proposed_fix": "State the membrane task explicitly and publish a versioned baseline, operating conditions, and scoring rule in a runnable adapter. If the task is oxygen separation, fix feed composition, temperature, pressures, and active-area normalization; require species-resolved outlet fluxes and a mass balance; score selective O2 flux and enforce explicit outlet purity and leakage limits. If using N2 as a leak tracer, specify and validate the leak composition and correction model rather than assuming all leakage has feed composition. Add a matched-raw-flux regression test that accepts the selective improvement and rejects the leaky candidate."
+  },
+  "references": [
+    "https://doi.org/10.11113/amst.v25n3.217"
+  ],
+  "model_provider": "openai"
+}

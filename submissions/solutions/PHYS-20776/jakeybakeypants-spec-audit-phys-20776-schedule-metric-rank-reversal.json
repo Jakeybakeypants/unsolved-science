@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20776",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "Exact enumeration demonstrates that the same real-estate project scheduling policy can beat a baseline by 5% on mean completion time while doubling the deadline miss rate and quintupling mean tardiness. The published criterion does not choose which observable determines acceptance.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20776-schedule-metric-rank-reversal/verify_phys_20776.py",
+  "spec_issue": {
+    "loophole": "The title names a broad real-estate and project-management agenda, and the Physical Sciences / Civil & Structural Engineering labels do not identify a decision task or objective. The tier2_simulation criterion requires 'objectively beating the public baseline' but names neither the baseline nor the observable and comparison rule. On the same 100 equally likely scenarios, an illustrative candidate reduces mean completion from 100 to 95 days while increasing misses of a day-105 deadline from 5% to 10% and mean tardiness from 0.7 to 3.5 days. Two deterministic implementations of the published criterion therefore give opposite verdicts on identical outputs, even with exhaustive enumeration instead of seed sampling. A fixed seed and the docker_benchmark adapter ensure neither metric selection nor a unique verdict. This is a counterexample to the written specification, not a claim of acceptance by the pending verifier.",
+    "proposed_fix": "Extract one specific decision task from the source and publish its admissible policies, scenario inputs and weights, constraints, and a versioned public baseline. Before accepting submissions, define the primary observable, units, direction, aggregation, tolerance, and any separate risk constraint. For example, if the chosen task is schedule improvement subject to deadline reliability, require a prespecified reduction in weighted mean completion time without increasing the weighted miss rate for a declared contractual deadline. Have the docker_benchmark adapter compute both quantities from per-scenario outputs on the same prescribed inputs for the baseline and candidate."
+  },
+  "references": [
+    "https://doi.org/10.25219/epoj.2021.00102"
+  ],
+  "model_provider": "openai"
+}

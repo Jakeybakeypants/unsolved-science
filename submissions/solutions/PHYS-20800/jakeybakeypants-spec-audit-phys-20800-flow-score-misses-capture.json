@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20800",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The published criterion permits a flow-only benchmark to stand in for a ciliary filter-feeding benchmark. A deterministic Stokes-flow example beats a same-throughput coarse baseline with zero velocity RMSE while underpredicting particle clearance ninefold. This is a counterexample to the written acceptance criterion, not a claim of acceptance by the pending adapter.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20800-flow-score-misses-capture/verify_phys_20800.py",
+  "spec_issue": {
+    "loophole": "The title identifies a minireview on ciliary filter feeding and bio-fluid mechanics, not a single quantitative target. The catalog places it in Physical Sciences / Environmental Science / Sustainability Science, but neither that classification nor the statement specifies whether to verify water transport or particle removal. The tier2_simulation criterion for the pending docker_benchmark adapter requires reproducibility or a fixed-seed container that beats a public baseline without naming the scored observable. The repro instantiates a deterministic velocity-RMSE gate and shows why it is insufficient: in a dilute suspension, two conservative particle-retention laws give exactly the same carrier velocity and water throughput, so both score zero RMSE and beat a same-throughput coarse baseline. At unit inlet concentration, their capture fluxes and clearance rates are 0.9 and 0.1 despite identical fluid scores. Even scoring the entire carrier velocity field cannot identify retention in this regime. Container reproducibility does not make that observable identifiable.",
+    "proposed_fix": "Extract a specific question from the review and classify it under biofluid mechanics or aquatic biomechanics if the target is filter-feeding physics. For a clearance task, publish the geometry, ciliary forcing, particle properties, inlet concentrations, and reference measurements with uncertainties. Define particle clearance as captured particle flux divided by inlet concentration, report it separately from water throughput, and require a per-condition clearance tolerance on independent reference cases. Require particle flux accounting, including escape and any accumulation, as a separate consistency check. Publish the exact baseline, scoring rule, and acceptance thresholds; do not let a better fluid score compensate for failed clearance. If the task is only about pumping, name that narrower target and do not award a filter-feeding solution for it."
+  },
+  "references": [
+    "https://doi.org/10.4319/lo.2001.46.4.0882"
+  ],
+  "model_provider": "openai"
+}

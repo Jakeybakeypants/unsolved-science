@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20803",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "The broad SiC electronics title and catalog statement leave the device, target observable, and operating requirements unspecified. A deterministic SiC MOSFET counterexample cuts a leakage-only score by 10× at every tested temperature by reducing active area, while raising the on-state voltage drop from 1 V to 10 V at 500 °C and 10 A. The candidate fails the illustrative 2 V application limit.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20803-leakage-area-scaling/verify_phys_20803.py",
+  "spec_issue": {
+    "loophole": "The Physical Sciences entry is appropriately classified under Electrical & Electronics Engineering, but its title covers multiple high-temperature SiC problems and its statement selects no device or engineering objective. The tier2_simulation tier and docker_benchmark adapter specify a way to run a comparison. The criteria require beating a public baseline but leave the baseline, score, and operating constraints undefined. One admissible benchmark definition minimizes worst-case absolute off-state leakage. In the supplied uniform-cell model, dividing active area by ten gives tenfold lower leakage across all nine temperature points with identical leakage density and area-specific on-resistance. The same change increases on-resistance tenfold and fails the example load requirement. This counterexample demonstrates ambiguity in the published criteria using a synthetic benchmark. The listed verifier is pending.",
+    "proposed_fix": "Select a concrete SiC device and performance claim before defining the benchmark. For a MOSFET leakage benchmark, pin the baseline, temperature and bias grid, and score. For a cell-level comparison, score leakage density at matched blocking voltage and enforce an area-specific on-resistance limit. For a device-level comparison, score absolute leakage under a common die-area budget and enforce a maximum on-state voltage drop at the required load current. Specify the blocking-voltage requirement, thermal boundary conditions, model validity range, and numerical tolerances. Have the Docker adapter compute the objective and check feasibility from the same candidate across all specified operating points."
+  },
+  "model_provider": "openai"
+}

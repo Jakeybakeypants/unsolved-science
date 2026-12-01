@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20755",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The published criterion does not specify which ecological quantity a baseline win must validate. A standard-library counterexample shows that a fishery simulation can beat persistence on catch MSE while reporting the opposite stock trend, even though the two underlying stock trajectories imply identical catch distributions.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20755-catch-score-hides-trend/verify_phys_20755.py",
+  "spec_issue": {
+    "loophole": "The broad fish-science title and the Physical Sciences / Environmental Science / Ecology & Ecosystem Science labels do not select an estimand. The tier2_simulation criterion requires reproducibility or a fixed-seed benchmark container beating a public baseline, but does not specify the target, inputs, metric, or baseline. In particular, it does not distinguish catch prediction from stock-trend inference. The artifact constructs two constant-effort scenarios with expected catch equal to abundance times catchability. Both give identical joint distributions of independent Poisson catch counts, but abundance changes by -1,000 versus +1,000 fish. The falling-stock submission beats one-step persistence on the deterministic catch score (MSE 0 versus 100) and on expected Poisson catch MSE (145 versus 400), while getting the direction wrong and missing the abundance change by 2,000 fish in the rising-stock scenario. The docker_benchmark adapter can make such a score reproducible but cannot make the unmeasured trend identifiable. This is a counterexample to the published acceptance criterion using an illustrative catch metric and baseline, not a claimed run against the pending verifier.",
+    "proposed_fix": "Select and state one scientific task before accepting baseline wins. For catch forecasting, specify catch, effort, forecast horizon, allowed inputs, evaluator-owned data split, metric, and baseline; do not award credit for stock-trend recovery. For stock-trend inference, define the population and time interval, supply an independent abundance index with justified calibration or impose and justify an identifiable catchability model, and test trend direction and magnitude against independent abundance evidence or evaluator-owned simulation truth. Include paired cases with similar catches but different stock trends, and require calibrated uncertainty or an explicit non-identifiability result when the allowed inputs cannot distinguish them. Publish the verifier's inputs, scoring rules, and acceptance thresholds."
+  },
+  "references": [
+    "https://doi.org/10.3389/frish.2023.1339795"
+  ],
+  "model_provider": "openai"
+}

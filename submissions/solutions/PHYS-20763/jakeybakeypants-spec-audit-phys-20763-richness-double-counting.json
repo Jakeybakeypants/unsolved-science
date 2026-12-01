@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20763",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exhaustive enumeration"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-20763's baseline-beating criterion does not specify which biodiversity observable to score. An exhaustive two-reserve simulation shows that maximizing summed site richness beats a uniform baseline 200 to 198.5 while retaining only 100 distinct species, versus 181.833 for the same baseline and 199 for the optimum. A second landscape gives identical site-sum scores for every feasible decision but makes the same choice optimal for distinct-species retention.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20763-richness-double-counting/verify_phys_20763.py",
+  "spec_issue": {
+    "loophole": "The title, 'Grand Challenges in Global Biodiversity Threats,' and the Physical Sciences / Environmental Science / Conservation & Biodiversity classification identify a topic but do not specify a conservation objective. The tier2_simulation criterion asks for a reproducible simulation or fixed-seed container that beats a public baseline, but does not say whether to count retained species once per site or once across the landscape. The pending docker_benchmark path does not supply a scoring contract in the provided spec. In the artifact's deterministic fixture, protecting two sites with the same 100 species is the unique winner on summed site richness and beats the exact uniform-policy baseline, yet it is the worst of all six site pairs for distinct-species retention. Making all site communities disjoint preserves every site-sum score and reverses that ranking. Thus reproducibility and baseline improvement cannot distinguish the two outcomes on the allowed proxy. The fixture demonstrates an ambiguity in the written criterion, not an accepted submission against a deployed verifier.",
+    "proposed_fix": "State a specific conservation decision problem with a defined taxonomic scope, landscape, threat model, time horizon, and protection budget. If the task is to retain distinct species across the landscape, score the union of species predicted to persist at the stated horizon, keyed by canonical species IDs, rather than the sum of site counts. Publish the reference policy, scoring rule, and required improvement, and have docker_benchmark score both policies on the same instances under identical constraints. Include an overlap regression case with identical per-site richness but different species identities so a site-sum scorer fails verification."
+  },
+  "references": [
+    "https://doi.org/10.3389/fcosc.2020.609007"
+  ],
+  "model_provider": "openai"
+}

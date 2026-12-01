@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20768",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-20768 does not specify what an electrostatic shield must improve to beat the baseline. A deterministic proton-transport example cuts transmitted particle count by 50% while more than tripling absorbed dose in the same water slab. Thus a reproducible count-based benchmark can reward a shield that worsens a protection-relevant endpoint.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20768-transmission-dose-rank-reversal/verify_phys_20768.py",
+  "spec_issue": {
+    "loophole": "The title frames the goal as astronaut health protection, but the tier2_simulation criterion requires only a reproducible simulation or fixed-seed container that beats a public baseline, without naming the observable, scoring geometry, or baseline configuration. These choices can reverse the ranking. In the artifact, an ideal positive 100 MV potential rejects the 90 MeV protons and slows the 110 MeV protons to 10 MeV. Relative to the same unpowered geometry, half as many protons reach the scoring slab, but their greater energy loss in that slab more than triples absorbed dose. Both scores use the same incident particles and the same scoring mass. This is a counterexample to using transmission as a protection metric, not a claim of flight feasibility or a demonstrated pass against deployed code. The listed docker_benchmark verifier path is pending; containerization and fixed seeds would make either ranking reproducible without deciding which ranking is scientifically valid. Physical Sciences and Engineering are reasonable broad labels, but aerospace engineering or space radiation physics is a better fit than Civil & Structural Engineering.",
+    "proposed_fix": "Define the simulation target before enabling the adapter. Publish a versioned baseline and matched incident spectra, species, angular distributions, exposure normalization, scoring geometry, and scoring masses. Specify an explicit health-relevant dose endpoint, including the applicable radiation weighting, and constrain organ-level regressions rather than accepting a lower transmitted count as a substitute. Require powered and baseline runs to use the same exposure, transport settings, and scoring protocol, with secondary radiation included and a predefined improvement margin and uncertainty rule. Fix admissible field, voltage, geometry, and resource limits if the claim is about a feasible shield. Add the rank reversal as a regression test for metric selection. Keep the simulation tier for the defined benchmark, but do not treat a container pass as evidence of flight readiness."
+  },
+  "references": [
+    "https://openalex.org/W2514857346"
+  ],
+  "model_provider": "openai"
+}

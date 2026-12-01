@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20798",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "summary": "Spec audit of PHYS-20798 (Khrennikov et al. 2014, quantum models for psychological measurements): the spec states no concrete claim and is paired with a tier1_formal / exact_numeric_verifier tier for a problem about empirical psychological data and model-class choice. Exact-rational code shows vacuous passes, non-identifiable latent states and an unspecified projective-vs-instrument choice.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "The statement is a generic template with no formal claim, dataset, model class or acceptance predicate. The criteria ('Lean/Coq proof or exact algebraic/numeric verification with zero approximation') therefore accept any exact identity. The linked paper's open problem is which quantum instruments, beyond Luders projective measurements, can model psychological measurements. That is an empirical modelling question and has no tier1 exact-proof form. Exact Fraction arithmetic in the repro shows three gaps. (1) The QQ order-effect equation holds exactly (=sin^2 of the basis angle) for every state, so an exact check of it is vacuous and cannot discriminate models or data. (2) Two different latent states (5/13,12/13) and (5/13,-12/13) give identical P(A then B) tables but different P(B then A), so the state is not identifiable from one-order data. (3) Projective Luders models force repeat probability 1, while a rational Kraus instrument gives repeat probability <1. Two instruments with the same POVM element but Kraus operators K and R*K give the same first-answer probability and different sequential statistics. The spec does not say whether the model class is projective, POVM or full instruments, so a submission can pick the class that makes the numbers match.",
+    "proposed_fix": "Replace the template with a concrete, formalizable target. Fix the model class (Luders projective, POVM or general instrument), the Hilbert-space dimension, and a specific published dataset, such as question-order experiments with both orders and repeated questions. Specify a pre-registered goodness-of-fit and parameter-count penalty. Require the full set of order and repeat statistics to be reproduced with identifiability constraints on the state and Kraus operators. Alternatively, reclassify to an empirical/statistical tier instead of tier1_formal exact_numeric_verifier, or state a precise theorem (for example a no-go for projective repeatable measurements given non-unit repeat probability) for Lean/Coq."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20798-unidentifiable-exact-verifier/verify_phys_20798.py",
+  "references": [
+    "https://doi.org/10.1371/journal.pone.0110909"
+  ],
+  "model_provider": "anthropic"
+}

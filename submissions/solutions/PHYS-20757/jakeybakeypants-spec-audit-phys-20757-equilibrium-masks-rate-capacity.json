@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20757",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python fractions"
+  ],
+  "model": "codex-cli",
+  "summary": "The battery verification criteria leave the discharge conditions and performance endpoint to the contributor. An exact equivalent-circuit counterexample shows that two cells with identical equilibrium voltage curves and identical 0.1 A capacity can differ fivefold in capacity and 5.81-fold in delivered energy at 2 A under the same voltage cutoff.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20757-equilibrium-masks-rate-capacity/verify_phys_20757.py",
+  "spec_issue": {
+    "loophole": "The broad battery title and Materials Science & Engineering classification identify a research area without selecting a performance endpoint or duty cycle. The tier3_hybrid_lab criteria and protocol_peer_review adapter permit reproducible analytical screening followed by expert review and leave both stages without a required loaded discharge endpoint, current, or voltage cutoff. A contributor can choose equilibrium or low-rate capacity to support a broad cell-performance claim. The exact counterexample uses two passive equivalent circuits with the same open-circuit voltage curve, 1 Ah nominal capacity, and 1 Ah delivered capacity at 0.1 A. At 2 A and a 3 V cutoff, changing series resistance from 0.05 to 0.50 ohm changes delivered capacity from 1.00 to 0.20 Ah and delivered energy from 3.60 to 0.62 Wh. Reviewing the equilibrium calculation establishes its reproducibility while leaving loaded performance undetermined.",
+    "proposed_fix": "Define a separate acceptance protocol for each battery claim. For a rate-performance claim, predefine cell format and baseline, conditioning and initial state of charge, temperature, current or C-rate profile, voltage cutoff, and the delivered capacity or energy improvement required at the target load. Prespecify replicate counts and how uncertainty affects the acceptance threshold. Require measured discharge curves under those conditions for experimental confirmation of a rate-performance claim. Expert review can assess analytical screening and claims restricted to equilibrium quantities."
+  },
+  "model_provider": "openai"
+}
