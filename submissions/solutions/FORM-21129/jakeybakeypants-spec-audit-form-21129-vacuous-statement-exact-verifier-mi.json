@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21129",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21129 ('Further investigation On an open problem of Zhang and Xu', Analysis & PDEs): the statement is a generic catalog template that states no concrete mathematical problem, and the tier1_formal tier is paired with an exact_numeric_verifier adapter whose criteria define no input schema or target predicate.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "The FORM-21129 statement is a boilerplate template ('Peer-reviewed open frontier (2017, 0 citations)...') with no formulated open problem from the source paper (doi 10.21136/mb.2017.0017-16): no objects, quantifiers or target inequality. The verification criteria ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation') give no payload schema or predicate to check, so any exact rational payload satisfies 'exact numeric verification'. The tier1_formal tier is also mismatched with the exact_numeric_verifier adapter: an analysis claim quantified over reals/functions cannot be certified by finitely many exact numeric checks (the repro shows a false universal claim passing 40/40 exact checks). The verifier_repo is also 'pending', so nothing enforces correctness.",
+    "proposed_fix": "Extract the concrete open problem from the source paper into a precise theorem statement (objects, hypotheses, target conclusion), and require a Lean 4 proof checked against a fixed statement file with no sorry/axioms beyond the standard ones. Drop exact_numeric_verifier unless a defined payload schema and decidable predicate (e.g. an explicit counterexample checked in rational arithmetic) are specified."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21129-vacuous-statement-exact-verifier-mi/verify_form_21129.py",
+  "references": [
+    "https://doi.org/10.21136/mb.2017.0017-16"
+  ]
+}

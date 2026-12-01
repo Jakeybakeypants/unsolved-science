@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21177",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21177 (Nonlocally Related PDE Systems: History, Recent Developments, and Open Problems): the entry has no concrete target, so its exact_numeric_verifier criteria are vacuous and accept any true exact identity. Tier1_formal (Lean/Coq) also mismatches the numeric adapter.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21177-vacuous-exact-verifier-no-target/verify_form_21177.py",
+  "spec_issue": {
+    "loophole": "FORM-21177 wraps a survey-style OpenAlex record (2014, 0 citations) with a generic template statement that names no PDE system, conservation law, potential system, claimed quantity, reference value or input schema. Its criteria ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation') are not tied to any problem content, so an exact comparator accepts any true exact identity (e.g. 1/2+1/3=5/6 or 2*2=4) as a valid submission, which the attached repro demonstrates. Additionally, tier1_formal promises machine-checked Lean/Coq proofs, but the adapter exact_numeric_verifier compares numbers and cannot elaborate a proof, so the tier, adapter and criteria disagree; the statement is identical template text for any Analysis & PDEs entry.",
+    "proposed_fix": "Replace the survey summary with one concrete open problem from the source (an explicit PDE system and a precise claim, e.g. existence or nonexistence of a nonlocally related system with a specified property), and define a verifier input schema with a fixed target. Either set the adapter to a Lean/Coq proof checker against a pinned theorem statement, or define the exact numeric check against a stated reference value. Add a rejection test for unrelated trivial identities."
+  },
+  "references": [
+    "https://openalex.org/W2337094819"
+  ]
+}

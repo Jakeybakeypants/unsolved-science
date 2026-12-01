@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21123",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21123 (JRSJ 2018 robotics RL paper): the statement is a generic template with no concrete problem, and the tier1_formal / exact_numeric_verifier pairing is mismatched with an empirical RL-control topic, so any tautology passes and seed-selected returns can be gamed.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "FORM-21123 states no concrete claim: the statement is a catalog template ('Peer-reviewed open frontier... Ready for anti-loophole formalization'). The verification pairs tier1_formal and exact_numeric_verifier ('zero approximation') with a source on reinforcement-learning control policies for robotics, an inherently empirical, stochastic topic with no exact algebraic target. With no target quantity, a trivially true exact identity (e.g. 1/3 == 2/6) satisfies the criteria and passes. If instead a policy-return claim is submitted, exact equality is unattainable across seeds and best-of-N seed selection inflates the reported return (demonstrated in the repro: spread across seeds and best-of-200 inflation over the true mean). The domain/field mapping (Formal Sciences, Robotics subfield) also conflicts with the empirical nature of the source, and the verifier_repo is 'pending'.",
+    "proposed_fix": "Replace the template with a concrete, self-contained formal statement extracted from the source (e.g. a specific convergence or optimality theorem for the control policy with fixed definitions), or reclassify to an empirical tier with a defined simulator, held-out seeds, fixed confidence-interval metric, and baseline. Until a concrete target exists, the exact_numeric_verifier must require the payload to reference the specific target quantity rather than accept arbitrary identities."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21123-vacuous-exact-verifier/verify_form_21123.py",
+  "references": [
+    "https://doi.org/10.7210/jrsj.36.597"
+  ]
+}

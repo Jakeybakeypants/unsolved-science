@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21170",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-21170 is correctly classified as Number Theory, but its tier1_formal entry neither states the theorem nor distinguishes exact finite enumeration from a certificate of infinitude. The repro demonstrates that an exhaustive, zero-error check can agree on all 9,590 accepted triples through 100,000 while leaving finite and infinite completions indistinguishable.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21170-finite-prefix-infinity-gap/verify_form_21170.py",
+  "spec_issue": {
+    "loophole": "The title refers to infinite sets of prime triplets, but the statement gives neither the defining relation nor the quantified proposition. The exact_numeric_verifier is marked pending, and the criteria allow exact numeric verification without specifying what would make a bounded computation sufficient for an unbounded claim. For any cutoff B, the complete exact truth table of a relation R on prime triples with maximum coordinate at most B is also the truth table of two completions: keep those rows and reject every triple above B, or keep those rows and accept all consecutive prime triples above B. One completion is finite and the other infinite. The script instantiates this with capped and uncapped consecutive-prime triples: the full lists agree through 100,000, then diverge on extending the range. This proves a gap in the published acceptance specification, not acceptance by a deployed verifier or a counterexample to the paper.",
+    "proposed_fix": "Extract and state the source theorem explicitly, including the prime-triplet relation, ordering and distinctness conventions, what constitutes a family if relevant, and the exact quantifiers. For tier1_formal, bind acceptance to a checked proof of that statement or an exact certificate with a proved implication to it. If a finite computation suffices via a mathematical reduction, specify and verify the reduction and its completeness bound; otherwise record finite enumerations as bounded milestones rather than solutions."
+  },
+  "references": [
+    "https://openalex.org/W24200660"
+  ],
+  "model_provider": "openai"
+}
