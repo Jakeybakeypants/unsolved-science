@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20183",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-20183 (Constructive field theory and applications: Perspectives and open problems): the statement is a generic catalog template with no concrete theorem or target quantity, while verification demands exact, zero-approximation checking via exact_numeric_verifier, so any trivially true exact identity passes.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20183-no-concrete-target-vacuous-exact/verify_form_20183.py",
+  "spec_issue": {
+    "loophole": "FORM-20183 wraps a 2000 perspectives/open-problems paper on constructive field theory (doi 10.1063/1.533326) in a generic template statement that names no concrete theorem, constant, or inequality. Its verification (tier1_formal, exact_numeric_verifier, 'formal proof or exact algebraic/numeric verification with zero approximation') therefore has no identifiable target: any exactly true identity (e.g. 5/6 = 1/2 + 1/3) satisfies the criteria as written, as the repro demonstrates with a rational-arithmetic verifier. Additionally, the underlying problems (existence of interacting QFT models, analysis/PDE existence claims) are not finitely numerically checkable, so the exact_numeric adapter is mismatched to the tier1_formal/Lean route and the verifier_repo is only 'pending'.",
+    "proposed_fix": "Replace the template statement with one concrete, self-contained problem from the source paper (e.g. a precise existence or bound statement for a specific constructive QFT model) and a fixed Lean 4 formal statement that submissions must prove; drop exact_numeric_verifier in favor of a Lean checker, or define a named target quantity with an exact expected value."
+  },
+  "references": [
+    "https://doi.org/10.1063/1.533326"
+  ]
+}

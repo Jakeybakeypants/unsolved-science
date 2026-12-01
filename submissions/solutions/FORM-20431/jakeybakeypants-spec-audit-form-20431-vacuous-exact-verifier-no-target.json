@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20431",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-20431 (Billiard dynamics survey, 2011): the statement is a generic template naming no concrete open problem, and the tier1_formal / exact_numeric_verifier criteria have no target claim, so trivial exact identities pass. A repro script demonstrates this.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20431-vacuous-exact-verifier-no-target/verify_form_20431.py",
+  "spec_issue": {
+    "loophole": "FORM-20431 wraps a broad survey ('Billiard dynamics: a survey with the emphasis on open problems') with a generic template statement and no concrete, checkable open problem. The criteria ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation') define no target statement, parameters, or acceptance predicate. A verifier implementing them accepts any exact identity (1==1, or the textbook square-billiard unfolding closed-orbit length 4(p^2+q^2)) and accepts the same payload for any problem id, so a trivial submission would satisfy the spec. There is also a tier/adapter mismatch: tier1_formal promises Lean/Coq proofs, while exact_numeric_verifier compares only exact numbers and cannot validate a proof. The attached script demonstrates the vacuous acceptance.",
+    "proposed_fix": "Select one concrete open problem from the survey (for example, a specific conjecture on periodic orbits or ergodicity of a named billiard table) and state it formally. Define a verifier input schema binding the submission to that statement (table geometry, parameters, claim), and require a Lean 4 proof checked against a fixed theorem statement. Alternatively, restrict the adapter to a finite exact counterexample search with a specified predicate. Align tier and adapter, and reject payloads not tied to the target."
+  },
+  "references": [
+    "https://doi.org/10.20537/nd1103006"
+  ]
+}

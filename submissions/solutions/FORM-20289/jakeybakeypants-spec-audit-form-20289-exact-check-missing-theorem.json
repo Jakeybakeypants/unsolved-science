@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20289",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions.Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-20289 specifies exact arithmetic but not the theorem to verify. The repro gives two positive rational recurrences with identical exact equilibrium traces: one converges to 7/4 from every positive initial pair, while the other has a positive 2-cycle with gap 2.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20289-exact-check-missing-theorem/verify_form_20289.py",
+  "spec_issue": {
+    "loophole": "The title 'Open problems and conjectures: On the recursive sequence' and the catalog statement do not identify a recurrence or a numbered conjecture. Formal Sciences / Mathematics / Dynamical Systems is consistent with the topic, but it does not specify the parameter domain, initial conditions, or conclusion. The tier1_formal criterion permits zero-approximation algebraic or numeric verification via an exact_numeric_verifier, yet never states which proposition the artifact must certify. The repro uses two illustrative completions of the catalog text, not claimed transcriptions of the source paper: both give zero error for 128 exact equilibrium updates, and both would give the same equilibrium trace for any number of updates. Nevertheless, an exact contraction certificate proves global convergence for the first, and two exact transition equalities prove a perpetual positive 2-cycle for the second. An exact orbit check can therefore establish a true but strictly weaker claim without settling global convergence. This is a defect in the published acceptance criteria, not a claim that the pending adapter was run or accepted a submission.",
+    "proposed_fix": "Identify the specific conjecture from the DOI and publish its full recurrence, parameter ranges, admissible initial states, handling of zero denominators, and quantified conclusion. If multiple conjectures are intended, give each a separate verification target. For tier1_formal, bind the Lean or Coq theorem statement to that target, or define an exact certificate format and a checker whose acceptance implies the full statement. Allow finite orbit evidence only for claims it logically certifies, such as an admissible exact counterexample cycle against a universal convergence claim."
+  },
+  "references": [
+    "https://doi.org/10.1080/10236190108808283"
+  ],
+  "model_provider": "openai"
+}

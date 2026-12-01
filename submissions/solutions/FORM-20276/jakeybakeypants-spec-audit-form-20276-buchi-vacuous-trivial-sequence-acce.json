@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20276",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-20276 (survey on Buchi's problem): the statement is a generic template with no concrete problem, and the paired exact_numeric_verifier criteria admit vacuous trivial Buchi sequences of any length. A repro demonstrates this.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20276-buchi-vacuous-trivial-sequence-acce/verify_form_20276.py",
+  "spec_issue": {
+    "loophole": "FORM-20276 wraps a survey of Buchi's problem (squares sequences with second difference 2, x_{i+2}^2 - 2x_{i+1}^2 + x_i^2 = 2) but states no concrete problem: no target length n, no non-triviality condition, no conjecture. The tier1_formal / exact_numeric_verifier criteria ('formal proof or exact numeric verification') therefore have nothing to check. Any exact check of the recurrence alone accepts trivial sequences x_i = x + i of arbitrary length (verified for n up to 5000), which carry no information about Buchi's problem. Non-trivial examples exist for small n (length 3), so a verifier also cannot assume non-triviality implicitly. The adapter is also a mismatch: exact numeric checking can only validate finite examples, while the open question (existence of a bound M beyond which only trivial sequences exist, a universal statement) needs a formal proof tier.",
+    "proposed_fix": "Replace the survey summary with one concrete statement, e.g. 'prove that for n >= M every integer sequence of length n satisfying the Buchi recurrence is trivial (|x_i| = |x + i|)', or 'exhibit a non-trivial Buchi sequence of length n=<fixed value>'. Specify the non-triviality predicate and fixed n, and use a Lean 4 statement with a formal-proof adapter for the universal claim, reserving exact_numeric_verifier for explicit finite witnesses."
+  },
+  "references": [
+    "https://doi.org/10.1007/s10958-010-0181-x"
+  ]
+}
