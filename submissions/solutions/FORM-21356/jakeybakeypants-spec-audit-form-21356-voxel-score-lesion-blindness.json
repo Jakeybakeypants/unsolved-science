@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21356",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-21356 specifies exact arithmetic but not what counts as success in 3D MS lesion segmentation. On the same reference mask, two predictions have identical voxel confusion counts, exact Dice of 100/101, and 11 predicted components each, yet detect 11 of 11 versus 1 of 11 reference lesions. Predicting only the largest lesion raises exact Dice to 200/201 while still missing ten lesions.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21356-voxel-score-lesion-blindness/verify_form_21356.py",
+  "spec_issue": {
+    "loophole": "The title identifies an empirical medical-image segmentation task within computer vision, but the Formal Sciences entry provides only tier1_formal and an exact_numeric_verifier with a pending repository path. Its zero-approximation criterion specifies how a quantity might be checked, not which quantity or dataset determines acceptance. The repro demonstrates a concrete consequence: an exact voxel Dice implementation, even supplemented by predicted lesion count, cannot distinguish a mask that localizes every lesion from one that misses ten small lesions and places ten false lesions elsewhere. Exact Dice alone strictly prefers a third mask that simply omits those ten lesions. The repro establishes ambiguity in the published specification, not acceptance by a deployed verifier or a claim about the source challenge's original scoring.",
+    "proposed_fix": "Specify the empirical task and evaluation dataset by version, including input sequences, reference masks, evaluation region, and patient-level split. Freeze submissions before scoring against withheld labels. Predeclare voxel overlap and separate lesion-level acceptance criteria that penalize missed and spurious lesions, including a small-lesion stratum. Define connectivity, matching rule, physical size cutoffs, empty-mask handling, patient aggregation, and thresholds. Use an empirical verification tier for claims about segmentation performance; exact rational arithmetic can still be used to check scores on fixed masks. Reserve tier1_formal for a separately stated mathematical claim with explicit hypotheses."
+  },
+  "references": [
+    "https://doi.org/10.54294/lmkqvm"
+  ],
+  "model_provider": "openai"
+}

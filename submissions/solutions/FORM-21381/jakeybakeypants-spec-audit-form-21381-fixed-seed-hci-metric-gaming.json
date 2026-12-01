@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21381",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-21381 ('Grand challenges for HCI researchers'): identifies critical specification gaps including an unoperationalized broad survey statement, domain/tier mismatch (HCI placed under Formal Sciences with local docker_benchmark simulation and a pending verifier), fixed-seed benchmark overfitting, and unconstrained single-metric gaming.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21381-fixed-seed-hci-metric-gaming/verify_form_21381.py",
+  "spec_issue": {
+    "loophole": "FORM-21381 has four interlocking specification loopholes. First, it wraps a broad multi-topic HCI position paper (DOI 10.1145/2977645, 'Grand challenges for HCI researchers') using a generic template without defining any concrete task, dataset, user model, or quantitative acceptance threshold. Second, it misclassifies Human-Computer Interaction under Formal Sciences with tier2_simulation and contributor_local execution while pointing to an unimplemented verifier (verifiers/pending/form-21381). Third, verification.criteria explicitly accepts a 'fixed-seed benchmark container objectively beating the public baseline', allowing a policy to memorize the exact sequence of a fixed seed (e.g. seed=42, achieving >45% apparent speedup while degrading >25% on unseen seeds). Fourth, without multi-objective usability constraints (bounding error rate, confirmation fidelity, or cognitive load alongside completion time), a degenerate auto-accept policy can beat raw speed baselines by >65% while suffering >50% task errors.",
+    "proposed_fix": "Replace the generic template with a concrete, self-contained HCI benchmark task extracted from 10.1145/2977645 (e.g. adaptive user-interface optimization or human-in-the-loop decision support), reclassify from Formal Sciences to Computer Science / Human-Computer Interaction (with human-subject empirical validation or calibrated user simulation), require evaluation over a held-out multi-seed distribution in a frozen non-local verifier repo rather than a single contributor-local fixed seed, and enforce joint multi-objective criteria (task completion time/throughput bounded by strict maximum error-rate and cognitive-load constraints)."
+  },
+  "references": [
+    "https://doi.org/10.1145/2977645"
+  ]
+}

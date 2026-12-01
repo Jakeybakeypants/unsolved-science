@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21313",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-21313 ('On the open problem OQ. 580'): the catalog entry omits any mathematical conjecture or acceptance predicate, leaves the verifier pending, and pairs tier1_formal with exact_numeric_verifier plus a disjunctive verification criterion that admits false-positive finite numeric verification and float64 geometry errors.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21313-unformalized-spec-tier-mismatch/verify_form_21313.py",
+  "spec_issue": {
+    "loophole": "FORM-21313 has three compounding specification flaws. First, the catalog statement is a generic placeholder referencing a 2001 paper titled 'On the open problem OQ. 580' (OpenAlex W2258381557) without stating any mathematical conjecture, domain, variables, or acceptance predicate, while verification.verifier_repo is still 'verifiers/pending/form-21313'—making vacuous or off-target submissions indistinguishable from valid solutions. Second, verification.tier is 'tier1_formal', which requires a machine-checked formal proof, yet verification.adapter is 'exact_numeric_verifier' (a numerical evaluator rather than a Lean 4 or Coq kernel) and verification.criteria permits a disjunctive escape hatch ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'). Third, as demonstrated quantitatively by verify_form_21313.py, substituting finite exact-numeric verification for formal proof allows false universal claims to pass 250,000/250,000 exact checks with zero approximation (e.g., 991*n^2 + 1 non-square until the 29-digit counterexample), while floating-point numeric evaluation on Geometry & Topology predicates violates 'zero approximation' via catastrophic cancellation (misclassifying 1000/1000 non-degenerate triangles with exact determinant -1 as collinear 0.0, and rejecting exact identities like 1/10 + 2/10 - 3/10 = 0 due to 5.551e-17 float64 residuals).",
+    "proposed_fix": "Extract the exact mathematical statement of OQ. 580 and its target result from OpenAlex W2258381557 into a self-contained formal problem statement (and verify it is still open rather than already solved by the 2001 note), replace the pending 'exact_numeric_verifier' adapter with a genuine formal proof adapter (e.g., Lean 4 or Coq theorem signature) matching 'tier1_formal', and remove the disjunctive 'or exact algebraic/numeric verification' clause so universal claims cannot be passed via finite numeric sampling or floating-point arithmetic."
+  },
+  "references": [
+    "https://openalex.org/W2258381557"
+  ]
+}

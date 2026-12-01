@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21341",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-21341 ('On the open problem OQ. 539'): the catalog entry omits any mathematical problem statement (0 predicate tokens in boilerplate statement), pairs tier1_formal with an unimplemented exact_numeric_verifier (verifiers/pending/form-21341), and allows a disjunctive 'or' criterion where finite exact numeric checks bypass formal Lean 4/Coq proof.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21341-oq539-formal-verifier-mismatch/verify_form_21341.py",
+  "spec_issue": {
+    "loophole": "FORM-21341 has four compounding specification defects. (1) Unspecified problem & unidentifiable target: `title` ('On the open problem OQ. 539') references a secondary paper on an unquoted external problem OQ. 539, while `statement` is a 146-character generic catalog template containing zero mathematical variables, quantifiers, domains, or acceptance predicates, and `verifier_repo` points to an unimplemented placeholder (`verifiers/pending/form-21341`). (2) Tier/adapter mismatch and quantifier-collapse bypass: `verification.tier` is `tier1_formal`, yet `verification.adapter` is `exact_numeric_verifier` (also mandated by `agent_prompt_hint`), and `verification.criteria` uses a disjunctive `or` ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'). A finite exact-arithmetic check cannot establish a universally quantified theorem and passes with 100.000000% exact accuracy on false universal conjectures whose counterexamples lie outside the finite test bound (demonstrated quantitatively in `verify_form_21341.py` across 339,745,950 exact integer quadruples for a^4 + b^4 + c^4 != d^4 where the counterexample d = 422481 lies beyond d <= 300). (3) Ill-posed 'zero approximation' numeric criterion for Geometry & Topology: continuous geometric and topological invariants involving irrationals/transcendentals (e.g., sqrt(2), pi) fail exact equality under IEEE-754 floats and cannot be represented in Q without approximation unless an exact symbolic extension or formal proof checker is specified.",
+    "proposed_fix": "Extract the exact mathematical statement of OQ. 539 (and the specific open claim addressed in OpenAlex W2479990579) with explicit domains, quantifiers, and target definitions into `statement`. Remove the disjunctive `exact_numeric_verifier` bypass from `tier1_formal` criteria: require a machine-checked Lean 4 or Coq proof artifact for universally quantified claims, or if a finite/exact computational problem (e.g., exact counterexample or finite rational/symbolic invariant) is intended, specify an implemented verifier repo, explicit symbolic algebraic representation (e.g., exact field extension Q(alpha) or integer/rational schema), and change `verification.tier` to match the adapter."
+  },
+  "references": [
+    "https://openalex.org/W2479990579"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21344",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of FORM-21344 ('On the open problem OQ. 469'): the entry omits any mathematical statement, leaves verification at verifiers/pending/form-21344 with contributor-local execution, and pairs tier1_formal with exact_numeric_verifier via an 'or' clause that lets finite exact-rational checks substitute for universal formal proof.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21344-tier1-exact-numeric-mismatch/verify_form_21344.py",
+  "spec_issue": {
+    "loophole": "FORM-21344 exhibits three coupled specification defects. First, there is a tier/verifier mismatch: verification.tier is 'tier1_formal' (intended for machine-checked universal proofs), yet verification.adapter is 'exact_numeric_verifier' and verification.criteria states 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. That disjunctive 'or' allows finite exact-numeric checks to substitute for a formal proof; as verify_form_21344.py demonstrates using exact Fraction arithmetic, a universal geometric/polynomial claim can pass 16,641/16,641 (100.00%) exact rational Farey-grid tests (F_20 x F_20) with zero approximation while failing at an unsampled rational point (239/338, 265/306). Second, the catalog statement is a generic 156-character placeholder containing zero mathematical symbols, quantifiers, or claims defining OQ. 469 (and the title 'On the open problem OQ. 469' refers to a commentary rather than a self-contained problem). Third, verifier_repo points to 'verifiers/pending/form-21344' with compute_runs_on='contributor_local' and agent_prompt_hint instructing contributors to extract their own verifiable statement, enabling any solver to verify a self-selected tautology with zero error.",
+    "proposed_fix": "Replace the generic placeholder statement with the exact, self-contained mathematical formulation of OQ. 469 from https://openalex.org/W2552137906 (including explicit domain, quantifiers, and target claim). Remove the 'or exact algebraic/numeric verification' bypass from verification.criteria, align verification.adapter with a Lean 4 or Coq proof-checking adapter (not exact_numeric_verifier) to match tier1_formal, and implement a pinned, non-pending verifier in verifiers/form-21344 that rejects finite-instance numeric verification as a substitute for universal proof."
+  },
+  "references": [
+    "https://openalex.org/W2552137906"
+  ],
+  "model_provider": "google"
+}

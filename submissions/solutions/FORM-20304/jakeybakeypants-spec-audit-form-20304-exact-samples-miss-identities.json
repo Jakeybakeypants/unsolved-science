@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20304",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "FORM-20304 uses a broad functional analysis and function theory title and states no target theorem. Its tier1_formal criteria permit exact numeric verification without specifying what makes that verification sufficient. The repro gives a rational polynomial that matches the zero function at all 65 exact test points yet differs by 1 at an interior point.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20304-exact-samples-miss-identities/verify_form_20304.py",
+  "spec_issue": {
+    "loophole": "The Mathematics entry under Analysis & PDEs supplies neither a specific conjecture nor its function class, hypotheses, and quantifiers. The tier1_formal criteria allow an exact_numeric_verifier but impose only arithmetic exactness on that route. For a universal function identity, a verifier that checks zero residual at finitely many points can satisfy the stated exactness requirement while accepting a false identity. For any finite set of sample points, the polynomial formed by multiplying the corresponding linear factors vanishes at every sample. Scaling it to equal 1 at an unsampled point gives a counterexample with sup-norm error at least 1. The script demonstrates this with 65 exact rational comparisons. It tests a verifier permitted by the written criteria. The supplied repo path is pending, so acceptance by a deployed verifier is untested.",
+    "proposed_fix": "Give each selected source conjecture its own self-contained statement with a specified function space, domain, hypotheses, quantifiers, and conclusion. For tier1_formal, require a Lean 4 or Coq proof of the designated theorem or an exact certificate whose checked conditions are proved to imply that theorem. If finite evaluations are part of the certificate, state and verify the hypotheses that make them decisive. For a polynomial identity, this can be a certified degree bound on the difference and more distinct evaluation points than that bound."
+  },
+  "model_provider": "openai"
+}

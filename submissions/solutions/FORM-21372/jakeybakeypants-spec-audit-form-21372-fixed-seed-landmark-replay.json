@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21372",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python standard library"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "A synthetic heritage landmark-registration benchmark demonstrates that a row-index answer table can reproducibly beat a public baseline with zero error while ignoring all observations. On 16 unseen seeds, replay exceeds 500 mm RMSE while the baseline stays at or below 10 mm. This is a counterexample to the published acceptance criteria, not a test of a deployed verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21372-fixed-seed-landmark-replay/verify_form_21372.py",
+  "spec_issue": {
+    "loophole": "The title names a broad cultural-heritage HCI agenda within Formal Sciences, but the statement does not select a task or define an evaluation population. The tier2_simulation criteria permit a reproducible fixed-seed container that beats a public baseline without requiring that scored cases or labels be withheld. In one admissible benchmark design, a known seed determines both landmark positions and row order, so a container that returns training-fixture answers by row index scores zero error without using its inputs. The same method fails when only the seed changes. The docker_benchmark adapter can reproduce the score, but reproducibility does not distinguish replay from a method that estimates landmark positions from observations. The verifier path is marked pending; this audit demonstrates a gap in the written criteria rather than asserting that an existing implementation is exploitable.",
+    "proposed_fix": "Choose a specific heritage task and publish its input and output contract, target scene distribution, metric and units, baseline version, aggregation rule, and required improvement margin. Keep the public fixed-seed fixture as a development test. Score a frozen container on independent cases generated from verifier-controlled seeds after the container is committed. Pass observations only, and keep seed metadata, case labels, and scoring outside the container. Compare the submission and baseline on the same held-out scenes. Limit the tier2_simulation claim to the simulated task; claims about visitor learning, usability, or accessibility require separate evidence."
+  },
+  "references": [
+    "https://doi.org/10.1080/10447318.2025.2475996"
+  ],
+  "model_provider": "openai"
+}

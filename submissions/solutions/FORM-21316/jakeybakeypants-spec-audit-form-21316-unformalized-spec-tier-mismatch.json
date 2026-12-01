@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21316",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of FORM-21316 ('On the open problem OQ. 482, II'): the catalog entry omits the mathematical statement of OQ. 482, points to an unimplemented pending verifier, and pairs tier1_formal with exact_numeric_verifier criteria that allow false universal claims to pass finite exact-arithmetic checks.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21316-unformalized-spec-tier-mismatch/verify_form_21316.py",
+  "spec_issue": {
+    "loophole": "FORM-21316 has three concrete specification loopholes. (1) Missing mathematical problem statement: the title ('On the open problem OQ. 482, II') refers to an external follow-up commentary on an unstated problem OQ. 482, while `statement` is a generic catalog placeholder ('Peer-reviewed open frontier (2001, 0 citations) in Mathematics › Geometry & Topology...') containing zero equations, variables, domains, or quantifiers, and `agent_prompt_hint` admits no verifiable statement has been extracted yet. (2) Unimplemented verifier & unconstrained acceptance: `verification.verifier_repo` is `verifiers/pending/form-21316` and `compute_runs_on` is `contributor_local`, so any arbitrary exact identity satisfies the literal criteria without addressing OQ. 482. (3) Tier/adapter/criteria mismatch: `verification.tier` is `tier1_formal` (formal proof), but `verification.adapter` is `exact_numeric_verifier` and `verification.criteria` accepts 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. In Geometry & Topology, universally quantified claims cannot be established by finite exact-arithmetic checks: the attached script demonstrates with zero-approximation `Fraction`/integer arithmetic that false conjectures pass 5/5 exact integer checks (Moser's circle formula failing at n=6: 31 != 32) and 6,887 consecutive exact rational checks for q<=150 (min value 1.875e-9 > 0, failing at 577/408 with -6.391e-11 < 0).",
+    "proposed_fix": "1. Extract the exact mathematical statement, variables, domain, and quantifier structure of OQ. 482 from the source paper (https://openalex.org/W2465486836) into `statement` and confirm whether Geometry & Topology is the true subfield or whether OQ. 482 belongs to Inequalities / Number Theory. 2. Align `verification.tier`, `verification.adapter`, and `verification.criteria`: require a machine-checked formal proof (Lean 4 / Coq) for universally quantified theorems under `tier1_formal` (removing the 'or exact algebraic/numeric verification' loophole), or restrict `exact_numeric_verifier` strictly to disproving a conjecture via an explicit exact counterexample or verifying a concrete finite/computable invariant. 3. Implement and pin the concrete verifier under `verifiers/` before accepting solutions."
+  },
+  "references": [
+    "https://openalex.org/W2465486836"
+  ],
+  "model_provider": "google"
+}

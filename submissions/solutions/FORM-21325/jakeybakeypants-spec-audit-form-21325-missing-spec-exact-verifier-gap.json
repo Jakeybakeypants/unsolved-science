@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21325",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-21325 ('On the open problem OQ. 511'): the catalog statement contains zero mathematical predicates or formal targets, verifier_repo points to an unimplemented pending path with contributor-local execution, and criteria allow finite exact numeric checks under exact_numeric_verifier to substitute for a tier1_formal proof.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21325-missing-spec-exact-verifier-gap/verify_form_21325.py",
+  "spec_issue": {
+    "loophole": "FORM-21325 has three compounding specification defects. First, the catalog statement ('Peer-reviewed open frontier (2001, 0 citations) in Mathematics > Geometry & Topology') contains zero mathematical symbols, equations, quantifiers, or target predicates defining OQ. 511, leaving the formal claim completely unspecified. Second, verification.verifier_repo is 'verifiers/pending/form-21325' and compute_runs_on is 'contributor_local', meaning no authoritative verifier or pinned theorem target exists; a contributor can define any trivial or altered sub-problem locally and report exact verification. Third, verification.tier is 'tier1_formal' while verification.adapter is 'exact_numeric_verifier' and criteria explicitly accept 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. As demonstrated in the repro script using exact Fraction arithmetic, checking a false universal inequality P(x) = (53x - 101)^2 - 1/5000 > 0 across all 3000+ reduced rationals p/q in [0, 4] with denominator q <= 50 yields 100.0% exact passes with zero approximation error, yet fails at x = 101/53 where P(101/53) = -1/5000 < 0.",
+    "proposed_fix": "Extract the exact mathematical statement of OQ. 511 from OpenAlex W2046448210 (including all quantifiers, domains, and boundary conditions) into the problem statement; restrict tier1_formal acceptance criteria to machine-checked formal proofs (Lean 4 / Coq) or certified symbolic/algebraic proofs rather than finite exact numeric evaluation; and replace 'verifiers/pending/form-21325' with a pinned, maintainer-reviewed formal theorem signature before accepting solution claims."
+  },
+  "references": [
+    "https://openalex.org/W2046448210"
+  ]
+}

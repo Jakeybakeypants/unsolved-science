@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21334",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-21334 ('On the open problem OQ. 79'): the catalog statement is an unformalized boilerplate placeholder with zero mathematical definitions or predicates, while verification combines a pending local-only verifier with a contradictory tier1_formal / exact_numeric_verifier pairing.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21334-unbounded-spec-and-adapter-gap/verify_form_21334.py",
+  "spec_issue": {
+    "loophole": "FORM-21334 has three concrete specification and verification flaws. First, neither the title ('On the open problem OQ. 79') nor the 158-character catalog template statement contains any mathematical objects, variables, relation operators, quantifiers, or target claim from the underlying 2001 paper (OpenAlex W2293882155), leaving the problem completely unbounded. Second, verification exhibits a tier/adapter mismatch: tier is 'tier1_formal' and criteria allows 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation', whereas adapter is 'exact_numeric_verifier', which cannot check Lean 4 or Coq proof terms and conversely rejects floating-point geometric constants (e.g., sqrt(2)^2 - 2 = 4.44e-16) unless an exact symbolic format is specified. Third, verifier_repo is 'verifiers/pending/form-21334' with compute_runs_on set to 'contributor_local', allowing mutually contradictory arbitrary outputs (e.g., 0, 42, -7/3) or trivial Lean tautologies to satisfy the literal criteria with zero error.",
+    "proposed_fix": "Extract the exact mathematical statement of OQ. 79 from OpenAlex W2293882155 into a self-contained formal statement with explicit domain, variables, and theorem/target signature. Separate or align verification so that tier1_formal uses a formal prover adapter (Lean 4 / Coq) with a fixed target theorem signature, or if an algebraic/numeric subproblem is defined, specify exact rational/symbolic input-output types in a implemented, non-pending verifier repo."
+  },
+  "references": [
+    "https://openalex.org/W2293882155"
+  ]
+}

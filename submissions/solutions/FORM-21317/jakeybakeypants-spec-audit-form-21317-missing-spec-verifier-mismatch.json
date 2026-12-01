@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21317",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-21317 ('On the open problem OQ. 632'): the specification lacks any mathematical statement or constraint (0 predicate/quantifier tokens in template text), points to a pending local verifier, and pairs tier1_formal with exact_numeric_verifier under disjunctive criteria that allow finite zero-approximation numeric checks in place of a formal proof.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21317-missing-spec-verifier-mismatch/verify_form_21317.py",
+  "spec_issue": {
+    "loophole": "FORM-21317 has three interacting specification defects. First, the problem statement is ungrounded catalog boilerplate (150 characters, 0 mathematical predicates, equations, domains, or quantifiers) while the title ('On the open problem OQ. 632') references an unstated external problem and agent_prompt_hint delegates extracting a verifiable statement to the contributor, paired with a placeholder verifier ('verifiers/pending/form-21317') and 'contributor_local' execution. Second, there is a formal-vs-numeric tier/adapter mismatch: verification.tier is 'tier1_formal', yet verification.adapter is 'exact_numeric_verifier' and verification.criteria explicitly accepts 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. Finite exact integer/rational checks cannot prove universally quantified theorems; as demonstrated in the repro script on the classic Pell claim 61*n^2 + 1 != m^2, exact zero-approximation checks pass 100,000/100,000 (100.00%) cases while the universal statement is refuted at n = 226153980, m = 1766319049. Third, because no formal signature or numeric schema constrains the target, a contributor can substitute an unrelated exact Geometry & Topology identity (such as Euler's formula V - E + F = 2 on Platonic solids, passing 5/5 exact Fraction checks with 0 residual error) and satisfy the literal criteria without addressing OQ. 632.",
+    "proposed_fix": "1. Inspect the primary source (https://openalex.org/W2470023947), confirm whether OQ. 632 is genuinely open and belongs in Geometry & Topology, and replace the boilerplate statement with the exact self-contained mathematical claim (explicit domain, variables, hypotheses, and quantifiers). 2. Eliminate the tier/adapter contradiction: for 'tier1_formal', require a machine-checked formal proof (Lean 4 / Coq) against a pinned theorem signature and remove the disjunctive 'or exact algebraic/numeric verification' clause (or downgrade the tier if the task is strictly a finite exact computation). 3. Replace 'verifiers/pending/form-21317' with an implemented deterministic verifier before accepting solution claims, and remove contributor-defined problem-statement extraction from agent_prompt_hint."
+  },
+  "references": [
+    "https://openalex.org/W2470023947"
+  ]
+}

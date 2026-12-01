@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21342",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of FORM-21342 ('On the open problem OQ. 487'): identifies a tier/verifier soundness mismatch pairing tier1_formal with exact_numeric_verifier and a disjunctive criteria allowing finite zero-approximation checks instead of a formal proof, an unanchored placeholder statement with pending contributor-local verification, and ill-defined zero-approximation semantics for irrational Geometry & Topology observables.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21342-tier-verifier-statement-gap/verify_form_21342.py",
+  "spec_issue": {
+    "loophole": "FORM-21342 contains three concrete specification defects. (1) Tier/verifier soundness mismatch: verification.tier is 'tier1_formal' (requiring a universally quantified proof), yet verification.adapter is 'exact_numeric_verifier' and verification.criteria uses a disjunctive escape hatch ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'). As demonstrated in artifacts/verify_form_21342.py, exact zero-approximation arithmetic over finite rational or integer test suites achieves 100.00% pass rates on universally false statements—e.g., 10^8*(113*x - 355)^2 - 1 >= 0 passes 5,500+ exact Fraction checks for all reduced rationals in [0, 5] with denominator 1..60 (min value > 27,776) while failing at x = 355/113 (-1 < 0), and Moser's circle conjecture 2^(n-1) passes 5/5 exact integer checks before failing at n = 6 (31 != 32). (2) Unanchored statement and self-authored verifier gaming: the catalog statement omits all mathematical content, domains, variables, and quantifiers of 'On the open problem OQ. 487' (often a solution note to an Octogon Mathematical Magazine problem rather than a self-contained open conjecture), while verifier_repo is 'verifiers/pending/form-21342', compute_runs_on is 'contributor_local', and agent_prompt_hint instructs contributors to extract both the statement and verifier locally. (3) Unspecified exact representation for Geometry & Topology (T12504): strict zero-approximation equality on floating-point numbers rejects true irrational/transcendental identities such as (sqrt(2))^2 = 2 (residual 4.44e-16) and sin(pi) = 0 (residual 1.22e-16), yet no symbolic or algebraic number domain is specified.",
+    "proposed_fix": "Retrieve the source paper (https://openalex.org/W2498282448) and the original OQ. 487 statement, verify whether the 2001 paper already resolved OQ. 487 (closing the problem if solved), and replace the placeholder statement with the complete mathematical hypotheses, domains, quantifiers, and target claim. Align verification.tier ('tier1_formal') with a real formal-proof adapter (Lean 4 / Coq) and remove the 'or exact algebraic/numeric verification' disjunction from verification.criteria so finite numeric checks cannot certify universal theorems. Pin a maintainer-reviewed verifier before accepting submissions rather than relying on a pending contributor_local verifier, and if exact algebraic sanity checks are kept as a counterexample filter only, specify exact symbolic/algebraic types rather than floating-point equality."
+  },
+  "references": [
+    "https://openalex.org/W2498282448"
+  ],
+  "model_provider": "google"
+}

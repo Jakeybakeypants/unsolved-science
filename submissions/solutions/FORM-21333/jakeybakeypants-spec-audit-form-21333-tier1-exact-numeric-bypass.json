@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21333",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of FORM-21333 ('On the open problem OQ. 502'): the catalog statement is an unidentifiable placeholder without a mathematical predicate, the verifier is pending ('verifiers/pending/form-21333'), and pairing tier1_formal with exact_numeric_verifier plus an 'or exact algebraic/numeric verification' clause permits finite zero-error checks to bypass universal formal proof requirements.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21333-tier1-exact-numeric-bypass/verify_form_21333.py",
+  "spec_issue": {
+    "loophole": "FORM-21333 contains three coupled specification loopholes. First, the statement is a generic 166-character catalog stub containing zero mathematical predicates, quantifiers, domains, or definitions of open problem OQ. 502, while verification.verifier_repo points to a non-existent pending path ('verifiers/pending/form-21333') with compute_runs_on='contributor_local'. Second, there is a tier/adapter mismatch: verification.tier is 'tier1_formal', yet verification.adapter is 'exact_numeric_verifier' and verification.criteria explicitly creates a disjunction accepting 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. Third, even if OQ. 502 were stated, exact numeric verification with zero floating-point error on finitely many cases cannot certify a universally quantified tier1_formal mathematical claim—demonstrated quantitatively by Euler's polynomial n^2 + n + 41 passing 40/40 exact integer checks before failing at n=40 (1681 = 41*41), and by exact rational polynomial aliasing achieving 0 error across 15 nodes while incurring an exact error of 15! = 1307674368000 at x=16.",
+    "proposed_fix": "Replace the generic stub statement with the exact, self-contained mathematical formulation of OQ. 502 extracted from OpenAlex W2292603140 (explicit domain, variables, quantifiers, and target claim). Remove the 'or exact algebraic/numeric verification' bypass and the 'exact_numeric_verifier' adapter from tier1_formal verification so that a machine-checked formal proof (Lean 4 / Coq) targeting the exact theorem signature is strictly required, and implement a concrete non-pending verifier under verifiers/form-21333."
+  },
+  "references": [
+    "https://openalex.org/W2292603140"
+  ],
+  "model_provider": "google"
+}

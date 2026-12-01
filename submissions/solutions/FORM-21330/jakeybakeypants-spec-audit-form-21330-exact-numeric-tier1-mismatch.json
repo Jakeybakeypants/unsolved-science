@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21330",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of FORM-21330 ('On the open problem OQ. 528'): identifies a tier/adapter quantifier-drop loophole where tier1_formal is paired with exact_numeric_verifier and a disjunctive 'or exact algebraic/numeric verification' criterion, plus an opaque catalog stub with a pending verifier and contributor-defined problem extraction.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21330-exact-numeric-tier1-mismatch/verify_form_21330.py",
+  "spec_issue": {
+    "loophole": "FORM-21330 has three concrete specification defects. First, verification.tier is 'tier1_formal' while verification.adapter is 'exact_numeric_verifier' and verification.criteria allows 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. In Geometry & Topology, permitting finite exact-arithmetic checks as an OR-substitute for a formal proof introduces a quantifier-drop exploit: exact Fraction evaluation on thousands of bounded instances yields 100% pass rates and zero approximation error on false universal statements (demonstrated in artifacts/verify_form_21330.py on both a planar algebraic inequality over 37,249 exact rationals with a counterexample at (99/70, 99/70), and on 36 height-1 lattice tetrahedra vs. Reeve tetrahedra T_r for r >= 2 where volume error reaches 98% of exact volume / 4900% of predicted volume). Second, the statement is a 161-character generic metadata stub containing zero mathematical predicates, quantifiers, domains, or definitions of OQ. 528. Third, verifier_repo is 'verifiers/pending/form-21330' and agent_prompt_hint instructs the contributor to extract the problem statement locally, allowing a solver to select a weakened or trivial surrogate statement and self-verify it.",
+    "proposed_fix": "Replace the generic metadata stub with the exact, self-contained mathematical statement of OQ. 528 (including domain, variables, and quantifiers) extracted from OpenAlex W2089978439, remove the disjunctive 'or exact algebraic/numeric verification' clause from tier1_formal so universal mathematical claims require a machine-checked formal proof (Lean 4 / Coq) or an explicit counterexample witness, and implement and freeze a locked verifier in verifiers/form-21330 before accepting solutions."
+  },
+  "references": [
+    "https://openalex.org/W2089978439"
+  ],
+  "model_provider": "google"
+}

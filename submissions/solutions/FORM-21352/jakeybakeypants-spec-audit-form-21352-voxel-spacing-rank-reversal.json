@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21352",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python standard library"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-21352 catalogs the AAPM 2017 thoracic autosegmentation challenge under Formal Sciences / Computer Vision. Computer Vision fits the segmentation task, but tier1_formal and exact_numeric_verifier specify arithmetic exactness without specifying the empirical quantity to verify. On identical synthetic masks, exact HD95 favors prediction B in voxel-index coordinates (1 versus 2) and prediction A in physical coordinates (2 versus 5 mm). This is a counterexample to the published criteria, not a claimed bypass of the pending adapter.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21352-voxel-spacing-rank-reversal/verify_form_21352.py",
+  "spec_issue": {
+    "loophole": "The title identifies an empirical CT contouring challenge, but the statement does not define a scoring objective and the verification criteria require only a formal proof or zero-approximation computation via reproducible PR. They do not bind a surface-distance submission to patient-space geometry. The repro holds the masks, surface extraction, quantile rule, and symmetry rule fixed, changing only the coordinate geometry. A two-voxel in-plane shift loses to a one-slice through-plane shift in index space (HD95 2 versus 1), but wins at 1 x 1 x 5 mm spacing (2 versus 5 mm). Both rankings use exact arithmetic. A submission could therefore report a favorable exact ranking under a coordinate convention that reverses the physical result, without violating any stated coordinate requirement.",
+    "proposed_fix": "Use an empirical benchmark tier and a challenge-specific adapter for segmentation performance. Pin a versioned patient-level test set and reference contours, require predictions on the reference grid or specify an alignment and resampling policy, and compute surface distances in millimetres using the reference image's voxel-to-patient geometry. Publish the surface representation, HD95 percentile and direction-combination rules, empty-mask policy, aggregation, and acceptance thresholds. Add the anisotropic ranking case as a verifier regression test. Keep exact verification for separately stated mathematical claims or scorer checks; it does not establish held-out segmentation performance."
+  },
+  "references": [
+    "https://doi.org/10.1002/mp.13141"
+  ],
+  "model_provider": "openai"
+}

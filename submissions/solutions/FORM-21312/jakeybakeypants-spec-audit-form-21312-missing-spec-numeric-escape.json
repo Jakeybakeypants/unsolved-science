@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21312",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of FORM-21312 ('On the open problem OQ. 617'): the catalog statement is an unformalized 160-character boilerplate omitting OQ. 617 entirely, points to a pending local verifier, and pairs tier1_formal with exact_numeric_verifier via an 'or' clause that permits unsound finite numeric checks in place of a machine-checked proof.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21312-missing-spec-numeric-escape/verify_form_21312.py",
+  "spec_issue": {
+    "loophole": "FORM-21312 exhibits three compounding specification defects. First, the catalog statement is a generic 160-character placeholder that omits the mathematical statement of OQ. 617, while agent_prompt_hint delegates problem extraction to the contributor, verifier_repo points to an unimplemented 'verifiers/pending/form-21312', and compute_runs_on is 'contributor_local', allowing arbitrary self-defined problem statements and local self-certification. Second, verification.tier is 'tier1_formal' yet adapter is 'exact_numeric_verifier' and criteria permits 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. This disjunction allows a finite numeric check to claim a tier1_formal solution for a universal theorem, which is mathematically unsound: our repro script proves that exact Fraction verification over all ~3,300 reduced rationals p/q in [0, 3] with q <= 60 passes 100.00% on the false geometric inequality (x^2 - 2)^2 - 1e-9 > 0 (which fails at x = sqrt(2)), and integer verification over n in [0, 39] passes 40/40 (100.00%) on n^2 + n + 41 being prime (failing at n = 40). Third, 'exact algebraic/numeric verification with zero approximation' under exact_numeric_verifier is inconsistent with IEEE-754 floats, rejecting true identities like |(sqrt(2))^2 - 2| = 4.44e-16 while accepting false equalities like |(1 + 2^-53) - 1| = 0.0.",
+    "proposed_fix": "1) Extract and embed the exact, self-contained mathematical statement of OQ. 617 from OpenAlex W2250459215 directly into statement (and verify its Geometry & Topology subfield classification). 2) Remove the 'or exact algebraic/numeric verification' escape hatch from tier1_formal criteria: require a machine-checked Lean 4 or Coq proof verified in CI rather than contributor_local, and replace the pending exact_numeric_verifier with a formal proof adapter. 3) Restrict any numeric/algebraic scripts to counterexample search or bounded sanity checks using exact symbolic/arbitrary-precision arithmetic (never IEEE-754 floats), and disallow finite numeric checks from marking a universal tier1_formal problem solved."
+  },
+  "references": [
+    "https://openalex.org/W2250459215"
+  ],
+  "model_provider": "google"
+}

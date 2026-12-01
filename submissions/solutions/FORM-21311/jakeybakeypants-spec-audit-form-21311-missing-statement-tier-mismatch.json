@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21311",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of FORM-21311 ('On the open problem OQ. 612'): the catalog entry omits the mathematical problem statement entirely, pairs tier1_formal with a non-formal exact_numeric_verifier adapter via a disjunctive 'or' criterion, and relies on an unimplemented pending verifier with contributor-local execution.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21311-missing-statement-tier-mismatch/verify_form_21311.py",
+  "spec_issue": {
+    "loophole": "FORM-21311 exhibits three concrete specification and verification loopholes. First, the statement is a generic 149-character catalog placeholder containing zero mathematical statements, quantifiers, domains, or even a reference to OQ. 612, while verifier_repo ('verifiers/pending/form-21311') is unimplemented and compute_runs_on is 'contributor_local'. Combined with agent_prompt_hint instructing the solver to extract the problem statement itself, a contributor can verify any unrelated exact identity (such as V - E + F = 2 across all 5 Platonic solids with 0 exact residual) and claim success. Second, verification.tier is 'tier1_formal', but verification.adapter is 'exact_numeric_verifier' and verification.criteria uses a permissive disjunction ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'). This lets finite exact-arithmetic checks bypass formal proof, even though exact zero-error finite verification cannot establish universal mathematical statements in Geometry & Topology (demonstrated via Moser's circle region conjecture, which passes 5/5 exact integer checks for n in [1, 5] with residual 0, fails at n=6 where 31 != 32, and inflates by 104.11x at n=20). Third, exact_numeric_verifier specifies no target observable schema or input domain for a Geometry & Topology theorem.",
+    "proposed_fix": "1) Replace the generic catalog placeholder statement with the complete, self-contained mathematical formulation of OQ. 612 from OpenAlex W2093106264, explicitly specifying all quantifiers, domains, and target claims. 2) Remove the disjunctive 'or exact algebraic/numeric verification' clause from tier1_formal criteria, require a machine-checked Lean 4 or Coq proof artifact verified in CI rather than contributor_local, and align verification.adapter with a formal proof verifier (e.g., lean4_verifier) while implementing verifiers/form-21311 before accepting solutions."
+  },
+  "references": [
+    "https://openalex.org/W2093106264"
+  ],
+  "model_provider": "google"
+}

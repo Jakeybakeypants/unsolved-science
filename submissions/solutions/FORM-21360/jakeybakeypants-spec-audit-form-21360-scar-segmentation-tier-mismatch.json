@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21360",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "summary": "Spec audit of FORM-21360 (LGE-CMR left-atrial scar segmentation grand challenge, DOI 10.1186/1532-429x-15-105): tier1_formal / exact_numeric_verifier ('zero approximation', Lean/Coq) is mismatched to an empirical medical-imaging benchmark with no theorem, data split or metric. The repro shows copying the label passes exactly, real algorithms fail exactly, and Dice vs scar burden error rankings flip.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21360-scar-segmentation-tier-mismatch/verify_form_21360.py",
+  "spec_issue": {
+    "loophole": "FORM-21360 wraps a 2013 empirical grand-challenge paper on segmenting left-atrial scar from LGE-CMR (Computer Vision, domain labelled 'Formal Sciences') but is assigned tier1_formal with the exact_numeric_verifier adapter and criteria 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. The statement is a catalog template and defines no theorem, dataset, held-out split, metric or threshold. No formal proposition exists in this problem, and the ground truth is manual expert delineation, which is observer-dependent. A deterministic synthetic repro shows four consequences. (1) Two observers' masks have Dice 0.8, so the exact-match target is not unique and a method matching one observer fails the other. (2) The only exactly passing submission is a copy of the reference label (leakage), because no held-out data is specified, while a near-perfect algorithm (98 TP, 1 FP, 2 FN) fails. (3) Dice and scar-burden error, the clinically relevant observable, rank two methods in opposite order (A: Dice 0.947 but 1 percentage point burden error; B: Dice 0.5 but zero burden error), so the unspecified metric decides the winner. (4) Rankings change with the choice of observer.",
+    "proposed_fix": "Reclassify the entry out of 'Formal Sciences' and out of tier1_formal / exact_numeric_verifier, or replace it with a concrete formal problem. For the empirical task, specify a tier with an empirical verifier: a hidden held-out test set of LGE-CMR scans with multi-observer consensus labels (e.g. STAPLE), a fixed primary metric (e.g. scar-burden error plus surface Dice), pre-registered thresholds with confidence intervals, bootstrap uncertainty, and a stated inter-observer variability floor. Submissions should be run server-side on the hidden set so that label copying and fixed-data overfitting are impossible."
+  },
+  "references": [
+    "https://doi.org/10.1186/1532-429x-15-105"
+  ],
+  "model_provider": "anthropic"
+}

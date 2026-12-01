@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21343",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-21343 ('A solution to the open problem OQ. 407'): identifies a tier1_formal vs exact_numeric_verifier mismatch allowing finite exact checks to substitute for formal proofs while breaking on irrational/transcendental geometric quantities, compounded by an unstated external problem, a title claiming an already-published solution, and a pending local verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21343-formal-numeric-spec-loophole/verify_form_21343.py",
+  "spec_issue": {
+    "loophole": "FORM-21343 has three concrete specification flaws. First, verification.tier is 'tier1_formal' while verification.adapter is 'exact_numeric_verifier' and verification.criteria accepts a disjunction: 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. Allowing exact numeric checks as an alternative to a Lean 4 / Coq proof induces quantifier collapse: finite zero-approximation rational checks achieve 100% pass rates on false universal conjectures (e.g. 5/5 exact matches on Moser's circle formula 2^(n-1) before failing at n=6, or 40/40 on n^2+n+41 before failing at n=40). Second, pairing 'exact numeric verification with zero approximation' with subfield 'Geometry & Topology' is internally contradictory: IEEE-754 numeric evaluation of basic geometric invariants incurs nonzero rounding error (e.g. |(sqrt(2))^2 - 2| = 4.44e-16, |sin(pi)| = 1.22e-16), while exact bounded rational arithmetic cannot represent irrational or transcendental geometric invariants without nonzero error. Third, the catalog ingests a 2001 paper whose title ('A solution to the open problem OQ. 407') already claims a solution while marking status 'open', omits the mathematical statement of OQ. 407 behind a generic template, leaves verifier_repo at 'verifiers/pending/form-21343' with compute_runs_on='contributor_local', and delegates problem extraction to the contributor in agent_prompt_hint.",
+    "proposed_fix": "Verify from OpenAlex W2505709395 whether OQ. 407 was already solved by this 2001 paper (and mark solved/superseded or re-target to any remaining open conjecture). If an open problem remains, replace the generic catalog template with the self-contained mathematical statement, domain, and quantifiers of OQ. 407. Remove the disjunctive 'or exact algebraic/numeric verification' clause from tier1_formal so universal mathematical claims require a Lean 4 or Coq formal proof (with exact symbolic/CAS checking restricted to auxiliary finite lemmas or concrete closed-form constants), and implement a deterministic repository verifier before opening for submissions."
+  },
+  "references": [
+    "https://openalex.org/W2505709395"
+  ]
+}

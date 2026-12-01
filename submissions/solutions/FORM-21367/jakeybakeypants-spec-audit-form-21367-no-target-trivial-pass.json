@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21367",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21367 (HLIF survey of models, issues and grand challenges, 2012). The entry pairs a literature survey with a tier1_formal / exact_numeric_verifier contract that names no formal target, so the verifier criteria can be satisfied by vacuous exact arithmetic. The attached repro demonstrates this.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21367-no-target-trivial-pass/verify_form_21367.py",
+  "spec_issue": {
+    "loophole": "FORM-21367 wraps a broad survey (HLIF models, issues, grand challenges; DOI 10.1109/maes.2012.6366088) in the generic template statement 'Ready for anti-loophole formalization'. It defines no concrete mathematical object, instance, objective, reference value or acceptance predicate. The only verification text is the generic tier1_formal criterion: 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. The verifier_repo is still 'verifiers/pending/form-21367'. Read literally, any exactly true statement satisfies the criterion, for example 1/3+1/6 == 1/2 or a trivial Lean theorem. The repro implements the literal criterion with Fraction arithmetic. It accepts several unrelated true identities and rejects only false ones. Its verdict is identical under a different problem id and title, and two unrelated payloads are both certified. A tier1_formal/exact verifier is also mismatched to a survey of fusion architectures, situation assessment and open challenges, which are engineering and conceptual questions with no exact numeric answer. The 'Formal Sciences' domain label fits a paper published in an aerospace and electronic systems magazine only loosely.",
+    "proposed_fix": "Remove the exact_numeric_verifier / tier1_formal contract until one specific, formalizable HLIF claim is chosen from the paper. Examples are a formal definition of a fusion or situation-assessment model with a provable bound, or a decision problem with a stated complexity result. Then publish a machine-readable target (instance family, quantity, reference value or theorem statement, and acceptance predicate) and bind the verifier to the problem id, including a pinned Lean/Coq theorem statement that submissions must prove. Otherwise reclassify the entry as a non-verifiable survey-type problem with an empirical or human-review tier and a benchmark dataset plus metric defined."
+  },
+  "references": [
+    "https://doi.org/10.1109/maes.2012.6366088"
+  ]
+}

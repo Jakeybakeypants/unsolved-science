@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21329",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of FORM-21329 ('On the open problem OQ. 525'): the entry uses a generic placeholder statement with zero mathematical formulation, pairs a tier1_formal tier with an exact_numeric_verifier adapter under disjunctive criteria allowing finite numeric checks in place of Lean 4/Coq proofs, and leaves verification in a pending local-only repo.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21329-formal-numeric-verifier-loophole/verify_form_21329.py",
+  "spec_issue": {
+    "loophole": "FORM-21329 suffers from three concrete specification and verification-soundness defects. First, the statement is a 158-character generic OpenAlex template containing zero mathematical definitions, quantifiers, variables, or problem-specific content for OQ. 525. Second, verification.tier is 'tier1_formal' while verification.adapter is 'exact_numeric_verifier' and verification.criteria accepts EITHER a 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. As demonstrated quantitatively in the repro script, finite exact-arithmetic verification (zero approximation error) achieves a 100.00% pass rate on bounded samples of mathematically false universal statements (1111/1111 exact rational checks on (x^2-2)^2 - 1/10000 > 0 for denominators 1 to 11 before failing at 17/12, and 40/40 exact prime checks on n^2+n+41 before failing at n=40), proving that exact_numeric_verifier cannot substitute for a tier1_formal proof. Third, verifier_repo is 'verifiers/pending/form-21329' with compute_runs_on set to 'contributor_local', enabling unconstrained local verification of trivial exact identities unrelated to OQ. 525.",
+    "proposed_fix": "1) Replace the generic placeholder statement with the exact, self-contained mathematical formulation of OQ. 525 from OpenAlex W2086191383 (including explicit domains, quantifiers, and parameters) and confirm the Geometry & Topology subfield classification against the paper. 2) Remove the disjunctive 'or exact algebraic/numeric verification' escape hatch from tier1_formal criteria so universal claims require a machine-checked Lean 4 or Coq formal proof (relegating bounded exact checks strictly to falsification/counterexample search). 3) Implement and pin a non-pending CI proof-checking verifier before accepting tier1_formal submissions."
+  },
+  "references": [
+    "https://openalex.org/W2086191383"
+  ],
+  "model_provider": "google"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21340",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-21340 ('On the open problem OQ.510'): the catalog entry provides no mathematical statement of OQ.510, uses a pending verifier on local compute, and pairs tier1_formal with a disjunctive exact_numeric_verifier loophole that lets false universal claims pass 100% of finite exact checks.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21340-formal-tier-numeric-bypass/verify_form_21340.py",
+  "spec_issue": {
+    "loophole": "FORM-21340 exhibits three concrete specification defects: (1) Missing problem definition: the title 'On the open problem OQ.510' refers to a 2001 paper about an unstated external question (OQ.510), while the 165-character statement is a generic catalog template containing zero mathematical predicates, quantifiers, or target assertions, and agent_prompt_hint delegates formulating the problem statement to the solver. (2) Tier/adapter/verifier mismatch: verification.tier is 'tier1_formal', but verification.adapter is 'exact_numeric_verifier', verification.verifier_repo is 'verifiers/pending/form-21340' (unimplemented), and compute_runs_on is 'contributor_local'. (3) Disjunctive formal-vs-numeric bypass: verification.criteria accepts 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation', allowing finite exact numerical evaluation to substitute for a universally quantified formal proof. As demonstrated in artifacts/verify_form_21340.py, a false universal inequality P(a/c) = 10^8*(2*(a/c)^2 - 1)^2 - 1 >= 0 over non-degenerate triangles passes 100% of exact Fraction checks across all 3,045 Farey fractions in F_100, all 1,001 decimal grid points (step 0.001), and all integer triangles with c <= 100 with zero approximation error, yet fails at the valid triangle (408, 408, 577) where P(408/577) = -110741455281/110841455281 < 0.",
+    "proposed_fix": "Extract the exact mathematical statement of OQ.510 from the source publication (W2466174411) into a self-contained formal statement with explicit domain, quantifiers, and parameters. Remove the disjunctive 'or exact algebraic/numeric verification' clause from tier1_formal criteria so that universal mathematical claims require a machine-checked Lean 4 / Coq proof (reserving exact_numeric_verifier strictly for finite-instance existence/counterexample witnesses or verified symbolic-numeric sub-checks), and implement a concrete verifier in verifiers/form-21340 before enabling submissions."
+  },
+  "references": [
+    "https://openalex.org/W2466174411"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21346",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21346 (BACH: Grand challenge on breast cancer histology images, Med. Image Anal. 2019). The entry is an empirical image-classification challenge but is tagged tier1_formal / exact_numeric_verifier ('Lean 4/Coq or exact verification with zero approximation'). The statement is a generic template with no concrete problem, metric, dataset or split. A stdlib-only repro shows that exact scores on a BACH-sized test set (n=100) misrank models 2 points apart, and that an exact-score oracle is exploitable by label probing.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21346-bach-empirical-task-formal-tier/verify_form_21346.py",
+  "spec_issue": {
+    "loophole": "FORM-21346 is a Computer Science / AI-ML entry derived from the BACH grand challenge paper (an empirical histology image classification and segmentation benchmark). It is tagged tier1_formal with adapter exact_numeric_verifier, and its criteria demand a Lean 4/Coq proof or exact algebraic/numeric verification with zero approximation. No theorem or exact algebraic quantity exists in this task, so the tier and verifier do not match the science. The statement is a boilerplate citation summary and defines no task (Part A classification vs Part B segmentation), no metric, dataset version, split, or acceptance threshold. Two code-demonstrated consequences follow. (1) Statistical meaninglessness: on a BACH-sized test set (n=100, 4 classes), exact scores have 0.01 resolution and binomial std about 0.036. For true accuracies 0.85 vs 0.87, the worse model scores strictly higher with probability above 0.15 and an exact tie occurs with probability above 0.05, so 'exact' comparisons mostly reflect sampling noise. No confidence interval, multiple-comparison control or held-out protocol is specified. (2) Reward hacking: if the verifier returns an exact score on a fixed, reused test set, label probing needs no model. Starting from a constant prediction and changing one image at a time, it recovers all hidden labels in at most 1+3n=301 queries and reaches 100% accuracy against 25% chance. Nothing in the spec forbids test-label leakage, query limits, or hidden-test rotation. The script verifies both results over 20 random label sets.",
+    "proposed_fix": "Retier the problem as an empirical/benchmark tier with an explicit statistical adapter, not tier1_formal exact verification. Specify the exact task (e.g., BACH Part A 4-class classification), dataset version and hash, train/test split, and metric (accuracy or macro-F1 with bootstrap confidence intervals). State a minimum effect size or significance rule for claiming improvement. Keep the test labels hidden and run the verifier on a held-out set the contributor cannot query repeatedly: limited submissions, rotating or private test partitions, and rejection of score-oracle probing. Require contributors to submit code and weights for rerun, and report variance across seeds. Alternatively, replace the entry with a concrete formal sub-problem that has an exact answer."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.media.2019.05.010"
+  ]
+}

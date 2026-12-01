@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21338",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of FORM-21338 ('On the open problems OQ. 451 and OQ. 530'): the catalog statement is an empty template omitting both mathematical claims, bundles two distinct open problems without joint acceptance rules, and pairs tier1_formal with a pending exact_numeric_verifier whose disjunctive criteria allow unsound finite numeric checks in place of a formal proof.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21338-missing-spec-and-tier-mismatch/verify_form_21338.py",
+  "spec_issue": {
+    "loophole": "FORM-21338 has three concrete specification defects. First, although the title references two distinct problems ('OQ. 451 and OQ. 530'), the statement is a generic 146-character catalog placeholder containing zero mathematical predicates, domains, quantifiers, or references to OQ. 451 or OQ. 530, and leaves conjunctive vs. disjunctive completion semantics undefined across the 2 mixed truth states (50% of the 2^2 state space). Second, verification.tier is 'tier1_formal', yet verification.adapter is 'exact_numeric_verifier' with verification.verifier_repo set to 'verifiers/pending/form-21338' and compute_runs_on set to 'contributor_local', meaning no target predicate or machine verifier exists to reject vacuous local runs. Third, verification.criteria uses a disjunctive escape clause ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'). As demonstrated quantitatively in artifacts/verify_form_21338.py, exact rational verification with zero approximation over all 3,000+ reduced rationals p/q in [1, 2] with q <= 100 achieves a 100% pass rate on a false universal claim that fails at sqrt(2) and at the Pell convergent 577/408, while IEEE-754 floats fail zero-approximation on sqrt(2)^2 - 2.",
+    "proposed_fix": "Extract the exact mathematical statements, variable domains, and quantifiers of OQ. 451 and OQ. 530 from OpenAlex W2410938641; split them into separate catalog entries (or explicitly define conjunctive completion criteria); replace the pending exact_numeric_verifier adapter with a tier1_formal proof-assistant verifier (Lean 4 / Coq) implementing concrete theorem signatures; and remove the disjunctive numeric-verification escape clause for universally quantified statements."
+  },
+  "references": [
+    "https://openalex.org/W2410938641"
+  ],
+  "model_provider": "google"
+}

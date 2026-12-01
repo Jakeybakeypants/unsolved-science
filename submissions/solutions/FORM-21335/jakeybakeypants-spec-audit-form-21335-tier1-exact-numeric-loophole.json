@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21335",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of FORM-21335 ('On the open problems OQ. 534 and OQ. 521'): identifies a tier1_formal vs exact_numeric_verifier mismatch with a disjunctive 'or exact algebraic/numeric verification' escape hatch, an unstated compound problem specification, and a pending local-only verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21335-tier1-exact-numeric-loophole/verify_form_21335.py",
+  "spec_issue": {
+    "loophole": "FORM-21335 has three concrete specification loopholes. First, verification.tier is 'tier1_formal', but verification.adapter is 'exact_numeric_verifier' and verification.criteria uses a disjunction ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'). Allowing exact rational/numeric checks to substitute for a machine-checked proof collapses universal theorem proving into finite-case checking: as demonstrated in verify_form_21335.py, an exact Fraction check can pass 216/216 (100.0%) bounded valid integer triangles with zero approximation error even when the universal claim is false (counterexample triangle (8, 50, 56) yields -2451/100 < 0). Second, the title bundles two distinct problems ('OQ. 534 and OQ. 521') while the catalog statement contains zero mathematical definitions, domains, quantifiers, or acceptance rules specifying whether one or both problems are required. Third, verification.verifier_repo is 'verifiers/pending/form-21335' with compute_runs_on='contributor_local', leaving no canonical verifier to reject locally defined toy checks.",
+    "proposed_fix": "Extract the exact mathematical statements, domains, and quantifiers of OQ. 534 and OQ. 521 from OpenAlex W2308513981 into separate, self-contained catalog entries (or explicitly require solving both). For universal theorems under tier1_formal, remove the 'or exact algebraic/numeric verification' escape clause, replace exact_numeric_verifier with a formal proof adapter (e.g., Lean 4 / Coq), and publish a concrete verifier before accepting solutions; reserve exact_numeric_verifier strictly for explicit finite-witness or exact counterexample tasks with fixed schemas."
+  },
+  "references": [
+    "https://openalex.org/W2308513981"
+  ],
+  "model_provider": "google"
+}

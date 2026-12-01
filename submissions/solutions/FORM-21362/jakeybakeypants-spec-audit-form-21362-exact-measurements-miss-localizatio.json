@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21362",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "FORM-21362 leaves open a measurement-only interpretation of its fetal ultrasound segmentation challenge. In three synthetic cases, predicted masks match both pixel-coordinate spans and pixel area exactly while lying 75 pixels from the intended location, with zero overlap and mean Dice of zero.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21362-exact-measurements-miss-localizatio/verify_form_21362.py",
+  "spec_issue": {
+    "loophole": "The title calls for comparing segmentation methods for fetal ultrasound biometry. Computer Vision fits that task, but tier1_formal, exact_numeric_verifier, and the zero-approximation criterion specify how an equality may be checked without specifying the observable or requiring masks aligned to reference annotations. An implementation that checks only exact mask-derived measurements is consistent with the written criteria. For a foreground mask translated by an integer offset within the image, horizontal span, vertical span, and pixel area are invariant, so exact agreement on all three cannot certify anatomical localization. The repro constructs three differently sized ellipses whose translated predictions match all three measurements exactly while sharing zero pixels with the references. This counterexample applies to the written specification. The listed verifier is pending.",
+    "proposed_fix": "Define the required predictions as masks in the original image coordinates for each named anatomical target. Evaluate spatial agreement against reference masks on a held-out, patient-disjoint test set and evaluate biometric errors separately using the specified measurement procedure and pixel spacing. Publish the per-target metrics, aggregation rules, and acceptance thresholds for both outputs. Assign the method comparison an empirical verification tier. Use exact arithmetic for deterministic quantities such as pixel counts and overlap ratios where appropriate."
+  },
+  "model_provider": "openai"
+}

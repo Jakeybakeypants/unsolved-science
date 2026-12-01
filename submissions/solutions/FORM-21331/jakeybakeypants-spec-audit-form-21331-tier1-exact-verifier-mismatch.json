@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21331",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of FORM-21331 ('On the open problem OQ. 516'): the statement is a boilerplate template with no mathematical predicate, the verifier is still pending, and pairing tier1_formal with exact_numeric_verifier and a disjunctive 'or' criterion allows finite exact-arithmetic checks to bypass formal proof of universal claims.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21331-tier1-exact-verifier-mismatch/verify_form_21331.py",
+  "spec_issue": {
+    "loophole": "FORM-21331 has two coupled specification defects. First, the catalog statement is a generic placeholder ('Peer-reviewed open frontier (2001, 0 citations)...') containing zero mathematical predicates, quantifiers, variables, or domain constraints, while verifier_repo is 'verifiers/pending/form-21331' and the title ('On the open problem OQ. 516') cites a secondary 2001 paper without stating OQ. 516 or confirming it remains open. Second, verification.tier is 'tier1_formal' (requiring formal universal proof in Geometry & Topology), yet verification.adapter is 'exact_numeric_verifier' and verification.criteria permits 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. Because of this disjunctive 'or' clause, finite exact-arithmetic evaluation satisfies the exact numeric adapter without establishing universal validity. As shown in artifacts/verify_form_21331.py using exact rational arithmetic (fractions.Fraction, zero approximation error), a false universal inequality on [1, 2] passes 3045/3045 (100.00%) exact grid checks for q <= 100 (minimum value 3.664e-8 > 0) while failing at the exact rational counterexample 239/169 (-3.774e-9 < 0).",
+    "proposed_fix": "Extract the exact mathematical statement, hypotheses, quantifiers, and domain constraints of OQ. 516 from the source publication (https://openalex.org/W2240803085) and verify whether the 2001 paper already settled it. Replace the pending verifier with a concrete formal theorem signature in Lean 4 or Coq, switch verification.adapter from exact_numeric_verifier to a formal proof verifier matching tier1_formal, and remove the disjunctive 'or exact algebraic/numeric verification' escape hatch from verification.criteria (or, if only finite instance checking is intended, explicitly bound the problem domain and downgrade verification.tier)."
+  },
+  "references": [
+    "https://openalex.org/W2240803085"
+  ],
+  "model_provider": "google"
+}

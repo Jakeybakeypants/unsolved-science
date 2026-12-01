@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21319",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of FORM-21319 ('On the open problem OQ. 588'): the catalog entry omits the mathematical statement of OQ. 588 entirely, leaves the verifier pending while instructing the solver to extract its own target problem, and pairs tier1_formal with exact_numeric_verifier under disjunctive criteria that accept finite exact checks in place of a formal universal proof.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21319-missing-spec-exact-verifier-gap/verify_form_21319.py",
+  "spec_issue": {
+    "loophole": "FORM-21319 has two compounding specification loopholes verified by artifacts/verify_form_21319.py. First, unidentifiable problem target and self-specification: the statement is a generic metadata template containing zero mathematical definitions, quantifiers, or the proposition of OQ. 588, while verifier_repo is 'verifiers/pending/form-21319' and agent_prompt_hint instructs the contributor to extract the verifiable problem statement themselves. Because no fixed proposition or test oracle exists, a contributor can define any trivial exact algebraic identity and achieve 100% pass rate with max_abs_error = 0 across 1,681 exact rational checks. Second, tier/adapter mismatch: verification.tier is 'tier1_formal', yet verification.adapter is 'exact_numeric_verifier' and verification.criteria uses a disjunctive condition ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'). Finite exact numeric evaluation cannot establish universally quantified mathematical statements over infinite domains: even with zero approximation error, false universal claims achieve 100% exact pass rates on bounded prefixes (e.g., Moser's circle division 2^(n-1) passes 5/5 for n=1..5 before failing at n=6 and reaching 10310.8% relative error at n=20; Euler's n^2+n+41 primality passes 40/40 before failing at n=40; odd harmonic sum < 2 passes 7/7 exact rational checks before exceeding 2 at n=8).",
+    "proposed_fix": "1) Extract and publish the exact, self-contained mathematical statement, domain, and quantifiers of OQ. 588 (and confirm from OpenAlex W2520705612 whether the 2001 paper 'On the open problem OQ. 588' already resolves or only partially addresses OQ. 588, as well as whether its true subfield is Geometry & Topology or Inequalities/Number Theory). 2) Remove the disjunctive 'or exact algebraic/numeric verification' clause from tier1_formal criteria and replace the pending exact_numeric_verifier adapter with a formal proof checker (Lean 4 / Coq) verifying a concrete formalized theorem statement before accepting solutions."
+  },
+  "references": [
+    "https://openalex.org/W2520705612"
+  ],
+  "model_provider": "google"
+}

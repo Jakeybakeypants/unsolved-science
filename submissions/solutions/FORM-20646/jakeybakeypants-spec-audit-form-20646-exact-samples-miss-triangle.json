@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20646",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python fractions.Fraction"
+  ],
+  "model": "codex-cli",
+  "summary": "FORM-20646 permits zero-approximation numeric verification without specifying the theorem or the required quantifier coverage. An exact rational example passes all 1,728 bounded-grid triangle checks while violating the universal product-t-norm fuzzy triangle inequality by 2/45. The example tests the published criterion's ambiguity. Acceptance by the pending adapter is unverified.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20646-exact-samples-miss-triangle/verify_form_20646.py",
+  "spec_issue": {
+    "loophole": "The title identifies a collection of fuzzy metric space problems under Formal Sciences / Mathematics / Analysis & PDEs. The statement selects no conjecture, definition of fuzzy metric, or quantifier domain. The tier1_formal criterion permits exact numeric verification without specifying what makes the checks exhaustive. For a concrete consequence, use the product t-norm and M(x,y,t)=t/(t+d(x,y)) on three points, with symmetric edge lengths a, a, and 6a, and zero diagonal. This satisfies positivity, symmetry, identity, and time continuity. In the critical triangle orientation, the triangle check is equivalent to 6a <= a(t+s)^2/(ts) + a^2(1/t+1/s). The right side is at least 6a whenever 0<t,s<=a. All other orientations satisfy the triangle inequality because their target distance is at most the larger constituent distance and membership increases with time. Thus any finite set of positive time queries can be covered by choosing a at least as large as its maximum. At t=s=2a the combined membership is 2/5 and the product is 4/9, an exact violation. The pending exact_numeric_verifier therefore needs a coverage rule to distinguish a bounded check from a certificate of the universal axiom when that axiom is part of the selected problem.",
+    "proposed_fix": "Extract one named conjecture from the source into a self-contained statement, identify its intended fuzzy metric axioms and t-norm assumptions, and spell out the quantifiers over spaces, points, and time. Tie tier1_formal acceptance to a kernel-checked proof of the published statement or an exact certificate whose checker establishes full quantifier coverage, for example through a proved finite reduction. If the numeric adapter only checks a bounded set of instances, publish that scope and score those checks as a separate milestone."
+  },
+  "model_provider": "openai"
+}

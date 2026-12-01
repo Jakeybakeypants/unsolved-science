@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21339",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of FORM-21339 ('On the open problem OQ. 545'): the catalog statement is an uninstantiated OpenAlex template containing zero mathematical definitions or predicates, the verification tier ('tier1_formal') mismatches the 'exact_numeric_verifier' adapter and points to a pending local verifier, and the disjunctive acceptance criteria permit exact numeric checks in place of a formal proof.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21339-missing-statement-tier-mismatch/verify_form_21339.py",
+  "spec_issue": {
+    "loophole": "FORM-21339 exhibits three compounding specification defects: (1) Missing mathematical statement: the statement field is a generic catalog placeholder ('Peer-reviewed open frontier (2001, 0 citations) in Mathematics > Geometry & Topology...') with zero mathematical predicates, quantifiers, or formulation of OQ. 545, leaving the target theorem undefined. (2) Tier/verifier mismatch and missing verifier: verification.tier is 'tier1_formal', but verification.adapter is 'exact_numeric_verifier', verification.verifier_repo is an unimplemented placeholder ('verifiers/pending/form-21339'), and compute_runs_on is 'contributor_local'. (3) Disjunctive acceptance criteria loophole: criteria accepts 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation', allowing a solver to bypass formal theorem proving entirely via an arbitrary exact rational identity (0.0 error) or finite exact case checks that cannot establish universal truth.",
+    "proposed_fix": "Extract and publish the exact mathematical statement, variables, and quantifiers of OQ. 545 from the source paper (https://openalex.org/W2461545860); remove the disjunctive 'or exact algebraic/numeric verification' clause from tier1_formal criteria so that a machine-checked Lean 4 or Coq proof is strictly required; and replace 'verifiers/pending/form-21339' and 'exact_numeric_verifier' with a deterministic Lean 4 / Coq formal proof verifier executed in CI rather than contributor_local."
+  },
+  "references": [
+    "https://openalex.org/W2461545860"
+  ],
+  "model_provider": "google"
+}

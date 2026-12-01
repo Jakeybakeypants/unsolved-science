@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21323",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of FORM-21323 ('On the open problem OQ. 493'): the entry omits any formal mathematical statement, links only to an unresolvable 10.5555 placeholder DOI, points to an unimplemented verifier ('verifiers/pending/form-21323') running locally, and pairs tier1_formal with exact_numeric_verifier via a disjunctive acceptance rule that lets finite zero-approximation numeric checks substitute for a formal proof.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21323-missing-stmt-verifier-mismatch/verify_form_21323.py",
+  "spec_issue": {
+    "loophole": "FORM-21323 has four compounding specification and verification loopholes: (1) Missing mathematical statement: 'statement' is an unparametrized catalog template containing zero equations, domains, or quantifiers, so 'On the open problem OQ. 493' is completely unspecified. (2) Unresolvable provenance: the sole source URL uses the unregistered placeholder DOI prefix '10.5555/501655.501743', preventing independent reconstruction of OQ. 493 from the catalog entry. (3) Unimplemented local verifier: 'verifier_repo' points to 'verifiers/pending/form-21323' with 'compute_runs_on' set to 'contributor_local', leaving no authoritative machine check. (4) Tier/adapter/criteria mismatch: 'tier' is 'tier1_formal', yet 'adapter' is 'exact_numeric_verifier' and 'criteria' explicitly uses a logical OR ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'). In Geometry & Topology, permitting finite exact numeric checks in place of a formal proof admits false universal conjectures that pass 100% of tested exact rational/integer cases (demonstrated quantitatively on 400 exact 3D unimodular lattice simplices failing on Reeve tetrahedra, and on 50,000 exact integer tests failing at a 29-digit Pell counterexample) while also conflicting with irrational continuous geometric invariants.",
+    "proposed_fix": "1. Recover the exact mathematical formulation of OQ. 493 from a verifiable primary citation (replacing or supplementing the non-resolving 10.5555 DOI) and write a self-contained statement specifying all domains, parameters, and quantifiers. 2. Remove the disjunctive 'or exact algebraic/numeric verification' clause from 'criteria' under 'tier1_formal' and require a mechanized formal proof (Lean 4 / Coq) checked by a formal-proof adapter rather than 'exact_numeric_verifier'. 3. Implement and pin the deterministic verifier before accepting local-compute submissions."
+  },
+  "references": [
+    "https://doi.org/10.5555/501655.501743"
+  ],
+  "model_provider": "google"
+}

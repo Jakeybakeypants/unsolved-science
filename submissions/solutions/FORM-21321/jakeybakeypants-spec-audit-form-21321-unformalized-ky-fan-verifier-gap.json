@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21321",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of FORM-21321 ('On the open problem OQ. 633 or an extension of Ky Fan's inequalities'): the catalog entry provides only a boilerplate stub without stating OQ. 633 or any concrete inequality/domain, leaves verifier_repo pending, and pairs tier1_formal with an exact_numeric_verifier disjunction that enables finite-dimension/grid gaming and breaks on irrational means or float64 precision collapse.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21321-unformalized-ky-fan-verifier-gap/verify_form_21321.py",
+  "spec_issue": {
+    "loophole": "FORM-21321 has three compounding specification defects. First, the statement is an unformalized OpenAlex stub ('Peer-reviewed open frontier (2001, 0 citations)...') with verifier_repo='verifiers/pending/form-21321', omitting the actual statement of Octogon open problem OQ. 633, the inequality type (multiplicative, additive, or power-mean), weight constraints, and domain boundaries. Second, verification.tier ('tier1_formal') conflicts with verification.adapter ('exact_numeric_verifier') and verification.criteria ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'): any genuine extension of Ky Fan's inequality is universally quantified over unbounded dimension n >= 2 and continuous domain (0, 1/2]^n, so finite numeric verification cannot establish universal truth. As demonstrated quantitatively in the repro script, the candidate Ky Fan power-mean extension M_2(x)/M_2(1-x) <= M_3(x)/M_3(1-x) passes all 55 (n=2) and 220 (n=3) exact rational grid tests on (0, 1/2]^n, yet fails at n=4 (x=(1/2, 1/2, 1/2, 1/100)) and n=100. Third, Ky Fan observables such as G_3(x)/G_3(1-x) = (1/10)^(1/3) at rational x=(1/6, 1/3, 1/2) are irrational, blocking direct rational evaluation without algebraic elimination, while float64 evaluation at x=(1/4 - 2^-30, 1/4 + 2^-30) collapses G_2(x) to 0.25 and lets the false reversed inequality A_2(x)/A_2(1-x) <= G_2(x)/G_2(1-x) evaluate to True.",
+    "proposed_fix": "Extract the exact mathematical statement of OQ. 633 (or the specific open conjecture from https://openalex.org/W381060753), explicitly specifying the inequality, domain (e.g., x_i in (0, 1/2]), weights, and universal quantifiers over n >= 2. Remove the 'or exact algebraic/numeric verification' escape hatch and exact_numeric_verifier adapter from tier1_formal verification criteria, requiring a machine-checked formal proof (Lean 4 / Coq) of the universally quantified theorem in a concrete verifier_repo."
+  },
+  "references": [
+    "https://openalex.org/W381060753"
+  ],
+  "model_provider": "google"
+}

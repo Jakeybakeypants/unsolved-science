@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21383",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The software-engineering grand-challenge entry specifies how evidence must be produced but not what it must establish. An exact finite-state counterexample separates exhaustive bounded trace agreement and unbounded safety from unbounded service liveness.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21383-exact-safety-misses-liveness/verify_form_21383.py",
+  "spec_issue": {
+    "loophole": "The title names a broad software-engineering challenge, but neither the statement nor verification.criteria pins a theorem, system model, or acceptance property. The tier1_formal criterion allows a formal proof or zero-approximation exact verification, while exact_numeric_verifier points to a pending verifier and names no target predicate. In a concrete request/acknowledgment example, a responsive controller and one that permanently stops serving after tick 32 agree on all 4,294,967,296 input traces of length 32. Both also satisfy the unbounded safety property that acknowledgments never occur without requests. Yet exact reachability and cycle analysis shows that only the stalling controller has a reachable cycle on which a request remains pending forever. The construction works with any finite cutoff. A contributor could therefore present exact evidence for bounded agreement or even a correct unbounded safety theorem without establishing the distinct service guarantee. This is a counterexample to the sufficiency of the published criteria, not a claim that a deployed adapter accepts either artifact or that the source paper prescribes this controller.",
+    "proposed_fix": "Extract a concrete challenge from the cited work and pin its statement, model, environment assumptions, and required properties before assigning formal-solution credit. For a reactive-system target, distinguish safety from liveness and state the trace horizon and any fairness assumptions explicitly. Bind Lean or Coq submissions to the canonical theorem and have the numeric adapter independently check the same obligation or an explicitly separate bounded milestone. If an unbounded claim is checked via a finite-state reduction, require a completeness argument and check for reachable counterexample cycles; exact bounded arithmetic alone is not enough. Mark verification as pending until the adapter implements the published predicate."
+  },
+  "references": [
+    "https://doi.org/10.1109/mc.2006.358"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21310",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-21310 ('On the open problem OQ. 507, II.'): identifies a tier/adapter quantifier-collapse loophole (tier1_formal paired with exact_numeric_verifier via an 'or' disjunction in criteria), an unformulated generic catalog statement lacking any mathematical predicate for OQ. 507, and a pending verifier stub.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21310-tier-verifier-quantifier-collapse/verify_form_21310.py",
+  "spec_issue": {
+    "loophole": "FORM-21310 suffers from three concrete specification flaws. First, verification.tier is 'tier1_formal' (requiring universal formal proof), yet verification.adapter is 'exact_numeric_verifier' and verification.criteria accepts 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. That disjunction collapses universal formal proof into finite exact-numeric verification: as demonstrated in verify_form_21310.py, false universal claims can pass 100% of finite zero-approximation checks (e.g., 5/5 for Moser's circle regions before failing at n=6; 104/104 for cyclotomic coefficient bounds before failing at n=105; 200,000/200,000 for 61*n^2 + 1 non-squareness before failing at n=226,153,980). Second, the statement is a generic 156-character OpenAlex boilerplate template containing zero mathematical variables, equations, or predicates for OQ. 507, and verification.verifier_repo points to an unimplemented placeholder ('verifiers/pending/form-21310'), allowing arbitrary exact geometric identities (such as Euler's formula on Platonic solids, 5/5 with 0 error) to satisfy the literal criteria without addressing OQ. 507. Third, the catalog ingests a 2001 follow-up paper titled 'On the open problem OQ. 507, II.' (0 citations) without stating whether Part II already resolved or modified the underlying open question OQ. 507.",
+    "proposed_fix": "Extract the exact mathematical statement of OQ. 507 and the remaining open claim from the source paper (OpenAlex W2089616677), including explicit domains, quantifiers, and parameters. Remove the 'or exact algebraic/numeric verification' disjunction from verification.criteria for tier1_formal: either require a machine-checked Lean 4 / Coq theorem statement with a concrete formal target module (replacing exact_numeric_verifier and verifiers/pending/form-21310), or, if bounded exact computation is intended, downgrade verification.tier to an empirical/computational tier and implement a problem-specific verifier in verifier_repo."
+  },
+  "references": [
+    "https://openalex.org/W2089616677"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21377",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The Computer Vision entry for a clinical 3D segmentation challenge requires exact verification but never names the observable to verify. On one anisotropic grid, two predictions have identical exact Dice (19/20) and confusion counts, yet their maximum physical voxel-center errors relative to the reference are 5 mm and 40 mm.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21377-exact-overlap-spacing-blindness/verify_form_21377.py",
+  "spec_issue": {
+    "loophole": "The tier1_formal / exact_numeric_verifier criteria specify arithmetic precision or proof format, but no theorem, dataset, segmentation metric, physical coordinate convention, or acceptance threshold. Exact overlap-only scoring is therefore consistent with the written criteria, even though it cannot distinguish a one-slice shift from a distant false-positive slice in the supplied example. Both predictions have TP=7600, FP=400, FN=400 and TN=3600 against the same reference on a 5 x 1 x 1 mm grid. Every score that depends only on those counts ties them, while symmetric voxel-center Hausdorff distance is 5 mm versus 40 mm. An illustrative 10 mm bound separates them. This is a counterexample to the adequacy of exact overlap-only verification, not a claim that the pending adapter implements Dice or that 10 mm is an official clinical threshold.",
+    "proposed_fix": "State the specific segmentation task and acceptance rule. For empirical verification, pin the dataset version, held-out cases, label definitions, and image-to-world geometry. Define the overlap metric and, if physical localization is part of the claim, require a separately thresholded distance metric in millimeters. Specify whether distances are between voxel centers or surfaces, how empty masks are handled, and how scores are aggregated across cases and labels. Use an empirical verification tier for benchmark performance; reserve tier1_formal for an explicitly stated theorem or exact scoring property, not clinical validity or generalization."
+  },
+  "model_provider": "openai"
+}

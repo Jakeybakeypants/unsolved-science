@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21315",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-21315 ('On the open problem OQ. 567'): the catalog entry omits the actual mathematical conjecture in favor of generic catalog boilerplate with a pending verifier repo, and pairs tier1_formal with exact_numeric_verifier via an 'or exact algebraic/numeric verification' disjunction that cannot establish universally quantified theorems.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21315-unstated-theorem-adapter-mismatch/verify_form_21315.py",
+  "spec_issue": {
+    "loophole": "FORM-21315 suffers from two concrete specification defects. First, the problem statement ('Peer-reviewed open frontier (2001, 0 citations) in Mathematics › Geometry & Topology. Ready for anti-loophole formalization, benchmarking, or verifiable breakthroughs.') is pure metadata boilerplate containing zero mathematical predicates, quantifiers, domains, or variables, while the title ('On the open problem OQ. 567') is an opaque external reference and verification.verifier_repo points to an unimplemented 'verifiers/pending/form-21315'. Second, verification.tier is 'tier1_formal' while verification.adapter is 'exact_numeric_verifier' and verification.criteria allows 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. This disjunction lets a submitter bypass formal proof checking with exact numeric evaluation on bounded instances, which cannot certify universally quantified mathematical claims (as demonstrated quantitatively by an exact rational sum inequality holding for 200/200 tested inputs before failing at n <= 250).",
+    "proposed_fix": "Extract the exact mathematical statement, variable domains, and quantifier structure of OQ. 567 from OpenAlex W2460421489 into FORM-21315's statement field; replace verification.adapter with a formal proof checker (e.g., lean4_verifier) matching tier1_formal; remove the 'or exact algebraic/numeric verification' disjunction from verification.criteria unless the problem is purely a finite ground-instance computation; and implement a concrete verifier repository before accepting solutions."
+  },
+  "references": [
+    "https://openalex.org/W2460421489"
+  ]
+}

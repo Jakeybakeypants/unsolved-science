@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21327",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of FORM-21327 ('On the open problem OQ. 536'): the catalog statement is an unformalized boilerplate summary omitting the actual mathematical problem, the verifier repo is a pending placeholder running locally, and the disjunctive verification criteria allow exact_numeric_verifier to substitute for a formal proof under tier1_formal.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21327-tier-verifier-unbound-spec/verify_form_21327.py",
+  "spec_issue": {
+    "loophole": "FORM-21327 exhibits three interlocking specification defects. First, the problem statement ('Peer-reviewed open frontier (2001, 0 citations) in Mathematics › Geometry & Topology...') contains zero mathematical definitions, quantifiers, equations, or acceptance targets, and the title ('On the open problem OQ. 536') references an external problem without even quoting OQ. 536 or clarifying whether the 2001 source poses, modifies, or resolves it. Second, verification.verifier_repo is a placeholder ('verifiers/pending/form-21327') with compute_runs_on set to 'contributor_local', leaving no fixed ground-truth check. Third, verification.tier ('tier1_formal') is paired with verification.adapter ('exact_numeric_verifier') and disjunctive criteria ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'). As demonstrated quantitatively in verify_form_21327.py using exact Fraction arithmetic, finite exact numeric verification passes 100% (2000/2000 random rational vectors on Shapiro's n=14 cyclic inequality and 1728/1728 integer Ravi triangles on a degree-2 triangle-geometry predicate) even when explicit counterexamples exist, and IEEE-754 float64 checks report exact 0.0 residuals on non-zero algebraic gaps like 2^-60.",
+    "proposed_fix": "Extract and quote the exact mathematical statement of OQ. 536 from the 2001 source paper into the catalog statement with explicit domains and quantifiers; remove the 'or exact algebraic/numeric verification' fallback from tier1_formal criteria so that universal mathematical claims require a machine-checked Lean 4 or Coq proof against a pinned theorem signature in a non-pending verifier repository; and if an exact numeric pre-check is retained as a sanity filter, enforce arbitrary-precision rational/symbolic arithmetic rather than float64 and explicitly bar numeric evaluation from marking tier1_formal problems solved."
+  },
+  "references": [
+    "https://openalex.org/W2075719340"
+  ],
+  "model_provider": "google"
+}

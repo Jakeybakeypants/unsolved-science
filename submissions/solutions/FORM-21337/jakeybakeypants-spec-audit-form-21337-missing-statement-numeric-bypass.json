@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21337",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of FORM-21337 ('On the open problem OQ. 454.'): the catalog statement is an empty metadata template with zero mathematical content, relies on a pending local verifier, and pairs tier1_formal with exact_numeric_verifier plus a disjunctive numeric-verification clause that allows bypassing formal proofs via finite exact arithmetic.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21337-missing-statement-numeric-bypass/verify_form_21337.py",
+  "spec_issue": {
+    "loophole": "FORM-21337 has three compounding specification loopholes. First, its statement ('Peer-reviewed open frontier (2001, 0 citations) in Mathematics › Geometry & Topology...') contains 0 mathematical predicates, quantifiers, or target claims (merely referencing 'On the open problem OQ. 454.' without stating OQ. 454 or whether the 2001 paper already solved it). Second, verification.verifier_repo points to an unimplemented placeholder ('verifiers/pending/form-21337') with compute_runs_on set to 'contributor_local' and agent_prompt_hint delegating problem extraction to the solver, letting a contributor define a trivial or weakened claim and self-verify locally. Third, verification.tier is 'tier1_formal' while verification.adapter is 'exact_numeric_verifier' and verification.criteria accepts 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. In Geometry & Topology, universally quantified or continuous/topological theorems cannot be established by finite zero-approximation numeric checks. As demonstrated in artifacts/verify_form_21337.py using exact rational arithmetic (fractions.Fraction), a false homogeneous triangle inequality passes 100% of all integer triangles up to side length 31 with zero rounding error and strictly positive minimum residual, yet fails at triangle (99, 70, 50) and on the continuous slice a = sqrt(2)*b.",
+    "proposed_fix": "Extract the exact, self-contained mathematical proposition of OQ. 454 from the source paper (verifying whether the 2001 paper is an open conjecture or an already-published solution), state all quantifiers, domains, and hypotheses explicitly in the problem statement, remove the disjunctive 'or exact algebraic/numeric verification' escape hatch from verification.criteria for tier1_formal claims, require a machine-checked Lean 4 / Coq proof over the full quantified domain, and replace verifiers/pending/form-21337 with a non-local formal proof checker."
+  },
+  "references": [
+    "https://openalex.org/W2337825086"
+  ],
+  "model_provider": "google"
+}

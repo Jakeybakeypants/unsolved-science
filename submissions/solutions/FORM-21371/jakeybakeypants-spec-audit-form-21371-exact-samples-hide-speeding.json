@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21371",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python exact rational arithmetic"
+  ],
+  "model": "codex-cli",
+  "summary": "FORM-21371 catalogs a formal-methods survey in Computer Science and Software Engineering, but its Tier 1 criteria leave the compliance predicate and time model unspecified. The exact rational counterexample shows that endpoint speeds and total distance can agree exactly while the traces differ in whether they obey a speed cap throughout the interval.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21371-exact-samples-hide-speeding/verify_form_21371.py",
+  "spec_issue": {
+    "loophole": "The survey title covers multiple road rules and challenges. The catalog statement selects no rule, trajectory model, or quantified compliance obligation. The tier1_formal criteria accept a Lean 4 or Coq proof or zero-approximation numerical verification, but prescribe no common theorem or acceptance predicate for those routes. An implementation of the pending exact_numeric_verifier that checks endpoint speeds and total distance would give identical results for a constant 8 m/s trace and a smooth polynomial trace. Both have endpoint speeds of 8 m/s and travel exactly 128 m over 16 s, yet the polynomial reaches 11 m/s at 4 s under a 10 m/s cap. The exact observation tuple cannot determine continuous-time compliance. The script demonstrates this ambiguity in the stated criteria using an illustrative check.",
+    "proposed_fix": "Define a concrete road-rule benchmark under the survey entry. For a speed-cap task, specify units, admissible trajectories, time domain, boundary conventions, and the universally quantified predicate v(t) <= limit for every t in the interval. Require both the formal proof and exact numeric adapter to certify that same predicate. For rational piecewise-polynomial trajectories, the adapter can certify nonnegativity of limit minus speed on every segment using exact polynomial sign determination, including segment boundaries. Include the violating trace as a rejection case."
+  },
+  "model_provider": "openai"
+}

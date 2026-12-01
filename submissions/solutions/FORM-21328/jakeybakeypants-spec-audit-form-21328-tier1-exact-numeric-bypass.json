@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21328",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of FORM-21328 ('On the open problem OQ. 441'): identifies a tier1_formal vs. exact_numeric_verifier mismatch with an explicit OR-gate formal-proof bypass, an unanchored pending verifier_repo under contributor_local execution, an opaque template statement omitting OQ. 441's mathematical predicate, and an ill-posed zero-approximation numeric rule for Geometry & Topology.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21328-tier1-exact-numeric-bypass/verify_form_21328.py",
+  "spec_issue": {
+    "loophole": "FORM-21328 exhibits three coupled specification defects verified in artifacts/verify_form_21328.py. First, verification.tier is 'tier1_formal', but verification.adapter is 'exact_numeric_verifier' and verification.criteria contains a disjunctive bypass ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation') executed under 'contributor_local'. Finite exact-numeric checks cannot establish universally quantified theorems: in Moser's circle problem, exact rational checks pass 5/5 cases (n=1 to 5) with 0/1 residual yet fail at n=6 (31 vs 32) and by 99.09% at n=20; more generally, any K-bounded exact verifier (e.g. K=25) passes vanishing-polynomial spoofs with 0/1 residual while diverging by 25! at n=26. Second, 'exact algebraic/numeric verification with zero approximation' in Geometry & Topology specifies no symbolic field or algebraic closure, whereas IEEE-754 float64 checks on elementary geometric quantities (sqrt(2)^2 - 2, cos(pi/3) - 0.5, sin(pi)) produce nonzero residuals (4.44e-16, 1.11e-16, 1.22e-16). Third, statement is a 153-character generic template omitting the mathematical definition of OQ. 441, and verifier_repo is 'verifiers/pending/form-21328', leaving no concrete target predicate or verifier.",
+    "proposed_fix": "Extract the exact mathematical statement, domain, and quantifiers of OQ. 441 from OpenAlex W2077559902 (confirming whether the 2001 paper poses or resolves the problem) into statement. Remove the 'or exact algebraic/numeric verification' bypass from tier1_formal criteria (restricting numeric verification to non-solving milestones), switch verification.adapter to a formal prover adapter (Lean 4 / Coq), and publish a concrete, non-pending verifier_repo with the formalized target theorem before accepting solution PRs."
+  },
+  "references": [
+    "https://openalex.org/W2077559902"
+  ],
+  "model_provider": "google"
+}

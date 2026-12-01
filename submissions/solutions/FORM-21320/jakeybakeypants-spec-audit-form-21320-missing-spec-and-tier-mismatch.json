@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21320",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-21320 ('On the open problem OQ. 593'): the catalog statement contains zero mathematical predicates or formal definitions for OQ. 593, delegates problem extraction and local execution to the contributor against a pending verifier, and pairs tier1_formal with exact_numeric_verifier via an 'or' criteria bypass that passes 100% of finite exact checks on false universal claims.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21320-missing-spec-and-tier-mismatch/verify_form_21320.py",
+  "spec_issue": {
+    "loophole": "FORM-21320 has three concrete, coupled specification loopholes. First, the catalog statement is generic boilerplate ('Peer-reviewed open frontier (2001, 0 citations) in Mathematics › Geometry & Topology...') containing zero mathematical objects, quantifiers, domains, or truth conditions for 'OQ. 593' (and a paper titled 'On the open problem OQ. 593' frequently resolves or comments on an earlier problem rather than stating an open conjecture). Combined with verifier_repo='verifiers/pending/form-21320', compute_runs_on='contributor_local', and agent_prompt_hint instructing the solver to 'extract a loophole-free verifiable problem statement (exact_numeric_verifier)', the target theorem is unidentifiable and self-specified by the contributor. Second, verification.tier='tier1_formal' is mismatched with verification.adapter='exact_numeric_verifier'. Third, verification.criteria contains a disjunctive bypass ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'), allowing a contributor to skip formal deductive proof and submit finite exact rational/integer evaluations. As demonstrated quantitatively in artifacts/verify_form_21320.py, an exact Fraction-based inequality can achieve 100.00% pass rate (11,817/11,817 exact zero-approximation checks) across integer and bounded-denominator rational grids while still being universally false at an off-grid rational counterexample (137/97, 211/149) with value -1/100000000.",
+    "proposed_fix": "1) Replace the boilerplate statement with the exact, self-contained mathematical statement of OQ. 593 extracted and maintainer-frozen from OpenAlex W357274656 (explicit ambient space, domain, quantifiers, and falsifiable conclusion), and confirm whether the 2001 paper actually leaves OQ. 593 open rather than solving it. 2) Remove the 'or exact algebraic/numeric verification' bypass from verification.criteria for tier1_formal, and switch verification.adapter to a formal proof checker (e.g., lean4_verifier / coq_verifier) rather than exact_numeric_verifier. 3) Implement and freeze a deterministic CI verifier before accepting solution PRs instead of relying on contributor_local extraction against verifiers/pending/form-21320."
+  },
+  "references": [
+    "https://openalex.org/W357274656"
+  ]
+}
