@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20452",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "model_provider": "openai",
+  "summary": "An exact prefix comparison can miss a correct–incorrect–correct relapse in a three-state learner. The reproduction constructs learners that agree at every checked step through 65,536 observations and diverge on the next observation. This demonstrates a gap in the published acceptance criteria. The pending adapter's behavior was unverified.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20452-exact-prefix-misses-relapse/verify_form_20452.py",
+  "spec_issue": {
+    "loophole": "FORM-20452 is classified under Formal Sciences, Computer Science, and Algorithms & Theory of Computation. Its title concerns memory-limited non-U-shaped learning, but the statement supplies no formal learner model, admissible presentations, memory budget, correctness predicate, or quantifiers. The tier1_formal criteria permit zero-approximation checks through an exact_numeric_verifier without specifying what makes such checks exhaustive. In a concrete interpretation consistent with the title, two deterministic three-state learners agree exactly through any chosen finite prefix of the increasing presentation of the natural numbers. The baseline always outputs the target. The candidate omits 0 for one step when it reads a hard-coded natural number beyond the checked prefix, then returns to the target forever. For any finite suite of finite presentations over the natural numbers, a trigger absent from every tested presentation yields identical observed outputs across the entire suite while preserving a relapse on the increasing presentation. Exact arithmetic and a fixed bound on the number of mutable states alone therefore leave the universal trajectory property unverified. This is a counterexample to finite trace checks as sufficient evidence, rather than a claim about the implementation of the pending adapter.",
+    "proposed_fix": "Publish the specific theorem or conjecture and define the target class, admissible presentations, hypothesis semantics, convergence requirement, and precise non-U-shaped condition with explicit quantifiers. Specify which resources count toward memory, including how fixed transition descriptions and input symbols are treated. For tier1_formal, require a proof of that statement or an exact certificate whose checker establishes exhaustive coverage of the quantified behavior, such as verified reachability over a sound finite abstraction. If the intended task is bounded benchmarking, publish the bounds and score it as a bounded result."
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20331",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of FORM-20331 ('Open problems: Descending cohomology, geometrically'): the entry uses a generic boilerplate statement with no concrete mathematical claim, leaves the verifier pending, and pairs tier1_formal with exact_numeric_verifier under a disjunctive criteria clause that enables finite-case exact-arithmetic reward hacking.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20331-statementless-adapter-mismatch/verify_form_20331.py",
+  "spec_issue": {
+    "loophole": "FORM-20331 suffers from three concrete specification flaws. First, the problem statement is a generic 147-character OpenAlex catalog template containing zero mathematical objects, hypotheses, or target theorems, while the title ('Open problems: Descending cohomology, geometrically') references an entire 2014 survey of multiple unspecified open problems rather than a single well-posed conjecture. Second, `verification.verifier_repo` points to an unimplemented placeholder (`verifiers/pending/form-20331`), and `tier1_formal` is paired with `adapter: exact_numeric_verifier`, which cannot parse or check Lean 4 or Coq formal proof terms. Third, `verification.criteria` uses an OR disjunction ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'), creating a quantifier-collapse exploit: an agent can satisfy exact zero-approximation numeric checks on finite instances (such as verifying local solvability of a descent-obstructed Selmer curve across 46/46 primes p <= 199 with zero arithmetic error) without establishing any universal cohomological descent theorem.",
+    "proposed_fix": "Extract a single concrete, self-contained theorem or conjecture from doi:10.4310/iccm.2014.v2.n1.a7 with explicit mathematical definitions and quantifiers; remove the disjunctive 'or exact algebraic/numeric verification' loophole from `verification.criteria`; align `verification.adapter` with a formal proof checker (`lean4_verifier` or `coq_verifier`) matching `tier1_formal`; and implement a non-pending verifier specification before accepting solutions."
+  },
+  "references": [
+    "https://doi.org/10.4310/iccm.2014.v2.n1.a7"
+  ],
+  "model_provider": "google"
+}

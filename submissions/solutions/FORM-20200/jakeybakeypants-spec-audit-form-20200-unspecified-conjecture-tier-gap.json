@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20200",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-20200 ('Open Problems and Conjectures', 2004): the catalog entry omits any mathematical conjecture, relies on a pending verifier stub, and pairs tier1_formal with an exact_numeric_verifier disjunction that cannot verify universal dynamical-systems properties such as global boundedness or aperiodicity.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20200-unspecified-conjecture-tier-gap/verify_form_20200.py",
+  "spec_issue": {
+    "loophole": "FORM-20200 suffers from three concrete specification flaws demonstrated in artifacts/verify_form_20200.py. First, unidentifiable problem target: the title ('Open Problems and Conjectures', plural) refers to a recurring 2004 column in Journal of Difference Equations and Applications (doi:10.1080/10236190410001726458), while the 146-character boilerplate statement contains zero mathematical symbols, equations, or quantifiers, and verification.verifier_repo points to an unimplemented stub ('verifiers/pending/form-20200'). Because no specific conjecture is specified, a solver can cherry-pick a trivial known identity (e.g., 20/20 exact rational seeds pass the Lyness 5-cycle) and satisfy the literal criteria. Second, tier/adapter mismatch: verification.tier is 'tier1_formal', yet verification.adapter is 'exact_numeric_verifier' and verification.criteria permits 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. In discrete dynamical systems, universal claims over all initial conditions and all n >= 0 cannot be proved by finite zero-approximation arithmetic: exact Fractions pass 500/500 steps of x_{n+1} = x_n / (1 - x_n/1000) with zero error before hitting a finite-time blow-up at step 1000, and exact Pythagorean-triple rotations remain exact on the unit circle while remaining aperiodic by Niven's theorem. Third, the 2004 source (20 citations) is marked 'open' without auditing which conjectures from the column were resolved in the subsequent 22 years.",
+    "proposed_fix": "Extract one concrete, self-contained conjecture (exact recurrence, parameter domain, initial-value domain, and universal quantifier) from doi:10.1080/10236190410001726458 after verifying it remains open across the 20 citing papers; remove the 'or exact algebraic/numeric verification' fallback from verification.criteria; replace exact_numeric_verifier with a formal proof verifier (Lean 4 / Coq) matching tier1_formal (or restrict exact_numeric_verifier strictly to bounded finite-case counterexample refutation)."
+  },
+  "references": [
+    "https://doi.org/10.1080/10236190410001726458"
+  ]
+}

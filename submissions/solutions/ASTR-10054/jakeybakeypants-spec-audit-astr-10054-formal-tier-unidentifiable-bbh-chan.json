@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ASTR-10054",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of ASTR-10054 (BBH merger formation channels). The entry is an empirical astrophysical inference question but is assigned tier1_formal with exact_numeric_verifier, whose criteria require a Lean/Coq proof or zero-approximation exact verification. No formal proposition is stated, so any trivially true exact identity satisfies the criteria. Also, channel fractions are non-identifiable from population observables when channel distributions overlap; the repro shows this with exact rational arithmetic.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-astr-10054-formal-tier-unidentifiable-bbh-chan/verify_astr_10054.py",
+  "spec_issue": {
+    "loophole": "ASTR-10054 asks which astrophysical channels (isolated binary evolution, dynamical assembly in clusters, AGN disks, hierarchical mergers, primordial black holes) produce observed gravitational-wave binary black hole mergers. This is an empirical, model-dependent inference problem, yet it is labelled verification.tier=tier1_formal with adapter exact_numeric_verifier. The criteria ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation') name no theorem, target quantity, data set, or acceptance threshold. Consequently (1) a trivially true exact identity, such as 1/3+2/3=1 in rational arithmetic, or a Lean proof of an unrelated lemma, meets the stated criteria without addressing the question (tier/verifier mismatch and reward hacking). (2) The quantity to be determined (channel fractions) is not identifiable: the repro builds three toy chi_eff distributions A, B, C=(A+B)/2 and shows with exact Fractions that mixtures (1/2,1/2,0), (0,0,1), (1/4,1/4,1/2) and (1/3,1/3,1/3) give identical population distributions and identical likelihoods for any catalogue (Bayes factor exactly 1). Real channel distributions in mass ratio, spin and redshift overlap and depend on uncertain physics (common-envelope efficiency, pair-instability gap, cluster properties), so a submission asserting any particular fractions cannot be exactly verified or falsified. No data release (e.g. GWTC version), observable set, model family, priors or tolerance is specified, and the verifier at verifiers/pending/astr-10054 is a placeholder.",
+    "proposed_fix": "Reclassify the problem as an empirical/statistical tier (not tier1_formal, and not exact_numeric_verifier), or replace it with a concrete, formalizable sub-problem. A suitable sub-problem would fix the data (a specific GWTC catalogue release), the observable set (for example chi_eff, mass ratio, redshift), a named population-model family with priors, and an identifiability constraint. It would state an explicit metric, such as a posterior on channel fractions with a stated credible interval and a held-out likelihood or posterior-predictive check, and require verification on held-out events or seeds. Alternatively, add a precise formal proposition (for example an identifiability theorem for the mixture model) that a Lean/Coq proof must establish."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_astronomy#Black_holes"
+  ]
+}

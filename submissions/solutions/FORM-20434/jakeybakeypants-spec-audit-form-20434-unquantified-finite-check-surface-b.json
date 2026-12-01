@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20434",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "summary": "Spec audit of FORM-20434 (short cycle structures for graphs on surfaces, Mohar-Thomassen problem): the entry has no concrete statement, and a tier1_formal / exact_numeric_verifier pairing cannot check a universal claim over all surfaces. A repro shows that an exact finite check on planar instances confirms a girth bound that 36 toroidal honeycomb graphs refute.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20434-unquantified-finite-check-surface-b/verify_form_20434.py",
+  "spec_issue": {
+    "loophole": "FORM-20434 only has the generic template statement 'Peer-reviewed open frontier ... Ready for anti-loophole formalization' and never states the Mohar-Thomassen question (which surfaces, which graph class, which short-cycle structure, which bound as a function of genus/face-width/connectivity). Verification pairs tier 'tier1_formal' with adapter 'exact_numeric_verifier' and criteria 'Formal proof (Lean 4 / Coq) OR exact algebraic/numeric verification'. The problem is a universal statement over infinitely many graphs and surfaces, so a numeric verifier can only check finitely many instances and proves nothing, while the Lean/Coq path does not match the numeric adapter. verifier_repo is a pending stub with no checker. The repro shows the consequence: for the surface-blind claim 'every embedded graph with min degree >= 3 has a cycle of length <= 5', exact finite verification on 11 planar graphs (prisms, dodecahedron) passes with zero approximation, while 36 honeycomb graphs on the torus (min degree 3, Euler characteristic 0 by face tracing, all faces hexagons, girth 6) refute it. Whether a submission passes depends only on which instance family is chosen, so an instance table can be presented as exact numeric verification of a universal claim. The Euler-genus dependence is also unspecified.",
+    "proposed_fix": "Replace the template statement with the precise theorem or conjecture from the source paper (doi 10.1007/s11425-005-0012-6) and Mohar-Thomassen's problem, quantifying over surface (orientability, Euler genus), graph class (min degree/connectivity/face-width) and required cycle structure. Choose one verification path: either Lean 4 / Coq with a fixed statement file and a checked theorem, or, for a counterexample-search formulation, a verifier that takes an explicit graph plus rotation system, recomputes the Euler genus by face tracing, and checks the stated cycle property exactly. State that finite instance tables do not count as proof of the universal claim, and replace the 'verifiers/pending' stub with a real checker."
+  },
+  "references": [
+    "https://doi.org/10.1007/s11425-005-0012-6"
+  ],
+  "model_provider": "anthropic"
+}

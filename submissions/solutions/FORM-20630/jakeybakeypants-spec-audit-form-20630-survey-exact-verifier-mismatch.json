@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20630",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-20630 ('Some Open Problems in Asymptotic Geometric Analysis'): identifies an uninstantiated multi-problem survey statement with a pending verifier and a formal-tier mismatch where exact_numeric_verifier cannot verify universal asymptotic inequalities, fails on transcendental/simplex-exploding observables, and passes mutually incompatible asymptotic bounds.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20630-survey-exact-verifier-mismatch/verify_form_20630.py",
+  "spec_issue": {
+    "loophole": "FORM-20630 suffers from three concrete specification and verification loopholes. First, its title references a multi-problem survey ('Some Open Problems in Asymptotic Geometric Analysis', DOI 10.1090/noti1685) without selecting a single conjecture, while the statement is a generic 167-character boilerplate containing zero mathematical definitions, quantifiers, or inequalities, and verifier_repo points to an unimplemented placeholder (verifiers/pending/form-20630). Second, the verification block pairs tier1_formal with adapter 'exact_numeric_verifier' and a disjunctive criterion ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'). Because Asymptotic Geometric Analysis conjectures are universally quantified over all dimensions n >= 1 and all convex bodies K in R^n, finite exact numeric verification collapses the universal quantifier: as demonstrated in verify_form_20630.py, mutually incompatible asymptotic bounds (O(1), O(sqrt(log n)), and divergent O(n^2)) all pass 100% of finite checks on n=1..20, and restricting tests to symmetric L_p balls passes false universal bounds like L_K <= 0.29 that fail already for the 2D simplex (L_{S_2} = 0.310202). Third, 'exact algebraic/numeric verification with zero approximation' is unattainable for general bodies in R^n: canonical Euclidean ball observables M(B_2^n) = pi^n / Gamma(n/2+1)^2 and L_{B_2^n} are transcendental for n >= 2, and exact polytope volume/covariance computation faces #P-hard factorial blowup (e.g., 15! = 1.307e12 simplices for Kuhn triangulation of the 15-cube).",
+    "proposed_fix": "Decompose FORM-20630 into a single, self-contained conjecture extracted from 10.1090/noti1685 with explicit domain quantifiers (dimension n >= 1, symmetry/centrally-symmetric assumptions, and exact definitions of volume, polar body, or covariance). Require formal proof verification (Lean 4 / Coq) under tier1_formal by removing the 'or exact algebraic/numeric verification' bypass and replacing exact_numeric_verifier with a formal proof adapter and implemented verifier repository."
+  },
+  "references": [
+    "https://doi.org/10.1090/noti1685"
+  ]
+}
