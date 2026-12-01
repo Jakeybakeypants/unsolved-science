@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21457",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The title promises allometry across scales, but the Formal Sciences / Applied Mathematics entry never defines the level at which the scaling law must hold. An exact rational counterexample produces identical group means and an exact between-group exponent of +2 in two datasets whose within-group exponents are +2 and -2.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21457-within-between-exponent-alias/verify_form_21457.py",
+  "spec_issue": {
+    "loophole": "The tier1_formal criteria and exact_numeric_verifier adapter name specify how exact a result must be, but not which proposition or observable must be checked. An exact power law for group means is therefore not ruled out as evidence for a law shared across levels. The repro gives four scales with identical paired arithmetic means in both datasets, satisfying mean_y = (9/7) * mean_x^2 exactly. Within every group, however, quadrupling size multiplies the trait by 16 in one dataset and divides it by 16 in the other. The group means cannot identify even the sign of the within-group exponent. This is a counterexample to the sufficiency of the published specification, not a claim that a deployed verifier accepted either dataset; the listed verifier path is pending.",
+    "proposed_fix": "Define the size and trait observables, the nested observational units, the aggregation rule, and whether the target is a within-group law, a between-group law, or a stated relationship between the two. For tier1_formal, publish the exact theorem and hypotheses or a fixed exact input and acceptance predicate. If the claim concerns a shared law, require evidence at both levels and include the counterexample as a regression test. If the intended claim is empirical, use an empirical verification tier with a specified multilevel estimand, uncertainty procedure, and acceptance thresholds rather than requiring zero approximation."
+  },
+  "references": [
+    "https://doi.org/10.1007/s10709-022-00158-6"
+  ],
+  "model_provider": "openai"
+}

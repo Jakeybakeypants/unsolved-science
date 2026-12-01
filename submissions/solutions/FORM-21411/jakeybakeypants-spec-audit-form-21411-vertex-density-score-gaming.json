@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21411",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-21411 is a Computer Vision entry for clinical coronary artery tracking, but its tier1_formal / exact_numeric_verifier criteria specify arithmetic exactness without defining the tracking score. In an exact synthetic example, subdividing the correct leg of an unchanged 3D centerline raises a per-vertex proximity score from 2/3 to 1001/1002, while the in-tolerance fraction of physical arc length stays at 1001/2000.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21411-vertex-density-score-gaming/verify_form_21411.py",
+  "spec_issue": {
+    "loophole": "The title calls for coronary artery tracking, but the catalog does not define whether acceptance measures the geometric track or the submitted vertices used to represent it. With a fixed reference and tolerance, an exact vertex-count implementation can reward inserting points only on the correct portion of the track. The repro holds the reference, tolerance, oriented polyline, endpoints, and erroneous extension fixed. Subdivision alone flips the verdict at an illustrative exact 99/100 cutoff, although 999/2000 of the submitted arc length remains outside tolerance. This demonstrates an ambiguity in the published criteria, not a claim about the source challenge's scoring or the behavior of the pending adapter.",
+    "proposed_fix": "Pin the reference dataset and evaluation protocol, including physical coordinates, vessel matching, and endpoint and branch rules. Require scores to be invariant to insertion of collinear vertices: for proximity, measure both the fraction of submitted arc length near the reference and the fraction of reference arc length recovered, or normatively specify a benchmark protocol with verifier-controlled sampling. Publish aggregation, tolerances, and cutoffs, and add a subdivision-invariance regression test. Use empirical benchmark verification for performance on clinical scans; reserve tier1_formal for a stated theorem or a fully specified exact scoring predicate on pinned inputs."
+  },
+  "references": [
+    "https://doi.org/10.54294/65tyev"
+  ],
+  "model_provider": "openai"
+}

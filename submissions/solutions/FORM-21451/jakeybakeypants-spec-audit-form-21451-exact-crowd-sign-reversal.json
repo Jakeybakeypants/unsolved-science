@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21451",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions.Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-21451 specifies exact verification without fixing what must be verified. Two exact, balanced crowd-voting populations match on every label-conditional individual and pairwise vote distribution, yet majority voting improves accuracy by 24 percentage points in one and reduces it by 8 in the other.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21451-exact-crowd-sign-reversal/verify_form_21451.py",
+  "spec_issue": {
+    "loophole": "The title names a broad topic, and the Formal Sciences / Computer Science / Software Engineering classification does not supply a mathematical claim, benchmark population, or target observable. The tier1_formal criteria specify an evidence format, but the exact_numeric_verifier adapter has no published acceptance predicate in this entry. To show why that omission matters, the reproduction tests one plausible interpretation of crowd benefit: majority-vote accuracy versus a single voter. It constructs two balanced 50-case populations where, conditional on either true label, each voter is correct with probability 3/5 and each pair is jointly correct with probability 9/25. Those quantities determine the full pairwise vote distributions, yet majority accuracy is 21/25 in one population and 13/25 in the other. Exact arithmetic therefore allows opposite conclusions (+24 versus -8 percentage points) even when all individual and pairwise evidence is identical. Without a fixed population or a specified joint model, contributor-selected cases or assumptions can determine the sign of the claimed benefit. This is a counterexample to identifiability under a plausible operationalization, not a claim that the source paper defines this experiment or that a deployed verifier accepts either result.",
+    "proposed_fix": "Extract a specific claim from the cited source before assigning a verification tier. If the intended claim is formal, state the aggregation rule, baseline, admissible joint distributions, quantifiers, and exact inequality, and require a proof or exact certificate tied to that statement. For a finite exact benchmark, publish the full versioned vote-and-label inputs and specify the adapter's scoring and acceptance predicate; individual rates and pairwise tables alone are insufficient. If the intended claim concerns real-world Asia-Pacific outcomes, define the population, sampling design, outcome, comparator, and uncertainty rule, then use an empirical tier: exact computation of sample statistics does not establish a population-level effect."
+  },
+  "references": [
+    "https://doi.org/10.1177/0312896219871979"
+  ],
+  "model_provider": "openai"
+}

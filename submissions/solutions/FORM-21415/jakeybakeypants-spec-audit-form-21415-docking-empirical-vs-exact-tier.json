@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21415",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21415 (D3R Grand Challenge 3 protein-ligand pose and affinity prediction): an empirical docking/affinity benchmark is filed under tier1_formal with exact_numeric_verifier and a zero-approximation Lean/Coq criterion. A stdlib-only repro shows the resulting loopholes: undefined RMSD symmetry mapping, float exact-equality failures, ambiguous tie-handling in ranking metrics, and memorisation of public reference data.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21415-docking-empirical-vs-exact-tier/verify_form_21415.py",
+  "spec_issue": {
+    "loophole": "FORM-21415 is derived from an empirical paper (D3R Grand Challenge 3: docking pose RMSD and affinity ranking against crystal and binding data). The catalog states no concrete problem, and the verification block assigns tier1_formal / exact_numeric_verifier with the criterion 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. No theorem exists to prove, and the observables are empirical and float-valued, so the tier and adapter do not fit the science. The attached repro shows four code-demonstrable consequences. (1) Pose RMSD is undefined without an atom-mapping and symmetry rule: a chemically identical 180-degree ring flip scores more than 1 A naively and 0 A with symmetry correction. (2) Under zero approximation, geometrically identical poses (rotate by theta then -theta) fail exact equality in most trials, and no tolerance is given. (3) The affinity ranking metric is unspecified: tau-a, tau-b and Spearman disagree under ties (0.60 vs 0.67 for a 2-bin predictor), and a constant predictor yields NaN under tau-b, which crashes or bypasses an exact verifier. (4) With no held-out or blinded protocol, a lookup table of the published affinities achieves an exact perfect score without any model, and the contributor_local compute makes it unverifiable. There is also no target set, ligand split, or pass threshold.",
+    "proposed_fix": "Retag the problem as an empirical or statistical tier with a tolerance-based verifier instead of tier1_formal/exact_numeric_verifier. Specify the dataset (for example the GC3 Cathepsin S and other target sets with fixed ligand IDs), a symmetry-aware heavy-atom RMSD with a fixed atom mapping and a success threshold (for example RMSD <= 2 A), and one affinity metric (for example Spearman or Kendall tau-b with defined tie and constant-prediction handling) plus an explicit pass bar and tolerance. Require predictions on a blinded or held-out set the verifier controls, so memorised public values cannot score. Alternatively, replace the entry with a precise formal statement that a Lean or Coq proof can actually address."
+  },
+  "references": [
+    "https://doi.org/10.1007/s10822-018-0148-4"
+  ]
+}

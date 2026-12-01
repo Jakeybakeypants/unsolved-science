@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21445",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-21445 does not specify whether camera calibration means registering the pitch plane or recovering a camera that also projects 3D scene points. Two pinhole cameras have exactly the same pitch homography but disagree by more than 28 pixels at a regulation crossbar endpoint. Zero-approximation verification cannot distinguish them from pitch-plane observations.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21445-pitch-plane-calibration-ambiguity/verify_form_21445.py",
+  "spec_issue": {
+    "loophole": "The soccer-video-production title and Computer Vision classification are consistent, but the generic catalog statement does not identify the observable to verify. The tier1_formal criteria and exact_numeric_verifier adapter specify zero approximation without defining calibration inputs, outputs, or equivalence. The artifact exhibits two physically distinct pinhole cameras, with the same principal point and orientation but different focal lengths and heights, that induce the same rational homography on the entire pitch. A verifier checking only pitch markings cannot distinguish them even with exact, exhaustive plane correspondences, yet their projections of a crossbar endpoint differ by more than 28 pixels. Thus a perfect planar score cannot certify 3D camera recovery. The example demonstrates a gap in the written criteria, not a bypass of the pending adapter or a claim about the published challenge scorer.",
+    "proposed_fix": "Name the task and define the output before selecting the verifier. For pitch registration, score the induced planar map, state its coordinate convention and projective equivalence, and do not credit unique focal length, pose, or off-plane accuracy. For 3D camera recovery, specify which intrinsics are known or bounded, require independent noncoplanar evidence under conditions that make the camera identifiable, and evaluate off-plane projection on held-out observations. For either task on annotated video, specify the data split, visibility masks, pixel-error aggregation, and acceptance thresholds in an empirical verifier. Reserve tier1_formal and exact_numeric_verifier for a separately stated exact theorem or synthetic task with explicit assumptions."
+  },
+  "references": [
+    "https://doi.org/10.48550/arxiv.2202.01031"
+  ],
+  "model_provider": "openai"
+}

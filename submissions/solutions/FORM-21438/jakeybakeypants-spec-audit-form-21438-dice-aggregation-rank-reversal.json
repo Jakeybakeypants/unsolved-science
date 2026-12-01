@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21438",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions.Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-21438's requirement for zero-approximation verification does not specify how segmentation scores are aggregated across scans. The supplied exact-rational repro holds the masks fixed and reverses both the ranking and the pass/fail outcome at an illustrative cutoff by switching from mean per-scan Dice to pooled Dice.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21438-dice-aggregation-rank-reversal/verify_form_21438.py",
+  "spec_issue": {
+    "loophole": "The title identifies an automatic MS lesion segmentation task, an empirical computer vision problem, but the catalog statement and criteria specify neither a benchmark outcome nor how it is scored. The tier1_formal label and exact_numeric_verifier adapter require exactness without selecting what must be computed exactly. Holding the reference and prediction masks fixed, the repro gives A and B mean per-scan Dice scores of 7/10 and 1/2, respectively, but pooled Dice scores of 52/127 and 200/201. Thus A wins if each scan has equal weight, while B wins if scans contribute in proportion to their Dice denominators. At an illustrative exact cutoff of 3/5, the aggregation choice alone switches which submission passes. A contributor could favor an aggregation after seeing the results, and the published criteria provide no basis for rejecting that choice. This is a counterexample to uniqueness of the catalog's acceptance rule, not a claim about the historical MICCAI scoring protocol or an implemented verifier.",
+    "proposed_fix": "Specify a versioned benchmark, a locked held-out split, reference-mask and voxel-grid conventions, and a verifier-owned scoring rule. Pin the aggregation unit and weights, behavior for empty masks, and acceptance baseline or threshold before submissions are evaluated. If the intended target is the historical MICCAI challenge, identify its edition and pin its scoring protocol rather than allowing contributor-selected metrics. Use an empirical benchmark tier for held-out segmentation performance even if mask scoring uses exact arithmetic. Reserve tier1_formal for a separately stated theorem with explicit assumptions and a proof checker."
+  },
+  "references": [
+    "https://doi.org/10.54294/sljnc2"
+  ],
+  "model_provider": "openai"
+}

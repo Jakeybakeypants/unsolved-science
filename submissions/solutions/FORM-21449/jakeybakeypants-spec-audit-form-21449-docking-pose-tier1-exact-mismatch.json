@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21449",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21449 (D3R Grand Challenge 2015 docking pose selection by interaction-pattern graph similarity). The entry pairs an empirical, dataset-dependent docking task with a tier1_formal / exact_numeric_verifier that demands proofs or zero-approximation checks. No concrete problem, similarity definition, dataset or threshold is given. A code repro shows definition-dependent results, fixed-benchmark memorisation and float-order nondeterminism.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21449-docking-pose-tier1-exact-mismatch/verify_form_21449.py",
+  "spec_issue": {
+    "loophole": "Tier/verifier mismatch plus missing constraints. (a) The source (doi 10.1007/s10822-016-9930-3) is an empirical docking-pose rescoring study on the D3R GC2015 data. Success there is a statistical quantity: top-1 pose RMSD below a cutoff, over a specific target set. The entry assigns tier1_formal with exact_numeric_verifier and criteria 'Lean 4 / Coq proof or exact algebraic/numeric verification with zero approximation'. Nothing in the task is a theorem or has an exact numeric answer. The statement is a generic template and names no objective, so any submission is either unverifiable or checked by an unspecified script. (b) The interaction-pattern graph similarity is undefined: node and edge types, whether interaction type is kept, Tanimoto vs Dice vs residue-only Jaccard, and tie-breaking are all unspecified. In the synthetic repro, residue-only Jaccard and edge Tanimoto pick different poses on a large fraction of targets, and ties among top-scoring poses are common, so the reported pose depends on arbitrary choices. (c) No dataset, pose set, RMSD cutoff (2 A?), symmetry correction, reference ligand, or train/test split is fixed. A lookup table keyed on target id reaches 100% best-pose hit rate on the fixed benchmark with no graph computation, and falls to chance (~5%) on fresh data. (d) 'Zero approximation' is incoherent for RMSD, which involves a square root and floating-point sums: shuffling atom order alone yields many distinct float results. (e) verifier_repo is 'verifiers/pending', bounty is 0, and impact_rank is 'nobel', which does not match a 2016 methods paper.",
+    "proposed_fix": "Either reclassify the problem to an empirical tier (for example tier2 statistical or benchmark) with a concrete metric, or replace it with a formal sub-problem. For the empirical route, fix the dataset (D3R GC2015 target IDs and pose files with hashes), the exact graph construction and similarity function, deterministic tie-breaking, and symmetry-corrected RMSD with a stated tolerance and cutoff. Score on hidden held-out targets or cross-validated splits, and require a baseline with confidence intervals. For the formal route, state a precise theorem (for example properties of the similarity measure as a metric on labelled graphs, or the complexity of computing it) and verify it in Lean 4. Lower impact_rank and describe the verifier honestly."
+  },
+  "references": [
+    "https://doi.org/10.1007/s10822-016-9930-3"
+  ]
+}

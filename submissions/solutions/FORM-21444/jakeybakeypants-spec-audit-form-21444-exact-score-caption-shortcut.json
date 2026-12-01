@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21444",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The Computer Vision entry for the ACM Multimedia Grand Challenge on Detecting Cheapfakes prescribes exact verification but does not specify what detection claim must be verified. A synthetic out-of-context caption fixture gives identical exact public predictions to a context-checking rule and a prefix-only shortcut: both score 128/128. On asset-disjoint, counterbalanced data the shortcut scores 128/256, and on the reversed-style slice it scores 0/128, while the context rule stays perfect.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21444-exact-score-caption-shortcut/verify_form_21444.py",
+  "spec_issue": {
+    "loophole": "The Formal Sciences / Computer Science / Computer Vision classification is compatible with the challenge title, but neither defines a proposition for tier1_formal or an input and acceptance predicate for exact_numeric_verifier. The published criterion specifies exact arithmetic or a proof, not the task inputs, label semantics, authorized test distribution, or passing rule. The fixture isolates the gap: each asset has a matching and a mismatching location caption, and a semantically irrelevant prefix is correlated with the label on the public split. A prefix-only rule exactly reproduces the context rule's entire public prediction vector, not just its accuracy. Both labels are balanced, and the counterbalanced test uses different assets, so neither class balance nor asset-disjoint splitting alone addresses the demonstrated ambiguity. This is a counterexample to the sufficiency of the catalog criteria, not a claim that the source challenge dataset has this prefix correlation or that a deployed adapter accepts the artifact.",
+    "proposed_fix": "Pin one source challenge track and specify its input tuple, permitted metadata, label semantics, annotation provenance, dataset version, and acceptance predicate. For empirical detection, use an empirical tier and verifier with a hidden grouped test set, exact score computation where possible, explicit thresholds, and prespecified counterbalanced slices for label-preserving changes such as caption formatting. Require performance on those slices as well as the aggregate. Keep tier1_formal only for a separately stated theorem with explicit assumptions and a checkable proof; an exact score on a finite benchmark is not a proof of generalization."
+  },
+  "references": [
+    "https://doi.org/10.48550/arxiv.2207.14534"
+  ],
+  "model_provider": "openai"
+}

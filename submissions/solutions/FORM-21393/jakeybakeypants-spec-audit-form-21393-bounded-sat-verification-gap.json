@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21393",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-21393 does not state which theorem its Tier 1 verifier must establish. For the P versus NP interpretation of the Millennium challenge, the reproduction gives a fixed-cutoff solver that passes exact exhaustive verification on all 256 normalized three-variable 3-CNFs with three distinct variables per clause, yet rejects a four-variable formula with seven satisfying assignments.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21393-bounded-sat-verification-gap/verify_form_21393.py",
+  "spec_issue": {
+    "loophole": "The umbrella title and catalog statement identify no proposition, and the Mathematical Logic & Foundations tag does not select one. The tier1_formal criteria allow exact numeric verification but do not say what a finite certificate must imply about the intended theorem. For example, if the entry is formalized as P versus NP, a fixed-cutoff candidate can enumerate assignments to only the first three variables and set all others false. This is polynomial time and agrees with the exact oracle on every normalized three-variable instance in the reproduction, not just a sample. It nonetheless gives the wrong answer on the four-variable witness: the first four clauses force variable 4 true, and the final clause leaves seven satisfying assignments. Increasing a public cutoff does not fix the gap: the same construction can force the first variable beyond the cutoff true. This shows a gap in the published acceptance criteria, not a demonstrated acceptance by the pending adapter.",
+    "proposed_fix": "Replace the umbrella entry with a specific source-backed proposition or split it into named problems, then align each subfield and verifier with its stated target. For P versus NP, pin the exact statement, allowed axioms, input encoding, cost model, and proof obligations. An equality claim via SAT needs a single algorithm with a proof of correctness for every valid input and a uniform polynomial worst-case runtime bound; a separation claim needs a proof excluding all such algorithms. Keep the exact numeric adapter at Tier 1 only if a checked soundness theorem connects its accepted certificates to the pinned proposition. Otherwise use a proof checker for Tier 1 and label bounded exact tests as milestones rather than solutions."
+  },
+  "references": [
+    "https://openalex.org/W3164455842"
+  ],
+  "model_provider": "openai"
+}

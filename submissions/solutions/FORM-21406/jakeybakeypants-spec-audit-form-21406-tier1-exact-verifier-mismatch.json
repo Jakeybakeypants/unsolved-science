@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21406",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-21406 ('The Atari Grand Challenge Dataset', arXiv:1705.10998): identifies a tier/verifier mismatch assigning an empirical human Atari gameplay dataset to tier1_formal with exact_numeric_verifier ('zero approximation'), a pending verifier stub, a generic placeholder statement lacking benchmark observables or held-out splits, and a domain/subfield misclassification under Formal Sciences > Robotics.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21406-tier1-exact-verifier-mismatch/verify_form_21406.py",
+  "spec_issue": {
+    "loophole": "FORM-21406 exhibits four coupled specification flaws verified quantitatively in verify_form_21406.py. First, tier/verifier mismatch: 'The Atari Grand Challenge Dataset' (Kurin et al. 2017, arXiv:1705.10998) is an empirical dataset of human Atari 2600 gameplay demonstrations for imitation and reinforcement learning, yet it is assigned tier1_formal with adapter exact_numeric_verifier requiring 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. Second, missing problem formulation and unimplemented verifier: verifier_repo points to 'verifiers/pending/form-21406' and the statement is a generic catalog template without specifying any game subset, train/test split, policy constraint, or evaluation metric; consequently, any unrelated zero-approximation algebraic identity satisfies exact_numeric_verifier (100/100 checks pass with 0.0 relevance). Third, zero-approximation gaming vs. stochastic RL variance: in a sticky-action Atari trajectory simulation (18 actions, sticky_prob=0.25), open-loop memorization of a single seed trajectory achieves 0.0 return error and 100% exact verification pass on seed=0 while scoring near-chance (~5.6% action accuracy) on held-out seeds, whereas a generalizing state-conditioned policy achieves high held-out return and accuracy yet fails exact zero-approximation matching on >90% of held-out episodes due to irreducible stochastic variance. Fourth, domain misclassification: an Atari video-game imitation-learning dataset is categorized under Formal Sciences > Computer Science > Robotics.",
+    "proposed_fix": "1) Reclassify FORM-21406 from tier1_formal / exact_numeric_verifier to an empirical benchmark tier with a statistical/RL evaluation adapter (comparing mean and confidence intervals across a fixed set of unseen evaluation seeds). 2) Replace the generic template statement with a concrete, falsifiable benchmark task grounded in arXiv:1705.10998 (explicit Atari 2600 game titles, dataset SHA-256 checksums, held-out trajectory splits, frame-skip/sticky-action protocol, and minimum human-normalized score or offline-RL return thresholds). 3) Implement and link the concrete verifier replacing verifiers/pending/form-21406, explicitly disallowing open-loop action replay and single-seed cherry-picking. 4) Reclassify the domain/subfield from Formal Sciences > Robotics to Machine Learning / Reinforcement Learning."
+  },
+  "references": [
+    "https://doi.org/10.48550/arxiv.1705.10998",
+    "https://arxiv.org/abs/1705.10998"
+  ]
+}

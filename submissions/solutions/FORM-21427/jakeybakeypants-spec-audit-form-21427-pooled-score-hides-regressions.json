@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21427",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "For a benchmark spanning the 12 social-work challenges in the title, the same deterministic candidate beats the same baseline by 14.14 percentage points under pooled scoring but loses by 25.92 points under equal-weight challenge scoring, regressing on 11 of 12 challenges.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21427-pooled-score-hides-regressions/verify_form_21427.py",
+  "spec_issue": {
+    "loophole": "The Formal Sciences / Computer Science / Human-Computer Interaction entry names 12 social-work challenges but does not state whether the benchmark targets one challenge or all 12. Its tier2_simulation criterion requires objectively beating the public baseline, but specifies neither a primary observable nor how to aggregate across challenges. Even granting a fixed binary success endpoint, identical test cases for both methods, and a common baseline, the artifact shows opposite rankings: 94.1441% versus 80% pooled, but 54.0833% versus 80% when each challenge counts equally. The most sampled challenge determines the pooled win despite 30-point losses on every other challenge. A fixed seed and docker_benchmark container can reproduce either verdict exactly; neither determines which verdict is correct. This is a counterexample to the published criterion's determinacy, not a claimed bypass of the pending adapter or evidence about real-world VR effectiveness.",
+    "proposed_fix": "Define the challenge scope and a validated or explicitly simulation-only success endpoint for each included challenge. Publish the baseline, test-case allocation, scoring weights and their rationale, minimum improvement, and any per-challenge regression limits before accepting submissions. For a claim covering all 12 challenges, report every per-challenge result and enforce a prespecified regression rule so an aggregate gain cannot by itself establish broad improvement. Have the docker_benchmark adapter compute the fixed rule from per-case outputs rather than accept a contributor-reported score. Limit tier2_simulation credit to the specified simulated outcomes unless independent empirical evidence establishes transfer to social-work practice."
+  },
+  "references": [
+    "https://doi.org/10.1080/15228835.2019.1599765"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21459",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21459: a J. Nat. Prod. wet-lab phenotypic screening paper on Parkinson's patient-derived cells is catalogued as Formal Sciences / Computer Science with tier1_formal and exact_numeric_verifier. No formal statement or target quantity exists, so any trivial exact claim satisfies the criteria. The repro (stdlib only) demonstrates this.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21459-vacuous-exact-verifier-mismatch/verify_form_21459.py",
+  "spec_issue": {
+    "loophole": "FORM-21459 is derived from a J. Nat. Prod. 2016 paper on phenotypic profiling of a natural product library on Parkinson's patient-derived cells, an empirical wet-lab/chemical-biology study. The catalog nonetheless labels it Formal Sciences > Computer Science > AI & ML, with tier1_formal, adapter exact_numeric_verifier and the criteria 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. The statement is a generic template with no theorem, instance, target quantity or expected value. Consequently (1) any trivial exact claim such as 1/2 == 2/4, or a Lean proof of 1+1=2, satisfies the literal criteria without addressing the problem; (2) the real observables (hit rates, viability or phenotypic readouts) are noisy empirical measurements, for which 'zero approximation' exact verification is meaningless; (3) if a hit count were used as the target, it can be matched exactly by choosing the threshold post hoc, and it varies across seeds at a fixed threshold (fixed-seed overfitting). The repro shows 0 formal terms against 3 or more biology terms, 3/3 unrelated trivial claims accepted, differing hit counts across seeds, and exact target hit counts (10, 50, 100, 200) reached by threshold tuning.",
+    "proposed_fix": "Either reclassify the problem to a biology or pharmacology domain with an empirical tier (for example, a public-dataset replication tier with pre-registered thresholds, held-out compounds and cell lines, and statistical acceptance criteria such as FDR and effect-size confidence intervals), or replace it with a concrete formal problem. For a formal problem, supply a Lean/Coq theorem statement or an explicit exact instance that the verifier binds to the problem id, and reject submissions whose statement does not match it. Remove the generic exact_numeric_verifier template for this entry."
+  },
+  "references": [
+    "https://doi.org/10.1021/acs.jnatprod.6b00258"
+  ]
+}

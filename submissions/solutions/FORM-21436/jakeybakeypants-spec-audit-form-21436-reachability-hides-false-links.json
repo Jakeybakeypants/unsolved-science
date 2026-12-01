@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21436",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "For FORM-21436, exact equality of reachability can hide 4,095 false direct trace links. The reproduction distinguishes two traceability observables that the catalog leaves unspecified: path reachability and individually reviewed links. It demonstrates an ambiguity in the published criteria, not a bypass of a deployed verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21436-reachability-hides-false-links/verify_form_21436.py",
+  "spec_issue": {
+    "loophole": "The title 'Grand Challenges of Traceability: The Next Ten Years' names a broad Software Engineering agenda, but the catalog does not select a traceability task or define the relation to verify. The tier1_formal criteria allow a proof or exact numerical verification, yet specify neither a theorem nor an acceptance predicate for the pending exact_numeric_verifier. On a concrete graph with 64 requirements, one shared design, and 64 tests, adding every requirement-to-test pair as a direct edge leaves all 4,224 reachable pairs unchanged. Exact reachability comparison therefore gives perfect precision, recall, and F1 even though 4,095 added edges are absent from the reviewed direct-link reference. Direct requirement-to-test precision is only 1/4,096. Zero approximation does not resolve the ambiguity: the two checks measure different relations.",
+    "proposed_fix": "Select one challenge and define its artifact types, link semantics, and acceptance predicate. For direct-link recovery, use independently reviewed direct-link labels, score submitted edges before computing closure, and specify how to handle unreviewed pairs rather than assuming they are negatives. For impact reachability, define allowed path types and directions and explicitly limit any verified claim to reachability. Keep tier1_formal only for a stated theorem or a fixed exact decision problem with a specified verifier; if the task is empirical recovery on software projects, use an empirical tier with a held-out evaluation protocol."
+  },
+  "references": [
+    "https://doi.org/10.48550/arxiv.1710.03129"
+  ],
+  "model_provider": "openai"
+}

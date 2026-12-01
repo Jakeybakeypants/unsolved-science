@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21387",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21387-capture-leakage-exact-scores/verify_form_21387.py",
+  "summary": "FORM-21387 titles an empirical computer-vision task on NIST FRGC, but its tier1_formal and exact_numeric_verifier criteria leave the evaluation split unspecified. A synthetic controlled example computes exact rank-1 scores of 100% on distinct images that share capture sessions and 5% on held-out sessions with the same matcher, gallery, and identities. This counterexample targets the published criteria and does not establish that the pending verifier accepts a submission.",
+  "spec_issue": {
+    "loophole": "The criterion permits exact arithmetic without prescribing a gallery/probe protocol for robust periocular matching. A capture-specific nuisance descriptor can recover identity within a split that shares capture sessions even if it has zero discrimination across sessions. The artifact models two sessions per identity, with two distinct images per session sharing a capture-specific one-hot feature. Exact dot products and uniform tie credit yield 100% rank-1 when probe images share gallery sessions and 5% when probe sessions are held out, a 95-percentage-point gap. Every cross-session similarity is zero. The problem therefore lacks a condition that distinguishes exact scoring of capture leakage from evidence of cross-session identification.",
+    "proposed_fix": "Specify the FRGC release, periocular crop rules, a verifier-owned gallery/probe manifest with capture sessions disjoint across gallery and probe for the same enrolled identity, and a separate subject-disjoint development split for fitting and tuning. Define closed-set rank-1 with a prescribed tie rule, a baseline or acceptance threshold, and which capture conditions the robustness claim covers. Recompute scores from the submitted feature extractor on the designated protocol and use an empirical benchmark tier for the performance claim. Exact score aggregation can remain an implementation requirement."
+  },
+  "model_provider": "openai"
+}

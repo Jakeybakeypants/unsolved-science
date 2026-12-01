@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21423",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python 3.12"
+  ],
+  "model": "codex-cli",
+  "summary": "FORM-21423 catalogs a Software Engineering vision paper on autonomous-system resilience under tier1_formal with exact_numeric_verifier. Its criteria require exact arithmetic or a formal proof but leave the claim and its quantifiers unspecified. The repro constructs two finite-state systems with identical exact certificates covering 1,001 safe observations. Complete reachability finds an unsafe state in one system, first reached at step 1,001.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21423-bounded-runtime-safety-gap/verify_form_21423.py",
+  "spec_issue": {
+    "loophole": "The title spans design and runtime resilience, and the statement supplies no specific transition model, fault assumptions, property, or time quantifier. The stated exactness requirement therefore leaves a genuine ambiguity about what a formal-tier submission must establish. For an illustrative runtime-safety claim, the artifact gives two systems whose full time, state, and safety rows agree from step 0 through step 1,000. One remains safe forever, while the other reaches an unsafe state at step 1,001. The same construction works for any chosen finite horizon. A contributor can prove the bounded proposition exactly while leaving the all-time proposition false. The demonstration establishes a gap in the published acceptance criteria. The adapter path is listed as pending, so actual adapter acceptance is unverified.",
+    "proposed_fix": "Extract a single challenge and publish its initial states, transition rules, admissible faults, and resilience predicate with explicit quantifiers. For an all-time finite-state safety challenge, require the exact adapter to verify that a certificate contains all initial states, is closed under every admissible transition, and consists only of safe states. If Lean or Coq proofs are also accepted, bind them to the same published theorem. If a bounded challenge is intended, specify the horizon and permitted faults in the catalog and scope the verified claim to that horizon."
+  },
+  "references": [
+    "https://doi.org/10.1109/ojcs.2020.3006807"
+  ],
+  "model_provider": "openai"
+}

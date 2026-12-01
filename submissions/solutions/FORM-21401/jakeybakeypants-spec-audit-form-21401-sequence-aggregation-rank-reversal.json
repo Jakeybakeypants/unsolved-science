@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21401",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12 fractions"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-21401 identifies a Computer Vision challenge review but uses tier1_formal with exact_numeric_verifier without naming a theorem, benchmark metric, or acceptance predicate. An exact-rational counterexample shows that pooled recall and equal-sequence recall reverse both submission rank and pass status at the same cutoff.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21401-sequence-aggregation-rank-reversal/verify_form_21401.py",
+  "spec_issue": {
+    "loophole": "The review title identifies a detection task, but the catalog criteria require only a formal proof or exact arithmetic and do not specify what must be proved or scored. In the synthetic repro, A detects 99 of 99 positives in one sequence and 0 of 1 in the other; B detects 90 of 99 and 1 of 1. Pooled recall favors A (99/100 versus 91/100), while equal-sequence mean recall favors B (1/2 versus 21/22). At an illustrative cutoff of 19/20, each rule passes exactly one of A and B, and they pass different submissions. A third submission ties A at 99/100 pooled recall while improving equal-sequence recall by 49/99. This shows that exact arithmetic cannot prevent a submitter from choosing a favorable interpretation of the published criteria. It is a counterexample to the catalog specification, not a claim about the source challenge's scoring rules or an observed acceptance by the pending adapter.",
+    "proposed_fix": "For an empirical benchmark, replace the generic criteria with a versioned protocol: specify the labeled evaluation split, sequence boundaries, target classes, matching and confidence rules, score aggregation and weights, empty-sequence handling, and the baseline or threshold for acceptance. Use an empirical verification tier, even if the adapter computes the finite-sample score exactly. If tier1_formal is intended instead, state a specific theorem with its assumptions and quantifiers and verify that theorem rather than treating an exact dataset score as a proof of detector performance."
+  },
+  "references": [
+    "https://doi.org/10.1109/ojsp.2024.3379073"
+  ],
+  "model_provider": "openai"
+}

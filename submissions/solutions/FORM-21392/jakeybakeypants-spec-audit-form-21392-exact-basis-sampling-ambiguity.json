@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21392",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The published criteria require exact verification but do not specify the observable. An exact rational counterexample shows that a classical fair-bit sampler matches a two-qubit entangling circuit on every computational-basis input and output probability, yet has Bell-state fidelity 1/2 rather than 1. The reproduction demonstrates ambiguity in the written criteria, not an acceptance by a deployed verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21392-exact-basis-sampling-ambiguity/verify_form_21392.py",
+  "spec_issue": {
+    "loophole": "For the Formal Sciences / Algorithms & Theory of Computation entry 'Grand Challenge of Quantum Applications', tier1_formal and exact_numeric_verifier specify how to check a claim but not what claim must be checked. In particular, the criteria do not distinguish exact classical output distributions from coherent quantum outputs. The reproduction checks every computational-basis input of a Hadamard-then-CNOT circuit: a classical fair-bit sampler achieves zero total variation distance on each complete output distribution. On input 00, however, its separable output mixture has Bell-state fidelity 1/2 instead of 1, and the probability of positive X tensor X parity is 1/2 instead of 1. Thus a complete, zero-approximation check of one plausible target cannot certify the other. A Lean or Coq proof of the same probability equalities would have the same limitation. The catalog points to a pending verifier, so this is a specification ambiguity rather than a demonstrated implementation bypass.",
+    "proposed_fix": "Extract a concrete application task from the cited work and publish a fixed acceptance predicate before scoring submissions. For a sampling task, specify the input family and output distribution and explicitly state that matching it does not certify coherent operation or quantum advantage. For a coherent task, specify the target state or channel and the equality criterion, then require a proof of that fixed proposition or exact comparison of the full state or channel in a declared representation. An entangled-state check must include phase-sensitive information, not just basis populations. Configure the exact numeric adapter and formal proof route to verify the same target, or give them separate, explicitly scoped claims."
+  },
+  "references": [
+    "https://doi.org/10.1103/6r9l-lynr"
+  ],
+  "model_provider": "openai"
+}

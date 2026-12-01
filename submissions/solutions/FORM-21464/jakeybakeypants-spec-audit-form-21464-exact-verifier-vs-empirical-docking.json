@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21464",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21464 (CDOCKER and lambda-dynamics, D3R Grand Challenge 2). The entry uses a generic template with no concrete problem. It sets tier1_formal and exact_numeric_verifier with a 'zero approximation' criterion, but the source work is empirical docking-pose and free-energy prediction. A stdlib-only repro shows that honest estimators never match exactly, that a lookup table of leaked answers does, and that a constant predictor can beat an informative one on RMSE.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "FORM-21464 pairs an empirical computational-chemistry paper (CDOCKER docking and lambda-dynamics relative free energies, prospectively evaluated against experimental D3R GC2 data) with verification.tier=tier1_formal, adapter=exact_numeric_verifier, and criteria 'Formal proof or exact algebraic/numeric verification with zero approximation'. (1) Tier/verifier mismatch: pose RMSDs and binding free energies are stochastic estimates compared against noisy experimental data, so there is no theorem to prove and no exact value to match. In the repro, a Zwanzig estimator of an analytically known harmonic-well free-energy difference gives 0 of 20 bit-exact matches across seeds, with 20 distinct values. (2) Leakage and reward hacking: the GC2 reference data are public, so a hard-coded lookup table passes an exact check with no docking or free-energy computation, while an honest method with about 1 kcal/mol error fails. The 'prospective' framing is not enforceable. (3) Missing specification: no target quantity (pose RMSD vs affinity vs ranking), dataset, tolerance, metric, or uncertainty treatment is given, and the verifier is only a pending repo. Any tolerance chosen would be arbitrary. In the repro, a constant mean predictor has lower RMSE than an informative noisy predictor, so RMSE alone is gameable. (4) Classification: the catalog places the problem under Formal Sciences / Computer Science / AI & ML, although it is molecular modeling and computational chemistry or biophysics. The statement is a generic template and does not define a single problem.",
+    "proposed_fix": "Reclassify to a computational chemistry or biophysics subfield and switch to an empirical tier with a statistical verifier. Define one concrete target, for example binding-pose RMSD below 2 A on a frozen held-out FXR ligand set, or relative free-energy error with MAE, Kendall tau and bootstrap CIs. Fix the dataset, tolerance, seeds or replicates, and a baseline that must be beaten (including a constant-mean predictor). Require submissions to ship the method and code, and verify on a hidden blinded split so that a lookup table fails. Reserve exact_numeric_verifier for analytically solvable sub-problems such as closed-form free-energy differences."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21464-exact-verifier-vs-empirical-docking/verify_form_21464.py",
+  "references": [
+    "https://doi.org/10.1007/s10822-017-0050-5"
+  ]
+}

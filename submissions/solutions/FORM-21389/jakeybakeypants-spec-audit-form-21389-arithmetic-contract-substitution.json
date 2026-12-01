@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21389",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-21389 pairs a broad Software Engineering challenge title with a tier1_formal criterion that requires exact evidence but does not identify the correctness claim. An exhaustive integer-only repro shows that the same program on the same 65,536 inputs passes a modular contract on every input but fails an integer contract on 32,640 inputs. Adding a no-overflow precondition restores a perfect pass rate by excluding precisely those failures.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21389-arithmetic-contract-substitution/verify_form_21389.py",
+  "spec_issue": {
+    "loophole": "The title 'First Steps in the Verified Software Grand Challenge' and the Formal Sciences / Computer Science / Software Engineering classification do not identify a program, theorem, precondition, or arithmetic semantics. The tier1_formal criterion specifies Lean 4, Coq, or zero-approximation numeric evidence, but not what that evidence must establish. The exact_numeric_verifier is listed under a pending path. The repro isolates the consequence using byte addition as a minimal software-verification instance, not as a claim about the source paper's target: with fixed code and all 65,536 input pairs, exact checking returns 65,536 passes under modular arithmetic and only 32,896 under integer equality. A narrower precondition can also turn the latter into 32,896 of 32,896 passes by discarding every failure. Thus exactness and reproducibility alone cannot distinguish a proof of the intended contract from a proof of a substituted one. This is a specification-level counterexample, not a demonstrated acceptance by a deployed verifier.",
+    "proposed_fix": "Split the broad challenge into source-linked tasks and publish a canonical correctness claim for each. Pin the program or permitted implementation interface, input domain, preconditions, postconditions, arithmetic semantics, and treatment of overflow and failure. For Lean 4 or Coq, check the proof against the benchmark-owned theorem and an explicit assumption policy. Use exact_numeric_verifier only where an exact decision procedure or exhaustive coverage of the entire specified finite domain establishes that same claim. Apply a benchmark-owned precondition and report the checked domain size separately from the pass count."
+  },
+  "references": [
+    "https://doi.org/10.1109/mc.2006.340"
+  ],
+  "model_provider": "openai"
+}

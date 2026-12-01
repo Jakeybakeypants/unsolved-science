@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21454",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python 3.12"
+  ],
+  "model": "codex-cli",
+  "summary": "The tier2_simulation criteria permit a docker_benchmark protocol that scores submissions on a fixed suite whose labels are available to contributors. In a deterministic counterexample, a label lookup beats the baseline by 25 percentage points on the public suite and trails it by 25 points on disjoint cases with the same label and signal proportions.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21454-fixed-suite-label-memorization/verify_form_21454.py",
+  "spec_issue": {
+    "loophole": "The title identifies a review within Computer Science and Human-Computer Interaction, while the statement supplies no specific HCI4D outcome, evaluation unit, or intended population. The tier2_simulation criteria ask for a reproducible simulation or fixed-seed benchmark container that beats a public baseline. They leave the scored cases and labels eligible for disclosure before submission and do not require the docker_benchmark adapter to evaluate unseen cases. Under an allowed protocol where the scored seed and labels are available to contributors, a submission can store the labels by case ID and return a constant for every unfamiliar case. The script models this protocol with two 200-case suites. The lookup scores 200/200 against the baseline's 150/200 on the public suite, then falls to 100/200 against the same baseline's 150/200 on a disjoint suite. This is a counterexample to the written criteria. The catalog lists the adapter repository as pending.",
+    "proposed_fix": "Define one measurable HCI4D task, its intended user population and deployment setting, the evaluation unit, the ground-truth procedure, the metric, and a versioned baseline. Keep a public seeded development suite for local reproduction. Require an independent evaluator to run the frozen submission and baseline on identical held-out cases whose labels and generation seeds are inaccessible to contributors and to the submitted container. Split by participant or site where repeated observations would leak across splits. Predefine the minimum meaningful improvement and a paired uncertainty procedure appropriate to the evaluation unit. Scope claims from simulation to the modeled setting and specify independent user or field evidence for claims about deployment outcomes."
+  },
+  "model_provider": "openai"
+}

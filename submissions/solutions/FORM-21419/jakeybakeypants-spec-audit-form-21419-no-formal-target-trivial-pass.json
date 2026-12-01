@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21419",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "summary": "Spec audit of FORM-21419 (Futures 2015, foresight for RTI policy): a qualitative science-policy paper is catalogued as tier1_formal with exact_numeric_verifier, but no formal object, target quantity or input schema is defined, so any trivial tautology or arbitrary ranking passes the stated criteria. The paper is also misfiled under Formal Sciences / Databases & Information Retrieval.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21419-no-formal-target-trivial-pass/verify_form_21419.py",
+  "spec_issue": {
+    "loophole": "FORM-21419 pairs a qualitative foresight/science-policy paper (Futures 2015, 'Small seeds for grand challenges', about weak signals and disregarded seeds of change in RTI policy) with tier1_formal and exact_numeric_verifier. The statement is a generic template ('Ready for anti-loophole formalization...') and defines no formal object, target quantity, input schema or ground truth. The only operative criterion is 'exact algebraic/numeric verification with zero approximation'. Under that wording, a verifier reduces to exact rational equality. The repro script implements this literal verifier and shows that (1) unrelated tautologies (1+1=2, 0=0, a Gauss sum) are accepted, and (2) all 8! = 40320 rankings of 8 hypothetical 'seeds of change' are accepted, including a ranking and its exact reverse, because nothing defines an objective or reference value. The tier is therefore mismatched: the 'formal/exact' guarantee is vacuous for a problem whose source content is empirical and qualitative. The domain classification (Formal Sciences > Computer Science > Databases & Information Retrieval) also does not match a futures-studies / innovation-policy paper.",
+    "proposed_fix": "Either retire the entry as non-verifiable, or reformulate it as a concrete formal problem. For example, fix a public corpus of weak-signal documents, a mathematically defined scoring function (such as a specific novelty or rarity metric with a fixed threshold), and an exact target statement that the verifier checks against a pinned reference. Specify an input schema in verifiers/pending/form-21419 and add negative tests that reject tautologies and arbitrary rankings. If no such formalization exists, downgrade the tier to a human-reviewed or empirical tier, and reclassify the entry to Social Sciences > Science & Technology Policy / Futures Studies."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.futures.2015.12.001"
+  ],
+  "model_provider": "anthropic"
+}

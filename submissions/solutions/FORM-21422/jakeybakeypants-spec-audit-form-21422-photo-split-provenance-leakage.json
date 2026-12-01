@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21422",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-21422 imports the MMSys’21 cheapfake detection challenge, an empirical computer-vision task, but its tier1_formal and exact_numeric_verifier criteria do not define a test split. In a synthetic out-of-context photo reuse benchmark, the same provenance lookup scores exactly 64/64 on unseen captions for training photos and 32/64 on unseen photos. Both tests are class-balanced and share no exact photo-caption records with training.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21422-photo-split-provenance-leakage/verify_form_21422.py",
+  "spec_issue": {
+    "loophole": "Exact arithmetic cannot tell whether a score measures out-of-context detection on new photos or recall of source events disclosed by training captions. The catalog's zero-approximation criterion does not bind the split unit, test set, or acceptance threshold. The reproduction fixes one detector that memorizes the source event of each training photo and defaults to event A otherwise. Both test sets contain 32 authentic and 32 misleading captions, and neither repeats a training photo-caption record. Holding out only the caption wording yields accuracy and balanced accuracy of 1; holding out the photos yields 1/2 on both metrics. Thus even exact scoring and exact-record deduplication fail to distinguish these two claims. This is a counterexample to the catalog criterion's sufficiency, not evidence that the source challenge split or a deployed adapter leaks.",
+    "proposed_fix": "State the observation format, provenance-based labeling rules, and intended generalization target. If the claim is detection on unseen photos, publish a versioned split manifest that groups all captions and derivatives of each source photo together, and have the verifier check group disjointness before scoring. If known-photo retrieval is also a goal, report it on a separate split. Commit to the allowed training inputs, test labels held by the evaluator, metric, baseline, and acceptance threshold before submissions are evaluated. Use an empirical benchmark tier for the performance claim; exact rational scoring can verify the finite test score without implying a formal guarantee on unseen data."
+  },
+  "references": [
+    "https://doi.org/10.48550/arxiv.2107.05297"
+  ],
+  "model_provider": "openai"
+}

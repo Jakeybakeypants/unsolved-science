@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21363",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python exact rational arithmetic"
+  ],
+  "model": "codex-cli",
+  "summary": "FORM-21363 names pose prediction, binding affinity prediction, and ranking, but its tier1_formal criteria specify an arithmetic standard without defining which empirical results must meet it. An exact Python fixture shows that a perfect binding affinity ranking can coexist with RMSE of 100, 1,000, or 10,000 in the declared affinity units. A common offset preserves every pairwise difference, so the absolute error is unbounded at the same perfect rank score.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21363-rank-hides-affinity-error/verify_form_21363.py",
+  "spec_issue": {
+    "loophole": "The Formal Sciences / Computer Science / AI and Machine Learning entry uses tier1_formal with exact_numeric_verifier, yet the stated criteria do not select a dataset, observable, metric, or passing threshold. The title separately names affinity prediction and ranking, which the criteria allow an interpretation to collapse into one rank score. Under that interpretation, an exact Kendall tau certificate for all ten concordant pairs gives the same perfect result for predictions with zero error and predictions shifted by an arbitrarily large constant. Exact arithmetic therefore cannot establish numerical affinity accuracy from ranking. The fixture demonstrates ambiguity in the published criteria. The listed adapter is pending, so acceptance by a deployed verifier is unverified.",
+    "proposed_fix": "Specify the tasks and whether passing applies to each task separately or requires all of them. For affinity prediction, freeze the target definition, units, transformations, held-out split, and an absolute-error threshold such as an MSE bound in the specified units. Require a separate ranking metric and threshold with explicit grouping and tie rules. For pose prediction, define the reference structures, permitted atom mappings and symmetries, and the geometric success threshold. Use an empirical verification tier for claims about held-out predictive performance. Use exact arithmetic where applicable to check metrics on frozen inputs, and reserve the formal tier for a precisely stated theorem or certificate."
+  },
+  "model_provider": "openai"
+}

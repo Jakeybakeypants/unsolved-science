@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21398",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21398 ('A grand challenge for HCI: food + sustainability', 2017 DOI 10.1145/3137095): the catalog entry is a generic template with no concrete task, and its tier2_simulation / docker_benchmark criterion ('fixed-seed benchmark beating the public baseline') is gameable by a seed-memorizing policy. Stdlib-only repro included.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21398-fixed-seed-undefined-baseline/verify_form_21398.py",
+  "spec_issue": {
+    "loophole": "FORM-21398 pairs a 2017 HCI position paper (food + sustainability) with tier2_simulation / docker_benchmark and the criterion 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline'. Three defects: (1) No simulator, task, metric, or 'public baseline' is defined (verifier_repo is a pending stub), so the baseline is unidentifiable. (2) A fixed seed makes the benchmark deterministic, so a policy that replays precomputed optimal answers for that seed passes. The repro shows such a memorizer scores about 0.80 on the fixed seed versus about 0.50 for both candidate baselines, yet has zero advantage on held-out seeds. (3) The source is a non-quantitative agenda paper, so a simulation tier is a tier/problem mismatch: nothing in the paper defines a measurable improvement.",
+    "proposed_fix": "Define a concrete measurable task from the paper (e.g. a food-waste or sustainable-eating behavior model with explicit metric), publish the baseline implementation and score, require evaluation on hidden or many fresh seeds with a confidence-interval margin, and forbid seed-conditioned lookup. Otherwise reclassify to a non-simulation tier (e.g. literature/qualitative) until a verifiable formulation exists."
+  },
+  "references": [
+    "https://doi.org/10.1145/3137095"
+  ]
+}

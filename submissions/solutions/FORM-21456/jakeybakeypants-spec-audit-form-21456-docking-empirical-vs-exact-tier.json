@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21456",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21456 (molecular docking performance on D3R Grand Challenge 2015 datasets): the title describes an empirical benchmark, but the entry is tier1_formal with exact_numeric_verifier demanding zero approximation. It defines no dataset split, metric, threshold or pose-selection rule. A stdlib-only repro shows an oracle copy scores RMSD 0.0, best-of-N random poses reach near-100% success, float summation order changes the result, and the metric choice changes the score.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21456-docking-empirical-vs-exact-tier/verify_form_21456.py",
+  "spec_issue": {
+    "loophole": "FORM-21456 pairs an empirical, data-dependent title ('Molecular docking performance evaluated on the D3R Grand Challenge 2015 drug-like ligand datasets') with verification.tier=tier1_formal, adapter=exact_numeric_verifier, and criteria demanding 'Lean 4 / Coq proof or exact algebraic/numeric verification with zero approximation'. Docking accuracy (pose RMSD, affinity ranking) is a floating-point, empirical quantity with no theorem to prove and no exact value to match. The statement is a generic template: it names no target (dataset), split, metric, threshold or pose-selection rule, so no problem is actually defined. The repro (synthetic data, stdlib only) shows four concrete exploits. (A) Submitting the reference pose gives RMSD exactly 0.0, and nothing requires blind or held-out evaluation. (B) Without a top-1 rule, best-of-N generation of random poses with no scoring function lifts the fraction of ligands under 2 A RMSD from about 0.2 at N=1 to about 1.0 at N=50. (C) 'Zero approximation' equality on float means is order-dependent: the same 2000 values give multiple distinct means across summation orders. (D) One prediction set yields different 'performance' values under Pearson, Spearman, Kendall tau-a and tau-b, especially with ties and outliers, so there is no unique exact target. A formal or exact verifier therefore either rejects every honest submission or accepts a trivial or oracle one.",
+    "proposed_fix": "Either re-tier the problem as an empirical or statistical benchmark with a pinned verifier, or replace it with a concrete formal question. A pinned verifier would fix the dataset version and hashes, a blind held-out split with withheld crystal poses, a symmetry-corrected heavy-atom RMSD, a top-1 pose rule with a fixed number of submitted poses, a single ranking metric with a tie rule (e.g. Spearman with average ranks), a numeric success threshold with a tolerance rather than zero approximation, and bootstrap confidence intervals. Remove the Lean/Coq and exact-algebra criteria, which do not apply to docking accuracy, and add a baseline to beat."
+  }
+}

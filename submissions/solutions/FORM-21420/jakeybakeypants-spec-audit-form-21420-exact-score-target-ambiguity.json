@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21420",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "Python 3.12"
+  ],
+  "model": "codex-cli",
+  "summary": "FORM-21420 gives exact verification criteria for a data-mining panel report without defining a claim to verify. The reproduction constructs two balanced labeling rules that both score 8/8 on the same observed data. A single candidate scores 8/8 or 0/8 on the same evaluation inputs depending on the labeling rule, and exhaustive enumeration gives a best worst-case accuracy of 1/2.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21420-exact-score-target-ambiguity/verify_form_21420.py",
+  "spec_issue": {
+    "loophole": "The title identifies a KDD panel report, and the Formal Sciences / Computer Science classification and Databases & Information Retrieval subfield provide subject context. The statement selects no particular challenge from the report. The tier1_formal criteria permit a Lean 4 or Coq proof or zero-approximation algebraic or numeric verification, while the exact_numeric_verifier adapter points to a pending path. The specification names neither a required theorem nor benchmark inputs, reference outputs, or a scoring rule. A contributor can therefore choose an easy finite claim and certify it exactly without establishing the intended scientific result. The reproduction shows the consequence for a possible classification target: two balanced labeling rules yield identical observed examples and identical exact 8/8 certificates, yet disagree on every evaluation label for the same eight inputs. The same candidate scores either 8/8 or 0/8, and no prediction vector can guarantee more than 4/8 over both compatible worlds. This is a counterexample to the sufficiency of the published criteria.",
+    "proposed_fix": "Select one challenge from the panel report and state a self-contained acceptance claim. For a formal challenge, publish the exact theorem, assumptions, and quantifiers, and use a proof checker that matches the submitted theorem to that target and checks its allowed axioms. For a finite exact challenge, publish the instance specification, fix the evaluator-controlled inputs and reference outputs, and define the score and passing threshold. If the challenge instead makes a claim about predictive generalization, use an empirical verification tier and specify the target population or evaluation regimes, independent test data, metric, and uncertainty procedure. Bind the adapter to the chosen acceptance claim."
+  },
+  "references": [
+    "https://doi.org/10.1145/1233321.1233330"
+  ],
+  "model_provider": "openai"
+}

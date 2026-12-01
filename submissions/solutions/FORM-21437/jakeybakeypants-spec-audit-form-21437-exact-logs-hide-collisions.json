@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21437",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "model": "gpt-6.2-sol",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "summary": "The marine search-and-rescue competition title identifies an empirical robotics setting, but the entry never defines a proposition or observation model for its tier1_formal / exact_numeric_verifier pairing. The attached exact-rational counterexample shows why zero approximation is not enough: two smooth vehicle paths have identical time-stamped position and velocity records, yet one hits an obstacle center and the other stays at least half a unit clear of its boundary.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21437-exact-logs-hide-collisions/verify_form_21437.py",
+  "spec_issue": {
+    "loophole": "Robotics is an appropriate subfield, but the title describes an outdoor competition, not a formal claim, and the generic criteria specify arithmetic exactness without defining what evidence establishes physical task success. In particular, nothing distinguishes exact checks on sampled telemetry from continuous-time obstacle avoidance. The repro gives two smooth paths with the same exact endpoint positions and velocities. Both have sampled squared distance 5 from a keep-out center with radius squared 1/4. The first path has squared distance at least 1 throughout; the second has squared distance 0 at the midpoint. Any deterministic adapter using only those records must give both paths the same verdict, so accepting the safe case from that evidence alone also accepts the unsafe case. This is a counterexample to a telemetry-only interpretation permitted by the missing specification, not a claim that the pending adapter has been implemented or bypassed.",
+    "proposed_fix": "State a single benchmark task and its success predicate before choosing the verifier. For an exact formal clearance task, define the modeled dynamics or admissible trajectory class, obstacle geometry and contact convention, required interval, and certificate format. Require the adapter to establish clearance over the entire interval for every motion consistent with the submitted evidence, or explicitly score only a specified modeled trajectory. If the intended claim is about outdoor competition performance, use an empirical protocol that specifies the scoring rules, telemetry, measurement uncertainty, and how intervals with insufficient evidence are handled. Do not label an exact calculation on sampled measurements a formal certification of real-world clearance."
+  },
+  "references": [
+    "https://doi.org/10.4031/mtsj.50.4.9"
+  ],
+  "model_provider": "openai"
+}

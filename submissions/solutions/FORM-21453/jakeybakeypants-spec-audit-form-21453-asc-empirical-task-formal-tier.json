@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21453",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21453 (IEEE ICME 2024 Grand Challenge: Semi-supervised Acoustic Scene Classification under Domain Shift). It is an empirical ML benchmark but is filed as tier1_formal with exact_numeric_verifier (Lean/Coq proof or zero-approximation numerics). The statement is a generic template with no dataset, metric, split or label budget. A stdlib-only repro shows that honest reruns fail exact-equality checks and that a fixed-test-set lookup table scores 100%.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21453-asc-empirical-task-formal-tier/verify_form_21453.py",
+  "spec_issue": {
+    "loophole": "FORM-21453 wraps the ICME 2024 Grand Challenge on semi-supervised acoustic scene classification under domain shift (arXiv:2402.02694), which is an empirical machine-learning task with accuracy measured on audio data from unseen devices and cities. The catalog files it as Formal Sciences with verification.tier=tier1_formal and adapter=exact_numeric_verifier. The criteria demand 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. No theorem exists to prove, so the tier cannot be satisfied by the actual problem. The statement is only a boilerplate sentence ('Ready for anti-loophole formalization...'). It names no dataset, labeled/unlabeled split, label budget, target domains, metric (micro vs macro accuracy, log-loss) or pass threshold. The repro script (stdlib only) simulates a 10-class shifted-domain task and demonstrates three consequences. (1) Zero-tolerance equality is unsatisfiable for honest work: a nearest-centroid baseline over 20 seeds gives many distinct accuracies with sd of about 0.01-0.03, so an exact verifier accepts a claimed value for only the one run that produced it. (2) Fixed-test-set overfitting: if the verifier uses one fixed test set, a lookup table of its labels gets accuracy 1.0 there but near chance (about 0.1) on fresh shifted data, while the honest model scores far higher. (3) Macro-averaged accuracy summed in different float orders gives non-identical values, so 'zero approximation' is ill-defined without a specified evaluation protocol. Without a defined hidden test set, protocol and tolerance, any submission can claim to meet the criteria vacuously or be rejected arbitrarily.",
+    "proposed_fix": "Reclassify the problem as an empirical benchmark (for example an empirical or statistical tier with a held-out evaluation adapter) in Computer Science / Machine Learning, not Formal Sciences / tier1_formal. State the dataset (for example the CP-JKU/TAU-style ASC data with device and city shift), the labeled/unlabeled split and label budget, the exact metric (macro-averaged accuracy on unseen devices/cities), and a numeric threshold with a tolerance. Evaluate on a hidden test set or on multiple seeds and report mean and confidence interval. Require submissions to be a model plus training code, not predictions, to prevent lookup-table gaming. Alternatively, if a formal result is intended, replace the problem with a precise theorem-style statement, such as a generalization bound under a specified domain-shift model, that Lean or Coq can check."
+  },
+  "references": [
+    "https://doi.org/10.48550/arxiv.2402.02694"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21441",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21441 (2015 D3R Grand Challenge virtual screening of induced-fit/flexible targets): an empirical computational-chemistry benchmarking paper is filed under Formal Sciences with tier1_formal / exact_numeric_verifier ('zero approximation'), but no formal statement, dataset, metric or held-out protocol exists. A stdlib-only script shows that an information-free lookup table gets exact AUC = 1 on a fixed set (1/2 on fresh data) and that tie policy alone moves a constant scorer's exact AUC from 0 to 1.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "FORM-21441 pairs an empirical docking/virtual-screening benchmark paper (2015 D3R Grand Challenge, doi 10.1007/s10822-016-9941-0) with tier1_formal, adapter exact_numeric_verifier and criteria 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. The statement is a generic catalog template that defines no theorem, target (e.g. FXR), ligand set, scoring function, metric (AUC, enrichment, Kendall tau, pose RMSD), threshold or held-out split, and the verifier repo is only 'pending'. Consequences, shown in the attached script with exact rational arithmetic: (1) fixed-set overfitting: a lookup table of the public labels, with no physics or learning, achieves exact AUC = 1 on the benchmark set but exactly 1/2 on a fresh set, so any exact equality or threshold check is satisfied by memorization; (2) metric ambiguity: with no tie policy, a constant scorer with zero information gets AUC 0 (pessimistic), 1/2 (midrank) or 1 (optimistic) on the same data, so 'exact' verification depends on an unstated convention; (3) exact equality on floating-point docking scores rejects a physically identical submission perturbed by 1e-12, so 'zero approximation' is not meaningful for empirical simulation outputs. The domain/field (Formal Sciences / Computer Science) and tier (formal proof) do not match the true nature of the problem, which is statistical and empirical (retrospective and prospective benchmarking of docking protocols).",
+    "proposed_fix": "Reclassify the problem as an empirical/statistical benchmark (e.g. Chemistry or Computational Biology, a tier with a statistical verifier) or replace it with a concrete formal sub-problem. If kept as a benchmark, specify the exact target and compound set, scoring protocol, metric with an explicit tie-handling rule and confidence-interval requirement, and use a hidden or time-split held-out set with a pre-registered threshold. Reject submissions that embed ground-truth labels or per-compound lookup tables. Drop the 'zero approximation' equality on raw floating-point scores in favor of tolerance-based or rank-based comparison against a fixed reference."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21441-d3r-docking-tier1-exact-mismatch/verify_form_21441.py",
+  "references": [
+    "https://doi.org/10.1007/s10822-016-9941-0"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21424",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-21424 names a 4D left-ventricular segmentation challenge but does not define the quantity its exact numeric adapter should verify. A two-phase counterexample gives an exact ranking reversal: mean phase Dice favors a moving prediction (3/4 versus 118/161), whereas pooled Dice favors an identical mask repeated across phases (22/29 versus 3/4). The repeated mask implies zero ejection fraction on the fixture, versus the reference value of 3/5.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21424-dice-aggregation-rank-reversal/verify_form_21424.py",
+  "spec_issue": {
+    "loophole": "The title and Formal Sciences / Computer Science / Computer Vision classification identify a segmentation task, not a formal proposition or a benchmark acceptance rule. The tier1_formal label and exact_numeric_verifier adapter do not resolve this: the published criteria allow exact arithmetic but specify neither a metric nor its aggregation. The repro holds reference and predicted masks fixed and changes only the aggregation of Dice. Equal weighting of phases ranks the moving prediction first; pooling voxel counts weights phases by reference-plus-predicted volume and ranks the static prediction first. The static prediction has nonempty masks in both phases but erases the reference volume change. This establishes an ambiguity in the published criteria, not a claim that the MICCAI challenge or the pending adapter uses either Dice rule.",
+    "proposed_fix": "Pin a versioned dataset, evaluation split, required frames, reference contour conventions, and spatial alignment rules. Publish the exact score formula, aggregation order and weights across phases and patients, missing-mask and empty-mask handling, and the acceptance threshold or baseline. If preserving ventricular volume change is part of the task, add a separate per-case check on ED/ES volume or ejection-fraction error rather than assuming overlap enforces it. Add the rank-reversal fixture as a verifier regression test. Classify a finite held-out segmentation score as empirical even when computed in exact arithmetic; reserve tier1_formal for an explicitly stated mathematical proposition with a checked proof or certificate."
+  },
+  "references": [
+    "https://doi.org/10.54294/2wgozl"
+  ],
+  "model_provider": "openai"
+}

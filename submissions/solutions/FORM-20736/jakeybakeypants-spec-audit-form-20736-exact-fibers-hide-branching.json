@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20736",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "FORM-20736 lists a survey title in Formal Sciences, Mathematics, and Analysis & PDEs, but gives no theorem to verify. Its tier1_formal criteria allow exact numeric verification without requiring evidence that covers the theorem's quantifiers. The reproduction constructs two analytic multifunctions whose complete unordered fibers agree at all eight exact test points, although only one admits a global holomorphic selection.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20736-exact-fibers-hide-branching/verify_form_20736.py",
+  "spec_issue": {
+    "loophole": "The title refers to multiple open problems, while the catalog statement supplies no selected proposition, complex domain, hypotheses, or quantifiers. The tier1_formal criteria permit exact numeric verification through an exact_numeric_verifier listed as pending, without specifying how a certificate establishes a mathematical claim over its full domain. For a concrete analytic multifunction example, compare the roots of w²=1 with the roots of w²=1−P(z)/P(c), where P vanishes on the finite set of tested points and c lies outside that set. The complete fibers agree at every tested point with zero approximation. Choose distinct nodes so P'(c) is nonzero, as the reproduction does for nodes 0 through 7 and c=8. The second radicand then has a simple zero at c, ruling out even a local holomorphic selection there, whereas the first has two entire selections. Thus exact fiber agreement at finitely many unrestricted nodes cannot certify global holomorphic selection. This demonstrates a gap in the published criteria using an illustrative claim from the catalog's mathematical domain.",
+    "proposed_fix": "Extract a specific proposition from the source and state the complex domain, the definition and admissible class of analytic multifunctions, all quantifiers, and the required conclusion. Bind the tier1_formal entry to a Lean 4 or Coq theorem statement, or specify an exact certificate and a soundness argument showing that acceptance implies the stated proposition. If a certificate uses finite evaluations, require a proved reduction for the declared input class, such as a degree bound and sufficient distinct nodes when certifying a polynomial identity. For a selection claim, require the certificate to establish the existence or obstruction on the declared domain."
+  },
+  "references": [
+    "https://openalex.org/W2942346928"
+  ],
+  "model_provider": "openai"
+}

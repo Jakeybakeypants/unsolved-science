@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21400",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python stdlib fractions"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The listed criterion allows a reproducible HCI benchmark to beat its baseline by 30 percentage points while task completion across affected users falls by 10 points. The repro constructs a second scenario with identical public observations in which overall completion instead rises by 30 points.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21400-unobserved-stakeholder-score-revers/verify_form_21400.py",
+  "spec_issue": {
+    "loophole": "The title names eight value-sensitive design challenges, but the Formal Sciences / Computer Science / HCI entry does not select a challenge or define a stakeholder population, endpoint, or coverage rule. The tier2_simulation / docker_benchmark criterion asks only for a reproducible simulation or fixed-seed benchmark that beats a public baseline. In a synthetic service-redesign benchmark, the fixed panel measures task completion for 100 online users but omits 100 users who rely on an assisted channel. Both scenarios improve online completion from 60% to 90% and have identical paired outcomes on all 100 scored cases. Assisted-channel completion starts at 60% but falls to 10% in one scenario and rises to 90% in the other. With equal weight per affected user, overall completion changes by -10 or +30 percentage points, respectively. Even knowing the omitted cohort's size and baseline leaves sharp bounds of -15 to +35 points. The sign reversal demonstrates that reproducibility and baseline improvement on the scored cohort do not identify improvement for the stated target population. This is a counterexample to the written criterion, not a claimed run against the pending verifier.",
+    "proposed_fix": "Bind each benchmark to one named challenge and a specific claim. Before accepting submissions, publish the target stakeholder groups, task endpoint, sampling and coverage rules, aggregation weights, and baseline protocol. Have the verifier score baseline and candidate on the same verifier-controlled panel, enforce minimum coverage for every group included in the claim, and report group-level effects alongside the aggregate. Predeclare any non-inferiority margins for groups the design is required to protect. If an affected group cannot be measured, narrow the verified claim or require bounds that support it despite the missing outcomes. Keep tier2_simulation credit scoped to the benchmarked claim rather than treating a container score as resolution of all eight challenges."
+  },
+  "references": [
+    "https://doi.org/10.1007/s10676-021-09586-y"
+  ],
+  "model_provider": "openai"
+}

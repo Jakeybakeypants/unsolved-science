@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21450",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21450 (systems pharmacology opinion piece, 2015): the tier1_formal / exact_numeric_verifier criteria define no target statement, so any trivial exact identity or trivial Lean theorem satisfies them. The domain and subfield are also mismatched with the source paper.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21450-vacuous-exact-verifier-no-target/verify_form_21450.py",
+  "spec_issue": {
+    "loophole": "FORM-21450 wraps an opinion article on systems pharmacology grand challenges (Drug Discovery Today: Technologies, 2015). The article contains no theorem, conjecture, or numeric target. The statement is a generic template with no formal claim. Its only digits are metadata (2015, 21 citations). The criteria require 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation' but never name which proposition, quantity, or instance must be proven or computed. The verifier_repo is 'verifiers/pending', so there is no verifier to bind the claim to the problem. Under the literal criteria, a submission of `theorem t : 1 + 1 = 2 := rfl` or any exact identity such as a(b+c)=ab+ac passes. The attached script implements the literal rule: 2000/2000 random exact identities are accepted, and the same claim is accepted under unrelated problem ids, because the check never uses the problem. Secondary defects: (a) Formal Sciences / CS / AI&ML classification does not match a pharmacology/drug-discovery opinion paper (OpenAlex topic T10211 is a loose fit); (b) tier1_formal is paired with 'exact_numeric_verifier', which conflates a proof-assistant check with an exact-arithmetic check; (c) the statement itself says 'Ready for anti-loophole formalization', which concedes that no formalization exists yet.",
+    "proposed_fix": "Withdraw the tier1_formal/exact_numeric_verifier assignment until a concrete formal target exists. If the paper is retained, extract one explicit, checkable proposition, for example a specific model-identifiability or ODE-structure claim with named fixed inputs, and publish the exact Lean/Coq theorem statement or the exact input-to-expected-output spec in verifiers/form-21450. The verifier must then reject any submission whose theorem or quantity does not match the pinned statement hash. Reclassify the entry to a pharmacology or systems-biology subfield, or mark it non-verifiable and opinion-only. Split Lean-proof verification and exact-numeric verification into separate adapters."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.ddtec.2015.06.006"
+  ]
+}
