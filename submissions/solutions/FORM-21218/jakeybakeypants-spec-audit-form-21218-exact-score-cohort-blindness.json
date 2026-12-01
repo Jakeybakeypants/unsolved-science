@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21218",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The tier1_formal criterion specifies exact arithmetic but not the disease-prediction claim to be verified. A lossless toy encoding gives the same exact 4/4 evaluation result in two worlds with identical evaluation data and target input marginals, yet target accuracy is 4/4 in one world and 0/4 in the other.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21218-exact-score-cohort-blindness/verify_form_21218.py",
+  "spec_issue": {
+    "loophole": "FORM-21218 is cataloged in Formal Sciences / Algorithms & Theory of Computation, but neither the statement nor the tier1_formal criteria define a theorem, target cohort, or evaluator-owned test set for the disease prediction named in the title. The exact_numeric_verifier designation and zero-approximation rule therefore do not distinguish exact scoring on a conveniently selected cohort from prediction in the intended population. The artifact fixes one invertible encoder and one predictor and constructs two balanced disease-label laws with identical labeled evaluation records, identical unlabeled target records, and identical target prevalence. An exact evaluation-only check returns 4/4 in both worlds, while target accuracy is 4/4 versus 0/4. Exhaustive enumeration shows that no deterministic predictor based on the available observations can guarantee more than 1/2 target accuracy across these worlds. This is a counterexample to the sufficiency of the published criteria, not a claim that the pending adapter accepts a specific payload.",
+    "proposed_fix": "First decide whether the deliverable is a formal algorithmic theorem or an empirical prediction result. For a theorem, keep tier1_formal but fix the encoder class, label and distribution model, performance metric, and quantifiers in the theorem that the verifier must check. For an empirical result, specify the disease endpoint and target population, fix an evaluator-controlled patient-disjoint holdout with cohort coverage and weighting defined in advance, and publish the metric, baseline, pass threshold, and uncertainty procedure. Exact counts can verify the finite-sample score; they do not by themselves verify population accuracy."
+  },
+  "model_provider": "openai"
+}

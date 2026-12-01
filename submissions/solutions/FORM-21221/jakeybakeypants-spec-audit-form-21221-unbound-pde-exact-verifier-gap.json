@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21221",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-21221 ('PDEs and Symmetry : an Open Problem'): the catalog entry relies on a generic placeholder statement with zero mathematical PDE/symmetry constraints and a pending verifier repo, while pairing tier1_formal with exact_numeric_verifier, which is provably bypassed via exact rational Hermite collocation aliasing.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21221-unbound-pde-exact-verifier-gap/verify_form_21221.py",
+  "spec_issue": {
+    "loophole": "FORM-21221 has two critical specification defects. First, the statement is an unformalized catalog stub ('Peer-reviewed open frontier (2010, 0 citations) in Mathematics > Analysis & PDEs...') containing 0 mathematical constraints (no differential operator, spatial/temporal domain, boundary/initial conditions, function space, symmetry group action, or open conjecture), and verification.verifier_repo points to an unimplemented placeholder ('verifiers/pending/form-21221'). Second, verification pairs tier1_formal with adapter 'exact_numeric_verifier' and accepts 'exact algebraic/numeric verification with zero approximation'. Because PDE symmetry theorems quantify universally over infinite-dimensional function spaces and continuous domains/Lie groups, finite-point exact numeric checks cannot establish universal PDE truth: as demonstrated in verify_form_21221.py using exact rational (Fraction) arithmetic, an asymmetric Hermite-aliased polynomial perturbation achieves exact Fraction(0) PDE residual and exact Fraction(0) symmetry discrepancy on all collocation grid points while violating both the PDE (residual > 1000) and parity symmetry (> 50) off-grid.",
+    "proposed_fix": "Extract the exact open problem from the source paper (https://openalex.org/W274954404), specifying the exact PDE operator, domain, boundary/regularity conditions, symmetry group action, and quantified theorem statement. Remove 'exact_numeric_verifier' as a standalone acceptance path for tier1_formal PDE theorems: require either a machine-checked formal proof (Lean 4 / Coq) against locked theorem signatures or an exact symbolic algebraic identity verifier over the full differential algebra rather than finite-grid numeric evaluation, and implement the concrete verifier in verifiers/form-21221 before accepting solutions."
+  },
+  "references": [
+    "https://openalex.org/W274954404"
+  ]
+}

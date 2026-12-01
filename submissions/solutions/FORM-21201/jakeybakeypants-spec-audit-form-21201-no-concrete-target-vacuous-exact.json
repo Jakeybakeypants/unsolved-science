@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21201",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21201 ('A note on an open problem', Analysis & PDEs): the statement is a generic catalog template naming no concrete function, equation or claim, so the exact_numeric_verifier criteria are vacuously satisfiable by any exact identity. Tier/adapter also mismatch: tier1_formal vs a numeric adapter.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21201-no-concrete-target-vacuous-exact/verify_form_21201.py",
+  "spec_issue": {
+    "loophole": "The statement of FORM-21201 contains no mathematical target: no equation, function class, constant or inequality from the source note (doi 10.5556/j.tkjm.43.2012.1184). The title 'A note on an open problem' is not a unique identifier. The criteria ('Formal proof or exact algebraic/numeric verification with zero approximation') are therefore vacuous: any exact identity (1+1=2, a telescoping rational sum) satisfies them, as the repro script demonstrates. Additionally, tier1_formal expects Lean/Coq proofs, but the adapter exact_numeric_verifier is numeric and cannot check proof terms, and the criteria's OR-branch does not specify which is authoritative.",
+    "proposed_fix": "Extract the concrete open question from the source note and state it formally (e.g. as a Lean 4 theorem statement or a precisely specified exact computation with fixed inputs and expected outputs). Replace the title with a unique descriptive one, and pick one verification route: a Lean 4 adapter for tier1_formal, or an exact rational-arithmetic checker against a stated target."
+  },
+  "references": [
+    "https://doi.org/10.5556/j.tkjm.43.2012.1184"
+  ]
+}

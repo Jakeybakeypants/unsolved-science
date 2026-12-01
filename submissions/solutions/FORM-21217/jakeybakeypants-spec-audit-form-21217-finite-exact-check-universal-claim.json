@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21217",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21217 (OpenAlex W2135719717, superordination-preserving convex integral operators): the statement is a generic catalog template with no concrete theorem, and tier1_formal paired with exact_numeric_verifier accepts any finite exact evaluation. The repro shows a false universal claim passing exact rational checks on a finite range.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21217-finite-exact-check-universal-claim/verify_form_21217.py",
+  "spec_issue": {
+    "loophole": "FORM-21217 gives no concrete statement, function class, operator definition, or acceptance predicate; the text is a catalog template. Its criteria ('Formal proof (Lean 4 / Coq) OR exact algebraic/numeric verification with zero approximation') are an either/or, and the adapter exact_numeric_verifier only evaluates finitely many exact cases. A universal claim over a function class, such as superordination preserved by a Libera-type integral operator for all analytic f, cannot be certified by finite exact evaluation. The repro uses exact Fractions for the operator coefficients 2*d(n)/(n+1) with d(n)=n^2-79n+1601; the claim 'all d(n) are prime' passes every exact check for n=0..79 but fails at n=80 (d=1681=41^2). A submitter can therefore pass the numeric branch with a false universal claim by choosing the checked range.",
+    "proposed_fix": "Replace the template with a concrete theorem from the source paper (explicit operator, convex dominant q, admissible function class and the exact superordination conclusion). Require a Lean 4 proof for universal claims, and restrict exact_numeric_verifier to finite certificates (explicit counterexamples or bounded-range identities) whose range is fixed in the spec rather than chosen by the submitter."
+  },
+  "references": [
+    "https://openalex.org/W2135719717"
+  ]
+}
