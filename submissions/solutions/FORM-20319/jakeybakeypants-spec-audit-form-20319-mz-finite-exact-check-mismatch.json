@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20319",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python-stdlib"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-20319 (Marcinkiewicz-Zygmund inequalities for exponential weights). The entry has only a template statement, no concrete theorem, and a tier1_formal/exact_numeric_verifier whose 'zero approximation' criterion can be met by finite exact identities. A stdlib-only repro shows that Gauss-Hermite nodes pass every degree < N check with MZ constants exactly 1, while the lower MZ constant collapses to 0 at degree N. It also gives an exact Fraction certificate that is valid and irrelevant to the open problem.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "FORM-20319 has a generic catalog statement ('Peer-reviewed open frontier ... Ready for anti-loophole formalization') with no theorem, weight class, exponent p, node/weight rule, or quantifier structure. The verifier (tier1_formal, exact_numeric_verifier, criteria: 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation') is mismatched to the subject. MZ inequalities for exponential (Freud/Erdos) weights are statements uniform in the polynomial degree n with constants independent of n, and the source paper concerns the convergence of quadrature for singular integrals. Neither can be certified by finite exact numerics. The repro (verify_form_20319.py) shows two things. (1) For the Hermite weight exp(-x^2) with p=2, the N-point Gauss-Hermite nodes and Christoffel weights satisfy discrete = continuous norm to <1e-9 for every polynomial of degree < N, so a finite check certifies MZ constants A=B=1. At degree N, P=h_N vanishes at every node, so the discrete sum is about 0 while the continuous norm is 1, and the lower MZ inequality is false for N=2..8. A fixed finite test set therefore cannot separate a true uniform inequality from a false one. (2) An exact Fraction computation (3-point Gauss-Hermite exact through degree 5, failing at degree 6) meets the 'exact, zero approximation' wording but is unrelated to the open problem. Any such identity could be submitted as a 'solution'. The criteria also do not say what object a submission is (a proof, a node set, a constant), and exact arithmetic cannot represent irrational nodes or Hilbert-transform quadrature errors.",
+    "proposed_fix": "Replace the template with a concrete formal statement: fix the weight class (e.g. W=exp(-Q), Q even and convex with specified growth), exponent p, node/weight family (e.g. Gauss zeros with Christoffel numbers), and the exact quantifiers ('there exist A,B>0 independent of n and P such that for all n and all polynomials P of degree <= m*n ...'). Set the verifier to tier1_formal with a Lean 4 statement skeleton that must be proved for all n, and reject finite numeric certificates. If an empirical tier is kept for singular-integral quadrature, require error bounds as a function of n (rates, with interval arithmetic) over a stated family of functions, not a single n or fixed test set."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20319-mz-finite-exact-check-mismatch/verify_form_20319.py"
+}

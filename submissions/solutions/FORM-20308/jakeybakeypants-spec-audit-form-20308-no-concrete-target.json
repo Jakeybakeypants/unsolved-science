@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20308",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-20308 (Skew PBW Extensions and Semi-graded Rings open problems survey): the statement is a generic catalog template naming no mathematical object or conjecture, the title denotes a list of several problems, and the tier1_formal / exact_numeric_verifier criteria are target-agnostic, so a vacuous Lean proof or unrelated exact identity satisfies them.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20308-no-concrete-target/verify_form_20308.py",
+  "spec_issue": {
+    "loophole": "FORM-20308 wraps a 2021 survey titled 'Some Open Problems in the Context of Skew PBW Extensions and Semi-graded Rings' but the statement is a generic template ('Peer-reviewed open frontier ... Ready for anti-loophole formalization') that names no skew PBW extension, semi-graded ring, hypothesis, or conclusion. The title is plural, so the entry points to a list of problems rather than one target. The criteria ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation') never reference the problem's objects, so any unrelated Lean theorem (e.g. 1+1=2) or exact identity satisfies them as written. The adapter 'exact_numeric_verifier' is also mismatched with abstract ring-theoretic questions (no numeric observable is defined), and verifier_repo is 'pending', so no checker binds a submission to a specific claim. The repro script demonstrates the vacuous pass.",
+    "proposed_fix": "Replace the template with one or more explicit open problems from the survey (precise skew PBW / semi-graded ring hypotheses and the claim to prove or refute), require a Lean 4 theorem whose statement matches a pinned reference file checked by the verifier, drop the exact_numeric_verifier adapter in favor of a Lean statement-match checker, and implement the pending verifier before accepting submissions."
+  },
+  "references": [
+    "https://doi.org/10.1007/s40304-021-00238-7"
+  ]
+}

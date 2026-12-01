@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20295",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python 3.12 standard library"
+  ],
+  "model": "codex-cli",
+  "summary": "The exact verification criterion for FORM-20295 leaves the target claim unspecified. An integer-only quorum check certifies a one-color assignment on a 64-vertex path even though its maximum is 33. The repro verifies both assignments, proves the upper bound by counting color classes, and independently checks the maximum by exhaustive enumeration on two smaller paths.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20295-quorum-witness-optimality-gap/verify_form_20295.py",
+  "spec_issue": {
+    "loophole": "The title refers to multiple quorum-coloring problems in theoretical computer science. The statement selects no conjecture, graph family, or decision or optimization predicate. The tier1_formal criterion specifies exactness and proof formats but supplies no theorem, and the exact_numeric_verifier points to a pending repository. Consequently a verifier that checks only the closed-neighborhood quorum inequalities and counts distinct colors satisfies the stated exactness requirement while leaving an optimality claim unchecked. With the quorum defined as at least half the closed neighborhood, the monochromatic assignment on P64 passes every inequality. The two endpoints can be singleton color classes and the 62 interior vertices can be partitioned into adjacent same-color pairs, giving 33 colors. Every singleton must be an endpoint, which gives an upper bound of 33. Thus even an exact feasibility certificate can understate the optimum by 32. This is a counterexample to sufficiency of the published criteria, rather than a claim about the behavior of an implemented adapter.",
+    "proposed_fix": "Select a specific question from the cited work and publish its quantified statement, graph class, quorum convention, and required result. For a universal theorem, publish the exact target proposition and require a checked proof of it. For per-instance maximization, bind certificates to the supplied graph and require a feasible coloring with k colors plus an independently checkable upper-bound certificate excluding every coloring with more than k colors. Reserve feasibility-only checks for an explicitly stated existence question or lower-bound milestone."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.dam.2018.03.060"
+  ],
+  "model_provider": "openai"
+}

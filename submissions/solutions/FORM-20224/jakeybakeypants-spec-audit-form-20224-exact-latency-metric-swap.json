@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20224",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python integer and rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-20224 names an umbrella topic in software engineering but does not bind its tier1_formal exact_numeric_verifier to a claim. An exact-arithmetic witness shows that two mobile interaction traces with the same 99 ms mean can miss the same 100 ms deadline on 0% and 98% of interactions, respectively. The gap persists even with zero numerical approximation.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20224-exact-latency-metric-swap/verify_form_20224.py",
+  "spec_issue": {
+    "loophole": "The title 'Emerging mobile apps: challenges and open problems' and the Formal Sciences / Computer Science / Software Engineering labels identify a topic, not a proposition. The tier1_formal criteria require a formal proof or exact computation but specify neither what must be proved nor which observable and inputs the exact_numeric_verifier must check. This leaves room to substitute an easier observable while retaining exactness. For a concrete responsiveness interpretation, a certificate that mean latency is at most 100 ms passes on both traces in the artifact, although only one meets a requirement that at least 99% of interactions finish within 100 ms. At the shared exact mean of 99 ms, the 98% miss rate is the sharp worst case for positive integer millisecond timings in this 100-interaction example. These are illustrative requirements, not thresholds quoted from the paper or a claim that a deployed verifier accepts the traces. The counterexample exposes an ambiguity in the published criteria, independent of the pending adapter implementation.",
+    "proposed_fix": "Extract one specific claim from the source and state it normatively. If it is a formal responsiveness claim, define the app and workload model, admissible schedules, timing units and event boundaries, treatment of unfinished interactions, exact observable, threshold, and quantifiers. Bind the proof to a catalog-owned theorem statement, or bind the exact numeric adapter to canonical inputs and a catalog-owned acceptance predicate that derives the target observable from the underlying trace or checks a sound certificate for the stated claim. If the claim instead concerns real-device performance, use empirical verification with a specified device and workload sampling protocol and uncertainty criterion; an exact calculation on a trace does not establish population performance."
+  },
+  "references": [
+    "https://doi.org/10.1007/s42486-020-00055-x"
+  ],
+  "model_provider": "openai"
+}

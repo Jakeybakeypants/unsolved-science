@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20336",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "Exact finite-domain data do not determine the half-line observables named in FORM-20336. Two Schrödinger operators agree on every box in an arbitrary bounded test suite and produce identical exact box spectra and local shooting data, yet their essential spectral edges differ by 1 and the same shooting initial data yield a square-integrable solution for only one operator. Zero arithmetic approximation is not a substitute for a proof about the infinite domain.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20336-exact-truncations-hide-spectrum/verify_form_20336.py",
+  "spec_issue": {
+    "loophole": "The title and Analysis & PDEs classification correctly identify a spectral-theory topic, but the statement gives no theorem and the tier1_formal criteria allow exact numeric verification without specifying what the exact_numeric_verifier must certify about the infinite domain. For any finite set of box endpoints, place a cutoff R beyond all of them and compare half-line Dirichlet Schrödinger operators with potential zero up to R and constant tails 0 and 1. All box eigenvalues coincide exactly. At E=0, both shooting solutions with initial data (R+1, -1) agree through R; their continuations are 1-(x-R) and exp(-(x-R)), respectively. Only the latter is square integrable. The essential spectra are [0, infinity) and [1, infinity), as follows by Dirichlet decoupling at R, a finite-rank resolvent change. The artifact computes exact norm and residual formulas for this separation. These are counterexamples to sufficiency of exact finite tests, not to the source theorem; the shooting solutions are not asserted to satisfy the operator's Dirichlet condition at zero. The supplied adapter path is pending, so this does not claim an implemented verifier accepts either candidate.",
+    "proposed_fix": "Transcribe the precise source question, including the operator class, self-adjoint domain and endpoint conditions, the definition of essential spectrum, and the quantifiers and boundary requirements on square-integrable ODE solutions. For tier1_formal, check a proof against that fixed theorem in Lean or Coq, or require an exact certificate whose checker is proved sound for the stated infinite-domain claim. In particular, finite truncations or shooting values, even if exact, must not certify essential-spectrum membership or square integrability without a justified tail argument. Treat finite computations without such a certificate as evidence rather than a formal solution."
+  },
+  "references": [
+    "https://doi.org/10.1017/s0308210509001681"
+  ],
+  "model_provider": "openai"
+}

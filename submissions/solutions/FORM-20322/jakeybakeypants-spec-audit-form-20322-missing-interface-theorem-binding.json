@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20322",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-20322 does not bind its Tier 1 exact verification criterion to a specific theorem. In a unit-ball inclusion example, two certificates satisfy the same bulk Poisson equations, trace continuity, polynomial-interior condition, and decay exactly, but one introduces a nonzero surface source with density -5 at (1,0,0). The distinction requires a distributional equation or an explicit flux-matching condition, not greater numerical precision.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20322-missing-interface-theorem-binding/verify_form_20322.py",
+  "spec_issue": {
+    "loophole": "The title names a paper covering multiple problems, while the Mathematics / Analysis & PDEs statement identifies no particular conjecture, mathematical model, or quantified conclusion. The tier1_formal criterion permits either a formal proof or zero-approximation verification, but gives the pending exact_numeric_verifier no fixed proposition to check. The repro demonstrates a concrete consequence in an illustrative Poisson inclusion: adding x^2-y^2 inside the unit ball and (x^2-y^2)/r^5 outside preserves the exact bulk equations, boundary trace, polynomial interior, and exterior decay. It changes the exterior-minus-interior normal derivative from zero to -5(x^2-y^2), adding a surface delta term to the distributional Laplacian. A certificate of the weaker bulk-and-trace statement can therefore be entirely correct while failing to certify the source-only inclusion equation. This is a counterexample to the sufficiency of those exact checks, not a claim that a deployed verifier accepts the artifact or that this unit-ball example is the paper's open problem.",
+    "proposed_fix": "Identify one specific open question from the source and publish its full quantified statement, including the admissible class and the intended notion of solution. For a transmission problem, specify the interface conditions, whether surface sources are permitted, and the far-field condition where relevant. Bind Tier 1 acceptance to a pinned theorem checked in Lean 4 or Coq, or publish an exact certificate format and a soundness argument showing that acceptance implies that same theorem. If an adapter certifies only individual instances, label those as instance results rather than proofs of the general claim."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.jmps.2023.105440"
+  ],
+  "model_provider": "openai"
+}

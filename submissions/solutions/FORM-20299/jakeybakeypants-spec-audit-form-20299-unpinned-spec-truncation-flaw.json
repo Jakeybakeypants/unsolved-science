@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20299",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-20299 ('New results and open problems on Toeplitz operators in Bergman spaces'): the entry leaves the actual conjecture unpinned behind a generic survey placeholder and pending verifier, and its tier1_formal criteria permit exact_numeric_verifier checks that fail mathematically on infinite-dimensional Bergman spaces due to finite-truncation commutator and zero-product artifacts.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20299-unpinned-spec-truncation-flaw/verify_form_20299.py",
+  "spec_issue": {
+    "loophole": "FORM-20299 suffers from two coupled specification loopholes. First, it uses a generic OpenAlex placeholder statement referencing a 2011 survey ('New results and open problems on Toeplitz operators in Bergman spaces', W2125750818) without pinning a single mathematical conjecture, Bergman space setting (e.g. unweighted A^2(D) vs weighted/multivariable domains), or symbol class, and points to a missing verifier ('verifiers/pending/form-20299'). Second, despite being categorized as 'tier1_formal' in Analysis & PDEs, verification.adapter is set to 'exact_numeric_verifier' and verification.criteria explicitly allow 'exact algebraic/numeric verification with zero approximation' in place of a Lean 4 / Coq proof. Because Bergman-space Toeplitz operators act on an infinite-dimensional Hilbert space, any exact finite-N matrix verification is unidentifiable and introduces provable spectral/algebraic artifacts: (1) on any N x N truncation P_N T_z P_N (N >= 2), the commutator [P_N T_zbar P_N, P_N T_z P_N] has trace 0 (instead of exact trace 1), a spurious negative eigenvalue -(N-1)/N, and operator norm (N-1)/N -> 1 for N >= 3 (instead of exact norm 1/2); and (2) for any finite cutoff N, the non-compact norm-1 Toeplitz product T_{z^M} T_{zbar^M} with M = N vanishes identically on the entire N x N leading submatrix while converging to 1 along the diagonal.",
+    "proposed_fix": "Extract a single self-contained open conjecture from OpenAlex W2125750818 with explicit domain, Bergman weight, and symbol regularity assumptions; remove 'exact_numeric_verifier' and the 'exact algebraic/numeric verification' clause from verification.criteria so that tier1_formal accepts only machine-checked formal proofs (Lean 4 / Coq) over the infinite-dimensional operator algebra; and replace 'verifiers/pending/form-20299' with a concrete formal-proof checker targeting the pinned theorem statement."
+  },
+  "references": [
+    "https://openalex.org/W2125750818"
+  ]
+}

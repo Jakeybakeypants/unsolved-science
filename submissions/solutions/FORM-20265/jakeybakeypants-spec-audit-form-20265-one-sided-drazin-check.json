@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20265",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "The tier1_formal criteria for the G-Drazin partial order allow exact arithmetic without specifying the proposition or its acceptance conditions. On idempotents, a one-sided order check agrees with the full relation on all 16 pairs of binary diagonal matrices but gives false positives on 100 exact noncommuting pairs. The artifact demonstrates the gap in the published criteria using a standalone model of the shortcut. The catalog lists the verifier implementation as pending.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20265-one-sided-drazin-check/verify_form_20265.py",
+  "spec_issue": {
+    "loophole": "The Formal Sciences catalog entry names the G-Drazin partial order but supplies only a literature summary and a generic exact_numeric_verifier criterion. It leaves the theorem, the admissible matrix domain, the order predicate, and the coverage required for a proof unspecified. For the matrix GD-inverse witness definition, take A = diag(1,0) and B = ((1,0),(c,0)) for any nonzero integer c. Both matrices are idempotent. The index-one GD-inverse equations force AX = XA = A for every admissible witness X. Choosing X = A satisfies the left order equality XA = XB because AB = A. The right order equality AX = BX would force BA = A after right multiplication by A, but BA = B differs from A. Thus no admissible witness can satisfy both. A reproducible integer-only check of the left equality alone agrees with the full relation on every pair of binary diagonal 2-by-2 matrices and falsely accepts all 100 noncommuting pairs in the repro. The published zero-approximation requirement supplies no acceptance condition that distinguishes this shortcut from a check of the full relation.",
+    "proposed_fix": "State the source problem as a self-contained proposition with its matrix field or ring, dimension quantifiers, index convention, GD-inverse definition, and the direction of each implication. Require the same admissible inverse to satisfy both order equations. For universal claims, accept a kernel-checked proof of the stated proposition or a certificate checked by a sound, coverage-complete procedure. For disproofs, accept an exact counterexample that verifies the hypotheses and refutes the conclusion, including ruling out all witnesses where required. Use the noncommuting idempotent pair and its transpose as verifier regression cases so either one-sided implementation fails."
+  },
+  "model_provider": "openai"
+}

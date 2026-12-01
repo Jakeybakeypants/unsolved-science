@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20339",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-20339 ('Eight Solved and Eight Open Problems in Elementary Geometry', 2010): the statement is a generic catalog template that names none of the 16 problems in the title, while tier1_formal / exact_numeric_verifier criteria give no target, input schema or verifier, so any trivially true exact identity satisfies them.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20339-no-concrete-target/verify_form_20339.py",
+  "spec_issue": {
+    "loophole": "FORM-20339 wraps a survey titled 'Eight Solved and Eight Open Problems in Elementary Geometry' (16 problems, 8 of them already solved) but the statement is a generic template ('Peer-reviewed open frontier ... Ready for anti-loophole formalization') that names no concrete problem. The criteria ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation') specify no theorem statement, input schema or target quantity, and verifier_repo is a pending placeholder. Under the literal criteria, any trivially true exact claim (e.g. the 3-4-5 Pythagorean identity checked in rational arithmetic) is accepted, and since half the survey's problems are already solved, a solved item could be submitted as a breakthrough. The tier1_formal tier and the exact_numeric_verifier adapter also conflict: a Lean/Coq proof is not an exact numeric check, and the adapter has no defined input format for either.",
+    "proposed_fix": "Select one specific open problem from the survey (W2963031721) that is verified unsolved, state it as a precise formal theorem or a finite exact-arithmetic certificate check with a fixed input schema, and implement the verifier in verifiers/ before listing the entry. Pick a single tier (Lean 4 proof checking), exclude the eight solved problems explicitly, and require a Lean statement hash so submissions are matched to the target."
+  },
+  "references": [
+    "https://openalex.org/W2963031721"
+  ]
+}

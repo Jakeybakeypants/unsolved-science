@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20217",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions.Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The title and Formal Sciences / Mathematics / Dynamical Systems classification are consistent. The defect is in verification: the tier1_formal entry names an exact_numeric_verifier and allows zero-approximation checks without specifying a theorem or what makes those checks conclusive. The repro uses one fixed third-order quadratic rational recurrence with positive rational histories: a constant orbit and an unbounded orbit both pass the same exact prefix bound and attain the same prefix maximum at any chosen horizon. The unbounded orbit first breaches the bound on the very next step.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20217-exact-prefix-boundedness-gap/verify_form_20217.py",
+  "spec_issue": {
+    "loophole": "The catalog names a family of problems rather than a quantified conjecture. Its written criterion distinguishes exact from approximate arithmetic, but not finite observations from evidence sufficient to prove a global claim. For a concrete boundedness example in the named family, fix x[n+3] = (3*x[n+2]^2 + 4*x[n]*x[n+1])/(7*x[n]). For any H >= 2, histories (1,1,1) and (2^(-H),2^(1-H),2^(2-H)) produce x[n] = 1 and x[n] = 2^(n-H), respectively. Both have strictly positive terms and exact maximum 1 through index H. Yet the latter reaches 2 at H+1 and is unbounded. Neither floating-point error nor a zero denominator is involved. This refutes finite exact prefix bounds as a sound acceptance rule for global boundedness over the unspecified history domain. It is a specification-level counterexample, not a claim that the cited paper asserts this boundedness result or that the pending verifier accepts it.",
+    "proposed_fix": "Split the catalog entry into individual conjectures and state each recurrence, parameter and initial-history domain, denominator conditions, and full quantifier order. For boundedness, expressly distinguish a per-orbit bound from a uniform bound over histories or parameters. Keep tier1_formal only for proof checking or for exact certificate checking with a proved implication from acceptance to the full stated theorem. If the adapter only checks finite trajectories, publish the horizon and input domain and label that result a finite-horizon milestone; increasing the horizon or requiring exact arithmetic does not make it a proof of global boundedness."
+  },
+  "references": [
+    "https://doi.org/10.1080/10236190802054118"
+  ],
+  "model_provider": "openai"
+}

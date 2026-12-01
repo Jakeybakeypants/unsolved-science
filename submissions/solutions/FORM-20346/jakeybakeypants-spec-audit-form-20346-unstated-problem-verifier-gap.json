@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20346",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-20346 ('On an open problem of F. Qi.'): the catalog statement contains pure metadata boilerplate with zero mathematical predicates, verifier_repo points to an unimplemented pending placeholder, and the tier1_formal criteria allow an unsound disjunction with exact_numeric_verifier that cannot establish universally quantified theorems in Analysis & PDEs.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20346-unstated-problem-verifier-gap/verify_form_20346.py",
+  "spec_issue": {
+    "loophole": "FORM-20346 has three concrete specification defects verified by verify_form_20346.py. First, the statement ('Peer-reviewed open frontier (2002, 9 citations) in Mathematics › Analysis & PDEs. Ready for anti-loophole formalization, benchmarking, or verifiable breakthroughs.') contains zero mathematical symbols, variables, domains, or hypotheses, and the title ('On an open problem of F. Qi.') does not identify which conjecture from W2187650807 is targeted. Second, verification.verifier_repo is an unimplemented placeholder ('verifiers/pending/form-20346'), leaving no binding specification for what Lean 4 / Coq or exact_numeric_verifier must check. Third, pairing tier1_formal with adapter 'exact_numeric_verifier' and criteria 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation' creates a formal-verification bypass: exact rational evaluation over finite test sets (e.g., 2,500 pairs in [1, 50]^2 with 100.00% exact pass rate and zero approximation error) can pass false universal analytical inequalities that fail at unprobed points (such as H(53, 29) = -1e-14 < 0).",
+    "proposed_fix": "Extract the exact open problem statement from OpenAlex W2187650807 into a self-contained mathematical specification with explicit domains, quantifiers, and parameters. Implement a concrete verifier in verifiers/ (e.g., a Lean 4 theorem signature file asserting the exact target proposition), remove the 'or exact algebraic/numeric verification' disjunction for universally quantified continuous statements in tier1_formal, and restrict exact_numeric_verifier strictly to finite/discrete subcases or sanity checks rather than formal proof substitution."
+  },
+  "references": [
+    "https://openalex.org/W2187650807"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20287",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-20287 ('On an open problem of Sankaranarayanan'): the catalog entry omits the actual mathematical statement behind a generic 147-char boilerplate with a pending verifier repo, and pairs tier1_formal with exact_numeric_verifier via a disjunctive criteria clause that allows finite numeric checks to bypass formal proof of universal or asymptotic Number Theory conjectures.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20287-formal-tier-numeric-mismatch/verify_form_20287.py",
+  "spec_issue": {
+    "loophole": "FORM-20287 has two coupled specification defects. First, the catalog statement is a 147-character boilerplate summary ('Peer-reviewed open frontier (2010, 12 citations) in Mathematics › Number Theory...') containing zero mathematical predicates, quantifiers, or definitions from the source paper (doi:10.1007/s11425-009-0183-7), while verification.verifier_repo points to an unimplemented 'verifiers/pending/form-20287'. Because no target proposition is specified, any trivial or unrelated theorem satisfies the spec. Second, FORM-20287 pairs verification.tier='tier1_formal' with verification.adapter='exact_numeric_verifier' and criteria 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. In analytic Number Theory, open problems are universally quantified or asymptotic over infinite domains. As demonstrated quantitatively in verify_form_20287.py, finite exact numeric verification passes 100% on false universal claims (e.g., 40/40 primes for n^2+n+41 on [0,39] before failing at n=40; 5/5 primes for Fermat numbers 2^(2^k)+1 on [0,4] before failing at k=5) and cannot distinguish O(X^0.5) from a divergent 1e-4*X^0.75 perturbation across any finite verification window X <= 10^5 (or even 10^16).",
+    "proposed_fix": "Extract the exact open conjecture of Sankaranarayanan from https://doi.org/10.1007/s11425-009-0183-7 into a self-contained mathematical statement with explicit quantifiers, domain definitions, and effective constants/bounds. Replace the pending verifier and exact_numeric_verifier adapter with a tier1_formal Lean 4 / Coq formalization harness (verifiers/form-20287) containing a fixed target theorem signature, and remove the disjunctive 'or exact algebraic/numeric verification' clause from verification.criteria so finite numeric checks cannot substitute for formal proof."
+  },
+  "references": [
+    "https://doi.org/10.1007/s11425-009-0183-7"
+  ]
+}

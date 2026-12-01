@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20241",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-20241 (Open problems for tractability of multivariate integration): the statement is a generic catalog template with no concrete problem, and the exact_numeric_verifier (zero-approximation, finite checks) is mismatched to tractability, an asymptotic property in d and 1/eps. The repro shows two weight sequences that give identical exact rational initial errors for all checked d yet differ in strong tractability.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20241-finite-exact-check-vs-tractability/verify_form_20241.py",
+  "spec_issue": {
+    "loophole": "FORM-20241 gives only a template statement and no concrete open question from the source paper, while pairing it with tier1_formal / exact_numeric_verifier ('exact algebraic/numeric verification with zero approximation'). Tractability of multivariate integration concerns behaviour as d and 1/eps grow without bound, so any finite exact numeric check is vacuous. Repro: for the anchored weighted Sobolev space the exact initial error^2 is prod(1+gamma_j/3). Weights gamma_j=1/j^2 (strongly tractable, sum converges) and a variant equal to 1/j^2 for j<=1000 but 1 afterwards give identical exact rational values for every d<=1000, yet at d=1e5 the log initial error^2 is about 0.4 versus over 3e4 for the variant, so the sum of weights diverges. A verifier that accepts finite exact checks cannot tell a valid tractability claim from a false one. Domain/subfield labelling is also unrelated to any specific stated theorem.",
+    "proposed_fix": "Replace the template with one concrete theorem or conjecture from the source paper (a specific function space, weight condition, and claimed tractability class). Verify it by a formal Lean 4 / Coq proof of the universally quantified statement over all d and eps, not by exact numeric evaluation at finitely many points; remove or change the exact_numeric_verifier adapter accordingly."
+  },
+  "references": [
+    "https://doi.org/10.1016/s0885-064x(03)00016-5"
+  ]
+}

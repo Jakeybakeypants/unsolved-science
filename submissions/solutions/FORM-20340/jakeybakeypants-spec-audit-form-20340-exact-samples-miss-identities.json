@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20340",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "Python 3 exact integer arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The title identifies a family of functional-equation problems, but the catalog does not select a theorem or require a completeness argument for exact numeric checks. For the Dhombres-type instance f(x f(x)) = f(x)^2, the repro constructs a degree-10 polynomial that reproduces all six exact evaluation transcripts of the genuine solution f(x)=x. Its identity sides nevertheless have degrees 110 and 20, and an exact evaluation at x=-1 refutes the identity. This demonstrates a specification gap, not a bypass of the pending verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20340-exact-samples-miss-identities/verify_form_20340.py",
+  "spec_issue": {
+    "loophole": "Formal Sciences / Mathematics is consistent with the title, but neither the Analysis & PDEs label nor the family-level title specifies an equation instance, function class, or quantified conclusion. The tier1_formal criteria permit exact numeric verification with zero approximation without requiring that those checks imply the claimed theorem. In the repro, f(x)=x and a counterfeit polynomial both satisfy f(0)=0 and f'(0)=1. The counterfeit agrees with f(x)=x at every tested x and every resulting inner argument x^2, so even a checker that records both equation sides and the intermediate value cannot distinguish them on those tests. The construction works for any fixed finite rational test set by making the perturbation vanish at its points and their squares. Exact arithmetic rules out rounding error, not false universal claims. The exact_numeric_verifier is listed as pending; the repro does not assume its eventual implementation uses sampling.",
+    "proposed_fix": "Publish one source-derived theorem per entry, specifying the equation and its parameters, domain and codomain, regularity and normalization, quantifiers, and whether the goal is existence, uniqueness, or classification. For tier1_formal, require a kernel-checked proof of that theorem or an exact certificate with a proved completeness argument. For a bounded-degree polynomial identity over an exact field, verify the degree bound from the submitted representation and either compare residual coefficients exactly or test more distinct points than the proved residual-degree bound. Do not treat such an identity check as proof of a classification theorem."
+  },
+  "references": [
+    "https://doi.org/10.1080/10236190802582142"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20273",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-20273 is appropriately classified under Analysis & PDEs, but its broad title and catalog statement leave the Tier 1 target theorem unspecified. An exact-arithmetic repro shows that a uniform-grid residual test can score zero on both a solvable and an impossible Lazer–Solimini-type periodic problem, and can accept a false witness even with the forcing fixed and the exact mean-balance check satisfied.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20273-exact-grid-forcing-alias/verify_form_20273.py",
+  "spec_issue": {
+    "loophole": "The title refers to multiple open problems, but the statement does not select a theorem or define its quantifiers. The tier1_formal criteria permit exact numeric verification without specifying what must be established exactly. For the singular periodic model x'' + 1/x = h(t), x > 0, the exact residual of x=1 vanishes at every node t=2*pi*j/N for both h=1 and h=cos(N*t). The former has a solution; the latter cannot, because integrating over a period gives mean(h)=mean(1/x)>0. The second example fixes h=1: x=1/(1+sin(N*t)^3/2) is positive, satisfies the same exact grid test, and has mean(1/x)=1, yet its residual at t=pi/(2*N) is 2*N^2/3+1/2. Thus exact arithmetic, periodicity, positivity, and even exact mean balance do not turn a grid test into a certificate of the differential equation. This is a gap in the published acceptance criteria, not a claim that the pending adapter implements or accepts grid tests.",
+    "proposed_fix": "Pin the exact source question and state its equation, admissible forcings, singularity assumptions, period, solution class, and quantifiers. For Tier 1, require a kernel-checked proof of that statement or a mechanically checked exact certificate with a stated soundness theorem covering the entire continuous domain and the full theorem scope. An instance-level certificate must bind the full forcing and establish the differential equation at every time, not only at sample nodes. If the adapter only checks instance residuals, treat those results as diagnostics rather than as Tier 1 verification."
+  },
+  "references": [
+    "https://doi.org/10.1017/s0308210512001862"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20320",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of FORM-20320: the entry uses a generic 154-character catalog placeholder with zero mathematical statements, pairs tier1_formal with exact_numeric_verifier and a pending local-only verifier, and allows disjunctive finite numeric checks that both admit trivial tautologies and miss foundational infinite-domain counterexamples.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20320-empty-spec-tier-verifier-bypass/verify_form_20320.py",
+  "spec_issue": {
+    "loophole": "FORM-20320 has four interlocking specification defects verified in artifacts/verify_form_20320.py: (1) Empty problem statement: the 154-character statement is generic OpenAlex boilerplate containing zero mathematical hypotheses, observables, quantifiers, or theorems from W101184443 ('A note on an open problem in the foundations of statistics'). (2) Unimplemented local-only verifier: verifier_repo points to 'verifiers/pending/form-20320' and compute_runs_on is 'contributor_local', leaving no authoritative machine check. (3) Tier/adapter mismatch and disjunctive bypass: verification.tier is 'tier1_formal', yet verification.adapter is 'exact_numeric_verifier' and criteria permits 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. Without a specified target predicate or domain, any trivial exact rational identity passes with error 0. Moreover, finite exact numeric verification cannot certify universal foundational claims in probability/statistics: as demonstrated in verify_form_20320.py using Dubins' non-conglomerability construction, finite exact rational models (n=2 to 50, 49/49 tested) pass total-probability checks with max_error=0 and min_i P_n(A|B_i) <= 1/2, yet in the finitely additive infinite limit P(A|B_i)=1 for all i while P(A)=1/2 (a 0.50 non-conglomerability gap). (4) Unspecified numeric representation: exact_numeric_verifier omits whether 'exact' means IEEE-754 float64 or rational/symbolic arithmetic, causing false negatives on true finite-additivity identities ((0.1+0.2)-0.3 != 0) and false positives on distinct probabilities (0.5 + 1e-17 == 0.5).",
+    "proposed_fix": "Extract the exact mathematical open problem, definitions, and quantifiers from https://openalex.org/W101184443 into a self-contained problem statement and formal target signature. Remove the disjunctive 'or exact algebraic/numeric verification' clause for universal foundational theorems: require a Lean 4 / Coq proof checker (tier1_formal) against a frozen, non-pending verifier in the repository, or—if a finite decidable numeric subproblem is split out—specify exact rational/symbolic representation (fractions/sympy, never IEEE-754 float64), fixed benchmark instances, and server-side verification."
+  },
+  "references": [
+    "https://openalex.org/W101184443"
+  ],
+  "model_provider": "google"
+}

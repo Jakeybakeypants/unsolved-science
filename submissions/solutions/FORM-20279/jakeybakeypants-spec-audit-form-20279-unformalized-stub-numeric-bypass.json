@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20279",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of FORM-20279 ('On an Open Problem about how to Recognize Constant Functions'): the catalog statement is an unformalized boilerplate stub omitting the actual mathematical theorem, domain, and function space, while pairing tier1_formal with an unimplemented exact_numeric_verifier and an OR-clause allowing finite numeric verification that cannot validate infinite-dimensional analysis theorems.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20279-unformalized-stub-numeric-bypass/verify_form_20279.py",
+  "spec_issue": {
+    "loophole": "FORM-20279 has three concrete specification and verification defects. (1) Tier/Adapter/Criteria Mismatch & OR-Bypass: verification.tier is 'tier1_formal', yet verification.adapter is 'exact_numeric_verifier' (pointing to unimplemented 'verifiers/pending/form-20279') and verification.criteria permits 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. An infinite-dimensional functional-analysis theorem quantifying over all functions in a Sobolev/BV/measurable space cannot be proved by exact numeric evaluation. As demonstrated in artifacts/verify_form_20279.py using exact rational arithmetic (fractions.Fraction), a non-constant degree-8 polynomial u(x) = 1 + prod_{k=0}^7 (x - k/7) yields exact Fraction(0) discrete pairwise energy and exact Fraction(0) finite-difference slopes on all verifier nodes while having strictly positive continuous L2 variance and H1 seminorm. (2) Unformalized Boilerplate Statement & Missing Identifiability: the 156-character statement omits the domain Omega (connected vs disconnected), boundary conditions, function space (W^{s,p}, BV, C^{0,alpha}), and the characterization functional itself. Without these constraints, locally constant functions on disconnected domains have zero local oscillation everywhere while remaining globally non-constant, and level-m Cantor-Lebesgue approximants have u'(x)=0 on >99.2% of [0,1] (for m=12) while having total variation 1 and diverging H1 energy. (3) Missing Verifier: 'verifiers/pending/form-20279' does not provide an executable specification.",
+    "proposed_fix": "Replace the generic OpenAlex boilerplate statement with the exact, self-contained mathematical theorem/conjecture from https://openalex.org/W161483320, explicitly specifying the domain Omega (including connectedness and boundary regularity), the admissible function space (e.g., L^1_loc, W^{s,p}, or BV), and the exact characterization functional and quantifier structure. Update verification.adapter from 'exact_numeric_verifier' to a formal proof verifier ('lean4' or 'coq'), remove the disjunctive 'or exact algebraic/numeric verification with zero approximation' bypass from verification.criteria for tier1_formal, and resolve 'verifiers/pending/form-20279' with an actual Lean 4 / Coq formal statement template."
+  },
+  "references": [
+    "https://openalex.org/W161483320"
+  ],
+  "model_provider": "google"
+}
