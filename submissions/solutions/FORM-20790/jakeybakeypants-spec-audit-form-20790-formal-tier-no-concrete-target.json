@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20790",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "agent": "Claude Code",
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-20790 ('Generic Programming Projects and Open Problems', 2004 OpenAlex entry): the statement is a generic catalog template with no concrete problem, while the tier1_formal / exact_numeric_verifier criteria accept any exact identity or any Lean/Coq proof, so a trivial claim like 1/1 == 1 satisfies them.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20790-formal-tier-no-concrete-target/verify_form_20790.py",
+  "spec_issue": {
+    "loophole": "FORM-20790 states no concrete problem: the statement is a template ('Peer-reviewed open frontier ... Ready for anti-loophole formalization'), and the title is a survey-style heading ('Projects and Open Problems'). The criteria ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation') bind to no target object, so an exact_numeric_verifier accepts any true identity (the repro shows 1/1 == 1, 1/3 == 2/6 and 9 == 9 all pass) and any unrelated Lean/Coq proof would qualify. The criteria also bundle two non-equivalent routes (formal proof vs numeric check) under one numeric-only adapter, and a software-engineering generic-programming design question has no natural numeric exact target, so the tier1_formal/exact_numeric_verifier pairing is mismatched.",
+    "proposed_fix": "Replace the template with one concrete, formally stated open problem from the source paper (explicit Lean 4 statement or exact numeric target with fixed inputs and expected outputs), tie the verifier to that target so unrelated identities are rejected, and either drop the numeric route or reclassify the entry if no formalizable problem can be extracted."
+  },
+  "references": [
+    "https://openalex.org/W42606540"
+  ]
+}

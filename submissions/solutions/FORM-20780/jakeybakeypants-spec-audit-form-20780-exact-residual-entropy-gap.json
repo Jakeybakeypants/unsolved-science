@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20780",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "An exact rational counterexample shows that zero mass and momentum residuals do not certify entropy admissibility for the shallow-water equations. A stationary positive-depth jump has both conservation residuals exactly zero but produces mechanical entropy at +1029/16 times a Dirac mass at the interface.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20780-exact-residual-entropy-gap/verify_form_20780.py",
+  "spec_issue": {
+    "loophole": "The title names open problems in shallow-water equations, and the Analysis & PDEs classification fits, but the statement does not select a theorem or define a solution class. The tier1_formal criteria allow an exact_numeric_verifier path with zero approximation without stating which predicates must be verified. For the standard flat-bottom 1D system with gravity set to 1, take stationary Riemann data (depth, discharge) = (8, 6) on the left and (1, 6) on the right. The stationary step has those initial traces, positive depth, and identical mass and momentum fluxes (6, 73/2) on both sides. It therefore solves both conservation laws distributionally, exactly. Yet its mechanical entropy flux jumps by +1029/16, so the distributional energy inequality fails. Reversing the data gives the same two zero conservation residuals but entropy production -1029/16. A conservation-only exact adapter would accept both, even though the first is inadmissible for an entropy-solution claim. This demonstrates insufficiency of an exact conservation check, not acceptance by a deployed verifier: the listed verifier is pending.",
+    "proposed_fix": "Extract a single source-backed theorem and pin down the PDE, domain, initial and boundary data, and solution class. If the target concerns entropy solutions, state the required entropy inequalities and their distributional sign convention, and check admissibility separately from conservation. For a piecewise smooth certificate, this includes checking the entropy jump sign at each discontinuity in addition to the Rankine–Hugoniot equalities. Keep the exact numeric route under tier1_formal only if the accepted certificate is proved to imply the full stated theorem, including its quantifiers; otherwise restrict that route to a separately labeled certificate milestone."
+  },
+  "references": [
+    "https://openalex.org/W2616229267"
+  ],
+  "model_provider": "openai"
+}

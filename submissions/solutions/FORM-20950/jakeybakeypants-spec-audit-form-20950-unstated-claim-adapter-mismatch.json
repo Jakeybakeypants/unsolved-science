@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20950",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-20950 ('On an open problem about sigma-wideness of subgroups'): the statement is a 148-character generic placeholder with zero mathematical definitions or target claims, while verification pairs tier1_formal with exact_numeric_verifier, an unimplemented pending verifier repo, contributor_local execution, and a criteria disjunction permitting exact finite numeric checks in place of a formal proof.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20950-unstated-claim-adapter-mismatch/verify_form_20950.py",
+  "spec_issue": {
+    "loophole": "FORM-20950 exhibits three compounding specification defects. First, the problem statement ('Peer-reviewed open frontier (2026, 0 citations) in Mathematics > Algebra. Ready for anti-loophole formalization, benchmarking, or verifiable breakthroughs.') contains zero mathematical content: it omits the definition of sigma-wideness, the class of groups and prime partitions sigma under consideration, and the actual open question or conjecture from DOI 10.1007/s10474-026-01622-x, making solution criteria unidentifiable (a proof, counterexample, or partial characterization cannot be distinguished). Second, verification.tier is 'tier1_formal', yet verification.adapter is mismatched as 'exact_numeric_verifier' with an unimplemented 'verifiers/pending/form-20950' repository and 'contributor_local' execution. Third, verification.criteria contains the disjunction 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation', allowing finite exact algebraic/numeric verification over bounded group instances to claim formal tier1 compliance. As demonstrated quantitatively in verify_form_20950.py, exact zero-approximation permutation-group verification achieves 100% pass rates (19/19 isomorphism classes for Lagrange's converse and 5/5 divisible classes for normal Sylow 3-subgroups) across all finite groups of order <= 11 before failing abruptly at A4 (order 12).",
+    "proposed_fix": "Extract the exact mathematical definitions (prime partition sigma, sigma-wideness of subgroups, ambient group class) and the precise conjecture or open question from https://doi.org/10.1007/s10474-026-01622-x into a self-contained formal statement. Remove the 'or exact algebraic/numeric verification with zero approximation' bypass from verification.criteria, replace the mismatched 'exact_numeric_verifier' adapter with a formal proof verifier (e.g. Lean 4 / Coq theorem signature check) under tier1_formal, and implement a non-pending verifier repository with CI-reproducible verification."
+  },
+  "references": [
+    "https://doi.org/10.1007/s10474-026-01622-x"
+  ]
+}

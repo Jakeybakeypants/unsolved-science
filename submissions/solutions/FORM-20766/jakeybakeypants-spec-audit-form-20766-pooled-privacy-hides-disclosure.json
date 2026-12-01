@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20766",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python 3.12 exact rational arithmetic"
+  ],
+  "model": "codex-cli",
+  "summary": "An exhaustive finite counterexample shows that exact equality of pooled transcript distributions can coexist with perfect identity disclosure when the observer sees public context. FORM-20766's title names a broad research area within its stated cybersecurity and cryptography classification, while the tier1_formal criteria and pending exact_numeric_verifier specify exactness without identifying the privacy predicate or the observer's view.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20766-pooled-privacy-hides-disclosure/verify_form_20766.py",
+  "spec_issue": {
+    "loophole": "The written criteria allow an exact numerical or formal result without specifying which observations define identity privacy. The repro enumerates two equally likely identities, a public context bit, and a private random bit. An independent transcript and a transcript equal to identity XOR context have identical per-identity pooled histograms, with counts (2, 2) for each identity. Both obtain exact total variation distance 0 and optimal identity guessing success 1/2 from the transcript alone. When the observer sees the context and transcript together, the independent example retains distance 0 and guessing success 1/2, while the disclosing example has distance 1 and guessing success 1. A verifier checking only the pooled distributions would therefore give identical results for these two cases. The repro establishes ambiguity in the written criteria. The supplied adapter path is pending, so acceptance by an implemented verifier is unverified.",
+    "proposed_fix": "Extract a specific identity privacy question from the source and state the experiment, permitted observer, public inputs, allowed leakage, and acceptance bound. For a finite perfect identity indistinguishability target, require exact equality of full observer-view distributions for every specified challenge pair with matched allowed leakage and for every permitted public input. Include observer-visible context in the view and define how the verifier computes or certifies the distributions. Use the exact numeric adapter for a precisely bounded and exhaustively checked claim. For an unbounded formal claim, require a kernel-checked theorem stating the specified experiment and quantifiers."
+  },
+  "model_provider": "openai"
+}

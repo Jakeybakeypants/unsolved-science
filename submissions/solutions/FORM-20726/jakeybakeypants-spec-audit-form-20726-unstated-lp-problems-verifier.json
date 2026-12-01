@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20726",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of FORM-20726 ('On two long standing open problems on $L_p$-spaces'): the catalog statement is an unformalized 174-character OpenAlex stub naming neither of the two problems nor the p-range/measure space, pairs tier1_formal with a pending exact_numeric_verifier, and exposes a finite-dimensional exact-rational soundness loophole.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20726-unstated-lp-problems-verifier/verify_form_20726.py",
+  "spec_issue": {
+    "loophole": "FORM-20726 has three critical specification defects. First, the title refers to 'two long standing open problems on $L_p$-spaces' (DOI: 10.15330/cmp.12.1.229-241), yet the statement is a generic 174-character template with zero mathematical definitions, quantifiers, p-range, measure space, or indication of whether one or both problems must be solved. Second, verification.verifier_repo points to an unimplemented placeholder ('verifiers/pending/form-20726') and pairs tier1_formal with adapter 'exact_numeric_verifier'. Third, verification.criteria allows 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. As demonstrated quantitatively in artifacts/verify_form_20726.py with exact rational arithmetic, finite-dimensional discrete checks (such as Rademacher projections in ell_1^{2^m} or norm inequalities restricted to p in {1,2}) pass exact verification with zero error even when the infinite-dimensional L_p property fails (uncomplemented subspaces in L_1[0,1] via Dunford-Pettis as ||P_m||_{1->1} grows as sqrt(2m/pi), or inequality failure at p=4), while generic fractional p=3/2 yields irrational norms incompatible with zero-approximation rational checks.",
+    "proposed_fix": "Extract and formalize explicit, self-contained statements for each of the two open problems from DOI 10.15330/cmp.12.1.229-241 (splitting into separate sub-problems or requiring both explicitly) with fixed scalar field, measure space, and p-domain. Remove the 'or exact algebraic/numeric verification' bypass and 'exact_numeric_verifier' adapter for infinite-dimensional functional analysis theorems, requiring a machine-checked formal proof in Lean 4 or Coq backed by a non-pending verifier."
+  },
+  "references": [
+    "https://doi.org/10.15330/cmp.12.1.229-241"
+  ],
+  "model_provider": "google"
+}

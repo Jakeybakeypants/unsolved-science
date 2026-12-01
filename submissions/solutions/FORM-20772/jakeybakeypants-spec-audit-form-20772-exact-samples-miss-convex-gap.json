@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20772",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions.Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The tier1_formal entry does not define what the exact_numeric_verifier must prove. An exact rational reproduction shows that two continuous convex piecewise-affine functions agree at all 1,025 grid points but differ by exactly 1 on the same interval. A complete exact check rejects the equality that the exact grid check reports as passing.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20772-exact-samples-miss-convex-gap/verify_form_20772.py",
+  "spec_issue": {
+    "loophole": "The title names two problems in convex analysis, but the Formal Sciences / Algorithms & Theory listing states neither proposition and does not say whether one or both must be resolved. The tier1_formal criteria allow exact algebraic or numeric verification with zero approximation, but the exact_numeric_verifier adapter points to a pending path and the public spec supplies no quantified target, certificate format, or completeness requirement. Exact arithmetic does not establish that a check covers a theorem's quantifiers. The artifact demonstrates the distinction within convex analysis: a deterministic rational grid check finds 1,025 exact equalities, while checking the joint breakpoints proves a global discrepancy of exactly 1. Both checks are reproducible and use zero approximation, but only the second decides equality on the stated interval. This is a counterexample to using exact sample agreement as a formal certificate, not a claim that the source paper asks this equality question or that a deployed verifier accepts it.",
+    "proposed_fix": "Publish each source problem as a separately identified proposition with its definitions, domains, hypotheses, and quantifiers, and state whether full credit requires resolving both. Pin each Lean or Coq submission to the catalog's formal statement. Allow the exact_numeric_verifier route only when a checked certificate establishes the entire claim, for example through certified exhaustive coverage or a proved reduction to finitely many exact checks. Treat exact finite sample results as evidence rather than tier1_formal verification unless that coverage is established."
+  },
+  "references": [
+    "https://doi.org/10.68381/jca16064"
+  ],
+  "model_provider": "openai"
+}

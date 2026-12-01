@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20906",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of FORM-20906: the catalog entry provides only a generic 139-character placeholder statement for a plural multi-topic paper ('Conjectures and Open Problems in the Ic Topos: Ramification, K-Theory, and Discrete Geometrization'), leaves verifier_repo pending with contributor_local execution, delegates defining the problem statement to the solver, and pairs tier1_formal with exact_numeric_verifier via an unrestricted 'or' criteria clause that permits bounded exact checks in place of universal formal proofs.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20906-unspecified-target-numeric-bypass/verify_form_20906.py",
+  "spec_issue": {
+    "loophole": "FORM-20906 has three compounding specification loopholes verified in artifacts/verify_form_20906.py. First, the statement contains 0 mathematical definitions, equations, quantifiers, or Lean/Coq signatures, while the title references plural 'Conjectures and Open Problems' across three areas (Ramification, K-Theory, Discrete Geometrization) without specifying which conjecture is targeted. Second, verifier_repo is 'verifiers/pending/form-20906', compute_runs_on is 'contributor_local', and agent_prompt_hint explicitly delegates 'extract a loophole-free verifiable problem statement (exact_numeric_verifier)' to the contributor, enabling self-authored goalpost selection (e.g., picking a trivial sub-claim). Third, verification.tier is 'tier1_formal' while verification.adapter is 'exact_numeric_verifier' and criteria allows 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. For universally quantified algebraic conjectures, an exact numeric/algebraic check over finite instances cannot establish universal truth (demonstrated in Z[x] where max|coeff(Phi_n)| <= 1 passes 104/104 exact checks for 1 <= n <= 104 with zero approximation error before failing at n = 105 with coeff(x^7) = coeff(x^41) = -2), allowing contributors to claim tier1_formal completion via finite exact checks instead of a formal proof.",
+    "proposed_fix": "Replace the boilerplate statement with a single, explicitly delimited conjecture from https://doi.org/10.68366/f2sz6r03 including full mathematical definitions (Ic Topos, ramification/K-theory/geometrization invariants) and an explicit Lean 4 or Coq theorem signature. Remove the 'or exact algebraic/numeric verification' bypass from tier1_formal criteria (or split out any genuinely finite decidable sub-problem into a separate problem with an implemented, non-pending machine verifier running in CI rather than contributor_local)."
+  },
+  "references": [
+    "https://doi.org/10.68366/f2sz6r03"
+  ],
+  "model_provider": "google"
+}

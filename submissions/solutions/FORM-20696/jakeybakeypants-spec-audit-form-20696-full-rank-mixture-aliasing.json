@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20696",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions.Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "Two distinct two-component regression mixtures induce exactly the same observed joint law under a full-rank population design, yet have disjoint predictive supports at the midpoint. Exact fit therefore cannot certify coefficient recovery or prediction beyond the observed support under the published criteria.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20696-full-rank-mixture-aliasing/verify_form_20696.py",
+  "spec_issue": {
+    "loophole": "The title identifies a family of regression-mixture problems in probability and statistics, but the catalog does not select a theorem or define the target of verification. The tier1_formal criterion permits exact algebraic or numeric verification through exact_numeric_verifier without specifying the covariate support or distinguishing observed-law fit from coefficient recovery. For X uniform on {0,1}, the equal-weight mixtures with intercept-slope pairs {(0,2),(6,4)} and {(0,10),(6,-4)} have identical conditional component means as multisets at each observed x. Adding the same independent noise to both mixtures preserves equality of the observed joint laws. The design Gram determinant is 1/4, and no global component permutation relates the two parameter sets. With independent uniform noise on {-1,1}, exact rational arithmetic gives observed joint-law total variation 0 but conditional total variation 1 and variances 53/4 versus 5/4 at x=1/2. Thus a check of exact fit, even of the entire observed population distribution, cannot certify which coefficient set generated the data or its predictions at the midpoint. This is a counterexample to that acceptance interpretation, not a claimed bypass of the pending adapter.",
+    "proposed_fix": "State one source-derived theorem or benchmark and distinguish recovery of coefficients up to a single global permutation from fit on the observed support and prediction outside it. Specify the component count, mixing-weight assumptions, noise model, and admissible design support. For a recovery claim, require an identifiability proof on that model class; full design rank alone is insufficient. Bind tier1_formal acceptance to the stated theorem through a checked proof or a sound exact certificate that covers its quantified domain. If the adapter only checks a finite collection of fits, label that result as a benchmark rather than formal verification of recovery."
+  },
+  "references": [
+    "https://doi.org/10.30970/ms.63.2.221-224"
+  ],
+  "model_provider": "openai"
+}

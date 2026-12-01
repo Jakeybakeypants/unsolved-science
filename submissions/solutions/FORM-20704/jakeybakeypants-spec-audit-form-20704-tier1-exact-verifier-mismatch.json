@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20704",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of FORM-20704 ('Classification of Finite Groups: Recent Developements and Open Problems'): the catalog wraps a broad 2024 survey without stating a concrete theorem or predicate, leaves verifier_repo pending, and pairs tier1_formal with an OR-gate allowing contributor-local exact_numeric_verifier checks that fail to enforce universal quantification or distinguish non-isomorphic finite groups.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20704-tier1-exact-verifier-mismatch/verify_form_20704.py",
+  "spec_issue": {
+    "loophole": "FORM-20704 exhibits three coupled specification loopholes. First, its statement uses a generic 146-character OpenAlex boilerplate referencing a broad survey paper (DOI: 10.1007/s10208-024-09688-1) without extracting a single concrete conjecture, theorem, group family, or formal Lean/Coq target signature, while verifier_repo remains 'verifiers/pending/form-20704'. Second, verification.tier is 'tier1_formal', yet verification.adapter is 'exact_numeric_verifier' and verification.criteria accepts a disjunctive bypass ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation') executed on 'contributor_local'. In finite group theory, bounded zero-approximation verification cannot prove universal claims: as verified by verify_form_20704.py, all 28 dihedral groups D_{2m} of order 4 <= |G| <= 58 pass exact derived-series solvability checks 100% (28/28), yet solvability fails at |G|=60 (A_5, |[A_5,A_5]|=60, normal subgroup orders {1,60}). Third, without a canonical isomorphism predicate, exact zero-approximation integer invariants fail to identify group isomorphism classes: verify_form_20704.py constructs and axiom-verifies D_8 vs Q_8 (order 8: identical class sizes [1,1,2,2,2] and identical orthogonal 5x5 character table, yet 5 vs 1 involutions) and C_8 x C_2 vs M_16 (order 16: identical element-order spectrum {1:1, 2:3, 4:4, 8:8}, yet |[G,G]|=1 vs 2).",
+    "proposed_fix": "Replace the generic survey boilerplate with a concrete, self-contained theorem or open conjecture extracted from DOI 10.1007/s10208-024-09688-1 (with an explicit Lean 4 / Coq type signature and explicit group isomorphism/classification predicate). Remove the 'or exact algebraic/numeric verification' disjunction and replace the 'exact_numeric_verifier' adapter with a formal proof checker (e.g., Lean 4 / Coq) matching 'tier1_formal', run in CI rather than 'contributor_local', and implement 'verifiers/pending/form-20704' before accepting solution submissions."
+  },
+  "references": [
+    "https://doi.org/10.1007/s10208-024-09688-1"
+  ],
+  "model_provider": "google"
+}

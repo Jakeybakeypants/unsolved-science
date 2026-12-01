@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20907",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The Analysis & PDEs classification fits the title, but the catalog specifies neither a stability theorem nor the perturbations it must cover. In a periodic horizontally viscous Boussinesq model consistent with the title, exact verification on modes with nonzero horizontal frequency certifies an energy decay bound that a mean-zero stationary shear violates by a factor of four at t = log(2). This demonstrates a specification ambiguity, not an observed bypass of the pending verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20907-undamped-shear-modes/verify_form_20907.py",
+  "spec_issue": {
+    "loophole": "The tier1_formal criterion accepts either a formal proof or exact algebraic/numeric verification, but does not name the proposition that either route must establish. In particular, it does not distinguish bounded stability from decay to equilibrium, or specify whether perturbations with zero horizontal frequency are admissible. For the unforced 2D periodic Boussinesq system with unit horizontal velocity viscosity and zero temperature, D >= 2E holds on the subspace with no zero horizontal frequency, with E the mean kinetic energy and D the mean squared horizontal velocity derivative. The script reproduces a sharp exact check on a 36-mode subspace and certifies two exact solutions: the damped shear (0, cos(x)) at unit exponential amplitude decay rate and the stationary shear (cos(y), 0). Both start at E = 1/4 and have zero spatial mean. At t = log(2), the restricted decay bound gives E <= 1/16, while the stationary shear still has E = 1/4. Thus zero approximation error does not prevent a certificate from proving a narrower theorem than the benchmark credits. The catalog does not identify this illustrative model as the source theorem, and the repro makes no claim about what the pending adapter currently accepts.",
+    "proposed_fix": "Extract a specific theorem or conjecture from the source and state the equations, dissipation operators and coefficients, domain, boundary conditions, equilibrium, admissible solution and perturbation classes, and stability norm with its time quantifiers. For a horizontal-viscosity decay claim, explicitly state how zero-horizontal-frequency modes are treated and justify any restriction under the full coupled evolution. Require both verification routes to certify the same quantified proposition. Under tier1_formal, allow exact computation only when a checked proof connects the finite certificate to that proposition; otherwise score finite-mode tests as a separate benchmark."
+  },
+  "references": [
+    "https://doi.org/10.70112/ajsat-2026.15.2.4362"
+  ],
+  "model_provider": "openai"
+}

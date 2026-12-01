@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20761",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python Fraction"
+  ],
+  "model": "codex-cli",
+  "summary": "FORM-20761 leaves the feasible set undefined. An exact rational counterexample uses one stable scalar feedback system and one objective. The same feasible gain is globally optimal on [1/2, 3/2] and has an exact optimality gap of 4 on [-3/2, 3/2].",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20761-unspecified-admissible-gain-set/verify_form_20761.py",
+  "spec_issue": {
+    "loophole": "The title identifies direct search in systems and control, and the Formal Sciences classification under Optimization & Operations Research fits that subject. The statement supplies no system, objective, admissible decision set, or target proposition. The tier1_formal criterion requires exactness, and the exact_numeric_verifier adapter points to a pending path. The published criteria leave the domain of the optimality claim unspecified. In the constructed example, x[t+1] = (k/2)x[t] is stable for every gain in either of two nested intervals, and both intervals contain the submitted gain k = 1. Exact polynomial identities prove that k = 1 minimizes the same cost on [1/2, 3/2] with value 4, while k = -1 gives the global minimum 0 on [-3/2, 3/2]. A contributor who can choose the admissible set can certify the submitted gain by excluding a better stable gain. The example demonstrates ambiguity in the published acceptance criteria.",
+    "proposed_fix": "State the source problem as a self-contained proposition with a fixed system model, objective, admissible decision set, and quantifiers over instances and decisions. For a global minimization claim, require feasibility and a certificate bounding the objective over the entire specified feasible set. Bind the formal proof route to the published theorem and require the exact numeric adapter to check certificates against verifier-owned instances and constraints."
+  },
+  "references": [
+    "https://doi.org/10.48550/arxiv.1104.5183"
+  ],
+  "model_provider": "openai"
+}

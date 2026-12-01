@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20746",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-20746 ('Some open problems in concurrences'): the catalog entry uses a vacuous boilerplate statement over a plural multi-problem paper with agent-defined problem extraction, pairs tier1_formal with a pending exact_numeric_verifier adapter, and allows finite-instance exact rational checks to pass trivial dependent lines (50/50) or interpolated false concurrences (8/8 in-sample, 50/50 out-of-sample failure).",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20746-vacuous-spec-verifier-mismatch/verify_form_20746.py",
+  "spec_issue": {
+    "loophole": "FORM-20746 suffers from three concrete specification and verification flaws. First, the catalog entry wraps a plural multi-problem Mathematical Gazette article ('Some open problems in concurrences', doi:10.1017/mag.2014.1) behind a generic boilerplate statement containing zero geometric definitions, concurrency hypotheses, or non-degeneracy constraints, while agent_prompt_hint delegates problem extraction to the solver itself—enabling trivial or already-solved problem selection. Second, verification.tier is 'tier1_formal', but verification.adapter is 'exact_numeric_verifier' (verifier_repo 'verifiers/pending/form-20746' unimplemented, compute_runs_on 'contributor_local'), and verification.criteria uses a disjunctive bypass ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'). Third, as proven in artifacts/verify_form_20746.py using exact Fraction arithmetic, replacing a universal formal proof with exact_numeric_verifier on projective/Euclidean concurrences permits (a) degenerate/linearly dependent line constructions (l3 = l1 + l2) that yield det == Fraction(0, 1) on 50/50 arbitrary triangles, and (b) exact rational Lagrange interpolation of a false cevian relation that passes 8/8 (100%) finite verifier instances with zero approximation error while failing on 50/50 (100%) out-of-sample non-degenerate triangles.",
+    "proposed_fix": "1) Split doi:10.1017/mag.2014.1 into self-contained, single-problem entries with explicit geometric definitions, ambient space (Euclidean vs. projective), and strict non-degeneracy and line-independence axioms (distinct vertices, nonzero triangle area, pairwise non-coincident lines). 2) Remove the disjunctive 'or exact algebraic/numeric verification' and 'contributor_local' loopholes from tier1_formal criteria, requiring a machine-checked Lean 4 or Coq proof against a pinned formal statement (with exact_numeric_verifier restricted to sanity-check witnesses rather than universal theorem acceptance)."
+  },
+  "references": [
+    "https://doi.org/10.1017/mag.2014.1"
+  ]
+}

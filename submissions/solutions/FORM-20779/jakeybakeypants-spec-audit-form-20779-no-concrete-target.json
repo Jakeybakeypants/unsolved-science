@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20779",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-20779 ('On Henk Barendregt's Favorite Open Problem', OpenAlex W2108330691): the statement is a generic catalog template with no concrete formal target, and the verification pairing is inconsistent with the problem.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20779-no-concrete-target/verify_form_20779.py",
+  "spec_issue": {
+    "loophole": "The statement is only the generic template 'Peer-reviewed open frontier (2007, 1 citations) ... Ready for anti-loophole formalization' and never states Barendregt's problem or any formal target (no term, theorem, or expected value). Verification criteria ask for a Lean 4/Coq proof or 'exact algebraic/numeric verification with zero approximation', but with no target quantity an exact_numeric_verifier can only check that numbers are exact, so any exact-valued payload is accepted (repro shows arbitrary payloads pass). The tier1_formal tier (proof assistant) is paired with an exact_numeric_verifier adapter, a tier/verifier mismatch, and the subfield 'Software Engineering' misclassifies what is a lambda-calculus/logic problem by title.",
+    "proposed_fix": "Restate the specific open problem from the source paper as a formal Lean 4 theorem statement, require a proof-checked artifact against that fixed statement (adapter lean4_proof_checker rather than exact_numeric_verifier), and reclassify the subfield to Logic / Lambda Calculus or Theoretical Computer Science."
+  },
+  "references": [
+    "https://openalex.org/W2108330691"
+  ]
+}

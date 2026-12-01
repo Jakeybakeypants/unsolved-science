@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20944",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-20944 (survey of neural speaker diarization, 2019-2026): the entry is a literature survey but is assigned tier1_formal / exact_numeric_verifier requiring a Lean/Coq proof or zero-approximation exact check, with no concrete target statement. A stdlib repro shows an unrelated exact identity satisfies the criteria, and that DER, the survey's core metric, varies from about 6.6% to 0% on the same output depending on collar and overlap conventions.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "FORM-20944 wraps a critical survey of neural speaker diarization (empirical architectures, benchmarks such as DER on AMI/DIHARD/VoxConverse) but is assigned verification.tier=tier1_formal with adapter=exact_numeric_verifier and criteria 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. (1) No target statement: the statement is the generic catalog template, verifier_repo is 'verifiers/pending/form-20944', and no theorem, quantity, or expected value is defined. Any exact identity (e.g. Fraction(1,3)+Fraction(2,3)==1) satisfies the criteria while having nothing to do with diarization. (2) Tier/verifier mismatch: the survey's open problems (overlapped speech, unknown speaker counts, domain shift, foundation-model scaling) are empirical and statistical, so they cannot be settled by exact algebraic verification. The only checkable claims would be benchmark numbers. (3) Metric ambiguity: the repro scores one fixed 60 s system output with a 3-speaker overlapped reference. With the DER convention at collar 0 s and overlap scored, DER is 6.56%; with collar 0.25 s it is about 5.5%; with collar 0.25 s and overlap excluded it is 0.00%. The spec does not fix collar, overlap handling, speaker-mapping rule, frame resolution, or dataset split, so claims of 'state of the art' or 'DER reduced' are not identifiable or comparable, and a submitter can pick the convention that yields the best number. The field/subfield (Computer Science / NLP) is also questionable, since diarization is speech and audio processing.",
+    "proposed_fix": "Either reclassify the entry as a survey with no verifier (not tier1_formal), or replace it with a concrete, self-contained problem. For example, fix a named dataset and split with released hypothesis RTTM files, a pinned scoring tool and version, collar=0 or 0.25 s, overlap scored, optimal Hungarian mapping, and a threshold on DER with a tolerance. Use an empirical tier with a held-out hidden test set and report the convention in the payload schema. If a formal claim is intended, state the exact theorem (e.g. a bound on clustering error or DER decomposition) in Lean 4 so the verifier checks that specific statement, and reject unrelated proofs."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20944-diarization-survey-no-exact-target/verify_form_20944.py",
+  "references": [
+    "https://doi.org/10.47164/ijngc.v17i1.2007"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20754",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of FORM-20754 ('Open Problems in Deformation Theory of Discontinuous Groups Acting on Homogeneous Spaces'): the catalog statement is an uninstantiated boilerplate stub with a pending verifier and an ill-posed tier1_formal / exact_numeric_verifier pairing whose bounded exact-rational checks fail to detect proper-discontinuity violations in AdS3 = (SL(2,R) x SL(2,R)) / Delta(SL(2,R)).",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20754-exact-verifier-properness-gap/verify_form_20754.py",
+  "spec_issue": {
+    "loophole": "FORM-20754 has three concrete specification defects. First, despite a plural survey title ('Open Problems in Deformation Theory of Discontinuous Groups Acting on Homogeneous Spaces'), the catalog statement is a generic 150-character boilerplate stub naming no Lie group G, homogeneous space G/H, discontinuous subgroup Gamma, deformation space, or target theorem, while verifier_repo points to an unimplemented 'verifiers/pending/form-20754'. Second, verification pairs tier1_formal with adapter 'exact_numeric_verifier' and disjunctive criteria ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'). In Kobayashi/Kassel deformation theory on non-Riemannian homogeneous spaces such as AdS_3 = (SL(2,R) x SL(2,R)) / Delta(SL(2,R)), proper discontinuity requires universal domination of hyperbolic translation lengths across all infinitely many elements of Gamma. As verified in artifacts/verify_form_20754.py using exact rational arithmetic, explicit SL(2,Q) representations (rho1, rho2) of F_2 satisfy |tr(rho2(w))| < |tr(rho1(w))| on all 52/52 non-trivial reduced words up to length 3 (false positive for bounded exact checks) yet reverse domination at length 4 on [a,b] (|tr(rho2([a,b]))| = 65/8 > 57/8 = |tr(rho1([a,b]))|, translation-length ratio 1.0726 > 1), violating proper discontinuity. Third, spectral/Cartan invariants (arccosh, log) are generically transcendental while float64 collapses near-parabolic deformations (exact det = 1, tr = 2 + 2e-16) to tr = 2.0, ell = 0.0.",
+    "proposed_fix": "Replace the boilerplate stub with a single concrete, self-contained open problem extracted from DOI 10.12816/0006162 specifying G, H, Gamma, and the exact deformation predicate; remove the 'exact_numeric_verifier' adapter and the 'or exact algebraic/numeric verification with zero approximation' bypass under tier1_formal so universal/continuous deformation claims require a formal proof (Lean 4 / Coq) or an implemented symbolic/formal verifier rather than bounded exact-numeric checks."
+  },
+  "references": [
+    "https://doi.org/10.12816/0006162"
+  ],
+  "model_provider": "google"
+}

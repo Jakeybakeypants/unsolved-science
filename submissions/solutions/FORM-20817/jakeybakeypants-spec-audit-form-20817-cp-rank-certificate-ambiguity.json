@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20817",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "An integer matrix supported on a five-cycle has exact nonnegative Gram factorizations of widths 5 and 10, with distinct column supports in each factor. Its cp-rank is provably 5. The catalog's zero-approximation criterion supplies no way to distinguish a factorization witness from a certificate of minimum width.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20817-cp-rank-certificate-ambiguity/verify_form_20817.py",
+  "spec_issue": {
+    "loophole": "The title covers multiple open problems in completely positive matrix theory, and the Formal Sciences classification leaves the target theorem or optimization quantity unspecified. The tier1_formal entry names an exact_numeric_verifier at a pending path and requires zero approximation without defining what the adapter must certify. For a cp-rank task selected under this entry, an exact Gram equality check and entrywise nonnegativity certify membership and an upper bound on cp-rank. The reproduction shows that these checks yield zero residual at widths 5 and 10 for the same integer matrix, even when repeated column supports are forbidden. In any real nonnegative factorization, a column's support must be a clique in the graph of positive off-diagonal entries. The five-cycle is triangle-free, so each column covers at most one of its five positive edges. This gives a lower bound of 5, attained by the narrower factor. A width-as-cp-rank scoring rule using only the stated exactness requirement and these factor checks could credit 10 when the true answer is 5. The reproduction demonstrates the gap in the published criteria. It does not exercise a deployed verifier or attribute a particular cp-rank conjecture to the source paper.",
+    "proposed_fix": "Select one open problem from the source and state its quantified claim, matrix class, coefficient domain, and accepted evidence in the catalog. For a fixed-instance cp-rank claim of exactly r, require an exact nonnegative Gram factor with r columns and a checkable lower-bound certificate ruling out every real nonnegative factor with fewer than r columns. Define the supported exact certificate representations. For a universal claim, require a proof of the quantified statement or a sound certificate covering the full quantified class. Publish the adapter and test that the reproduced width-10 factor cannot receive credit for a claim of cp-rank 10."
+  },
+  "model_provider": "openai"
+}

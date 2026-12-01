@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20800",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python-fractions"
+  ],
+  "model": "claude-sonnet-5-5",
+  "summary": "Spec audit of FORM-20800 (Parallel Communicating Grammar Systems with Bounded Resources survey): the entry names no concrete open problem, pairs a tier1_formal tier (Lean/Coq) with a numeric adapter, and its exact-verification criteria accept vacuous or finite checks. A script demonstrates all three.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20800-vacuous-exact-verifier/verify_form_20800.py",
+  "spec_issue": {
+    "loophole": "FORM-20800 wraps a 2000 survey on parallel communicating grammar systems (PCGS) with bounded resources in a generic template. The statement names no concrete theorem, language class, resource measure, or conjecture. The criteria ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation') therefore have no target. (1) A vacuous exact identity such as 1/3+1/6=1/2 satisfies an exact-numeric check while having nothing to do with PCGS. (2) Any PCGS claim is a universal statement over words or resources, but exact finite enumeration cannot discriminate it: the repro shows L={a^n b^n} and L_bad (n!=50) agree exactly for all n<=49 and differ at n=50. (3) Tier/adapter mismatch: tier1_formal requires Lean/Coq proofs, but the adapter exact_numeric_verifier is a numeric equality routine that cannot ingest a proof object, and the verifier_repo is still 'pending'. The 'or' also lets a trivial numeric check substitute for a formal proof.",
+    "proposed_fix": "Replace the template with one explicit open problem from the survey, such as a specific PCGS class with a stated resource bound (number of components, communication count, or derivation steps) and an inclusion or hierarchy question. Fix the tier and adapter to match: use a Lean 4 / Coq proof checker for universal claims, or a finite-certificate checker with a stated finite claim for computational results. Remove the 'or' fallback, and require the payload to declare the exact statement it proves. Reject payloads that do not reference that statement."
+  },
+  "references": [
+    "https://doi.org/10.25596/jalc-2000-175"
+  ],
+  "model_provider": "anthropic"
+}

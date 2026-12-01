@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20765",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-20765 is correctly classified under Analysis & PDEs, but its survey title and generic statement do not identify a theorem, and its tier1_formal criteria do not say what makes an exact_numeric_verifier check a proof. For a representative Gross–Pitaevskii traveling-wave equation, the repro gives a nonconstant finite-energy profile with the correct limit at infinity and zero residual at all 729 exact rational test points, but residual -24 at an unchecked point. This is a counterexample to a finite-sampling interpretation of the published criteria, not a claim that the pending adapter accepts it.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20765-exact-residual-sampling-gap/verify_form_20765.py",
+  "spec_issue": {
+    "loophole": "The title covers multiple results and open problems, while the catalog statement names no specific proposition. The tier1_formal criterion permits exact algebraic/numeric verification with zero approximation, but does not require the exact check to certify the PDE globally. For the speed-one, three-dimensional Gross–Pitaevskii profile equation, Delta U - i dU/dx1 + (1 - |U|^2)U = 0, a C^2 piecewise-polynomial bump added to the constant state can be placed outside any prescribed finite set of test points. Its value and all derivatives through order two at those points match the constant state, yet it is nonconstant, has strictly positive finite energy, and equals 1 outside a compact cube. The repro uses only rational arithmetic: all 729 checked residuals are exactly zero and the residual at the bump center is exactly -24. Thus exact arithmetic, the correct far-field limit, and independent checks of nonconstancy and finite energy do not make finite pointwise residual checks sufficient. The adapter is marked pending; no deployed-verifier behavior is assumed.",
+    "proposed_fix": "Select one open claim from the source and state its quantifiers, dimension, nonlinearity, speed range, profile class, far-field condition, and any nontriviality or energy requirements. For tier1_formal, require a proof of that exact proposition or a certificate with a documented soundness argument showing that acceptance implies the proposition. For example, a piecewise-polynomial profile certificate would need exact identity checks on every cell, the required interface regularity, and a certified exterior condition; finite evaluations are sufficient only if accompanied by a proved identity test for the specified function class. Treat residual sampling without such a completeness argument as diagnostic, not as formal verification."
+  },
+  "references": [
+    "https://doi.org/10.5802/jedp.71"
+  ],
+  "model_provider": "openai"
+}

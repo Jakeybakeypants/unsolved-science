@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20771",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-20771 ('A discrete version of an open problem and several answers.'): the statement is an unformalized OpenAlex catalog placeholder with zero mathematical definitions, a pending verifier repo, and a tier1_formal versus exact_numeric_verifier disjunction that permits trivial exact-arithmetic bypasses and false-positive finite checks.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20771-missing-spec-tier1-bypass/verify_form_20771.py",
+  "spec_issue": {
+    "loophole": "FORM-20771 exhibits four concrete specification loopholes verified by artifacts/verify_form_20771.py. (1) Vacuous problem statement and title ambiguity: the statement contains zero mathematical symbols, quantifiers, equations, or acceptance targets, and the title ('A discrete version of an open problem and several answers.') neither identifies the underlying open problem nor specifies which question remains unsolved given that the 2009 paper already reports several answers. (2) Unimplemented verifier: verification.verifier_repo points to verifiers/pending/form-20771 with no defined input/output schema. (3) Tier-1 vs exact_numeric_verifier mismatch and permissive disjunction: verification.tier is tier1_formal while verification.adapter is exact_numeric_verifier, and verification.criteria accepts 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. Because no theorem signature is fixed, any unrelated exact rational identity (e.g. Nicomachus sum of cubes for n=1 to 500 with max_error=0) satisfies the literal numeric criterion, and even for universally quantified discrete claims, exact finite-prefix checks pass 100% on universally false conjectures (e.g. Moser's 1..5 prefix 5/5 failing at n=6, or Euler's n^2-n+41 prime check passing 40/40 before failing at n=41). (4) Discretization non-identifiability in Analysis & PDEs: without specifying which discrete version is intended, distinct standard exact discretizations of the same continuous operator (such as upwind vs central differences for -eps*u''+u' with eps=1/10, h=1/3) produce opposite exact structural invariants (minimum Green's matrix entry 10/217 > 0 vs -5/39 < 0).",
+    "proposed_fix": "Replace the generic OpenAlex placeholder with a self-contained, unambiguous mathematical statement extracted from https://openalex.org/W2600725449 that explicitly isolates the remaining open question (separate from the 'several answers' already proved in the paper), defines the exact discrete operator and domain, and implements a concrete verifier under verifiers/. Align verification.tier with verification.adapter by requiring a machine-checked Lean 4 / Coq formal proof (removing the 'or exact algebraic/numeric verification' bypass for universally quantified claims) or, if finite instances are tested, downgrading the tier and explicitly distinguishing bounded empirical checks from formal proof."
+  },
+  "references": [
+    "https://openalex.org/W2600725449"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20792",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-20792 ('Open problems on the relation between additive and multiplicative structure'): identifies a tier1_formal vs. exact_numeric_verifier disjunction loophole allowing finite exact arithmetic checks to substitute for universal formal proofs, alongside an unpinned plural problem statement and an unimplemented local-only pending verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20792-tier1-exact-verifier-loophole/verify_form_20792.py",
+  "spec_issue": {
+    "loophole": "FORM-20792 exhibits three concrete specification flaws. First, verification.tier is 'tier1_formal' while verification.adapter is 'exact_numeric_verifier' and verification.criteria accepts 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. Because additive-multiplicative number theory theorems (e.g., sum-product bounds) quantify universally over all finite sets A or asymptotic N -> infinity, allowing an 'or exact algebraic/numeric verification' branch lets a contributor pass zero-approximation integer checks on bounded regimes without proving any universal theorem. As demonstrated in verify_form_20792.py, the false universal inequality |A+A| + |A*A| >= |A|^2 passes 300/300 exact checks at |A|=2 and 2300/2300 exact checks at |A|=3 over {1..25} with zero approximation error, yet fails at |A|=5 (sum=22 < 25 for {1,2,3,4,6}) and |A|=100. Second, the title is plural ('Open problems...') and the catalog statement is a generic placeholder without any pinned theorem, ring/field domain, or quantitative threshold, allowing trivial known identities like max(|A+A|,|A*A|) >= 2|A|-1 to satisfy exact numeric checks. Third, verifier_repo points to an unimplemented 'verifiers/pending/form-20792' with compute_runs_on='contributor_local'.",
+    "proposed_fix": "1) Extract a single concrete, self-contained conjecture or theorem from https://openalex.org/W2226213091 with explicit quantifiers, ambient domain (e.g. Z, R, or F_p), and quantitative exponent/constant targets. 2) Remove the disjunctive 'or exact algebraic/numeric verification' loophole from tier1_formal verification.criteria so that universal number theory claims require a machine-checked formal proof (Lean 4 / Coq) against a frozen formal statement, or downgrade bounded finite computations to a separate finite-search milestone with an explicit N_min threshold. 3) Implement and freeze a deterministic server-side verifier before accepting solutions."
+  },
+  "references": [
+    "https://openalex.org/W2226213091"
+  ]
+}
