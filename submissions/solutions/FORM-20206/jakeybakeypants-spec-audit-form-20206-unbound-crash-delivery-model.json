@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20206",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-20206's title names eight distributed-computing problems, but the tier1_formal entry and its pending exact_numeric_verifier bind neither a particular theorem nor its execution model. An exhaustive integer-only example shows why exactness is insufficient: the same protocol satisfies agreement in 56/56 cases under atomic crash delivery but violates agreement in 6/104 cases when a crashing process can deliver to only some recipients.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20206-unbound-crash-delivery-model/verify_form_20206.py",
+  "spec_issue": {
+    "loophole": "The Formal Sciences / Distributed & Parallel Computing classification fits the title, but neither the catalog statement nor the verification criteria identify which of the eight problems a submission must resolve, whether one or all eight are required, or which executions its theorem must quantify over. The published criteria require a formal proof or zero-approximation verification without specifying what claim the verifier must bind that evidence to. The repro isolates the consequence even with the protocol, process count, binary input set, and one-crash budget fixed. Each survivor decides the minimum value it sees after one synchronous round. With all-or-none delivery by a crashing sender, all survivors see the same set, so agreement has a direct proof; the three-process checker confirms all 56 cases. With partial delivery allowed, six of 104 cases violate agreement. Thus a proof under a stronger delivery assumption can be genuinely correct while leaving the weaker-model claim false. This is a counterexample to the sufficiency of the catalog criteria, not an attribution of the example to one of the paper's eight problems or a claim that a deployed adapter accepts it.",
+    "proposed_fix": "Give each source problem a stable ID, a source locator, and a canonical proposition; state explicitly whether resolution is per problem or requires all eight. Pin each proposition's process and communication model, admissible failure and scheduling semantics, input and size quantifiers, and required properties. For tier1_formal, check that the submitted proof establishes the pinned proposition under the declared assumptions. Permit exact numeric verification only when a checked reduction establishes that the verified cases or certificate imply that proposition; finite enumeration alone must not certify an unbounded claim."
+  },
+  "references": [
+    "https://openalex.org/W2400200109"
+  ],
+  "model_provider": "openai"
+}

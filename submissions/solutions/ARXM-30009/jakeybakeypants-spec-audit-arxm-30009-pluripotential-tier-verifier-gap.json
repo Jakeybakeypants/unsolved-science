@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30009",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of ARXM-30009 (arXiv:1511.00705v1, 'Open problems in pluripotential theory'): identifies an unquantified multi-problem list statement, a pending verifier repo, and a critical tier1_formal / exact_numeric_verifier mismatch where exact pointwise rational evaluation misses singular Bedford-Taylor Monge-Ampere measures (delta_0) while IEEE-754 arithmetic suffers false Hessian degeneracy.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-arxm-30009-pluripotential-tier-verifier-gap/verify_arxm_30009.py",
+  "spec_issue": {
+    "loophole": "ARXM-30009 has three concrete specification defects. First, the statement (231 chars) is verbatim the paper's abstract referring generically to 'a list of open problems in pluripotential theory' without selecting a specific conjecture, fixing local vs compact complex manifold hypotheses, or specifying function spaces and Monge-Ampere normalizations. Second, verification.verifier_repo points to an unimplemented 'verifiers/pending/arxm-30009'. Third, pairing tier1_formal with adapter 'exact_numeric_verifier' and criteria allowing 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation' creates a severe reward-hacking vector: finite-point exact rational checks cannot verify universally quantified pluripotential theorems and fail even on basic singular potentials. As shown in verify_arxm_30009.py, u(z) = (1/2)log(|z1|^2 + |z2|^2) on C^2 has exact rational complex Hessian determinant 0 at every sampled rational point away from 0, completely missing its singular Bedford-Taylor Monge-Ampere mass (dd^c u)^2 = delta_0 (total mass 1). Conversely, non-exact float64 checks suffer catastrophic cancellation on nearly-degenerate Kahler potentials (eps = 1e-16 gives exact det 1e-16 > 0 but float64 det 0.0).",
+    "proposed_fix": "Replace the generic list abstract with a single concrete, self-contained open problem from arXiv:1511.00705v1 specifying exact manifold class, plurisubharmonic energy/Lelong space, and complex Monge-Ampere normalization. Remove 'exact_numeric_verifier' and the 'exact algebraic/numeric verification' clause from tier1_formal criteria, requiring a machine-checked formal proof (Lean 4 / Coq) of the stated theorem, and implement a non-pending verifier script checking the formal proof artifact."
+  },
+  "references": [
+    "http://arxiv.org/abs/1511.00705v1"
+  ]
+}

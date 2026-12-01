@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20400",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of FORM-20400 ('Note on an open problem.'): the catalog entry omits the mathematical problem statement entirely, leaves the verifier pending (verifiers/pending/form-20400), and creates a tier/adapter loophole by pairing an Analysis & PDEs problem under tier1_formal with a disjunctive 'Lean 4 / Coq or exact_numeric_verifier' rule that allows finite rational collocation to pass with zero residual despite arbitrarily large continuous L2 error.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20400-empty-spec-numeric-pde-mismatch/verify_form_20400.py",
+  "spec_issue": {
+    "loophole": "FORM-20400 suffers from three concrete specification and verification loopholes. First, the problem is completely unidentifiable from the catalog spec: the title is literally 'Note on an open problem.', the statement is a 149-character generic OpenAlex boilerplate template containing zero mathematical definitions, equations, domains, or target quantities, and verification.verifier_repo points to a unimplemented placeholder ('verifiers/pending/form-20400') with compute_runs_on='contributor_local'. Second, verification.criteria creates a disjunctive tier downgrade: despite tier='tier1_formal', it accepts 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation', letting contributors bypass formal proof altogether and submit self-selected numeric checks on an unspecified problem. Third, pairing subfield='Analysis & PDEs' with adapter='exact_numeric_verifier' ('zero approximation') is mathematically inconsistent and gameable: as demonstrated in artifacts/verify_form_20400.py, genuine transcendental PDE solutions (e.g., heat-equation eigenmodes) incur nonzero IEEE-754 float64 error (~1.22e-16 boundary residual and >1e-9 finite-difference residual) or cannot be represented in exact rational arithmetic without truncation, whereas a counterfeit polynomial perturbation w(x) = 10^9 * prod_{j=0}^4 (x - j/4)^3 satisfies Dirichlet boundary conditions and u_t - u_xx = 0 with exact Fraction(0, 1) residual at every rational grid point while having huge continuous L2(0,1) error.",
+    "proposed_fix": "Replace the generic boilerplate and ambiguous title with a self-contained mathematical problem statement extracted from OpenAlex W2598452292, specifying exact function spaces, operators, boundary/initial conditions, and the conjecture/theorem to be proved. Remove the disjunctive numeric bypass from tier1_formal so that Analysis & PDEs theorem claims require machine-checked formal proofs (Lean 4 / Coq) against a frozen statement file in a real verifier repository (removing 'verifiers/pending/form-20400'), or restrict exact_numeric_verifier strictly to explicitly defined finite-dimensional algebraic/combinatorial instances rather than continuous PDEs."
+  },
+  "references": [
+    "https://openalex.org/W2598452292"
+  ],
+  "model_provider": "google"
+}
