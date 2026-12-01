@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21164",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-21164's title concerns sensory feedback, but its acceptance rule permits an intact-trajectory benchmark that cannot distinguish feedback from intrinsic stride dynamics. The reproduction gives a zero-feedback model that exactly ties the feedback model and beats an illustrative baseline, yet predicts a sensor-off deviation more than 15,000 times smaller. This is a counterexample to the written criterion, not a test of the pending verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21164-feedback-gain-not-identifiable/verify_phys_21164.py",
+  "spec_issue": {
+    "loophole": "Mechanical Engineering is a reasonable classification for locomotor dynamics, but the title asks about sensory feedback and the statement does not select a testable question from the review. The tier2_simulation tier and docker_benchmark adapter can establish reproducibility; the stated criterion does not specify an intervention or observable that distinguishes sensory feedback from intrinsic dynamics. In a normalized stride model x_next = a*x - k*s + d with intact sensing s = x, even full trajectories under arbitrary known mechanical disturbances identify only a-k. The pairs (a,k)=(1.25,0.875) and (0.375,0) therefore return identical intact trajectories, even on hidden mechanical trials; any score based only on those trajectories ties them. With the sensory term disabled, one model amplifies a kick and the other attenuates it. The synthetic RMSE benchmark is one concrete test allowed by the wording, not a claim about the public baseline, the pending adapter's implementation, or cockroach physiology.",
+    "proposed_fix": "Select one question, such as the effect of a specified sensory pathway on recovery from a lateral perturbation. Define the gait regime, sensor manipulation, sham condition, perturbation, stride observable, and recovery horizon. Require the container to predict the paired intervention-minus-sham recovery response on withheld trials and beat a named intrinsic-dynamics baseline using a prespecified metric and uncertainty rule. Use experimental intervention data for biological claims, and document controls for changes to mechanics or gait caused by the manipulation. If only simulated or intact-trajectory data are available, label the result as simulation or trajectory prediction rather than verification of a biological feedback mechanism."
+  },
+  "references": [
+    "https://doi.org/10.1007/s00359-014-0968-1"
+  ],
+  "model_provider": "openai"
+}

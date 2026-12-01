@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21153",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "A methane hydrate benchmark that scores only time to detectable hydrate cannot tell nucleation apart from the delay after nucleation. The reproducer constructs two models with identical induction-time distributions and nucleation hazards that differ by a factor of 20. Both beat the same illustrative baseline. This is a specification-level counterexample, not a pass against a deployed verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21153-induction-time-stage-swap/verify_phys_21153.py",
+  "spec_issue": {
+    "loophole": "The title asks about methane hydrate nucleation, but the generic Environmental Chemistry & Pollution statement defines no nucleation endpoint. The tier2_simulation criterion for the pending docker_benchmark requires reproducibility and a baseline win without specifying the scored observable. It therefore permits a benchmark on time to first detectable hydrate that credits a fit as progress on nucleation. At fixed conditions, consider an exponential wait for nucleation followed by an independent exponential delay to detection. The two hazards 0.01 and 0.20 per second can be assigned to the two stages in either order: the measured induction time is their sum, and convolution commutes, so the full induction-time law is exactly unchanged. Yet by 10 seconds the predicted fraction nucleated is 9.52% versus 86.47%. The script shows identical CDF scores that both beat an illustrative same-mean exponential baseline. New seeds, more replicates, or a better induction-time scoring rule cannot break this equivalence at the same conditions.",
+    "proposed_fix": "State whether the benchmark claims to predict nucleation kinetics or only time to detection. For a nucleation benchmark, specify the pressure, temperature, composition, system size and interface conditions, and define a trajectory-level nucleation event separately from the detection threshold. Require either independently constrained post-nucleation detection delays with an identifiability check, or reference trajectories labeled for both events. Publish the baseline, censoring policy, and an acceptance metric and uncertainty threshold for the nucleation observable; use held-out runs to assess generalization, not to resolve stage ambiguity. If only detection timestamps are available, score induction-time prediction and do not award credit for identifying a nucleation rate."
+  },
+  "references": [
+    "https://doi.org/10.1038/s42004-021-00539-6"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21183",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "A reproducible, public fixed-seed ecology benchmark can reward replaying outcomes instead of forecasting them. The repro gets zero Brier loss against a Bayes-optimal baseline on the public seed, then incurs approximately twice the baseline's loss on fresh stochastic outcomes under the same ecological model. This demonstrates a protocol permitted by the written criterion, not a bypass of the pending verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21183-fixed-seed-outcome-replay/verify_phys_21183.py",
+  "spec_issue": {
+    "loophole": "The title asks whether ecological community dynamics are predictable. The Environmental Science / Ecology & Ecosystem Science classification is consistent with that question, but the statement does not define the forecast target, horizon, or information available before prediction. The tier2_simulation criterion allows a fixed-seed container to win by beating a public baseline; docker_benchmark specifies how the code runs, not whether evaluation outcomes are independent of submission development. In a permitted setup with a public simulation seed and stable case order, a submission can cache realized outcomes by case position. In the two-species occupancy repro, that yields zero Brier loss on the public seed even against the true conditional probability forecast. On fresh transitions with the same initial states and generative law, the baseline's expected Brier loss is 3/16 and replay's expected loss, averaged over public caches, is 3/8. The verifier path is pending, so this is a counterexample to the sufficiency of the acceptance criterion, not a claim about deployed code.",
+    "proposed_fix": "Define the ecological observable, forecast horizon, data available at forecast time, evaluation distribution, proper scoring rule, baseline, and required improvement. Keep public fixed seeds for development and regression tests only. Freeze the submitted container before a verifier-controlled evaluation on independent seeds; expose forecast inputs but not seeds or future outcomes, and score predictions outside the container. Use paired scoring on the same held-out cases and predeclare an uncertainty rule over independent simulation replicates. Scope any resulting pass to the specified simulation regime rather than treating it as evidence of predictability in natural communities."
+  },
+  "references": [
+    "https://doi.org/10.1186/1741-7007-12-22"
+  ],
+  "model_provider": "openai"
+}

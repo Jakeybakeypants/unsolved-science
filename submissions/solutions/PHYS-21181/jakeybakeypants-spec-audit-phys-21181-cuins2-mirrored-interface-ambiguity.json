@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21181",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python standard library"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The title 'Open questions after 20 years of CuInS2 research' and its Physical Sciences / Materials Science & Engineering classification do not identify a single measurable target. The tier3_hybrid_lab criteria and protocol_peer_review adapter leave a concrete ambiguity for a CuInS2 interface-recombination claim: two models that assign the dominant recombination loss to opposite interfaces give identical depth-integrated transients under uniform excitation, yet predict more than a threefold difference under the same front-selective excitation. The standard-library repro demonstrates a specification-level ambiguity, not a bypass of a deployed verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21181-cuins2-mirrored-interface-ambiguity/verify_phys_21181.py",
+  "spec_issue": {
+    "loophole": "For a submission claiming which interface dominates recombination in a CuInS2 film, the published two-stage criterion does not require either stage to distinguish the labeled front and back interfaces. In a homogeneous low-injection diffusion model with Robin surface recombination, swapping the ordered front and back velocities reflects the carrier profile about the film midpoint. Uniform excitation is invariant under that reflection, and depth integration removes it at every time, so even an exact, noiseless fit to the entire transient cannot identify the dominant interface. The repro swaps 100 and 100,000 cm/s and computes equal uniform-excitation transient areas but a greater than threefold difference in the areas under the same front-selective excitation. The criterion permits expert review in lieu of lab confirmation, and even lab confirmation using only the symmetric measurement would leave the claim unresolved. This is an identifiability failure in an admissible evidence design, not a claim that a reviewer has accepted it or that the source paper prescribes that design.",
+    "proposed_fix": "Split the broad entry into source-grounded claims with claim-specific acceptance criteria. For an interface-attribution claim, define the ordered interfaces, device conditions, excitation profile, detector weighting, and admissible transport and nuisance parameters. Require an identifiability check and an orientation-labeled validation measurement, such as calibrated front- and back-selective transients, with a predeclared uncertainty-aware rule that rejects the interface-swapped alternative after nuisance parameters are refit. If the data cannot distinguish the two orientations, allow only an orientation-invariant result. Separate expert-reviewed model or protocol milestones from experimentally confirmed interface attribution."
+  },
+  "references": [
+    "https://doi.org/10.1002/pip.2155"
+  ],
+  "model_provider": "openai"
+}

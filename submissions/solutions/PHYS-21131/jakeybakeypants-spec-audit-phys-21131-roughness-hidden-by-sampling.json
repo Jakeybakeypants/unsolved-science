@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21131",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-21131 is a surface-topography measurement roadmap appropriately categorized under Materials Science & Engineering, but its tier3_hybrid_lab / protocol_peer_review criteria do not specify the measurand or acquisition bandwidth. A standard-library repro shows exact agreement at every point on a 32-point grid for two smooth profiles whose continuous RMS roughness differs by more than a factor of ten.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21131-roughness-hidden-by-sampling/verify_phys_21131.py",
+  "spec_issue": {
+    "loophole": "The roadmap title and catalog statement leave the benchmark target open, while the stated two-stage criterion does not require a distinction between sampled profile RMS roughness and continuous RMS roughness, or specify a passband, sampling pitch, reference measurement, or error tolerance. On a periodic 1 mm trace, adding a 1000 nm sine with one cycle per sample interval leaves all 32 heights exactly unchanged. Both traces give a sampled Rq of 70.711 nm, but their continuous Rq values are 70.711 and 710.634 nm. Any single estimate based only on the shared observations must incur at least 81.90% relative error on one trace. A contributor could report exact agreement with a reference reduced to the same grid as evidence of recovering continuous roughness. Reproducing the result in simulation and repeating the same sampling in the lab does not resolve the ambiguity. This is a counterexample to the sufficiency of the published criteria, not a claim that an implemented verifier or expert would accept it.",
+    "proposed_fix": "Define a specific metrology task and state whether the target is discrete Rq or continuous Rq over a declared spatial passband. Fix the evaluation length, leveling and filtering conventions, and acceptance tolerance. For a continuous band-limited claim, require a calibrated reference that resolves the declared passband, document instrument response and uncertainty, and require sampling and anti-alias controls that bound unresolved contributions below the tolerance. Use independently acquired challenge profiles to test those controls. If expert review substitutes for lab confirmation, require the same evidence for a physical accuracy claim; otherwise label the result analytical only."
+  },
+  "references": [
+    "https://doi.org/10.1088/2051-672x/3/1/013001"
+  ],
+  "model_provider": "openai"
+}

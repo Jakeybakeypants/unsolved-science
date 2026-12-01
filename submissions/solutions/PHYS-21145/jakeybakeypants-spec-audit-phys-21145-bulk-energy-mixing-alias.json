@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21145",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "For PHYS-21145's stratified-mixing problem in Physical Sciences / Mechanical Engineering, an exact discrete counterexample shows that scoring bulk potential energy or even the full horizontal-mean buoyancy profile can reward reversible stirring as irreversible mixing. A parcel permutation beats persistence with zero bulk-energy error while missing 100% of the reference increase in sorted background potential energy.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21145-bulk-energy-mixing-alias/verify_phys_21145.py",
+  "spec_issue": {
+    "loophole": "The title names turbulent stratified mixing, but the tier2_simulation criterion for docker_benchmark requires only reproducibility and a public-baseline win. It does not name an observable that distinguishes irreversible mixing from reversible stirring. In a closed, equal-volume buoyancy grid, a conservative diffusion step and a reversible parcel swap produce exactly the same horizontal-mean profile and the same bulk potential-energy increase of 0.0078125. On absolute error in that increase, the swap scores zero versus 0.0078125 for persistence. Yet sorting all parcels into the minimum-potential-energy state gives a background potential-energy increase of zero for the swap and 0.0078125 for diffusion. The swap preserves the entire buoyancy distribution. This is a counterexample to an acceptance metric permitted by the written criteria, not a claimed pass against a deployed verifier; the listed verifier is pending.",
+    "proposed_fix": "State a specific irreversible-mixing task under the broad title. For a closed Boussinesq benchmark, fix the governing equations, geometry, forcing, viscosity and diffusivity, initial and boundary conditions, and evaluation times. Define the mixing target through the change in background potential energy computed by sorting the full volume-weighted buoyancy field, and explicitly account for the molecular-diffusion contribution if the target is turbulent enhancement. Have the adapter compute this diagnostic from submitted fields and enforce a separate error tolerance on it; a bulk-energy or mean-profile improvement must not compensate for failing it. Pin the reference, baseline, and tolerances, and add the parcel permutation as a negative control."
+  },
+  "references": [
+    "https://doi.org/10.1103/physrevfluids.5.110518"
+  ],
+  "model_provider": "openai"
+}

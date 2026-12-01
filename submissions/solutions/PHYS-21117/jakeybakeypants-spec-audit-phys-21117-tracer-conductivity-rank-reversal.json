@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21117",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions.Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-21117 does not specify whether the benchmark scores tracer diffusion or collective ionic conductivity. An exact synthetic comparison shows that a candidate can beat a baseline on tracer diffusion while doing worse on conductivity and underestimating it by a factor of 19.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21117-tracer-conductivity-rank-reversal/verify_phys_21117.py",
+  "spec_issue": {
+    "loophole": "The title and Chemical & Process Engineering classification establish the subject, but not which ion-transport observable constitutes a breakthrough. The tier2_simulation criterion calls for beating a public baseline without naming the observable, reference data, or scoring rule. The docker_benchmark adapter and pending verifier path do not specify those semantics. The reproducer constructs two charge-neutral stochastic transport models with positive-definite diffusion matrices. Changing the sign of the cross-ion displacement correlation preserves every individual mobile ion's displacement law but changes collective conductivity, which includes the cross terms. On a synthetic reference, the candidate reduces tracer error from 1/10 to zero yet increases conductivity error from 2 to 18/5 in reduced units. The same comparison therefore gives opposite verdicts under two scientifically distinct metrics allowed by the catalog wording. This demonstrates a specification ambiguity, not acceptance by a deployed verifier.",
+    "proposed_fix": "Select one concrete research target before activating the verifier. For a conductivity benchmark, specify the polymer systems and thermodynamic conditions, reference data and their uncertainty, units, and the collective charge-displacement or current-correlation estimator, including cross-ion terms. Pin the baseline and score, and set an improvement threshold that accounts for statistical uncertainty on independent evaluation cases. Report tracer diffusion separately and do not accept it as a substitute for conductivity. If tracer diffusion is the intended target instead, name it explicitly and limit the verified claim to tracer diffusion."
+  },
+  "references": [
+    "https://doi.org/10.1039/c8me00114f"
+  ],
+  "model_provider": "openai"
+}

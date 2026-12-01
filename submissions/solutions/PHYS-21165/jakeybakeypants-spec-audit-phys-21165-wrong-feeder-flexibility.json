@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21165",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python 3.12"
+  ],
+  "model": "codex-cli",
+  "summary": "The tier2_simulation criteria allow a reproducible distribution flexibility benchmark to score procurement cost using substation-level delivery alone. In a two-feeder counterexample, a wrong-feeder bid delivers the same 2 MW of aggregate flexibility and lowers cost by 83.33%, while leaving the targeted feeder at 120% of its rating.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21165-wrong-feeder-flexibility/verify_phys_21165.py",
+  "spec_issue": {
+    "loophole": "The review title and Energy Systems & Power Engineering classification cover several applications of distribution-level flexibility, and the entry leaves the specific market objective open. For congestion relief, the tier2_simulation criterion requires reproducibility or a fixed seed and a win over a public baseline, while leaving the delivery location, feasibility conditions, and scoring metric unspecified. The repro instantiates a benchmark permitted by that wording. With feeder loads of 12 MW and 4 MW and a 10 MW limit on each feeder, the baseline curtails 2 MW on the overloaded feeder for EUR 60 over one hour. A bid on the other feeder costs EUR 10, meets the same 2 MW procurement target, and yields the same 14 MW substation import. The aggregate score accepts it despite the original 2 MW overload remaining in full. Identical aggregate observables conceal opposite feasibility outcomes even in a deterministic instance. This is a counterexample to the published acceptance criterion. The catalog lists the docker_benchmark verifier repository as pending, so the repro evaluates an admissible scoring rule under that criterion.",
+    "proposed_fix": "Define a congestion-relief benchmark with a versioned feeder model, bus-level bid locations and delivery bounds, a specified power-flow model, and explicit scenarios. Have the Docker verifier independently compute post-dispatch branch flows and applicable voltage limits from the submitted bus-level schedule. Require power balance, delivery within bid bounds, and compliance with network limits within declared tolerances in every scored scenario. Compare procurement cost against a feasible public baseline only after those checks pass."
+  },
+  "model_provider": "openai"
+}

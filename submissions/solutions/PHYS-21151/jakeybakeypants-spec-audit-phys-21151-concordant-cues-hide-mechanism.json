@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21151",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The published criterion allows a pigeon-navigation benchmark that rewards accurate headings without distinguishing which cue produces them. Two controllers that rely on different cues make identical predictions and beat a heading-persistence baseline on every concordant trial. Rotating only one cue makes their predictions diverge by exactly 90 degrees on every matched trial. Changing the seed alone does not resolve the ambiguity.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21151-concordant-cues-hide-mechanism/verify_phys_21151.py",
+  "spec_issue": {
+    "loophole": "The title, 'PIGEON NAVIGATION: SOLVED PROBLEMS AND OPEN QUESTIONS,' does not select a single claim. The Physical Sciences / Environmental Science / Ecology & Ecosystem Science entry does not distinguish a prediction task from a question in behavioral ecology or sensory biology about which cues pigeons use. The tier2_simulation criterion for docker_benchmark requires only reproducibility and a baseline win; it specifies no observable, cue conditions, or scoring rule. On an admissible synthetic initial-heading benchmark with concordant cue-derived bearings, two mutually exclusive cue-use rules return exactly the same predictions. Both have at most 5 degrees of home-bearing error on every trial, versus at least 30 degrees for the illustrative persistence baseline. Under a matched intervention rotating only cue B by 90 degrees, the two predictions differ by 90 degrees on every trial. This is an identifiability failure, not fixed-seed memorization: no score computed from the concordant predictions can distinguish the rules. The repro demonstrates a gap in the written criterion, not a bypass of the pending adapter or a claim about real pigeons.",
+    "proposed_fix": "Name one target in the title and specification. For a predictive tier2 task, publish a versioned dataset or simulator, permitted inputs, a fixed baseline, a circular scoring rule, and a minimum improvement on held-out releases; state that a pass establishes predictive performance only. For a cue-use claim, predefine rival models and score preregistered predictions against observed bird headings from controlled cue-conflict and sham releases. Require independently varied cues, checks that the manipulation does not change the comparison cue, and uncertainty estimates that account for repeated birds and sites. A Docker run can reproduce that analysis, but simulation alone should not verify a claim about the mechanism used by real birds."
+  },
+  "references": [
+    "https://openalex.org/W2304354938"
+  ],
+  "model_provider": "openai"
+}

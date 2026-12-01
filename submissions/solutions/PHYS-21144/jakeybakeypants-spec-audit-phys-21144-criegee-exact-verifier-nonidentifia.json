@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21144",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-21144 (Criegee intermediate reactivity): the entry pairs an empirical atmospheric-kinetics literature topic with tier1_formal / exact_numeric_verifier and a 'zero approximation' criterion. No formal or exact target exists. A stdlib-only repro shows float zero-tolerance checks reject identical sums, monomer/dimer water-channel parameters are non-identifiable from single-condition data yet pass an exact verifier, and a fabricated rate constant passes self-consistently.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "PHYS-21144 ('Open questions on the reactivity of Criegee intermediates', Atmospheric Science) is assigned tier1_formal with adapter exact_numeric_verifier and criteria 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. The statement is a generic template and names no concrete question; the source topic is empirical gas-phase kinetics (rate coefficients with experimental uncertainty, water monomer/dimer reactivity, unimolecular decay), which has no formal proof or exact-arithmetic ground truth. Code-demonstrated consequences: (1) zero-tolerance float equality gives false negatives for identical quantities ((k1+k2)+k3 != k1+(k2+k3), 0.1+0.2 != 0.3); (2) with k_obs = kM[H2O] + kD[H2O]^2 measured at one humidity, a one-parameter family (kM+W*t, kD-t) reproduces the data exactly with Fractions, so an exact verifier accepts physically different models that differ at other humidities (ratio far from 1 at dry and humid conditions); (3) with no pinned reference dataset, a contributor can fabricate any rate coefficient and pass an exact check against data generated from the claim itself. The verifier directory is 'pending' so nothing constrains units, temperature, pressure, species (CH2OO vs substituted CIs), or the reference value.",
+    "proposed_fix": "Replace the template with one concrete, checkable problem, e.g. fit-identifiability of k_M and k_D for a named Criegee intermediate from a fixed published dataset over a stated [H2O], T and p range, with units and uncertainty specified. Reclassify the tier to empirical/statistical with pinned reference data, tolerances and held-out humidity points. Alternatively use a formal tier only for a well-defined mathematical sub-claim (e.g. an identifiability theorem or a rate-law derivation). Require the verifier to compare against fixed external reference values rather than data derived from the submission."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21144-criegee-exact-verifier-nonidentifia/verify_phys_21144.py",
+  "references": [
+    "https://doi.org/10.1038/s42004-021-00483-5"
+  ]
+}

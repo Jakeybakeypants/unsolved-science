@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21139",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-21139 specifies exactness but not what physical quantity must be verified. An exact two-state attochemistry example gives identical energy populations at all times and identical initial localized populations, yet reversing the preparation phase changes the later localized population from 1 to 0.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21139-population-check-misses-coherence/verify_phys_21139.py",
+  "spec_issue": {
+    "loophole": "The survey title 'Open questions in attochemistry' and the Physical Sciences / Optics & Photonics classification identify a research area, not a specific claim. The tier1_formal criterion permits a formal proof or zero-approximation verification, while exact_numeric_verifier names a pending adapter without specifying a proposition, initial preparation, or observable. This allows a checkable but non-discriminating certificate to stand in for a charge-migration result. For two energy eigenstates evolving under the same diagonal Hamiltonian, the preparations (1,i)/sqrt(2) and (1,-i)/sqrt(2) have exactly the same eigenstate populations (1/2,1/2) at every time and the same initial left-orbital population (1/2). After a relative dynamical phase of -pi/2, their left-orbital populations are 1 and 0. Thus even an exact check of the entire eigenstate-population history plus the initial localized population cannot identify the subsequent localized charge dynamics. The artifact demonstrates a specification ambiguity, not acceptance by a deployed verifier.",
+    "proposed_fix": "Extract a single question from the source and state the claim before assigning a verifier. For a coherent charge-migration benchmark, fix the Hamiltonian, the prepared density operator including any relevant coherence, the measurement operator for localized charge, and the times or quantified interval. For an exact toy-model milestone, require an exact certificate of the named observable at a phase-sensitive time and include the opposite-phase preparation as a negative control. Bind any Lean or Coq route to a canonical theorem statement and any exact-numeric route to canonical inputs and outputs. If the selected claim instead concerns measured molecular dynamics, use an empirical tier with a specified dataset, measurement model, and uncertainty-aware acceptance rule rather than requiring zero approximation."
+  },
+  "references": [
+    "https://doi.org/10.1038/s42004-023-00989-0"
+  ],
+  "model_provider": "openai"
+}

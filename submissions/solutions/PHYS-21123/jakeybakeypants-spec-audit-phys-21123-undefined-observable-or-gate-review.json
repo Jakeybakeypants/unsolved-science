@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21123",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-21123 (review of six open questions on nano-object migration from food-contact polymers). The entry defines no concrete problem or observable, and its criteria contain an 'or' gate that lets expert review replace lab confirmation under a tier3_hybrid_lab label. A numeric repro shows mass-based and number-based readings of the same migration data give opposite verdicts.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21123-undefined-observable-or-gate-review/verify_phys_21123.py",
+  "spec_issue": {
+    "loophole": "PHYS-21123 wraps a literature review ('six open questions') but states no single formal problem. The statement is a generic catalog template and the criteria ('reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review') contain no numeric thresholds. (1) Undefined observable: migration of engineered nano-objects can be measured as total mass (mg/kg food), particle number per kg, size-resolved number below a cut-off, or dissolved ionic versus particulate fraction. The spec does not choose one. The repro uses a silver-like density of 10490 kg/m3 and two datasets. Dataset X is 0.009 mg/kg with 0.1% of the mass at 5 nm and the rest at 100 nm. It passes an illustrative 0.01 mg/kg mass limit but fails a 1e10 particles/kg number limit (about 1.5e10 particles). Dataset Y is 0.02 mg/kg of pure 100 nm particles. It fails the mass limit but passes the number limit (about 3.6e9 particles). So the verdict and the ranking of the datasets both flip with the unspecified metric. (2) Or-gate bypass: 'lab confirmation or expert review' means a submission with zero experimental data passes the literal logic stage1 AND (lab OR expert). Stage 1 is a free self-declared boolean with no defined model, simulant, temperature, time, detection limit or size cut-off. This contradicts the tier3_hybrid_lab label. (3) Tier/verifier mismatch: the adapter is protocol_peer_review, the verifier is a 'pending' directory and compute_runs_on is contributor_local, so nothing machine-checkable exists for an in-silico stage.",
+    "proposed_fix": "Pick one concrete question from the six in the review and state it formally. Fix a single primary observable (for example size-resolved particle number and mass per kg of simulant, with the dissolved fraction reported separately by a stated separation method). Fix food simulant, temperature, contact time, surface/volume ratio, detection limit and size cut-off, and publish numeric acceptance thresholds. Replace 'or expert review' with 'and': require a lab dataset (or a named public dataset DOI) plus an independent replication. Provide a deterministic verifier for the in-silico stage, such as a Fickian migration model checked against reference data with a stated tolerance, and move the entry out of 'pending'."
+  },
+  "references": [
+    "https://doi.org/10.1080/19440049.2016.1271462"
+  ]
+}

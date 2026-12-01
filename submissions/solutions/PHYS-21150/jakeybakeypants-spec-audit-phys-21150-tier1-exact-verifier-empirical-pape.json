@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21150",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-21150 (Kinetic Plasma Turbulence, 3D3V simulations review): the entry is a literature review of empirical simulation findings but is assigned tier1_formal / exact_numeric_verifier ('zero approximation', Lean/Coq). No concrete target quantity is stated, so any exact check is vacuous or gameable; a stdlib repro shows window choice alone yields -3/2, -5/3 and -7/3 slopes.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21150-tier1-exact-verifier-empirical-pape/verify_phys_21150.py",
+  "spec_issue": {
+    "loophole": "PHYS-21150 wraps a review of 3D3V kinetic plasma turbulence simulations (empirical, floating-point, resolution-dependent) but is labelled tier1_formal with exact_numeric_verifier and criteria demanding a Lean/Coq proof or zero-approximation verification. The statement is a generic template and names no concrete quantity (spectral index, break scale, heating partition) or tolerance. Tier/verifier mismatch: no formal statement exists to prove, and exact equality is meaningless for simulation output. Gaming vector: the repro shows a single synthetic spectrum with a break yields best-fit slopes within 0.02 of -3/2, -5/3 and -7/3 purely by choosing the fitting window, so any exponent claim can be made to pass. Also verifier_repo is pending, so no verifier pins the window, dataset, or parameters.",
+    "proposed_fix": "Replace the review abstract with a specific, self-contained claim (e.g. a stated spectral exponent over a fixed k-range for a pinned dataset or analytic model) and reclassify to an empirical/statistical tier with explicit tolerance, fixed fit window, dataset hash, and uncertainty requirements; or restrict tier1_formal to an analytically stated theorem about the Vlasov-Maxwell system."
+  },
+  "references": [
+    "https://doi.org/10.3389/fspas.2019.00064"
+  ]
+}

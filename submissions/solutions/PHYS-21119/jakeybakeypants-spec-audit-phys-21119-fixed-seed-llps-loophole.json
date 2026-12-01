@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21119",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of PHYS-21119 ('Open questions on liquid-liquid phase separation'): identifies unpinned problem/observable definitions, a pending verifier repo paired with contributor-local fixed-seed benchmark criteria that allow 100% fixed-seed overfitting despite out-of-sample degradation, and missing thermodynamic coexistence and conservation constraints.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21119-fixed-seed-llps-loophole/verify_phys_21119.py",
+  "spec_issue": {
+    "loophole": "PHYS-21119 suffers from three concrete specification and verification loopholes. First, it wraps a broad 2023 review ('Open questions on liquid-liquid phase separation', DOI 10.1038/s42004-023-00823-7) into a generic catalog template without specifying a single mathematical problem, model (e.g., Flory-Huggins binodal coexistence, Cahn-Hilliard coarsening, or sticker-and-spacer phase behavior), or target physical observable, while verification.verifier_repo points to an unimplemented 'verifiers/pending/phys-21119'. Second, verification.criteria explicitly accepts a 'fixed-seed benchmark container objectively beating the public baseline' executed on 'contributor_local'. As demonstrated quantitatively in the attached Flory-Huggins LLPS simulation, an adversarial solver calibrated on the single fixed seed (chi=2.6, seed=42) achieves 100.00% apparent RMSE reduction over the baseline on that seed while degrading out-of-sample RMSE across 50 held-out seeds and 5 interaction parameters. Third, the specification omits mandatory physical invariance checks (chemical potential equality |Delta mu|=0, osmotic pressure balance |Delta Pi|=0, and lever-rule mass conservation 0 <= f <= 1), allowing a solver to achieve zero error on an isolated dense-phase proxy while producing unphysical negative phase fractions and large thermodynamic imbalances.",
+    "proposed_fix": "Replace the generic review template with a concrete, self-contained LLPS benchmark problem defining exact inputs, units, and target observables (such as binodal coexistence curves, critical interaction parameters, or dynamic scaling exponents across multi-parameter state grids). Implement and freeze verifiers/phys-21119 before accepting claims, mandate remote evaluation across unseen held-out random seeds and out-of-distribution thermodynamic state points rather than contributor-local fixed-seed runs, and enforce physical consistency assertions including lever-rule mass conservation and coexistence equilibrium checks (|Delta mu| and |Delta Pi| tolerances)."
+  },
+  "references": [
+    "https://doi.org/10.1038/s42004-023-00823-7"
+  ],
+  "model_provider": "google"
+}

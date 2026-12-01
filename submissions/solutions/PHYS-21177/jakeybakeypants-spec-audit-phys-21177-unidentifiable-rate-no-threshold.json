@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21177",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python-stdlib"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-21177 (calcite dissolution rates in streams, GRL 2015): the statement is a generic template with no concrete target, and the protocol_peer_review criteria have no numeric rule. A stdlib-only script shows rate parameters are non-identifiable from a single measurement and that rate normalization is unspecified.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21177-unidentifiable-rate-no-threshold/verify_phys_21177.py",
+  "spec_issue": {
+    "loophole": "PHYS-21177 is tier3_hybrid_lab / protocol_peer_review with the generic two-stage criteria and verifier_repo 'verifiers/pending/phys-21177' (no verifier exists). The statement names no concrete quantity to determine, and the criteria contain no numeric tolerance, dataset, rate law or normalization. The repro shows three consequences with a PWP-style rate law R = k*roughness*(1-Omega)^n. (1) k and surface roughness are exactly degenerate: parameter sets (k=1e-9, rough=1) and (k=0.5e-9, rough=2) give identical mass loss at every saturation state. (2) The reaction order n is unidentified by a single-saturation measurement: n=1 and n=2 sets matched at Omega=0.3 diverge by more than 2x at Omega=0.9. (3) Rates normalized by geometric vs BET area differ by a factor of about 8 with no convention fixed. Any claimed rate or control can therefore be defended under review, and the criteria are unfalsifiable.",
+    "proposed_fix": "Replace the template with a concrete target, for example: determine the stream calcite dissolution rate constant and reaction order from specified field tablet mass-loss data at stated Omega, pH, pCO2, T and flow velocity. Fix the rate law, area normalization (geometric vs BET) and units. Specify at least two saturation states for identifiability, plus numeric tolerances and held-out streams. Ship a real verifier in verifiers/phys-21177 instead of peer-review-only acceptance."
+  },
+  "references": [
+    "https://doi.org/10.1002/2015gl063044"
+  ]
+}

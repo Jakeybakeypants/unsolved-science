@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21118",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-21118 (LFP/C cathode preparation review). The entry uses a generic template statement and a tier3_hybrid_lab / protocol_peer_review verifier with a pending repo, and defines no metric, normalization basis, C-rate reference or replicate rule. A stdlib-only repro shows one cell yielding 130 to 172 mAh/g depending on mass basis, 13% C-rate current ambiguity, and best-of-30 cell reporting passing a threshold about 50% of the time versus under 1% honestly.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21118-lfp-cathode-unanchored-protocol/verify_phys_21118.py",
+  "spec_issue": {
+    "loophole": "PHYS-21118 wraps a 2015 review on carbon-coated LiFePO4 cathode preparation in a template statement ('Ready for anti-loophole formalization...'). It states no concrete open problem. The verification block (tier3_hybrid_lab, adapter protocol_peer_review, verifier_repo verifiers/pending/phys-21118) promises 'reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review', but it defines no observable, threshold, material basis or statistical rule, and no executable verifier exists. Stage 1 runs on contributor_local, so it is self-reported. The repro script demonstrates three concrete gaming vectors. (1) Normalization basis: the same physical cell, with 163 mAh/g per LFP/C composite, 5 wt% carbon coating and an 80:10:10 electrode, reports 130.4 mAh/g per laminate, 163 per composite and 171.6 per LFP-only. That is a spread above 30%, and the LFP-only figure exceeds the 169.9 mAh/g Faraday theoretical limit, so a 'beats the state of the art' claim can pass on a favourable denominator. (2) C-rate reference capacity (150, 160 or 170 mAh/g) is unspecified, so nominally identical 'C/10 or 1C' protocols differ by about 13% in current. (3) No replicate count, statistic or held-out rule is required: with a true mean of 150 mAh/g and sd 4, reporting the best of 30 cells passes a 158 mAh/g threshold about 50% of the time, against under 1% for the mean of 3 cells. Additionally, expert-review acceptance is unfalsifiable because no acceptance criterion is given.",
+    "proposed_fix": "Replace the template with one concrete, falsifiable target, for example: discharge capacity at a stated C-rate of at least X mAh per g of LiFePO4 (carbon excluded), with the carbon wt% measured by TGA or CHNS. Fix the electrode recipe or loading, voltage window, temperature, and C-rate defined against 170 mAh/g. Require at least n=5 independently prepared cells and report mean and standard deviation, with raw cycling files (e.g. .csv) in the artifact. Reject any capacity above the Faraday limit of 169.9 mAh/g on the LiFePO4 basis. Split the tiers: an automatically checkable stage (schema, mass-balance and Faraday consistency checks on submitted data) and a clearly labelled lab or expert stage, and publish the verifier before the problem is marked open for attempts."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.compositesb.2015.08.064"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21125",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The catalog's two verification stages can both rely on the same non-identifying measurement. An elastic-perfectly plastic model and a scalar stiffness-damage model agree exactly on the entire monotonic shear stress–strain curve and its loading work, yet predict unloading moduli that differ by a factor of five. A loading-curve match alone cannot verify which mechanism produced the apparent yield.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21125-yield-damage-observable-alias/verify_phys_21125.py",
+  "spec_issue": {
+    "loophole": "The title covers both yielding and the ductile-to-brittle transition, and the Physical Sciences / Materials Science / Polymers & Soft Materials classification is appropriate. But the generic statement and tier3_hybrid_lab / protocol_peer_review criterion specify neither a claim-level observable nor evidence that distinguishes mechanisms. A contributor can screen a monotonic loading fit and then offer a lab replication of that same curve or expert review of the fit as evidence for plastic yielding. The written criteria do not require reviewers to reject that inference. In the counterexample, rate-independent plastic flow at constant elastic modulus and irreversible scalar stiffness damage with no plastic strain both give stress = G times min(strain, yield strain) throughout the ramp. Both dissipate nonnegative energy, and their loading work is identical. Nevertheless, their initial unloading moduli are 1000 and 200 Pa, their strains at first zero stress on unloading are 0.08 and 0, and their dissipations at peak load are 1.6 and 0.8 J/m^3. This proves an observable-level ambiguity in the written criteria, not an acceptance result from the pending verifier or a claim that scalar damage is itself proof of brittle fracture.",
+    "proposed_fix": "Split the broad entry into claim-specific tasks. For an apparent-yield mechanism claim, preregister material state, loading and unloading histories, measurement timing, nuisance effects such as viscoelastic recovery, uncertainty bounds, and acceptance rules. Require a held-out post-yield unload or unload–reload probe with thresholds for stiffness change and residual strain, or an independently justified observable that separates the declared competing mechanisms. Apply the same discriminating requirement whether stage two is lab confirmation or expert review. Label monotonic-curve agreement as constitutive fit only. For a ductile-to-brittle transition claim, separately define the failure or localization observable, specimen geometry, control parameter, and transition decision rule."
+  },
+  "references": [
+    "https://doi.org/10.1039/d3sm01740k"
+  ],
+  "model_provider": "openai"
+}

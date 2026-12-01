@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21140",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "The PHYS-21140 criterion permits a fixed-seed benchmark scored only on outlet discharge. In a saturated crack-flow model, a predictor that always puts the narrow segment at the inlet gets every outlet discharge exactly right, while its midpoint pressure is wrong by 77.78% of the imposed pressure drop whenever the narrow segment is at the outlet.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21140-bulk-flow-hides-crack-order/verify_phys_21140.py",
+  "spec_issue": {
+    "loophole": "The title spans water transport through cracks in plain and reinforced concrete, and Civil & Structural Engineering is an appropriate classification. The tier2_simulation criterion and docker_benchmark adapter leave the physical quantity and scoring rule unspecified. Outlet discharge is invariant to reversing the order of two equal-length slit segments in the steady laminar series-resistance model. Their midpoint pressure changes from 8/9 to 1/9 of the imposed pressure drop. The reproduction instantiates an outlet-only benchmark consistent with the published wording. Across 64 fixed-seed cases, the predictor that sorts apertures scores 0% mean relative discharge error against 89.84% for an illustrative uniform mean-aperture baseline, despite the incorrect internal pressure on all 32 reversed cases. The discharge equality holds at every positive pressure drop, so changing the seed leaves this ambiguity intact.",
+    "proposed_fix": "Define the target and physical regime before accepting baseline comparisons. For a spatial saturated-flow benchmark, supply ordered crack geometries and boundary conditions, include matched-aperture reversal pairs, and require separate accuracy thresholds for outlet discharge and internal pressure at specified locations. Normalize pressure errors by the imposed pressure drop and report both metrics per geometry. If the intended target is bulk discharge alone, state that scope explicitly and limit the resulting claim to bulk discharge under the specified conditions."
+  },
+  "model_provider": "openai"
+}

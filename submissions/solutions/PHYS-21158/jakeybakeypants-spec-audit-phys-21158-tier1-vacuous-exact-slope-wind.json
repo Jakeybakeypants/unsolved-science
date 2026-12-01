@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21158",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-21158 (thermally driven slope winds review, Atmospheric Science). The entry is an empirical, observation- and turbulence-closure-driven topic, yet it is tagged tier1_formal with exact_numeric_verifier and a generic 'zero approximation' criterion. No concrete proposition is stated, so a trivial exact identity about the textbook constant-K Prandtl model passes. The wind profile of that model is also unidentifiable: two different parameter sets give an identical profile. A stdlib-only repro demonstrates both.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "PHYS-21158 pairs a literature-review catalog entry on thermally driven slope winds (a turbulent, observation-dependent atmospheric boundary-layer phenomenon) with verification.tier=tier1_formal, adapter=exact_numeric_verifier, and the generic criterion 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. The statement contains no mathematical claim, target quantity, parameter regime, closure model or acceptance threshold, and verifier_repo is 'verifiers/pending/phys-21158', so there is no concrete verifier. (1) Vacuous satisfiability: an exact rational-arithmetic identity about the idealised constant-K Prandtl slope-flow model ((-1+i)^4 = -4, giving u'''' = -4 lam^4 u, and exact checks of K_m u'' = -b sin(a) and K_h b'' = N^2 sin(a) u) meets the letter of the criterion while addressing none of the open questions of the source review (turbulence closure, complex terrain, transitions, and so on). (2) Unidentifiability: the repro shows two physically different parameter sets (N=1, sin a=4/5, b0=1 versus N=2, sin a=2/5, b0=2) that satisfy the Prandtl equations exactly and give the same wind profile (max difference 0), differing only in the unobserved buoyancy profile. Exact verification of a wind profile therefore cannot discriminate between these physical hypotheses. (3) Zero-approximation is incompatible with real atmospheric observables, and compute_runs_on=contributor_local means the exactness claim is self-reported.",
+    "proposed_fix": "Reclassify the problem from tier1_formal/exact_numeric_verifier to an empirical or simulation-benchmark tier, or replace it with a concrete, self-contained mathematical statement derived from the source paper. For example: specify a closure (K(z) profile, Prandtl number), a slope angle, a stratification N, a surface forcing, and a target quantity such as jet height with a tolerance. Require held-out observational datasets (for example, field campaign profiles) or a reference LES run with predeclared error metrics, and state which parameters must be recovered. Provide the verifier code in verifiers/ before the problem is listed as verifiable."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21158-tier1-vacuous-exact-slope-wind/verify_phys_21158.py",
+  "references": [
+    "https://doi.org/10.1007/s10546-023-00821-1"
+  ]
+}

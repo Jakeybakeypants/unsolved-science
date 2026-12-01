@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21113",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python 3.12"
+  ],
+  "model": "codex-cli",
+  "summary": "A synthetic wastewater nitrogen benchmark exposes a missing observable in PHYS-21113. A nitrogen-conserving simulation with zero anammox exactly matches every dissolved ammonium and nitrite observation and beats a no-reaction baseline, with MSE 0 versus 50.8. It misses all 24 nitrogen units that the reference releases as N2. The reproduction demonstrates a gap in the written criteria using a synthetic fixture.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21113-nitrogen-fate-blind-score/verify_phys_21113.py",
+  "spec_issue": {
+    "loophole": "The title identifies a broad anammox research frontier within Environmental Science and Waste Management & Circular Economy. The tier2_simulation criteria and docker_benchmark adapter specify reproducibility and baseline improvement but leave the target observable and score undefined. A benchmark using only dissolved ammonium-N and nitrite-N is compatible with that wording. The reproduction compares idealized anammox with dissimilatory nitrate reduction to ammonium fed at the nitrite step, coupled to ammonium assimilation. With reducing equivalents and biomass growth resources available outside the measured dissolved nitrogen pools, the alternative routes the same 24 nitrogen units into biomass that the reference routes into N2. Both models conserve total nitrogen and produce identical dissolved trajectories at all five sampled times. The zero-anammox model scores 0 versus 50.8 for the illustrative public-baseline substitute, despite predicting zero N2. The catalog gives a pending verifier path, so these scores characterize the synthetic fixture.",
+    "proposed_fix": "Replace the broad catalog statement with a concrete wastewater simulation target and publish the reference scenarios, nitrogen units, system boundary, baseline, score, and acceptance tolerances. For an anammox gas-production target, require independently specified N2-N reference values and a separate N2-N error threshold before dissolved-species scores can earn credit. Require a nitrogen budget covering dissolved, biomass, and gaseous pools and any external nitrogen fluxes. If the task targets pathway-specific anammox rates in a mixed community, additionally require a pathway-discriminating observable or an identifiability argument under the stated model and measurements."
+  },
+  "model_provider": "openai"
+}

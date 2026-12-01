@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21174",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-21174 (Borborema Province Neoproterozoic accretionary models review): the statement is a generic template with no concrete claim, and the verification block (tier3_hybrid_lab / protocol_peer_review / pending verifier / contributor_local) defines no observable, dataset, threshold or lab. A repro script shows every random, contradictory, out-of-era or empty claim satisfies the literal spec.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "PHYS-21174 is a review/open-questions paper on Neoproterozoic accretionary models of the Borborema Province (NE Brazil), but the catalog statement is a generic template ('Peer-reviewed open frontier (2021, 34 citations)...') that never states a concrete question. The title's Neoproterozoic window (about 1000-538.8 Ma), the Borborema Province and the accretionary-vs-collisional debate appear nowhere in the statement or criteria, and the only numbers are the year and citation count. The criteria ('Two-stage validation: reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review') name no observable (U-Pb zircon ages, Nd/Hf isotopes, terrane boundaries), no dataset, no tolerance and no accept/reject rule. Tier3_hybrid_lab promises lab confirmation, yet compute_runs_on is contributor_local, verifier_repo is the placeholder verifiers/pending/phys-21174, and no lab, samples or protocol are named. Stage 2 is a disjunction ('lab confirmation OR expert review'), so an unspecified reviewer suffices. The attached script derives the only machine-checkable predicate from the spec, which contains zero constraints. Over 5 seeds x 2000 random claims it accepts 100% of claims, including those with time running backwards, ages outside the Neoproterozoic, nonexistent model classes, and zero samples. It also accepts both an 'accretionary' and a 'collisional' claim with identical ages, and an empty claim. Acceptance therefore depends entirely on an undefined human judgement, and the problem cannot be scored or reproduced.",
+    "proposed_fix": "Replace the template with a concrete, bounded question from the source paper, for example: 'Given the stated public U-Pb/Hf/Nd dataset for the Borborema Province, determine whether the 900-600 Ma magmatic record supports accretionary-arc growth versus collisional reworking, reporting age ranges per terrane within +/-X Myr'. Specify the observables, the dataset or DOI, tolerances, a held-out validation set and a schema-validated payload. Set the tier to expert-review or literature-synthesis (not hybrid_lab) unless a named lab and protocol exist. Replace the 'lab OR expert review' disjunction with a concrete rubric and minimum number of independent reviewers. Replace the pending verifier with a real one that rejects out-of-window ages, inverted intervals, unknown model classes and empty sample sets."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21174-no-checkable-claim/verify_phys_21174.py",
+  "references": [
+    "https://doi.org/10.1590/2317-4889202120200104"
+  ]
+}

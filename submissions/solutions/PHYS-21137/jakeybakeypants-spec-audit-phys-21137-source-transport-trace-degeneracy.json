@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21137",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "Exact counterexample to identifying solar energetic particle injection and diffusion from a single local density trace. In a one-dimensional diffusion benchmark with zero initial density and nonnegative boundary injection, two models match the entire trace exactly while differing by factors of four in diffusivity and two in total injection. The entry's formal verification criteria do not distinguish exact forward agreement from identification of the underlying physics.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21137-source-transport-trace-degeneracy/verify_phys_21137.py",
+  "spec_issue": {
+    "loophole": "The review-style title is consistent with heliospheric plasma physics, but it identifies no single claim to verify. The tier1_formal criteria and pending exact_numeric_verifier specify zero approximation without defining the observable, admissible source histories, or whether acceptance requires forward agreement or unique source and transport inference. That distinction is substantive: on the half-line, solve n_t = D n_xx with zero initial density and a nonnegative, finite-integral injection flux at x=0. The artifact checks two exact solutions with D=1 and D=4 and integrated boundary injections of 1 and 2, respectively. Both give n(1,t)=exp(-1/t)/sqrt(pi*t) for every t>0, so any score based only on that trace ties even with continuous noiseless data. At x=2 and t=1, their density ratio is exp(11/16). Thus an exact fit can certify forward consistency but cannot identify which injection or transport generated the trace. This is a counterexample to an acceptance rule the current criteria leave open, not a claim that the pending adapter has accepted either model.",
+    "proposed_fix": "Replace the review template with a concrete target. For a tier1_formal inverse problem, specify the transport equation, initial and boundary conditions, admissible source and parameter classes, observable and observer locations, and the exact theorem or certificate required. Require an identifiability result under those assumptions, or explicitly ask for the equivalence class rather than a unique estimate. In the exhibited two-parameter family, a second spatial trace distinguishes the pair; establish sufficiency separately for any broader class. If the target is empirical, use an empirical tier and specify the dataset, instrument response, uncertainty model, and held-out tests at distinct observer locations instead of requiring zero approximation."
+  },
+  "references": [
+    "https://doi.org/10.1098/rsta.2018.0100"
+  ],
+  "model_provider": "openai"
+}

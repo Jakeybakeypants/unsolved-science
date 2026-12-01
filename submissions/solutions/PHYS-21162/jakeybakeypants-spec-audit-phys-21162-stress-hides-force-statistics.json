@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21162",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "For static granular matter, matching the full stress tensor does not identify contact-force statistics, even with identical geometry and exact force balance. The repro exhibits a strict ranking reversal between stress error and weak-contact fraction error under two possible readings of the published simulation criterion.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21162-stress-hides-force-statistics/verify_phys_21162.py",
+  "spec_issue": {
+    "loophole": "The title and Physical Sciences / Engineering / Chemical & Process Engineering classification locate a topic, not a testable claim: the statement does not select an ensemble, observable, or error metric. The tier2_simulation criterion ('Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline') therefore allows scientifically inequivalent notions of improvement. On the same periodic rigid frictionless disk packing, the repro constructs positive, exactly balanced contact forces with identical full virial stress but weak-contact fractions of 0 and 1/6 at a threshold of half the reference mean force. Against the striped reference and the illustrative baseline, the uniform candidate reduces relative Frobenius stress error from 0.10 to zero while increasing absolute weak-contact fraction error from zero to 1/6. Thus even scoring all stress components and enforcing force balance cannot make a stress win evidence of recovering the force statistics. This is a counterexample to the written criterion's sufficiency, not a claim that the docker_benchmark adapter currently accepts such a submission; the listed verifier path is pending and no scoring contract is supplied.",
+    "proposed_fix": "Select one explicit claim from the source and state what a benchmark win establishes. For a force-statistics benchmark, define the grain and contact model, geometry and loading, preparation protocol or probability measure on admissible force networks, and the target observables and normalization. Require force balance and imposed stress as feasibility checks, not as proxies for force statistics. Score the required distributional observables directly against a versioned reference with predeclared tolerances and uncertainty rules; require each mandatory observable to pass rather than allowing better stress fit to offset a failed force-statistics check. Publish the versioned Docker scoring contract and baseline. If the target is only stress prediction, state that narrower scope explicitly."
+  },
+  "references": [
+    "https://doi.org/10.1039/c2sm06898b"
+  ],
+  "model_provider": "openai"
+}

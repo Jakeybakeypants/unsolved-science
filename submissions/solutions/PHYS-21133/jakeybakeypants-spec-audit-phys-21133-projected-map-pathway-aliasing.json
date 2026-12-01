@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21133",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "A reproducible benchmark can exactly match a projected phosphate-hydrolysis free-energy map while reversing which labeled pathway has the lower barrier. The four-state reproduction gives zero projected RMSE but a 12 kBT error in the signed pathway barrier gap.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21133-projected-map-pathway-aliasing/verify_phys_21133.py",
+  "spec_issue": {
+    "loophole": "The title targets phosphate hydrolysis pathways, and Physical & Theoretical Chemistry is an appropriate classification. But the tier2_simulation / docker_benchmark criterion only calls for reproducibility and beating a public baseline. It does not specify the reaction coordinates or a pathway-resolved observable. In the reproduction, phosphoryl-rearrangement-first and proton-transfer-first are distinct, fixed-label routes. Projecting onto total progress puts both intermediates in the same bin. Swapping their 8 and 14 kBT energies leaves the entire projected free-energy map unchanged because the bin sums the same two Boltzmann weights. The signed barrier gap changes from -6 to +6 kBT, reversing the lower-barrier route. A projected-map RMSE scorer gives the wrong-pathway model zero error, beating an illustrative positive-error baseline. This is an identifiability failure even without sampling noise; a fixed seed cannot fix it. The catalog points to a pending verifier, so this demonstrates a loophole in the written acceptance criteria, not a bypass of a deployed adapter or a claim about the actual hydrolysis mechanism.",
+    "proposed_fix": "Keep tier2_simulation, but define the substrate, protonation state, solvent and temperature, the labeled pathway definitions, and the exact target observable before accepting containers. If the target is thermodynamic pathway ordering, specify how pathway-resolved barriers are computed from a common reactant reference and score their signed differences against a named reference with an explicit tolerance and uncertainty rule. Mark unresolved orderings inconclusive. Add a negative control that preserves the projected map while swapping the labeled barrier ordering, and require the adapter to reject it. If the intended target is kinetic pathway preference, specify and validate a kinetic observable separately rather than inferring it from projected free-energy error."
+  },
+  "references": [
+    "https://doi.org/10.1021/jp309778n"
+  ],
+  "model_provider": "openai"
+}

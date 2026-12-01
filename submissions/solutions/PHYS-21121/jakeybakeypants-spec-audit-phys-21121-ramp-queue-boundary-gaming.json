@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21121",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "An exact mixed-traffic merge counterexample shows that omitting the upstream ramp queue reverses controller rankings even with identical demand, identical completed trips by vehicle class, and zero terminal backlog. The published verification criteria do not specify which accounting boundary to use.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21121-ramp-queue-boundary-gaming/verify_phys_21121.py",
+  "spec_issue": {
+    "loophole": "The title names a review and multiple open questions in Transportation Engineering, but the statement selects no control claim and the verification criteria specify exactness without defining the objective or network boundary. The artifact fixes the speed-limit setting and changes only ramp metering in a deterministic two-class merge. Opening the meter yields 28 in-network and 28 whole-system vehicle-slots. Admitting one ramp vehicle per slot yields only 16 in-network vehicle-slots, an exact 3/7 improvement by that metric, but 44 whole-system vehicle-slots once the upstream queue is counted. Admitting one every ten slots still scores 16 in-network but costs 296 whole-system vehicle-slots. All policies serve the same eight vehicles of each class within the same horizon, leaving no queue, so equal throughput and terminal clearance do not fix the ranking reversal. The artifact demonstrates two incompatible exact rankings allowed by the published specification; it does not claim acceptance by the pending verifier.",
+    "proposed_fix": "Replace the review-level target with one explicit claim. For a whole-system efficiency benchmark, fix the network and demand boundary, exogenous arrival times and vehicle classes, baseline, admissible speed-limit and metering actions, class dynamics, and ramp storage and spillback rules. Account for each trip from exogenous arrival to exit, including every queue before admission; require clearance within a common horizon or specify how unfinished trips are charged. For tier1_formal, publish the precise theorem and require a checked proof, or define a finite instance family and an exact certificate predicate whose scope matches the claim. If the desired claim is empirical performance on calibrated traffic, give it a separate empirical tier and verifier."
+  },
+  "references": [
+    "https://doi.org/10.3390/app11062574"
+  ],
+  "model_provider": "openai"
+}

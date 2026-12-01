@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21127",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-21127 (pesticide dynamics and effects on freshwater fishes): the tier2_simulation/docker_benchmark criterion 'beat the public baseline' defines no metric, baseline, dataset, seed policy or held-out split. A stdlib repro shows that a fixed-seed lookup table gets RMSE 0 on the fixed seed but is worse than the true model on fresh seeds. A weak baseline is trivially beaten, and mortality-only scoring cannot identify exposure parameters.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "PHYS-21127 is a literature-review frontier (Curr. Opin. Environ. Sci. Health 2018) mapped to tier2_simulation / docker_benchmark with the criterion 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline'. The verifier repo is 'pending', and no observable, metric, baseline, dataset, seed protocol or held-out split is specified. The repro demonstrates three exploits. (1) Fixed-seed overfitting: a lookup table of the seed-0 noise realisation achieves RMSE 0 on the fixed seed, beating any baseline, yet over 200 fresh seeds it is about 1.4x worse than the true first-order model. (2) Undefined baseline: a zero-concentration baseline is beaten by a mechanism-free constant-mean predictor, so 'beating the baseline' depends on which baseline the submitter picks. (3) Non-identifiability and conflated observables: if fish mortality is scored through an exposure integral (AUC), parameter sets (C0=10, k=0.15) and (C0=20, k=0.30) give identical mortality (difference below 1e-9) while peak concentration and half-life differ by 2x, so a mortality-only check cannot verify the pesticide dissipation dynamics. The criterion also does not state whether the quantity is concentration, bioaccumulation, or lethal and sublethal effect, nor which species, pesticide or units apply.",
+    "proposed_fix": "Define one concrete target, for example a named pesticide and fish species with a first-order dissipation plus toxicokinetic-toxicodynamic model fitted to a public dataset with a fixed train/test split. Fix the metric (e.g. held-out RMSE of log concentration and a separate mortality likelihood), a specific reproducible baseline (the best published model, with its code and hash), and require evaluation on hidden or freshly generated seeds with a minimum margin over multiple runs and confidence intervals. Require simultaneous scoring of exposure (peak concentration, half-life) and effect (mortality) so that parameters are identifiable, and forbid embedding test data or noise realisations in the container. Until then, reclassify the problem as a review-derived open question with no automated tier."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21127-undefined-baseline-fixed-seed-gamin/verify_phys_21127.py"
+}

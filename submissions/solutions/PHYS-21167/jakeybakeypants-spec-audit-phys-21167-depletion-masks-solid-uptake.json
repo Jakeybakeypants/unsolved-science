@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21167",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "For a solid-uptake claim within PHYS-21167's environmental radionuclide chemistry scope, two mass-conserving models predict the same aqueous tracer concentration at every time but differ ninefold in the equilibrium solid-water distribution coefficient. The published two-stage criterion does not require either stage to distinguish target-solid uptake from retention on the vessel.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21167-depletion-masks-solid-uptake/verify_phys_21167.py",
+  "spec_issue": {
+    "loophole": "The title, 'Open questions on the environmental chemistry of radionuclides,' and the Physical Sciences / Chemistry / Inorganic Chemistry classification describe the scientific area but do not define a claim or its observable. For a solid-water partitioning claim, tier3_hybrid_lab with protocol_peer_review asks for reproducible screening followed by experimental lab confirmation or expert review, but does not require either stage to distinguish aqueous depletion from uptake by the target solid. In the reproduction, a target solid and a vessel surface both exchange reversibly with the liquid. Their combined uptake rate and common release rate fix the entire aqueous curve, irrespective of how uptake is split between them. Both models conserve inventory and match all 101 aqueous samples exactly. At equilibrium, 72% versus 8% of the inventory is on the target solid. Assigning all depletion to the solid gives Kd = 4 in both cases, versus true values of 3.6 and 0.4 at unit liquid-volume-to-solid-mass ratio. Repeating the same aqueous measurement independently cannot resolve the ambiguity. This is a counterexample to the sufficiency of the written criteria, not a claim that a reviewer or deployed verifier accepted a submission.",
+    "proposed_fix": "Split the umbrella entry into claim-specific tasks. For a solid-water partitioning task, define Kd as the inventory measured on the designated solid per unit dry solid mass divided by equilibrium dissolved concentration, and specify the matrix, equilibration criterion, and uncertainty and recovery thresholds before evaluation. Require independently measured target-solid recovery and vessel-loss accounting, or a validated equivalent that distinguishes the two within the stated uncertainty; do not accept aqueous depletion or total mass closure alone. Keep tier3_hybrid_lab for claims that require independent experimental evidence. Under protocol_peer_review, allow reviewers to assess the adequacy of that evidence, but label review of a model without such evidence as analytical screening rather than lab confirmation."
+  },
+  "references": [
+    "https://doi.org/10.1038/s42004-020-00418-6"
+  ],
+  "model_provider": "openai"
+}

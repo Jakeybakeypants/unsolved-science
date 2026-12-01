@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21148",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python-fractions"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-21148 (QM2017 status and key open questions in ultra-relativistic heavy-ion physics). The entry wraps a conference overview with no concrete problem, but is marked tier1_formal / exact_numeric_verifier with a 'zero approximation' criterion. A repro script shows a literal exact verifier accepts a trivial identity under any problem id, cannot adjudicate empirical observables such as eta/s, and is encoding-dependent about what 'zero approximation' means.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21148-vacuous-exact-verifier-qm2017/verify_phys_21148.py",
+  "spec_issue": {
+    "loophole": "PHYS-21148 is derived from a Quark Matter 2017 overview talk (Nucl. Phys. A, doi:10.1016/j.nuclphysa.2017.05.036). The statement is a generic template ('Ready for anti-loophole formalization') that names no target quantity, theorem, or observable. It is nevertheless assigned tier1_formal with adapter exact_numeric_verifier, with criteria 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. The verifier_repo is 'verifiers/pending/phys-21148', so no verifier exists. Three defects follow, demonstrated in the repro. (1) Vacuous satisfiability: a literal exact-equality verifier cannot link a payload to the problem, so a trivial identity (1 == 1) is accepted for PHYS-21148 and equally for any other problem id. Any 'verified' claim carries no heavy-ion content. (2) Tier/observable mismatch: the open questions in heavy-ion physics (QGP shear viscosity eta/s, initial-state, small-system collectivity, thermalization, etc.) are empirical or statistical. Benchmarks such as the KSS value 1/(4 pi) are irrational, and extracted eta/s bands span about 1 to 5 times that value. Exact, zero-approximation verification can neither confirm nor refute them, and a 16-digit decimal of 1/(4 pi) is rejected with a nonzero relative gap. (3) 'Zero approximation' is undefined with respect to number encoding: Fraction(0.1+0.2) != Fraction(0.3) while Fraction('0.1')+Fraction('0.2') == Fraction('0.3'), so identical decimal claims flip accept/reject depending on float versus string input. There is also no stated schema for the payload, no named observable, no uncertainty model, and no dataset or model version.",
+    "proposed_fix": "Either (a) re-tier the problem to an empirical or statistical tier with a named adapter and explicit observable, dataset (e.g. a specific HEPData record), uncertainty model, and acceptance tolerance; or (b) if a formal tier is retained, replace the generic statement with one concrete, self-contained mathematical question from the source paper (e.g. a precise inequality or sum rule), with a fixed payload schema binding the submission to this problem id, a specified number encoding (rational strings only), and a Lean/Coq statement the proof must target. Until the verifier in verifiers/pending exists, mark the problem as not verifiable and reject payloads that lack problem-specific content."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.nuclphysa.2017.05.036"
+  ]
+}

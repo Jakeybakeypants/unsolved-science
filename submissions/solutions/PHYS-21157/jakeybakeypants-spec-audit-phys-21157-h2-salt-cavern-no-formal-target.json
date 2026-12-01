@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21157",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-21157 (review 'Microbial life in salt caverns and their influence on H2 storage', Int. J. Hydrogen Energy 2024): an empirical microbiology review is assigned tier1_formal / exact_numeric_verifier (zero approximation) with no fixed input, target quantity or theorem. A code repro shows the exact check can only be tautological and accepts contradictory claims.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21157-h2-salt-cavern-no-formal-target/verify_phys_21157.py",
+  "spec_issue": {
+    "loophole": "PHYS-21157 wraps an empirical review of microbial H2 consumption in salt caverns (sulfate reduction, methanogenesis, acetogenesis) but is assigned tier1_formal with adapter exact_numeric_verifier and criteria 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. The statement is a generic template with no theorem, fixed cavern parameters, target observable or reference value, and the verifier_repo is still 'pending'. (1) Tautological pass: the only exact checks possible are stoichiometric identities such as 4 H2 per SO4(2-) or CO2, with the electron-acceptor amount chosen by the submitter. The repro shows 12 submissions across 3 pathways and amounts from 1e-3 to 1e6 mol all pass, with accepted 'H2 loss' claims spanning more than 6 orders of magnitude, including contradictory claims for the same problem. (2) Unidentifiable observable: the real quantity (H2 loss fraction or rate in a cavern) depends on unspecified rate constants, salinity, temperature, pressure, brine, nutrients and inventory. A first-order sweep over 1e-4 to 1 per year changes the 1-year loss fraction by more than 3 orders of magnitude, so no zero-approximation answer exists. (3) Tier/verifier mismatch: an empirical ecology review cannot be settled by Lean/Coq or exact arithmetic, and a solver can obtain a pass by proving a trivial identity. (4) Classification: the paper concerns underground H2 storage and geomicrobiology, but the subfield is 'Climate Science & Climate Change'.",
+    "proposed_fix": "Either re-tier the problem to an empirical or statistical tier with a published dataset and tolerance-based scoring, or replace it with a concrete, fully parameterized problem. That problem should fix cavern geometry, P, T, brine composition and a kinetic model, and ask for a specific derived quantity such as a bound on H2 loss fraction, with a fixed reference verifier and held-out parameter sets. Reject submissions that only check self-consistent stoichiometry. Reclassify the subfield to Energy Storage / Geomicrobiology and complete the pending verifier repo before marking it verifiable."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.ijhydene.2024.01.334"
+  ]
+}

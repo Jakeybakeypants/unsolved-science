@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21138",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python 3.12"
+  ],
+  "model": "codex-cli",
+  "summary": "The title frames a broad environmental chemistry and pollution topic within Physical Sciences. For the concrete endpoint of reducing cosmetic polymer discharge, the tier2_simulation criterion leaves the docker_benchmark observable undefined. A deterministic, mass-conserving counterexample shows that fragmentation can tie physical capture on both detected count and detected mass, beating an illustrative baseline by 87.5% on both while discharging 25% more polymer mass than the baseline.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21138-fragmentation-mimics-polymer-remova/verify_phys_21138.py",
+  "spec_issue": {
+    "loophole": "The visible criterion requires a reproducible simulation or fixed-seed container that beats a public baseline, but it specifies no discharge boundary, particle size window, mass balance or scoring observable. A benchmark consistent with that wording can score both particle count and polymer mass at or above an illustrative 20 micrometer detection threshold. Starting with 100 equal-density 100 micrometer particles, a baseline capturing 20 discharges 80 detected particles and 80% of input polymer mass. Capturing 90 yields 10 detected particles and 10% of input mass. Fragmenting those 90 into 1,000 ten-micrometer particles each yields exactly the same detected count and detected mass while discharging 90,010 particles and 100% of the input polymer mass. Thus the two outcomes tie on both scores even though fragmentation discharges ten times as much polymer as capture. This deterministic counterexample concerns the published criterion. The 20 micrometer threshold and baseline are illustrative because the supplied entry lists a pending verifier path and provides no implementation.",
+    "proposed_fix": "Define a specific benchmark task, such as minimizing polymer mass discharged per fixed amount of cosmetic product processed across a declared effluent boundary. Publish the input size distribution, baseline, scoring rule and acceptance margin. Account for polymer across all modeled particle sizes and require a mass balance over effluent, captured material and any modeled transformation products. Include any below-resolution polymer in a conservative bound on the primary score and report particle counts by size bin. Add a verifier regression case that treats mass-conserving fragmentation as zero polymer removal even when all fragments fall below the reporting threshold. Scope tier2_simulation credit to the specified simulation endpoint."
+  },
+  "model_provider": "openai"
+}

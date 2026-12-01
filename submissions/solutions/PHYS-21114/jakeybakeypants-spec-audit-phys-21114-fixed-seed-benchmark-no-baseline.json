@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21114",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-21114 (microplastics in drinking water review, 2021): the tier2_simulation/docker_benchmark criteria demand beating 'the public baseline' in a fixed-seed benchmark, but the source is a qualitative review with no defined simulation, metric, baseline, or seed. A repro shows a null method beats a null baseline via seed selection alone.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21114-fixed-seed-benchmark-no-baseline/verify_phys_21114.py",
+  "spec_issue": {
+    "loophole": "PHYS-21114 wraps a qualitative review ('Microplastics in drinking water? Present state of knowledge and open questions') yet is assigned tier2_simulation with the docker_benchmark adapter and criteria 'fixed-seed benchmark container objectively beating the public baseline'. No observable (particle count, mass concentration, size range, polymer type), no baseline, no metric, no seed policy, and no held-out set are defined, and the verifier repo is only 'pending'. The repro shows that a contributor-chosen seed lets a statistically identical null generator 'beat' the baseline (cherry-picking among 2000 seeds yields a lower RMSE), while the mean over 500 unseen seeds shows no real gain. Distinct observables (particle number vs mass vs size-binned concentration) are also conflated.",
+    "proposed_fix": "Replace the review abstract with a concrete quantitative problem (e.g. predict particle-number concentration per size bin for a specified dataset) and fix the observable, metric, baseline implementation, and tolerance. Evaluate on hidden or many seeds with a significance test, not one contributor-chosen seed, and state the tier/adapter only once the verifier exists."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.cofs.2021.02.011"
+  ]
+}

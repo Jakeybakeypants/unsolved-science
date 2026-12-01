@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21163",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The published acceptance criterion does not define how to rank capacity-mechanism outcomes. An exact annual simulation shows that two equal-capacity portfolios reverse which one beats a common baseline when the score changes from loss-of-load hours to unserved energy.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21163-adequacy-metric-rank-reversal/verify_phys_21163.py",
+  "spec_issue": {
+    "loophole": "The title identifies a critical review of Italy's capacity remuneration mechanism, and the Energy Systems & Power Engineering classification is consistent with the resource-adequacy question. But neither the title nor the catalog statement selects a testable objective. The tier2_simulation tier and docker_benchmark adapter specify how to run a test, not which outcome counts as better. The published criterion, 'objectively beating the public baseline', does not name an adequacy metric or a constraint on other adequacy outcomes. In an exact one-scenario annual example with identical demand and 100 MW procured in every case, the illustrative baseline yields 5 loss-of-load hours and 75 MWh unserved. One alternative reduces loss-of-load hours to 1 but increases unserved energy to 100 MWh; another reduces unserved energy to 50 MWh but increases loss-of-load hours to 10. Either alternative can claim strict improvement by reporting only its favorable metric. The reversal has no sampling error, so a fixed seed cannot resolve it. This reproduces ambiguity in the published criterion, not acceptance by a deployed verifier or an empirical result for Italy.",
+    "proposed_fix": "Turn one question from the review into an explicit benchmark. Publish the eligible mechanism changes, the Italian reference mechanism and baseline procurement outputs, the demand and outage scenarios with weights, and the dispatch and procurement cost constraints. Precommit to a scoring rule that specifies how to handle the demonstrated trade-off: for example, require a stated minimum reduction in expected unserved energy with no increase in loss-of-load expectation or total procurement cost. Have the verifier compute both adequacy metrics from the same dispatch outputs for the baseline and candidate rather than accepting a contributor-selected headline score."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.enpol.2018.09.020"
+  ],
+  "model_provider": "openai"
+}

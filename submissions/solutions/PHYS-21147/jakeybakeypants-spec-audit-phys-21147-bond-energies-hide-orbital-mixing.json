@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21147",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12 standard library"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "Two bonding Hamiltonians in the same ligand/lanthanide 4f basis reproduce both unperturbed energy curves exactly but predict equilibrium 4f weights of 6.70% and 50.00%. The published hybrid review criterion does not require evidence that distinguishes those predictions if a submission claims 4f participation.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21147-bond-energies-hide-orbital-mixing/verify_phys_21147.py",
+  "spec_issue": {
+    "loophole": "The title identifies a broad lanthanide bonding topic in Physical Sciences, cataloged under Electronic Materials, but does not specify a compound or distinguish a bond-energy prediction from a claim about orbital participation. The tier3_hybrid_lab criterion permits expert review instead of lab confirmation through protocol_peer_review, without requiring a claim-specific observable. For a 4f participation claim, a submission can therefore present reproducible energy agreement at stage one and seek expert review of that same evidence at stage two without supplying an independent discriminator. The repro constructs two Hamiltonians in a fixed ligand/4f basis with the same separated-fragment limit and identical eigenvalues at every separation by construction. It checks both curves at 601 separations and shows that the models have equilibrium 4f weights of 0.066987 and 0.500000. This is not a basis relabeling: the same fixed 4f projector applied as a level perturbation gives different energy derivatives. Even exact agreement with both unperturbed energy curves cannot identify the claimed orbital contribution. The repro demonstrates a gap in the published criteria, not an observed acceptance by the pending adapter.",
+    "proposed_fix": "Split the title-level topic into concrete claims identifying the species, charge, electronic state, geometry range, and target observable. For a 4f participation claim, define the orbital projector and computational convention, and require an independent, prespecified discriminator with an uncertainty model and numerical acceptance threshold. For an experimental route, use a specified orbital-sensitive measurement with a validated forward model and require that the data distinguish plausible models that fit the same energy curves. If the evidence is energy-only, limit acceptance to an energy claim. Make protocol_peer_review record which evidence and thresholds were checked, and distinguish expert-reviewed computational results from experimental confirmation in the tier outcome."
+  },
+  "references": [
+    "https://doi.org/10.1038/s42004-022-00630-6"
+  ],
+  "model_provider": "openai"
+}

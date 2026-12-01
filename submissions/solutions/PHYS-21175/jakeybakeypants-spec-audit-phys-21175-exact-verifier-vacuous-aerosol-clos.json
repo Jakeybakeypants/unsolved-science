@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21175",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "summary": "Spec audit of PHYS-21175 (airborne particle chemical composition): an observational atmospheric-chemistry topic is assigned tier1_formal / exact_numeric_verifier with no concrete target, so the exact check is either vacuous or unsatisfiable by real data. A repro script demonstrates both.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21175-exact-verifier-vacuous-aerosol-clos/verify_phys_21175.py",
+  "spec_issue": {
+    "loophole": "PHYS-21175 pairs an empirical atmospheric-chemistry topic (open questions on aerosol chemical composition, DOI 10.1038/s42004-020-00347-4) with tier1_formal, adapter exact_numeric_verifier and the criterion 'Formal proof or exact algebraic/numeric verification with zero approximation'. The statement is a catalog template and names no target quantity, observable, size cut, dataset or acceptance threshold, and verifier_repo is only 'verifiers/pending'. The repro shows four consequences. (1) Any composition vector passes an exact sum-to-one check if the residual is placed in an 'unidentified' bin, even at 99% unidentified mass (closure by construction). (2) A one-bin payload {'anything': 1} passes. (3) Bulk mass fractions conflate distinct observables: an internally mixed and an externally mixed population have identical exact bulk fractions but mixing-state index chi of 1.0 vs 0.0, so exact bulk equality cannot capture the science. (4) Real measurements with noise are never exactly equal (0/1000 replicate pairs), so a zero-approximation criterion rejects every legitimate empirical result. The tier is therefore mismatched: it is either trivially gameable or unsatisfiable.",
+    "proposed_fix": "Re-tier the problem to an empirical/statistical tier (or mark it non-verifiable literature) and replace the template with a concrete question, for example predicting speciated PM2.5 mass fractions and the single-particle mixing-state index on a named public held-out dataset. Specify the observable, size cut, units and uncertainty-aware metric (e.g. chi-square or CRPS against measurement error) with a pre-registered tolerance. Forbid unconstrained residual or 'other' bins by capping the unidentified fraction, and publish the verifier and payload schema before accepting submissions."
+  },
+  "references": [
+    "https://doi.org/10.1038/s42004-020-00347-4"
+  ],
+  "model_provider": "anthropic"
+}

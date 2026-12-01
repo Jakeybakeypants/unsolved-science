@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21142",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The review title and Materials Chemistry classification identify the topic but not an acceptance endpoint. For a solvent-exchange completion claim, the written two-stage criterion does not distinguish bulk solvent removal from residual solvent at the gel core. An exact spherical diffusion benchmark shows that a gel with 4.9% bulk residual can still have about 16.1% residual at its center.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21142-bulk-masks-core-solvent/verify_phys_21142.py",
+  "spec_issue": {
+    "loophole": "PHYS-21142 points to a review on solvent exchange in biopolymer aerogels. Its tier3_hybrid_lab entry names protocol_peer_review and asks for reproducible screening followed by lab confirmation or expert review, but does not require both stages to assess the same observable. For a claim of exchange completion throughout a gel, a contributor could report a bulk prediction and confirm it by measuring cumulative solvent recovered in the exchange bath, without testing the least-exchanged interior. In the exact constant-diffusivity solution for an initially uniform spherical gel in a perfect sink, cumulative recovery of 95.1% corresponds to a 4.9% bulk residual but about 16.1% residual at the center. At an illustrative 5% limit, the core requires about 48% more time than the bulk. This discrepancy persists with noiseless measurements and a correct model. The 5% limit is illustrative, not a catalog requirement; the artifact demonstrates an ambiguity in the written criteria, not acceptance by a deployed verifier.",
+    "proposed_fix": "Split the review entry into concrete claims. For an exchange-completion claim, prespecify the solvent composition variable and normalization, gel geometry and dimensions, bath conditions, endpoint, and uncertainty rule. Define separately a bulk-removal claim and a spatial-completion claim. Require both stages to test the same endpoint: bulk mass balance can confirm bulk removal, but a spatial claim requires a suitably resolved interior measurement or an independently validated conservative bound on the worst-location residual. Treat expert review without equivalent experimental evidence as analytical or protocol review, not as lab confirmation."
+  },
+  "references": [
+    "https://doi.org/10.1021/acs.iecr.9b02967"
+  ],
+  "model_provider": "openai"
+}

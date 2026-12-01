@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21134",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-21134's tier2_simulation criterion permits baseline improvement without specifying which TADF observable or scientific claim is verified. A standard singlet-triplet model beats an illustrative fluorescence-RMSE baseline with an exact match to the full noiseless trace while reporting a reverse intersystem crossing rate eight times too large and predicting a peak triplet population eight times too small. The artifact uses only the Python standard library.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21134-tadf-rate-nonidentifiability/verify_phys_21134.py",
+  "spec_issue": {
+    "loophole": "The title names a broad TADF photophysics topic. The Physical Sciences classification is compatible with that topic and its electrical-engineering applications, but neither the classification nor the statement identifies a specific observable or inference target. The tier2_simulation / docker_benchmark criterion requires beating a public baseline without defining the observable, score, or what the win establishes; the verifier path is listed as pending. For a TADF rate-inference task, a fluorescence-only RMSE score is allowed by that wording but cannot identify the RISC rate at one temperature. With pulsed preparation S(0)=1, T(0)=0, let S'=-aS+bT, T'=cS-dT and I=kF*S, where b is RISC, c is ISC, and a and d are total singlet and triplet exit rates. Eliminating T gives S''+(a+d)S'+(ad-bc)S=0 with S'(0)=-a. Thus even a calibrated, continuous noiseless fluorescence trace cannot distinguish positive rate sets with the same a, d, kF and bc. The artifact holds these fixed at 100, 2, 10 and 16 in microsecond-based units, respectively, while changing b from 0.2 to 1.6. The wrong-rate model scores zero RMSE and strictly beats a positive-rate illustrative baseline, yet predicts one eighth of the true peak triplet population. This is structural ambiguity, not fixed-seed overfitting or a claim of bypassing a deployed verifier.",
+    "proposed_fix": "Split the review topic into concrete benchmark tasks and state whether each verifies fluorescence prediction or recovery of microscopic rates. For a prediction-only task, publish the observables, units, conditions, baseline, error metric and pass margin, and do not award rate-recovery credit for a fluorescence fit. For a rate-recovery task, define the kinetic family, initial conditions and observation model, and require independent information that breaks the demonstrated ambiguity. In the illustrated model, a calibrated triplet transient under the same preparation gives c from T'(0), and bT=S'+aS then identifies b wherever T is nonzero. Specify noise and calibration tolerances, test rate errors on held-out synthetic cases with known parameters, and include the two indistinguishable fluorescence cases as a regression test. Reserve any claim about real-material rate accuracy for independent experimental validation."
+  },
+  "references": [
+    "https://doi.org/10.1038/s42004-021-00533-y"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21143",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The published two-stage criterion does not require either stage to distinguish competing temperature-dependent segregation models. Two equilibrium isotherms agree at every composition at 1000 K yet predict opposite responses to cooling and differ by more than 30 percentage points in boundary site occupancy at 600 K.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21143-single-temperature-segregation-alia/verify_phys_21143.py",
+  "spec_issue": {
+    "loophole": "The review-style title is appropriately classified under Metallurgy & Alloy Design, but neither it nor the catalog statement defines a target observable or validation conditions. The tier3_hybrid_lab criterion, implemented in the spec as protocol_peer_review with a pending verifier path, permits reproducible screening and lab confirmation at the same temperature; it does not require the protocol to test a claimed temperature dependence. In the ideal independent-site segregation isotherm, log(boundary occupancy odds / bulk composition odds) = S_seg/k_B - H_seg/(k_B*T). At a single temperature T0, replacing H_seg by H_seg + d and S_seg by S_seg + d/T0 leaves the entire composition isotherm unchanged. Thus even an independent, noiseless composition sweep cannot identify the enthalpy and entropy separately or validate the direction of the cooling response. The supplied synthetic counterexample shows exact agreement at 1000 K despite opposite cooling trends and a coverage gap above 0.30 at 600 K. This is a gap in the written criteria, not a claim that an existing verifier or reviewer accepted either model.",
+    "proposed_fix": "Define a concrete claim before scoring it. For temperature-dependent equilibrium segregation, specify the alloy, grain boundary character, bulk activity convention, boundary observable, equilibrium checks, temperature range, and uncertainty tolerances. For a constant-enthalpy, constant-entropy isotherm, require at least two distinct temperatures to identify both parameters and assess whether the temperature span and measurement precision bound their uncertainty. Require a predeclared held-out temperature and an uncertainty-aware acceptance rule for claims of predictive accuracy. Single-temperature evidence may validate the isotherm there, but not its enthalpy-entropy decomposition or transfer to other temperatures. Expert review should apply the same evidence requirements as lab confirmation rather than substituting a review of the fit for an independent temperature test."
+  },
+  "references": [
+    "https://doi.org/10.1557/jmr.2018.230"
+  ],
+  "model_provider": "openai"
+}

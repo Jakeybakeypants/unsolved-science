@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21171",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The broad review title 'Weak aggregation: State of the art, expectations and open questions' fits Physical Sciences / Physical & Theoretical Chemistry, but does not select an equilibrium or kinetic target. The tier2_simulation / docker_benchmark specification does not resolve that distinction. In an exact reversible-pair example, a model ties the entire reference equilibrium distribution and beats an illustrative equilibrium baseline while predicting a 100-fold shorter bound-state residence time.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21171-equilibrium-score-hides-kinetics/verify_phys_21171.py",
+  "spec_issue": {
+    "loophole": "The criterion requires reproducibility or a fixed-seed benchmark beating a public baseline, but defines neither the scored observable nor the scientific claim that a win supports. An equilibrium-only interpretation permits a kinetic false positive: for a reversible unbound/bound pair, multiplying both transition rates by 100 preserves detailed balance and every one-time equilibrium statistic, while changing the physical time scale. The repro gives the accelerated model zero equilibrium total-variation loss versus 0.02 for an illustrative baseline, yet its bound-to-bound conditional probability at a lag of one time unit is 0.100000 rather than 0.431091, and its mean bound residence time is 100 times shorter. More seeds or better equilibrium precision cannot identify the missing rate scale. This is a counterexample to the sufficiency of the written criterion for a kinetic claim, not a demonstrated pass against the pending adapter.",
+    "proposed_fix": "Name the specific scientific question and publish a versioned benchmark with a fixed physical regime, reference data, public baseline, scoring rule, and pass thresholds. If the target is equilibrium, define the ensemble, conditions, and bound-state observable, and limit verified claims to equilibrium. If the target includes kinetics, additionally fix the physical time units, state definitions, and initialization protocol; require a separate passing score for a time-resolved observable such as the bound-to-bound conditional probability at specified nonzero lags, with tolerances and a sampling uncertainty rule fixed in advance. Do not allow an equilibrium score improvement to compensate for failing the kinetic check."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.cocis.2016.04.002"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21154",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The tribology review title and Mechanical Engineering classification are consistent, but the tier2_simulation criterion does not identify a physical prediction task for the docker_benchmark adapter. In a reproducible benchmark allowed by the wording, distinct friction laws agree exactly at all 256 public test speeds and the candidate beats the baseline, yet its force errors reach 100% and 200% when only the normal load changes.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21154-fixed-load-friction-degeneracy/verify_phys_21154.py",
+  "spec_issue": {
+    "loophole": "The criterion requires reproducibility and improvement over a public baseline, but does not specify the target observable, operating envelope, or which physical variables must vary independently. For sliding force, a Coulomb-type model proportional to normal load and a Hertz contact-area model proportional to load to the two-thirds power can share the same speed dependence and agree exactly at a calibration load. At that load the normalized load factor is one for every exponent, so adding speeds or changing the seed cannot identify the exponent. The repro constructs a permitted fixed-seed benchmark where the Coulomb candidate scores 0% normalized RMSE against a 10% baseline, but incurs 100% and 200% normalized RMSE at eight and 27 times the calibration load against the contact-area reference. The defect is that the written rule does not distinguish single-load fit from load-transfer accuracy. This is a counterexample to the published criterion, not a claim that the pending adapter has been run or that either law is universally valid.",
+    "proposed_fix": "Replace the review-level criterion with a specific task. If it is load-transfer prediction, define steady sliding force in newtons, the contact regime, materials, geometry, speed and normal-load ranges, and the reference measurements or validated simulation. Vary load independently of speed and reserve whole load levels for verifier-controlled scoring after the candidate is frozen. Require an absolute error ceiling in each held-out load band as well as improvement over a versioned baseline on the same cases. If the task is intentionally single-load interpolation, state that explicitly and do not treat a pass as evidence for the load law. Keep the Docker adapter pending until the chosen task and scoring protocol are implemented."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.triboint.2025.111326"
+  ],
+  "model_provider": "openai"
+}

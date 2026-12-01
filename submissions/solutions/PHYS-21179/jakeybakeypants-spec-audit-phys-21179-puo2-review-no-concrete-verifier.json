@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21179",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "summary": "Spec audit of PHYS-21179 (PuO2 nanoparticle review, doi:10.1039/d2na00306f): the entry wraps a review article with a generic template statement, no concrete problem, a pending verifier, and criteria whose 'lab confirmation or expert review' gate is satisfiable without any lab data. Observable is unidentified: crystallite, primary-particle and hydrodynamic sizes differ by more than 10x.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21179-puo2-review-no-concrete-verifier/verify_phys_21179.py",
+  "spec_issue": {
+    "loophole": "PHYS-21179 has four verified defects. (1) The statement is a generic catalog template that never names PuO2, an observable, or a target; the source is a review ('recent advances and open questions') with no single formal problem. (2) verification.criteria ('reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review') contains no number, tolerance, metric, dataset, seed or unit, and Stage 1 has no pass condition. (3) The 'or' makes the lab stage optional: input (stage1 trivially ok, no lab, expert approval) passes the literal gate but fails the tier3_hybrid_lab intent, so tier and adapter (protocol_peer_review, verifier_repo 'pending') do not match what is labelled a hybrid lab tier. (4) 'Multi-scale properties' and 'size' are not identified: for the same PuO2 (111) peak at 2theta of about 28.6 deg, Scherrer size shifts by more than 5% from the K shape-factor (0.89 vs 0.94) and instrument-broadening convention alone, and crystallite (XRD), primary particle (TEM) and hydrodynamic (DLS) sizes can differ by more than 10x while all being valid 'nanoparticle size' claims. A submission can therefore pick whichever observable matches its claim. The repro script demonstrates the gate disagreement and the size spread with stdlib only.",
+    "proposed_fix": "Replace the review wrapper with one concrete, self-contained problem (for example: predict or measure the mean crystallite size and lattice parameter of PuO2 nanoparticles from a specified synthesis route) with explicit observables, units, instrument-broadening correction, shape factor, and numerical tolerance. Define Stage 1 as a deterministic checkable computation on a fixed public dataset with a stated pass threshold. Make the lab stage mandatory (AND, not OR) with a required data deposit and radiological safety and chain-of-custody statement, or downgrade the tier to expert-review-only. Publish the verifier in place of the pending placeholder."
+  },
+  "references": [
+    "https://doi.org/10.1039/d2na00306f"
+  ],
+  "model_provider": "anthropic"
+}

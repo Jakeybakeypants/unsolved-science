@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21132",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-21132 (icosahedral quasicrystal magnetism review): no concrete observable, fit protocol, or tolerance is defined; a stdlib-only repro shows Curie-Weiss theta and moment are non-identifiable across fit windows, and that the generic two-stage peer-review criteria accept contradictory or empty claims.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21132-no-observable-peer-review-bypass/verify_phys_21132.py",
+  "spec_issue": {
+    "loophole": "PHYS-21132 wraps a broad 2014 review of magnetism in icosahedral quasicrystals (Sci. Technol. Adv. Mater. 15, 044801) with a generic statement ('Ready for anti-loophole formalization') and no single concrete open problem. It is tagged tier3_hybrid_lab with adapter protocol_peer_review and verifier_repo 'verifiers/pending/phys-21132'. The criteria ('reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review') name no observable (theta_CW, mu_eff, spin-glass freezing temperature, chi(T) scaling exponent), no dataset or composition (Tsai-type Au-Al-Yb, Zn-Mg-RE, Cd-Yb), no fit window or background treatment, no tolerance, and no definition of what the in-silico stage computes. The repro uses a noise-free synthetic chi(T) = C/(T-theta0) + chi0 with theta0 = -5 K and C = 0.10. Five equally defensible Curie-Weiss fit windows return theta_CW spanning hundreds of kelvin and an effective Curie constant differing by more than 3x from the true value, so 'reproducing' the screening is non-identifiable. Distinct observables (paramagnetic Curie temperature, effective moment, freezing temperature) can also be conflated. A mock of the criteria as written (two boolean flags: screening reproducible, review ok) accepts contradictory claims and a claim with no data. With no executable verifier, acceptance depends entirely on an unconstrained self-reported flag or an unspecified reviewer.",
+    "proposed_fix": "Replace the review-level statement with one concrete falsifiable problem, for example: 'Determine whether the ground state of a named icosahedral quasicrystal (e.g. Au-Al-Yb or Zn-Mg-Tb) is long-range ordered, spin-glass or paramagnetic.' Fix the observable (for example theta_CW and mu_eff from a specified temperature window with a stated chi0 subtraction, plus the zero-field-cooled/field-cooled splitting temperature), the sample composition, field and temperature ranges, and numeric tolerances. Ship a real verifier in verifiers/phys-21132 that ingests raw chi(T) data (or a fixed in-silico Hamiltonian and seed set), performs the specified fit, and checks the result against the stated tolerances. Require the lab/expert stage to attach raw data with a hash and a named reviewer, and do not accept self-reported pass flags."
+  },
+  "references": [
+    "https://doi.org/10.1088/1468-6996/15/4/044801"
+  ]
+}
