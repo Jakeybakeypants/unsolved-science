@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21172",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21172 (2014 eScholarship position paper on network-aware data management at exascale and terabit speeds). The entry has no concrete problem, and its tier1_formal / exact_numeric_verifier criteria accept any trivially true exact identity or Lean theorem. A repro script demonstrates this.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21172-no-target-trivial-exact-proof-passe/verify_form_21172.py",
+  "spec_issue": {
+    "loophole": "FORM-21172 wraps an OpenAlex position paper on open problems in network-aware data management (exascale computing, terabit networking) in the generic template statement 'Peer-reviewed open frontier ... Ready for anti-loophole formalization'. It defines no target theorem, quantity, formal network or workload model, or acceptance predicate. The criteria ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation') are satisfied by any exact true statement. The repro implements a literal verifier and shows it accepts 1/2 = 2/4, the exact bandwidth-delay product of 12.5 GB at 1 Tbps and 100 ms, a Lean proof of 1+1=2, and a Lean proof of Nat.add_comm. It also accepts 2000/2000 auto-generated rational identities, and accepts them identically for unrelated problem ids, so the verifier encodes no problem-specific content. There is also a tier/adapter mismatch. tier1_formal implies a proof-assistant kernel check, but the adapter is an 'exact_numeric_verifier', and verifier_repo is only 'verifiers/pending/form-21172'. The source is a systems position paper whose open problems (scheduling, congestion control, data-movement orchestration, etc.) are empirical and engineering questions with no exact value to verify. Any 'solution' is therefore either trivial and content-free or unfalsifiable. Finally, the domain 'Formal Sciences' fits poorly with an applied systems and networking topic.",
+    "proposed_fix": "Replace the template with one concrete, formalized sub-problem extracted from the paper. For example, specify a formal model (a graph of links with capacities and a flow-demand set), plus an exact target such as a provable bound or an optimal schedule with exact rational objective value, and a verifier that checks the submission against that specific instance. Otherwise reclassify the entry to an empirical tier (for example tier2 benchmark with a fixed simulator, held-out seeds and a stated metric) with a named verifier adapter, and drop the generic Lean/Coq-or-numeric criteria. The verifier must bind the payload to the problem id (a required theorem statement hash or instance hash) so that unrelated true statements are rejected. Mark the entry non-verifiable until this is done."
+  },
+  "references": [
+    "https://openalex.org/W2766577553"
+  ]
+}

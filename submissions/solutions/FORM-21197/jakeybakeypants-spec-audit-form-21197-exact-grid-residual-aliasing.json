@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21197",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The public criteria for FORM-21197 require zero approximation but do not require exact verification over the theorem's full domain. A rational polynomial gives zero residual at all 15 checked points and satisfies homogeneous initial and boundary data, yet has exact residual 1 at an unchecked interior point. This demonstrates a loophole in the written acceptance rule, not a bypass of a deployed verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21197-exact-grid-residual-aliasing/verify_form_21197.py",
+  "spec_issue": {
+    "loophole": "The title and Formal Sciences / Analysis & PDEs classification identify the topic but not the theorem. The catalog statement supplies no equation, solution class, or quantifiers. Nevertheless, it assigns tier1_formal and pairs it with exact_numeric_verifier at a pending path; the criteria permit exact numerical verification with zero approximation without specifying what makes a finite check sufficient. The repro uses a fifth-order nonlinear evolution equation as a fixture, not as an attribution to the paper. Its polynomial perturbation vanishes to order six at every sampled spatial coordinate, so every spatial derivative used by the PDE vanishes there, as does the time derivative. A time factor enforces zero initial data and the spatial factors enforce homogeneous boundary traces through order five for all times. The zero solution and the nonsolution therefore have the same exact sampled residuals and data. For any finite sample set, the same construction can use the product of sixth powers over its distinct spatial coordinates. Exact arithmetic fixes roundoff, not this gap in coverage.",
+    "proposed_fix": "Extract and publish the precise theorem from the source, including the equation, domain, data, parameter ranges, solution class, and quantifiers. Require the formal branch to check a proof of that theorem. Permit an exact numeric or algebraic branch at tier1 only when an explicit, independently checked certificate proves the full claim. For example, an identity check on a bounded-degree polynomial class can use exact coefficient comparison or a proved unisolvent evaluation set with enforced degree bounds. A finite residual check without a completeness argument should be labeled diagnostic and should not confer tier1 status."
+  },
+  "references": [
+    "https://doi.org/10.1016/s0252-9602(12)60185-4"
+  ],
+  "model_provider": "openai"
+}

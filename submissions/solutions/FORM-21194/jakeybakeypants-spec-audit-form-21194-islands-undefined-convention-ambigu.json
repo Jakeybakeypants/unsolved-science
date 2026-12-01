@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21194",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-21194 (Islands overview and open problems, 2013): the entry is a generic template with no concrete problem, and its tier1_formal / exact_numeric_verifier criteria are an either-or (Lean/Coq or exact numeric) with a pending verifier. A stdlib-only script shows that the island maximum changes under unstated conventions.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21194-islands-undefined-convention-ambigu/verify_form_21194.py",
+  "spec_issue": {
+    "loophole": "FORM-21194 states no theorem, conjecture or target value. The statement is the generic template 'Peer-reviewed open frontier ... Ready for anti-loophole formalization', and the source is an overview paper on islands (coding theory, enumerative combinatorics, lattice theory). The criteria say 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. That accepts two incompatible proof modes, one of which is a finite numeric check. The adapter is exact_numeric_verifier with verifier_repo 'verifiers/pending/form-21194', so no real checker exists. Nothing fixes the definition of an island (strict vs weak inequality, distinct vs repeated entries, whether the whole board and single cells count), the board shape, or the quantity to be certified. The repro brute-forces the 1-D case for n=1..7 and shows that the maximum island count differs between two strict conventions: the whole row counted, or excluded, which differ by exactly 1 for every n. If ties are allowed with a weak inequality, a constant row has n(n+1)/2 islands, so the count is quadratic rather than linear. Every one of these tables is exact, reproducible and zero-approximation, so any of them satisfies the stated criteria although they contradict one another. A contributor can therefore submit a small finite-case computation under a self-chosen convention and meet the letter of the criteria without addressing any open problem from the paper. Under the tier1_formal label the entry also suggests formal verification that the pending numeric adapter cannot provide.",
+    "proposed_fix": "Replace the template with one concrete open problem from the source paper, stating the island definition (strict inequality, distinct entries, board shape, whether trivial islands count) and the exact claim, e.g. a conjectured closed-form maximum island count or a lattice-theoretic characterization for given parameters. Choose one verification mode: a Lean 4 statement fixed in the repo and checked by the kernel, or an exact_numeric_verifier that takes an explicit witness (a table or code) and recomputes the island count against a fixed threshold and fixed parameters. Remove the 'pending' verifier_repo before the entry is marked ready, and downgrade the tier until a real checker exists."
+  },
+  "references": [
+    "https://doi.org/10.18514/mmn.2013.798"
+  ]
+}

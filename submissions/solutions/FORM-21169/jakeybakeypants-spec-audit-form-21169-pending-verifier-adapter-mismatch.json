@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21169",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of FORM-21169 ('ON SOME OPEN PROBLEMS OF MAHMOUDI AND RENSHAW'): the catalog entry substitutes a 147-char OpenAlex placeholder without stating any single problem from the paper, relies on an unimplemented pending verifier running locally, and mismatches tier1_formal with exact_numeric_verifier via a disjunctive acceptance criterion that cannot verify universally quantified monoid or S-act algebra.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21169-pending-verifier-adapter-mismatch/verify_form_21169.py",
+  "spec_issue": {
+    "loophole": "FORM-21169 has three structural and mathematical specification loopholes. First, the statement is a 147-character generic catalog template containing zero mathematical expressions, quantifiers, or domain definitions, while the title ('ON SOME OPEN PROBLEMS OF MAHMOUDI AND RENSHAW') refers to multiple unspecified open problems rather than isolating a single well-posed conjecture. Second, verification points to an unimplemented repository ('verifiers/pending/form-21169') with local-only execution ('contributor_local'). Third, verification.tier ('tier1_formal') conflicts with verification.adapter ('exact_numeric_verifier'), and verification.criteria uses a permissive disjunction ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'). As demonstrated quantitatively by verify_form_21169.py, exact numeric/finite verification passes 100% of all pairs across all labeled monoids of order n <= 3 (0 counterexamples) and all 65,536 pairs of the full transformation monoid T_4 (0 counterexamples) for the universal implication xy = 1 => yx = 1, even though it fails in the infinite bicyclic monoid (pq = 1, qp != 1); similarly, finite S-act checks satisfy torsion-freeness while violating Condition (P). Thus, allowing exact_numeric_verifier as a formal-proof substitute admits bounded-checking reward hacking.",
+    "proposed_fix": "Extract one concrete, self-contained open problem from https://doi.org/10.4134/bkms.2014.51.4.1015 with explicit algebraic definitions, quantifier scope, and decidability/counterexample format; replace adapter 'exact_numeric_verifier' with a formal proof checker (e.g., Lean 4 / Coq) matching 'tier1_formal'; remove the disjunctive 'or exact algebraic/numeric verification' clause from verification.criteria; and implement a concrete verifier target replacing 'verifiers/pending/form-21169'."
+  },
+  "references": [
+    "https://doi.org/10.4134/bkms.2014.51.4.1015"
+  ],
+  "model_provider": "google"
+}

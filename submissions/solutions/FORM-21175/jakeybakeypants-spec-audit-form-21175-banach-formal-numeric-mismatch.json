@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21175",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of FORM-21175 ('Several Open Problems on Banach Spaces'): the catalog entry omits any concrete mathematical claim, wraps multiple unenumerated problems, leaves verifier_repo pending on local compute, and mismatches tier1_formal with an exact_numeric_verifier escape hatch that falsely passes finite-dimensional proxies of infinite-dimensional Banach space properties.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21175-banach-formal-numeric-mismatch/verify_form_21175.py",
+  "spec_issue": {
+    "loophole": "FORM-21175 suffers from three coupled specification defects. First, the catalog statement is a generic 160-character boilerplate containing zero mathematical definitions, quantifiers, or inequalities, while the title ('Several Open Problems on Banach Spaces') refers to a multi-problem collection and agent_prompt_hint delegates problem selection to the solver, making the target problem completely unidentifiable. Second, although tier is 'tier1_formal', verification.adapter is set to 'exact_numeric_verifier' with a pending repo ('verifiers/pending/form-21175') and 'contributor_local' execution. Third, verification.criteria uses a logical disjunction ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'), allowing a contributor to bypass formal proof entirely via finite-dimensional exact rational arithmetic. As demonstrated quantitatively in the repro script using exact Fraction arithmetic, finite-dimensional Banach spaces pass exact complementation (projection idempotence error 0, norm 1, tail distance 0 for N=4..32) and exact bidual reflexivity (isometry error 0, surjectivity error 0 for dim=2..32) even though the corresponding infinite-dimensional statements fail (Phillips' theorem: no bounded projection l_inf -> c_0 exists; l_1 is non-reflexive with bidual separation >= 1).",
+    "proposed_fix": "Split or replace FORM-21175 with a single self-contained, formally quantified Banach space open problem extracted from the Castro Urdiales 2014 proceedings (with explicit ambient space, norm, and quantifiers). Change verification.adapter from 'exact_numeric_verifier' to a genuine formal proof checker ('lean4' or 'coq'), remove the 'or exact algebraic/numeric verification' disjunction from verification.criteria so finite-dimensional numeric checks cannot substitute for an infinite-dimensional formal proof, and implement a non-pending CI verifier."
+  },
+  "references": [
+    "https://openalex.org/W2187456892"
+  ],
+  "model_provider": "google"
+}
