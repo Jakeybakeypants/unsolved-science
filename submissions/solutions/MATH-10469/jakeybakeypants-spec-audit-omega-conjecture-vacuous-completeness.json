@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10469",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of MATH-10469 (Woodin's Omega-conjecture): the statement never defines Omega-validity or Omega-provability, so 'an analogue of Goedel's completeness theorem' is satisfied vacuously by a degenerate proof relation, and the verifier adapter is mismatched. Repro script: submissions/solutions/MATH-10469/artifacts/jakeybakeypants-spec-audit-omega-conjecture-vacuous-completeness/verify_math_10469.py shows a trivial proof=validity relation passes the completeness predicate in 15/15 toy logics.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "The statement reads 'if there is a proper class of Woodin cardinals, then Omega-logic satisfies an analogue of Goedel's completeness theorem'. It does not define Omega-validity (truth in all set-forcing extensions of V_alpha-initial segments), nor Omega-provability (existence of a universally Baire set of reals acting as a proof, with a definite verification condition), nor the base theory, and it does not say whether the large-cardinal hypothesis is an assumption or something to be proved. Without a fixed proof relation, 'an analogue of completeness' is vacuous: defining a 'proof' of phi as the bare assertion that phi is valid makes provable = valid by definition. The attached script shows this relation passes soundness+completeness in 15/15 toy logics, while a genuinely restricted relation fails. A submitter could therefore claim the 'conjecture' trivially, or prove a weaker or different statement (e.g. with a different notion of proof or a different class of Woodin cardinals) and still match the text. The verification block is also mismatched: 'exact_numeric_verifier' with 'exact algebraic/numeric verification with zero approximation' cannot certify a statement of higher-order set theory, and the criteria offer no fixed formal statement (Lean/Coq theorem signature) against which a proof would be checked. The Lean/Coq option cannot be graded without a canonical formalization of Omega-logic, and the verifier_repo is 'pending' with no code. The statement also omits the standard formulation: the Omega-conjecture is that, assuming a proper class of Woodin cardinals, a sentence is Omega-valid iff it is Omega-provable, and it is equivalent to a Pi_2 statement in the universe, so its independence status matters for what counts as a resolution (proof, refutation, or independence).",
+    "proposed_fix": "Replace the statement with a precise formal one: define Omega-validity (ZFC + 'there is a proper class of Woodin cardinals' as hypothesis; T |=_Omega phi iff V_alpha |= phi for all ordinals alpha and all set-forcing extensions satisfying T), define Omega-proof via universally Baire sets with a fixed verification condition, and state the conjecture as T |=_Omega phi iff T |-_Omega phi. Specify the accepted outcomes (proof, refutation, or independence result) and supply a canonical Lean 4 theorem statement. Change the adapter from exact_numeric_verifier to a formal-proof checker (Lean 4 kernel) with the fixed theorem signature, and remove 'numeric' criteria."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Set_theory"
+  ]
+}

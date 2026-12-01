@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10452",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The published verification criteria allow exact numeric verification without specifying how a finite computation must establish the unbounded claim. The reproducer checks all 166 eligible primes through 1000, finds no Wolstenholme primes there, and verifies an exact hit at 16843 outside the cutoff.",
+  "date": "2026-11-30",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-finite-check-quantifier-gap/verify_math_10452.py",
+  "spec_issue": {
+    "loophole": "MATH-10452 lists exact algebraic/numeric verification with zero approximation as an alternative to a formal proof, but does not require a sound reduction from the infinitude or finiteness claim to the computations checked. This leaves no explicit rule separating a reproducible bounded scan from a solution. The reproducer gives a concrete failure of extrapolation: among the 166 primes 5 <= p <= 1000, none satisfy C(2p-1,p-1) = 1 modulo p^4, yet the prime 16843 does. It also shows why the modulus must be pinned down: all 166 eligible primes pass the weaker modulo-p^3 test. These are specification defects, not evidence that the pending verifier already accepts an invalid submission.",
+    "proposed_fix": "Define W(p) to mean that p is prime, p >= 5, and C(2p-1,p-1) is congruent to 1 modulo p^4. For a solution require a proof of one of two explicit statements: for every natural B there exists p > B with W(p), or there exists a natural B such that every p with W(p) satisfies p <= B. Allow finite exact computations as part of a solution only when accompanied by a checkable proof that the verified computations imply one of those full statements. Otherwise record bounded scans as bounded results with their cutoff and predicate, not as solutions."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Prime_numbers",
+    "https://en.wikipedia.org/wiki/Wolstenholme_prime"
+  ]
+}

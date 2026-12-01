@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "MATH-10462",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The exact-numeric acceptance criterion does not specify how to certify the unbounded exponent quantifier or the minimality claim. The reproduction shows an exact finite check falsely classifying 107 as a smaller Riesel number and contrasts it with a valid 24-class certificate that proves only that 509,203 is a Riesel number.",
+  "date": "2026-11-30",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-exact-checks-missing-quantifiers/verify_math_10462.py",
+  "spec_issue": {
+    "loophole": "The exact-numeric route specifies zero approximation but does not state which proof obligations a verifier must enforce. Exact arithmetic is not enough: for k=107, all nine values k*2^n-1 for n=1 through 9 have proper factors, but the tenth value, 109567, is prime. A verifier that accepts a finite prefix as a universal compositeness certificate would therefore accept a false counterexample to minimality. Conversely, the six-prime covering certificate for 509,203 proves compositeness for all n>=1, but does not rule out any of the 254,601 smaller positive odd candidates. These are failures of possible implementations of the written criterion, not demonstrated behavior of the pending verifier.",
+    "proposed_fix": "Define a Riesel number as a positive odd integer k for which k*2^n-1 is composite for every integer n>=1. For a NO answer, require a smaller positive odd k and a proof of compositeness for every exponent. For a YES answer, require that proof for 509,203 and a proof that every smaller positive odd k has some exponent giving a prime; an exhaustive table of exactly verified prime witnesses is one acceptable certificate. If using a periodic divisor cover, verify full residue coverage and proper divisibility for all represented exponents, checking any initial exceptions separately. Do not accept a finite exponent search without a proved reduction to that finite check, or an incumbent-only certificate as a solution."
+  }
+}
