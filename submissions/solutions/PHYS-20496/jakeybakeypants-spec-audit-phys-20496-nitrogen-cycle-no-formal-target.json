@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20496",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-20496 (Disruption of the global nitrogen cycle, Ambio 2021): the entry is a narrative grand-challenge review with no concrete formal statement, yet is assigned tier1_formal / exact_numeric_verifier requiring zero-approximation proof. The repro shows an exact mass-balance check passes for contradictory and absurd budgets alike.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20496-nitrogen-cycle-no-formal-target/verify_phys_20496.py",
+  "spec_issue": {
+    "loophole": "PHYS-20496 wraps a policy/review paper on global nitrogen-cycle disruption with a generic catalog statement and no single formalizable claim, but is tagged tier1_formal with exact_numeric_verifier whose criteria require a Lean/Coq proof or exact algebraic/numeric verification with zero approximation. Nitrogen fluxes are empirical quantities with large uncertainty, so no exact target exists. Any exact check a contributor chooses is either a tautology or unsatisfiable. The repro_code shows an exact rational mass-balance verifier accepting a 62 Tg N/yr budget, an incompatible 35 Tg N/yr budget, and an absurd 10^6 budget, because the contributor defines the storage residual. It also shows float data cannot satisfy exact equality (0.1+0.2 != 0.3). The verifier therefore cannot discriminate correct from incorrect claims, so the tier/adapter mismatch is a reward-hacking vector. The subfield (Water Resources & Hydrology) is also a loose fit for biogeochemical N-cycle policy.",
+    "proposed_fix": "Replace the review abstract with a concrete, checkable problem, such as a specified box-model N budget with fixed published flux intervals and a stated inequality or planetary-boundary threshold to verify with interval arithmetic. Reclassify to an empirical/statistical tier with stated uncertainty tolerances instead of 'zero approximation'. Give the verifier fixed external reference data rather than contributor-chosen residuals, and reclassify the subfield to Biogeochemistry or Earth System Science."
+  },
+  "references": [
+    "https://doi.org/10.1007/s13280-020-01429-2"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20563",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-20563's published tier-2 criterion does not distinguish a causal wind reserve policy from a schedule that memorizes the scoring trace. In a reproducible reserve-procurement benchmark, replay cuts public-seed cost by about 50% against an optimal causal baseline, then costs about 50% more on an independent trace.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20563-fixed-seed-reserve-clairvoyance/verify_phys_20563.py",
+  "spec_issue": {
+    "loophole": "The title covers several wind-grid services, but the Energy Systems & Power Engineering entry does not select a service, define its decision-time information, or specify a scoring objective. Its tier2_simulation criterion permits a fixed-seed container that beats a public baseline. For the reserve-procurement task demonstrated here, demand is 1 MW, wind is independently 0 or 1 MW each hour with equal probability, and reserve must be committed before wind is known. Reserve costs 1 per MW-hour and unmet load costs 4 per MWh. With no informative forecast, the expected cost of committing r MW in [0,1] is 2-r, so committing 1 MW is optimal. A submission can instead store the public trace's hourly shortfalls and emit them by hour index. If that fixed trace is also used for acceptance, the replay pays for reserve only in windless hours and appears roughly 50% cheaper than the optimal causal policy. On independent wind its exact expected cost is 2 minus the public trace's windless-hour fraction, roughly 1.5 versus the baseline's 1. Docker isolation does not prevent an image from carrying this schedule. This is a counterexample to the written criterion under a permitted public-seed design, not a claim of acceptance by the pending verifier.",
+    "proposed_fix": "Define a specific service benchmark, such as hourly reserve procurement, with units, information available at commitment time, feasible actions, evaluator-computed costs and reliability metrics, and a pinned causal baseline. Require the evaluator to commit each action before revealing that hour's realization. Freeze the candidate image before scoring it on independent evaluator-controlled traces drawn from a specified distribution; use public fixed seeds for development and regression only. Score the baseline and candidate on the same held-out traces and publish a minimum improvement, an uncertainty rule, and a reliability requirement. Retain tier2_simulation and docker_benchmark for this scoped task once the evaluator implements these checks; otherwise mark verification as pending."
+  },
+  "references": [
+    "https://doi.org/10.5194/wes-9-2087-2024"
+  ],
+  "model_provider": "openai"
+}

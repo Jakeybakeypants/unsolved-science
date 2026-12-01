@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20510",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-20510 does not require full-body clearance evidence. The repro constructs two eight-joint motions with the same complete tool-pose trajectory and the same start and goal joint configurations. One maintains at least 32.89 mm of continuous clearance from the environment; the other has a −60 mm signed clearance at mid-motion.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20510-tool-pose-hides-collision/verify_phys_20510.py",
+  "spec_issue": {
+    "loophole": "The survey title covers hyper-redundant robots in confined spaces, but the Physical Sciences / Engineering / Biomedical Engineering entry does not name a specific application, robot, or confined-space task. The tier3_hybrid_lab / protocol_peer_review criteria prescribe reproducible screening followed by lab confirmation or expert review, but neither stage specifies the observable to validate. For a confined-space navigation claim, a protocol could report and independently confirm tool-pose tracking without checking whether the robot body hits an obstacle. The repro shows that even exact, continuous tool-pose tracking plus start and goal joint checks cannot resolve this ambiguity: reversing the first two absolute link headings preserves their summed displacement and leaves all downstream headings unchanged, yet one branch intersects an obstacle and the other stays clear. This is a counterexample to the sufficiency of pose-only evidence under the written criteria, not a demonstrated bypass of a deployed verifier.",
+    "proposed_fix": "Extract a concrete confined-space navigation task from the survey. Specify the robot and link envelopes, workspace geometry, starting configuration, goal and path tolerances, admissible contacts, and required clearance margin. Require a time-parameterized full-body trajectory and a continuous collision certificate or a conservative swept-volume check with a stated interpolation bound; define self-collision rules separately. Require the lab or expert-review stage to validate the same clearance claim with a stated uncertainty bound. If expert review can substitute for a physical trial, label the evidence as analytical or simulation-only rather than lab-confirmed. Retain the biomedical classification only if the extracted task has a specified biomedical application."
+  },
+  "references": [
+    "https://doi.org/10.1109/taes.2022.3217746"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20528",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The broad title fits the Electrochemistry classification but does not define a measurable challenge. The tier3_hybrid_lab / protocol_peer_review criteria do not require a specificity test for an analyte-quantification claim. A synthetic amperometric counterexample gives identical standard-addition data for samples containing 0 and 10 µM analyte, despite near-perfect clean calibration and spike recovery.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20528-confounded-analyte-validation/verify_phys_20528.py",
+  "spec_issue": {
+    "loophole": "The published two-stage criterion specifies review stages, not what either stage must establish. For an illustrative electroanalytical quantification claim, one current channel can measure the sum of analyte and a coactive interferent. Clean calibration, independent clean holdout measurements, and standard addition in the sample can all look excellent: adding analyte tests its incremental response, not the origin of the baseline current. The script uses identical noise draws to demonstrate pointwise equality of the entire standard-addition record for 10 µM analyte alone versus 10 µM interferent alone. With the same noise law, the observations also have identical distributions. Both samples give an apparent analyte concentration near 10 µM, and any common point estimate must err by at least 5 µM on one sample. Repeating the same assay in a lab or reviewing its reproducibility does not resolve the ambiguity. This is a counterexample to the sufficiency of the catalog criteria, not a claim about an actual adapter run or a result in the source paper.",
+    "proposed_fix": "Extract a concrete challenge and define its measurand, sample matrices, plausible interferents and concentration ranges, and quantitative acceptance limits before screening. For an analyte-quantification claim, require blinded matrix-matched samples with independently assigned analyte levels, including target-free interferent-only controls and mixtures that vary analyte and interferent independently. Apply predeclared absolute-error and false-positive limits to those samples, not just calibration fit or spike recovery. Require an independent measurement or validated separation when the primary response cannot distinguish the species. State what expert review can establish and reserve experimental confirmation for qualifying physical data."
+  },
+  "references": [
+    "https://doi.org/10.1021/jacs.8b01302"
+  ],
+  "model_provider": "openai"
+}

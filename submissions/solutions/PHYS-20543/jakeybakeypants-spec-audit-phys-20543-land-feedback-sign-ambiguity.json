@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20543",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-20543's tier2_simulation criterion does not distinguish forecasting climate from estimating the effect of land-use change. The repro constructs two coupled climate–land models with identical observational trajectories and the same greater-than-88% RMSE improvement over an illustrative climate-only baseline, yet a ten-percentage-point land-cover increase warms one model by 1 K and cools the other by 1 K.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20543-land-feedback-sign-ambiguity/verify_phys_20543.py",
+  "spec_issue": {
+    "loophole": "The title 'Grand Challenges in Understanding the Interplay of Climate and Land Changes' and the Environmental Science / Soil & Land Use Science classification leave both predictive and causal interpretations open. The published criterion asks only for a reproducible simulation or fixed-seed container beating a public baseline; it specifies neither the target observable nor whether land use must be intervened on. In the repro, a latent driver affects both land cover and next-step temperature. On natural trajectories, the standardized land-cover residual equals that driver, so opposite land-effect coefficients can be canceled by different direct effects of the driver. The models therefore agree on observational trajectories for every seed, not just the two tested, while their responses to the same land-cover intervention differ by 2 K. A docker_benchmark that scores observational RMSE would reward both equally despite the opposite feedback signs. This is a counterexample to the published criterion's sufficiency, not a claim of acceptance by the pending verifier or a result against an actual catalog baseline.",
+    "proposed_fix": "Choose an explicit task before instantiating the docker_benchmark. For a forecast task, define the target variable, units, horizon, available inputs, held-out split, metric and margin over a versioned baseline, and restrict accepted claims to predictive skill. For a causal simulation task, define the land-cover intervention, climate response, region, horizon, and reference forcings. Require the evaluator to score paired intervention-minus-control responses against an independent reference on held-out scenarios using common forcings within each pair, with explicit sign and magnitude tolerances. Unseen seeds on observational trajectories do not resolve the demonstrated ambiguity. Scope any passing causal claim to the reference simulator unless independent evidence supports real-world identification."
+  },
+  "references": [
+    "https://doi.org/10.1175/ei-d-16-0012.1"
+  ],
+  "model_provider": "openai"
+}

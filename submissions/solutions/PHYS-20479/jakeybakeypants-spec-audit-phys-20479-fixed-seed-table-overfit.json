@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20479",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python 3.12"
+  ],
+  "model": "codex-cli",
+  "summary": "PHYS-20479 permits a reproducible fixed-seed container to beat a public baseline without requiring generalization. In a synthetic comparative physiology benchmark consistent with the published criterion, a lookup table cuts public RMSE from 1 to 0, then incurs five times the baseline MSE across 20 unseen seeds. The reproduction demonstrates an ambiguity in the specification. The listed Docker verifier is pending.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20479-fixed-seed-table-overfit/verify_phys_20479.py",
+  "spec_issue": {
+    "loophole": "The title describes a broad comparative physiology agenda, while the Physical Sciences / Environmental Science / Ecology & Ecosystem Science classification and catalog statement leave the organism, physiological observable, and prediction task unspecified. The tier2_simulation criterion permits a fixed-seed container to qualify by beating a public baseline. It gives the pending docker_benchmark adapter no requirement to test unseen cases or keep scoring targets outside the container. A permissible implementation can expose a public seed and reproducible targets and score only that seed. In the reproduction, a container can embed all eight public oxygen-uptake targets and achieve zero RMSE against a baseline RMSE of 1. On 160 cases generated from the same design under 20 unseen seeds, its fallback ignores temperature and yields RMSE sqrt(5), versus 1 for the baseline. The reported ranking therefore depends on whether the verifier tests the public seed or unseen cases.",
+    "proposed_fix": "Select one comparative physiology question and specify the organisms, environmental conditions, measured observable and units, prediction inputs, baseline implementation, scoring metric, and minimum improvement. Define which conditions the result must generalize to. Keep the public seed for development and run the frozen Docker submission on verifier-controlled cases generated from a precommitted hidden seed schedule. Keep scoring labels and label-generating secrets outside the container, and compare the submission and baseline on identical held-out cases. Hold out entire species or environmental conditions if the task claims transfer to those groups."
+  },
+  "model_provider": "openai"
+}

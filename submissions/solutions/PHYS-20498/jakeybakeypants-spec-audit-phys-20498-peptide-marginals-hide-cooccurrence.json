@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20498",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python 3.12"
+  ],
+  "model": "codex-cli",
+  "summary": "An exact bottom-up proteomics counterexample exposes a missing identifiability requirement in PHYS-20498. Two intact-protein mixtures agree on all four calibrated peptide measurements and total protein abundance, yet their doubly modified fractions differ by 40 percentage points.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20498-peptide-marginals-hide-cooccurrence/verify_phys_20498.py",
+  "spec_issue": {
+    "loophole": "The broad proteomics title and the Physical Sciences / Chemistry / Analytical Chemistry catalog summary leave the required observable unspecified. Under tier3_hybrid_lab with the protocol_peer_review adapter, the written criteria permit analytical screening followed by lab confirmation or expert review, with no requirement that the evidence identify the claimed observable. For an intact-proteoform claim, the script models a complete digest that puts two modification sites on separate peptides. The two strictly positive mixtures yield identical calibrated amounts for every peptide state and identical total protein. A workflow can report 5% doubly modified protein when the true fraction is 45%, achieve zero residual in analytical screening, and reproduce all measured outputs in a follow-up digest. Expert review of those same measurements has the same ambiguity. The counterexample concerns the written acceptance criteria.",
+    "proposed_fix": "Require each claim to name its observable, units, and acceptance tolerance before validation. For claims about which modifications coexist on the same protein molecule, require reviewers to check that the measurement model identifies the claimed fraction within that tolerance even when nuisance parameters and measurement uncertainty are considered. For this two-site example, a calibrated measurement specific to the doubly modified form would resolve the ambiguity. When the available data identify only site occupancies, score those occupancies and require an identified interval for the joint fraction if it is reported."
+  },
+  "model_provider": "openai"
+}

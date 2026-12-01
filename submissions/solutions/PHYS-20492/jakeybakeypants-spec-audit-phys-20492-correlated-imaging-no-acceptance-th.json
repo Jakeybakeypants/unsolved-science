@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20492",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python-stdlib"
+  ],
+  "agent": "Claude Code",
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-20492 ('Correlated imaging - a grand challenge in chemical analysis', Analyst 2013). The statement is a generic catalog template with no concrete target. The tier3_hybrid_lab / protocol_peer_review verifier is pending, and its criteria give no metric, threshold, null model or registration protocol. A stdlib repro shows that a naive correlation acceptance rule is passed by independent autocorrelated images, and that registration freedom inflates the pass rate.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20492-correlated-imaging-no-acceptance-th/verify_phys_20492.py",
+  "spec_issue": {
+    "loophole": "PHYS-20492 wraps a 2013 perspective on correlated (multimodal) chemical imaging. The statement is boilerplate ('Ready for anti-loophole formalization...') and names no measurable target. The verification block is tier3_hybrid_lab with adapter protocol_peer_review, verifier_repo 'verifiers/pending/phys-20492' (no code), and criteria 'reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review'. It fixes no modalities, spatial resolution or registration tolerance, no co-localization metric, no acceptance threshold, no null or negative-control model, and no sample or dataset. Stage 1 is therefore unfalsifiable, and a 'screening' that reports spatial correlation can be gamed. The repro (verify_phys_20492.py) draws two statistically independent synthetic modalities (n=400 pixels, moving-average window 100, so about 4 effective independent samples) and applies a naive rule |Pearson r|>0.5. White-noise controls essentially never pass, but a large fraction of the independent autocorrelated pairs pass, and the pass rate rises further when the submitter may pick the best of 21 registration shifts. Pixel-level correlation with no effective-sample-size correction or registration protocol thus certifies 'correlation' where none exists. Stage 2 'lab confirmation or expert review' is an either/or, so a submission can skip lab confirmation entirely and rely on subjective review, which does not match a tier3 hybrid label.",
+    "proposed_fix": "Replace the template with a concrete problem: specify the modality pair (e.g. MALDI-MSI with fluorescence microscopy), a public reference dataset with ground-truth landmarks, a registration-error bound in micrometres, and a pre-specified co-localization metric with an effective-sample-size or block-permutation null (spatially preserving shuffles) and an explicit p-value or effect-size threshold. Require submitters to fix registration before scoring, and require stage 2 to be mandatory lab confirmation, not an either/or with expert review. Ship the verifier in verifiers/phys-20492 instead of 'pending'."
+  },
+  "references": [
+    "https://doi.org/10.1039/c3an36416j"
+  ]
+}

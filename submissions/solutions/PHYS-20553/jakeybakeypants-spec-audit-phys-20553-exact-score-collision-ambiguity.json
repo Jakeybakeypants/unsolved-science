@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20553",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-20553 names CIMAR's 2005 DARPA Grand Challenge vehicle under Transportation Engineering, but its tier1_formal criteria specify exact arithmetic or formal proof without specifying a claim about the vehicle. For the concrete interpretation of collision-free route completion, the repro shows two routes with identical exact start, finish, duration, length, speed profile, and zero goal error. In the same map, one hits the obstacle and the other stays clear. The repro establishes ambiguity in the written specification, not a bypass of a deployed verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20553-exact-score-collision-ambiguity/verify_phys_20553.py",
+  "spec_issue": {
+    "loophole": "The statement identifies a vehicle and competition but gives no acceptance predicate, and the pending exact_numeric_verifier entry does not specify an instance, input contract, or validated observable. The criterion 'zero approximation' constrains numerical precision, not what must be proved. In an exact point-vehicle example, both candidate routes take 10 time units, travel 10 distance units at unit speed, and finish with zero goal error. Their continuous minimum squared distances to the center of the same radius-one obstacle are 0 and 25, so only one is collision-free. Reflecting the obstacle also flips the collision verdict for the identical trajectory without changing any travel metric. An exact certificate of goal attainment therefore cannot substitute for a certificate of collision-free completion; the published criteria do not distinguish them.",
+    "proposed_fix": "Replace the generic statement with a specific claim tied to the NaviGator paper. If the intended task is formal route verification, publish a versioned instance with a coordinate frame, obstacle geometry, vehicle footprint and motion model, admissible trajectory encoding, and explicit goal, dynamics, and continuous-time clearance predicates, including whether boundary contact fails. Bind a Lean or Coq theorem or an exact certificate checker to those predicates and add a regression pair with identical endpoint metrics but opposite safety outcomes. If the intended claim is about real-vehicle performance rather than a mathematical model, specify the course, trial protocol, observables, and uncertainty treatment and use an empirical verification tier."
+  },
+  "references": [
+    "https://doi.org/10.1002/rob.20127"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20547",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-20547, a 2014 hydrology review on climate change impacts on freshwater resources. The entry pairs it with tier1_formal / exact_numeric_verifier (zero approximation), but the problem has no formal or exact target. A repro script shows that any exact check is tautological, accepts impossible or contradictory claims, and depends on number encoding.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "PHYS-20547 is a literature review of grand challenges (observations, downscaling, uncertainty, hydrological modelling) in climate-change impact assessment on freshwater. It is not a theorem or an exactly computable quantity. The catalog still assigns tier1_formal, the adapter exact_numeric_verifier, and the criterion 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. No target quantity, payload schema, or acceptance predicate is defined, and the statement is a generic template with no problem content. verify_phys_20547.py models the exact-verification path with a Fraction-based water-balance closure check (P - ET - Q - dS == 0). (1) Tautology: when dS is set to the residual, 2000/2000 random payloads pass, most with negative precipitation, ET or runoff. (2) Contradiction: runoff +20% and runoff -20% scenarios with identical P and ET both pass, so the check cannot discriminate impact projections. (3) Representation dependence: P=0.3, ET=0.1, Q=0.2, dS=0 passes when parsed as exact decimals and fails (residual about -2.8e-17) under float or Fraction(float) parsing, so 'zero approximation' is undefined for empirical hydrological data. Any submission passing this tier would certify no scientific content, and genuine progress on the review's challenges (uncertainty, downscaling, model skill) is inherently statistical and cannot be exactly verified.",
+    "proposed_fix": "Either retire PHYS-20547 as a non-formalizable review topic, or replace it with one concrete, well-posed sub-problem from the paper. Examples are a specific benchmark such as bias-corrected projection skill on a fixed, hidden held-out basin set, or a stated inequality or identity. Reclassify the verification to an empirical tier with a metric (for example KGE/NSE with a confidence interval), hidden test data, multiple seeds and basins, physical-validity constraints (nonnegative fluxes, closure with independently measured dS), and a declared numeric encoding and tolerance. Drop tier1_formal / zero-approximation criteria unless a formal statement is supplied."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20547-tier1-formal-mismatch-hydrology-rev/verify_phys_20547.py",
+  "references": [
+    "https://doi.org/10.1061/(asce)he.1943-5584.0001012"
+  ]
+}

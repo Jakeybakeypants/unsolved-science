@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20473",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-20473 (AGU Centennial review on global subaerial volcanic CO2 emissions): tier3_hybrid_lab with protocol_peer_review is mismatched to a field-observational global flux estimate. The criteria have no target value, tolerance, unit or definition of subaerial, so any claim passes. A stdlib-only script demonstrates this.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20473-volcanic-co2-unverifiable-lab-tier/verify_phys_20473.py",
+  "spec_issue": {
+    "loophole": "PHYS-20473 is a literature review of global CO2 emissions from subaerial volcanism, but the catalog statement is a generic template with no concrete problem. The verification block is tier3_hybrid_lab / protocol_peer_review with a generic two-stage criterion ('in-silico / analytical screening followed by experimental lab confirmation or expert review') and a pending verifier repo. (1) Tier mismatch: the target is a field-observational global flux (Mt CO2/yr), which cannot be lab-confirmed. The 'or expert review' clause makes stage 2 satisfiable by opinion alone. (2) No numeric target, tolerance, uncertainty bound or unit is specified. The repro encodes the criteria literally and shows claims from 1e-3 to 1e6 Mt/yr all pass, and that mass of C versus mass of CO2 (factor 3.664) is indistinguishable. (3) Identifiability: 'subaerial' is undefined with respect to plume degassing, diffuse soil degassing, eruptive emissions, and unmeasured or unmonitored volcanoes. In a synthetic inventory, identical observed data support totals differing by more than 2x depending on the extrapolation assumption. This is an illustrative simulation, not a claim about the real paper's numbers. (4) Stage 1 'reproducible in-silico screening' has no specified code, dataset or seed, so any trivially reproducible script satisfies it.",
+    "proposed_fix": "Replace the template statement with a concrete problem, for example: 'Provide a global subaerial volcanic CO2 flux (Mt CO2/yr, 1 sigma) with an explicit partition into passive plume degassing, diffuse degassing and eruptive emissions, using a pinned public dataset (e.g. the Global Volcanic Degassing Database) and a stated treatment of unmeasured volcanoes.' Specify units as Mt CO2/yr (not C), a numeric acceptance rule (for example, agreement with a hidden reference or a published consensus range within a stated tolerance, plus a required uncertainty), and a submission schema with per-volcano fluxes and an extrapolation method. Reclassify the verifier to a computational or data-based adapter with a deterministic scorer and hidden held-out measurements. Drop the 'lab confirmation or expert review' disjunction, or restrict peer review to a non-scoring advisory role."
+  },
+  "references": [
+    "https://doi.org/10.1029/2019gc008690"
+  ]
+}

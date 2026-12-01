@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20474",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-20474 does not define what a simulation must improve. In a fixed-seed manufacturing example, the same candidate and baseline produce opposite verdicts: gross throughput rises 100%, but throughput of conforming units falls 15.79%. The script isolates the scoring ambiguity without claiming to have run the listed verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20474-gross-throughput-score-reversal/verify_phys_20474.py",
+  "spec_issue": {
+    "loophole": "The title 'Grand challenges for engineering' and the Physical Sciences / Engineering / Industrial & Manufacturing Engineering classification provide a topic, not an optimization target. The tier2_simulation criterion requires 'objectively beating the public baseline' but does not identify the baseline, scoring observable, or feasibility constraints. The docker_benchmark adapter points to verifiers/pending/phys-20474; the supplied entry gives no scoring contract there or in the criterion. The repro holds the seed, horizon, inspection sequence, baseline, candidate, and strict comparison rule fixed. Counting every finished unit yields 12,000 versus 6,000 and a pass. Counting only conforming units yields 4,800 versus 5,700 and a fail. The reject fraction rises from 5% to 60%. Both counts are reproducible; neither Docker packaging nor a fixed seed determines which count should decide acceptance. A gross-output scorer could therefore reward making more rejects while delivering fewer usable units. This is a specification-level counterexample, not evidence of acceptance by a deployed verifier.",
+    "proposed_fix": "Extract one concrete challenge from the cited source and publish its feasible decisions, evaluation instances, observable, units, baseline version, and pass threshold. If the selected task is production throughput, define the inspection rule and score conforming units per unit time under an explicit reject-rate limit and matched resource and time budgets. Specify the seed schedule, aggregation, and comparison rule. Have the benchmark harness compute the score from defined outputs rather than accept a contributor-selected metric. Until that contract and a reference harness exist, label the entry as awaiting formalization rather than ready for tier-2 verification."
+  },
+  "references": [
+    "https://doi.org/10.1109/emr.2009.4804341"
+  ],
+  "model_provider": "openai"
+}

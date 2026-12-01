@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20558",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions.Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The PHYS-20558 UAV precision-agriculture entry specifies exact verification but no target observable. An exact counterexample shows that a summed footprint ratio of 1 can correspond to either 100% or 19% unique field coverage. At 19% coverage, identical perfect georeferenced observations are consistent with field-wide affected fractions of 0% and 81%.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20558-overlap-hides-unsurveyed-crop/verify_phys_20558.py",
+  "spec_issue": {
+    "loophole": "The title poses a broad precision-agriculture question, and the Physical Sciences / Environmental Science / Remote Sensing & GIS entry names no measurable task. The tier1_formal criteria require a formal proof or zero-approximation verification, but specify neither a proposition nor a metric for the exact_numeric_verifier. For a concrete remote-sensing interpretation, two ten-frame plans have exactly the same summed in-field footprint area, equal to the field area, while their footprint unions cover 100% and 19% of the field. A summed-area check could therefore certify nominal full coverage while missing 81% of the field. Moreover, even with perfect crop-condition labels and known footprints, the 19% plan produces identical observations in two worlds with 0% and 81% affected area, forcing at least 40.5 percentage points of worst-case error for any common field-wide point estimate. This demonstrates an ambiguity in the published criteria, not an exploit observed against a deployed adapter; the catalog lists a pending verifier path.",
+    "proposed_fix": "Choose a specific claim and define its acceptance test. For a formal coverage task, prescribe the field mask and valid georeferenced footprints in a fixed equal-area grid, and verify the fraction of field cells covered by the union of valid footprints, with a stated threshold. For field-wide crop-condition estimation, separately specify the estimand, how unsurveyed cells are handled, and either require complete valid coverage for exact comparison or use an empirical protocol with a prespecified sampling design, independent reference labels, and error or uncertainty thresholds. Use tier1_formal and the exact adapter only for explicitly defined mathematical claims."
+  },
+  "references": [
+    "https://doi.org/10.1002/cppb.20103"
+  ],
+  "model_provider": "openai"
+}

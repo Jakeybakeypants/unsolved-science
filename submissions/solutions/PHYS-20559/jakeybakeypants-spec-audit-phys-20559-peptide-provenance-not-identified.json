@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20559",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-20559's title concerns protein data from fossils older than one million years, but its acceptance rule does not distinguish detecting a peptide from establishing that it came from the fossil. An exact two-source counterexample gives identical observable distributions at 25% and 75% endogenous content, despite a known contaminant modification rate and a marker enriched in endogenous material in both cases.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20559-peptide-provenance-not-identified/verify_phys_20559.py",
+  "spec_issue": {
+    "loophole": "The Physical Sciences / Paleontology classification fits the fossil context, but the title's age threshold applies to the fossil, not automatically to the recovered peptide. The tier2_simulation / docker_benchmark criterion only asks for reproducibility and improvement over a public baseline; it does not name a target observable, require provenance labels or calibration, or distinguish simulated performance from evidence about real fossils. The listed verifier path is pending, so this is a counterexample to the written criterion, not a claim that a deployed verifier accepts a payload. In the repro, endogenous and contaminant molecules yield the same peptide sequence, with spectra depending on modification state but not origin. Holding the contaminant modification rate at 1/8, endogenous fractions of 3/4 and 1/4 with respective endogenous modification rates of 3/8 and 7/8 both produce an observed modification rate of 5/16. The entire observable law is identical, not just its mean. The exact total variation is zero, so even the best classifier has 50% balanced accuracy on which source is the majority, and any fraction estimator has at least 25 percentage points of expected absolute error in one of the two worlds. A benchmark can reward observable prediction or simulator-specific assumptions without testing the provenance claim suggested by the title.",
+    "proposed_fix": "State whether the benchmark targets peptide identification, endogenous provenance, or both, and score them separately. For a provenance benchmark, specify the unit of inference, independent source labels for held-out mixtures, and the contamination and preservation conditions over which performance is claimed. Include sequence-sharing contaminants and hold out entire specimens or preparation batches rather than individual spectra. Require entries to report uncertainty or abstain when provenance is unidentifiable, and score accuracy together with coverage. Publish the baseline, metric and pass threshold. Keep tier2_simulation / docker_benchmark for claims restricted to the benchmark conditions; require independently dated specimens and independent empirical provenance evidence for claims about real million-year-old fossils."
+  },
+  "references": [
+    "https://doi.org/10.1021/ac500803w"
+  ],
+  "model_provider": "openai"
+}

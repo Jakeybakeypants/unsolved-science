@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20549",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-20549 names a historical autonomous-vehicle race in Transportation Engineering but specifies no claim to verify. An exact rational counterexample shows that even matching position, velocity, and acceleration at every checkpoint cannot certify collision-free traversal.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20549-exact-checkpoints-miss-collisions/verify_phys_20549.py",
+  "spec_issue": {
+    "loophole": "The title identifies the 2005 DARPA Grand Challenge, and Transportation Engineering is an appropriate domain, but neither defines a success predicate. The tier1_formal label and exact_numeric_verifier adapter specify a verification method, not what must be proved. The published criteria require exactness and reproducibility but do not distinguish exact agreement with finite race observations from a continuous safety guarantee. For collision-free traversal as a candidate formalization, the repro gives two C2 trajectories with the same start, finish, duration, and exact position, velocity, and acceleration at all 11 checkpoints. Both pass the illustrative checkpoint test with minimum sampled squared obstacle separation 26 m^2. Between checkpoints, one passes through the obstacle center while the other's true minimum squared separation is 1 m^2, above the collision threshold of 1/16 m^2. This proves that the sampled observations do not identify continuous safety, not that the pending adapter accepts either trajectory.",
+    "proposed_fix": "State the claim the verifier must certify. If the target is collision-free traversal in a formal model, publish the course geometry, vehicle footprint and dynamics, initial and terminal conditions, admissible disturbances, and time horizon. Require a certificate of clearance over the entire trajectory or reachable set, including between checkpoints. Keep tier1_formal for that explicitly modeled claim. If the target is historical race performance, define the race records, timing and penalty rules, and measurement limits, and verify it as an empirical claim rather than treating exact calculations on recorded samples as a physical safety proof."
+  },
+  "references": [
+    "https://doi.org/10.1108/ir.2008.04935fae.001"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20537",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python standard library"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-20537 cites the MATCH markerless lung target tracking results, but its tier2_simulation/docker_benchmark criterion does not require evaluation on unseen trajectories. A standard-library reproduction shows that a frame-index lookup table with no tracking capability achieves zero localization error on a public fixed-seed simulation, beats the observation-based baseline there, and loses on all 16 held-out trajectories. This demonstrates a loophole in the written criterion, not a bypass of a deployed verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20537-public-seed-trajectory-replay/verify_phys_20537.py",
+  "spec_issue": {
+    "loophole": "The title concerns markerless lung target tracking, a medical-physics task within Applied Physics & Instrumentation, but the criterion only calls for a reproducible simulation or fixed-seed container that beats a public baseline. It does not identify the benchmark split or require that scored reference positions be inaccessible to the submission. If the seed and reference generator are public, or if the scored labels are otherwise available, a container can store the reference positions and emit them by case and frame index without reading the tracking signal. Under Euclidean localization RMSE this scores exactly zero on every memorized frame and strictly beats any baseline with nonzero error on that set. The artifact demonstrates this on a reproducible synthetic 3D tracking benchmark and uses held-out trajectories to show that the same frozen submission does not track. The pending adapter path does not establish that any deployed verifier accepts this submission, and a fixed seed alone is not a flaw when the scored labels cannot be recovered.",
+    "proposed_fix": "Keep a public fixed-seed run for reproducibility, but qualify submissions on verifier-controlled cases with reference tracks unavailable to the frozen container. For a MATCH-derived benchmark, pin the dataset version and split by patient or independent acquisition rather than by frame; for a simulation benchmark, use verifier-held seeds and independent trajectories. Publish the baseline implementation, allowed inputs and calibration, coordinate system and units, scoring frames, error aggregation, missing-output policy, and required improvement. Have the verifier supply only the permitted observations and score predictions against references outside the submission container. Report simulation-only results separately from performance on held-out MATCH data."
+  },
+  "references": [
+    "https://doi.org/10.1002/mp.15418"
+  ],
+  "model_provider": "openai"
+}

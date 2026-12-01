@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20489",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact enumeration"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "For PHYS-20489's critical-materials supply-risk challenge, a disclosed fixed-seed simulation rewards memorizing shortage locations rather than improving advance allocation. In a two-material example with one protection slot per period, memorization cuts public misses from 5 to 0 but raises exact expected misses on independent traces from 3 to 5.5. This demonstrates a gap in the written criterion, not a bypass of an implemented verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20489-fixed-seed-shortage-memorization/verify_phys_20489.py",
+  "spec_issue": {
+    "loophole": "The title describes a broad critical-materials supply-risk challenge, while the Physical Sciences / Chemical & Process Engineering entry does not specify a task, information cutoff, or operational loss. The tier2_simulation criterion permits a fixed-seed benchmark and requires beating a public baseline, but does not require separating a disclosed reproducibility fixture from the scored test. The docker_benchmark adapter does not, by itself, supply that separation, and the listed verifier path is pending. Under a disclosed-seed implementation allowed by the text, a feasible protection schedule indexed only by period can encode all public shortages without receiving any future inputs at runtime. It misses 0 shortages versus 5 for the public baseline on that fixture. Exact enumeration of independent trajectories from the same shortage law reverses the ranking: 5.5 expected misses versus 3 for the baseline, which is Bayes-optimal under the stated information and budget. A public baseline need not expose its test seed; the defect is that the criterion also permits evaluation designs that do.",
+    "proposed_fix": "Define a concrete supply-risk task: specify materials and scenarios, the information available at each decision time, intervention budgets and lead times, and a loss that scores the resulting shortages and any intervention costs. If forecasting skill is also claimed, score forecasts issued before outcomes separately with a proper scoring rule. Keep public fixtures for development and reproducibility only. Freeze the submitted container before organizer-controlled evaluation on independently generated held-out trajectories, using the same trajectories and information cutoff for the submission and baseline. Specify a minimum improvement and a paired uncertainty rule or a sufficiently powered, prespecified test. Commit to the evaluation seeds before scoring and release them after submissions for that test are closed; refresh scored seeds for subsequent rounds. Install the adapter and document its inputs, outputs, and scoring before awarding solution credit."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.joule.2024.03.001"
+  ],
+  "model_provider": "openai"
+}

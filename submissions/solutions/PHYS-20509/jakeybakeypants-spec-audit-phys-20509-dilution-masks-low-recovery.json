@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20509",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions.Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-20509 allows a benchmark to confuse cleaner product with increased access to clean drinking water. An exact mass-balance counterexample holds raw feed and gross product volume fixed: diversion and dilution score 80% better on product contaminant concentration while delivering 1,000 times less net qualifying water and capturing no contaminant. This demonstrates a scoring ambiguity in the catalog specification, not an acceptance result from the pending adapter.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20509-dilution-masks-low-recovery/verify_phys_20509.py",
+  "spec_issue": {
+    "loophole": "The title calls for biological approaches that improve access to clean drinking water. Environmental Chemistry & Pollution makes product contaminant concentration a plausible endpoint, but the tier2_simulation criterion only requires a reproducible simulation or fixed-seed container that objectively beats a public baseline. It does not specify the objective or require potable-input accounting, net recovery, or evidence of a biological treatment contribution. In a mass-balanced example with an illustrative 1 mg/L limit, a treatment baseline turns 1 L of raw feed into 1 L at 0.5 mg/L. A non-treatment candidate diverts 0.999 L of raw feed to reject and substitutes 0.999 L of clean water, returning 1 L at 0.1 mg/L. Both meet the illustrative limit, but the candidate adds only 0.001 L of qualifying water versus the baseline's 1 L. Neither checking gross output volume nor fixing the seed resolves this ranking reversal. The docker_benchmark adapter is listed under a pending verifier path, so the example establishes what the written criterion permits, not what an implemented verifier accepts.",
+    "proposed_fix": "Define a specific biological treatment and source-water challenge, with verifier-owned influent conditions, quality limits, resource budgets, and a public baseline evaluated under the same rules. Require water and contaminant balances over all feed, imported potable water, product, reject, and captured contaminant streams. Exclude imported potable water from credited output, impose a minimum net qualifying yield per unit of raw feed, and score improvements only among runs that meet quality and waste-stream constraints. If biological treatment is part of the claim, require a matched comparison with that treatment disabled while keeping dilution and diversion fixed. Treat a tier-2 result as simulated performance under the defined conditions, not as evidence of real-world potability or access."
+  },
+  "model_provider": "openai"
+}

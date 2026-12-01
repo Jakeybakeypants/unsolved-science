@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20495",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "PHYS-20495 requires a reproducible baseline win for synthetic CT generation for radiotherapy but leaves the scoring metric undefined. A deterministic phantom shows a concrete ranking reversal under global mean absolute error. An all-water prediction erases the entire dense structure and halves the error from 20 to 10 HU, while its worst relative primary-beam transmission error rises from 2.76% to 41.91% in a simplified attenuation model.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20495-global-mae-hides-beam-error/verify_phys_20495.py",
+  "spec_issue": {
+    "loophole": "The radiotherapy objective in the title requires preserving anatomy that affects beam attenuation. The Applied Physics & Instrumentation classification and generic statement provide no measurable endpoint for that objective. The tier2_simulation listing and pending docker_benchmark specify reproducibility and a public baseline win but leave the metric, aggregation, and physics acceptance conditions open. A benchmark using whole-volume HU mean absolute error alone is consistent with the written criteria. In the repro, a structure at +500 HU occupies 2% of the volume. A baseline preserves the structure with a uniform +20 HU offset. Replacing the entire scan with water reduces global MAE from 20 to 10 HU while erasing every dense voxel. Under the stated monoenergetic attenuation model, the worst relative primary transmission error across rays rises from 2.76% to 41.91%. The deterministic ranking reversal shows that reproducibility alone cannot resolve the metric ambiguity. The repro uses an illustrative baseline and does not establish behavior of the pending verifier or measure clinical dose.",
+    "proposed_fix": "Specify a versioned reference baseline, patient-level held-out split, evaluated anatomy and input modalities, HU masks, and case aggregation. Have the benchmark compute its scores from submitted CT volumes and paired reference CTs. Require baseline improvement on a prespecified image metric together with a separate pass condition for a radiotherapy-relevant physics metric, such as dose agreement after recalculating the same treatment plan on both volumes with a fixed calibration and dose engine. Specify tolerances and assess them by anatomical region so that gains elsewhere cannot hide a failing region. State which checks use measured reference data and which use simulation."
+  },
+  "references": [
+    "https://doi.org/10.1002/mp.17981"
+  ],
+  "model_provider": "openai"
+}

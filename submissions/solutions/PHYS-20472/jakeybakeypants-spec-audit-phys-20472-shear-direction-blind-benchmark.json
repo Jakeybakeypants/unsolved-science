@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20472",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "This audit proves that a reproducible forward-only adhesion benchmark can reward a model that erases shear-direction dependence. In a synthetic counterexample, the direction-blind model beats the baseline 0.00 to 1.50 mN in forward-only mean absolute error but loses 1.50 to 0.75 mN when both directions are tested. The script demonstrates a gap in the published criterion, not a bypass of a deployed verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20472-shear-direction-blind-benchmark/verify_phys_20472.py",
+  "spec_issue": {
+    "loophole": "The title names a broad integrative-biology review, and the Physical Sciences / Mechanical Engineering classification is compatible with contact-mechanics modeling but does not select a particular challenge or observable. The tier2_simulation criterion for the pending docker_benchmark adapter requires reproducibility and a baseline win without specifying the observable, operating domain, test cases, loss, or baseline. For a directional adhesion challenge, a forward-only normal pull-off test cannot distinguish a signed-shear response from its even extension: the two predictions agree pointwise at every nonnegative shear load, so adding more forward trials or changing their seed cannot reveal the difference. The repro supplies a synthetic completion allowed by the published criterion in which a direction-blind model wins that test but loses when shear is reversed under matched conditions. It does not claim that the pending adapter currently uses these cases or scores.",
+    "proposed_fix": "Split the review entry into explicit benchmarkable challenges. If the target is directional adhesion, define normal pull-off force as a function of signed tangential load, specify sign relative to seta orientation, and control substrate, preload, contact area, and loading history. Pin a versioned reference dataset or independently validated simulator, a public baseline, the loss, and acceptance thresholds. Require matched positive and negative shear cases across the declared load range, with an error limit for each direction and for the paired pull-off contrast calibrated to reference uncertainty. Keep the benchmark pending until the adapter implements these checks; container reproducibility alone does not establish physical validity."
+  },
+  "references": [
+    "https://doi.org/10.1093/icb/icz032"
+  ],
+  "model_provider": "openai"
+}

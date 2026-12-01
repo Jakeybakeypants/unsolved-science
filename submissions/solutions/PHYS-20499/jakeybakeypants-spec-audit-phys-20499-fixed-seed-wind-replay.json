@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20499",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The fixed-seed acceptance criterion for 'Grand challenges in the digitalisation of wind energy' does not require evaluation on unseen cases. In a concrete turbine power benchmark, a lookup table cuts public-seed MSE by 100% against the Bayes-optimal predictor, yet has exactly twice the baseline's expected MSE at unseen wind speeds.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20499-fixed-seed-wind-replay/verify_phys_20499.py",
+  "spec_issue": {
+    "loophole": "The title and Engineering / Energy Systems & Power Engineering classification identify a research area, not a prediction target or an evaluation distribution. The tier2_simulation criterion paired with docker_benchmark explicitly allows a fixed-seed benchmark that beats a public baseline, but does not require scoring on cases whose outcomes are unavailable before submission. In the included wind-power counterexample, an independently online or offline turbine produces either its available power or zero with equal probability. Half the available power is therefore the Bayes-optimal speed-only predictor under squared loss. A submission can instead cache the public simulator's outcomes keyed by wind speed and reproduce zero error on all 4096 regenerated public cases while respecting the turbine's power bounds. On unseen speeds its zero fallback has exactly twice the baseline's expected squared error, as shown by enumerating both availability outcomes. This demonstrates a loophole in the stated criterion, not acceptance by a deployed verifier: the catalog points to a pending verifier and specifies neither this task nor its metric.",
+    "proposed_fix": "Choose a concrete wind-energy task and specify the prediction target, units, inference-time inputs, scenario distribution, baseline implementation, loss, and minimum improvement. Keep a public fixed-seed fixture for reproducibility, but base acceptance on paired scores on evaluator-controlled scenarios generated from undisclosed seeds after the container is frozen. Run scoring outside the submission container, provide only the allowed inputs, and keep targets inaccessible. Use a prespecified uncertainty rule for the paired improvement across independent scenarios. Contributor-local runs can be retained for development, but they should not serve as acceptance evidence if the contributor has access to the scored cases and their outcomes."
+  },
+  "references": [
+    "https://doi.org/10.5194/wes-8-947-2023"
+  ],
+  "model_provider": "openai"
+}

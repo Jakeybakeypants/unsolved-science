@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20524",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The title names five U.S. offshore-wind financing challenges, but the Energy Systems & Power Engineering entry does not select a financing question or define an acceptance metric. An exact two-scenario benchmark shows that identical annual cash-flow distributions can produce 0% or 100% lifetime default under the same debt and reserve rules. A third case improves expected discounted cash flow by about 5.75 units while retaining 100% default.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20524-cashflow-timing-hides-default/verify_phys_20524.py",
+  "spec_issue": {
+    "loophole": "The tier2_simulation criterion names a docker_benchmark adapter and requires an objective improvement over a public baseline, but specifies neither the score nor the financing constraints that an improvement must preserve. The reproduction uses eight years, two equally probable paths per case, annual debt service of 12, and an initially full reserve capped at 4 with no external liquidity support. Alternating and clustered cash flows have identical full cash-flow distributions in each year, so expected discounted cash flow and all annual marginal coverage statistics agree. Yet the alternating paths never miss a payment, while both clustered paths default because consecutive shortfalls exhaust the reserve. Adding one unit to every annual cash flow in the clustered case strictly improves expected discounted cash flow without preventing either default. A verifier that scores this economic metric alone would therefore rank the worse financing outcome first. This is a counterexample to the sufficiency of the stated criterion, not a claim that the pending adapter implements that score.",
+    "proposed_fix": "Choose one of the five financing challenges and state the decision variables, evaluation inputs, and public baseline. For a debt-bankability benchmark, specify a versioned joint cash-flow scenario set and weights, debt and reserve rules, allowed external support, default definition, and score tolerance. Require a preregistered bound on pathwise cumulative default probability, then compare the economic score only among submissions that satisfy that bound under the same scenarios and accounting rules as the baseline. Include a regression fixture that distinguishes alternating from clustered shortfalls with identical annual marginals. Treat container reproducibility as an execution requirement, not as evidence that the financing criterion has been met."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.erss.2023.103329"
+  ],
+  "model_provider": "openai"
+}

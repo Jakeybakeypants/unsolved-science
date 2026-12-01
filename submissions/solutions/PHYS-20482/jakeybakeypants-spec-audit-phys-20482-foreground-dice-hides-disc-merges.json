@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20482",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "The title specifies both 3D disc localization and segmentation, but the published criteria leave both endpoints undefined. A synthetic two-disc case gives a correct prediction and a single merged prediction identical foreground Dice of 1.000. The merged prediction has zero exact-centroid recall, places its sole center 10 mm from either true center, and scores 0.333 under one-to-one instance Dice with a zero for the missed disc.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20482-foreground-dice-hides-disc-merges/verify_phys_20482.py",
+  "spec_issue": {
+    "loophole": "Biomedical Engineering is consistent with the MRI image-analysis task. The specification gap is that the title names disc localization and segmentation, while tier3_hybrid_lab with protocol_peer_review requires only reproducible screening and lab confirmation or expert review. It defines no per-disc output contract, matching rule, localization endpoint, or acceptance threshold, and points to a pending verifier. The written screening criteria therefore permit foreground Dice as the sole numerical endpoint. Unioning all disc instances into one preserves that score exactly, even when the resulting submission reports one center between two reference discs. The script demonstrates metric ambiguity in the written criteria and makes no claim about the original challenge scoring or an implemented adapter.",
+    "proposed_fix": "Specify a sequestered patient-level test set with adjudicated per-disc reference masks and centers, and define which discs are eligible for scoring. Require one mask and one center per predicted disc in physical coordinates. Use a prescribed one-to-one assignment with a fixed distance tolerance in millimeters, count unmatched predictions and references as false positives and false negatives, and score unmatched reference masks as zero overlap. Prespecify separate localization and instance-segmentation acceptance thresholds and patient-level aggregation. Require the protocol_peer_review adapter to record both endpoint outcomes and state what evidence satisfies the second stage of tier3_hybrid_lab."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.media.2016.08.005"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20493",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions.Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The Digital Flight aerospace CFD entry does not distinguish an exact grid certificate from an exact continuum result. An exact-rational channel-flow example has identical nodal velocities and zero nodal and finite-difference residuals, yet the altered profile violates interior momentum balance and doubles the exact volume flux.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20493-exact-grid-residual-aliasing/verify_phys_20493.py",
+  "spec_issue": {
+    "loophole": "For 'Digital Flight: The Last CFD Aeronautical Grand Challenge' (Physical Sciences / Engineering / Aerospace Engineering), tier1_formal and exact_numeric_verifier specify how evidence must be checked, but not what proposition the evidence must establish. The published criteria do not distinguish exact arithmetic on a grid from an exact result for the governing PDE or a flight observable. The repro illustrates the distinction with a standard CFD validation case, not a claim about a deployed verifier: take steady incompressible flow with velocity (u(y), 0), unit viscosity, pressure p = -2x, and no-slip walls at y = 0 and y = 1. The streamwise equation is u'' + 2 = 0. On each grid cell, add (70/3)t^3(1-t)^3 to the exact profile u = y(1-y), where t is the local cell coordinate. The perturbation and its first two derivatives vanish at every grid node. Both profiles therefore have identical nodal velocities, exact sampled PDE residuals of zero, and exact centered-difference residuals of zero. The altered profile also preserves no-slip and incompressibility, but its first-cell midpoint residual is -560 and its exact volume flux per unit span is 1/3 instead of 1/6. A checker limited to the demonstrated grid data cannot distinguish the profiles, regardless of arithmetic precision. The repository is listed as pending; this is a gap in the published acceptance criteria, not a demonstrated bypass of a live verifier.",
+    "proposed_fix": "State a source-grounded benchmark with named governing equations, geometry, flow regime, boundary and initial conditions where applicable, admissible solution class, and a defined observable. For tier1_formal, publish the exact proposition and require a proof that covers the stated domain, or a certified bound connecting the submitted discretization to the continuum observable. If exact_numeric_verifier checks only an exact discrete system, publish that system and its reconstruction and scope the award to the discrete claim; do not treat zero grid residual as continuum validation. If the goal is empirical flight prediction, give it separate acceptance criteria tied to measured observables, uncertainty, and tolerances."
+  },
+  "references": [
+    "https://doi.org/10.1007/s10915-006-9087-7"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20548",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-20548 (Density-functional expansion methods: grand challenges): the entry uses a generic template with no concrete target, and its tier1_formal/exact_numeric_verifier 'zero approximation' criteria accept any trivial exact identity, while the real subject (DFT expansion truncation) is inherently approximate.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20548-tier1-exact-verifier-vacuous-no-tar/verify_phys_20548.py",
+  "spec_issue": {
+    "loophole": "PHYS-20548 pairs a review-style title ('Density-functional expansion methods: grand challenges', a 2012 survey) with a generic statement naming no functional, system, observable or claim, and tier1_formal / exact_numeric_verifier with criteria 'exact algebraic/numeric verification with zero approximation'. With no target, any trivially true exact identity (1/3+1/6==1/2) or tautology passes, as the repro shows. Moreover the genuine subject, truncation error of density-functional expansions (DFTB-style Taylor expansions of E[rho0+d]), is inherently approximate: a second-order expansion of a toy rho^(4/3) functional leaves a nonzero residual, so a zero-approximation tier cannot express or certify real progress. This is a tier/verifier mismatch plus missing target specification.",
+    "proposed_fix": "Replace the survey abstract with a concrete problem (e.g. a specified functional and expansion order with a rigorous, provable error bound on a stated system class), define the exact input schema and the quantity checked, and use a tier matching the claim: Lean/interval-arithmetic certified bounds for rigorous results, or an empirical tier with held-out benchmarks and stated tolerances for numerical accuracy claims."
+  },
+  "references": [
+    "https://doi.org/10.1007/s00214-012-1145-7"
+  ]
+}

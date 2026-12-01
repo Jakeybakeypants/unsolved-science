@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20505",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The title calls for life-cycle inventory modeling, but the written verification criterion allows a benchmark to reward accuracy on a downstream impact score without measuring inventory accuracy. In a deterministic repro, a nonnegative candidate matches the reference's total emitted mass and reduces climate-impact error to zero, while its flow-wise inventory error is 264 times the baseline's.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20505-impact-score-hides-inventory-error/verify_phys_20505.py",
+  "spec_issue": {
+    "loophole": "The Environmental Science / Sustainability Science classification is appropriate, but the title targets life-cycle inventory (LCI) modeling, not merely life-cycle impact prediction. The tier2_simulation criterion requires an objective baseline win without naming the scored observable, and docker_benchmark specifies how to run a benchmark, not what to measure. A permitted choice is absolute error on a scalar climate-impact score. With fixed illustrative weights (1, 28, 265), the reference inventory (1, 265, 1) and candidate (238, 1, 28) have identical weighted impact and total emitted mass: their difference (237, -264, 27) lies in the null space of both measurements. Against baseline (2, 264, 1), the candidate strictly wins on impact across all six synthetic cases while introducing 264 times the baseline's flow-wise L1 error and underpredicting methane by 99.62%. Reproducibility and a total-mass check cannot distinguish this candidate from the true inventory on the scored quantities. This is a counterexample to the sufficiency of the written criterion, not a claim that the pending adapter implements this metric or accepts the artifact.",
+    "proposed_fix": "Define the prediction task in inventory terms: fix the system boundary, functional unit, process inputs, reference inventory source and version, and canonical elementary-flow identifiers, compartments, units, and sign conventions. Require aligned flow vectors and predeclare a flow-level baseline and primary loss with fixed normalization, treatment of missing and spurious flows, and error limits for designated material flows. Compute impact scores from the submitted inventories as secondary metrics; do not let an impact-only win compensate for failing the inventory criteria. Pin the dataset and scorer in the Docker verifier and evaluate on held-out process groups. If the intended target is impact prediction instead, rename the task and do not present an impact-score win as evidence of inventory recovery."
+  },
+  "references": [
+    "https://doi.org/10.1021/acs.est.4c07634"
+  ],
+  "model_provider": "openai"
+}

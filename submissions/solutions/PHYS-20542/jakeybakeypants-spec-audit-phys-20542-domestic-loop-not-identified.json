@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20542",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "For Grand Challenges in Metal Life Cycles, a mass-balanced counterexample shows why an aggregate-fit benchmark cannot verify domestic recycling: identical reported flows permit either 0% or 40% of domestic output to come from domestically recovered scrap.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20542-domestic-loop-not-identified/verify_phys_20542.py",
+  "spec_issue": {
+    "loophole": "This Environmental Science / Sustainability Science entry uses tier2_simulation with docker_benchmark, but its baseline-beating criterion does not name a target observable or require evidence that identifies it. If the benchmark scores aggregate material flows, a submission can choose an arbitrary routing of scrap and receive the same score as the true routing. The repro holds domestic scrap collection, secondary imports and exports, primary and secondary furnace charge, output, retirements, and uncollected scrap fixed. Two nonnegative, mass-balanced routings both report 40% total recycled content, but domestically recovered scrap supplies 0% of output in one and 40% in the other. Any point estimate based only on those aggregates has at least 20 percentage points of error in one of the two cases. A fixed seed makes the score repeatable, not the target identifiable. This is a counterexample to the written acceptance criterion, not a claim of passing the pending adapter.",
+    "proposed_fix": "Name the metal, system boundary, accounting period, and scored observable before publishing the baseline. Distinguish total recycled content from the fraction of domestic output derived from domestically recovered scrap. If scoring the latter as a point estimate, require independently checked origin-to-destination flow data or other constraints that identify the routing, and score against held-out provenance observations. If only aggregate flows are available, require sharp bounds under the stated mass balances and nonnegativity constraints, and test that the adapter rejects an unsupported point estimate on indistinguishable cases like the two in the repro."
+  },
+  "references": [
+    "https://doi.org/10.1007/s11053-017-9333-8"
+  ],
+  "model_provider": "openai"
+}

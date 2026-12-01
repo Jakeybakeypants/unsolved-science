@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20488",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-20488 permits an aggregate-only interpretation of baseline improvement that cannot identify whether an environmental intervention shifts harm onto a smaller population. Across 16 deterministic scenarios, two interventions each prevent eight net harms per 100 people and have identical aggregate scores in every scenario, yet one raises the smaller group's harm rate by 10 percentage points and the other lowers it by 40. This is a counterexample to the published criterion's sufficiency, not a claimed bypass of an implemented verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20488-aggregate-hides-harm-transfer/verify_phys_20488.py",
+  "spec_issue": {
+    "loophole": "The title frames a geoethics question, but the Physical Sciences / Sustainability Science statement specifies no environmental decision or ethical outcome. The tier2_simulation criterion requires objectively beating a public baseline without defining the outcome, baseline, or distributional constraints. A docker_benchmark adapter can reproduce an aggregate score without verifying who benefits. In the repro, minimizing total people harmed makes both policies strictly beat the same baseline in every scenario. Their complete aggregate score traces are identical, so no statistic of those traces can distinguish a policy that worsens harm for the smaller group in every scenario from one that improves outcomes for both groups in every scenario. More seeds cannot recover group information discarded by the observable. The catalog lists a pending verifier path, so the audit does not assert that a deployed adapter accepts either policy.",
+    "proposed_fix": "Define a specific environmental decision task, feasible interventions, an immutable baseline policy, scenario inputs, and verifier-owned outcome calculations. Specify affected groups and denominators before evaluation; require both aggregate and group-level harm rates. If no harm transfer is the intended ethical constraint, make per-group non-increase relative to baseline an explicit acceptance condition over the defined scenario set, with a prespecified tolerance if needed. If tradeoffs are allowed, publish the admissible tradeoffs and their thresholds instead. Scope tier2 credit to that explicit decision claim rather than to the broader geoethics thesis."
+  },
+  "references": [
+    "https://doi.org/10.1144/sp508-2020-146"
+  ],
+  "model_provider": "openai"
+}

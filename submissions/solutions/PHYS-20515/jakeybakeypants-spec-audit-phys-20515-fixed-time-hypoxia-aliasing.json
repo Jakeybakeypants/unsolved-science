@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20515",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "For a dissolved-oxygen task within the catalog entry's broad applied water-quality scope, a reproducible simulation beats an illustrative baseline on fixed-clock concentration RMSE while missing all 5.521 hours per day of true hypoxia. This demonstrates a ranking reversal permitted by the written criteria, not a bypass of a deployed verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20515-fixed-time-hypoxia-aliasing/verify_phys_20515.py",
+  "spec_issue": {
+    "loophole": "The title and Environmental Science / Ecology & Ecosystem Science classification identify a research area, not a measurable target. The tier2_simulation criteria require reproducibly beating a public baseline but do not bind that comparison to an ecological endpoint, sampling schedule, or metric. The docker_benchmark adapter can reproduce a score without establishing that the scored observations identify the endpoint. The repro constructs two positive dissolved-oxygen trajectories at one site and depth with identical daily means and identical readings at the fixed daily sampling time. One spends 5.521 hours per day below 2 mg/L; the other never crosses that threshold. The latter scores 0 rather than 0.25 mg/L RMSE against a biased illustrative baseline yet has more than five times the baseline's exposure error. Holding out more days at the same sampling time does not resolve this ambiguity. The catalog lists a pending verifier, so no claim is made about an existing implementation or official baseline.",
+    "proposed_fix": "Split the broad entry into concrete benchmark tasks and pin each task's dataset or reference simulator, input contract, baseline, metrics, and pass thresholds before accepting submissions. For a hypoxia task, specify sites and depths, oxygen units, the hypoxia threshold, the exposure window, and the definition of duration below threshold. Use independent reference measurements spanning the diel cycle with cadence and uncertainty adequate to resolve threshold crossings. Score duration error on held-out site-periods with a task-specific acceptance threshold; treat pointwise concentration RMSE as a separate metric, not a substitute. Supply inputs capable of distinguishing diel amplitudes, or require uncertainty bounds rather than a uniquely identified duration when the inputs cannot distinguish them."
+  },
+  "references": [
+    "https://doi.org/10.1089/ees.2015.0252"
+  ],
+  "model_provider": "openai"
+}

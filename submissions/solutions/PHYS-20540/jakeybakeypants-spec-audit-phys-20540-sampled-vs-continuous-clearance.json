@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20540",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-20540 catalogs Cornell's historical autonomous-driving entry under Physical Sciences / Engineering / Computer & Software Engineering, but supplies no claim for its tier1_formal / exact_numeric_verifier to certify. An exact rational counterexample demonstrates why this omission matters: identical sampled position, velocity, and acceleration give both trajectories +0.5 m sampled clearance, while their true continuous minimum clearances are +0.5 m and -0.5 m.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20540-sampled-vs-continuous-clearance/verify_phys_20540.py",
+  "spec_issue": {
+    "loophole": "The title identifies a historical vehicle entry, and the statement is a catalog summary, not a verification target. The criteria require a formal proof or exact computation but do not say what proposition or observable must be verified. In particular, they do not distinguish a predicate on logged samples from a predicate on the physical trajectory between samples. The repro constructs two twice continuously differentiable trajectories with identical exact position, velocity, and acceleration at all four observation times. The straight trajectory satisfies a 0.5 m lateral envelope throughout; the other reaches 1 m of lateral displacement between observations despite peak absolute lateral acceleration of only 1.5 m/s^2. Exact sampled clearance is +0.5 m for both; continuous clearance is -0.5 m for the second. Thus even zero numerical approximation cannot justify treating the exact sample result as a continuous guarantee. This is a counterexample to that interpretation of the written criteria, not a claim about Cornell's actual telemetry or acceptance by the pending adapter.",
+    "proposed_fix": "State a source-grounded verification target before accepting proofs or numeric certificates, and require the adapter to check that specific target. For a formal clearance benchmark, define the vehicle footprint, road or obstacle geometry, dynamics, initial conditions, uncertainty bounds, time horizon, and a universal-in-time clearance predicate. Require an intersample certificate over every interval; agreement with logged samples is not sufficient. If the intended target is instead replication of historical driving performance, use an empirical tier and specify the dataset, timestamps, measurement uncertainty, protocol, and sample-level metric without implying a continuous guarantee."
+  },
+  "references": [
+    "https://doi.org/10.1002/rob.20136"
+  ],
+  "model_provider": "openai"
+}

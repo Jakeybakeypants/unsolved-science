@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20525",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "An exact two-region conservation benchmark shows that a reproducible simulation can improve detection Brier loss from 0.21 to 0.20 in two observationally identical worlds whose true occupancy gradients have opposite signs.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20525-detection-masks-occupancy/verify_phys_20525.py",
+  "spec_issue": {
+    "loophole": "The title scopes PHYS-20525 to global research infrastructure for macrosystem ecology, classified under Environmental Science and Conservation & Biodiversity within Physical Sciences. The tier2_simulation criterion and docker_benchmark adapter leave the ecological estimand, observation model, baseline, and metric unspecified. Consequently, the criterion permits a single-visit detection benchmark to stand in for regional species occupancy. In the exact reproduction, occupancy multiplied by conditional detectability gives the same region-specific detection probabilities in both worlds, so every independent single-visit detection dataset has the same distribution in both. A regional detection predictor improves expected Brier loss from 0.21 to 0.20 against an illustrative pooled baseline in both worlds, while the true region 1 minus region 2 occupancy difference reverses from +0.55 to -0.30. A fixed seed or additional independent sites observed once cannot resolve that ambiguity. The listed verifier path is pending, so the reproduction demonstrates a gap in the published criterion using an illustrative benchmark.",
+    "proposed_fix": "Define a specific infrastructure capability and ecological endpoint before accepting a simulation benchmark. For an occupancy endpoint, specify the target population, spatial and temporal units, observation model, scoring rule, baseline, and required improvement. Use simulated ground-truth occupancy on held-out ecological scenarios for tier2_simulation and score occupancy predictions directly under differing detection rates. For field-based occupancy evaluation, require repeat visits under justified closure and detectability assumptions, or independently calibrated detection data. Give detection prediction its own endpoint and limit benchmark credit to the capability and estimand actually tested."
+  },
+  "references": [
+    "https://doi.org/10.1029/2020ef001696"
+  ],
+  "model_provider": "openai"
+}

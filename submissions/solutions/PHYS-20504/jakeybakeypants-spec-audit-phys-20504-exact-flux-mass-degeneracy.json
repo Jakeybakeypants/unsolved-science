@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20504",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "Exact rational arithmetic demonstrates a tenfold disc-mass ambiguity at identical accretion flux and viscous torque throughout a steady thin disc. PHYS-20504 specifies exactness but not the claim or observables to be verified, so an exact accretion benchmark cannot establish disc mass or viscosity.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20504-exact-flux-mass-degeneracy/verify_phys_20504.py",
+  "spec_issue": {
+    "loophole": "The title 'Grand Challenges in Protoplanetary Disc Modelling' and the Physical Sciences / Astrophysics & Cosmology classification describe an appropriate research area, but neither the statement nor the verification criteria selects a scientific claim. The tier1_formal criteria allow a theorem or a zero-approximation calculation, while exact_numeric_verifier has no specified theorem, target observable, or acceptance predicate and points to a pending verifier path. This creates a concrete target-substitution ambiguity: an exact accretion-rate match can be presented as validating a disc model even when it does not constrain the model's mass or viscosity. In a steady, non-self-gravitating Keplerian thin disc with fixed aspect ratio and a zero-torque inner boundary, reducing alpha by ten and increasing surface density by ten leaves the entire viscous torque profile and accretion flux exactly unchanged. The artifact checks the continuum torque identity by rational polynomial coefficients and integrates the two masses exactly. The masses differ tenfold, and any single mass estimate from the shared flux and torque data has at least 9/11 worst-case relative error across the two models. This is a counterexample to the sufficiency of exact flux verification, not a claim that a deployed verifier accepts either submission.",
+    "proposed_fix": "Split the umbrella entry into named challenges and specify a claim and acceptance predicate for each. For an exact tier1_formal task, state the governing equations, domain, boundary conditions, admissible model class, and theorem or exact identity to check. If the target is mass or viscosity inference, require an independent, calibrated constraint on surface density or viscosity, or require reporting the non-identifiable parameter family rather than a point estimate. For empirical model validation, use an observational verifier with specified observables, uncertainties, nuisance parameters, and held-out scoring rules instead of requiring zero approximation. Do not count an exact identity for accretion flux as evidence for an untested observable."
+  },
+  "references": [
+    "https://doi.org/10.1017/pasa.2016.45"
+  ],
+  "model_provider": "openai"
+}

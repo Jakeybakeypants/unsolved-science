@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20507",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The published criterion permits a fixed-seed replay victory without any ability to diagnose an engineering system. In a concrete fault-diagnosis simulation, an episode-ID lookup scores 100% on the known replay against a Bayes-optimal telemetry baseline, but falls to chance on fresh runs of the same simulator. This demonstrates a specification loophole, not a bypass of a deployed adapter.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20507-fixed-seed-fault-memorization/verify_phys_20507.py",
+  "spec_issue": {
+    "loophole": "The title names engineering self-knowledge, but the Physical Sciences / Industrial & Manufacturing Engineering entry does not say what the system must know about itself or identify an observable that measures it. The tier2_simulation / docker_benchmark criterion accepts a reproducible simulation or fixed-seed container beating a public baseline; it does not require that the scoring instances be unavailable before submission or that performance transfer to fresh instances. Consider an industrial controller that must report its latent binary fault state from telemetry flipped with probability 0.25. Reading the telemetry is Bayes-optimal at 75% population accuracy. If the public replay can be regenerated before submission, a container can instead store the fault labels by episode index, ignore telemetry, and score exactly 100% on that replay. With fresh independent fault draws at the same indices, that lookup has 50% population accuracy. The repro shows this rank reversal using the same task, baseline and metric on both evaluations. The listed adapter is pending; the repro establishes that the written criterion permits this evaluator, not that an existing evaluator exposes its seeds.",
+    "proposed_fix": "Define a specific self-knowledge task before awarding tier-2 credit. For diagnostic self-knowledge, specify the fault states and simulator distribution, the information and timing available to the candidate, the target observable, the metric, the baseline implementation, and the required improvement and uncertainty rule. Keep fixed public seeds for development. Commit the candidate image before generating evaluator-controlled scoring instances; give the image only allowed inputs, not scoring seeds, simulator state, or labels. Score the frozen candidate and baseline on the same fresh episodes using a preregistered paired comparison. If the only available evaluation is contributor-local replay of known instances, report it as reproducibility evidence rather than verified diagnostic performance."
+  },
+  "references": [
+    "https://doi.org/10.18130/gjp6-xk58"
+  ],
+  "model_provider": "openai"
+}

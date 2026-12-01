@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20518",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-20518 (a 2023 broad review of nanotechnology in medicine, military and tribology): the entry has no single testable claim, and its tier3_hybrid_lab / protocol_peer_review criteria make the lab stage optional and set no metric, so a fabricated or seed-hunted stage-1 result plus an expert opinion satisfies them.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "PHYS-20518 wraps a broad three-domain review (medical sciences, military, tribology) and states no concrete open problem. Its statement is the generic catalog template. Its verification criteria read 'reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review'. (1) The 'or' makes the lab stage optional, so tier3_hybrid_lab can be satisfied by an expert opinion alone; the repro's truth table shows a passing path with no experiment. (2) Stage 1 has no observable, metric, baseline, threshold, sample size, alpha, dataset or seed policy. The repro draws two groups from the same null friction-coefficient distribution (true effect 0) and finds one-sided p<0.01 'friction reductions' in several of 2000 seeds, so a fixed-seed or seed-hunted screening can pass on pure noise. (3) One verdict function accepts medical, military and tribology claims alike, so submissions are incomparable and the verification is not tied to a single scientific question. (4) The verifier_repo 'verifiers/pending/phys-20518' is a placeholder, and compute_runs_on is contributor_local, so nothing independent re-runs stage 1. The adapter 'protocol_peer_review' is a human-review process, which does not match the stated tier3 'reproducible in-silico screening' stage.",
+    "proposed_fix": "Replace the review abstract with one specific, falsifiable problem from the paper, for example a named nanomaterial coating with a defined tribological metric such as coefficient of friction or wear rate under stated load, speed, counterface and environment, against a stated baseline. Define the stage-1 metric, units, threshold, sample size, alpha with multiple-comparison correction, and a verifier-chosen hidden seed or held-out dataset. Make experimental confirmation mandatory ('and', not 'or') with a named protocol and an independent lab, or lower the tier to a pure expert-review tier. Ship an actual verifier in place of verifiers/pending/phys-20518 and split the medical, military and tribology topics into separate problems."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20518-review-paper-no-testable-claim/verify_phys_20518.py",
+  "references": [
+    "https://doi.org/10.1016/j.matpr.2023.02.061"
+  ]
+}

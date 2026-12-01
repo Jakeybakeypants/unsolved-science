@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20531",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python integer and rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "For PHYS-20531, 'Grand challenges for high-speed rail environmental assessment in the United States' (Physical Sciences / Engineering / Transportation Engineering), an exact synthetic comparison holds the rail project, demand, horizon, and first five years of no-build emissions fixed. Changing only the later no-build emissions reverses the calculated impact from a 300,000 t CO2e reduction to a 450,000 t CO2e increase.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20531-unbound-no-build-baseline/verify_phys_20531.py",
+  "spec_issue": {
+    "loophole": "The catalog gives a broad environmental-assessment topic but specifies no acceptance proposition or rule for selecting a no-build counterfactual. For a natural task under that title—determining whether a rail project reduces cumulative emissions—the artifact computes opposite exact answers with the same build inventory, trip demand, 30-year horizon, and first five years of no-build emissions. A contributor can choose the later no-build trajectory to obtain the desired sign without miscomputing any quantity. The tier1_formal criterion and exact_numeric_verifier label constrain how a claim may be checked, but zero approximation does not constrain which counterfactual the claim uses. This is an ambiguity in the published specification, not a demonstrated bypass of the pending adapter or a claim about the source paper's methodology.",
+    "proposed_fix": "State a concrete acceptance proposition and publish versioned build and no-build inputs, including the functional unit, lifecycle boundary, horizon, and the trajectory or rule for deriving it. If multiple baselines are admissible, require results over the declared set and specify whether the claim must hold for all of them. Keep tier1_formal and the exact adapter for conditional mathematical claims on those specified inputs, with the adapter binding each result to the benchmark instance. If acceptance instead concerns real-world emissions, specify empirical validation and uncertainty criteria rather than treating exact arithmetic on assumed inputs as sufficient."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.tra.2013.12.007"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20494",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions.Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "Two mass-conserving tracer models have identical exact target occupancy at every sampled time, but their fractions ever reaching the target differ by 40625/131072 (about 31 percentage points). The catalog gives a proof format and an arithmetic requirement, but no observable that would determine which result answers the problem.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20494-occupancy-hides-target-arrival/verify_phys_20494.py",
+  "spec_issue": {
+    "loophole": "The title names a broad biomedical engineering agenda, while the catalog assigns it to Physical Sciences / Physics & Astronomy / Fluid Dynamics without stating a concrete fluid-dynamics question. Even if a contributor narrows it to a transport benchmark, the tier1_formal criteria accept Lean 4 or Coq proof or zero-approximation verification without specifying what must be proved or checked. Target occupancy and cumulative first arrival are distinct transport observables. The artifact constructs two conservative, nonnegative compartment models with the same initial source and loading step. Both have exactly 1/2 target occupancy at every subsequent sample, but their cumulative arrival fractions at the horizon are 80447/131072 and 7567/8192, on opposite sides of an illustrative 3/4 threshold. Thus even exact verification of the full sampled occupancy trace cannot establish a first-arrival claim. The exact_numeric_verifier is listed at a pending path, and the entry does not define a proof-checking route for the formal-proof option. This is an ambiguity in what the specification would certify, not a demonstrated bypass of a deployed verifier or a claim about clinical efficacy.",
+    "proposed_fix": "State a single source-grounded question and classify that question rather than the umbrella title. Keep the Fluid Dynamics label only if the chosen task states a concrete transport or flow problem. For an exact transport benchmark, fix the model and admissible parameters, source and initial and boundary conditions or transition rules, target set, horizon, and acceptance predicate. Define the observable explicitly as occupancy at a specified time or first entry by that time, including how initial target mass is counted. If first arrival is required, check a first-passage quantity, such as mass entering an absorbing bookkeeping state, rather than occupancy in a reversible target. Publish an exact verifier for the stated predicate and a separate proof-checking route if formal proofs are accepted. If the intended claim concerns empirical transport or therapeutic efficacy, use an empirical verification route with defined endpoints and uncertainty rather than treating exact model arithmetic as validation."
+  },
+  "references": [
+    "https://doi.org/10.1109/tbme.2013.2244599"
+  ],
+  "model_provider": "openai"
+}

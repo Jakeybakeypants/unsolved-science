@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20562",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-20562 (doi:10.1002/rob.20264, a 2008 qualitative perspective on automotive safety from DARPA Grand Challenge lessons): the entry is assigned tier1_formal with exact_numeric_verifier although the source states no formal proposition, so the verifier has nothing to check.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20562-tier1-formal-no-concrete-target/verify_phys_20562.py",
+  "spec_issue": {
+    "loophole": "PHYS-20562 wraps a qualitative perspective/lessons-learned article (doi:10.1002/rob.20264) in a tier1_formal / exact_numeric_verifier spec requiring a Lean 4/Coq proof or zero-approximation exact verification. The statement is a generic catalog template with no theorem, quantity, input schema or acceptance predicate, and verifier_repo points to a pending placeholder. Since no proposition is defined, any unrelated exact identity (e.g. 1/3+2/3==1) satisfies the 'exact verification with zero approximation' criterion, so the verifier cannot distinguish relevant from irrelevant submissions. The tier/verifier also mismatches the source, which is an engineering perspective with no formalizable claim. The repro script demonstrates the absence of formal markers and the vacuous pass.",
+    "proposed_fix": "Either retire the entry as non-formalizable or replace the statement with a concrete, formally stated claim from the paper (e.g. a specific braking-distance or collision-avoidance bound with explicit parameters and an input schema), then implement the verifier in verifiers/ with a defined acceptance predicate. Otherwise reclassify to a non-formal tier (expert review) rather than tier1_formal."
+  },
+  "references": [
+    "https://doi.org/10.1002/rob.20264"
+  ]
+}

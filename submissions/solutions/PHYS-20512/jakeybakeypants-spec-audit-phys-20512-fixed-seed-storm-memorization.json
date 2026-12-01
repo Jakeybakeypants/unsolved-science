@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20512",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "A deterministic rainfall-runoff reproduction shows that a lookup table can satisfy the published baseline-beating rule on fixed public cases while producing 16 times the baseline mean squared error on unseen storms. The catalog also leaves the scored outcome undefined for a title about hydrology education.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20512-fixed-seed-storm-memorization/verify_phys_20512.py",
+  "spec_issue": {
+    "loophole": "The tier2_simulation criteria for the docker_benchmark adapter permit a reproducible fixed-seed benchmark that beats a public baseline without requiring cases unavailable to the contributor before the container is frozen. In the reproduction, a candidate stores the target hydrographs for 64 public-seed storms and emits zero flow on input misses. It scores zero MSE against a positive baseline MSE, then incurs 16 times the baseline MSE on 64 disjoint storms from the same generator. The baseline predicts three quarters of the true hydrograph, so its squared error on each unseen time step is one sixteenth of the zero-flow candidate's error. This is a counterexample to the sufficiency of the published rule under a fixed-public-case implementation. The catalog lists the verifier as pending. The title concerns hydrology education under a Physical Sciences / Engineering / Industrial & Manufacturing Engineering classification, and the statement defines neither a learning outcome nor a hydrologic target. A rainfall-runoff score can therefore satisfy the generic scoring language without measuring the educational outcome implied by the title.",
+    "proposed_fix": "Extract one concrete challenge and align its title and classification with the required deliverable. Specify the target, units or scoring rubric, eligible inputs, evaluation population, baseline implementation, metric, and minimum improvement. For an educational challenge, define the learner population, intervention or task, comparator, and measurable learning outcome. If a simulation is retained, define its scientific target and require the verifier to score frozen containers and the baseline on identical held-out cases whose inputs and labels are unavailable during submission development. Record the evaluation seeds and cases for reproducible replay after scoring. Use an empirical review tier if the specified outcome requires learner evidence that a simulation cannot establish."
+  },
+  "model_provider": "openai"
+}

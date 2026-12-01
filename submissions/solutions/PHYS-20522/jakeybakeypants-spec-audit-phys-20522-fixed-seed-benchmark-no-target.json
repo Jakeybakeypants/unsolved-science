@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20522",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python-stdlib"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-20522 (Catalyzing Incubation, Management Science/Strategic Science 2020): the entry has no concrete formal problem, and its tier2_simulation/docker_benchmark criterion 'fixed-seed benchmark beating the public baseline' defines no metric, baseline, simulator, or held-out seeds. Repro shows a seed-memorizing submission gets zero error on the fixed seed and beats the baseline, while it loses on fresh seeds.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20522-fixed-seed-benchmark-no-target/verify_phys_20522.py",
+  "spec_issue": {
+    "loophole": "PHYS-20522 wraps a qualitative management/innovation-policy paper (how mission-oriented grand challenges enable industry inception; doi 10.1287/stsc.2021.0137) with a generic statement and no concrete quantitative target. Its verification is tier2_simulation via docker_benchmark with criteria 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline', but verifier_repo is 'pending' and no simulator, observable, metric, public baseline, or held-out seed set is defined. Because the seed is fixed and compute runs on contributor_local, a submission can regenerate the seeded instance and emit its labels, achieving MSE 0 against the honest baseline's nonzero MSE (verify_phys_20522.py). On fresh seeds the same submission is worse than the baseline, so the pass criterion measures memorization, not scientific progress. Additionally the domain and subfield (Physical Sciences / Industrial & Manufacturing Engineering) mismatch a social-science/innovation-management source, and no simulation can adjudicate the causal claim posed in the title.",
+    "proposed_fix": "Replace the catalog template with a concrete, formalized question from the paper (e.g. a specified agent-based or econometric model with named parameters and observables), publish the baseline and metric, evaluate on hidden randomized seeds drawn at verification time with confidence-interval thresholds, forbid embedding seed or label generators in submissions, and reclassify the entry to a management/innovation-policy subfield or to a tier that matches non-simulable claims."
+  },
+  "references": [
+    "https://doi.org/10.1287/stsc.2021.0137"
+  ]
+}

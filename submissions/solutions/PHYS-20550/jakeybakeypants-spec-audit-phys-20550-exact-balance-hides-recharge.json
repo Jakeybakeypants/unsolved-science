@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20550",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python integer arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The recharge-mapping title in Remote Sensing & GIS calls for a spatial estimate, but the verification criteria specify neither the observed quantities nor how to validate a recharge map. Two exact water-budget histories agree on every monthly total-storage observation and on basin-average recharge, yet their annual cell recharge maps differ by 48 mm per cell.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20550-exact-balance-hides-recharge/verify_phys_20550.py",
+  "spec_issue": {
+    "loophole": "PHYS-20550 uses tier1_formal and exact_numeric_verifier, but its generic criteria accept a formal proof or zero-approximation computation without specifying the proposition to prove, the measurement operator, or independent recharge evidence. In a two-layer groundwater budget, recharge transfers water from unsaturated storage to groundwater storage and cancels from their sum. The repro fixes initial layer stocks, infiltration, evapotranspiration, and pumping, then swaps monthly recharge rates of 1 and 5 mm between two equal-area cells. Both histories keep stocks positive, reproduce the same nonconstant total-storage time series at each cell, and have exact zero balance residual and identical basin-mean recharge. Their annual recharge maps are (12, 60) and (60, 12) mm, so any single map based on those inputs must err by at least 24 mm in at least one cell in one of the histories. Exact closure and even exact basin-mean agreement therefore cannot certify the spatial map. This is a counterexample to a sufficiency claim the written criteria fail to rule out, not a claim that the pending adapter has been run or that all satellite observables share this ambiguity.",
+    "proposed_fix": "Define recharge as the flux across a specified boundary, with fixed grid, time window, units, observation operator, and admissible forcing and storage models. For a formal tier, state the exact theorem and require identifiability under the declared assumptions or certified bounds on the admissible recharge maps; include the swapped-map case as a regression test against certification by closure alone. For an empirical mapping benchmark, use a tier and adapter that support measurement uncertainty and score cell-level estimates against held-out independent recharge constraints at their actual spatial and temporal support, with preregistered tolerances. Do not treat total-storage fit or basin-mean agreement as map validation."
+  },
+  "references": [
+    "https://doi.org/10.1007/s10040-006-0120-6"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20490",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The civil and structural engineering classification fits the title, but the tier2_simulation criterion allows a reproducible fixed-seed baseline win without establishing that the building inventory is safer at year 20. In a two-district retrofit benchmark, a plan tuned to the scoring seed cuts failures from 50 to 0 on that seed, leaves expected failures unchanged at 50, and doubles worst-case failures from 50 to 100. This reproduces a gap in the published acceptance criterion, not a bypass of a deployed verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20490-public-seed-retrofit-oracle/verify_phys_20490.py",
+  "spec_issue": {
+    "loophole": "The published criterion lets a reproducible fixed-seed docker_benchmark beat a public baseline without specifying whether entrants may know the scoring hazard realization before committing their retrofit decisions. In the reproduction, two equally likely earthquake locations are indistinguishable before the retrofit deadline. A plan that hard-codes the location implied by the scoring seed beats an equal-split baseline by 100% on the scored run, even though half the inventory remains vulnerable. Both plans have 50 expected failures, and the tuned plan doubles the worst-case loss. Exhaustive enumeration of all 101 full-budget allocations confirms that none can achieve fewer than 50 expected or worst-case failures under the stated information constraints. The pending verifier path means this is a counterexample to the sufficiency of the catalog criterion, not a claim about an existing implementation.",
+    "proposed_fix": "Define the year-20 objective explicitly: inventory scope, hazard model, failure states, budget and schedule constraints, and absolute risk and inventory-coverage thresholds. Specify which observations a policy may use at each decision time. Freeze submissions before verifier-controlled scoring and evaluate against the same baseline on exhaustive hazard branches where feasible, or on hidden, stratified scenarios with a prespecified paired uncertainty rule. Report both expected and tail losses; keep public fixed seeds for development rather than acceptance. Describe a tier2_simulation pass as evidence under the specified hazard model, not proof that the real inventory is disaster-proof."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.cscm.2014.12.003"
+  ],
+  "model_provider": "openai"
+}
