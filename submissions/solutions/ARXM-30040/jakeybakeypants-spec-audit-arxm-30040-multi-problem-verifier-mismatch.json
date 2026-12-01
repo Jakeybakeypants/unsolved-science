@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30040",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of ARXM-30040 (alg-geom/9506006v1): exposes four specification defects—an unindexed compilation of 'a large number of open problems' with zero equations or quantifiers, a tier1_formal vs exact_numeric_verifier disjunctive bypass (reproduced with zero-residual Z[x,y,z] and Q[x,y] checks), omitted base-field characteristic (F_p collapse), and subfield misclassification under Number Theory.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-arxm-30040-multi-problem-verifier-mismatch/verify_arxm_30040.py",
+  "spec_issue": {
+    "loophole": "ARXM-30040 has four concrete specification and verification loopholes verified by artifacts/verify_arxm_30040.py. First, the catalog statement merely summarizes a 1994 CRM conference report ('records a large number of open problems in Affine Algebraic Geometry') with 0 equations, 0 quantifiers, and no selected problem index from alg-geom/9506006v1, allowing a solver to cherry-pick any single sub-problem or already-resolved 1995-era problem (such as characteristic-p Zariski cancellation, resolved in 2014). Second, verification pairs tier1_formal with adapter 'exact_numeric_verifier' (still 'verifiers/pending/arxm-30040') and disjunctive criteria ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'). Because universal affine algebraic geometry conjectures quantify over all dimensions n >= 2 and all polynomial degrees d >= 1, finite exact algebraic checks cannot prove them; yet our repro demonstrates that exact zero-residual checks on Nagata's 1972 wild automorphism in Z[x,y,z] and a bounded quadratic Jacobian map in Q[x,y] satisfy the literal 'exact algebraic/numeric verification with zero approximation' requirement. Third, neither base field nor characteristic is specified; for F_p(x) = x - x^p in F_p[x] (tested for p in {2,3,5,7,11,13}), F'_p(x) == 1 mod p identically while |image(F_p)| = 1, breaking invertibility conjectures when characteristic is unbound. Fourth, the entry misclassifies Affine Algebraic Geometry (arXiv alg-geom) under 'Number Theory'.",
+    "proposed_fix": "Split or replace ARXM-30040 with one explicitly numbered, self-contained conjecture from alg-geom/9506006v1 (stating exact dimension bounds, base field/characteristic, and universal quantifiers), require a Lean 4 / Coq formal proof under tier1_formal by removing the 'or exact algebraic/numeric verification' bypass and removing the incompatible 'exact_numeric_verifier' adapter, audit and exclude sub-problems already resolved since 1995, and reclassify the subfield from 'Number Theory' to 'Algebraic Geometry'."
+  },
+  "references": [
+    "https://arxiv.org/abs/alg-geom/9506006v1"
+  ]
+}

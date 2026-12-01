@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30179",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of ARXM-30179 (arXiv:2409.11285v1): the catalog omits all three referenced open problems, pairs a tier1_formal theorem-proving tier with an incompatible exact_numeric_verifier (pending) on an infinite-dimensional non-self-adjoint spectral problem exhibiting severe pseudospectral instability, and misclassifies Schrödinger operator spectral theory under Optimization & Operations Research.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-arxm-30179-complex-schrodinger-spec-audit/verify_arxm_30179.py",
+  "spec_issue": {
+    "loophole": "ARXM-30179 has three concrete specification defects. (1) Unspecified target problem: the 162-character catalog statement merely copies the arXiv abstract saying 'we pose three open problems related to this phenomenon' without stating any of the three problems, specifying which problem(s) must be solved, or defining the potential class, dimension, and boundary conditions. (2) Tier/adapter impossibility: verification.tier is 'tier1_formal' and criteria require a 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation', yet verification.adapter is 'exact_numeric_verifier' with a placeholder 'verifiers/pending/arxm-30179'. An exact numeric adapter cannot validate Lean 4 / Coq proofs, and finite-domain numeric checks cannot verify infinite-dimensional asymptotic theorems (Weyl's asymptotics / locality violation) with zero approximation: as demonstrated in verify_arxm_30179.py on the canonical complex-potential operator H = -d^2/dx^2 + i*x^2, finite-domain mesh discretizations incur nonzero O(h^2) and boundary-truncation eigenvalue shifts, while severe non-normal pseudospectral amplification causes ||(H_N - zI)^(-1)||_2 to exceed 1/dist(z, sigma(H)) by orders of magnitude far from the true spectrum, defeating approximate numeric verification. (3) Subfield misclassification: spectral theory of non-self-adjoint Schrödinger operators is misclassified as 'Optimization & Operations Research'.",
+    "proposed_fix": "Replace the catalog summary with explicit, self-contained mathematical formulations of the specific open problem(s) from arXiv:2409.11285v1 (fixing domain, dimension, potential regularity, and asymptotic observable), update verification.tier and verification.adapter to match a formal proof checker (e.g., tier1_formal with a Lean 4 / Coq proof adapter) rather than exact_numeric_verifier, and reclassify subfield from 'Optimization & Operations Research' to 'Analysis & Differential Equations' or 'Mathematical Physics'."
+  },
+  "references": [
+    "http://arxiv.org/abs/2409.11285v1"
+  ]
+}

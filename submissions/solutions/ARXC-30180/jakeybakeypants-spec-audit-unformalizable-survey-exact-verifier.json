@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXC-30180",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of ARXC-30180 (arXiv:2605.20786v1, Arabic NLP retrospective). The catalog statement truncates mid-list ('computational social science, social media...'), contains no formal or measurable target, yet is routed to tier1_formal / exact_numeric_verifier ('zero approximation', Lean 4/Coq or exact numeric), with the verifier still in verifiers/pending. The subfield is also 'Software Engineering' although the paper is Arabic NLP. Reproduction script: submissions/solutions/ARXC-30180/artifacts/jakeybakeypants-spec-audit-unformalizable-survey-exact-verifier/verify_arxc_30180.py",
+  "date": "2026-06-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-unformalizable-survey-exact-verifier/verify_arxc_30180.py",
+  "spec_issue": {
+    "loophole": "The catalog entry for ARXC-30180 has a verification contract that cannot be tied to the problem as stated. (1) The statement is truncated mid-list ('...computational social science, social media...'), so the problem text is incomplete. (2) The visible statement is a retrospective of twenty years of Arabic NLP infrastructure and contains no theorem, quantity, dataset, metric, threshold or other checkable object (the repro script scans for such terms and finds none). (3) It is nonetheless assigned tier1_formal with the exact_numeric_verifier adapter and criteria 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. Those criteria name no reference value, target statement or payload schema, and the verifier directory is still 'verifiers/pending'. A reference-free exact-equality check can only test self-consistency, which every payload satisfies (the script accepts 6 of 6 arbitrary payloads). Any 'exact numeric' payload could therefore be passed off as a solution, or no honest submission could be meaningfully verified, depending on how the pending verifier is implemented. (4) The subfield 'Software Engineering' does not match the paper's topic (Arabic NLP / computational linguistics).",
+    "proposed_fix": "Either withdraw ARXC-30180 from tier1_formal and relabel it as a non-verifiable survey/position entry, or replace the truncated statement with one concrete, self-contained open problem from arXiv:2605.20786v1. That problem needs a fixed target (a specific dataset, metric and threshold, or a formal statement), a payload schema, and a verifier with a hidden or fixed reference check. The verifier must reject payloads that are not tied to that target. Also reclassify the subfield to Computational Linguistics / NLP, and do not publish a tier1 adapter until the verifier exists in verifiers/, not verifiers/pending/."
+  },
+  "references": [
+    "http://arxiv.org/abs/2605.20786v1"
+  ]
+}

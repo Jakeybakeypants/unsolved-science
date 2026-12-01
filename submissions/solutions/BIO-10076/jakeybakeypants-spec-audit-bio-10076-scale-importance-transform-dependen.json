@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10076",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python-stdlib"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of BIO-10076 ('relative importance of variability, across scales'): no observable, scale partition, or variance metric is defined, and the tier3_hybrid_lab / protocol_peer_review pairing has no executable verifier. A stdlib repro shows the answer flips with the trait scaling.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-bio-10076-scale-importance-transform-dependen/verify_bio_10076.py",
+  "spec_issue": {
+    "loophole": "BIO-10076 does not define the observable, the scale hierarchy, or the metric for 'relative importance', so the answer is unidentifiable. In a nested site > plant > leaf design with multiplicative trait Y=exp(A+B+C) and log-scale variances 0.5/0.1/0.4, the log-scale variance shares are site 0.50, plant 0.10, leaf 0.40 (site dominates). The exact lognormal raw-scale components are e^0.5-1=0.649, e^0.6-e^0.5=0.173, e^1-e^0.6=0.896 (leaf dominates, about 52 percent). The same biology gives opposite dominant scales under two equally defensible transformations. Scale ordering, nesting choice and metric (variance share, CV, entropy) add more freedom. The criteria text is a generic 'two-stage validation' template: the adapter protocol_peer_review has no verifier (verifiers/pending) and the problem is a Wikipedia open question, so any claim is unfalsifiable and a submission can pick the transformation that supports its narrative.",
+    "proposed_fix": "Fix a concrete system, trait, measurement scale (raw or log) and explicit nested scale hierarchy, define importance as a specific estimator (e.g. REML variance share with a stated CI) on a pinned public dataset, and require reporting under both raw and log scales with a rank-stability criterion. Until then, reclassify as a non-verifiable survey question rather than tier3 with a pending verifier."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_biology#Ecology%2C_evolution%2C_and_paleontology"
+  ]
+}

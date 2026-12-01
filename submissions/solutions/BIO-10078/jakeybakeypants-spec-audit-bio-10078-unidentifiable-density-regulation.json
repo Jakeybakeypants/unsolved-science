@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10078",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of BIO-10078 ('What determines population density?'): demonstrates two quantitative identifiability and verification loopholes in the problem statement and two-stage protocol_peer_review criteria, backed by a pure-stdlib Python reproduction showing near-100% spurious density dependence under observation noise and exact trajectory equivalence across distinct density-independent mortality regimes.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-bio-10078-unidentifiable-density-regulation/verify_bio_10078.py",
+  "spec_issue": {
+    "loophole": "BIO-10078 asks 'What determines population density?' and frames disagreement between density-dependent and density-independent regulation under a vague tier3_hybrid_lab / protocol_peer_review adapter (verifier_repo: verifiers/pending/bio-10078) without defining target taxa, spatial/temporal scales, perturbation requirements, or state-space observation models. This creates two concrete mathematical loopholes: (1) Under standard observational in-silico screening (regressing per-capita growth log(N_{t+1}/N_t) on log(N_t)), a 100% density-independent random walk (true slope 0) observed with census noise produces negative regression dilution (Cov(Y_{t+1}-Y_t, Y_t) = -sigma_obs^2 < 0), falsely passing naive density-dependence screening >90% of the time; (2) Population density trajectories N_{t+1} = N_t exp(r0 - d0 - alpha N_t + eps_t) depend only on r_net = r0 - d0 and alpha, making 90% density-independent mortality (r0=2.0, d0=1.8) bit-for-bit observationally indistinguishable from 0% density-independent mortality (r0=0.2, d0=0.0) at identical equilibrium N* = 100.0.",
+    "proposed_fix": "Scope BIO-10078 to a concrete model system, spatial/temporal scale, and measurable observable, and replace generic 'in-silico screening' with explicit identifiability requirements: (1) require state-space modeling that separates process noise from observation error to eliminate spurious regression-dilution density dependence; (2) mandate experimental density or extrinsic-mortality perturbations (since unperturbed observational time series cannot separate density-independent mortality d0 from intrinsic fecundity r0); and (3) specify quantitative falsification metrics and benchmark datasets in an implemented verifier repository."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_biology#Ecology%2C_evolution%2C_and_paleontology"
+  ]
+}

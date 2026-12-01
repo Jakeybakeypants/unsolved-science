@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10003",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "BIO-10003 asks which selective forces maintain sexual reproduction, but its verification criteria do not require evidence that distinguishes those forces. The repro constructs fecundity-driven and survival-driven models with identical unperturbed recruitment laws and frequency trajectories. Removing one advantage at a time makes the models disagree by 1/6 in next-generation sexual frequency.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-bio-10003-recruitment-masks-selective-forces/verify_bio_10003.py",
+  "spec_issue": {
+    "loophole": "The Life Sciences / Biology question is about causal maintenance, but the tier3_hybrid_lab criteria and protocol_peer_review adapter specify only a review process: reproducible screening followed by lab confirmation or expert review. They do not require a mechanism-discriminating observable or comparison. In the repro, asexual individuals produce 8 offspring on average with survival 1/4. Sexual individuals have baseline fecundity 4 and survival 1/4, and receive a frequency-dependent multiplier of 3 minus twice the sexual frequency, applied either to fecundity or to survival. Both assignments are physically admissible and yield the same expected recruits at every frequency and the same stable interior equilibrium at 1/2. With independent Poisson births and independent survival, even the full unperturbed recruit-count distributions coincide by Poisson thinning. Thus analytical screening plus lab replication of adult recruitment or reproductive-mode frequencies could agree perfectly while failing to distinguish which process offsets the cost of sex. At equilibrium, removing only the fecundity advantage gives next-generation sexual frequencies of 1/3 versus 1/2; removing only the survival advantage reverses the predictions. This is a counterexample to the sufficiency of the written criteria, not a claim that an implemented verifier accepted either model. The title also has no plant restriction despite its Botany & Plant Biology classification, leaving the scope of any accepted mechanism unclear.",
+    "proposed_fix": "Scope each claim to a stated population or taxonomic range, define the sexual and asexual comparators and the maintenance endpoint, and use an evolutionary-biology classification unless the question is explicitly narrowed to plants. For a causal claim under tier3_hybrid_lab, require the protocol_peer_review adapter to record the proposed mechanism, a plausible rival, and a prespecified contrast whose predictions differ, with an uncertainty and decision rule. For this repro, separate counts before and after viability selection identify the demographic components under the stated observation model; a controlled perturbation of the claimed component can test its causal effect on maintenance. Expert review can assess an identification argument or existing evidence, but agreement with an endpoint shared by both mechanisms should count only as a screening milestone, not causal confirmation."
+  },
+  "model_provider": "openai"
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXB-30007",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "summary": "Spec audit of ARXB-30007 (arXiv:2502.07749v1, bacterial genotype-to-phenotype ML). The verification criterion 'objectively beating the public baseline' defines no metric, baseline, causal ground truth or lineage-aware split, so a predictive-accuracy benchmark can be passed with zero causal-feature recovery. A stdlib-only simulation shows this, and also shows a fixed-seed regeneration attack.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-arxb-30007-accuracy-causal-confounding/verify_arxb_30007.py",
+  "spec_issue": {
+    "loophole": "The ARXB-30007 statement says ML phenotype predictors reach high accuracy yet yield falsely identified 'causal' features. The verification block (tier2_simulation / docker_benchmark) only requires a 'fixed-seed benchmark container objectively beating the public baseline'. It specifies no scored quantity, no baseline, no ground-truth causal variant set, no lineage-aware or phylogenetic hold-out, and no hidden-seed requirement. The repro script (stdlib only) builds a clonal population (600 strains, 30 clades) with one causal variant acquired once on an ancestral branch, 40 hitchhiking SNPs on the same branch, clade markers and noise. Findings: (1) 41 columns are identical to the phenotype, each with accuracy 1.000 against a majority baseline of about 0.67, and a model using only a hitchhiker (not the causal column) also scores 1.000; (2) a lineage-only model with the causal and hitchhiker columns deleted still scores above 0.95 held-out accuracy with zero causal features; (3) the top-ranked feature by association is tied among 41 columns, so P(causal) is about 1/41, roughly 2.4%; (4) because the benchmark is fixed-seed, regenerating the data from the public seed gives accuracy 1.000 without using any genomic features. A submission can therefore beat the baseline on accuracy while failing the stated goal of identifying causal mechanisms. The statement is also truncated at 'Relying...'.",
+    "proposed_fix": "Define the scored quantity as causal-feature recovery (precision/recall or AUPRC against simulated ground-truth causal variants), not predictive accuracy. Require a concrete, versioned baseline (e.g. GWAS with phylogenetic correction such as pyseer/treeWAS, plus a tuned lasso/RF) with a numeric margin. Evaluate with lineage-blocked splits and with homoplasy/recombination-broken hitchhikers. Use hidden, freshly drawn seeds at verification time instead of a public fixed seed. Include a negative control in which a lineage-only model must score near-zero on causal recovery. Restore the full truncated problem statement."
+  },
+  "references": [
+    "http://arxiv.org/abs/2502.07749v1"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10077",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "summary": "BIO-10077 does not require validation that separates biological fluctuations from assay error. The counterexample gives two models with genuine variation among genetically identical individuals and identical longitudinal observation laws, but true within-individual temporal variances of 1 and 0.",
+  "date": "2026-11-30",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-bio-10077-phenotype-assay-variance-aliasing/verify_bio_10077.py",
+  "spec_issue": {
+    "loophole": "The published two-stage criterion permits reproducible screening followed by lab confirmation or expert review, but does not require the evidence to distinguish transient biological variation from assay noise. Fix genotype and environment. In both models, each individual has a stable centered Gaussian phenotype component with variance 1. Model A adds an independent centered Gaussian biological fluctuation of variance 1 at each visit and measures without error. Model B has no transient biological fluctuation and instead adds independent centered Gaussian assay error of variance 1. With one assay per visit, the models induce exactly the same joint Gaussian law for any number of visits: variance 2 per observation and covariance 1 across visits of the same individual. Yet their true cross-visit phenotype correlations are 0.5 and 1. Reproducing those observed statistics in a lab cannot confirm which mechanism generated them. This is a counterexample to the sufficiency of the published criteria, not a claim about what a deployed verifier accepts.",
+    "proposed_fix": "Require submissions to define the phenotype, time horizon, and persistence quantity they seek to explain, such as population variance or within-individual temporal variance. For a claim about within-individual dynamics, require a design that can distinguish the claimed biological variation from measurement error under stated assumptions. For example, calibrated technical replicates of the same biological state yield replicate covariances of 2 and 1 in the counterexample if assay errors are independent. If errors may be shared, require controls or another justified way to estimate shared error. Do not treat reproduction of a non-identifying observation law as mechanism confirmation."
+  }
+}

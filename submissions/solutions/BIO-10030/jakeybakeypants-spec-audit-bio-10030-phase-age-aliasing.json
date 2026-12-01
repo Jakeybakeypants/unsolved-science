@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10030",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "summary": "BIO-10030 cites CLOCK as evidence of timekeeping but does not distinguish circadian phase from elapsed developmental time. In a noiseless synthetic example, an age decoder calibrated on one 24-hour cycle misses every second-cycle age by 24 hours. Even the optimal phase-only decoder has a 12-hour RMSE across the two equally sampled cycles.",
+  "date": "2026-11-30",
+  "spec_issue": {
+    "loophole": "The two-stage review criterion does not define which time variable either stage must validate. A submission could reproducibly demonstrate circadian phase and independently confirm that phase readout without testing whether the system distinguishes elapsed times since developmental onset. In the counterexample, each of 24 exact phase readouts corresponds to two equally represented developmental ages 24 hours apart. Thus even perfect phase measurement does not identify elapsed age. This is an ambiguity in the written criterion, not an exploit of an implemented verifier.",
+    "proposed_fix": "Specify whether the target is periodic phase, elapsed time from a defined developmental onset, or both, and require both validation stages to assess the same target. For elapsed-time claims, preregister the onset reference, observation window, permitted inputs, error metric, and pass threshold. If the claimed window spans multiple periods, include held-out observations at matched phases but different elapsed ages and compare against a phase-only baseline. For shorter windows, limit the conclusion to the tested window and its stated synchronization conditions."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_biology#Other"
+  ]
+}

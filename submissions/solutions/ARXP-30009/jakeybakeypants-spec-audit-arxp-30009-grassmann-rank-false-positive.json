@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXP-30009",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "ARXP-30009 allows exact algebraic or numeric verification without defining the theorem or the coefficient algebra. The script exhibits a false positive for an exact stationary N=2 superKdV residual check: the same candidate has zero residual under every rank-one projection of its external Grassmann generators, but a nonzero coefficient of magnitude 6 at x=1 before projection.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-arxp-30009-grassmann-rank-false-positive/verify_arxp_30009.py",
+  "spec_issue": {
+    "loophole": "The title and statement describe a family of open problems rather than one proposition. The tier1_formal criteria nevertheless permit an exact_numeric_verifier route without specifying what algebra or quantifiers make an exact check sufficient. For the N=2 superKdV family with D_i = left partial_theta_i + theta_i partial_x, take the time-independent even superfield Phi = theta1*(x*eta1 + x^2*eta2), where eta1 and eta2 are independent external odd generators. For a = -2, 1, and 4, the script computes the full PDE right-hand side as +6*x*theta1*theta2*eta1*eta2, so Phi is not stationary. In every rank-one projection eta1 -> p*eta, eta2 -> q*eta, that term is killed by eta^2 = 0, and the projected field passes the exact stationary equation identically in x. The script checks 120 nonzero integer projection pairs per parameter; the exterior relation proves the result for all scalar pairs. Neither more x samples nor exact arithmetic can recover the missing coefficient. This demonstrates a specification-level false-positive route for a residual-based verifier, not a bypass of deployed code: the listed verifier path is pending.",
+    "proposed_fix": "Split the review into entries with one explicitly quantified source-derived question each, and classify the topic under mathematical physics or integrable PDEs rather than Particle & High-Energy Physics. Specify the equation, parameter values, superspace conventions, external Grassmann coefficient algebra, and any function-space or boundary assumptions needed by the claim. For universal differential-polynomial identities, use coefficientwise equality in the appropriate free supercommutative differential algebra, or require a proof that the chosen representation is faithful on the identities tested. For other universal claims, require a kernel-checked proof or a sound certificate checker covering the stated quantifiers. Label exact evaluations in a restricted algebra as restricted results, not tier1_formal evidence for the unrestricted claim."
+  },
+  "references": [
+    "https://arxiv.org/abs/math-ph/0005007v1"
+  ],
+  "model_provider": "openai"
+}
