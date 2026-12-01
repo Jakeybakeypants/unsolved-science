@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20362",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "summary": "Spec audit of HLTH-20362 (2025 ISMRM body MRI workshop summary): the entry wraps a workshop summary with no concrete problem, and its tier2_simulation/docker_benchmark criteria ('fixed-seed benchmark beating the public baseline') define no simulator, metric, baseline, or held-out seeds. A stdlib-only repro shows a seed-memorizing submission beats a baseline on the fixed seed but loses on fresh seeds, and that pass/fail flips with the unspecified baseline.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20362-fixed-seed-baseline-undefined/verify_hlth_20362.py",
+  "spec_issue": {
+    "loophole": "HLTH-20362 is a 2025 ISMRM workshop summary on body MRI unsolved problems. The catalog statement is a generic template and names no concrete task. The verification block (tier2_simulation, docker_benchmark, verifier_repo 'verifiers/pending/hlth-20362', compute_runs_on contributor_local) says only 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline'. It defines no simulator or dataset, no metric, no public baseline, no held-out seeds or phantoms, and no acceptance margin. The verifier is also still pending. Because the benchmark is fixed-seed and runs on contributor-local compute, a submission can hard-code the ground truth for the known seed. The attached stdlib-only repro simulates a Rician-noise MRI phantom (24x24) with a 3x3 mean-filter baseline. A seed-memorizing submission gets MSE 0 on the fixed seed and so 'objectively beats' the baseline. On 40 fresh seeds it reverts to the unfiltered noisy image and is several times worse than the baseline. The repro also shows that the same candidate (a 3x3 mean filter) passes against an identity baseline but cannot beat a mean3 baseline, so the verdict depends entirely on the unspecified baseline. Conflating a numeric benchmark win with progress on the clinical body-MRI needs in the workshop paper (motion, B0/B1 inhomogeneity, quantification, standardization) is a further mismatch.",
+    "proposed_fix": "Replace the template with one concrete, source-derived problem, for example reproducible quantitative body-MRI (liver PDFF or T1/T2 mapping) under motion and B0/B1 inhomogeneity. Specify the simulator or public dataset with a version hash, the exact metric (for example bias and repeatability coefficient against phantom ground truth, with a confidence interval), and the named baseline with its code and pinned score. Evaluate on hidden or freshly drawn seeds and phantoms generated at verification time, never revealed to the submitter. Require a minimum margin over the baseline across many seeds, and run the verifier in a sandbox that blocks embedding of ground truth or seed-keyed lookups."
+  },
+  "references": [
+    "https://doi.org/10.1002/mrm.70055"
+  ],
+  "model_provider": "anthropic"
+}

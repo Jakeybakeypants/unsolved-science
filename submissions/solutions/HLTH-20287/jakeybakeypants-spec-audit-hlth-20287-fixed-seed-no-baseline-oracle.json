@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20287",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20287 (1991 study of anesthetic gas contamination in operating rooms). The tier2_simulation/docker_benchmark criterion ('fixed-seed benchmark container objectively beating the public baseline') names no baseline, scenario generator, metric, gas, room or ventilation parameters, and the verifier is only a pending stub. A stdlib-only repro shows that a candidate which memorises the fixed seed's leak schedule beats a constant-ventilation baseline at an identical ventilation budget, but is worse on fresh seeds.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20287-fixed-seed-no-baseline-oracle/verify_hlth_20287.py",
+  "spec_issue": {
+    "loophole": "HLTH-20287 is derived from a 1991 paper on measured waste anesthetic gas contamination in operating rooms. It is paired with tier2_simulation / docker_benchmark and the criterion 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline', while verifier_repo is only 'verifiers/pending/hlth-20287'. Three defects follow. (1) No 'public baseline' is defined, and neither are the agent (N2O, halogenated agents), the exposure metric (TWA vs peak vs ceiling), the limit, the room volume, the scavenging system or the leak-event model. The pass/fail verdict is therefore arbitrary. (2) The 'fixed-seed' wording allows overfitting. In a well-mixed room model with 6 random 10-minute leak events per 8-hour shift and a constant 15 ACH baseline, a candidate that hard-codes the fixed seed's leak windows (high ventilation during them, low otherwise, with exactly the same mean ventilation) cuts TWA concentration by more than 50% on the benchmark seed. The same candidate has a higher mean TWA than the baseline on 499 fresh seeds and beats it on only a small minority of them. A fixed-seed 'objectively beats baseline' check cannot tell real improvement from memorisation. (3) The source is an empirical measurement/survey study with no simulator, so the tier2 simulation tier is mismatched. The simulator itself is the contributor's own unspecified model, so no result is tied to real OR measurements. The repro script prints the fixed-seed and fresh-seed numbers.",
+    "proposed_fix": "Replace the generic criterion with a concrete specification. Fix the simulator (a multi-zone mass-balance model with stated V, ACH, scavenging efficiency and leak-event distribution) and publish a named baseline policy with its code hash. Define one primary metric, e.g. 8-hour TWA of N2O and halogenated agent against the stated occupational limit, plus a peak metric. Evaluate on a hidden, freshly drawn seed set of at least several hundred scenarios and require a paired statistical test (confidence interval excluding zero) against the baseline, with a ventilation or energy budget constraint. Forbid access to the generator seed and event schedule. Alternatively, reclassify the problem as an empirical measurement or data-validation tier calibrated against the source paper's measured concentrations."
+  }
+}

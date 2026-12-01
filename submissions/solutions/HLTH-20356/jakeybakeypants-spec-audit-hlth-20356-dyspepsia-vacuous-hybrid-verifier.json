@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20356",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20356 (functional non-ulcerative dyspepsia review, 2004). The catalog statement is a generic template with no concrete problem. The tier3_hybrid_lab / protocol_peer_review verifier points at a pending, empty repo, and its criteria contain no endpoint, threshold, dataset, comparator or multiplicity control. A stdlib-only script shows noise-only screening passes the stated criteria.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20356-dyspepsia-vacuous-hybrid-verifier/verify_hlth_20356.py",
+  "spec_issue": {
+    "loophole": "HLTH-20356 has no formalized problem, and its verification block cannot reject anything. (1) The statement is a template ('Ready for anti-loophole formalization') that names no question from the 2004 review. It does not say which of the disputed issues is targeted, such as Helicobacter pylori eradication, prokinetic or acid-suppressant efficacy, or the definition of 'functional' dyspepsia. The 2004 definition also predates the Rome III (2006) and Rome IV (2016) redefinitions into postprandial distress and epigastric pain subtypes, and no diagnostic standard is pinned. (2) The criteria ('Two-stage validation: reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review') contain zero digits and none of 22 checked required elements: endpoint, threshold, dataset, cohort, placebo or control arm, sample size, alpha, multiplicity correction, or preregistration. The verifier_repo is 'verifiers/pending/hlth-20356', so no executable check exists. (3) Tier mismatch: 'lab confirmation' is unspecified for a clinical syndrome that is not a wet-lab assay. The adapter protocol_peer_review is human judgement, and the 'or expert review' branch makes stage 2 satisfiable without any experiment. The attached script shows two consequences. 'Reproducible in-silico screening' is satisfied by a fixed-seed rerun, which gives bit-identical output, on pure noise. Screening 100 independent noise features against 40 patients yields a nominally significant (p<0.05) hit in about 99% of null datasets (analytic 1-0.95^100 = 0.9941). With no comparator defined, an inert agent with an assumed placebo response of about 35% (illustrative, from the functional-dyspepsia trial literature) exceeds a 30/100 'response' bar with probability about 0.86. A null submission can therefore satisfy both stages.",
+    "proposed_fix": "Replace the template statement with one concrete, falsifiable question from the source review, for example the effect of a named intervention on a named primary endpoint in Rome IV-defined functional dyspepsia. Pin the diagnostic criteria and version. Specify a public dataset or preregistered cohort, a primary endpoint, the placebo or comparator arm, sample size, alpha, effect-size threshold and multiple-testing correction. Require an out-of-sample or held-out evaluation with seeds not known to the submitter, rather than a fixed-seed rerun. Replace the 'or expert review' branch with an explicit rubric and a named independent reviewer count. Either implement the verifier in verifiers/hlth-20356 or reclassify the problem as human-review-only rather than tier3_hybrid_lab with a pending verifier."
+  },
+  "references": [
+    "https://openalex.org/W2430030980"
+  ]
+}

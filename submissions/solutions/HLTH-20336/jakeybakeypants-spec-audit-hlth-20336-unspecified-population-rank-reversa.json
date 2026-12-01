@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20336",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "HLTH-20336 leaves the evaluation population unspecified. An exact calculation for a prevalence-estimation benchmark shows that the same estimator reduces mean squared error by 75% at 50% prevalence and incurs 9.14 times the baseline error at 10% prevalence. The ranking reverses under a change to the data-generating process alone.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20336-unspecified-population-rank-reversa/verify_hlth_20336.py",
+  "spec_issue": {
+    "loophole": "The broad medicine title and the Health Sciences classification under Epidemiologic Methods & Study Design leave the estimand and target population open. The tier2_simulation criterion requires beating a public baseline, but the supplied docker_benchmark specification points to a pending verifier path and gives no authoritative data-generating process or population weights. Two plausible reproducible benchmarks within the listed subfield can therefore reach opposite decisions even if they use the same sample size, estimand, loss, baseline and candidate. The reproduction enumerates the exact binomial sampling distribution for 20 observations. Shrinking the sample prevalence halfway toward 0.5 lowers MSE from 0.012500 to 0.003125 at true prevalence 0.50 and raises MSE from 0.004500 to 0.041125 at true prevalence 0.10. The difference survives exact averaging over every possible sample, so fixing a random seed cannot resolve it. This demonstrates an ambiguity in the published criteria using an illustrative benchmark.",
+    "proposed_fix": "Define one concrete epidemiologic problem with a named estimand and target population. Publish a versioned verifier that controls the simulation scenarios, their weights, the baseline implementation, the loss and the minimum improvement required to pass. Where the scientific claim covers several population regimes, report scenario-level results and specify in advance any maximum allowable degradation per regime. Have the verifier compute both candidate and baseline scores on the same verifier-controlled cases."
+  },
+  "model_provider": "openai"
+}

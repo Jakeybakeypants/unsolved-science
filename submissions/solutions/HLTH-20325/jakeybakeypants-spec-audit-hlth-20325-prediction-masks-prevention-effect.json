@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20325",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions.Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The iodine-deficiency prevention criterion does not distinguish predicting observed disease risk from estimating disease prevented by an intervention. In a deterministic counterexample allowed by the written criterion, a predictor beats a constant-risk baseline by 6.25% on Brier loss while identical observed records are compatible with a 28-percentage-point risk reduction, no effect, or a 14-point increase. The artifact demonstrates a specification ambiguity, not a pass against the pending verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20325-prediction-masks-prevention-effect/verify_hlth_20325.py",
+  "spec_issue": {
+    "loophole": "The Health Sciences / Endocrinology & Metabolism classification fits the title, but the title is about prevention and the tier2_simulation criterion for the docker_benchmark adapter specifies only reproducibility and a public-baseline win. It does not require an intervention, comparator, causal estimand, or score tied to prevention. The artifact supplies a deterministic benchmark consistent with that wording: among 1,000 people per observed policy group, a synthetic binary disease endpoint occurs in 30% without and 10% with the policy. Predicting those group risks beats a constant 20% baseline on Brier loss, 0.150 versus 0.160. Three potential-outcome populations produce exactly the same observed records but give universal-policy versus no-policy risk differences of -28, 0, and +14 percentage points. Even assuming the policy cannot harm any individual leaves the benefit and null worlds indistinguishable. Neither exact reproducibility nor containerization can recover the missing counterfactual information. The benchmark is a counterexample to the written criterion, not a claim about the pending adapter's implementation.",
+    "proposed_fix": "State one prevention task with a target population, intervention and comparator, prespecified disease endpoint and follow-up, and an explicit causal risk-difference estimand. Keep tier2_simulation for a simulation milestone only: have the evaluator generate held-out scenarios with known interventional risks, including observationally indistinguishable scenarios unless the input includes identifying information. Where the effect is identified, score causal estimation error against a named baseline and prespecified tolerance; where it is not, require valid bounds or an explicit non-identification result rather than a point estimate. Require separate empirical evidence from a randomized or otherwise justified causal design before treating simulation success as verification of real-world prevention."
+  },
+  "references": [
+    "https://doi.org/10.14341/probl200753631-33"
+  ],
+  "model_provider": "openai"
+}

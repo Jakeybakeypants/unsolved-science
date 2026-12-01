@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20374",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20374 ('Unsolved problems of vascular anastomoses'): the statement and verification criteria are catalog template text with no problem-specific content or quantitative acceptance test. The tier3_hybrid_lab tier, protocol_peer_review adapter, contributor_local compute and pending verifier repo are mutually inconsistent, and the disjunctive stage 2 lets expert opinion replace lab confirmation.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20374-template-criteria-no-checkable-clai/verify_hlth_20374.py",
+  "spec_issue": {
+    "loophole": "(1) The statement and criteria contain no term from the title (vascular, anastomoses). Swapping in any unrelated title leaves the criteria byte-identical, so they cannot discriminate between a real contribution and a content-free one. The title is also plural ('problems') and names no single, well-posed open question. (2) The criteria contain zero numeric thresholds, metrics, datasets, sample sizes or seeds. 'Reproducible in-silico / analytical screening' defines no model, observable or pass condition. (3) Stage 2 is the disjunction 'experimental lab confirmation or expert review', so 2 of 4 admissible pathways need no experiment. This degrades the hybrid-lab tier to subjective opinion. (4) Tier/adapter/runtime mismatch: tier3_hybrid_lab implies a wet-lab stage, but compute_runs_on is contributor_local and the adapter is protocol_peer_review, which is human review and cannot run an in-silico stage. verifier_repo is verifiers/pending/hlth-20374, so no executable verifier exists. In the repro, a content-free text that merely contains the stage keywords scores at least as high as a genuine domain-specific submission.",
+    "proposed_fix": "Replace the template with one concrete, single-claim problem derived from the source article, for example a defined anastomosis outcome (patency or stenosis rate at a fixed follow-up) in a specified model or cohort. Give explicit numeric acceptance thresholds, a named public dataset or simulation spec with fixed seeds and a reference implementation, and a pre-registered lab protocol with an independent-lab attestation field. Make stage 2 conjunctive, or relabel the tier as expert-review-only. Align tier, adapter and compute_runs_on, and move the verifier out of 'pending' before the entry is listed as verifiable."
+  },
+  "references": [
+    "https://doi.org/10.24022/0236-2791-2017-59-6-363-367"
+  ]
+}

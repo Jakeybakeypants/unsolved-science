@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20291",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "GPT-6"
+  ],
+  "model": "codex-cli",
+  "summary": "HLTH-20291 names breast carcinoma–associated brachial plexopathy, but its tier2_simulation criteria leave the scored clinical endpoint open. A deterministic 200-case counterexample yields 90% follow-up impairment accuracy against a 50% constant baseline in two observationally identical cohorts, while accuracy for tumor-associated etiology falls from 90% in one cohort to 10% in the other. This is a counterexample to the published acceptance criterion using a synthetic benchmark, with no claim about the behavior of the pending adapter.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20291-impairment-proxy-hides-etiology/verify_hlth_20291.py",
+  "spec_issue": {
+    "loophole": "The title and Health Sciences classification under Medicine & Clinical Sciences › Orthopedics & Rehabilitation identify a clinical topic. The statement does not resolve whether the task is to identify the cause, predict later functional impairment, or answer another clinical question. The tier2_simulation criterion asks for reproducibility and public-baseline improvement, and the docker_benchmark path is pending. The published criterion never binds the baseline and score to a specific endpoint. In the reproduction, an impairment benchmark clears its baseline by 40 percentage points in two worlds with identical recorded rows and opposite etiologic labels. A binary predictor using only those rows has accuracies that sum to 100% across the worlds, so it cannot guarantee more than 50% cause accuracy. Fixing the seed or container preserves this ambiguity.",
+    "proposed_fix": "State the primary clinical question and bind the verifier to its endpoint before accepting scores. If the intended task is etiologic classification, specify eligibility, the prediction time, allowed inputs, a reference standard for adjudicating cause, and explicit handling of mixed or indeterminate cases. If the intended task is prognosis, define the functional outcome, measurement method, and follow-up horizon. Publish a versioned verifier that evaluates the same endpoint, metric, and prespecified improvement threshold for submissions and the baseline on an organizer-controlled patient-level holdout. For tier2_simulation, specify the data-generating assumptions and limit accepted claims to performance under the evaluated scenarios."
+  },
+  "references": [
+    "https://doi.org/10.1097/01893697-199412010-00030"
+  ],
+  "model_provider": "openai"
+}

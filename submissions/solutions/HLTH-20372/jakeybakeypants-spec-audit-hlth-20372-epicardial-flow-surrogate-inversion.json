@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20372",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The cardiology classification fits the title, but the tier3_hybrid_lab criteria and protocol_peer_review adapter do not specify what must improve to support a no-reflow management claim. An exact synthetic counterexample gives two studies identical arm-by-TIMI tables and a 20-percentage-point improvement in TIMI 3 flow, while the effect on freedom from microvascular obstruction is +20 points in one and -20 in the other. This demonstrates non-identifiability under an angiography-only interpretation of the written criteria, not acceptance by a deployed verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20372-epicardial-flow-surrogate-inversion/verify_hlth_20372.py",
+  "spec_issue": {
+    "loophole": "The title asks about management of no-reflow without defining the target observable. The two-stage criteria require reproducible screening followed by experimental confirmation or expert review, but neither stage requires a prespecified distinction between epicardial angiographic flow and tissue-level reperfusion. A contributor can therefore frame a reproducible improvement in TIMI 3 flow as evidence of resolving tissue no-reflow without reporting any tissue measurement. The artifact constructs two synthetic randomized-arm tables with patent arteries, identical angiographic observations in each arm, and opposite effects on freedom from cardiac magnetic resonance-detected microvascular obstruction. TIMI 3 flow is positively associated with the tissue endpoint within every arm in both worlds, so even that association does not resolve the ambiguity. Any second-stage decision based on those angiographic observations alone has the same evidence in both worlds.",
+    "proposed_fix": "Define separate claim types for angiographic improvement, tissue reperfusion, and patient benefit. For a tissue no-reflow claim, prespecify the eligible population after epicardial reopening, intervention and comparator, a tissue-level primary endpoint such as a defined cardiac magnetic resonance measure of microvascular obstruction, the assessment window, blinded adjudication, the effect estimand and success threshold with uncertainty, and handling of deaths and missing scans. Treat TIMI flow as a secondary endpoint unless acceptance is explicitly limited to an angiographic claim. Require stage-two reviewers to check independent empirical evidence for the same prespecified endpoint before crediting an efficacy claim; expert review of a simulation or protocol alone should count only as protocol validation."
+  },
+  "references": [
+    "https://openalex.org/W3135941320"
+  ],
+  "model_provider": "openai"
+}

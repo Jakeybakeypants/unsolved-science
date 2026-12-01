@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20366",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20366 (recurrent stroke in atrial fibrillation): the entry states no concrete problem or endpoint, so 'recurrent stroke' is undefined under competing mortality. A stdlib simulation shows one dataset gives no effect, a ~33% stroke reduction, or a ~70% harm increase depending on the estimator, and a mortality-raising arm can appear to reduce stroke.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20366-af-stroke-undefined-endpoint-compet/verify_hlth_20366.py",
+  "spec_issue": {
+    "loophole": "HLTH-20366 has a generic catalog statement ('Peer-reviewed open frontier ... Ready for anti-loophole formalization') that contains no concrete problem, population, intervention, or endpoint. 'Recurrent stroke' is never defined (ischemic vs any stroke, time horizon, ascertainment, handling of death). Death is a competing risk in AF stroke survivors, so the verdict depends on the estimator. In the repro, two arms have the same stroke hazard (0.08/yr) and differ only in death hazard (0.05 vs 0.25/yr). At 5 years, naive 1-KM with death censored is 0.330 in both arms (no effect). Cumulative incidence is 0.294 vs 0.196, a ~33% apparent stroke reduction for the arm that kills more patients. The stroke-or-death composite rises from 0.478 to 0.808. A submission can therefore claim a 'recurrent stroke reduction' that is purely a mortality artifact. Verification is also mismatched: tier3_hybrid_lab / protocol_peer_review with the criteria 'in-silico screening followed by experimental lab confirmation or expert review' do not fit a clinical epidemiology question with no wet-lab assay. The verifier_repo is a pending stub, no acceptance threshold or dataset is given, and the result is left to subjective expert review.",
+    "proposed_fix": "Replace the generic template with a formal problem. Fix the population (AF patients with a prior ischemic stroke on guideline anticoagulation). Define the primary endpoint as adjudicated recurrent ischemic stroke, with a fixed horizon (e.g. 1 and 5 years). Require the Aalen-Johansen cumulative incidence with death as a competing event, and require cause-specific hazards and the composite of stroke, systemic embolism, or death to be reported alongside it. Require a pre-registered analysis plan, a named public dataset or trial emulation, and a numeric acceptance threshold with confidence intervals. Drop the 'experimental lab confirmation' wording, or move the problem to a tier and adapter that match an observational or trial-emulation verifier. Supply a real verifier in verifiers/pending/hlth-20366 that rejects any benefit claim where all-cause mortality or the composite worsens."
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20297",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "HLTH-20297 covers environmental and occupational health and requires a reproducible simulation or fixed-seed container to beat a public baseline. The criteria leave the scientific target unspecified. An exact synthetic counterexample shows that predicting illness from exposure can reduce Brier loss by 25% in two observationally identical populations whose intervention risk differences are 50 and 0 percentage points.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20297-prediction-masks-causal-ambiguity/verify_hlth_20297.py",
+  "spec_issue": {
+    "loophole": "The broad title and catalog statement leave both prediction and causal inference open as interpretations of environmental influence. The tier2_simulation criteria name a docker_benchmark at a pending path and require beating a public baseline, while leaving the estimand, reference data, score, and baseline unspecified. In one benchmark permitted by that wording, a predictor lowers exact Brier loss from 1/4 to 3/16. Two models have exactly the same observed exposure–illness distribution and therefore yield the same improvement. Setting exposure changes illness risk by 50 percentage points in one model and by zero in the other. The distinction persists with unlimited observational data and fresh seeds. The script demonstrates the ambiguity in the published criteria using a synthetic benchmark.",
+    "proposed_fix": "Choose a specific exposure, outcome, population, and time horizon, then state whether success means predicting illness or estimating an intervention effect. Publish the data or simulator, baseline, scoring metric, and acceptance threshold in the adapter specification. For a causal simulation task, define the intervention contrast, specify what information makes it identifiable, and score effect estimates against interventional ground truth across scenarios that include confounded and causal exposure associations."
+  },
+  "model_provider": "openai"
+}

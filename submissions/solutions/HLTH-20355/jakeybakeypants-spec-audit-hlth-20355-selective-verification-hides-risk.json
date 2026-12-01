@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20355",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12 standard library"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The cardiology entry does not require outcome ascertainment in test-negative patients. A synthetic 1,000-patient counterexample gives identical reviewer-visible records and 96% verified-case sensitivity in two worlds, while the full-cohort 12-month event risk after a negative test is 1.500% versus 18.125%.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20355-selective-verification-hides-risk/verify_hlth_20355.py",
+  "spec_issue": {
+    "loophole": "For 'Syncope and bundle branch block: an unsolved problem,' a clinically relevant question is whether a negative index test rules out subsequent symptom-correlated high-grade atrioventricular block. The tier3_hybrid_lab entry uses protocol_peer_review, but the published criteria require only reproducible screening followed by lab confirmation or expert review. They do not define the clinical endpoint or require reference outcome ascertainment across index-test strata. In the synthetic audit, all 200 positive patients but only 100 of 800 negative patients have an adjudicated 12-month endpoint. Reporting only verified patients yields 96% sensitivity and a 5% event rate among verified negatives in both worlds. The 700 unverified negatives can contain either 7 or 140 events without changing a single reviewer-visible record, yielding full-cohort negative-test risks of 1.500% and 18.125%, on opposite sides of an illustrative 5% cutoff. The sharp bounds without missingness assumptions are 0.625% to 88.125%. This is a specification-level counterexample, not a claim that a deployed verifier accepts the result or that 5% is a clinical standard. Expert review of the same records cannot distinguish the two worlds.",
+    "proposed_fix": "For a rule-out claim, preregister the eligible population, index test and cutoff, intended management and monitoring strategy, 12-month rhythm endpoint, adjudication rules, and a clinically justified maximum post-negative risk. Require comparable reference follow-up in both index-test strata with adjudication blinded to the index result, or a prespecified probability-sampling design with known verification probabilities and design-based inference. Report ascertainment by stratum, handle loss to follow-up and competing events explicitly, and require the prespecified upper uncertainty bound for post-negative risk to meet the target under the stated missing-outcome sensitivity analysis. For this clinical endpoint, expert review should assess the adequacy of human outcome evidence, not substitute for missing outcomes."
+  },
+  "model_provider": "openai"
+}

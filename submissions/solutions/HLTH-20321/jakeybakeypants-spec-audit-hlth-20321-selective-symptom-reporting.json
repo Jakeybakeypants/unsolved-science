@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20321",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "A deterministic 100-person palliative symptom benchmark shows that withholding half the follow-up outcomes raises the reported relief rate from 60% to 90% without changing any patient's outcome. The identical candidate reports are compatible with full-cohort relief rates from 45% to 95%, so they do not identify whether the candidate beats the baseline.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20321-selective-symptom-reporting/verify_hlth_20321.py",
+  "spec_issue": {
+    "loophole": "The Health Sciences classification is plausible, but the broad palliative-treatment title and catalog statement do not select a population, intervention, comparator, or clinical endpoint. The tier2_simulation criteria require reproducible outperformance, but neither those criteria nor the docker_benchmark adapter name specify an evaluator-owned denominator or how missing outcomes are scored. Under a complete-case symptom-relief metric not excluded by the criteria, a submission that controls which assessments it returns can report 45/50 (90%) against a fully observed baseline of 60/100 (60%) with no change in any patient outcome. The same reports also admit a completion with 45/100 relief, where 15 patients lose relief and none gain it, and another with 95/100 relief. Fixing a seed or reproducing the run does not resolve this ambiguity. This demonstrates a defect in the written acceptance criteria, not a bypass of an implemented verifier; the listed verifier path is pending.",
+    "proposed_fix": "Narrow the title and statement to a specific palliative-care question. Prespecify the target population, comparator, symptom instrument, clinically meaningful relief threshold, follow-up time, and target estimand, including the handling of death and unavailable assessments. In simulation, have the evaluator own cohort IDs and score baseline and candidate on the same full cohort against evaluator-held outcomes; reject omitted or duplicate IDs rather than letting a submission change the denominator. If outcomes are genuinely unavailable, prespecify identification assumptions and a missing-data sensitivity rule; if claiming superiority without such assumptions, require the candidate's lower bound to exceed the baseline's upper bound. Publish the scoring contract, baseline, and missing-output rejection test before awarding credit. Treat a tier-2 pass as evidence about the specified simulation, not as verification of clinical benefit."
+  },
+  "references": [
+    "https://doi.org/10.36740/wlek201906101"
+  ],
+  "model_provider": "openai"
+}

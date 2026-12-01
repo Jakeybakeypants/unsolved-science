@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20371",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The tier3_hybrid_lab criteria do not specify what evidence can establish a causal treatment claim under protocol_peer_review. An exact synthetic traumatic brain injury example produces the same full observed treatment–recovery distribution and the same +20 percentage-point association under two models with causal effects of +20 and −10 percentage points. Reproducing the association in an independent cohort under the same assignment process cannot resolve even the sign of the effect.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20371-tbi-effect-sign-ambiguity/verify_hlth_20371.py",
+  "spec_issue": {
+    "loophole": "The Health Sciences classification in Neurology & Neurosurgery fits the title, but 'Unsolved Problems of Brain Trauma' and the catalog statement do not select a claim or distinguish predictive from causal success. The tier3_hybrid_lab criterion requires reproducible screening followed by 'experimental lab confirmation or expert review'; for the protocol_peer_review route, it does not require an identification check before a treatment claim can count as validated. A submission can reproduce a treated-versus-untreated recovery contrast and present expert review of that analysis as second-stage evidence for efficacy, without any stated criterion requiring the data to distinguish association from intervention effect. The artifact constructs two synthetic models with treatment overlap in each latent prognostic stratum. Their four observed treatment–outcome cell probabilities match exactly, yet intervening on treatment changes six-month recovery by +20 percentage points in one model and −10 in the other. Thus even exact observational replication cannot verify the efficacy claim. This is a counterexample to the sufficiency of the published criteria, not a claim that the pending verifier was run or that any reviewer would approve it.",
+    "proposed_fix": "Split the umbrella entry into claim-specific tasks and label each endpoint as predictive, descriptive, or causal. For a clinical efficacy task, preregister eligibility, treatment and comparator, assignment time, the six-month recovery endpoint including how deaths and missing outcomes are handled, the causal estimand, and the effect and uncertainty thresholds for validation. Require randomized human outcome data or a prespecified identification strategy with explicit assumptions and sensitivity analysis for residual confounding. Make protocol_peer_review check those requirements explicitly: expert approval of reproducibility is not a substitute for identifying evidence, and replication under the same observational assignment process does not establish efficacy. Record such results as observational evidence unless they satisfy the causal evidence gate."
+  },
+  "references": [
+    "https://doi.org/10.4103/0028-3886.288988"
+  ],
+  "model_provider": "openai"
+}

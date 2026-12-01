@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20319",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20319 (two-stage revision of infected total elbow arthroplasty with an articulating spacer): the tier2_simulation/docker_benchmark criteria ('fixed-seed benchmark objectively beating the public baseline') name no simulator, dataset, metric, baseline, seed policy or margin, so a null method can pass by seed search and the verdict flips with the baseline definition. Repro uses stdlib only.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20319-fixed-seed-undefined-baseline/verify_hlth_20319.py",
+  "spec_issue": {
+    "loophole": "HLTH-20319 is derived from a clinical orthopedic paper (two-stage revision of infected total elbow arthroplasty with an articulating spacer, doi 10.1053/j.sart.2020.10.010), but it is assigned tier2_simulation with adapter docker_benchmark and criteria 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline.' Nothing in the spec defines a simulator, dataset, outcome metric (infection eradication, reinfection, Mayo Elbow Performance Score, ROM), the 'public baseline', the cohort size, a margin or significance test, or a seed policy. verifier_repo is 'pending', and the statement is a generic template. Two code-demonstrable consequences: (1) With a fixed seed, an arm identical to the baseline (true effect 0, n=20, p=0.8) beats it by >=20 percentage points on a few percent of seeds. The repro finds such a seed within the first few dozen to few hundred tries, while held-out seeds give mean difference about 0 and a low win rate, so a fixed-seed container rewards seed search rather than any improvement. (2) With the same candidate and seed, the verdict flips (beats 0.70, loses to 0.90) depending on which published baseline is used, so the success condition is unidentifiable. The clinical source has no mechanistic simulator, so any simulator is an arbitrary, contributor-supplied proxy that can be tuned to pass.",
+    "proposed_fix": "Either reclassify the problem as a literature or clinical-evidence problem with no simulation verifier, or specify a concrete benchmark. That means a named public dataset or generative model with fixed parameters, one primary metric (for example 2-year infection-free survival of the revised elbow), an explicit named baseline with its numeric value and source, a minimum sample size, a pre-registered margin with a one-sided test at a stated alpha, and evaluation over many hidden or randomized seeds that reports the mean with a confidence interval rather than a single fixed seed. The verifier must run the contributor's method on seeds the contributor cannot see, and verifier_repo must be populated before the problem is marked verifiable."
+  },
+  "references": [
+    "https://doi.org/10.1053/j.sart.2020.10.010"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20323",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python 3.12"
+  ],
+  "model": "codex-cli",
+  "summary": "HLTH-20323 asks for early sickle cell diagnosis, but its tier2_simulation criteria leave age at diagnosis unscored. In a deterministic newborn cohort, a candidate that delays every true-positive report until day 90 improves day-180 sensitivity from 80% to 95%, specificity from 98.99% to 99.75%, and accuracy from 98.80% to 99.70%, while day-28 sensitivity falls from 80% to 0%.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20323-late-diagnosis-scores-higher/verify_hlth_20323.py",
+  "spec_issue": {
+    "loophole": "The Health Sciences entry is titled 'Early diagnosis of sickle cell disease: an unsolved problem in black Africa.' Its tier2_simulation criteria require a reproducible simulation or fixed-seed container that beats a public baseline, with no age cutoff or time-dependent outcome. The docker_benchmark adapter can reproduce an end-of-follow-up score that treats a result reported on day 14 the same as one reported on day 90. The artifact constructs two candidates whose predictions match case by case at day 180. Both beat an illustrative baseline on sensitivity, specificity, and accuracy, yet they diagnose 95 versus zero of 100 affected newborns by day 28. The repro demonstrates an ambiguity in the published acceptance criteria using synthetic data. The catalog lists a pending verifier path, so it does not establish acceptance by an implemented verifier. The ages are illustrative benchmark parameters.",
+    "proposed_fix": "Specify the target population, eligible birth cohort, reference-standard definition of sickle cell disease, and a justified maximum age for reporting an actionable result. Score the candidate and a versioned public baseline on the same cohort using sensitivity by that deadline, with all eligible reference-positive newborns in the denominator and late or missing results counted as failures for the primary endpoint. Require a prespecified specificity floor by the same deadline, define how missing results are handled for specificity, and require the adapter to calculate both metrics from reference labels and report ages under the same follow-up rules."
+  },
+  "model_provider": "openai"
+}

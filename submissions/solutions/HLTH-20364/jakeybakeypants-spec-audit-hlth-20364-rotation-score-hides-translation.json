@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20364",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python 3.12"
+  ],
+  "model": "codex-cli",
+  "date": "2026-12-01",
+  "summary": "The published acceptance rule allows a reproducible spine simulation to win on rotation RMSE while reversing the direction of coupled translation under every nonzero applied moment. A synthetic motion-segment model demonstrates the ambiguity with symmetric positive-definite compliance matrices.",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20364-rotation-score-hides-translation/verify_hlth_20364.py",
+  "spec_issue": {
+    "loophole": "The Health Sciences entry names three spine biomechanics problems in its title, but its statement selects no mechanical question, observable, or load protocol. Its tier2_simulation criterion for the docker_benchmark adapter requires reproducibility and a public baseline win without specifying what the score must identify. In a benchmark permitted by that wording, a pure-moment rotation RMSE ranks the candidate at 0 rad and the baseline at approximately 0.006633 rad. The candidate reverses the sign of coupled translation at all ten nonzero moments, yielding approximately 1.326650 mm translation RMSE versus zero for the baseline. At +10 N m the reference and candidate predict +1 mm and -1 mm, respectively, in the same coordinate frame. Both compliance matrices describe stable, reciprocal linear mechanics. Under pure moment the rotation depends only on rotational compliance, so changing the seed or sampling additional moments cannot identify the translation coupling. This is a counterexample to the published rule using a synthetic benchmark. The pending adapter's behavior is unverified.",
+    "proposed_fix": "State each benchmarked question from the review explicitly and define its target observables, coordinate conventions, loading and boundary conditions, reference data, and acceptance tolerances. For a coupled motion-segment claim, require separate tolerances for signed translation and rotation under specified loads. If rotation is the only measured response, include independent force perturbations that make the coupling observable. Add the sign-reversed compliance model as a verifier regression case that must fail any benchmark claiming to validate coupled motion."
+  },
+  "model_provider": "openai"
+}

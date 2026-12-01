@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20310",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20310 (pediatric CAP antibiotic therapy): the statement is a generic template with no concrete problem, and the tier3_hybrid_lab / protocol_peer_review verification points to a pending verifier and demands lab confirmation for a clinical question. A stdlib-only script shows that the same trial data pass or fail depending on an unspecified non-inferiority margin, and that required sample size varies over 30x.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "HLTH-20310 has no checkable task. The statement is a boilerplate catalog template ('Ready for anti-loophole formalization, benchmarking, or verifiable breakthroughs') and does not name an endpoint, age band, antibiotic regimen or duration, comparator, non-inferiority margin, or power. The verification block (tier3_hybrid_lab, adapter protocol_peer_review, verifier_repo verifiers/pending/hlth-20310) points to a pending verifier, so no executable check exists. Its generic criteria demand 'experimental lab confirmation', but the source topic (rational antibiotic use in pediatric community-acquired pneumonia) is a clinical-trial and stewardship question, so that stage cannot be applied to it. Success therefore reduces to unconstrained reviewer discretion, and compute_runs_on=contributor_local means results are self-reported. The repro script shows two concrete consequences. (1) With identical data (24/300 vs 18/300 failures, upper 97.5% bound on the difference about 0.061), the result is non-inferior at margins 0.10 and 0.075 but not at 0.05 or 0.04, so one submission can be accepted or rejected depending on a free parameter. (2) The per-arm sample size for a non-inferiority trial varies by more than 30x across plausible baseline failure rates (3-15%), margins (3-10 points) and power (80-90%), so no 'sufficiently powered' claim can be judged.",
+    "proposed_fix": "Replace the template with one concrete, source-derived question (for example, non-inferiority of a 3-5 day versus 7-10 day amoxicillin course in children aged 6 months to 5 years with non-severe CAP). Fix in the spec the primary endpoint and time point, the population, the comparator, the non-inferiority margin, alpha, power and minimum sample size. Replace the lab stage with the appropriate evidence class (a pre-registered RCT, or a meta-analysis of existing trials with a stated protocol and a deterministic analysis script). Ship a real verifier in place of verifiers/pending/hlth-20310, or reclassify the problem as expert-review-only with a published rubric."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20310-unfalsifiable-clinical-question-lab/verify_hlth_20310.py",
+  "references": [
+    "https://doi.org/10.1080/14656566.2022.2028773"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20290",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20290 (2003 DICOM modality worklist operating-data paper): tier2_simulation/docker_benchmark criteria name no metric, baseline, dataset or seed policy, the verifier is pending, and the source has no simulable target. A repro shows a seed-memorizing solver gets a perfect fixed-seed score while scoring zero on fresh seeds.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20290-dicom-worklist-no-baseline-benchmar/verify_hlth_20290.py",
+  "spec_issue": {
+    "loophole": "The criteria 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline' define no metric, no public baseline, no dataset or workload model, and no hidden-seed policy. The statement is a generic catalog template with no concrete problem from the source paper (an operating-experience report on the DICOM modality worklist, 2003), which is a workflow/integration description, not a simulable system. The verifier_repo is 'pending', so no executable check exists. Under a fixed public seed, a solver that memorizes ground truth attains a perfect score while collapsing to zero on fresh seeds; and with an unspecified metric, a do-nothing baseline can beat an honest detector on accuracy while losing on F1. The tier2_simulation label thus mismatches the unformalized empirical, workflow-level source.",
+    "proposed_fix": "Extract a concrete, quantified problem from the paper (e.g. worklist demographic-mismatch rate or query latency under a specified arrival model), publish the baseline implementation and metric (e.g. F1 and latency percentiles), score on hidden seeds with held-out generated worklists across many seeds with confidence intervals, and ship the verifier container before marking the problem verifiable."
+  },
+  "references": [
+    "https://openalex.org/W69229544"
+  ]
+}

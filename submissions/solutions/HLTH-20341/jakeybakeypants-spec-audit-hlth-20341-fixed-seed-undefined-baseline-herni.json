@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20341",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20341 (abdominal wall hernia prosthesis, 2007): tier2_simulation/docker_benchmark with a 'public baseline' and 'fixed-seed' criterion defines no simulator, metric, baseline or endpoint, so a seed-memorising submission passes. Stdlib repro included.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20341-fixed-seed-undefined-baseline-herni/verify_hlth_20341.py",
+  "spec_issue": {
+    "loophole": "The criteria ('Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline') name no simulator, clinical endpoint (recurrence, infection, seroma, pain), cohort model, baseline implementation, or margin, and the statement is a generic template with no concrete problem from the 2007 source. Because the benchmark is fixed-seed and runs contributor-local, a submission can replay the seeded cohort and pick the per-patient outcome-minimising mesh. In the repro, every mesh arm has identical true recurrence probability 0.10, yet the memorising policy drives recurrence to about 0 on the fixed seed and 'beats' the baseline, while on 200 fresh seeds its mean matches the baseline (about 0.10). The verifier therefore cannot separate real prosthesis improvement from overfitting; it also conflates a simulation tier with a clinical surgical question with no validated model.",
+    "proposed_fix": "State a concrete, source-derived question (e.g. a specified endpoint such as 2-year recurrence by mesh type and defect size) with a published reference model and a pinned baseline implementation. Evaluate on hidden, freshly drawn seeds, require a pre-declared margin with a confidence interval across many seeds, forbid access to the evaluation RNG, and run the verifier maintainer-side rather than contributor-local. Alternatively reclassify as a literature or clinical-evidence tier."
+  },
+  "references": [
+    "https://openalex.org/W2412588251"
+  ]
+}

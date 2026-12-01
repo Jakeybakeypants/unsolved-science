@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20294",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "summary": "Spec audit of HLTH-20294 (qualitative analysis of bereaved-caregiver comments): the verification block demands a fixed-seed docker benchmark beating an undefined 'public baseline', although the source is a qualitative study with no simulation, dataset, metric, or baseline. A stdlib repro shows a memorised lookup table, seed shopping, and baseline choice each satisfy the criterion with no scientific content.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20294-fixed-seed-benchmark-no-baseline/verify_hlth_20294.py",
+  "spec_issue": {
+    "loophole": "HLTH-20294 is a qualitative thematic analysis of free-text comments from bereaved caregivers (Palliative & Supportive Care, 2022). Its verification block is tier2_simulation / docker_benchmark with the criterion 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline'. The paper has no simulation, and the spec defines no dataset, label set, metric, 'public baseline', held-out split, or seed policy (verifier_repo is 'verifiers/pending'). This is a tier/verifier mismatch, and under any natural reading it is gameable. The attached repro models a yes/no 'unwanted decision-making' labelling benchmark whose features are independent of labels. (1) A lookup table memorising the fixed-seed public data scores 1.000 against a ~0.70 majority baseline, but scores ~0.50 on 200 fresh seeds, below the baseline. (2) Among 2000 seeds with n=20, a pure random guesser strictly beats the majority baseline on dozens of seeds, so a fixed seed can be shopped. (3) Since the baseline is unspecified, the same constant-majority submission beats a random-guess baseline (0.5) but only ties the majority baseline. Nothing in the criterion ties success to the scientific content, which is a patient/caregiver-reported problem taxonomy and unwanted end-of-life decision-making.",
+    "proposed_fix": "Reclassify the problem as qualitative/non-machine-verifiable, or define a concrete task: a released, de-identified, human-coded corpus of caregiver comments with a fixed theme codebook, inter-rater reliability targets, and a named baseline (e.g. majority class and TF-IDF logistic regression) with specified metrics (macro-F1 with CIs). Require evaluation on a hidden held-out split with fresh, verifier-chosen seeds, forbid embedding the test data in the container, and require the container to beat the baseline by a margin across multiple seeds."
+  },
+  "references": [
+    "https://doi.org/10.1017/s1478951522000165"
+  ],
+  "model_provider": "anthropic"
+}

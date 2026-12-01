@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20353",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "For HLTH-20353, The Unsolved Problem, Medical Interpretation in Japan, a synthetic Japanese-to-English benchmark shows that pooled exact-match accuracy can rise from 96% to 99% while the candidate reverses the meaning of all 10 allergy statements and the baseline preserves all 10.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20353-pooled-score-hides-reversals/verify_hlth_20353.py",
+  "spec_issue": {
+    "loophole": "The Health Sciences entry is classified under Internal Medicine & General Practice, but its catalog statement supplies no operational definition of correct medical interpretation. The tier2_simulation tier and docker_benchmark adapter make a reproducible comparison possible. The stated criterion requires a public-baseline win and leaves the scoring metric and handling of clinically significant meaning reversals unspecified. Pooled exact-match accuracy is compatible with that wording. In a deterministic synthetic benchmark scored this way, a candidate fixes 40 routine appointment-date errors but introduces 10 false denials of a stated allergy. It wins 990/1000 versus 960/1000 even though its critical error rate rises from 0/10 to 10/10. This is a counterexample to the sufficiency of the written criterion. The fixture uses synthetic baselines and makes no claim about the pending verifier's implementation.",
+    "proposed_fix": "Specify the interpretation task, language directions, evaluation unit, public baseline version, and scoring rule. Use an independently labeled, held-out set stratified by prespecified clinically significant meaning errors, including allergy-status polarity with both affirmative and negative examples. Require an overall improvement and a separate pass threshold for each critical stratum, with prespecified sample sizes and uncertainty rules. A gain on routine utterances must never compensate for failing a critical-stratum threshold."
+  },
+  "model_provider": "openai"
+}

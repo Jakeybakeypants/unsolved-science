@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20317",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20317 (cross-sectional perceived-stigma survey of leprosy-affected persons in North Bengal). The tier3_hybrid_lab / protocol_peer_review verifier asks for in-silico screening plus lab confirmation, which cannot apply to a questionnaire study. No instrument, cutoff, sample size, or adjustment set is fixed. A stdlib repro shows prevalence ranging widely across defensible cutoffs on the same data, and a crude vs adjusted odds ratio that reverses direction.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "HLTH-20317 is a cross-sectional questionnaire study of perceived stigma and socio-demographic determinants. Its verification is tier3_hybrid_lab with the protocol_peer_review adapter, whose criteria demand 'reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review'. There is no wet-lab or in-silico object, and the verifier_repo is still 'pending'. The only operative check is subjective expert review, so any submission can pass. The spec also fixes none of the quantities a prevalence or determinants claim needs: (1) the stigma instrument and its positivity cutoff; (2) minimum sample size or CI width; (3) the covariate adjustment set; (4) perceived vs enacted stigma. The repro shows that the same 200 simulated respondents give a reported 'prevalence' from roughly 1.00 down to under 0.10 depending on a cutoff the spec leaves open. It also gives explicit strata where the crude female-vs-male OR is 0.18 while the disability-adjusted Mantel-Haenszel OR is 1.61, so the sign of a 'determinant' depends on the unstated model. A sample of n=30 gives a 95% CI wider than 0.3, and the spec does not forbid it.",
+    "proposed_fix": "Reclassify the problem as an epidemiological or analytical-reproduction task and drop the lab-confirmation stage. Pin the instrument (for example a named validated stigma scale with a fixed cutoff), the target population and sampling frame, a minimum n or maximum CI width for prevalence, a pre-registered adjustment set and model for determinants (adjusted ORs with CIs, reported alongside crude ORs), and the perceived vs enacted stigma definition. Replace the free-form expert review with a machine-checkable verifier that recomputes the statistics from a deposited de-identified dataset."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20317-leprosy-stigma-tier-mismatch/verify_hlth_20317.py",
+  "references": [
+    "https://doi.org/10.4103/mjbl.mjbl_24_22"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20342",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20342 (coronary reocclusion after thrombolysis in acute MI, 1993). The statement is a generic catalog template with no concrete problem. The protocol_peer_review criteria define no reocclusion endpoint, effect size, sample size or pass rule, and the 'lab confirmation or expert review' wording is logically ambiguous. A stdlib-only repro shows that choosing among 11 plausible endpoints inflates the false-positive rate for a null intervention well above the nominal 5%, and that picking a seed can produce a 'significant' result. It also shows that the two parses of the criteria disagree on 2 of 8 outcome combinations.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "HLTH-20342 has no testable claim and no endpoint. The statement is a boilerplate catalog line. The title ('coronary reocclusion, an unsolved problem in thrombolytic therapy') names a clinical phenomenon but gives no definition (angiographic TIMI flow loss vs clinical reinfarction vs recurrent ischemia), no time window (24 h, 7 d, 30 d), no population (anterior vs inferior MI, lytic agent, adjunct antithrombotic) and no target effect size. The criteria text is 'reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review', and it has two defects. (1) It is logically ambiguous: ((in-silico AND lab) OR expert) and (in-silico AND (lab OR expert)) disagree on 2 of 8 outcome combinations, and under the first reading an unrubricated expert review alone passes with no computation and no data. (2) 'Reproducible in-silico screening' has no model, metric or threshold, and verifier_repo is a pending placeholder, so nothing checks it. The tier is also mismatched: tier3_hybrid_lab with compute_runs_on=contributor_local implies a wet lab, but reocclusion is a human clinical outcome that cannot be confirmed by a bench assay. The repro simulates a null intervention (identical 20% 30-day reocclusion in both arms, n=100 per arm, 1000 simulations) and compares one pre-specified endpoint with best-of-11 endpoints and subgroups, all of which the spec permits. The best-of-11 rate is far above the single-endpoint rate (which stays near or below 5%), and with a free seed choice a 'significant' null result appears within a few seeds. The script prints the measured rates and asserts them.",
+    "proposed_fix": "Replace the template with one concrete, self-contained problem. Define reocclusion as angiographic TIMI 3 to TIMI 0-2 flow loss in an initially patent infarct-related artery within a fixed window (for example 7 days), or as a specific clinical reinfarction definition. Fix the population, comparator and a numeric target (for example an absolute reduction of at least 5 percentage points with 80% power at alpha=0.05). Give one primary endpoint, pre-registered multiplicity control for secondary endpoints and subgroups, and a statistical analysis plan. Rewrite the criteria as an unambiguous boolean (in-silico model with stated metric and threshold AND independent confirmation via a named dataset, trial or animal-model protocol), with an explicit expert-review rubric that cannot replace the computational and experimental stages. Replace the pending verifier_repo with an actual checker, or reclassify the tier to match a clinical or literature-review evidence standard."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20342-no-endpoint-protocol-review-hacking/verify_hlth_20342.py",
+  "references": [
+    "https://openalex.org/W2417928745"
+  ]
+}

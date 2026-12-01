@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20339",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20339 (three-year dynamics of lipid-lowering therapy): the entry has no concrete estimand, uses a generic template statement, assigns a wet-lab hybrid tier to a clinical-cohort topic, and its criteria allow 'lab confirmation or expert review' with no endpoint or multiplicity control. A stdlib-only simulation shows null effects pass as hits.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20339-undefined-estimand-lab-tier-mismatc/verify_hlth_20339.py",
+  "spec_issue": {
+    "loophole": "HLTH-20339 has no testable problem. (1) The statement is the generic catalog template ('Ready for anti-loophole formalization...'), with no estimand: no population, no lipid endpoint (LDL-C change vs target attainment), no time horizon definition, no comparator. (2) verification.criteria says 'reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review'. The 'or' lets a submission skip experimental confirmation and pass on subjective expert review. The 'screening' stage has no pre-specified endpoint, threshold, multiplicity correction or independent-replication rule. (3) tier3_hybrid_lab with protocol_peer_review and a pending verifier_repo is mismatched with a topic about three-year clinical dynamics of statin/lipid-lowering therapy, which is a cohort/registry or trial question, not a wet-lab one. No machine check exists. The attached script simulates 100 three-year cohorts with a true effect of exactly zero, with 63 available analyses (9 endpoints x 7 strata). A single pre-specified analysis is 'significant' in about 5% of studies. Reporting the best of the 63 analyses gives p<0.05 in a large majority of null studies (>50% asserted), and the cherry-picked winner replicates in a fresh independent cohort only about 5% of the time (<15% asserted). Under the current criteria, a null result could therefore be presented as a reproducible screening hit and passed by expert review.",
+    "proposed_fix": "Replace the template with one concrete, pre-registered estimand, e.g. the proportion of patients on a specified lipid-lowering regimen who reach a specified LDL-C target (e.g. <1.8 mmol/L) at 36 months, in a defined population with a named comparator and data source. Specify one primary endpoint, a multiplicity rule (Bonferroni/FDR) for secondary and subgroup analyses, and a required independent hold-out cohort replication. Remove the 'or expert review' alternative. Reclassify the tier from tier3_hybrid_lab to a data-based or analytical tier with an executable verifier, or require a named experimental protocol and pass/fail criterion. Replace the pending verifier_repo with an executable verifier that recomputes the primary endpoint from submitted data."
+  },
+  "references": [
+    "https://doi.org/10.20996/1819-6446-2015-11-5-504-509"
+  ]
+}

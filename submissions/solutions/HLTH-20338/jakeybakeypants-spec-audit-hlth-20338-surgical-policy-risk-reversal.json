@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20338",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "model_provider": "openai",
+  "summary": "HLTH-20338's thyroid surgery title and surgical specialty classification leave the clinical target open. Its tier2_simulation criteria allow an illustrative Docker benchmark to reward historical risk prediction while the effect of a surgical decision policy remains unidentified. Two synthetic worlds yield identical historical records and the same Brier improvement from 0.10 to 0.09. The candidate policy lowers event risk from 10% to 6% in one world and raises it from 10% to 20% in the other.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20338-surgical-policy-risk-reversal/verify_hlth_20338.py",
+  "spec_issue": {
+    "loophole": "The stated tier2_simulation criterion for docker_benchmark requires reproducibility and a baseline win but leaves the clinical estimand, benchmark data, scoring rule and baseline unspecified. A retrospective Brier score on outcomes under recorded decisions fits that wording. In the synthetic reproduction, each of two equally sized patient strata historically receives only one of two abstract actions. Two worlds agree on every recorded outcome and differ only on outcomes under actions absent from each stratum. A candidate that forecasts 10% historical risk beats an illustrative 20% forecast by 0.01 Brier points in both worlds, while its recommended action increases event risk by 10 percentage points in one world and decreases it by 4 in the other. The preferred constant policy reverses. The reproduction demonstrates an ambiguity in the published criterion using a synthetic benchmark and baseline. It makes no claim about the pending verifier's implementation.",
+    "proposed_fix": "State one thyroid surgery question and prespecify the population, eligible actions, endpoint and follow-up horizon, comparator, metric and passing threshold. For a surgical policy claim, score the difference in expected outcome under the candidate and comparator policies on the same target population. Use a versioned, verifier-controlled simulator with specified outcomes under all eligible actions and prespecified evaluation scenarios, or use data and a design that identify the policy contrast. For observational evaluation, state the causal assumptions and require treatment overlap wherever the policies differ. If the intended task is historical risk prediction, specify that estimand directly and limit the benchmark claim to predictive performance."
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20335",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "Python 3.12 standard library"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "For an oncology benchmark estimating leukemia penetrance in germline RUNX1 carriers, the tier2_simulation/docker_benchmark criterion does not distinguish performance in an ascertained cohort from performance in the target population. The exact-arithmetic repro gives two worlds with identical observable counts and true risks of 0.80 versus 0.20. A constant 0.80 prediction beats an illustrative baseline on the enrolled cohort (Brier 0.16 versus 0.25) but loses in the second target population (0.52 versus 0.25). This is a counterexample to the written criterion's sufficiency, not a claim about the pending verifier's behavior.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20335-ascertainment-hides-leukemia-penetr/verify_hlth_20335.py",
+  "spec_issue": {
+    "loophole": "The title and Oncology classification identify a clinical topic, but the entry does not choose a specific task. If the task is age-specific leukemia penetrance in germline RUNX1 carriers, the written docker_benchmark criterion leaves the target population and ascertainment mechanism undefined. Both synthetic worlds have 1,600 enrolled cases, 400 enrolled noncases and 8,000 unenrolled carriers, so even knowing the total carrier count and enrollment fraction does not identify penetrance. The same deterministic score can reward a prediction with a 60-percentage-point population calibration error. Fixing the seed or rerunning the container cannot distinguish the two worlds because their observable distributions are identical.",
+    "proposed_fix": "Define a specific task. For penetrance, preregister the eligible carrier population, leukemia endpoint, age origin and horizon, and treatment of censoring and competing events. For population-risk claims, require independent validation in a representative carrier cohort or a documented ascertainment design with identifiable inclusion probabilities and a specified weighted scoring rule; keep related families together when splitting data. Otherwise label the result as conditional on enrollment and do not credit it as population penetrance. Publish the baseline, evaluation data protocol, and acceptance thresholds before activating the adapter. If retaining a simulation-only tier, state that passing supports performance under the specified simulation assumptions, not clinical validity."
+  },
+  "references": [
+    "https://doi.org/10.11406/rinketsu.61.687"
+  ],
+  "model_provider": "openai"
+}

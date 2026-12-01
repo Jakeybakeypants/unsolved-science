@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20330",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python standard library"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The published Tier 2 criterion allows a benchmark that rewards sampled wave-field agreement without verifying wavelength. Two exact travelling waves agree at all 256 observations: the wrong wave beats a zero-field baseline by 0.5 MSE while reporting 17 times the true fundamental wavelength. The reproduction demonstrates a loophole in the stated criterion, not a confirmed pass against the pending adapter.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20330-sampled-wave-aliasing/verify_hlth_20330.py",
+  "spec_issue": {
+    "loophole": "The title asks about wavelength selection, but the catalog statement classifies the task under Epidemiologic Methods & Study Design and specifies neither a wave model nor a selection experiment. The tier2_simulation criterion for docker_benchmark requires only reproducibility or a fixed-seed benchmark that beats a public baseline; it does not define the baseline, the scored observable, or how the observations identify wavelength. As a counterexample to the criterion, take the exact unit-periodic transport waves cos(2*pi*k*(x-t)) with k=1 and k=17. On x=i/16 and t=j/16 their phases differ by an integer number of cycles at every observed point, so even scoring every space-time sample cannot distinguish them. With k=17 as the reference, the k=1 prediction scores zero sampled MSE against the zero-field baseline's 0.5, yet its fundamental wavelength is 1 instead of 1/17. On a 128-point grid the wrong prediction has MSE 1 at the initial snapshot. Transport is an identifiability witness for the underconstrained catalog criterion, not a claim about the source paper's specific equations or a test of a deployed verifier.",
+    "proposed_fix": "State the source paper's governing model, spatial domain, parameter regimes, and initial or boundary conditions that define the selection experiment. Classify the entry under mathematical biology or nonlinear wave dynamics unless an epidemiologic application is made explicit. Define the target as the fundamental spatial period of the selected wave, including the measurement region and time window; say how to score cases with no single selected period. Publish a reference wavelength estimator, a baseline, and numerical tolerances. Require wavelength agreement on held-out parameter and initial-condition cases as well as any field-fit metric, using independently resolved reference runs. Bound admissible spatial frequencies below the sampling Nyquist limit when using sampled comparisons, and check that the reference wavelengths are stable under grid refinement. Docker can make a simulation reproducible, but a Tier 2 pass should validate only the specified numerical regimes, not establish a general selection law."
+  },
+  "references": [
+    "https://doi.org/10.1007/s11538-025-01576-1"
+  ],
+  "model_provider": "openai"
+}

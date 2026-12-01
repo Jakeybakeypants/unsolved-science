@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20308",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python 3.12"
+  ],
+  "model": "codex-cli",
+  "summary": "The Infectious Disease entry names two musculoskeletal hydatid disease case reports without defining a verifiable clinical claim. A synthetic diagnostic reproduction shows that detecting both cases is compatible with every specificity from 0% to 100% in one-point increments. An always-positive rule achieves the same 2-of-2 case result while falsely flagging every control.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20308-case-only-specificity-gap/verify_hlth_20308.py",
+  "spec_issue": {
+    "loophole": "For a diagnostic submission under this open-ended entry, tier3_hybrid_lab calls for reproducible screening followed by lab confirmation or expert review, and protocol_peer_review provides no required endpoint, disease-negative comparison group, or acceptance threshold. Expert review can confirm that two cases have the disease, and repeated local runs can reproduce both positive calls. Those observations place no bound on specificity. The synthetic reproduction keeps the two observed case calls fixed while enumerating 101 possible specificities across 100 unobserved disease-negative controls. The published criteria give reviewers no explicit rule for rejecting a claim of diagnostic discrimination based on the same case-only evidence produced by an always-positive rule.",
+    "proposed_fix": "Define a specific clinical question and acceptance criteria in the catalog. For a diagnostic claim, predefine the intended-use population, an independent reference standard, and a held-out evaluation cohort with reference-confirmed cases and disease-negative patients with relevant clinical mimics. Lock the diagnostic rule before evaluation. Require a full confusion matrix and prespecified minimum sensitivity and specificity with confidence bounds. Require expert review or lab confirmation to verify the reference labels and evaluation protocol before accepting the diagnostic claim."
+  },
+  "model_provider": "openai"
+}

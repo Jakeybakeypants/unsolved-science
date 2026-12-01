@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20359",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "For HLTH-20359, two synthetic perioperative nutrition models produce exactly the same observed treatment–outcome distribution and the same Brier improvement over an illustrative baseline, yet adding preoperative nutrition changes complication risk by −10 percentage points in one model and +11 in the other. The published criterion does not distinguish predictive improvement from identification of a treatment effect.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20359-observational-score-causal-reversal/verify_hlth_20359.py",
+  "spec_issue": {
+    "loophole": "The title concerns preoperative and early postoperative parenteral nutrition, and the Clinical Nutrition classification fits, but the statement defines no treatment contrast, outcome horizon, or estimand. The tier2_simulation criterion asks for reproducibility and a baseline win; the docker_benchmark adapter specifies how to run the benchmark, not what the score must establish. The repro holds the early postoperative regimen fixed and varies whether preoperative nutrition is added. With an unobserved risk stratum and treatment probabilities of 0.2 and 0.8 within strata, two causal models have exactly the same joint distribution of observed treatment and complication status. In both, the treatment-conditional predictor scores 0.1850 versus 0.1875 for an illustrative pooled-risk baseline, but the true marginal intervention effects have opposite signs. No metric using only those observed variables can distinguish the two worlds, even with unlimited data. The repro demonstrates a gap in the published acceptance criterion, not a bypass of an implemented verifier or a clinical conclusion.",
+    "proposed_fix": "State explicitly whether the benchmark tests outcome prediction or a causal treatment effect. For a causal benchmark, preregister the eligible population, intervention timing windows, comparator, complication endpoint and follow-up, and target estimand. For tier2_simulation, have the verifier score submitted effect estimates against independent interventional ground truth on held-out scenarios, including cases with identical observed distributions and opposite causal effects. Give entrants identifying evidence, such as randomized-arm outcomes; where only observational inputs are available, require an identification argument, valid bounds, or a correct declaration of non-identification. Publish the baseline, metric, and pass threshold, and limit a simulation pass to the simulated claim."
+  },
+  "references": [
+    "https://openalex.org/W53897459"
+  ],
+  "model_provider": "openai"
+}

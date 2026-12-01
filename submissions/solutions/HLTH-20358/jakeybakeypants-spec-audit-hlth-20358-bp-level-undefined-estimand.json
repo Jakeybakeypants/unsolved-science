@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20358",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20358 (blood pressure level assessment): the catalog entry is a generic template with no concrete problem, no defined estimand for 'BP level', no threshold, and no dataset. The tier3_hybrid_lab / protocol_peer_review criteria have no machine-checkable content. A stdlib simulation shows different estimators change hypertension prevalence by more than 10 percentage points on identical data.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20358-bp-level-undefined-estimand/verify_hlth_20358.py",
+  "spec_issue": {
+    "loophole": "HLTH-20358 states no concrete problem. The statement is a catalog template, and the criteria are a generic two-stage sentence containing no numeric threshold, dataset, device, measurement protocol or metric. The central quantity, 'blood pressure level', is an undefined estimand. A clinic visit yields several readings, and one can report the first reading, the mean of all readings, the median, the mean of the last two, the minimum or the maximum, and clinic, home or ambulatory BP are different observables again. The attached repro simulates 20000 patients with a latent usual BP, a first-reading alerting effect and reading noise. It applies the same 140 mmHg cutoff to six defensible estimators and finds the implied hypertension prevalence differs by more than 10 percentage points, with more than 15 percent of patients classified differently depending on the estimator. A submitter can therefore choose the reduction rule after seeing the data and obtain whichever clinical conclusion or agreement score they want. The tier3_hybrid_lab tier also demands wet-lab confirmation, yet no assay or cohort is named, and verifier_repo is 'pending'. protocol_peer_review has no automated check, so any prose passes or fails by reviewer opinion.",
+    "proposed_fix": "Replace the template with a concrete problem derived from the source paper (W2992383305). Define the estimand (for example the mean of readings 2 and 3 of a standardized seated office measurement, or 24-hour ambulatory mean SBP/DBP) and fix the reference standard. State the thresholds, the population and a named public dataset such as NHANES, and give a pre-registered metric (for example bias and limits of agreement in mmHg against ambulatory BP, or sensitivity and specificity at 140/90). Require the estimator to be declared before the data are scored, and add a hidden held-out cohort. Reclassify the tier to an in-silico or analytical adapter with a runnable verifier until a real lab protocol is specified."
+  },
+  "references": [
+    "https://openalex.org/W2992383305"
+  ]
+}

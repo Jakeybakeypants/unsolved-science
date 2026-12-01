@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20357",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "HLTH-20357's title leaves it unclear whether the clinical question is about association, prediction, or causation. The reproduction gives two exactly observationally equivalent models in which antibody status improves Brier score from 0.2500 to 0.2176, yet the causal risk difference is 36 percentage points in one model and zero in the other. A reproducible observational benchmark win cannot distinguish those conclusions.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20357-antibody-causality-not-identified/verify_hlth_20357.py",
+  "spec_issue": {
+    "loophole": "The Health Sciences title asks about antisperm antibodies and unexplained infertility in Syria, but the catalog statement does not define a clinical estimand. The tier2_simulation criterion and docker_benchmark adapter specify a reproducible baseline win without requiring that the score measure the claim. The artifact constructs two synthetic models for binary antibody status A and infertility outcome Y: one makes A causal; the other makes A a marker of a shared latent cause with no causal effect. Their joint P(A,Y) is identical, so any benchmark drawing only those observations has the same score distribution in both worlds and can generate identical test records at the same seed. The antibody predictor beats a prevalence baseline by 0.0324 Brier points in both worlds, although the interventional risk differences are 0.36 and 0. This is a counterexample to the sufficiency of the published acceptance criterion, not a claim of a pass against the pending verifier or an estimate for Syrian patients.",
+    "proposed_fix": "Define the target Syrian population, unit of analysis, antibody assay and positivity threshold, and infertility endpoint and ascertainment window. Choose the claim before choosing the verifier. For prediction, specify what is known at prediction time, an independently held-out cohort, a locked baseline, a proper scoring rule, and an improvement threshold with uncertainty; limit credit to predictive performance. For causation, specify a well-defined intervention or exposure contrast and require evidence from a design that identifies it, or state the identifying assumptions and require sensitivity analysis. Keep the simulation tier for explicitly synthetic tasks with known ground truth; a container run alone cannot validate a clinical causal claim."
+  },
+  "references": [
+    "https://doi.org/10.15537/1658-3175.2144"
+  ],
+  "model_provider": "openai"
+}

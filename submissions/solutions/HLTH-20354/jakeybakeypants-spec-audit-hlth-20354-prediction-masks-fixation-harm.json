@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20354",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The title and Health Sciences › Orthopedics & Rehabilitation classification fit the clinical topic but do not distinguish predicting complications from choosing a fixation strategy. An exact synthetic repro shows that a factual prediction benchmark can reward a candidate for improving Brier loss from 0.1275 to 0.1250 on identical observed records in two worlds where the better fixation choice reverses. In one world, the choice implied by the winning predictor incurs 15 percentage points of excess complication risk.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20354-prediction-masks-fixation-harm/verify_hlth_20354.py",
+  "spec_issue": {
+    "loophole": "The tier2_simulation criteria ask only for reproducibility and improvement over a public baseline. They do not define a clinical estimand or rule out a docker_benchmark that scores observed outcomes under the fixation patients received while granting credit for a fixation recommendation. The repro gives such a benchmark an objectively better candidate in two synthetic worlds with identical patient-level factual records. Yet the intervention risks for choices 0 and 1 are 10% versus 20% in world A and 27.5% versus 12.5% in world B. No split, seed, or metric computed solely from those factual records can distinguish the worlds. Container reproducibility does not resolve this identifiability failure. This is a counterexample to the published acceptance criteria, not a claim about the behavior of the pending adapter or about actual clinical risks.",
+    "proposed_fix": "Specify the target population, eligible fixation strategies, complication endpoint, follow-up horizon, baseline, and scoring rule. If the task is prognostic, restrict verification credit to prediction and do not interpret score gains as evidence of fixation benefit. If the task is fixation selection, define the primary estimand as complication risk under the submitted policy relative to a locked comparator. Score that estimand against known intervention outcomes in an evaluator-controlled simulation, or use independent clinical data with a prespecified identification strategy and uncertainty analysis. Treat a simulation pass as evidence only under the simulator's stated assumptions."
+  },
+  "references": [
+    "https://doi.org/10.3928/0147-7447-20040901-26"
+  ],
+  "model_provider": "openai"
+}

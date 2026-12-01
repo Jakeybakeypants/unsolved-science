@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20369",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "A deterministic paired-cohort counterexample shows that a survivor-only ventilation endpoint can reward a candidate for increasing mortality. Its mean ventilation duration among survivors falls from 8.67 to 2.00 days solely because 50 patients who recovered under the baseline die under the candidate. All other outcomes are identical.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20369-survivor-only-endpoint-gaming/verify_hlth_20369.py",
+  "spec_issue": {
+    "loophole": "The title identifies a literature review about treating thermal inhalation injury in Medicine & Clinical Sciences, under Surgery & Surgical Specialties. The title and statement leave the treatment question and clinical endpoint unspecified. The tier2_simulation criteria require a reproducible simulation or fixed-seed benchmark that beats a public baseline, and the docker_benchmark adapter specifies the execution format. The supplied entry leaves the baseline definition, assessment horizon, endpoint, and treatment of death unspecified. In the paired counterexample, a lower-is-better mean ventilation duration among survivors ranks the candidate first, even though every patient has an identical or worse outcome. Mortality rises from 10% to 60%, and mean day-28 ventilator-free days with deaths assigned zero falls from 17.4 to 10.4. This demonstrates an ambiguity in the written acceptance criteria. The counterexample uses synthetic outcomes and makes no claim about the behavior of the pending verifier.",
+    "proposed_fix": "Narrow the entry to a specific treatment question and publish a versioned simulator, baseline policy, evaluation cohort, and verifier-owned scoring contract. If sustained liberation from ventilation is the target, specify the assessment horizon and which events count as liberation, define the endpoint over all eligible patients with an explicit rule for deaths and censoring, and require a prespecified mortality criterion alongside endpoint improvement. For a stochastic simulator, publish the paired evaluation protocol, uncertainty method, and acceptance thresholds. Include this paired cohort as a scoring regression case that must reject the candidate."
+  },
+  "model_provider": "openai"
+}

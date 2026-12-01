@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20360",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of HLTH-20360 ('Unsolved Problems in Testis Cancer'): identifies fixed-seed overfitting, missing clinical endpoint and dataset definitions, pending verifier repository, and tier2_simulation mismatch against a 1993 clinical urology review.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20360-fixed-seed-tier-mismatch/verify_hlth_20360.py",
+  "spec_issue": {
+    "loophole": "HLTH-20360 has three concrete specification loopholes. First, verification.criteria accepts a 'fixed-seed benchmark container objectively beating the public baseline' with compute_runs_on='contributor_local', allowing trivial reward hacking by fitting spurious noise covariates to the fixed seed (our repro script shows a zero-signal noise-only predictor and a nuisance-overfit predictor both beat the clinical baseline on the fixed seed while collapsing to chance or degrading below baseline across 100 unseen shifted cohorts). Second, the catalog statement wraps a broad 1993 clinical review (DOI 10.1159/000474707) without specifying any concrete clinical endpoint (e.g., Stage I nonseminoma relapse prediction or retroperitoneal lymph node metastasis staging), public cohort, baseline model, or statistical acceptance threshold, and points to a pending verifier (verifiers/pending/hlth-20360). Third, verification.tier ('tier2_simulation') mismatches clinical oncology validation, where held-out multi-cohort empirical evaluation rather than a local synthetic simulation is required.",
+    "proposed_fix": "Replace the generic 1993 review wrapper with a concrete clinical prediction or biological problem derived from DOI 10.1159/000474707, pin an explicit public cohort, baseline score, and clinical endpoint metric (such as AUROC and calibration error), prohibit fixed-seed and contributor-local evaluation in favor of server-side multi-seed and held-out cohort cross-validation with a working verifier repo, and reclassify empirical clinical predictions under wet-lab or clinical cohort validation tiers."
+  },
+  "references": [
+    "https://doi.org/10.1159/000474707"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20352",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "HLTH-20352 does not distinguish reuse among immunizations with documented instrument status from reuse among all immunizations. The deterministic repro shows that identical records reporting an 80% relative reduction are compatible with either a 7.6 percentage-point decrease or a 6.4 percentage-point increase in actual reuse. The counterexample audits the published criteria; it does not claim an acceptance result from a deployed verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20352-documented-reuse-sign-reversal/verify_hlth_20352.py",
+  "spec_issue": {
+    "loophole": "The Health Sciences / Infectious Disease title concerns avoiding actual instrument reuse in immunization, but the catalog statement does not define a reuse endpoint or its denominator. The tier3_hybrid_lab criteria for protocol_peer_review require a reproducible first stage and permit expert review at the second stage, but do not require either stage to address immunizations whose instrument status was not recorded. A submission can therefore report a reproducible complete-case result and supply the same documentation for expert review, without establishing even the direction of the full-population effect. The repro holds all observed rows fixed, including known totals of 1,000 immunizations and 900 documented statuses per arm. The documented rates are 45/900 versus 9/900; assigning different outcomes only to the undocumented rows reverses the true comparison. The sharp bounds on the intervention-minus-control difference are -13.6 to +6.4 percentage points, so equal documentation coverage does not solve the problem.",
+    "proposed_fix": "Specify the target population, intervention, comparator, follow-up window, eligible administration unit, and operational definition of instrument reuse. If the target is reuse across all eligible immunizations, require arm-level administration totals from a source independent of instrument-status documentation, and report reuse, verified non-reuse, and unknown status separately. Require the screening stage to propagate unknown statuses into identification bounds, or justify narrower bounds using independently validated ascertainment. Require second-stage reviewers to check denominator completeness and the evidence supporting ascertainment; reproducing the documented-only result is not confirmation. Accept a reduction claim only if the prespecified uncertainty bound excludes no reduction after accounting for missing outcomes and, where applicable, sampling uncertainty."
+  },
+  "references": [
+    "https://doi.org/10.1179/oeh.2009.15.1.107"
+  ],
+  "model_provider": "openai"
+}

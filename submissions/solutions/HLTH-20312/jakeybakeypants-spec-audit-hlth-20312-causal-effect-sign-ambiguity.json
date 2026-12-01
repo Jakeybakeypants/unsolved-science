@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20312",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "For causal claims about ultra-acute management of poor-grade subarachnoid hemorrhage, HLTH-20312 specifies reproducible screening and subsequent confirmation or review but leaves causal identification unspecified. A synthetic counterexample gives identical patient-level observations and a 20-percentage-point apparent benefit in two worlds whose true causal effects are +40 and -30 percentage points.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20312-causal-effect-sign-ambiguity/verify_hlth_20312.py",
+  "spec_issue": {
+    "loophole": "The title concerns clinical management, but the catalog specifies no intervention, comparator, outcome, or causal acceptance criterion. Under tier3_hybrid_lab with protocol_peer_review, the stated criteria permit expert review as the second stage and give reviewers no explicit requirement to establish causal identification before accepting a treatment-effect claim. In the synthetic repro, the same 200 observed records show favorable outcomes in 60 of 100 treated patients and 40 of 100 untreated patients. Two potential-outcome assignments produce exactly those records, yet assigning everyone to treatment rather than control changes the favorable outcome rate by +40 percentage points in one world and -30 in the other. Every calculation based only on those observed rows receives identical input in both worlds. Reproducibility therefore supplies no evidence about which causal sign is correct. The repro establishes a gap in the published criteria, without assuming how a reviewer would rule.",
+    "proposed_fix": "For each clinical efficacy question, specify the eligible population, common time zero, intervention and comparator strategies, patient-centered endpoint, follow-up horizon, causal estimand, and acceptance threshold with an uncertainty rule. Require reviewers to check identification through random assignment or an explicitly justified observational design with overlap, prespecified confounding control, and sensitivity analysis. If the evidence cannot identify the direction of effect, restrict acceptance to an associational or predictive claim. Specify which evidence can satisfy the second stage for each claim type and how clinical outcome evidence supports any patient-level efficacy claim."
+  },
+  "model_provider": "openai"
+}

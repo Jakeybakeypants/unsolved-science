@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20318",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "summary": "Spec audit of HLTH-20318 (skin burn depth non-invasive diagnostics review): the tier2_simulation/docker_benchmark criterion ('fixed-seed benchmark container objectively beating the public baseline') names no baseline, dataset, ground truth, metric or held-out split. A stdlib-only repro shows a memorising predictor scores 100% on the fixed seed while falling below a simple baseline on fresh seeds, and that a constant-majority predictor beats a random baseline on accuracy while missing every full-thickness burn.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20318-fixed-seed-benchmark-no-baseline/verify_hlth_20318.py",
+  "spec_issue": {
+    "loophole": "HLTH-20318 wraps a 2021 narrative review of instrumental non-invasive burn depth diagnostics (laser Doppler, thermography, OCT, etc.) in a generic tier2_simulation / docker_benchmark template. The criterion 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline' leaves open: (1) which baseline is public (none is cited; verifier_repo is 'pending'); (2) the dataset or simulator, and the ground truth for burn depth (histology, healing time at 21 days, or clinician judgement); (3) the metric (accuracy, macro-recall, AUC, depth error in mm); (4) any held-out or varying-seed evaluation. Repro (verify_hlth_20318.py, stdlib only) builds a 3-class synthetic burn-depth benchmark (superficial-partial, deep-partial, full-thickness; prevalence 0.55/0.30/0.15). A lookup-table submission built from the public fixed-seed data gets 100% accuracy on that seed, beating a nearest-mean baseline (~0.7), but averages about the majority rate (~0.55) over 20 fresh seeds, below the baseline. Separately, a constant-majority predictor beats a uniform-random baseline on accuracy, yet its recall on full-thickness burns, the clinically critical class needing excision, is 0. Whether a submission 'beats the baseline' therefore depends on the unspecified baseline and metric, and a fixed seed is trivially overfit. Nothing ties the benchmark to a physical measurement model of burn depth.",
+    "proposed_fix": "Replace the template with a concrete task: a named public dataset or physics-based simulator (e.g. Monte Carlo light-transport or bioheat model with defined layer thicknesses) with histology- or 21-day-healing-based depth labels; pin an explicit baseline implementation and version in the verifier repo; specify clinically weighted metrics (macro-recall or sensitivity for full-thickness burns at fixed specificity, plus depth MAE in mm); require evaluation on hidden, freshly generated seeds or a held-out patient-level split with confidence intervals and a minimum margin over the baseline; and forbid embedding test-set labels or seeds in the submitted container."
+  },
+  "model_provider": "anthropic"
+}

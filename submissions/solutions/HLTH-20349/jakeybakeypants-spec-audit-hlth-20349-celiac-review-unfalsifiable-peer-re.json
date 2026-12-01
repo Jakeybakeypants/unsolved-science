@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20349",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "summary": "Spec audit of HLTH-20349 (celiac disease review, 2016): the entry wraps a review article with no concrete testable claim. Its tier3_hybrid_lab criteria say 'lab confirmation or expert review', so no wet-lab evidence is actually required. The stage-1 'reproducible screening' sets no multiple-testing control or thresholds, so a fixed-seed null screen passes. The verifier is still 'pending'.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "HLTH-20349 has four verifiable defects. (1) The statement is a generic catalog template (year, citation count, subfield) and names no celiac-specific quantity, cohort, assay, endpoint or threshold; it wraps a broad review ('Successes and unsolved problems in the study of celiac disease') rather than one falsifiable problem. (2) The criteria read 'in-silico / analytical screening followed by experimental lab confirmation or expert review'. Literally, this is stage1 AND (lab OR expert), so a submission with zero wet-lab evidence passes the 'tier3_hybrid_lab' tier through expert review alone. (3) Stage 1 requires only 'reproducible' screening, with no pre-registered hypothesis, multiple-testing correction, effect-size threshold or held-out cohort. The repro shows a pure-noise screen of 40 null features (200 cases/200 controls) gives a nominal p<0.05 hit in about 87% of trials versus about 5% after Bonferroni, and that a fixed seed makes the spurious hit bit-identical on re-run. (4) The adapter 'protocol_peer_review' has verifier_repo 'verifiers/pending/hlth-20349', so there is no executable check, and compute_runs_on 'contributor_local' lets the contributor choose the data and seed.",
+    "proposed_fix": "Replace the template with one concrete, falsifiable celiac question, for example a named biomarker or HLA-DQ2/DQ8-based risk model with a fixed endpoint, a public held-out cohort, and a pre-specified metric threshold such as AUC >= X with a CI. Require stage 1 to use pre-registered hypotheses, multiple-testing control (Bonferroni or FDR) and an independent validation set. Change stage 2 from 'or' to a mandatory named lab or independent-cohort confirmation, and publish the verifier before the tier is assigned."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20349-celiac-review-unfalsifiable-peer-re/verify_hlth_20349.py",
+  "references": [
+    "https://doi.org/10.17116/terarkh201688297-100"
+  ],
+  "model_provider": "anthropic"
+}

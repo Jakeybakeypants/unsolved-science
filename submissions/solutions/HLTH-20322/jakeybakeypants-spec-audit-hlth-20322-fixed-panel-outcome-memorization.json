@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20322",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "The tier2_simulation criterion permits a fixed-seed Docker benchmark without requiring an independent scored panel. In a synthetic peripheral nerve recovery benchmark permitted by the wording, a case-ID lookup scores 100% against a 75% baseline on the public panel and falls to 50% against the same 75% baseline on a disjoint panel.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20322-fixed-panel-outcome-memorization/verify_hlth_20322.py",
+  "spec_issue": {
+    "loophole": "The Health Sciences entry on peripheral nerve reconstructive surgery specifies no recovery endpoint, assessment time, scoring metric, or evaluation split. Its tier2_simulation criterion allows a reproducible fixed-seed docker_benchmark run and requires only that it beat the public baseline. If the scored cases and their labels are public or reproducible before submission, a container can embed a case-ID-to-label table. The supplied synthetic counterexample gives that container a 25-percentage-point gain on the fixed panel and a 25-percentage-point deficit on a fresh panel with the same class balance and baseline accuracy. This demonstrates a benchmark design permitted by the written criteria. The verifier path is listed as pending.",
+    "proposed_fix": "Specify a reconstruction question and intended use, an eligible case population, a recovery endpoint and assessment time, permitted inputs, a versioned baseline, a metric, and a minimum improvement. Provide a public development panel for contributor-local reproduction. Freeze the submitted container before official scoring and have the verifier evaluate it and the baseline on the same independently generated or held-out cases with concealed labels and seeds. Split at the patient or simulated-patient level, keep related trajectories together, and prevent the container from accessing evaluation labels or the scoring process. Report the paired score difference and its uncertainty across independent cases."
+  },
+  "model_provider": "openai"
+}

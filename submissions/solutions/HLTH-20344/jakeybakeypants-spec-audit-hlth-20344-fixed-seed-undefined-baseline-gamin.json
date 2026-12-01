@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20344",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20344 (lymph node metastasis in extraperitoneal rectal cancer after neoadjuvant therapy): the tier2_simulation/docker_benchmark criteria name no simulator, metric, baseline or held-out seeds, and a stdlib-only script shows a seed-memorising entry gets AUC 1.0 on the fixed seed but 0.5 on fresh seeds.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20344-fixed-seed-undefined-baseline-gamin/verify_hlth_20344.py",
+  "spec_issue": {
+    "loophole": "HLTH-20344 is a clinical question about ypN+ lymph node metastasis in extraperitoneal rectal cancer after neoadjuvant therapy. It is paired with verification tier2_simulation / docker_benchmark and the criterion 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline.' The spec defines none of the following: a data-generating model or dataset, a metric (AUC, accuracy, sensitivity or calibration), the 'public baseline', a held-out or randomised seed set, or a ground truth. The statement is the generic catalog template, so no concrete problem is specified. A fixed seed can be re-run inside the container, so a submission can memorise the generated labels. In the repro, a lookup-table entry scores AUC 1.0 on the fixed seed, while an honest feature-based model scores about 0.67. On 100 fresh seeds the cheater falls to AUC 0.5, the honest model stays about 0.67. A constant predictor's score also depends on the unspecified metric (accuracy about 1 minus prevalence, AUC 0.5), so 'beating the baseline' is ambiguous. There is also a tier mismatch: a synthetic simulation cannot establish clinical nodal-metastasis predictors, which need patient-level pathology and imaging data.",
+    "proposed_fix": "Replace the template with a concrete task: a named, versioned public or de-identified cohort with ypN labels, a pre-registered metric (e.g. AUROC plus calibration slope with bootstrap CI), and a stated baseline implementation, such as a clinical-stage-only logistic model with published code. Evaluate on hidden test data or on seeds drawn by the verifier at run time and never published. Require a margin over the baseline that exceeds the CI. Forbid access to the generator, labels or seed from the container. Otherwise reclassify the problem to an empirical dataset-based tier rather than tier2_simulation."
+  },
+  "references": [
+    "https://doi.org/10.21873/anticanres.16450"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20311",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "Demonstrates that identical follow-up records for two hypothetical endoscopic papillectomy strategies support opposite 12-month recurrence rankings. Complete-case analysis favors A by 12 percentage points, while two compatible full cohorts give A-minus-B differences of −26 and +14 points. The published review criteria leave the endpoint and missing-outcome requirements to reviewer discretion.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20311-recurrence-followup-rank-reversal/verify_hlth_20311.py",
+  "spec_issue": {
+    "loophole": "The broad endoscopic papillectomy title in Gastroenterology & Hepatology leaves the clinical claim and estimand unspecified. For a submission comparing recurrence, the tier3_hybrid_lab criteria paired with protocol_peer_review require reproducible screening and allow expert review as the second stage, but give reviewers no mandatory follow-up horizon, denominator, or missing-outcome rule. In the synthetic counterexample, 50 of 100 patients per arm complete 12-month follow-up and the other 50 are lost at month 3. Identical patient-level observed records yield complete-case rates of 4% versus 16%. Two allocations of unobserved month-9 recurrences reverse the full-cohort ranking, and the sharp full-cohort difference bounds span −56 to +44 percentage points. Reproducing the complete-case result therefore cannot establish which arm had lower full-cohort recurrence. The script demonstrates the ambiguity in the published criteria without asserting how an actual reviewer would decide.",
+    "proposed_fix": "Define a specific clinical question and prespecify the eligible population, comparison groups, recurrence definition, ascertainment schedule, time origin, horizon, and target denominator. For a full-cohort recurrence claim, require reporting follow-up by arm and either bounds or a prespecified missing-outcome analysis with justified assumptions and sensitivity checks. Require the direction of any accepted comparative claim to survive the prespecified sensitivity analysis and account for sampling uncertainty. Specify the patient-level evidence the expert must review and define the scope of any laboratory confirmation for this clinical endpoint."
+  },
+  "model_provider": "openai"
+}

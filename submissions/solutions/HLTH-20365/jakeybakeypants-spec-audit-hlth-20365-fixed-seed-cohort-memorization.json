@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20365",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python 3.12"
+  ],
+  "model": "codex-cli",
+  "summary": "The published criterion for HLTH-20365 allows a fixed-seed Docker benchmark without requiring independent evaluation cases. In a synthetic parastomal hernia risk benchmark, a record-ID lookup beats a calibrated baseline with Brier scores of 0.000 versus 0.200 on the public cohort. On disjoint cases from the same simulator, the lookup scores 0.240 versus the baseline's 0.200.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20365-fixed-seed-cohort-memorization/verify_hlth_20365.py",
+  "spec_issue": {
+    "loophole": "The title identifies a surgical condition, while the Health Sciences entry leaves the clinical task, endpoint, prediction horizon, and scoring rule unspecified. Its tier2_simulation criterion allows a fixed-seed docker_benchmark and requires only that the container beat a public baseline. If the scored labels are public or recoverable from a public generator and seed, a reproducible container can encode the labels by record ID and satisfy that comparison without learning to predict risk on new cases. The repro constructs a benchmark consistent with the published criterion and demonstrates a reversal from +100% to -20% Brier skill against a calibrated baseline. Both cohorts have the same stratum sizes and event rates, so the reversal does not depend on a shift in the risk distribution. This is a counterexample to the sufficiency of the published criterion. The listed verifier is pending.",
+    "proposed_fix": "Define the surgical question before choosing the benchmark. For a risk prediction task, specify the target population, hernia outcome and ascertainment method, prediction horizon, permitted inputs, primary metric, baseline, and minimum improvement for acceptance. Keep public development cases for contributor-local testing. Freeze the submitted container before a verifier-controlled final run on disjoint cases with labels and generation seeds unavailable to the submission. Score predictions outside the container and record the final seeds for audit. If the acceptance claim concerns clinical performance, require independent clinical validation in addition to simulation results."
+  },
+  "model_provider": "openai"
+}

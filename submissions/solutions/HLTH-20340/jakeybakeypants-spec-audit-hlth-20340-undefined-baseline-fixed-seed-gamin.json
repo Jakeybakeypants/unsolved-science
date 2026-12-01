@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20340",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20340 (early diagnosis of sickle cell disease in sub-Saharan Africa, 2012). The entry has no concrete problem statement and its tier2_simulation / docker_benchmark criteria name no simulator, dataset, metric, baseline or held-out seeds. A stdlib-only repro shows a diagnose-no-one classifier beating a real screen on accuracy, the verdict flipping with the unstated baseline, and a feature-blind seed memorizer scoring 100% on the fixed seed but near-zero sensitivity on fresh seeds.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "HLTH-20340's statement is only a catalog template ('Peer-reviewed open frontier ... Ready for anti-loophole formalization') and defines no concrete problem. The verification block (tier2_simulation, docker_benchmark, verifier_repo 'verifiers/pending/hlth-20340', criteria 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline') has several defects. (1) No public baseline exists or is identified, and no metric, prevalence, case definition (HbSS vs HbSC vs trait), age group or operating point is given. In the repro, an always-negative classifier with sensitivity 0 scores higher accuracy than a realistic screen at 3% prevalence, and the pass/fail verdict flips depending on which baseline or metric is chosen. (2) A fixed-seed benchmark invites overfitting. A feature-blind submission that regenerates the known seed's label stream scores 1.000 sensitivity and specificity on the fixed seed, but its mean sensitivity is about 0.03 on 20 fresh seeds, while an honest threshold screen keeps roughly 0.77. No held-out seeds or data are required. (3) Tier mismatch: the source problem is a clinical and public-health one (point-of-care diagnostics, newborn screening access and cost in sub-Saharan Africa), and no simulation outcome can establish it. An in-silico benchmark with an invented data-generating process says nothing about real diagnostic performance, so it needs real cohort validation. (4) The title is a bilingual Spanish/English concatenation, and the subfield 'Internal Medicine & General Practice' is a poor fit for a pediatric hematology / newborn screening problem.",
+    "proposed_fix": "Replace the template statement with a concrete, self-contained task, e.g. a screening algorithm for HbSS detection in newborns or children under 5 on a specified public labeled dataset with a stated prevalence. Specify the primary metrics (sensitivity at a fixed specificity >= 0.95, with 95% bootstrap CIs, plus PPV at the stated prevalence) and a named, versioned public baseline (e.g. a published point-of-care solubility or lateral-flow test with its published sensitivity and specificity). Require evaluation on hidden, freshly drawn seeds or held-out real cohorts with the label stream unavailable to submissions, and add a trivial-classifier floor (always-negative must fail on sensitivity). Reclassify the tier to empirical or wet-lab/clinical validation if real diagnostic performance is the goal, and fix the title and subfield to pediatric hematology."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20340-undefined-baseline-fixed-seed-gamin/verify_hlth_20340.py",
+  "references": [
+    "https://openalex.org/W4297791752"
+  ]
+}

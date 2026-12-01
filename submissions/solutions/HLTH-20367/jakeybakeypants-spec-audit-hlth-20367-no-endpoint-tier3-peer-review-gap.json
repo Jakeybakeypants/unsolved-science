@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20367",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20367 (Aortic Root Surgery in Adults): the entry states no concrete problem, endpoint, population, comparator or acceptance threshold. Its tier3_hybrid_lab / protocol_peer_review verification is a pending placeholder with an unrankable 'lab confirmation or expert review' OR-branch. A stdlib repro shows 20 forking comparisons on null data give a ~64% false-positive rate, and seed shopping finds p<0.05 within a few seeds.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20367-no-endpoint-tier3-peer-review-gap/verify_hlth_20367.py",
+  "spec_issue": {
+    "loophole": "HLTH-20367 gives only a generic catalog template ('Peer-reviewed open frontier ... Ready for anti-loophole formalization') and the title 'Aortic Root Surgery in Adults: An Unsolved Problem'. No measurable endpoint (e.g. operative mortality, reoperation, valve durability), patient population, comparator (Bentall vs valve-sparing David/Yacoub), effect-size threshold, alpha, multiplicity rule or follow-up horizon is specified. The verification block (tier3_hybrid_lab, adapter protocol_peer_review, verifier_repo 'verifiers/pending/hlth-20367') requires 'reproducible in-silico / analytical screening followed by experimental lab confirmation OR expert review'. Three concrete problems follow. (1) The verifier is a pending placeholder, so nothing machine-checks any claim, and the 'or expert review' branch lets a submission skip lab confirmation with no rubric. (2) Because no endpoint is fixed, a submitter can pick among procedures x outcomes x subgroups: the repro simulates 20 such comparisons with identical event rates in both arms (no true effect) and finds at least one p<0.05 in ~64% of runs (theory 1-0.95^20 = 0.642), versus ~5% under Bonferroni. (3) With no fixed dataset, seed or protocol, 'reproducible in-silico screening' is satisfied by seed shopping: a null endpoint reaches p<0.05 within the first few dozen seeds. Tier3 'lab confirmation' is also a category mismatch for a surgical/clinical-outcomes question, which would need registry or trial evidence rather than a wet lab.",
+    "proposed_fix": "Replace the template with one pre-registered, concrete question, e.g. 'In adults undergoing elective aortic root replacement, does valve-sparing root replacement reduce 10-year composite reintervention or death versus composite-valve-graft (Bentall), HR threshold and alpha stated?'. Fix the population, primary endpoint, comparator, follow-up, a single primary test with a multiplicity correction, and a minimum power and sample size. Require a named public dataset or registry with a hash and a fixed seed, and a real verifier in verifiers/hlth-20367 in place of the pending placeholder. Drop the 'lab confirmation or expert review' OR-branch: use a clinical-registry or trial-evidence tier, or give expert review an explicit scored rubric and at least two independent blinded reviewers."
+  },
+  "references": [
+    "https://doi.org/10.1055/s-0042-1757949"
+  ]
+}

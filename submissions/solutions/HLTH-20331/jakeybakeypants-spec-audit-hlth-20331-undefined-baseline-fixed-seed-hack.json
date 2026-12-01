@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20331",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20331 (Intrauterine deaths in Polish perinatology): the statement is a generic template with no concrete problem. The tier2_simulation/docker_benchmark criterion 'beat the public baseline' defines no dataset, outcome, metric, baseline or held-out seeds. A stdlib-only repro shows a fixed-seed memoriser reaching Brier 0 yet being worse than baseline on fresh seeds, and a definition switch (22 wk vs 28 wk) yielding a more than 20 percent apparent improvement.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20331-undefined-baseline-fixed-seed-hack/verify_hlth_20331.py",
+  "spec_issue": {
+    "loophole": "HLTH-20331 pairs a template statement ('Peer-reviewed open frontier ... Ready for anti-loophole formalization') with tier2_simulation / docker_benchmark and the criterion 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline.' Nothing defines (a) the quantity to be improved (intrauterine death or stillbirth rate, prediction of IUD risk, or a screening policy), (b) the 'public baseline', (c) the metric, (d) the data source (simulated or real Polish registry data), or (e) held-out seeds. Because compute runs on contributor_local and the verifier is only 'pending', two exploits are available. First, with a fixed seed a predictor that hard-codes the cohort labels achieves Brier score 0 on the benchmark but is worse than the constant-prevalence baseline (about 2x) on fresh seeds, so the criterion rewards overfitting. Second, 'intrauterine death' is undefined: Polish registry practice (22 weeks or 500 g) versus the international comparison threshold (28 weeks), and total-birth versus live-birth denominators, change the headline rate by more than 20 percent on identical simulated events. A submitter can therefore 'beat the baseline' by changing the definition rather than the underlying outcome. The statement also does not tie the benchmark to the cited paper (doi 10.5603/gpl.92940), and a simulation of an epidemiological quantity has no ground-truth calibration against real data.",
+    "proposed_fix": "Replace the template with a concrete problem. Fix the outcome definition (gestational age threshold, weight criterion, antepartum versus intrapartum, denominator). Specify the dataset, or a generative model calibrated to published Polish perinatal statistics. Name and version-pin the baseline, with its numeric score and metric (for example AUC, Brier score and calibration slope, or rate per 1000 total births). Evaluate on hidden held-out seeds or cohorts that the submitter cannot see, with a pre-registered number of seeds and a confidence-interval or significance threshold. Reject submissions that embed benchmark labels or seeds, and require the metric to use the same fixed definitions for both the baseline and the candidate."
+  },
+  "references": [
+    "https://doi.org/10.5603/gpl.92940"
+  ]
+}

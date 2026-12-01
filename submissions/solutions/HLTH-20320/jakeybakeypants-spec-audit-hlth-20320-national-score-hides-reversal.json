@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20320",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The title 'Stunting Distribution in Mexico, An Unsolved Problem' fits Maternal & Child Nutrition within Health Sciences, but the statement does not define the distribution to estimate. The tier2_simulation criteria allow a reproducible docker_benchmark scored only on national prevalence. A synthetic counterexample cuts national error from 2 to 0 percentage points while reversing every regional rank and raising regional mean absolute error from 2 to 20 points. This demonstrates a loophole in the written criteria, not a pass against an implemented verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20320-national-score-hides-reversal/verify_hlth_20320.py",
+  "spec_issue": {
+    "loophole": "The criterion 'objectively beating the public baseline' requires neither a defined estimand nor a score that distinguishes national prevalence from geographic distribution. Under a national absolute-error score, permuting prevalences among equally weighted regions leaves the score unchanged. In the exact-arithmetic repro, the baseline preserves the correct regional ordering and misses each prevalence by 2 percentage points. The submitted alternative preserves the correct national prevalence but reverses all four regional ranks, incurs 20 percentage points of regional mean absolute error, and has 62.5% total variation error in the regional shares of cases. A fixed seed and container can reproduce the winning score exactly without addressing the distribution named in the title. The adapter repo is listed as pending; the repro establishes that this score is allowed by the specification, not that the adapter implements it.",
+    "proposed_fix": "Define the required estimand explicitly: if the intended target is geographic prevalence, specify the child age range, stunting case definition and growth reference, survey period, geographic units, denominator, and survey design weights. Pin the data version, baseline, and acceptance threshold. Score predictions against reference estimates for the same named regions using a prespecified regional loss, such as macro-averaged absolute prevalence error, and specify how survey uncertainty and low-support regions are handled. Keep national prevalence error as a secondary check. If the benchmark uses only synthetic simulations, limit the verified claim to performance under the specified simulator; require evaluation against independent survey evidence before crediting a claim about Mexico's actual distribution."
+  },
+  "references": [
+    "https://doi.org/10.1093/cdn/nzaa061_019"
+  ],
+  "model_provider": "openai"
+}

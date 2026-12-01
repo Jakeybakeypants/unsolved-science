@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20327",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20327 (hypertension and body weight, 2005 review). The entry states no concrete problem, and its tier3_hybrid_lab / protocol_peer_review criteria have an optional lab stage and no endpoint or multiplicity rule. A stdlib-only script shows these gaps and a null-data false-positive rate of about 64% for best-of-20 analyses.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20327-no-endpoint-optional-lab/verify_hlth_20327.py",
+  "spec_issue": {
+    "loophole": "HLTH-20327 has three verified defects. (1) The statement is a catalog template ('Peer-reviewed open frontier (2005, 4 citations)...') that never says which hypertension-body weight question is open. It gives no outcome (SBP/DBP, incident hypertension, CV events), exposure (BMI, waist, weight change), population, effect size or acceptance threshold. The criteria text has 0 numeric thresholds and none of 16 checked required elements (endpoint, cohort, effect size, p-value, dataset and so on). (2) Tier/verifier mismatch: tier3_hybrid_lab with adapter protocol_peer_review says stage 2 is 'experimental lab confirmation or expert review'. Under the literal predicate (in-silico OR analytical) AND (lab OR review), 3 of the 9 passing combinations have no lab confirmation, so the 'hybrid lab' tier can be met by expert opinion alone. The 'in-silico / analytical' slash is also ambiguous between AND and OR. The verifier_repo is 'verifiers/pending/', so nothing machine-checks any of this. (3) Because no endpoint, subgroup, adjustment set or multiplicity rule is fixed, the in-silico screen can be gamed. The repro simulates data with zero true BMI-BP association and a submitter who reports the best of K=20 subgroup/endpoint variants. This 'passes' at p<0.05 in about 64% of trials (theory 1-0.95^20 = 0.64), versus about 5% for one pre-specified endpoint. The pass/fail outcome is therefore not tied to any scientific truth.",
+    "proposed_fix": "Replace the template statement with one concrete, falsifiable question from the source paper. Name the exposure (e.g. BMI or percent weight change) and outcome (e.g. 24-h ambulatory SBP change in mmHg or incident hypertension), the target population, and a minimum effect size with a confidence-interval criterion. Require a pre-registered analysis plan with a fixed endpoint, covariates and a multiplicity correction (Bonferroni or FDR over all variants tried). Require a named public dataset (e.g. NHANES, Framingham) with a held-out validation split. Change stage 2 from 'lab confirmation or expert review' to a mandatory, specified confirmation (a named trial or cohort replication) for tier3 problems. Alternatively, reclassify the problem to a tier that matches a purely literature/clinical-epidemiology adapter, and state AND/OR explicitly in the criteria."
+  },
+  "references": [
+    "https://openalex.org/W2406440236"
+  ]
+}

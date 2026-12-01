@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20296",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of HLTH-20296 ('Unsolved problems in CDH follow-up', OpenAlex/Frontiers in Pediatrics 2022): the entry is a survey-style template with no concrete target, an unexpanded ambiguous acronym, and a hybrid-lab tier whose verifier is a pending placeholder. A repro script shows that any non-empty claim passes the stated gate.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20296-cdh-followup-unfalsifiable-hybrid-t/verify_hlth_20296.py",
+  "spec_issue": {
+    "loophole": "HLTH-20296 has four verified defects. (1) The title and statement never define a concrete problem: the statement is a generic catalog template with zero numbers, endpoints, cohorts or thresholds, so the target quantity is not identifiable. (2) 'CDH' is never expanded; it is ambiguous (congenital diaphragmatic hernia, congenital dislocation of the hip, chronic daily headache, cadherin genes). (3) The tier3_hybrid_lab verification says 'reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review', but stage 1 has no metric, dataset, seed or pass threshold, and stage 2 is a disjunction satisfied by 'expert review' alone. A follow-up of a pediatric surgical cohort has no defined wet-lab assay, so the 'lab confirmation' branch is a tier/domain mismatch. (4) The verifier_repo 'verifiers/pending/hlth-20296' is a placeholder and the adapter protocol_peer_review is not machine-checkable. The repro models the stated gate and shows that 2000/2000 random nonsense claims with an expert-review flag pass, and that directly contradictory claims (survival improves vs worsens) are both accepted.",
+    "proposed_fix": "Expand CDH (presumably congenital diaphragmatic hernia) and select one concrete open question from doi:10.3389/fped.2022.977354, for example a specific follow-up outcome (neurodevelopment, pulmonary function or GI morbidity at a stated age) with a defined cohort, estimand and pass threshold. Replace the generic criteria with a specified stage 1 (public dataset, metric, pre-registered split, tolerance), and either drop the lab-confirmation branch or name a concrete assay. Require expert review as an additional condition rather than an alternative to stage 1. Downgrade the tier or the adapter until a real verifier replaces the pending placeholder."
+  },
+  "references": [
+    "https://doi.org/10.3389/fped.2022.977354"
+  ]
+}

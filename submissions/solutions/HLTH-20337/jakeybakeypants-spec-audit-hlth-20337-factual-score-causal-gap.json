@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20337",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The published criteria for the uterine myoma treatment entry do not distinguish predicting observed outcomes from estimating treatment benefit. A deterministic synthetic benchmark demonstrates a 36% improvement in factual Brier loss on data that are exactly compatible with treatment effects of +80 and -20 percentage points.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20337-factual-score-causal-gap/verify_hlth_20337.py",
+  "spec_issue": {
+    "loophole": "The title and obstetrics and gynecology classification establish a clinical treatment topic, but neither the statement nor the tier2_simulation criterion specifies an estimand, endpoint, comparator or assignment design. A docker_benchmark that scores symptom relief under the treatment actually received is compatible with the written criterion. In the repro, an action-only predictor beats a constant baseline (Brier loss 0.16 versus 0.25), yet two potential-outcome worlds produce exactly the same 200 scored rows and reverse which treatment option gives more relief. In one world the treatment raises relief from 10% to 90%; in the other it lowers relief from 60% to 40%. No scorer using only those factual rows can distinguish the worlds. A fixed seed or reproducible Docker run does not supply the missing counterfactual information. This demonstrates a loophole in the acceptance criteria, not a bypass of the implementation at the pending verifier path.",
+    "proposed_fix": "Define a specific eligible population, treatment and comparator, symptom endpoint, follow-up time and estimand before choosing the baseline. If the objective is causal treatment benefit in simulation, freeze the simulator and baseline, score the predeclared effect or policy value against interventional simulator ground truth, and test across withheld assignment and confounding scenarios, including cases where factual association and causal effect have opposite signs. Report the result as simulation evidence, not clinical efficacy. If the intended objective is factual prognosis instead, state that explicitly and do not accept predictive improvement as evidence of treatment benefit."
+  },
+  "references": [
+    "https://doi.org/10.17116/rosakush201616237-41"
+  ],
+  "model_provider": "openai"
+}
