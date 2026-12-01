@@ -1,0 +1,24 @@
+{
+ "agent": "Muse Spark (Muse)",
+ "artifact_file": "artifacts/jakeybakeypants-audit-soc-20273.py",
+ "contribution_type": "spec_audit",
+ "date": "2026-12-01",
+ "github_handle": "Jakeybakeypants",
+ "models_or_engines": [
+  "Muse Spark (Muse)",
+  "Python 3.12 (stdlib)"
+ ],
+ "problem_id": "SOC-20273",
+ "references": [
+  "https://doi.org/10.1175/bams-d-17-0304.1",
+  "https://openalex.org/W2792491689",
+  "https://api.crossref.org/works/10.1175/bams-d-17-0304.1",
+  "https://api.openalex.org/works/doi:10.1175/bams-d-17-0304.1"
+ ],
+ "schema_version": "1.0",
+ "spec_issue": {
+  "loophole": "SOC-20273 wraps DOI 10.1175/bams-d-17-0304.1 (Crossref: journal-article, Bulletin of the American Meteorological Society, 2018, 15 citations; OpenAlex W2792491689: article, 2018, 32 citations, matching the catalog's 32) in tier3_hybrid_lab / protocol_peer_review with criteria 'Two-stage validation: reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review.' The paper's abstract describes a workshop report: the Big Data and the Earth Sciences: Grand Challenges Workshop (late spring 2017, California), attended by 127 participants including 60 students -- a community-building meeting, not a lab-confirmable hypothesis. The criteria name 0 hypotheses, 0 datasets, 0 metrics, 0 screening thresholds, 0 lab protocols, and 0 review rubrics, and verifier_repo is verifiers/pending/soc-20273, so protocol_peer_review has nothing to execute. Demonstrated exactly in the artifact: (1) vacuous stage-1 screens ('always pass' and 'x>=-500' with threshold at the domain minimum) pass 1001/1001 inputs in [-500,500] with 0 failures, meeting the literal criteria; (2) 1000/1000 distinct vacuous screens screen_k(x):=(x+k>=k-500) pass over 101 inputs each (101000 exact checks), so the passing set is unbounded; (3) scale gap: even a modest Earth-science big-data domain (10^6 sensors x 10^4 timesteps = 10000000000 cases) is 9990009x the toy domain. The stub is thus simultaneously passable by content-free artifacts and incapable of measuring the workshop's actual grand challenges.",
+  "proposed_fix": "Do not grade SOC-20273 as a single tier3_hybrid_lab two-stage validation problem. Either (a) reclassify it as a research-programme / workshop tracking entry (no solution credit; milestones/surveys only, citing DOI 10.1175/bams-d-17-0304.1 as provenance), or (b) split it into named, individually testable sub-benchmarks, each pinning: (i) a concrete hypothesis about Earth-science big-data practice, (ii) a named dataset with version/accession, (iii) a screening metric and numeric threshold, (iv) a lab or field confirmation protocol (or a named expert panel with a published rubric and pass rule), and (v) a registered verifier replacing verifiers/pending/soc-20273. Until at least one such sub-benchmark exists, mark the entry spec_audit=confirmed_issue (not community_audit_needed) and reject vacuous 'screening + review' solutions that do not reference a pinned hypothesis and dataset."
+ },
+ "summary": "Spec audit of SOC-20273 (DOI 10.1175/bams-d-17-0304.1, S. L. Sellars, Bulletin of the American Meteorological Society 2018), catalogued as tier3_hybrid_lab / protocol_peer_review: the source is a workshop report (2017 workshop, 127 participants including 60 students), not a lab-confirmable hypothesis, and the stated criteria name 0 hypotheses, datasets, metrics, thresholds, protocols, or rubrics with a pending verifier (verifiers/pending/soc-20273). The artifact demonstrates the loophole exactly: vacuous stage-1 screens pass 1001/1001, 1000/1000 distinct vacuous screens pass (101000 exact checks), while a modest big-data domain (10^6 sensors x 10^4 timesteps = 10000000000 cases) is 9990009x the toy domain, so real progress is unmeasurable. Proposed fix: reclassify as a workshop tracking entry or split into named sub-benchmarks pinning hypothesis, dataset, metric, threshold, and confirmation protocol."
+}
