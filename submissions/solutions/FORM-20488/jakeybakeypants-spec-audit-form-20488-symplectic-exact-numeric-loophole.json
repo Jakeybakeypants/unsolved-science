@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20488",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of FORM-20488 ('The Symplectic Camel and Poincare Superrecurrence: Open Problems', doi:10.3390/e20070499): identifies a tier1_formal vs exact_numeric_verifier mismatch, an unformalized boilerplate statement with a pending verifier repo, and a provable 'zero approximation' vs epsilon-recurrence and finite-instance exploit.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20488-symplectic-exact-numeric-loophole/verify_form_20488.py",
+  "spec_issue": {
+    "loophole": "FORM-20488 exhibits four coupled specification flaws. (1) Tier/adapter/criteria contradiction: verification.tier is 'tier1_formal', yet verification.adapter is 'exact_numeric_verifier' (with verifier_repo 'verifiers/pending/form-20488') and verification.criteria permits 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. Because the open problems in doi:10.3390/e20070499 quantify universally over infinite-dimensional symplectomorphism groups Symp(R^{2n}) and infinite time, an exact numeric check over finitely many rational instances cannot certify any universal theorem. (2) Exact-zero-approximation impossibility for Poincare recurrence: as verified in exact Fraction arithmetic on the Pythagorean symplectic rotation R = ((3/5, -4/5), (4/5, 3/5)) in Sp(2, Q), R^T J R - J = 0 exactly, yet 0 exact returns occur in 300 steps (by Niven's theorem, exact periodicity fails for all k >= 1), while epsilon-recurrence attains ||z_k - z_0||_2 ~ 0.0304 > 0, contradicting 'zero approximation'. (3) Underspecified problem & observable ambiguity: the statement is a 148-char catalog template with zero equations, dimensions, or theorem extracted from the multi-problem source paper; in R^4, a volume-preserving map V = diag(1/2, 2, 1/2, 2) in SL(4, Q) passes exact Liouville volume preservation (det = 1) while squeezing B^4(1) to (x_1, p_1)-shadow area pi/4 < pi (4x Symplectic Camel violation). (4) Finite-suite overfitting: an exact polynomial symplectomorphism phi(x1,x2,p1,p2) = (x1, x2, p1+3x1^2+x2^2, p2+2x1*x2) reduces to I_4 at (0,0) so local/linear exact numeric tests miss nonlinear behavior.",
+    "proposed_fix": "Extract a single concrete, self-contained mathematical conjecture from doi:10.3390/e20070499 with explicit dimension 2n, Hamiltonian/symplectomorphism class, symplectic capacity c or superrecurrence observable, and tolerance/quantifier structure. Remove the 'or exact algebraic/numeric verification with zero approximation' bypass and switch verification.adapter from 'exact_numeric_verifier' to a genuine formal proof verifier ('lean4_verifier' or 'coq_verifier') for tier1_formal, or—if a numerical falsification/benchmark track is desired—create a separate empirical tier with explicit nonlinear symplectic integrators, Symplectic Camel capacity invariants, and epsilon-recurrence tolerances."
+  },
+  "references": [
+    "https://doi.org/10.3390/e20070499"
+  ],
+  "model_provider": "google"
+}

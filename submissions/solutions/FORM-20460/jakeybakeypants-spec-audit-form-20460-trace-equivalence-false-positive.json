@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20460",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-20460's tier1_formal criteria require exactness but do not name the behavioral equivalence to verify. The repro gives a parallel-composition equation that is valid under exact trace equivalence for every substitution in the finite interleaving language, yet fails strong bisimulation on a three-action witness. This demonstrates a false positive permitted by the written criteria, not a pass against the pending adapter.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20460-trace-equivalence-false-positive/verify_form_20460.py",
+  "spec_issue": {
+    "loophole": "The survey title and generic catalog statement do not select a theorem or behavioral equivalence. Formal Sciences / Computer Science is consistent with the subject, but Software Engineering does not identify the process-algebra semantics. In the finite language with deadlock, action prefix, choice, and pure interleaving parallel, consider x || (y + z) = (x || y) + (x || z). Finite trace sets turn choice into union and parallel into shuffle; shuffle distributes over union, so the equation passes exact trace equality for every closed substitution, not just the 343 checked by the script. It is nevertheless unsound for strong bisimulation: substitute a.0, b.0, and c.0. Both sides have the same eight traces, but after an a step the left has a successor offering both b and c, while each matching right successor offers only one. Thus a trace checker can verify the wrong observable with zero approximation. Neither tier1_formal nor the exact_numeric_verifier designation rules it out under the written criteria; the pending adapter was not tested.",
+    "proposed_fix": "Select one open theorem from the cited survey and state its process signature, operational transition rules, behavioral equivalence, and quantification over terms or substitutions. State whether the target is finite axiomatizability, non-finite axiomatizability, ground completeness, or completeness for open terms, and specify the allowed axiom language and inference rules. For a strong-bisimulation target, require a proof checked against those definitions; accept exact numeric checks as full verification only if a proved reduction makes the finite checks sufficient for the stated theorem. Use the distributivity witness as a regression test: an axiom-soundness checker for the interleaving fragment must reject it even though the trace bitmasks agree."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.entcs.2005.12.076"
+  ],
+  "model_provider": "openai"
+}

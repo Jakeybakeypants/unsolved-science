@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20484",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions.Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-20484 does not state a theorem or fix a multivariate evaluation convention. An exact rational-arithmetic witness gives iterated Laurent finite parts of 0 and 1 for the same rational function at the same point, depending only on extraction order. A parameterized version increases the exact gap to 1,000,000 while preserving both normalized leading pole coefficients. Zero approximation cannot resolve this ambiguity.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20484-laurent-order-ambiguity/verify_form_20484.py",
+  "spec_issue": {
+    "loophole": "The title points to multidimensional division-by-zero calculus, and the Formal Sciences classification is consistent with auditing a mathematical definition. But the statement gives no proposition to verify, and tier1_formal accepts either Lean/Coq or the pending exact_numeric_verifier route without specifying the target shared by those routes. For the natural Laurent finite-part interpretation, take F(x,y) = x/y + y/x + k*x/(x+y). Extracting the x-constant first gives 0; extracting the y-constant first gives k. Both inner expansions have a genuine simple pole and leading coefficient 1 in their respective normalized variables x/y and y/x. The subsequent outer extraction leaves each constant unchanged. For k nonzero the diagonal pole also prevents a Laurent expansion valid throughout a common punctured bidisk about the origin. A submission can therefore certify whichever iterated value it selected with exact arithmetic, while the published criterion supplies no way to decide whether it certified the intended quantity. This is a specification-level ambiguity, not a claim that the pending adapter was run or that the source paper omits a convention.",
+    "proposed_fix": "Extract and cite one precise open proposition from the source. If it uses Laurent finite parts, fix the points, coordinates, admissible germs, and expansion domain or extraction order. If order independence is itself claimed, make it an explicit conclusion and state hypotheses that address intersecting polar divisors; use the supplied family as a regression test. Have both verification routes check the same fixed proposition. For a universal claim, require a kernel-checked proof or an exact certificate with a stated soundness argument; do not treat exact values on finitely many instances as a proof."
+  },
+  "references": [
+    "https://openalex.org/W2952184117"
+  ],
+  "model_provider": "openai"
+}

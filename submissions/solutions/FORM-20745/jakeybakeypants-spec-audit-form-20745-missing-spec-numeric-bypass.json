@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20745",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of FORM-20745 ('Bias of group generators in finite and profinite groups: known results and open problems'): the catalog statement is a generic placeholder wrapping a survey paper without specifying a target open problem, verifier_repo is pending, and the disjunctive tier1_formal criteria allow exact_numeric_verifier checks on small finite groups to bypass formal proofs of universal or profinite claims while leaving the bias metric and tuple size k undefined.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20745-missing-spec-numeric-bypass/verify_form_20745.py",
+  "spec_issue": {
+    "loophole": "FORM-20745 has three coupled specification defects. First, the statement is a generic 137-character catalog template ('Peer-reviewed open frontier (2015, 1 citations)...') attached to a survey paper ('...known results and open problems') without extracting a concrete open problem, target group class, generator tuple size k, or formal definition of generator bias, and verifier_repo ('verifiers/pending/form-20745') is unimplemented. Second, there is a tier/adapter/criteria mismatch: verification.tier is 'tier1_formal', yet verification.adapter is 'exact_numeric_verifier' and verification.criteria accepts 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. Because universal statements over all finite groups or infinite profinite inverse limits cannot be established by evaluating finitely many finite instances, exact rational arithmetic (verified in verify_form_20745.py on Z/2^nZ, C2xC2, C6, and S3) satisfies 'exact algebraic/numeric verification with zero approximation' without proving any infinite or universal theorem, and invites false generalization from restricted group families (e.g., cyclic 2-groups all give p_2(e) > 0 and max/min ratio 2, whereas non-cyclic groups give p_2(e) = 0). Third, 'bias' is ambiguous across metrics: exact enumeration shows C6 and S3 (both order 6, k=2) share identical total-variation bias (1/6) while diverging completely on identity probability (1/12 vs 0) and max/min density ratio (3 vs infinity), and TV bias on C2 shrinks as 1/(2*(2^k - 1)) with unspecified k.",
+    "proposed_fix": "1. Replace the generic catalog placeholder with a single, self-contained open conjecture extracted from doi:10.22108/ijgt.2015.9895, explicitly defining the group family (finite vs. profinite inverse limit), generator tuple size k (and whether Nielsen-move / Product Replacement stationary distributions or uniform V_k(G) marginals are used), and exact bias observable (e.g., total variation distance, L_infinity discrepancy, or ratio of generator vs. non-generator weights). 2. Align tier1_formal with a Lean 4 / Coq formal-proof verifier by removing the disjunctive 'or exact algebraic/numeric verification' bypass for universal or profinite statements (restricting exact_numeric_verifier strictly to bounded finite-group computations or concrete counterexamples), and implement verifiers/form-20745 before accepting solutions."
+  },
+  "references": [
+    "https://doi.org/10.22108/ijgt.2015.9895"
+  ],
+  "model_provider": "google"
+}

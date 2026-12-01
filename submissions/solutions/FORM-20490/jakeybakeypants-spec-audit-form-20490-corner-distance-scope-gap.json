@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20490",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python integer BFS"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-20490 does not specify a theorem, graph family for a given observable, or parameter scope. Exact breadth-first search shows why zero approximation is insufficient: substituting Sierpiński corner distances for Hanoi corner distances matches all nine illustrative checks but returns 7 instead of 5 at four pegs and three disks.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20490-corner-distance-scope-gap/verify_form_20490.py",
+  "spec_issue": {
+    "loophole": "The title names Hanoi and Sierpiński graphs, and the combinatorics classification is appropriate, but the catalog statement selects no proposition from the source and defines neither adjacency nor admissible parameters. The tier1_formal criteria allow exact numeric verification without saying what that computation must establish. The repro compares the shortest path between constant words in the standard Hanoi move graph and in the Sierpiński graph on the same word set. Exact distances agree for three pegs and one through seven disks and for four pegs and one or two disks. At four pegs and three disks they are 5 and 7, respectively. A verifier that checks only the illustrative agreeing cases cannot distinguish computation on the intended Hanoi graph from computation on the wrong graph, even with exact arithmetic. This demonstrates a gap in the written specification, not acceptance by the pending adapter or a claim that the source paper poses this particular distance question.",
+    "proposed_fix": "Select a specific source-paper conjecture or question per entry and state its quantified proposition. Define each graph by its adjacency rule, bind the observable and any distinguished vertices to the intended graph, and specify the full parameter domain. For an exact numeric adapter, require exhaustive verification on a specified finite domain or a checked reduction from the full theorem to the finite checks. Otherwise require a formal proof of the stated proposition and label numeric checks as bounded evidence. If the selected task compares these corner distances, add the four-peg, three-disk case as a regression test for graph substitution."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.endm.2017.10.058"
+  ],
+  "model_provider": "openai"
+}
