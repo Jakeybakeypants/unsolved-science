@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20670",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-20670 ('Climate Education: A Grand Challenge'): the tier2_simulation / docker_benchmark criteria ask for a fixed-seed benchmark beating an undefined public baseline, but the source is an education-policy paper with no simulation, metric, or baseline. A stdlib repro shows a memorizing lookup beats the baseline on the fixed seed and loses on all held-out seeds.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "PHYS-20670 (OpenAlex doi 10.33225/jbse/22.21.176, 'Climate Education: A Grand Challenge') is a conceptual education/sustainability paper, yet it is assigned tier2_simulation with adapter docker_benchmark and criteria 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline.' No dataset, observable, metric, baseline, or held-out seed set is specified (verifier_repo is only verifiers/pending). Under a fixed-seed criterion, a memorizing lookup that reproduces the seed's expected outputs scores zero error and 'beats' any baseline, while failing every other seed. The attached repro shows hack RMSE=0 vs baseline on seed 0, and the hack losing on 20/20 held-out seeds. The problem also has no identifiable quantity (climate-education outcome) that a physical simulation could measure, so tier and verifier mismatch the science, and the statement is the generic catalog template with no concrete target.",
+    "proposed_fix": "Replace the template statement with a concrete, quantitative target from the paper (e.g. a defined learning-outcome or attitude-shift metric on a named public dataset), publish the baseline and metric, require evaluation on hidden or freshly sampled seeds with a confidence interval, forbid input-keyed lookups, or reclassify the problem to a non-simulation tier (e.g. literature/human review) if no such target exists."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20670-fixed-seed-baseline-undefined-edu/verify_phys_20670.py",
+  "references": [
+    "https://doi.org/10.33225/jbse/22.21.176"
+  ]
+}

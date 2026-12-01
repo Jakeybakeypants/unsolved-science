@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20690",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact integer and rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The broad environmental-modeling title and Oceanography classification do not identify a scientific claim. An exact ocean tracer counterexample shows why the tier1_formal / exact_numeric_verifier criteria are insufficient: two solutions with the same initial field and identical station records predict opposite signed fluxes (+3 versus -3) and different off-station concentrations (3 versus 1). The artifact demonstrates ambiguity in the published specification, not acceptance by a deployed verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20690-exact-fit-opposite-transport/verify_phys_20690.py",
+  "spec_issue": {
+    "loophole": "The catalog labels the topic Physical Sciences / Earth & Planetary Sciences / Oceanography, but neither the broad title nor the statement fixes an observable, a model, inputs, or a proposition. The tier1_formal criteria allow a formal proof or zero-approximation verification without stating what either must establish; exact_numeric_verifier points to a pending verifier location. For a concrete oceanography example, take passive tracer advection on the unit circle with initial concentration 2 + cos(2*pi*x). Constant velocities +1 and -1 yield the same entire concentration time series at x=0 by evenness, not merely the same finite sample. Both exactly solve the same advection equation with velocity left unspecified and conserve mass. Yet they give signed station fluxes +3 and -3 at t=0 and concentrations 3 and 1 at x=1/4, t=1/4. Any single forecast based on those observations alone has worst-case absolute error at least 1 by the triangle inequality. If a contributor chooses exact station fit as the success condition, either direction can be certified despite this disagreement. The catalog supplies no required target or data that would make that certificate sufficient or rule it out.",
+    "proposed_fix": "Replace the catalog summary with a specific source-backed challenge and fix the acceptance target before submissions. For a formal challenge, publish a canonical theorem with its quantifiers, equations, domain, initial and boundary conditions, observables, and known versus unknown parameters. Require proofs against that statement, or define the exact input domain and predicate checked by the numeric adapter. For an empirical challenge, use an empirical verification tier and specify independent measurements, the scoring protocol, and uncertainty tolerances. In the tracer example, a signed current measurement or an off-station concentration at x=1/4 and t=1/4 distinguishes the two directions; more observations at the same symmetric station do not."
+  },
+  "references": [
+    "https://openalex.org/W2185260144"
+  ],
+  "model_provider": "openai"
+}

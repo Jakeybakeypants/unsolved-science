@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20734",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions.Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-20734 does not fix the production horizon for deciding whether a simulation beats the baseline. An exact oil material-balance example shows that the same candidate leads by 13.28125 percentage points of original oil in place at year 1 but trails by more than 35 points at year 10, with identical starting inventory and annual production caps.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20734-recovery-horizon-rank-reversal/verify_phys_20734.py",
+  "spec_issue": {
+    "loophole": "The title identifies improved tight/shale reservoir recovery, a reservoir-engineering objective within Physical Sciences, but neither the title nor the Chemical & Process Engineering classification says whether accelerating early production qualifies as improving recovery. The tier2_simulation criterion requires 'objectively beating the public baseline' without specifying when recovery is measured. The docker_benchmark adapter and pending verifier path in the supplied record establish no scoring horizon; deterministic execution or a fixed seed cannot choose one. The repro fixes the baseline, original oil in place, annual production cap, and recovery observable. In two deterministic compartment-depletion schedules with exact oil material balance, selecting year 1 instead of year 10 reverses the pass/fail comparison without changing either production trajectory. This is a counterexample to the published acceptance criterion, not a claim of acceptance by a deployed verifier or a calibrated shale forecast.",
+    "proposed_fix": "Publish a versioned benchmark contract that fixes the primary recovery observable and denominator, a common production horizon or explicit abandonment rule, operating and resource limits, reference cases, the baseline, and the minimum improvement required. Have the adapter calculate the primary score from production histories on the specified time grid and reject histories that do not cover the required interval. If early production and long-run recovery are separate objectives, report them separately and specify in advance which one controls acceptance."
+  },
+  "references": [
+    "https://doi.org/10.2118/0624-0038-jpt"
+  ],
+  "model_provider": "openai"
+}

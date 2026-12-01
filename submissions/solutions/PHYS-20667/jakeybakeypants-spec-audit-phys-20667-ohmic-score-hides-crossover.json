@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20667",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "A deterministic anion-exchange-membrane electrolyzer example shows why the catalog must define what it means to beat a baseline. Thinning a membrane cuts its area-specific resistance by 80% but increases electrical energy per delivered mole of hydrogen by about 4%. Two membranes with identical resistance and voltage scores fall on opposite sides of the baseline for delivered-hydrogen energy. This reproduces a criterion ambiguity, not a pass against a deployed verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20667-ohmic-score-hides-crossover/verify_phys_20667.py",
+  "spec_issue": {
+    "loophole": "The title identifies a broad set of anion-exchange-membrane applications, and the Physical Sciences / Energy Systems & Power Engineering classification is consistent with the electrolyzer example. Neither the title nor the statement selects a device, observable, or operating point. The tier2_simulation criterion allows a reproducible simulation or fixed-seed container that beats a public baseline, but it names neither the baseline nor the scoring observable or crossover constraint. The docker_benchmark adapter points to verifiers/pending/phys-20667 in the supplied entry; deterministic execution cannot resolve which physical quantity to score. The repro holds conductivity, current density, pressure difference, and non-ohmic voltage constant. Reducing thickness lowers ohmic loss and cell voltage, but raises hydrogen permeation enough to reverse the ranking when energy is divided by delivered rather than gross hydrogen. Changing only permeability then gives a second thin membrane with identical electrical scores and the opposite delivered-energy result. Thus a resistance-only or fixed-current voltage-only interpretation can reward a regression, even in a fully deterministic simulation.",
+    "proposed_fix": "Define application-specific benchmarks rather than a single unspecified baseline. For an electrolyzer benchmark targeting hydrogen-production efficiency, publish a versioned baseline, operating points, model and boundary conditions, and a verifier-owned scoring rule using electrical energy per net mole of hydrogen delivered at a specified product boundary. Calculate production and crossover from the same candidate geometry and operating point, check hydrogen mass balance, require minimum delivered throughput and an explicit crossover or product-purity limit, and publish the improvement threshold and numerical tolerances. If area-specific resistance is instead the intended target, name it explicitly, prescribe membrane thickness or a permitted range, and enforce a separate crossover constraint before comparing resistance."
+  },
+  "references": [
+    "https://doi.org/10.3389/frmst.2025.1691096"
+  ],
+  "model_provider": "openai"
+}

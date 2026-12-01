@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20677",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-20677 does not define which soft-robot sensing claim is being verified or under what loads. An exact beam-model counterexample shows that a single strain gauge can achieve zero error on held-out pure bending yet fail to distinguish curvatures of 0 and 4 inverse metres when axial extension is allowed.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20677-curvature-strain-aliasing/verify_phys_20677.py",
+  "spec_issue": {
+    "loophole": "The title names five sensor-centric challenges, but the catalog statement selects none. The Physical Sciences / Engineering / Biomedical Engineering labels do not define a device, use case, or loading envelope. Thus the tier3_hybrid_lab criterion and protocol_peer_review adapter leave a material acceptance decision unspecified: whether a curvature-sensing claim verified only under pure bending may receive credit when it is stated without that restriction. In an idealized soft beam with a gauge 5 mm from the neutral axis and gauge factor 2, pure bending at 4 inverse metres and straight axial extension at 2% both produce a 4% resistance change. A pure-bending calibration has zero error at distinct held-out pure-bending curvatures, yet errs by 4 inverse metres on the straight extended state. Any estimator given only that gauge reading has worst-case absolute error of at least 2 inverse metres across the indistinguishable pair. Both validation stages could use only pure bending without violating the published criteria; even a real bench confirmation on that restricted envelope would not resolve the ambiguity. This is a counterexample to the sufficiency of the written criteria, not a claim that a deployed verifier accepted a submission.",
+    "proposed_fix": "Split the perspective into separately scored tasks and bind each to a device class, measurand, allowed sensor inputs, and operating envelope. For a curvature task, either explicitly constrain axial strain and limit the credited claim accordingly, or require independently varied axial strain and curvature with independent curvature ground truth. For the broader task, preregister a numerical application-relevant error threshold, require it in each loading regime, and include held-out matched-surface-strain pairs that expose aliasing. Require an independent experimental test for lab-confirmed credit; record expert review of screening alone separately."
+  },
+  "references": [
+    "https://doi.org/10.1149/2754-2726/ad08d6"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20678",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The broad oil-and-gas title and Energy Systems & Power Engineering classification do not define a decision task or an information boundary. A two-well water-allocation counterexample shows why the tier2_simulation/docker_benchmark criterion is insufficient: a legal allocation table indexed by position in a public-seed replay beats the optimal blind baseline by 20% on every replay, yet loses by 20% in exact expectation when the hidden reservoir regime is drawn independently of position. This demonstrates a gap in the written criterion, not an exploit against an implemented verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20678-public-seed-foresight/verify_phys_20678.py",
+  "spec_issue": {
+    "loophole": "The written criterion accepts reproducible improvement over a public baseline on a fixed-seed benchmark without specifying what the policy may know when it commits an action or requiring performance on unseen scenarios. The artifact instantiates a waterflood allocation task with four units of water, two wells, and two equally likely hidden productivity regimes. The equal split is optimal without regime information: for left-well allocation u, mean recovery is 40 - 2(u - 2)^2. On a public seeded sequence, a submitter can recover the regime labels offline and store one feasible allocation per case position, directing all water to the higher-productivity well. This yields 48 versus 40 on each replay. When regime and position are independent, enumerating both regimes at each position gives 32 versus 40. The evaluator can calculate every score correctly and enforce the water budget, yet the reported gain still comes from knowing the replay sequence rather than from a deployable control policy.",
+    "proposed_fix": "Replace the broad acceptance condition with a source-grounded subproblem that specifies the physical model, feasible controls, objective and units, scenario distribution, and observations allowed before each action. Keep public fixed-seed cases for development, but freeze the submitted policy before generating private evaluation cases. Have an evaluator-owned simulator score submitted actions, withholding seeds, hidden state, and any case metadata that reveals it. Predefine a paired improvement margin and an acceptance rule using exact aggregation for a tractable distribution or an uncertainty bound on unseen scenarios. Record the evaluation seeds for independent reproduction and rotate them once disclosed."
+  },
+  "references": [
+    "https://doi.org/10.2118/0723-0052-jpt"
+  ],
+  "model_provider": "openai"
+}

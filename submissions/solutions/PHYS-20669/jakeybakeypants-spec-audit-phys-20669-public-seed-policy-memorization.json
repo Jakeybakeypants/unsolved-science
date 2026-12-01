@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20669",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "The PHYS-20669 tier2_simulation criterion permits an implementation that scores submissions on a disclosed fixed-seed case set. In a synthetic marine protection benchmark, a case lookup scores 100% against a 50% baseline on public cases and ties the baseline on held-out cases. The reproduction demonstrates a gap in the published acceptance criterion. The catalog lists the Docker verifier as pending.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20669-public-seed-policy-memorization/verify_phys_20669.py",
+  "spec_issue": {
+    "loophole": "The title covers marine governance broadly, and the Environmental Science and Ecology & Ecosystem Science labels supply no specific governance decision, ecological endpoint, or target scenario distribution. The tier2_simulation criterion for the docker_benchmark adapter requires reproducibility and improvement over a public baseline, but leaves seed visibility, evaluation independence, and access to future simulated outcomes unspecified. A benchmark using a disclosed deterministic case set could accept a container that memorizes the best action for each public case. In the reproduction, every policy funds exactly one of two equally costly marine protection actions, and the score is the fraction of cases in which it protects the zone that experiences harm. On 128 public and 128 held-out cases with identical risk and survey-accuracy proportions, the lookup scores 100% and 50%, the baseline scores 50% on both, and a policy using only the predecision survey scores 75% on both. The lookup appears to beat the baseline by 50 percentage points under public-only scoring and has zero gain on held-out cases. The result applies to a public-only implementation permitted by the wording. Behavior of the pending adapter is unverified.",
+    "proposed_fix": "Define a specific marine governance decision, feasible actions and resource constraints, an ecological endpoint, a target scenario distribution, and the information available to the policy at decision time. Publish baseline code, public development cases, the score, and a prespecified minimum improvement and uncertainty rule for paired comparisons. Freeze each candidate container before a verifier-controlled evaluation draws or assigns held-out cases. Keep their seeds, latent states, and future outcomes outside the container, and pass only the specified predecision observations through the policy interface. Evaluate the candidate and baseline on the same held-out cases and retain the evaluator version and seeds for authorized replay. Scope the tier2_simulation claim to the specified decision task and simulator."
+  },
+  "model_provider": "openai"
+}

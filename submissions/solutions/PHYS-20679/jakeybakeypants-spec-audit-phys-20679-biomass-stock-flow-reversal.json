@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20679",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-20679 (Grand Challenges in Microalgae Domestication) does not define the observable used to beat the baseline. An exact continuous-culture counterexample produces opposite pass/fail decisions for two plausible process-engineering metrics: standing biomass and harvested biomass per reactor volume per day. Reducing dilution at fixed strain parameters increases standing biomass by 9.88% while cutting harvest productivity by 78.02%.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20679-biomass-stock-flow-reversal/verify_phys_20679.py",
+  "spec_issue": {
+    "loophole": "The broad title names a domestication research agenda, while the Physical Sciences / Chemical & Process Engineering classification also admits reactor-operation studies. Neither identifies a trait, an admissible intervention, or a success observable. The tier2_simulation criterion asks a reproducible simulation or fixed-seed container to beat a public baseline, but the supplied entry names no baseline protocol or scoring function and points docker_benchmark at a pending verifier path. The repro holds strain kinetics, feed concentration, and reactor volume fixed and solves both steady-state mass balances exactly. Lowering dilution beats the illustrative baseline on standing biomass but loses on volumetric harvest rate; increasing dilution does the reverse. Thus two deterministic scoring rules compatible with the stated criterion accept opposite candidates, and an operating change can look like progress without any modeled strain improvement. This is an ambiguity in the published specification, not a bypass of an inspected verifier.",
+    "proposed_fix": "Split the agenda title into concrete tasks, and label each as strain improvement or process optimization. For a simulated continuous-culture strain-improvement task, prescribe the feed, reactor conditions, and dilution rate or shared operating protocol; require the candidate and baseline strains to use that same protocol. If the target is harvest productivity, define the score as harvested dry biomass per reactor volume per day over a specified steady-state or averaging window, with explicit mass-balance, feasibility, and improvement tolerances. Publish the versioned baseline, input cases, and scoring code for the Docker adapter before accepting results. Keep tier2_simulation credit scoped to the specified model and require separate empirical evidence for a real-world domestication claim."
+  },
+  "references": [
+    "https://doi.org/10.3389/fpls.2021.764573"
+  ],
+  "model_provider": "openai"
+}

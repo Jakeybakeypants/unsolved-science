@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20685",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-20685 names a transportation-engineering program but does not bind its tier1_formal / exact_numeric_verifier to a specific acceptance predicate. An exact-rational test of the program's $125/kWh battery-cost target shows that using rated instead of usable pack energy can turn a 10% miss into a pass and reverse the ranking of two packs.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20685-battery-cost-denominator-switch/verify_phys_20685.py",
+  "spec_issue": {
+    "loophole": "The title, The EV Everywhere Grand Challenge, identifies a program rather than a single theorem or engineering acceptance test. Physical Sciences > Engineering > Transportation Engineering is a reasonable classification, but it does not define the observable. The tier1_formal criteria require a formal proof or zero-approximation arithmetic, while the exact_numeric_verifier points to a pending path and the prompt delegates extraction of the acceptance predicate to the contributor. For the program's $125/kWh battery-cost target, the catalog does not explicitly bind the denominator. Pack A costs $8,250 and stores 75 rated but 60 usable kWh: exact division gives $110/rated-kWh (pass) versus $137.50/usable-kWh (fail). Pack B costs $9,200 and stores 80 rated but 76 usable kWh: it passes on either basis and beats A only on the usable basis. Both calculations can be certified exactly, so zero arithmetic error does not prevent a certificate for the wrong physical quantity. This is an omission in the catalog's acceptance contract, not a claim that the source itself is ambiguous or that a deployed verifier accepts either submission.",
+    "proposed_fix": "Split the program into named milestones and publish a fixed acceptance predicate for each. For the battery-cost milestone, cite the authoritative target definition and require pack-level USD cost divided by usable pack kWh, not rated kWh. Fix the cost boundary, dollar year, production-volume assumptions, and the protocol for measuring usable energy, including operating window and battery condition. Require evidence for the cost and energy inputs and define how uncertainty near the threshold affects acceptance. Use an empirical verification tier for real-world attainment; reserve the exact adapter for a separately specified arithmetic check on validated inputs or a theorem about a fixed model. Add both packs from the repro as regression cases, with A rejected and B accepted on the usable-energy basis."
+  },
+  "references": [
+    "https://doi.org/10.3390/wevj6041008"
+  ],
+  "model_provider": "openai"
+}

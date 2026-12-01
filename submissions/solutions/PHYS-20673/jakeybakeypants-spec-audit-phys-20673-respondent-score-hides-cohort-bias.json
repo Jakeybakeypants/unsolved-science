@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20673",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "PHYS-20673 allows a reproducible respondent-only benchmark to stand in for tracking the full REU cohort. In a synthetic example, an always-positive predictor beats a baseline on observed responses, but two completions of the same records reverse its full-cohort ranking and yield cohort outcome rates of 16% and 96%.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20673-respondent-score-hides-cohort-bias/verify_phys_20673.py",
+  "spec_issue": {
+    "loophole": "The Physical Sciences and Industrial & Manufacturing Engineering classification and generic statement supply no engineering target or educational outcome for the REU participant-tracking title. The tier2_simulation and docker_benchmark criteria require reproducibility and baseline improvement without specifying whose outcomes count or how loss to follow-up is handled. A respondent-only Brier benchmark is consistent with those published criteria. With 160 positive and 40 negative observed outcomes and 800 missing outcomes, an always-positive submission beats a constant 0.5 baseline by 0.05 Brier points on respondents. Two completions of the identical tracking records give full-cohort submission scores of 0.84 and 0.04 against the same 0.25 baseline. The cohort outcome rate ranges from 16% to 96%, leaving any point estimate at least 40 percentage points wrong in one of those completions. The reproduction uses synthetic records and an illustrative baseline to demonstrate what the published criteria leave open.",
+    "proposed_fix": "Frame the task as longitudinal engineering education research and specify the eligible cohort, outcome, follow-up window, and whether the target covers all participants or only respondents. For a full-cohort binary outcome rate, require sharp bounds under unrestricted missingness or an explicitly justified missingness model with sensitivity analysis. For a predictive benchmark, specify an independently ascertained evaluation cohort, the scoring rule, and the baseline before submissions. If the tier2_simulation container is retained, have the benchmark control outcome generation and missingness, then score against the full simulated cohort. Limit that verification claim to performance under the specified simulation conditions."
+  },
+  "model_provider": "openai"
+}

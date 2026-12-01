@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20689",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-20689 (TGF-beta craniofacial regeneration perspective). The tier3_hybrid_lab / protocol_peer_review criteria contain no numeric thresholds, hypothesis, sample size, multiplicity control or reviewer quorum, and the verifier is a pending stub. A stdlib Monte Carlo shows a pure-null claim passes the literal two-stage criteria with probability above 0.55.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20689-tier3-no-thresholds-null-passes/verify_phys_20689.py",
+  "spec_issue": {
+    "loophole": "PHYS-20689 wraps a 2010 Frontiers in Physiology perspective on TGF-beta proteins in craniofacial reconstruction. It states no concrete falsifiable claim. Its verification block (tier3_hybrid_lab, adapter protocol_peer_review, verifier_repo verifiers/pending/phys-20689) says only 'Two-stage validation: reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review.' That text has zero numeric characters and defines no hypothesis, endpoint, effect size, alpha, multiplicity correction, sample size, seed policy, reviewer quorum or rubric. The in-silico stage runs on contributor_local compute, so it is self-reported. The second stage accepts 'lab confirmation OR expert review', so the weaker option can always be chosen. In the attached repro, a submission with zero true effect reports the best of K=20 screened conditions at |z|>1.96, which passes stage 1 with probability about 0.64 (analytic 1-0.95^20). It then resubmits to a single-reviewer panel with 30% lenient approval, which passes with probability about 0.97 after 10 tries. End to end, a pure-null claim passes with probability above 0.55, versus roughly 0.05 times a 3-of-5 quorum pass probability for a pre-registered single test. The domain label 'Physical Sciences' is also inconsistent with a biology/medicine topic. The 'pending' verifier means no exact or empirical check exists to catch any of this.",
+    "proposed_fix": "Replace the review-article wrapper with one specific, falsifiable claim (e.g. a named TGF-beta isoform, delivery scaffold, dose and defect model, with a pre-registered primary endpoint such as percent bone-defect closure at a fixed time point versus a stated control). Require the following in the criteria: a numeric alpha with family-wise or FDR correction over all conditions screened; a minimum sample size or power; fixed and disclosed seeds with all screened conditions reported; and independently reproducible in-silico code run by the verifier rather than contributor_local. Make stage 2 a mandatory pre-registered lab replication, or a panel of at least 3 independent reviewers with a written rubric and a stated quorum, instead of 'lab confirmation OR expert review'. Cap resubmissions, and reclassify the domain from Physical Sciences to a life-sciences or biomedical category."
+  },
+  "references": [
+    "https://doi.org/10.3389/fphys.2010.00143"
+  ]
+}

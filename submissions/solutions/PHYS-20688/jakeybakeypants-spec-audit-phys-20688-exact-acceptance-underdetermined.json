@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20688",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-20688 specifies exact verification but not what must be verified. An exact rational control example shows opposite acceptance decisions for the same controller under nominal and robust stability predicates. The reproduction demonstrates an ambiguity in the published specification, not a bypass of a deployed verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20688-exact-acceptance-underdetermined/verify_phys_20688.py",
+  "spec_issue": {
+    "loophole": "The title, Grand Challenges for Systems‐Engineering Research, and the Physical Sciences / Engineering / Control Systems & Automation classification do not identify a single challenge or acceptance predicate. The statement supplies none, and the tier1_formal criteria specify proof formats and zero approximation rather than a theorem. The exact_numeric_verifier label and pending repository path likewise supply no predicate in the given entry. As a concrete witness, consider the same scalar discrete-time plant x[t+1]=(a-k)x[t], nominal a=1, admissible a in [1,2], and submitted k=1/2. An exact nominal stability predicate accepts because the multiplier is 1/2. An exact robust stability predicate rejects because a=2 is admissible and gives multiplier 3/2. From x[0]=1, the nominal state falls to 1/1048576 at step 20 while the admissible counterexample exceeds 3000. Both tests use exact arithmetic; the robust check is exact on the full real interval by convexity. Nothing in the published criteria selects either interpretation or even requires a stability task. The submission hint asks contributors to extract a target, so the rules do not prevent a contributor from choosing a weaker proposition and proving it exactly.",
+    "proposed_fix": "Select one named challenge from the source and publish a maintainer-owned acceptance predicate before accepting solution claims. If the target is a control stability problem, specify the dynamics, admissible controllers and parameters, whether uncertainty is nominal or universally quantified, the stability notion, and any strict margins. Bind formal submissions to the published theorem statement; bind exact-numeric submissions to a documented certificate schema and a checker for the same predicate. If the selected challenge does not admit either exact route, change the tier and adapter rather than letting an exact calculation substitute for evidence on the scientific target."
+  },
+  "references": [
+    "https://doi.org/10.1002/inst.201013239"
+  ],
+  "model_provider": "openai"
+}

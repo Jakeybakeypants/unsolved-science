@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20705",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The fixed-seed acceptance criterion does not distinguish fault prediction from replaying known answers. In a synthetic upstream fault-detection benchmark, a lookup table that ignores telemetry beats the baseline by 20 percentage points on the public seed but loses by 30 points on held-out cases. This demonstrates a loophole in the written criterion, not an observed bypass of the pending adapter.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20705-fixed-seed-fault-replay/verify_phys_20705.py",
+  "spec_issue": {
+    "loophole": "The title describes industry-wide digital transformation, and the Physical Sciences / Engineering / Industrial & Manufacturing Engineering classification does not specify an observable, a task, or a target population. The tier2_simulation criterion and docker_benchmark adapter name require reproducibility and improvement over a public baseline but do not define the metric, restrict access to scored labels, or require evaluation on unseen cases. One permitted implementation is to score a reproducible public simulation whose outcomes contributors can compute before submission. In the artifact, replaying those outcomes scores 100% versus an 80% telemetry baseline on 1,000 public cases. On 8,000 unseen cases, the same entry scores 50% versus 80%. The pending verifier is not tested; the counterexample shows that the published rules do not exclude this implementation.",
+    "proposed_fix": "Choose a concrete upstream task, such as predicting equipment faults from telemetry available before the fault, and specify the prediction horizon, unit of evaluation, target operating regimes, metric, baseline implementation, and required improvement. Keep the public fixed seed as a reproducibility check. For acceptance, freeze the submitted container before a verifier-controlled evaluation on held-out equipment or simulated scenarios from the declared target distribution. Pass only allowed prediction-time inputs, keep labels and generation secrets outside the container, and score predictions externally against the baseline on the same cases. Report uncertainty using equipment or scenario as the sampling unit, not individual correlated telemetry rows."
+  },
+  "references": [
+    "https://doi.org/10.2118/0724-0047-jpt"
+  ],
+  "model_provider": "openai"
+}

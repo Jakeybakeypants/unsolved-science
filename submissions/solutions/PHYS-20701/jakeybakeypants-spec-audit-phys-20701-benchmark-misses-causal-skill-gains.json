@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20701",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-20701 does not distinguish predicting CDIO assessment outcomes from demonstrating that an intervention develops CDIO skills. In a synthetic benchmark, an assignment-only predictor cuts held-out Brier loss by 25%, while the exact same observable records are compatible with training effects of +75 and -25 percentage points.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20701-benchmark-misses-causal-skill-gains/verify_phys_20701.py",
+  "spec_issue": {
+    "loophole": "The title concerns development of Conceive–Design–Implement–Operate (CDIO) skills, an engineering-education outcome. The Physical Sciences / Industrial & Manufacturing Engineering classification and generic statement do not specify which skill is assessed or whether the claim is predictive or causal. The tier2_simulation criteria and pending docker_benchmark adapter require beating a public baseline but name no outcome, metric, assignment protocol, or estimand. The repro instantiates a benchmark permitted by that wording, not the actual pending verifier: an assignment-only predictor improves held-out Brier loss from 0.2500 to 0.1875. Two binary potential-outcome populations then reproduce every observed record and the same score, yet their average training effects have opposite signs. This is not seed overfitting: even the exact observed records cannot distinguish the two worlds. A predictive win is valid on its own terms but cannot support a claim that training develops skills.",
+    "proposed_fix": "First state whether the task is prediction, causal evaluation, or simulation-method validation. For causal evaluation, preregister the CDIO skill rubric, scoring time, intervention and comparator, target population, and effect estimand. Specify a randomized assignment protocol (or explicit identification assumptions and sensitivity analysis), an uncertainty calculation respecting the assignment unit, and a minimum meaningful effect threshold. For prediction, specify the metric, baseline, features available at prediction time, and a held-out cohort protocol, and limit credit to predictive performance. Keep tier2_simulation for claims about simulator performance under declared assumptions; do not treat a container win alone as evidence of real-world skill development."
+  },
+  "references": [
+    "https://openalex.org/W2184934364"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20704",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "A deterministic land-budget simulation shows that two policies can tie on food production and demand coverage while one removes 70% of baseline habitat and the other preserves it. The published baseline-beating criterion leaves this distinction unscored.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20704-land-conversion-score-tie/verify_phys_20704.py",
+  "spec_issue": {
+    "loophole": "The title makes food security and land-use sustainability joint requirements in Environmental Science, specifically Soil & Land Use Science. The tier2_simulation tier and docker_benchmark adapter fit a quantitative land-use model, but the supplied criterion requires only reproducible improvement over a public baseline. It specifies no score, sustainability constraint, or rule for trading off the two objectives. In the artifact's illustrative 100-hectare benchmark, converting 21 hectares of habitat raises food output from 700 to 910 units, covers all 850 units of demand, and removes 70% of baseline habitat. A yield improvement gives the same production and demand coverage while retaining all 30 hectares of baseline habitat. Both alternatives beat the baseline under either food metric, while conversion alone fails an illustrative 25-hectare habitat floor. This demonstrates ambiguity in the published acceptance rule. The scenarios and floor are synthetic, and acceptance by a deployed verifier has not been tested.",
+    "proposed_fix": "Specify the Ethiopian study regions, evaluation years, input datasets, baseline policy, and feasible land transitions. Define the food-security endpoint at the stated spatial and population resolution and publish independently enforced sustainability thresholds tied to the study, such as protected habitat retention or a soil-loss limit. Have the benchmark compute each endpoint and land-area constraint from submitted scenario outputs. Require a prespecified food-security improvement over the baseline under matching assumptions and satisfaction of every sustainability threshold."
+  },
+  "model_provider": "openai"
+}

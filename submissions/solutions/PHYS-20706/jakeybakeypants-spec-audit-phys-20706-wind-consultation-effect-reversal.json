@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20706",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "For the wind-development social challenge, an exact counterexample shows that the same observational benchmark can reward a community-support predictor whether early consultation raises support by 40 percentage points or lowers it by 12. The listed verification criterion does not separate predictive performance from evidence of intervention effectiveness.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20706-wind-consultation-effect-reversal/verify_phys_20706.py",
+  "spec_issue": {
+    "loophole": "The title identifies a social dimension of wind development within Sustainability Science, but the statement does not name an outcome or say whether the task is predictive or causal. The tier2_simulation criterion for docker_benchmark specifies reproducibility or fixed-seed baseline improvement without requiring that the scored observable identify the scientific claim. For a benchmark of early consultation and community support, the artifact constructs two models with exactly the same joint distribution of recorded consultation and support. In both, a predictor using consultation status improves expected Brier loss from 0.25 to 0.21 against a constant-prevalence baseline. Yet consulting every community rather than none changes support by +40 percentage points in one model and -12 in the other. Any predictive metric using only those observables has the same sampling distribution in both worlds, even on fresh seeds. A baseline win could therefore receive credit as evidence for an intervention recommendation that is wrong. This demonstrates a gap in the published criterion, not an accepted run of the adapter listed as pending.",
+    "proposed_fix": "Define one task and state what passing it certifies. For prediction, fix the population, outcome, follow-up horizon, inputs available at prediction time, held-out sites or periods, baseline, metric, and improvement threshold; explicitly exclude causal claims. For intervention effectiveness, define the intervention, comparator, assignment unit, outcome horizon, and causal estimand. Require randomized assignment or a justified identification design with stated assumptions, overlap and interference checks, and uncertainty. If Docker scores only simulator runs, require recovery of known intervention effects across concealed scenarios, including observationally matched opposite-effect cases with identifying experimental inputs. Label a pass as simulator validation, not evidence of real-world effectiveness."
+  },
+  "references": [
+    "https://doi.org/10.5194/wes-2023-174"
+  ],
+  "model_provider": "openai"
+}

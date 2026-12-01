@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20725",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The published criteria do not distinguish validation of steel mass loss from validation of structural performance. Two corrosion profiles have identical mass-loss histories yet differ by 9.91× in nominal axial net-section yield load and give opposite results at a 5 kN service load.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20725-steel-mass-loss-aliasing/verify_phys_20725.py",
+  "spec_issue": {
+    "loophole": "The Materials Science & Engineering classification fits the steel topic, but the broad title and catalog statement do not identify a claim or acceptance observable. The tier3_hybrid_lab criteria and protocol_peer_review adapter specify a review sequence, not what either stage must measure. For a structural corrosion claim, a contributor could screen by predicted mass loss and confirm it by independent gravimetry, or obtain expert review of that calculation, without testing retained load capacity. The repro gives an exact counterexample: uniform thinning and a full-width corrosion band covering 1% of the gauge length generate identical mass-loss histories at constant density. Both finish at 0.9% loss, yet the nominal axial net-section yield loads are 24,775 N and 2,500 N. The localized strip also beats a uniformly corroded 2%-loss reference by mass loss while scoring 9.8 times worse in nominal yield load. Thus even independent replication of the proxy cannot identify or correctly rank the structural endpoint. This demonstrates a gap in the published criteria, not acceptance by an implemented verifier.",
+    "proposed_fix": "Extract a specific source-grounded question and declare its claim type and primary endpoint before submissions are evaluated. For a structural corrosion claim, fix specimen geometry, exposure, loading and failure definition, reference condition, acceptance threshold, and uncertainty rule. Require independent measurements of retained load capacity on exposed specimens, with spatial section measurements to characterize localized damage; treat gravimetry as secondary evidence, not a substitute. Make protocol_peer_review check that both stages address the declared endpoint. If expert review alone is allowed, record it as analytical evidence rather than laboratory confirmation."
+  },
+  "references": [
+    "https://doi.org/10.1051/mattech/2015015"
+  ],
+  "model_provider": "openai"
+}

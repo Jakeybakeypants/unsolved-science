@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20694",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-20694 pairs a drinking-water policy title with a formal/exact verification criterion but specifies no claim to verify. A synthetic 100-system example shows why exact arithmetic cannot substitute for a policy estimand and an identification strategy: identical observed records give a +20 percentage-point compliance gap while allowing causal effects from -40 to +60 percentage points.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20694-exact-policy-effect-ambiguity/verify_phys_20694.py",
+  "spec_issue": {
+    "loophole": "The title frames the source as a drinking-water policy model, while the Physical Sciences / Water Resources & Hydrology classification and catalog statement supply neither a physical observable nor a policy outcome. The tier1_formal criteria accept the form of a Lean/Coq proof or zero-approximation computation but name no theorem, estimand, or identification assumptions for the exact_numeric_verifier adapter. A contributor can therefore present an exact calculation of an observed compliance gap as evidence of policy effectiveness without the written criteria specifying how to distinguish the two claims. The repro constructs two potential-outcome tables that agree on every exposed/unexposed compliance record but give opposite exact causal effects, -2/5 and +3/5. It also exhausts the missing binary outcome totals to show these are sharp bounds. This is an ambiguity in the published specification, not evidence that an implemented verifier accepts either claim, and the synthetic records are not data about the Act.",
+    "proposed_fix": "State a single target before opening verification. For an empirical policy effect, define the intervention and comparator, outcome and measurement window, target population and weighting, data version, and estimand. Require a justified identification design and an uncertainty rule; if point identification is not justified, require explicit bounds and their assumptions. Use an empirical verification tier and adapter for the empirical claim. If keeping tier1_formal, publish a fixed theorem or exact target, such as sharp bounds for a specified observation model, and name the verifier entry point and acceptance predicate. Do not treat an exact descriptive contrast as a verified causal effect."
+  },
+  "references": [
+    "https://doi.org/10.1029/2023wr035172"
+  ],
+  "model_provider": "openai"
+}

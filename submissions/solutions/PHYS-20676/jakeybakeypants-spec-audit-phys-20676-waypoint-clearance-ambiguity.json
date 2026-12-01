@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20676",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python fractions.Fraction"
+  ],
+  "model": "codex-cli",
+  "summary": "PHYS-20676 names the Golem Group/UCLA DARPA Grand Challenge vehicle and places it in Physical Sciences, Engineering, and Transportation Engineering. Its tier1_formal criteria and pending exact_numeric_verifier specify exact arithmetic but leave the claim and acceptance predicate undefined. An exact rational counterexample shows that two vehicle trajectories can match the same endpoint positions and velocities with zero error and keep their centers inside a corridor while their minimum footprint clearances are +1 m and -1/2 m.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20676-waypoint-clearance-ambiguity/verify_phys_20676.py",
+  "spec_issue": {
+    "loophole": "The catalog title identifies a vehicle and competition, and the statement gives no route, vehicle model, or success predicate. The tier1_formal criteria permit a formal proof or exact numeric verification without identifying which observable either must establish. For a route-following benchmark, an exact waypoint predicate would give both example trajectories zero error, even with endpoint velocities checked. Both centers remain inside the 4 m corridor throughout, yet the trajectory with a lateral bulge takes the edge of the 1 m radius footprint 1/2 m outside the corridor. An exact center-containment predicate would also accept both. This demonstrates ambiguity in the published specification for the pending adapter.",
+    "proposed_fix": "State the benchmark claim and publish its route or corridor geometry, vehicle footprint and motion model, admissible trajectories, time horizon, units, and boundary convention. If the claim is safe traversal, require the verifier to check both route completion and continuous containment of the full swept footprint along the same trajectory. For tier1_formal, specify a theorem or exact certificate tied to that predicate. If the intended claim concerns measured competition performance, define the evidence, measurement tolerances, acceptance thresholds, and empirical tier."
+  },
+  "references": [
+    "https://doi.org/10.1002/rob.20137"
+  ],
+  "model_provider": "openai"
+}

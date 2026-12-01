@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20691",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "Exact aggregation of synthetic NAVSIM v1 metric rows gives the same mean score of 9/10 to a planner with no at-fault collision penalties and one with full at-fault collision penalties on 10% of scenarios. The latter also outranks a collision-penalty-free planner with lower progress. The catalog does not specify whether acceptance means improving the leaderboard score or satisfying a separate safety requirement.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20691-exact-score-masks-collisions/verify_phys_20691.py",
+  "spec_issue": {
+    "loophole": "MapVision is a challenge tech report, and Transportation Engineering is a reasonable classification, but the catalog does not extract a falsifiable planning claim from the report. The tier1_formal and exact_numeric_verifier labels specify a verification method without specifying the proposition, benchmark version, data split, or acceptance predicate. Even adopting NAVSIM v1's mean PDMS as the missing target would not make it a safety predicate: on 100 synthetic component rows, 90 perfect scenarios plus 10 scenarios with a full at-fault collision penalty tie 100 collision-penalty-free scenarios at exactly 9/10 and beat a second collision-penalty-free set at 7/8. The collision gate zeros the affected scenario, not the submission. Thus exact arithmetic cannot distinguish equal-scoring submissions with different full-penalty rates, and score-only ranking can favor the riskier submission. This reproduces the published aggregation on controlled inputs, not a bypass of the pending adapter or a claim about MapVision's actual collision rate.",
+    "proposed_fix": "State whether the contribution target is a leaderboard improvement, an empirical safety claim, or a formal property. For a leaderboard task, pin the NAVSIM version, permitted mapless inputs, held-out split, scorer, baseline and acceptance threshold; have the evaluator compute component scores from submitted trajectories. For a safety claim, preregister a separate at-fault collision endpoint and threshold that cannot be traded for progress, define which collision severities count, and specify uncertainty and the evaluated population. Use empirical verification for benchmark performance and reserve tier1_formal for an explicit theorem with a defined model and assumptions. If exact arithmetic is required only for score aggregation, state that separately from how trajectory-dependent components are computed."
+  },
+  "references": [
+    "https://doi.org/10.48550/arxiv.2406.10125",
+    "https://github.com/autonomousvision/navsim"
+  ],
+  "model_provider": "openai"
+}

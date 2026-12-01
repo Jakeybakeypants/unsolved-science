@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20711",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "The Tier 2 Docker criterion permits awarding credit for beating a baseline on historical sustainability scores even when the forecast fails under a challenge-induced regime change. In the synthetic benchmark, two mechanisms yield exactly the same historical data, yet their challenge outcomes differ by 40 points per agent. A forecast that cuts historical RMSE from about 10 to 1 incurs about 40 RMSE in one challenge world, where the baseline incurs about 30.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20711-historical-score-hides-regime-shift/verify_phys_20711.py",
+  "spec_issue": {
+    "loophole": "The Sustainability Science title calls for predicting the sustainable development of economic agents amid Grand Challenges. The tier2_simulation criterion with docker_benchmark only requires a reproducible simulation or fixed-seed container that beats a public baseline. It leaves the sustainability outcome, forecast horizon, and challenge conditions unspecified. The repro instantiates an independent historical holdout with RMSE and a public training-mean baseline. Historically, an observed practice equals an unobserved capacity variable, so a direct-effect model and a confounded model generate identical scores for every agent. A challenge reverses how practice relates to capacity. The two mechanisms then give outcome vectors 40 RMSE apart for the same forecast inputs. By the triangle inequality, every shared point forecast incurs at least 20 RMSE in one world. The learned forecast beats the baseline on the historical holdout in both worlds and loses to it under the challenge in the confounded world. This counterexample demonstrates what the published criterion permits. The adapter path is marked pending.",
+    "proposed_fix": "Define the economic-agent population, measurable sustainability outcome, forecast origin and horizon, allowed inputs, and challenge scenarios. Specify a metric, baseline, and minimum improvement for each required challenge regime. Have the Docker verifier score frozen forecasts on verifier-controlled challenge holdouts using observed outcomes or a documented simulator with declared mechanisms. Where the information available at forecast time cannot distinguish plausible mechanisms, require uncertainty forecasts scored with a proper scoring rule or restrict the claim to prediction in the validated regimes."
+  },
+  "references": [
+    "https://doi.org/10.24891/df.25.4.366"
+  ],
+  "model_provider": "openai"
+}

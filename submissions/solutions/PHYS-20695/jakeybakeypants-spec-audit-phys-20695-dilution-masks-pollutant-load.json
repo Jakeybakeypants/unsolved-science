@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20695",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-20695 does not define what an environmental engineering benchmark must measure. An exact mass-balance repro shows that clean-water dilution alone can halve a concentration-only baseline score while discharging ten times as much pollutant.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20695-dilution-masks-pollutant-load/verify_phys_20695.py",
+  "spec_issue": {
+    "loophole": "The title covers environmental engineering broadly, but the Physical Sciences / Industrial & Manufacturing Engineering classification and generic statement do not identify a specific task or physical objective. The tier2_simulation / docker_benchmark pairing can reproduce a score, but the pending verifier entry and criterion of objectively beating a public baseline do not specify an observable, system boundary, or resource constraints. For an illustrative pollutant-removal task consistent with the title, the exact repro uses three identical-feed comparisons against a baseline that captures 90% of the incoming pollutant. Pure dilution to 10 times the feed flow matches the baseline's outlet concentration in every case while releasing 10 times its pollutant mass. Dilution to 20 times the feed flow beats the concentration score by 50% in every case while releasing that same 10-fold load. All balances close. This demonstrates a loophole in the written acceptance criterion, not a bypass of an implemented verifier.",
+    "proposed_fix": "Split the broad entry into concrete tasks and align each task's subfield with its actual objective. Before using the Docker adapter for a pollutant-removal task, publish the benchmark cases, baseline, units, system boundary, scoring formula, and acceptance threshold. Compare at matched influent loads and throughput, compute discharged mass by integrating flow times concentration across every environmental outlet, and require a closed pollutant balance that accounts for captured residuals and any validated destruction. Impose a water-use budget and keep any concentration compliance limit as a separate constraint. Add the zero-capture dilution case as a regression test that must fail."
+  },
+  "references": [
+    "https://doi.org/10.3389/fenve.2022.1052154"
+  ],
+  "model_provider": "openai"
+}

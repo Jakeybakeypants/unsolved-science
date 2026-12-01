@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20680",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-20680 names a microwave remote-sensing research area but does not say whether to verify a forward observable or an inferred physical quantity. At 37 GHz, two admissible surfaces match the same radiance with exactly zero residual while differing by about 32 K in physical temperature.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20680-exact-radiance-ambiguous-temperatur/verify_phys_20680.py",
+  "spec_issue": {
+    "loophole": "The title 'Grand Challenges in Microwave Remote Sensing' fits the Physical Sciences / Environmental Science / Remote Sensing & GIS classification, but neither the title nor the catalog statement selects a scientific claim. The tier1_formal criteria prescribe Lean 4, Coq, or exact algebraic/numeric verification, and the exact_numeric_verifier adapter points to a pending path; the entry supplies no proposition, target observable, or admissible parameter set. This permits a specification-level substitution: an exact fit to radiance can be offered as evidence of accurate temperature retrieval. In the repro's idealized single-channel model with a known isotropic background, emissivities 9/10 and 4/5 and Planck occupation numbers 154 and 172 both yield exactly 698/5 in normalized radiance. Their physical temperatures differ by about 32 K, so any single temperature estimate from the shared inputs must err by at least about 16 K in one world. The equality is checked with rational arithmetic; floating point is used only to report the temperatures in kelvin. This demonstrates an ambiguity in the published criteria, not acceptance by a running verifier.",
+    "proposed_fix": "Select one task and publish its verifier contract before assigning a tier. For a formal task, pin the measurement equation, input domain, target quantity and exact proposition; for example, require proof of non-identifiability for a specified single-channel model, or prove uniqueness under an explicit known-emissivity assumption. If the task is empirical surface-temperature retrieval, specify the measurements or independent constraints that resolve the emissivity ambiguity, and score temperature against independent held-out reference temperatures with stated uncertainty and thresholds. A zero radiance residual must not substitute for a temperature score."
+  },
+  "references": [
+    "https://doi.org/10.3389/frsen.2020.603650"
+  ],
+  "model_provider": "openai"
+}

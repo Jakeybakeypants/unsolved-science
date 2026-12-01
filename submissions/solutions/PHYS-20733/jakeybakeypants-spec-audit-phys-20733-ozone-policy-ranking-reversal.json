@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20733",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python 3.12"
+  ],
+  "model": "codex-cli",
+  "summary": "The published verification criteria permit a benchmark on historical ozone mortality that a candidate can win even when its recommended 2060 policy increases deaths. The reproducible counterexample gives the candidate zero historical error in two observationally identical worlds with opposite optimal policies.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20733-ozone-policy-ranking-reversal/verify_phys_20733.py",
+  "spec_issue": {
+    "loophole": "The title sets a policy objective of mitigating ozone-related mortality in China by 2060. The Environmental Chemistry & Pollution classification is appropriate, but the tier2_simulation criteria require only a reproducible simulation or fixed-seed container that beats a public baseline. They leave the scored outcome and intervention scenarios unspecified. The docker_benchmark adapter can reproduce a score without testing the mortality effect of a policy. The synthetic repro constructs a historical mortality benchmark allowed by that wording. A candidate achieves MAE 0 versus a baseline MAE of 100 deaths in each of two worlds with identical historical ozone and mortality and the same 2060 no-policy outcome. Its chosen policy averts 500 deaths in one world and adds 500 in the other, where the alternative yields 1,000 fewer deaths than the candidate's choice. This is a counterexample to the published criterion, using an illustrative benchmark because the listed verifier repository is pending.",
+    "proposed_fix": "Publish a task-specific benchmark that scores the change in 2060 ozone-attributable deaths under each eligible intervention relative to a common no-additional-policy scenario. Specify the emissions interventions, exposure metric, projected population and baseline mortality, exposure-response model, and scoring and baseline thresholds. Evaluate policy ranking or mortality regret on held-out intervention scenarios with reference outcomes and report sensitivity across plausible atmospheric and health assumptions. Where evidence permits a ranking reversal, require submissions to quantify that uncertainty and state the assumptions under which each policy is preferred. Use historical fit as a separate model validation check."
+  },
+  "model_provider": "openai"
+}

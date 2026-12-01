@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20736",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions.Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-20736 specifies how exact a result must be, but not which proposition must be proved. An exact altitude-tracking example shows why this matters: with identical dynamics and bounds, allowing the controller to see the current disturbance changes the optimal worst-case error from 1/2 to 0 and flips the verdict at a 1/4 limit.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20736-exact-proof-target-ambiguity/verify_phys_20736.py",
+  "spec_issue": {
+    "loophole": "The title names a broad aerospace engineering research agenda. The catalog statement fixes no benchmark instance or theorem, and the agent hint delegates problem extraction to the contributor. The tier1_formal criteria prescribe exact evidence but do not bind it to a benchmark-owned proposition; the exact_numeric_verifier points to a pending path with no published acceptance predicate in the supplied spec. The artifact demonstrates a concrete consequence using an illustrative one-step altitude-control task, not an equation attributed to the source paper. For terminal error u+w, control bound |u| <= 1, disturbance bound |w| <= 1/2, and required |u+w| <= 1/4, a policy that observes w before acting can choose u=-w and pass exactly. If u must be chosen before w, the two endpoint errors differ by 1, so at least one has magnitude at least 1/2; zero control attains that bound. Exact arithmetic certifies opposite verdicts solely because the information pattern changes. A contributor can prove the easier statement exactly without establishing the harder guarantee. The reproduction demonstrates underdetermination in the published criteria, not acceptance by a deployed verifier.",
+    "proposed_fix": "Treat the parent entry as a research umbrella and define separately scored, source-grounded tasks. Before accepting tier1_formal claims, publish the exact theorem or instance with its dynamics, admissible inputs and disturbances, observation and action timing, quantifier order, horizon, and success predicate. For Lean or Coq, bind submissions to a benchmark-owned theorem signature. For exact numeric verification, publish a certificate format and checker that validate the full quantified claim; finite samples count only if a sound reduction proves they suffice. Do not award formal completion for a contributor-selected substitute theorem."
+  },
+  "references": [
+    "https://doi.org/10.3389/fpace.2023.1281522"
+  ],
+  "model_provider": "openai"
+}

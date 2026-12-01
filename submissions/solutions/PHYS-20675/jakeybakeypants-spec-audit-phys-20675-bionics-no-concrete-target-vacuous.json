@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20675",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-20675 (Grand Challenges in Bionics, 2013): the statement is a generic catalog template with no concrete problem, the criteria contain no observable, metric or threshold, the verifier is a pending placeholder, and the tier3 lab stage conflicts with contributor_local compute. A repro shows that a literal gate accepts any payload.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20675-bionics-no-concrete-target-vacuous/verify_phys_20675.py",
+  "spec_issue": {
+    "loophole": "PHYS-20675 wraps a broad 2013 perspective on bionics but states no single concrete open problem. The statement contains only a year and a citation count, and none of the statement or criteria text mentions any bionics-specific system (prosthesis, implant, neural interface and so on). The criteria ('reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review') define no observable, metric, threshold, dataset, or acceptance rubric. The final 'or expert review' makes stage 2 a disjunction with no rubric. The verifier_repo points to a pending placeholder (verifiers/pending/phys-20675). Tier3 hybrid-lab verification requires a wet-lab stage, yet compute_runs_on is contributor_local, so the lab stage cannot be executed or checked by the verifier. The domain is also Physical Sciences while the subfield is Biomedical Engineering. The attached repro implements the literal gate and shows that empty, nonsensical and self-contradictory payloads are all accepted (100 percent), with zero numeric thresholds in the criteria.",
+    "proposed_fix": "Replace the template statement with one concrete, quantitative challenge from the source paper (for example a specified bionic interface with a named performance metric, baseline, and target value). Define the in-silico stage as an executable verifier with a fixed input schema, metric, threshold and held-out data. Specify the lab stage's protocol, endpoint, and success criterion, and remove the unconstrained 'or expert review' alternative or give it a written rubric. Align compute_runs_on with the lab requirement and reclassify the domain to match Biomedical Engineering."
+  },
+  "references": [
+    "https://doi.org/10.3389/fbioe.2013.00003"
+  ]
+}

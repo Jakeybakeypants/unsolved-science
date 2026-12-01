@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20730",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The published acceptance criterion does not specify which environmental chemistry observable must improve. In a synthetic pollutant-fate benchmark, a sorption-only model beats the baseline with zero dissolved-concentration error while missing 95 percentage points of mineralization. Scoring both observables reverses the ranking.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20730-pollutant-fate-score-aliasing/verify_phys_20730.py",
+  "spec_issue": {
+    "loophole": "The broad title 'Some grand challenges in environmental chemistry' and the Physical Sciences / Environmental Chemistry & Pollution classification identify a research area, but the catalog statement does not select a scientific claim. The tier2_simulation / docker_benchmark criterion requires reproducibility and a baseline win without fixing the observable, reference data, or metric. If the claim is pollutant mineralization, dissolved parent concentration is an insufficient proxy: with first-order sorption and mineralization, its trajectory depends only on the sum of the two rates, not on the fraction mineralized. The repro uses carbon-balanced trajectories in normalized units. A sorption-only model achieves zero dissolved-concentration RMSE and strictly beats a baseline with the correct fate but a slightly wrong rate. Yet at the final time it predicts zero mineralization instead of 0.9502 of the initial pollutant carbon. Adding mineralized carbon to the score reverses the ranking. This is a counterexample to the written criterion, not a claimed pass against the pending verifier. Docker can reproduce either ranking, and changing seeds or sampling times cannot separate models whose dissolved trajectories are identical at all times.",
+    "proposed_fix": "Select a specific claim from the source and publish the target observables, physical conditions, reference data and provenance, baseline implementation, metric, and acceptance thresholds before scoring submissions. If the task is mineralization, require a separate threshold on pollutant-derived inorganic carbon or another independently validated fate measurement, along with a carbon balance that distinguishes sorbed parent, transformation products, and mineralized carbon. If only dissolved parent concentration is available, limit the verified claim to aqueous depletion. Keep tier2_simulation / docker_benchmark for testing performance on the specified simulation task; do not treat a reproducible proxy-score win as verification of an unmeasured environmental fate."
+  },
+  "references": [
+    "https://doi.org/10.3389/fchem.2013.00001"
+  ],
+  "model_provider": "openai"
+}

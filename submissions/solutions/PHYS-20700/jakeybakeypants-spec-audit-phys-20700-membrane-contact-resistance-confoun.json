@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20700",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "Python"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "For PHYS-20700, “Grand Challenges in Fuel Cells: Materials Issues at all Length Scales,” the energy-engineering classification is appropriate, but the tier2_simulation/docker_benchmark criteria do not distinguish fitting a polarization curve from predicting the effect of a materials change. A reproducible simulation that swaps membrane and contact resistances achieves zero nominal voltage RMSE and beats an illustrative baseline, yet has twice the baseline's error after the membrane thickness is halved.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20700-membrane-contact-resistance-confoun/verify_phys_20700.py",
+  "spec_issue": {
+    "loophole": "The criterion “Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline” specifies neither the prediction target nor the test conditions. It permits a nominal-thickness polarization benchmark even if the result is offered as evidence for a membrane-design prediction. At one thickness, the model's ohmic voltage drop depends only on the sum of membrane and contact area-specific resistances, so every current point is unchanged when the two resistances are swapped. Reproducibility and fresh current samples at the same thickness cannot resolve this structural ambiguity. The repro shows an exact nominal-fit winner that predicts a 30 mV gain rather than the reference's 90 mV at 1.5 A/cm² after halving membrane thickness, and loses to the baseline on the intervention curve. This is a counterexample to the written acceptance criteria, not a claim that the pending verifier was run or that the illustrative baseline is the catalog's public baseline.",
+    "proposed_fix": "Specify a concrete fuel-cell prediction task before activating the benchmark. If the task is only nominal polarization prediction, restrict credit to that observable and do not credit inferred component resistances or membrane-design gains. If the task includes predicting membrane changes, publish the baseline, units, operating conditions, metric, and acceptance thresholds; score voltage changes and absolute voltage on verifier-controlled held-out thicknesses, not just new current points at the same thickness. State which conditions are held fixed and how contact resistance and membrane conductivity are independently constrained or measured. Keep simulation-verified claims distinct from experimentally validated materials claims."
+  },
+  "references": [
+    "https://doi.org/10.3389/fenrg.2013.00005"
+  ],
+  "model_provider": "openai"
+}

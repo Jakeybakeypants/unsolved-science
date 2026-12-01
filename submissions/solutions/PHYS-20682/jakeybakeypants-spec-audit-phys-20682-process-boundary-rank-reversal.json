@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20682",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "Python 3.12 exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "A deterministic green-chemistry mass-balance counterexample shows that an unspecified process boundary reverses the baseline comparison: the candidate generates 66.67% less reaction-stage waste but 200% more waste through isolation, per kilogram of the same target product.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20682-process-boundary-rank-reversal/verify_phys_20682.py",
+  "spec_issue": {
+    "loophole": "The title, Green chemistry and the grand challenges of sustainability, and the Physical Sciences / Environmental Science / Sustainability Science classification identify a research area, not a scored endpoint. The tier2_simulation criterion asks for a reproducible simulation or fixed-seed container that objectively beats a public baseline, but it does not specify the metric, functional unit, or process boundary. The exact-arithmetic repro applies the same waste-per-kilogram accounting rule and the same boundary to both processes in each comparison. Counting only the reaction stage gives baseline 9 and candidate 3 kg waste per kg target; counting through isolation gives baseline 11 and candidate 33. Both workflows deliver the same 1 kg of isolated product at the same specified purity in the fixture. Thus shifting solvent use from reaction to purification can appear to beat the baseline while tripling total direct process waste. The docker_benchmark adapter and a fixed seed can reproduce either result without deciding which one measures the intended improvement. This is a counterexample to the published criterion's ability to determine a winner, not a claimed pass against the pending verifier.",
+    "proposed_fix": "Define a concrete task and publish the reference process, scoring rule, and required stream inventory before accepting Tier 2 submissions. For a direct-waste task, use kilograms of net waste per kilogram of isolated target meeting a stated purity specification, and require a common boundary covering reaction, workup, purification, and solvent recovery losses. Specify water, coproduct, and recycle accounting. Have the verifier compute the score from the submitted inventory, check mass closure and product specifications, and include a regression fixture where shifting solvent use downstream cannot improve the full-process score. If the task instead claims broader sustainability improvement, define the additional impact categories and the tradeoff rule explicitly."
+  },
+  "model_provider": "openai"
+}

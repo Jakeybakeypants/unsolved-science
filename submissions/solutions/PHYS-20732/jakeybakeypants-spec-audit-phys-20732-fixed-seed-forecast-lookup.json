@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20732",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The published criterion permits a reproducible fixed-seed benchmark that rewards memorized outputs rather than a simulator. In a Darcy-flow benchmark consistent with the catalog's engineering scope, an ID-only lookup scores zero MSE against a baseline of 39.375, then scores 157.5 on paired inputs with the same distribution and violates the governing equation on all 32 cases.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20732-fixed-seed-forecast-lookup/verify_phys_20732.py",
+  "spec_issue": {
+    "loophole": "The broad title and the Physical Sciences / Engineering / Energy Systems & Power Engineering classification do not select a physical system or observable. The tier2_simulation criterion allows a reproducible fixed-seed benchmark that beats a public baseline, but does not require that submitted predictions respond correctly to physical inputs, or that final scoring use cases unknown at submission time. A docker_benchmark adapter can reproduce an ID-indexed answer table as faithfully as a simulator. The repro instantiates the written criterion with a known Darcy-flow fixture: a table that ignores permeability and pressure drop beats the baseline (MSE 0 versus 39.375). Changing permeability at each case ID preserves the full multiset of physical inputs but makes the lookup violate Darcy's law on 32 of 32 cases, with four times the baseline MSE. This is a counterexample to the sufficiency of the written acceptance criterion, not a bypass of a deployed verifier; the catalog points to a pending verifier path.",
+    "proposed_fix": "First select one source-backed engineering challenge and specify the physical inputs, predicted observable and units, boundary conditions, admissible input range, baseline implementation, metric, and required improvement. Keep the fixed public fixture for development, but score a frozen container on verifier-controlled cases generated after submission, with a recorded seed for replay. Add paired input changes and independent checks of the relevant governing equations or conservation laws, with published tolerances. For the illustrative Darcy benchmark, keep the pressure drop and case ID fixed, vary permeability, and check that the predicted flux changes accordingly. Do not treat a contributor-local Docker run alone as tier2_simulation verification."
+  },
+  "references": [
+    "https://doi.org/10.2118/0612-0066-jpt"
+  ],
+  "model_provider": "openai"
+}

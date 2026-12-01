@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20719",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python fractions.Fraction"
+  ],
+  "model": "codex-cli",
+  "summary": "Two exact membrane-distillation balances give identical water flux but thermal efficiencies of 3/4 and 3/13. PHYS-20719 leaves the target observable and governing constraints unspecified, so an exact flux result cannot establish an energy-performance claim.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20719-flux-masks-heat-loss/verify_phys_20719.py",
+  "spec_issue": {
+    "loophole": "The title names several challenges in membrane distillation, and the Water Resources & Hydrology metadata identifies the subject area. The statement supplies no specific claim, observable, or operating conditions. The tier1_formal criteria and exact_numeric_verifier adapter prescribe exact arithmetic or proof without specifying what must be proved. In a direct-contact membrane-distillation model with fixed interface conditions, vapor flux depends on permeance and vapor-pressure difference. Heat flow also includes conduction across the membrane. The artifact holds the vapor-side inputs fixed and changes only effective thermal conductance. Both cases produce exactly 1/1000 kg/(m^2 s) of water, yet their heat fluxes are 3200 and 10400 W/m^2, with thermal efficiencies of 3/4 and 3/13. A flux-only exact check therefore cannot distinguish cases whose heat demands differ by a factor of 13/4. This demonstrates an ambiguity in the published criteria. The listed verifier path is pending, and no runtime acceptance result is claimed.",
+    "proposed_fix": "Define a single benchmark claim with a named observable, units, fixed operating conditions, and an explicit acceptance predicate. For a modeled thermal-efficiency claim, specify the heat-accounting boundary and require both the vapor mass balance and the heat balance, including conductive heat transfer. Bind the verifier to those equations and to independently specified transport parameters or admissible parameter bounds. Reserve exact verification for conclusions within the declared model. If the intended result concerns measured performance, define an empirical protocol with measurement uncertainties and an acceptance rule."
+  },
+  "references": [
+    "https://doi.org/10.11113/amst.v26n3.249"
+  ],
+  "model_provider": "openai"
+}

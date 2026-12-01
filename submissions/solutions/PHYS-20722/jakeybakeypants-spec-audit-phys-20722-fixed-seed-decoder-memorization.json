@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20722",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-20722 permits a fixed-seed benchmark without requiring independent evaluation. In a concrete telecommunications benchmark, a decoder that memorizes public receive samples scores zero bit errors against a Bayes-optimal baseline, then exactly ties that baseline on 16,384 fresh samples from the same channel.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20722-fixed-seed-decoder-memorization/verify_phys_20722.py",
+  "spec_issue": {
+    "loophole": "The title 'Grand Challenges in Signal Processing for Communications' names a broad research agenda. Physical Sciences / Engineering / Telecommunications Engineering is a reasonable classification, but neither the title nor the statement selects a communications task or observable. The tier2_simulation and docker_benchmark fields are compatible with empirical testing, but the criterion 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline' does not require evaluation data independent of the submission. In a BPSK Gaussian-noise benchmark permitted by that wording, a candidate reconstructs the public seeded trials offline and stores a mapping from each received sample to its transmitted bit. It needs neither labels nor trial indices at scoring time. It achieves zero errors on all 16,384 public trials and repeats that result on a rerun. On an independent draw from the identical channel it has zero table hits and exactly the same error count as the baseline. With equal priors, the baseline sign detector is already Bayes-optimal for fresh samples. This demonstrates a false win under a benchmark design allowed by the written criterion, not an accepted submission against the pending adapter.",
+    "proposed_fix": "Select a named communications task and predefine the channel and operating points, permitted decoder inputs, metric, reference algorithm, trial budget, and minimum improvement. Keep public fixed-seed runs for development and regression only. For acceptance, freeze the candidate container before the evaluator generates independent trials; expose only the task inputs, not generator state or labels. Score the baseline and candidate on the same fresh trials and require a prespecified confidence bound for their paired improvement, treating frames or channel realizations as the sampling unit when bit errors are dependent. Publish the evaluation protocol and report the result as evidence for the specified simulation task, not as resolution of the umbrella research agenda."
+  },
+  "references": [
+    "https://doi.org/10.3389/frsip.2021.664331"
+  ],
+  "model_provider": "openai"
+}

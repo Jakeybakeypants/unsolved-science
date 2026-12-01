@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20708",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python standard library"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The fixed-seed branch of PHYS-20708's acceptance criterion does not require an independent test. In a deterministic benchmark permitted by that wording, a lookup table matches all 128 public reference outputs and beats the baseline (MSE 0 versus 0.25), but doubles baseline loss on 8,192 held-out cases (0.50 versus 0.25). This is a counterexample to the written criterion, not a bypass of a deployed verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20708-public-seed-replay/verify_phys_20708.py",
+  "spec_issue": {
+    "loophole": "The title describes a broad reactor-design research agenda, and the Physical Sciences / Engineering / Energy Systems & Power Engineering classification does not identify a particular simulation task. The tier2_simulation entry names a docker_benchmark adapter and a pending verifier path, but defines no observable, baseline, metric, or independent test. In particular, the fixed-seed branch does not prohibit scoring only on known cases. Any deterministic score based solely on those cases' submitted outputs assigns the same score to a reference method and a table replaying its outputs. The artifact demonstrates an exact ranking reversal under a permitted interpretation: replay wins against the baseline on the public cases but loses on held-out cases. Container reproducibility makes the replay repeatable; it does not establish correctness beyond the scoring cases.",
+    "proposed_fix": "Narrow the title and statement to a specific engineering task. Publish versioned inputs, required observables and units, reference data, physical validity checks, an executable baseline, and a score with an explicit pass margin and equal resource limits. Keep fixed public seeds for local regression tests, but freeze the submitted image before scoring it on independently chosen, verifier-controlled scenarios unavailable during development. Apply validity checks to each scored scenario and require the improvement on the independent test set. Keep the adapter pending until this protocol is implemented."
+  },
+  "references": [
+    "https://doi.org/10.3389/fnuen.2022.1000754"
+  ],
+  "model_provider": "openai"
+}

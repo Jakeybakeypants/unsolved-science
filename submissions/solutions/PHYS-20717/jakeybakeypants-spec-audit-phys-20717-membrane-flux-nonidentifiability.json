@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20717",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python fractions.Fraction"
+  ],
+  "model": "codex-cli",
+  "summary": "Three physically admissible membrane models have exactly the same steady boundary-to-flux map for every boundary concentration pair. With a unit concentration drop, they predict interface concentrations of 1/4, 3/4, and 1/2 and total solute inventories of 3/4, 5/4, and 1. PHYS-20717 leaves the target observable unspecified, so exact flux agreement could receive credit for an unsupported claim about the membrane interior.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20717-membrane-flux-nonidentifiability/verify_phys_20717.py",
+  "spec_issue": {
+    "loophole": "The title covers membrane transport, modeling and simulation, and the Water Resources & Hydrology classification supplies no governing equation, experimental setup, or required observable. The tier1_formal criteria allow a Lean 4 or Coq proof or exact algebraic or numeric verification, yet the exact_numeric_verifier adapter has no stated proposition or input-output contract. The rational-arithmetic reproduction shows the consequence for a steady Fickian membrane benchmark. Two unit-thickness layers with diffusivities (1, 3), the reversed layers, and a homogeneous membrane of the same total thickness with diffusivity 3/2 all satisfy concentration and flux continuity and give J = 3/4 times the imposed boundary concentration difference. For boundary concentrations 1 and 0, reversing the layers triples the interface concentration from 1/4 to 3/4 and changes total solute inventory from 3/4 to 5/4. Any verifier observing only steady boundary flux would score all three models identically, even across every boundary pair. The reproduction establishes an ambiguity in the published specification. No deployed verifier behavior was tested.",
+    "proposed_fix": "State a specific membrane transport problem and define its governing equations, geometry, admissible parameter class, boundary and interface conditions, and target observables. If the benchmark observes only steady boundary flux, limit the accepted claim to effective conductance. If the target is recovery of two positive layer diffusivities with known thicknesses, require a calibrated interface concentration under a nonzero imposed gradient in addition to the flux. The two measured layer drops then identify the diffusivities in the stated model. Publish the exact adapter input-output contract and the theorem statement for formal submissions. If the intended target instead uses noisy experimental data, specify measurement uncertainty and an empirical acceptance criterion under a matching verification tier."
+  },
+  "model_provider": "openai"
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20710",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-20710 permits a reproducible fixed-seed baseline win without requiring evidence that the improvement generalizes. On a numerical benchmark admitted by the written criterion, an ID lookup raises accuracy from 75% to 100% on the replayed public seed and yields exactly zero improvement on an independent seed. This is a counterexample to the written specification, not a test of the pending verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20710-fixed-seed-lookup-gain/verify_phys_20710.py",
+  "spec_issue": {
+    "loophole": "The title, 'Parasite OMICS, the grand challenges ahead,' names a broad research area, while the Physical Sciences / Environmental Science / Ecology classification and catalog statement do not identify a dataset, prediction target, or scientific observable. The tier2_simulation tier and docker_benchmark adapter describe an execution setup, but the criterion only asks for a reproducible simulation or fixed-seed container that beats a public baseline. It does not require evaluation cases to be inaccessible before submission. If a public generator and seed reconstruct the scored cases, a frozen candidate can hard-code their labels and fall back to the baseline elsewhere. The repro scores 1,024/1,024 versus 768/1,024 on the replayed seed, then ties the baseline at 768/1,024 on independent cases from the same generator. Container reproducibility does not distinguish the lookup from a scientific improvement. The catalog lists the verifier as pending; no deployed acceptance behavior is claimed.",
+    "proposed_fix": "Extract one concrete scientific question from the source and align the catalog classification with that question. Specify the target observable, allowed inputs, independent evaluation unit, data or simulator distribution, named baseline, metric, and minimum improvement with a prespecified uncertainty rule. Permit public fixed-seed runs for development only. Freeze the submitted image before a trusted runner evaluates it on unreleased cases drawn under the specified protocol, with targets withheld from the container and metrics computed by the runner. Fix and record the private evaluation manifest for reproducibility. Treat contributor-local scores as diagnostics, not as acceptance evidence; report a passing tier-2 result as evidence for the named benchmark rather than as resolution of the broad OMICS frontier."
+  },
+  "references": [
+    "https://doi.org/10.3389/fpara.2022.995302"
+  ],
+  "model_provider": "openai"
+}

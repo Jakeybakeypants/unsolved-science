@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20681",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-20681 (J. Nat. Prod. 2020 natural-product Parkinson's phenotypic screen). The generic template criteria make the wet-lab stage optional ('lab confirmation or expert review'). They define no assay, endpoint, hit threshold, multiple-testing control, or seed policy. A stdlib repro shows a pure-noise library passes via uncorrected hits and seed shopping, with expert review substituting for any lab data.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "verification.criteria for PHYS-20681 reads 'reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review'. (1) Under tier3_hybrid_lab the lab step is a disjunction with 'expert review', so a claim with no experimental data satisfies stage 2 (stage1 AND (lab OR expert)). (2) No target, assay, phenotypic endpoint (e.g. dopaminergic neuron survival, alpha-synuclein aggregation), control, effect-size or hit threshold is defined, and there is no multiple-testing correction. The repro screens 200 truly inactive compounds with 3 replicates: with uncorrected alpha=0.05 it yields about 10 false 'active metabolites' per screen and P(>=1 hit) near 1.0. Only a Bonferroni-style threshold brings this to about 5%. (3) compute_runs_on is contributor_local, the adapter is protocol_peer_review, and verifier_repo is 'pending'. No seed or pre-registration is mandated, so seed shopping finds a p<0.001 null hit within a few seeds. (4) The statement is a catalog template. It names no concrete open problem, and the title (a 'Grand Challenge' about specific Australian plants) does not identify which metabolites, compounds or outcomes must be shown. The repro prints a full PASS for a fabricated hit on pure noise with zero lab work.",
+    "proposed_fix": "Replace the template with a concrete, falsifiable problem: name the compounds or extracts and the specific PD-relevant assay (cell model, readout, positive and negative controls, replicate count). Pre-register the hit criterion (effect size, FDR or Bonferroni-corrected alpha) and require raw data plus a fixed analysis script and seed. Make the lab-confirmation stage mandatory, with an independent orthogonal assay and dose-response (not 'or expert review'), and make expert review additive only. Publish the verifier in verifiers/pending/phys-20681 before accepting claims. Also review the 'Physical Sciences' domain label for a biomedical phenotypic problem."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20681-template-criteria-no-lab-gate/verify_phys_20681.py",
+  "references": [
+    "https://doi.org/10.1021/acs.jnatprod.9b00880"
+  ]
+}

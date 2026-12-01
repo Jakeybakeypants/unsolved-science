@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20672",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-20672 does not define what counts as beating the baseline. In a fixed-seed scholars-program simulation with equal seat counts, a candidate raises pooled completion from 45% to 75% by changing the admissions mix, even though completion falls by 10 percentage points in both strata. At a fixed population mix, the same candidate loses 55% to 65%.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20672-admission-mix-score-reversal/verify_phys_20672.py",
+  "spec_issue": {
+    "loophole": "The title names an engineering scholars program, but neither it nor the generic statement identifies a physical or manufacturing observable or defines a program outcome. The tier2_simulation criterion asks for a reproducible simulation or fixed-seed container that beats a public baseline, but does not identify that baseline, the scoring population, the denominator, or whether changing who is admitted is part of the objective. The docker_benchmark path is marked pending in the supplied entry. The artifact holds the eligible cohort, seed, and seat budget fixed. A candidate that worsens conditional completion in both strata gains 30 points on pooled admitted completion but loses 10 points under fixed eligible-population weights. The two scores answer different questions and give opposite verdicts on the same run. This demonstrates ambiguity in the written criterion, not a bypass of a deployed verifier.",
+    "proposed_fix": "First identify a concrete problem supported by the source and check its classification. If the task is educational program effectiveness, distinguish improvement for a fixed population from maximizing total completions by changing admissions. For the former, fix the evaluation roster or prespecify eligible-population weights and verify subgroup numerators and denominators. For the latter, define the eligible pool, seat budget, and any admissions constraints, and explicitly score allocation as part of the task. In either case, publish the evaluator, baseline version, metric formula, and pass threshold, and have the runner compute the score from outputs. Keep tier2_simulation and docker_benchmark only if a reproducible simulation measures the stated objective; otherwise choose a verification tier suited to the evidence required."
+  },
+  "references": [
+    "https://openalex.org/W2999275515"
+  ],
+  "model_provider": "openai"
+}

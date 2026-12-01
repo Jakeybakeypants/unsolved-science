@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20728",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python integer arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-20728 specifies exact verification without specifying the claim to verify. An exact plasma-wave counterexample shows why this matters: two ideal-MHD states satisfy the same equations and produce identical single-probe magnetic traces for all time, yet have opposite propagation directions relative to the plasma and differ by a factor of two in wavelength.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20728-exact-alfven-branch-ambiguity/verify_phys_20728.py",
+  "spec_issue": {
+    "loophole": "The title 'Space physics—grand challenges for the 21st century' and the Physical Sciences / Plasma Physics classification establish a research area, not a single proposition. The tier1_formal criteria permit a formal proof or a zero-approximation check, but the exact_numeric_verifier entry points to a pending verifier and does not specify a theorem, forward model, observables, or acceptance predicate. This makes an exact-fit claim indistinguishable in the written rules from an exact identification claim. The reproduction gives a concrete counterexample: in normalized ideal incompressible MHD with parallel background flow 3 and Alfvén speed 1, two circularly polarized waves with (k, omega) = (1, 4) and (2, 4) satisfy the transverse equations exactly and have the same magnetic trace at z = 0 for every real time. Their wavelengths differ by a factor of two and the signs of omega minus the flow Doppler shift are opposite. A check of exact equation residuals and exact magnetic trace fit therefore accepts both, whereas a claim of unique branch or wavelength recovery from those inputs is false. This is a counterexample to the sufficiency of those checks, not a reported bypass of a deployed verifier.",
+    "proposed_fix": "Split the broad entry into named tasks with a fixed proposition or predicate per task. For a formal wave-identification task, state the admissible model class, known background parameters, measurement operator, and target quantities, then require either a proof of identifiability or an exact non-identifiability certificate. If unique recovery is intended in the reproduced model, add a phase-aligned transverse velocity observable that distinguishes the two branches and verify it jointly with the magnetic trace. Use an exact numeric adapter only for a specified exact certificate with a documented input schema; use a proof-checker adapter for theorem submissions. Treat recovery from noisy spacecraft data as a separate empirical task with a noise model and statistical acceptance rule."
+  },
+  "references": [
+    "https://doi.org/10.3389/fphy.2013.00006"
+  ],
+  "model_provider": "openai"
+}

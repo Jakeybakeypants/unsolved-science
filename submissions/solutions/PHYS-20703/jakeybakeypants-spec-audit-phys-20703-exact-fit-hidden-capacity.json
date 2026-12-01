@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20703",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "An exact queueing counterexample shows why zero approximation cannot verify a future air-transport delay prediction without an identifiable capacity model or a specified stress regime. Two capacities exactly reproduce all 64 baseline slots and all 40 flight waits, yet predict that 75% versus 0% of flights wait more than two slots under the same surge.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20703-exact-fit-hidden-capacity/verify_phys_20703.py",
+  "spec_issue": {
+    "loophole": "Air-transport modeling fits the Physical Sciences / Engineering / Aerospace Engineering classification, but the broad Grand Challenge title and catalog statement do not select a claim or observable. The tier1_formal criteria permit a proof or zero-approximation computation, while the exact_numeric_verifier points to a pending path and specifies no target, admissible model, or demand regime. The artifact demonstrates the resulting ambiguity with a deterministic FIFO departure queue: one and four flights per slot produce identical full arrival, departure, backlog, and wait observations whenever at most one flight arrives per slot from an empty start. For a 12-flight pulse they both eventually serve all 12, but their exact mean waits are 11/2 and 1 slots, and their exact fractions waiting more than two slots are 3/4 and 0. A candidate benchmark that accepts exact agreement on undersaturated cases, even with cumulative stress throughput added, cannot distinguish these incompatible delay predictions. This is a counterexample to the sufficiency of the published criteria, not a claim that a deployed verifier accepts either model.",
+    "proposed_fix": "Choose one source-grounded benchmark claim and publish its observables, units, model assumptions, initial conditions, and operating regimes. For a tier1_formal queueing milestone, specify the exact theorem or input/output relation, whether capacity is given or inferred, and which delay quantity must be certified; bind the proof or exact computation to that target. For an empirical delay-prediction milestone, use an empirical verifier with independently measured capacity or capacity-identifying demand regimes, held-out stress cases, and prespecified uncertainty-aware tolerances for delay and throughput separately. If the available observations do not identify capacity, require bounds on the counterfactual delays rather than a unique prediction."
+  },
+  "references": [
+    "https://doi.org/10.1177/0037549707078851"
+  ],
+  "model_provider": "openai"
+}

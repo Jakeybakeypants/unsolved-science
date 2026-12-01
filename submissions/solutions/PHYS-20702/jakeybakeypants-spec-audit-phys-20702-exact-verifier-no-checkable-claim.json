@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20702",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-20702: a 2011 Grand Challenge comparison of geologic CO2 sequestration vs biological recycling is assigned tier1_formal / exact_numeric_verifier, but has no formal claim, metric, or horizon. A toy exact verifier accepts payloads with opposite conclusions, and the winner flips with unspecified parameters.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "PHYS-20702 is a 2011 review-style Grand Challenge comparison ('geologic sequestration vs. biological recycling') that is catalogued as tier1_formal with adapter exact_numeric_verifier and criteria 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. (1) Tier/verifier mismatch: the underlying question is an empirical, techno-economic and Earth-system comparison, and the statement is only the generic catalog template with no theorem, quantity, or target. Zero-approximation verification of it is impossible, and the verifier_repo is still 'pending'. (2) Trivial-pass vector: since no claim is specified, any exactly true arithmetic fact (e.g. stoichiometric balance of CO2 + CaSiO3 -> CaCO3 + SiO2, or 6CO2 + 6H2O -> C6H12O6 + 6O2, with CO2 molar mass 44 in exact rationals) satisfies the 'exact numeric' criterion. The repro script shows two payloads with opposite conclusions (sequestration better vs recycling better) are both accepted. (3) Unidentifiable objective: the spec defines no metric (cost per tonne, permanence, energy, scale), time horizon, leakage or reversal rate, or system boundary. In the repro, with exact rational parameters, the winner flips from biological recycling to geologic sequestration at a horizon of 9 centuries, so 'better' is not identified by the spec. (4) compute_runs_on=contributor_local, so there is no independent check of any submitted number.",
+    "proposed_fix": "Either reclassify to a literature/empirical tier with human or peer review, or replace the statement with a formal, self-contained sub-problem. For example: fix a carbon-cycle box model with explicit rational parameters (cost, leakage or respiration rates, horizon T, boundary), define the objective as cost per tonne CO2 retained at T, and require a proof or exact computation of the argmin together with a sensitivity bound. The verifier must check that specific claim, not generic arithmetic. Also add the verifier_repo contents, fixed instance data, and a rejection test for contradictory conclusions."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20702-exact-verifier-no-checkable-claim/verify_phys_20702.py",
+  "references": [
+    "https://doi.org/10.1186/1754-1611-5-14"
+  ]
+}
