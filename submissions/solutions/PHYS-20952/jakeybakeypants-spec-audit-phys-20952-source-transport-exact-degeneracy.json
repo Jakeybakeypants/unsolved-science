@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20952",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "An exact reproduction shows that a charged-particle density fit can have zero error everywhere while the inferred source spectrum and radial particle current are wrong by a factor of 16 at a tested energy. PHYS-20952 does not specify which observable or inference its exact verifier must check.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20952-source-transport-exact-degeneracy/verify_phys_20952.py",
+  "spec_issue": {
+    "loophole": "The title identifies a broad inner-heliospheric energetic-particle topic in plasma physics, but the statement does not select a specific question or distinguish particle density, net radial current, and source spectrum. The tier1_formal criteria permit an exact_numeric_verifier route with zero approximation, but do not state which observable, transport parameters, or boundary conditions must be checked. In a steady spherical diffusion model without sources in the shell, density depends on the source rate per unit solid angle q and diffusion coefficient D only through q/D, whereas net radial current is q/r^2. The repro constructs two positive models with the same outer boundary density and exact particle conservation. One has q proportional to E^-2 and constant D; the other has q proportional to E^-1 and D proportional to E. Their densities agree identically, so even checking the whole density profile exactly cannot distinguish them. At E=16 the inferred source rate and radial current differ by 16x. This is a counterexample to density-only acceptance of a source inference, not a claim that a deployed verifier accepts either model or that this diffusion model describes the actual heliosphere.",
+    "proposed_fix": "Select a concrete source-paper question and specify the quantity to be verified, its units, the transport model and boundary conditions, and which parameters are fixed or inferred. If the task is source recovery, do not accept density agreement as sufficient: independently constrain D(E), or require net radial current data that break the q/D degeneracy under the declared model. For a formal benchmark, require a proof of the stated result with explicit identifiability assumptions, or exact recovery on a specified fixture with independently fixed targets. If the goal is to explain spacecraft measurements, use empirical verification with declared observables, instrument response, uncertainties, and acceptance tolerances; exact arithmetic alone does not verify the physical inference."
+  },
+  "references": [
+    "https://openalex.org/W2990826177"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21006",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-21006 ('Experimental Verification of Ethereal Nature of Electron and Neutron Structures'). The title asks for experimental verification, but the entry is routed to tier1_formal with exact_numeric_verifier and 'zero approximation' criteria, and has no formal statement or observable. A script shows the exact check accepts 1000 mutually incompatible ether-structure parameters and rejects a value that is within 0.2 sigma of the reference.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21006-ether-structure-exact-verifier-mism/verify_phys_21006.py",
+  "spec_issue": {
+    "loophole": "PHYS-21006 has a tier/verifier mismatch and no identifiable target. (1) The title is an experimental claim (the 'ethereal nature' of electron and neutron structure), but verification.tier is tier1_formal with adapter exact_numeric_verifier and the criteria 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. An experimental claim cannot be settled by a Lean proof or a zero-tolerance numeric equality. The statement is the generic catalog template and defines no theorem, observable, ether model, or reference dataset, and verifier_repo is still 'pending'. (2) With no model or observable fixed, any submission that reproduces a measured constant as an exact rational passes. The repro uses the CODATA neutron/electron mass ratio and finds that 1000 mutually contradictory 'ether density' parameters (a, with compensating b = ref/a) all pass the exact check. So the ether structure is unidentifiable: the only checked quantity is invariant to it, and a one-parameter tautology (m_n/m_e := fitted constant) also passes. (3) Zero tolerance is incompatible with measured quantities. The CODATA-2014 value (1838.68366158) differs from the CODATA-2018 value (1838.68366173) by about 0.17 sigma. An exact verifier accepts or rejects a physically correct model depending on which decimal string is the reference, so the verdict is not physically meaningful. The criteria also do not say which quantity, which constants release, or which uncertainty model applies.",
+    "proposed_fix": "Either reclassify the entry as an empirical or wet-lab-style tier and drop exact_numeric_verifier, or replace the statement with one formal problem that has a fixed model. For example: state an explicit ether-structure model with a fixed number of parameters, require it to predict at least two independent observables (e.g. electron g-2, the neutron magnetic moment, a charge radius) with parameters fixed beforehand, and verify these against a pinned CODATA release using interval or uncertainty-aware comparison (chi-square or an n-sigma bound) with a stated falsification criterion. Require an explicit comparison against the Standard Model prediction, and reject models whose free parameters equal or exceed the number of independent data points. Publish the verifier at verifier_repo before the entry is marked open."
+  },
+  "references": [
+    "https://openalex.org/W2954730931"
+  ]
+}

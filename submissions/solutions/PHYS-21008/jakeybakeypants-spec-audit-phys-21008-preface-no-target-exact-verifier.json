@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21008",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-21008 (preface to the UPoN-2018 special issue of Fluctuation and Noise Letters): the source is an editorial with no concrete theorem or target quantity, yet it is paired with tier1_formal / exact_numeric_verifier demanding zero-approximation proof. A stdlib-only repro shows trivial or unrelated exact identities and mutually incompatible PSD conventions (4kTR vs 2kTR) all pass, while any real stochastic-noise claim fails.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "PHYS-21008 wraps an editorial preface (doi 10.1142/s0219477519020012) that lists unsolved problems of noise (1/f noise, Johnson-Nyquist noise, stochastic resonance, and so on) but states no single formal claim, target quantity, or normalization convention. It is paired with tier1_formal, adapter exact_numeric_verifier and the criterion 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. Nothing identifies what must be proven or computed. The repro verify_phys_21008.py demonstrates three consequences. (1) Unrelated or tautological exact identities such as sum(1..n)=n(n+1)/2 pass a zero-approximation exact check, so the verifier is not tied to the problem. (2) Conflated conventions: the one-sided PSD S_V=4kTR and the two-sided PSD S_V=2kTR differ by exactly a factor of 2 but both verify exactly, because both give variance 4kTRB. The spec fixes no convention, so contradictory 'solutions' are both accepted. (3) Tier/verifier mismatch: genuine fluctuation claims are statistical (a seed-0 sample variance of 10000 unit Gaussian samples misses 1 by about 1e-2), so they can never meet the 'zero approximation' requirement, while content-free claims pass. The 'open' status is therefore not meaningfully testable, and the verifier directory is still 'pending'.",
+    "proposed_fix": "Replace the editorial preface with one concrete, self-contained problem drawn from the special issue, for example a precise statement about the exponent or spectral form of 1/f noise in a specified model. Fix the PSD convention (one-sided vs two-sided, angular vs ordinary frequency) and the units. Then either (a) pick a tier2/statistical empirical tier with explicit tolerances, multiple seeds and held-out data for stochastic claims, or (b) for tier1_formal, supply a fixed Lean/Coq theorem statement that submissions must prove, with a reference checker. Until then, mark the problem as having no verifier and remove the exact_numeric_verifier adapter."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21008-preface-no-target-exact-verifier/verify_phys_21008.py",
+  "references": [
+    "https://doi.org/10.1142/s0219477519020012"
+  ]
+}

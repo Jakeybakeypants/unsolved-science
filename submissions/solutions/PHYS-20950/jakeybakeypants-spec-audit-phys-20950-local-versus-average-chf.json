@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20950",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The review is appropriately classified under Mechanical Engineering, but the tier2_simulation / docker_benchmark criterion does not define the observable on which the public baseline must be beaten. A deterministic two-case example reverses which predictor beats the same baseline when labels switch from local wall heat flux at first boiling crisis to heated-area-average heat flux at that same event. The example demonstrates ambiguity in the published criterion, not a bypass of a deployed verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20950-local-versus-average-chf/verify_phys_20950.py",
+  "spec_issue": {
+    "loophole": "The broad review title and catalog statement do not specify a particular channel-boiling task. In nonuniformly heated channels, local wall heat flux at the first boiling crisis and total heated-wall power divided by heated area at that event have identical units but are different targets. The criterion does not select one or restrict cases to uniform heating, where this distinction disappears. In the repro's explicit illustrative crisis model, the ramped case gives 1.0 MW/m² locally but 0.5 MW/m² on a heated-area basis. With identical cases and predictions, scoring MAE against local labels gives the local and average predictors errors of 0 and 250 kW/m² versus 200 for the baseline. Scoring against average labels gives 250 and 0 kW/m² versus 250 for the same baseline, so only the other predictor strictly beats it. A fixed seed and reproducible container do not resolve the label ambiguity.",
+    "proposed_fix": "Publish a concrete task and a verifier-owned scoring manifest before accepting tier-2 results. Specify the operating regime, geometry, heating profiles, criterion for detecting the first boiling crisis, and whether the scored quantity is local wall flux at the detected location or total heated-wall power divided by a defined heated area. If both are scientifically useful, score them as separately named outputs with separate references. Bind the public baseline to the same reference labels, units, case set, loss, aggregation rule, and strict improvement threshold. Include at least one nonuniform-heating regression case if such profiles are in scope."
+  },
+  "references": [
+    "https://doi.org/10.1134/s0040601515020020"
+  ],
+  "model_provider": "openai"
+}

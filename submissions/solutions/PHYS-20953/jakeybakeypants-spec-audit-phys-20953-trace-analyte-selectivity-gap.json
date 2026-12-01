@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20953",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The PHYS-20953 verification criteria do not require evidence that an organic trace signal identifies the target analyte. In a quantitative counterexample, two admissible matrices with 1 and 100 ng/L of analyte give identical primary readings across all spikes and replicates. Both report 101 ng/L despite perfect spike recovery and less than 0.1% repeatability CV.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20953-trace-analyte-selectivity-gap/verify_phys_20953.py",
+  "spec_issue": {
+    "loophole": "The title names a broad topic in Analytical Chemistry, while the statement and criteria specify no analyte, matrix, measurand, or selectivity requirement. For a concentration claim within that scope, consider an unresolved interferent I and a detector response y=A+I+s for analyte concentration A and known analyte spike s. Clean blanks and calibrators establish the baseline and analyte gain but do not constrain I in the sample. Matrices (A,I)=(1,100) and (100,1) ng/L yield identical readings, including at every spike. Standard addition returns 101 ng/L for both with R^2=1 on the spike means and 100% spike recovery; the first result has 10,000% relative error. Any point estimator given only those identical data incurs at least 49.5 ng/L absolute error in one case. The tier3_hybrid_lab criteria, implemented in the catalog as protocol_peer_review with a pending verifier, ask for reproducible screening followed by lab confirmation or expert review, but do not require either stage to distinguish analyte from interference. An independent lab repeating the same measurement does not resolve the ambiguity. This is a counterexample to the sufficiency of the published criteria, not a claim that a live verifier or reviewer accepted it.",
+    "proposed_fix": "Extract a concrete analytical question from the source and define the analyte, measurand, matrix class, concentration range, admissible interferents, and quantitative bias and uncertainty limits. For concentration claims, require both an identifiability or interference-bound argument and independent validation on blinded, matrix-matched samples with independently assigned analyte values and interferent concentrations varied independently of the analyte. Use a validated orthogonal measurement, separation, or another demonstrated means of distinguishing the analyte from the specified interferences. Do not accept calibration linearity, spike recovery, or same-method repeatability as substitutes for selectivity. If expert review substitutes for a new experiment, specify what independent empirical evidence the reviewer must check and distinguish that outcome from new lab confirmation."
+  },
+  "references": [
+    "https://doi.org/10.2533/000942903777679695"
+  ],
+  "model_provider": "openai"
+}

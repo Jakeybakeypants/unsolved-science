@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20998",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "summary": "Spec audit of PHYS-20998: the entry pairs a generic catalog statement and a pseudo-physical title with a tier1_formal / exact_numeric_verifier block that has no target quantity, so any tautological exact claim passes. The repro script demonstrates this and the exact-vs-float ambiguity.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "PHYS-20998 has no checkable problem. (1) The statement is a boilerplate template and the title ('Magnetic Tornado-Like VORTEX-Generator Energy of Motion at All Levels of Matter Organization') is a broad, non-mathematized claim. The spec gives no target quantity, model, reference value, or input schema. A literal implementation of the criteria ('exact algebraic/numeric verification with zero approximation') accepts any exactly true rational identity: 1+1=2, or two mutually contradictory 'vortex energy' values (9 vs 18) for the same system under self-chosen definitions. The verdict is unrelated to the source paper. (2) 'Exact' is undefined for representation. 0.1+0.2==0.3 fails in floats but passes in Fractions, and physical quantities involve irrational constants, so the outcome depends on contributor choices. (3) Tier/adapter mismatch: tier1_formal requires Lean 4/Coq proofs, but the adapter is exact_numeric_verifier, which cannot ingest a proof. The criteria also say 'or', so a numeric check can substitute for a formal proof. verifier_repo points to verifiers/pending/, so no executable verifier exists. (4) Subfield 'Quantum Physics & Quantum Information' does not match the title's topic (classical/speculative vortex energetics).",
+    "proposed_fix": "Replace the template with one precisely stated, mathematized claim from the source paper (explicit Hamiltonian or field equations, units, and the exact quantity to be derived or bounded). Specify an input schema with a reference value or a Lean theorem statement to be matched. Fix one numeric domain (rationals or algebraic numbers with symbolic constants) and a tolerance policy. Make the adapter match the tier (a Lean/Coq checker for tier1_formal, or move the problem to an empirical tier). Ship the verifier out of 'pending' with negative tests that reject tautologies. Reclassify the subfield, or mark the entry non-verifiable if the source makes no formal claim."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20998-no-target-exact-verifier-tautology/verify_phys_20998.py",
+  "references": [
+    "https://openalex.org/W3030413334"
+  ],
+  "model_provider": "anthropic"
+}

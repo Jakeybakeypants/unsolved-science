@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21002",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-21002 (organophosphorus biodegradation by soil bacteria): the tier2_simulation / docker_benchmark criteria ('beat the public baseline') name no simulator, observable, baseline or seed policy. A stdlib-only repro shows (1) exact non-identifiability of qmax and biomass X0 from pollutant-only output, and (2) a zero-skill candidate that 'beats' the baseline by >=3% on cherry-picked fixed seeds.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "PHYS-21002 wraps a 2-page conference abstract on biodegradation of organophosphorus pollutants (DOI 10.37747/2312-640x-2020-18-296-297) but assigns tier2_simulation / docker_benchmark with the generic criterion 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline'. Nothing defines (a) the simulator or kinetic model, (b) the scored observable, (c) the 'public baseline' (verifier_repo verifiers/pending/phys-21002 is empty), (d) the metric or required margin, or (e) the seed and noise policy. The repro demonstrates two consequences. First, when only pollutant concentration is scored, Monod parameters are exactly non-identifiable: with Y=0 and kd=0, (qmax=1.2, X0=0.5) and (qmax=0.6, X0=1.0) give trajectories that agree to better than 1e-9 mg/L, so any 'biochemical' parameter claim is unconstrained. Second, with a fixed-seed noisy benchmark, a candidate whose noise-free error equals the baseline's (zero true skill gain) beats the baseline by at least 3% RMSE on a substantial number of the 500 seeds tried (and loses on a similar number). Because compute_runs_on is contributor_local, the contributor controls the container and seed, so 'objectively beating the baseline' reduces to seed selection.",
+    "proposed_fix": "Replace the abstract-level entry with a concrete benchmark: specify the kinetic model (e.g. Monod with enzymatic hydrolysis by phosphotriesterase), the observables (pollutant, metabolite and biomass time series), a frozen, versioned baseline implementation, and a metric with a required margin. Require evaluation on held-out datasets with verifier-chosen secret seeds, report mean and confidence interval over at least 100 seeds, and require reporting of identifiable parameter combinations (e.g. qmax*X0) rather than individual parameters. Run the evaluation in a verifier-controlled container rather than on contributor_local compute."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21002-undefined-baseline-fixed-seed-gamin/verify_phys_21002.py",
+  "references": [
+    "https://doi.org/10.37747/2312-640x-2020-18-296-297"
+  ]
+}

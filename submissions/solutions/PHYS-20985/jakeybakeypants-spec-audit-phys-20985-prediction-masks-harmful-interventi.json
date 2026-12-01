@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20985",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "The Sustainability Science entry asks about reducing consumption of meat and animal products, but its published criterion permits a benchmark that rewards prediction of observed consumption. The reproduction gives two populations with identical observed data and a strict held-out benchmark win in both, even though the intervention reduces consumption by 40 grams per person per week in one population and increases it by 20 in the other.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20985-prediction-masks-harmful-interventi/verify_phys_20985.py",
+  "spec_issue": {
+    "loophole": "The published tier2_simulation criterion accepts a reproducible simulation or fixed-seed container that beats a public baseline, without specifying that the score must measure an identified causal reduction. The reproduction uses an illustrative public-baseline rule that predicts the training mean. A predictor that uses observed intervention assignment lowers held-out mean absolute error from 20 to 0 grams per person per week. All 400 observed assignment and outcome pairs are identical across two causal models, so both earn the same score even though their population-average intervention effects are -40 and +20 grams per person per week. The observed 40-gram difference between assigned groups can therefore reward an intervention that increases consumption. The docker_benchmark adapter can make this score reproducible, but the published criterion does not specify a causal target, an identification design, or a minimum meaningful reduction. This demonstrates an acceptance rule permitted by the published specification, without assuming any behavior of the pending verifier.",
+    "proposed_fix": "Specify an intervention, comparator, target population, follow-up window, consumption endpoint, and minimum meaningful reduction. Require the verifier to score the prespecified causal effect using randomized assignment or a stated and justified identification design. For a simulation milestone, use verifier-owned scenarios with known intervention effects, including selection-confounded cases where the observed group contrast reverses the true effect. Score estimated effect size and direction against the known effects, and require real-world causal evidence for claims of real-world reduction."
+  },
+  "model_provider": "openai"
+}

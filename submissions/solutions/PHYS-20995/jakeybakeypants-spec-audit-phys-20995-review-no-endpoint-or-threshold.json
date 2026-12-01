@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20995",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-20995 (nanoparticle neurotoxicity review, Part 3). The entry wraps a review's 'conclusions and unsolved problems' with no concrete claim, endpoint, or threshold. Its OR-gated hybrid criteria accept contradictory and null claims, and the tier, compute and verifier settings do not match. A stdlib-only script demonstrates this.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20995-review-no-endpoint-or-threshold/verify_phys_20995.py",
+  "spec_issue": {
+    "loophole": "PHYS-20995 has no identifiable problem. (1) The statement is a generic template and the title is a review's 'Conclusions and unsolved problems' section. It names no nanoparticle composition, size or dose, model system, behavioral or neuro endpoint, or numeric pass/fail threshold; the repro finds 0 of 6 such ingredients. (2) The criteria say 'reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review'. 'Reproducible' is satisfied by any deterministic or fixed-seed function, and the 'or' makes the lab stage optional in favour of an unspecified 'expert review'. A literal implementation accepts claim A (NPs impair memory), claim B (NPs enhance memory), a null-effect claim and a constant function, with a 1.000 pass rate at every effect size from -5 to +5. (3) tier3_hybrid_lab expects wet-lab evidence, but compute_runs_on is contributor_local, verifier_repo is 'verifiers/pending/phys-20995' (no executable verifier), and adapter protocol_peer_review is purely human review. Nothing can be machine-checked. (4) The problem is about neurotoxicology and behavior, yet it is classified under Materials Science > Nanomaterials & Nanotechnology.",
+    "proposed_fix": "Replace the review-level entry with one specific, falsifiable question, for example: 'For a named nanoparticle (material, diameter in nm, coating) at a stated dose and route in a named rodent model, quantify the effect on a named behavioral endpoint, with pre-registered n, effect-size threshold and alpha.' Make the lab stage mandatory ('AND', with dataset or DOI and raw data hash). Require in-silico stages to use held-out data and multiple seeds. Replace 'expert review' with named reviewer criteria, or provide a real verifier in verifiers/phys-20995. Reclassify the entry to Toxicology / Neurotoxicology, or add a cross-domain tag, and align tier and compute_runs_on with the lab requirement."
+  },
+  "references": [
+    "https://doi.org/10.17816/humeco100163"
+  ]
+}

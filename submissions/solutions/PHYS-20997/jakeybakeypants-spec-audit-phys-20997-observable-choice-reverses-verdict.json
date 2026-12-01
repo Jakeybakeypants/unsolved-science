@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20997",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The published criteria do not identify which physical observable a submission must improve. The repro holds the physics, fixed-seed cases, exact reference, baseline, candidate, and step count constant. Scoring displacement RMSE passes the candidate at about 0.935 times baseline error; scoring velocity RMSE fails it at about 9.10 times baseline error.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20997-observable-choice-reverses-verdict/verify_phys_20997.py",
+  "spec_issue": {
+    "loophole": "The title 'Lists of Unsolved Problems in Science' does not select a scientific question, and the Applied Physics & Instrumentation classification does not specify a physical system or observable. The tier2_simulation tier and docker_benchmark adapter describe how evidence might be run, not what physical result counts. The criteria require objectively beating a public baseline but specify neither the baseline nor the score that orders results. Even after fixing a baseline and a test suite, the acceptance predicate remains ambiguous: in the supplied harmonic-oscillator example, the same velocity Verlet output beats implicit midpoint on displacement RMSE but loses on velocity RMSE. Both are objective scores against the exact solution on identical inputs. Selecting the favorable observable after seeing the outputs is enough to turn a failure into a pass without changing the submission. This demonstrates conflicting verdicts permitted by the written criteria, not a bypass of the pending verifier or a claim that the source concerns oscillators.",
+    "proposed_fix": "Select a concrete question from the source, title and classify the entry accordingly, and publish a versioned benchmark contract before accepting attempts. Specify the governing equations or experimental target, input regime, units, required observables, reference values, baseline implementation, and resource budget. Define the exact error formula, normalization, aggregation, and pass margin. If multiple observables are scientifically required, impose explicit per-observable limits or publish a justified composite score with hard limits on unacceptable regressions. Have the Docker adapter compute that rule from raw outputs using verifier-controlled inputs. Keep the entry pending until the baseline, fixtures, and adapter are available for independent reruns."
+  },
+  "references": [
+    "https://openalex.org/W3157538108"
+  ],
+  "model_provider": "openai"
+}

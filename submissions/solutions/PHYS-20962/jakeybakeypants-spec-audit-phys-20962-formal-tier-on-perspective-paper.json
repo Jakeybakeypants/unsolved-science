@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20962",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-20962 (a 2026 perspective paper on AI for hydrology's 23 unsolved problems): tier1_formal plus exact_numeric_verifier has no formal target, so a trivial exact identity satisfies the criteria. A stdlib-only repro shows this and the representation ambiguity.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20962-formal-tier-on-perspective-paper/verify_phys_20962.py",
+  "spec_issue": {
+    "loophole": "PHYS-20962 is a perspective/review paper whose title is an open question ('How Can AI Help Solve Hydrology's 23 Unsolved Problems?'). It states no theorem, conjecture, or numeric target. Yet verification.tier is 'tier1_formal', the adapter is 'exact_numeric_verifier', and the criteria require 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. The criteria name no proposition, input schema, or output schema, and the statement is a generic catalog template. Consequences, demonstrated in the repro: (1) a tautology such as 23 == 23, or a self-chosen toy water balance, passes an exact check with no connection to any of the 23 hydrology problems, so the problem can be 'solved' vacuously; (2) the verdict for the same physical claim flips with the unspecified numeric representation (binary float 0.3 == 0.1+0.2 is False, while Fraction gives True), because no number type or tolerance is fixed; (3) real hydrologic relations such as Manning's equation with R^(2/3) and S^(1/2) are irrational for almost all inputs, so 'zero approximation' is only satisfiable with cherry-picked perfect-power inputs; (4) the submitter freely picks the identity, so arbitrarily many true statements pass. The tier/verifier pair is therefore mismatched with a non-formalizable, data-driven, empirical domain.",
+    "proposed_fix": "Either retire the formal tier for this entry and reclassify it as a non-verifiable survey/perspective item, or extract one concrete, well-posed sub-problem from the 23 listed (for example a benchmark with a fixed public dataset, specified metric such as NSE or KGE, held-out basins, and a stated tolerance). Then define the exact input/output schema, the number representation (rational or interval arithmetic with explicit bounds), and a hidden test set. A formal tier should only be used if a precise Lean/Coq proposition is given."
+  },
+  "references": [
+    "https://doi.org/10.22541/authorea.15010642/v1"
+  ]
+}

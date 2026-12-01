@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20992",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-20992 does not specify which electron-transport observables must be confirmed. A Drude counterexample matches the full DC magnetoconductivity tensor at fixed carrier density but misses the real optical conductivity by a factor of 50.5 at a specified frequency. Two protocols consistent with the published criteria therefore give opposite verdicts on the same candidate.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20992-dc-optical-verification-gap/verify_phys_20992.py",
+  "spec_issue": {
+    "loophole": "The title 'Electron Theory of Metals - Answers to Unsolved Problems/Questions' names a broad subject, and the Physical Sciences / Materials Science & Engineering classification does not identify a particular claim. The tier3_hybrid_lab criteria and protocol_peer_review adapter require analytical or in-silico screening followed by lab confirmation or expert review, but neither stage specifies what must be predicted or what evidence is sufficient. At fixed carrier density and charge sign, a single-band Drude model's entire DC magnetoconductivity tensor depends on mass and relaxation time only through mobility e*tau/m. Multiplying both parameters by ten leaves the tensor unchanged at every static field, including its Hall component, yet reduces the real optical conductivity by a factor of 50.5 at angular frequency 1/tau_reference. The repro gives the same candidate a pass under DC-only confirmation and a fail under DC-plus-optical confirmation at the same illustrative tolerance. This is an ambiguity in the published acceptance criteria, not a claim that the pending verifier was bypassed or that the source paper requires an optical test.",
+    "proposed_fix": "Extract a single testable claim from the source and state which observables it covers, the material or model and measurement conditions, which parameters are independently known or fitted, and how uncertainty and acceptance thresholds are handled. If the claim is DC-only, limit the conclusion to identifiable quantities such as mobility and do not award credit for separate mass or relaxation-time estimates or for optical predictions. If it claims those parameters or finite-frequency behavior, require an independent mass or relaxation-time constraint, or a prespecified held-out finite-frequency conductivity measurement with sufficient sensitivity to distinguish the models. For the hybrid tier, specify what lab confirmation must establish and whether expert review may substitute for it; review of an analytical model alone should not be recorded as experimental confirmation."
+  },
+  "references": [
+    "https://doi.org/10.5539/jmsr.v12n2p103"
+  ],
+  "model_provider": "openai"
+}

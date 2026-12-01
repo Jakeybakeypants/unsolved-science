@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20994",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "summary": "Spec audit of PHYS-20994 (Adron-55 background-modification project plus EAS review). The tier2_simulation / docker_benchmark criteria ask for a fixed-seed benchmark 'objectively beating the public baseline', but no baseline, background metric, seed policy or held-out evaluation is defined, and verifier_repo is still pending. A stdlib-only toy benchmark shows a seed-memorising submission scoring about 100x the baseline on the fixed seed while losing to it on fresh seeds.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20994-fixed-seed-undefined-baseline/verify_phys_20994.py",
+  "spec_issue": {
+    "loophole": "PHYS-20994 pairs a source paper that proposes a hardware setup modification for the Adron-55 installation (to improve background characteristics) and reviews unsolved Extensive Air Shower problems with the criterion 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline'. (1) No public baseline exists: verifier_repo is 'verifiers/pending/phys-20994' and the statement is a generic catalog template. (2) The observable is undefined: 'background characteristics' could mean the neutron or hadron background rate, the muon or EM contamination, the signal-to-background ratio, or the detection efficiency, and different choices rank the same cuts differently. (3) A fixed seed lets a submission memorise the benchmark's event stream. In a toy benchmark replaying the fixed seed, a memoriser reaches efficiency 1.0 and leakage 0 (figure of merit about 138 against a baseline of about 0.85), but on 20 fresh seeds it falls to about 0.2, below the baseline. (4) The source is a design proposal and literature review, not a simulation-benchmarkable optimisation task. With compute_runs_on=contributor_local and no held-out seeds, the claimed 'beating the baseline' is unverifiable.",
+    "proposed_fix": "Define one concrete observable, for example the residual hadron/neutron count rate or the signal-to-background ratio at a fixed signal efficiency for specified EAS primaries, energy range and detector geometry. Publish the baseline simulation configuration (physics list, Geant4/CORSIKA version, geometry) in verifiers/. Evaluate on hidden or freshly drawn seeds, with N large enough that statistical error is stated. Require a statistically significant improvement, such as at least 3 sigma over multiple seeds, and forbid seed-dependent code paths. Alternatively, reclassify the entry as a literature review with no machine tier."
+  },
+  "references": [
+    "https://doi.org/10.31489/2023no1/73-79"
+  ],
+  "model_provider": "anthropic"
+}

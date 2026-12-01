@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21011",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "Demonstrates that a public fixed-seed benchmark allowed by PHYS-21011's written criteria can certify exact replay as progress: a lookup table attains zero public RMSE but exceeds five times the baseline RMSE on disjoint cases from the same generator. This is a specification counterexample, not a test of a deployed verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21011-public-seed-lookup/verify_phys_21011.py",
+  "spec_issue": {
+    "loophole": "PHYS-21011's title, 'Microworld_43. Unsolved Problems of Physics_ 3', and its Physical Sciences / Physics & Astronomy / Applied Physics & Instrumentation classification identify no particular model, observable, or input regime. Its tier2_simulation criterion permits a fixed-seed Docker benchmark that beats a public baseline, but specifies neither a scoring set withheld from contributors nor a required test on new cases. Docker makes execution reproducible; it does not establish that the score measures performance beyond the published cases. The artifact implements one benchmark consistent with that wording: the observable is the angular frequency of a unit-mass oscillator, scored by RMSE against the analytic reference, with a first-order approximation as baseline. A table of public inputs and their reference outputs, with a constant fallback, obtains zero public RMSE and more than five times the baseline RMSE on 512 disjoint cases drawn from the same generator. This demonstrates a false positive under a permitted interpretation of the criterion, not an exploit against an inspected adapter or a claim about the source paper's physics.",
+    "proposed_fix": "First extract a single task from the source and name it in the title; specify the physical model, observable and units, admissible parameter regime, reference calculation, baseline version, metric, and minimum improvement. Keep a public seed for local regression tests, but freeze the submitted container before drawing acceptance cases from a declared distribution. Have a maintainer-controlled Docker runner score the frozen container and baseline on the same fresh, disjoint cases, then publish the cases and scores for reproduction. If the actual scientific claim is limited to a finite public instance set, state that scope explicitly and specify whether exact replay counts rather than treating public-set accuracy as evidence of a general simulation advance."
+  },
+  "references": [
+    "https://openalex.org/W2898852206"
+  ],
+  "model_provider": "openai"
+}

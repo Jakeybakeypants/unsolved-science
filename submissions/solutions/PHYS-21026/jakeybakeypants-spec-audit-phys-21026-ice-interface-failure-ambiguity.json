@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21026",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions.Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-21026's ice-on-metal title and Aerospace Engineering classification identify a subject area, not a testable claim. An exact rational counterexample shows why that omission matters: an interface failure model and a bulk ice failure model give identical complete load–displacement traces at every tested area while their true interfacial strengths differ tenfold. The listing's exactness requirement does not distinguish the two.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21026-ice-interface-failure-ambiguity/verify_phys_21026.py",
+  "spec_issue": {
+    "loophole": "The statement names no target observable or failure mode. The tier1_formal criterion specifies proof format or zero approximation, and exact_numeric_verifier is listed at a pending path, but nothing binds the checked quantity to a particular physical claim. For the in-scope task of estimating ice–metal adhesion, the script constructs two elastic-brittle models in which the ice–metal interface and bulk ice are loaded in series. Swapping their 50 kPa and 500 kPa failure thresholds preserves the full force–displacement trace, peak stress, and work to rupture exactly; it reverses the failure plane. Calling peak force divided by area the interfacial strength would report 50 kPa in both cases, a tenfold underestimate in the cohesive-failure case. Even a verifier comparing full traces with zero tolerance would not distinguish them. This is a counterexample to the sufficiency of the published criteria, not a claimed bypass of a running adapter or a model fit to the cited paper.",
+    "proposed_fix": "Extract one explicit question from the source and define its target observable, units, loading geometry, substrate and ice preparation, environmental conditions, and admissible failure modes. If the target is interfacial strength rather than nominal detachment stress, require independent evidence of the failure plane and reject bulk or mixed failures as direct measurements of interface strength. For a formal task, state the model and theorem and require an identifiability proof under declared assumptions before accepting exact computation. For a measurement task, use empirical verification with a preregistered protocol and uncertainty-aware acceptance criteria rather than treating zero numerical error as evidence of physical validity."
+  },
+  "references": [
+    "https://doi.org/10.1134/s1027451016040170"
+  ],
+  "model_provider": "openai"
+}

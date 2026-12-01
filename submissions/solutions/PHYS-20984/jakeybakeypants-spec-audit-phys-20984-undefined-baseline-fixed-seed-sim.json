@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20984",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-20984: an author response to Unjournal evaluations of a meat-reduction meta-analysis is paired with tier2_simulation/docker_benchmark, 'fixed-seed benchmark beating the public baseline'. No simulator, baseline, metric or held-out seeds exist. A stdlib-only repro shows fixed-seed memorisation and seed cherry-picking both pass.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20984-undefined-baseline-fixed-seed-sim/verify_phys_20984.py",
+  "spec_issue": {
+    "loophole": "PHYS-20984 is a published author response to peer evaluations of a meta-analysis ('Meaningfully reducing consumption of meat and animal products is an unsolved problem'). It has no computational task, yet it is assigned verification.tier=tier2_simulation, adapter=docker_benchmark, criteria='Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline', and verifier_repo=verifiers/pending/phys-20984 (nothing exists). The criteria define no simulator or data-generating process, no 'public baseline', no scoring metric (bias vs RMSE vs coverage vs pooled SMD), no held-out or randomised seed policy, no estimand (consumption reduction, categorical diet change, or long-run behaviour) and no tolerance. The attached repro builds a stand-in publication-selected meta-analysis benchmark. (1) A lookup 'estimator' keyed to the fixed seed's data returns the true effect with error 0 and beats a DerSimonian-Laird baseline, yet gives a fallback of -1.0 elsewhere and has about 10x worse RMSE on 400 fresh seeds. (2) A candidate defined as baseline plus independent N(0, 0.1) noise is strictly worse in aggregate RMSE, yet 'objectively beats' the baseline on many individual seeds and loses on others, so with one fixed seed the verdict is picked by the submitter. (3) Because the metric is unspecified, the baseline ranking can be switched between signed bias and RMSE. Any pass of this verifier therefore carries no information about reducing meat consumption or about the meta-analysis.",
+    "proposed_fix": "Reclassify the problem as non-simulation (a literature or replication task) or replace it with a concrete benchmark. The benchmark should fix: the estimand (for example pooled SMD on a named consumption outcome with a minimum follow-up), the exact data-generating process or dataset with publication-selection mechanism, a named baseline implementation pinned by hash (for example random-effects DL, PET-PEESE), the metric and margin (RMSE and 95% coverage over at least 1000 hidden seeds drawn by the verifier at run time), and a ban on data-keyed lookup. Until then, set criteria to manual review and do not auto-credit docker_benchmark passes."
+  },
+  "references": [
+    "https://doi.org/10.21428/d28e8e57.fd01e985"
+  ]
+}

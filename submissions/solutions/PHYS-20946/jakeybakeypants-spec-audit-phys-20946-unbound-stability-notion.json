@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20946",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-20946 requires exact verification but does not bind submissions to a particular theorem or notion of stochastic stability. An exact rational repro gives two scalar diffusions with the same negative almost-sure exponent, -5/2, but opposite second-moment exponents, -3 and +13. Exact arithmetic does not make the two acceptance predicates interchangeable.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20946-unbound-stability-notion/verify_phys_20946.py",
+  "spec_issue": {
+    "loophole": "The title names four open problems, and the Physical Sciences / Engineering / Control Systems & Automation classification is consistent with the topic, but neither identifies the theorem to verify. The tier1_formal criteria specify proof or zero-approximation verification without specifying which source problem, hypotheses, quantifiers, or stability predicate a certificate must address. For dX=aX dt+bX dW, the repro checks that (a,b)=(-2,1) and (2,3) both have almost-sure exponential rate -5/2, while their second-moment rates are -3 and +13. Thus a negative-log-rate certificate is exactly correct for both systems, although it would give a false positive on the second system if used as a mean-square stability certificate. The public criteria do not state what would rule out that substitution. This is a gap in the catalog contract, not a claim that the source paper conflates the notions or that the pending exact_numeric_verifier has accepted a payload.",
+    "proposed_fix": "Give each source problem a stable identifier and a self-contained theorem statement, and specify whether closing the parent entry requires all four. For each stability claim, pin the model, admissible initial data and controls, quantifiers, and exact stability predicate. For example, if the source target is exponential mean-square stability, require a bound E[||X_t||^2] <= C exp(-lambda t)||X_0||^2 with C and lambda positive and with the intended uniformity made explicit. Bind Lean or Coq proofs to the published theorem statement. Keep the exact_numeric_verifier route only for certificate formats with a documented soundness argument linking acceptance to that same statement, and use the scalar pair as a regression test against substituting almost-sure decay for mean-square decay."
+  },
+  "references": [
+    "https://doi.org/10.20935/al1307"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20949",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-20949 ('On Solved and Unsolved Problems in Chemistry', 2017): the statement is a catalog template naming no concrete target, observable or threshold. The tier3 hybrid-lab / protocol_peer_review verifier is a pending placeholder, so any content passes the stated criteria.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "PHYS-20949 wraps a survey/essay-style source ('On Solved and Unsolved Problems in Chemistry', doi 10.2477/jccj.2017-0024) with a generic template statement. No single concrete open problem, observable, quantity, or acceptance threshold is stated; the only numbers are publication year and citation count. The criteria ('reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review') do not define what is screened or what counts as success, and the verifier_repo points at a pending placeholder. The 'or expert review' branch makes the lab stage optional. The repro shows a criteria checker accepts arbitrary, mutually contradictory or nonsense submissions (1000/1000 accepted). Also, tier3_hybrid_lab is mismatched: it promises lab confirmation but allows expert review as a substitute, and lab results never mark a problem formally solved.",
+    "proposed_fix": "Select one concrete, self-contained analytical-chemistry problem from the source paper and state it with a named analyte or system, a measurable observable, a numeric acceptance threshold (e.g. LOD, accuracy, uncertainty), and a held-out validation dataset. Replace 'or expert review' with a mandatory, specified lab confirmation protocol, or downgrade the tier to an honest expert-review tier. Implement the verifier in verifiers/ instead of leaving it pending."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20949-tier3-hybrid-no-concrete-target/verify_phys_20949.py",
+  "references": [
+    "https://doi.org/10.2477/jccj.2017-0024"
+  ]
+}

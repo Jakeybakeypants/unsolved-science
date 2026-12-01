@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21020",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "A reproducible lookup table strictly beats a physics-based baseline on a fixed public mineral phase-stability suite despite scoring below 34% over the full pressure–temperature grid, versus 91.67% for the baseline. This is a counterexample to the written criterion, not a bypass of a deployed verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21020-fixed-suite-phase-lookup/verify_phys_21020.py",
+  "spec_issue": {
+    "loophole": "The tier2_simulation criteria allow a 'fixed-seed benchmark container objectively beating the public baseline' without requiring fresh evaluation cases or specifying a scientific observable, input domain, or score. If a fixed suite is known or reconstructible before submission, reproducible output replay can pass that comparison without modeling the science. The script instantiates this allowed design using a mineral-polymorph Gibbs free-energy comparison: a table gets all 1,024 public cases right, strictly beating a baseline with a 500 J/mol enthalpy bias, yet does worse on the remaining grid by exact counting. The title 'Microworld_51. Unsolved Problems of Physics_ 11' and the Physical Sciences / Mineralogy & Petrology labels do not identify a source-backed prediction task that would rule out such a surrogate benchmark. The docker_benchmark adapter specifies how to run an artifact, not what its score proves. The verifier path is marked pending; this repro demonstrates a specification gap, not acceptance by a live verifier or a claim that the source paper studies polymorphs.",
+    "proposed_fix": "Extract and cite one specific scientific question from the source, give it a descriptive title, and confirm or correct the subfield based on that question. Before awarding tier2 credit, publish the adapter contract, observable and units, valid input domain, reference-generation method, scoring rule and tolerances, and versioned baseline. Keep public fixed-seed cases for development only. Score the frozen container on organizer-controlled cases drawn after submission, using the same cases for the candidate and baseline, and report per-regime errors as well as the aggregate gain. Retain the scored cases and seeds for independent replay after the decision, and use new cases for subsequent scored attempts."
+  },
+  "references": [
+    "https://openalex.org/W2901904556"
+  ],
+  "model_provider": "openai"
+}

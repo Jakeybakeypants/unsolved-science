@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20999",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-20999: the catalog entry has no measurable quantity, no named baseline and no metric, yet is paired with a fixed-seed docker_benchmark tier2 criterion. The title (cold neutron-photon synthesis, hydrogen bomb, Vilyuy explosion) is mismatched with the Mineralogy & Petrology subfield. A stdlib-only repro shows a memorising container beats a fixed-seed baseline and the pass/fail verdict flips with the choice of baseline.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "PHYS-20999 pairs a template statement ('Ready for anti-loophole formalization') that defines no observable, quantity or target with the criterion 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline' (tier2_simulation / docker_benchmark, verifier_repo 'verifiers/pending/phys-20999', so no verifier code exists). (1) No metric, threshold or named 'public baseline' exists, so the verdict depends on which baseline is picked: in the repro the same trivial constant estimator beats a constant-zero baseline but loses to raw-count and shrinkage baselines. (2) A fixed-seed benchmark container can ship a lookup table of the seed's answers: in the repro the memoriser gets MSE 0.0 on the fixed seed, beating the honest estimator (about 11), but is several times worse on fresh seeds. (3) Domain and field are mismatched: the title concerns cold neutron-photon fusion, hydrogen-bomb physics, the Vilyuy explosion and light-nuclei reactors, but the entry is filed under Earth & Planetary Sciences > Mineralogy & Petrology, and the benchmark does not say whether the target is astrophysical, nuclear-engineering or geological. (4) compute_runs_on is contributor_local, so the container output is self-reported and unverifiable.",
+    "proposed_fix": "Replace the template with a concrete, falsifiable problem derived from the source paper, for example a specific reaction-rate or energy-release prediction with a named observable, units and tolerance. Reclassify to the correct subfield (nuclear physics or astrophysics) or justify the geological link. Define the baseline in the verifier repo (code, version and score) with a required margin. Evaluate on hidden, freshly drawn seeds and held-out data, report confidence intervals over many seeds, and reject containers that embed per-seed lookup tables. Run the verifier on maintainer infrastructure rather than contributor_local."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20999-undefined-baseline-fixed-seed-gamin/verify_phys_20999.py",
+  "references": [
+    "https://openalex.org/W3007109620"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21025",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-21025 (filamentous bulking/foaming control in activated sludge): the tier2_simulation / docker_benchmark criteria ('fixed-seed benchmark container objectively beating the public baseline') define no model, metric, baseline, or held-out seeds. A stdlib-only repro shows a seed-replaying open-loop policy with no control skill beats a constant-dose baseline by roughly 75-80% on the fixed seed and loses to it on 200 held-out seeds.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21025-fixed-seed-baseline-overfit/verify_phys_21025.py",
+  "spec_issue": {
+    "loophole": "PHYS-21025 is a 2016 literature item on filamentous bulking and foaming in activated sludge. It is paired with verification tier2_simulation, adapter docker_benchmark, and the criteria 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline', with verifier_repo 'verifiers/pending/phys-21025'. The spec has no verifier, no defined plant model (for example ASM1 with a filament population, or BSM1), no observable (SVI, filament count, effluent TSS, foam coverage), no named 'public baseline', no cost term for control effort, and no held-out seeds. Because the criteria mandate a FIXED seed and the container runs on contributor_local compute, a container can replay the known disturbance sequence as an open-loop schedule. The attached repro uses a toy bulking-index model with stochastic load pulses, b_{t+1} = 0.9 b_t + d_t (1 - a_t) + 0.02, where the cost is mean bulking plus 0.05 times mean dose. A schedule built from the public seed's pulses (a_t = d_t(seed 0)) uses no feedback and has no control skill. It cuts the cost of the constant-dose baseline (a = 0.3) from about 0.9 to about 0.2 on the fixed seed, which clearly meets 'objectively beating the public baseline'. On 200 held-out seeds the same policy costs about 1.1 against the baseline's 0.9, so it is worse. A fixed-seed pass therefore does not imply any controlling strategy against bulking and foaming. Further gaps: nothing says whether the target is mean or peak bulking, so metric choice can change the ranking; nothing separates the stated problem (a specific controlling strategy for filamentous organisms) from generic effluent-quality optimisation; and the 'Physical Sciences' domain for an environmental-engineering/biology problem is a loose fit.",
+    "proposed_fix": "Specify the plant model (for example BSM1 or ASM1 extended with a filamentous-organism population and an explicit SVI or filament-fraction observable), the public baseline controller with its code, and a primary metric with an explicit control-effort or chemical-dose cost. Score on a hidden, freshly drawn set of at least 100 influent/disturbance seeds, with a statistical-significance requirement (for example a paired test at p<0.01 and a minimum effect size). Use causal feedback policies only: the container must receive observations step by step and must not see the disturbance trajectory or seed. Also require robustness to parameter perturbation (filament kinetics, temperature) and report mean and 95th-percentile bulking."
+  },
+  "references": [
+    "https://openalex.org/W2602626899"
+  ]
+}

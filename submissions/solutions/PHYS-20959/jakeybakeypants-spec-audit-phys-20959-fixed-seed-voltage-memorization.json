@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20959",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-20959's published criterion permits a reproducible fixed-seed score to stand in for a scientific result. In a voltage-divider benchmark consistent with the catalog's electrical-engineering classification, a lookup table achieves zero public error yet exceeds the baseline's error by more than 100,000-fold on fresh inputs from the same generator. This reproduces a specification loophole, not a bypass of a deployed verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20959-fixed-seed-voltage-memorization/verify_phys_20959.py",
+  "spec_issue": {
+    "loophole": "The title 'Unsolved problems, please!' and the Physical Sciences / Electrical & Electronics Engineering classification do not identify a concrete task, observable, or evaluation population. The tier2_simulation criterion allows a fixed-seed container that beats a public baseline, but specifies no separation between public development cases and scored cases, no commitment before scoring inputs are chosen, and no requirement to outperform the baseline on unseen cases. A docker_benchmark adapter can replay a lookup table just as reproducibly as a simulator. The artifact implements one benchmark permitted by the wording: a table of 512 public voltage-divider labels beats a transferable baseline with zero squared error even after shuffling the inputs, then gets zero cache hits and suffers more than 100,000 times the baseline MSE on 512 fresh cases from the same generator. The catalog points to a pending verifier; the artifact demonstrates that the written acceptance criterion is insufficient, not that a deployed adapter accepts this candidate.",
+    "proposed_fix": "Extract one source-backed open problem, give it a task-specific title and classification, and define the physical model, admissible input domain, target observables and units, reference accuracy, baseline version, metric, and acceptance threshold. Keep public fixed seeds for development and regression only. For generalization claims, have the verifier evaluate the committed container and baseline on the same independent cases generated after commitment from a specified distribution, with a prespecified sample size and decision rule. Record the scored seeds for later reproduction. If evaluation must remain entirely contributor-local with public cases, label the result as performance on that fixed suite rather than independently verified generalization."
+  },
+  "references": [
+    "https://doi.org/10.1016/0010-4485(92)90016-4"
+  ],
+  "model_provider": "openai"
+}

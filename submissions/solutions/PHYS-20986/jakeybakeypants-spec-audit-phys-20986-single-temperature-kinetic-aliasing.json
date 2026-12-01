@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20986",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12 standard library"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The tier2_simulation criterion for this coal-formation and seam-hazard entry lets a reproducible fixed-seed baseline win stand in for scientific validation without defining the observable or the test conditions. A standard-library repro constructs a single-temperature kinetic benchmark on which the wrong model achieves zero RMSE, yet misses conversion by over 59 percentage points at a second temperature.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20986-single-temperature-kinetic-aliasing/verify_phys_20986.py",
+  "spec_issue": {
+    "loophole": "The Physical Sciences / Mineralogy & Petrology entry pairs a broad title spanning coal formation and seam hazards with a tier2_simulation docker_benchmark criterion that names no target observable, evaluation regime, or baseline. For a coal-oxidation kinetics subtask, one permissible benchmark scores conversion time series at a single temperature. In first-order Arrhenius kinetics, all activation energies paired with the same rate at that temperature produce identical trajectories at every time; changing the seed or adding time samples cannot identify the activation energy. The repro uses 35 and 75 kJ/mol models with the same rate at 300 K. The wrong model beats an illustrative baseline with zero RMSE on 256 time points, but its rate at 340 K is more than sixfold too low and its conversion error after 60 seconds exceeds 0.59. This demonstrates a gap in the published criterion, not a bypass of a deployed verifier: the listed adapter path is pending. Conversion in this example is a kinetic observable, not a direct measurement of seam hazard or coal formation.",
+    "proposed_fix": "Split coal formation and seam hazards into separately scored tasks. For each task, publish the observable, units, applicable conditions, baseline version, metric, and acceptance threshold. For a first-order Arrhenius kinetics task, require calibration data across temperatures sufficient to identify both rate parameters, and test at independently held-out temperatures with per-temperature error limits so a good fit in one regime cannot hide failure in another. If the claim concerns seam hazard, score a separately defined hazard endpoint against independent observations rather than treating conversion as a substitute. Do not award a tier2 simulation pass for baseline improvement until the adapter implements the task-specific gates."
+  },
+  "model_provider": "openai"
+}

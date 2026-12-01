@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20956",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "An exact rational reproduction for PHYS-20956 shows that identical steady-state NO, NO2, and O3 concentrations and zero concentration derivatives can coexist with tenfold different photochemical turnover. The catalog's exactness criterion leaves the target observable and the evidence needed to identify it unspecified.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20956-exact-flux-nonidentifiability/verify_phys_20956.py",
+  "spec_issue": {
+    "loophole": "The title identifies a broad review in Atmospheric Science & Meteorology, and the statement leaves the specific scientific claim undefined. The tier1_formal designation and exact_numeric_verifier adapter name a verification method. The published criterion requires zero approximation and a reproducible PR while leaving the equations, target observable, observations, and independently constrained parameters unspecified. In an illustrative tropospheric NO–NO2–O3 photostationary box, net NO2 photolysis produces NO and O3, and NO titration consumes NO and O3 to regenerate NO2. The exact steady-state constraint is J[NO2] = k[NO][O3]. Simultaneously scaling the unknown photolysis rate J and reaction coefficient k preserves the same concentrations and all three zero derivatives while scaling both gross fluxes. At normalized concentrations (2, 3, 5), the parameter pairs (10/3, 1) and (100/3, 10) give gross fluxes of 10 and 100, respectively. Any exact check restricted to these steady-state observables therefore gives the two models identical results even though they disagree tenfold on turnover. This demonstrates an ambiguity in the published criterion using a domain-relevant example. The listed verifier path is pending, and the reproduction makes no claim about an implemented adapter's behavior.",
+    "proposed_fix": "Replace the generic criterion with a source-grounded problem that specifies the governing equations, units, admissible parameter ranges, supplied inputs, and exact target proposition or observable. For an exact photostationary flux task, provide an independently fixed rate or a calibrated gross-flux observation in addition to the steady-state concentrations, and verify the claimed flux against those inputs. If the task supplies only the steady-state concentrations in this box model, ask for the identifiable ratio J/k or the full family of compatible fluxes. Reserve exact verification for the stated formal model with exact inputs. If the intended claim concerns observed atmospheric turnover, specify the data, measurement uncertainties, and a statistical acceptance rule under an empirical verification tier."
+  },
+  "model_provider": "openai"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20960",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The tier1_formal entry specifies exactness but no proposition linking Lobachevsky geometry to solar cosmogony. An exact rational repro gives two hyperbolic metrics with identical triangle angles but a 10,000-fold difference in curvature magnitude, showing why an exact geometric certificate cannot substitute for an identified physical scale.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20960-exact-angle-scale-ambiguity/verify_phys_20960.py",
+  "spec_issue": {
+    "loophole": "The title pairs Lobachevsky geometry with solar cosmogony, and the Astrophysics & Cosmology classification is consistent with that scope. But the statement names no theorem, observable, or map from the geometry to a solar-system quantity. The tier1_formal criteria specify Lean/Coq or zero-approximation verification, while exact_numeric_verifier points to a pending path and the supplied entry gives no target predicate. The repro demonstrates a specific consequence of leaving that predicate open: on the same hyperboloid, the metrics g and 10000g have exactly the same triangle angles, with cosine squares 0, 25/34, and 25/34 and the same cosine signs, yet their Gaussian curvatures are -1 and -1/10000 in a common length unit. Constant rescaling preserves all angles, so more angle checks or higher precision cannot identify the scale. A contributor-selected exact identity could therefore certify the normalized geometry without establishing any physical curvature scale, if that is the intended claim. This is a counterexample to the sufficiency of an angle-only certificate, not a claim that the source paper uses one or that a deployed verifier accepts it.",
+    "proposed_fix": "Replace the catalog template with one source-grounded proposition and require both the formal and exact numeric routes to verify that same proposition. Pin the theorem statement or exact input domain, acceptance predicate, and verifier version. If the target is scale invariant, state that it is modulo constant metric rescaling and do not award credit for identifying a physical curvature. If the target is a physical curvature scale, specify the geometry-to-observation map, common units, an independently calibrated scale-sensitive observable, and its uncertainty model. Verify exact geometric lemmas separately from empirical agreement."
+  },
+  "references": [
+    "https://doi.org/10.1007/bf00672897"
+  ],
+  "model_provider": "openai"
+}

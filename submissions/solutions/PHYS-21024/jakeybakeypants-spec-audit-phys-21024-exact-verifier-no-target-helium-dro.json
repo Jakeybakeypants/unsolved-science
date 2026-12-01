@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21024",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "summary": "Spec audit of PHYS-21024 (superfluid helium nanodroplet nanoparticle synthesis modelling review): the entry pairs a broad modelling/review topic with tier1_formal + exact_numeric_verifier and 'zero approximation' criteria, but defines no target quantity, parameters or reference values. A repro shows tautologies and contradictory parameter sets pass an exact verifier, while real transcendental observables cannot.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21024-exact-verifier-no-target-helium-dro/verify_phys_21024.py",
+  "spec_issue": {
+    "loophole": "PHYS-21024 is a literature-derived title ('Solved and Unsolved Problems in Modelling Superfluid Helium Nanodroplet-Mediated Synthesis and Soft-Deposition of Metallic Nanoparticles') with a templated statement and no concrete problem. It is nevertheless assigned tier1_formal / exact_numeric_verifier with criteria 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. (1) No observable, parameter table (droplet radius constant r0, He binding energy, pickup cross-section, N) or reference data is specified, so an exact verifier can only check self-consistency: the repro shows a physics-free identity (1/3+1/6=1/2) is accepted, and two incompatible droplet-radius models (r0=2.22 A vs 2.00 A, N=1000) are both 'exactly verified' because r0 is self-declared (unidentifiable parameter). (2) The 'zero approximation' requirement is mismatched to the physics: observables such as Poisson pickup probabilities exp(-lambda), evaporative cooling temperatures or deposition kinetics are transcendental or empirical, so no rational/exact check exists (the repro shows a 30-term exact rational Taylor value differs from exp(-1) by ~1e-17 and is never equal), and floating-point sums such as ten 0.1s != 1.0 make 'exact numeric' undefined without a stated number type. Net effect: trivial or contradictory claims pass while any genuine modelling contribution fails. The verifier_repo is also 'pending', so there is no executable acceptance test.",
+    "proposed_fix": "Either retire the formal/exact tier for this entry and reclassify it as an empirical or simulation tier with a tolerance-based adapter, or replace the review topic with one concrete, self-contained problem (e.g., derive the evaporative-cooling droplet-size distribution under a fully specified model). Fix a parameter table with units and sources, specify the observable and the number type (rational, interval arithmetic or certified bounds), supply held-out reference data or a fixed analytic target, and publish the verifier with negative tests that reject tautologies and parameter-redefinition payloads."
+  },
+  "references": [
+    "https://openalex.org/W2743327001"
+  ],
+  "model_provider": "anthropic"
+}

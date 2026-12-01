@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20955",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-20955, 'Unsolved problems in physics: an introduction,' is cataloged under Physical Sciences / Physics & Astronomy / Applied Physics & Instrumentation, but specifies no physical observable or benchmark population. Its tier2_simulation / docker_benchmark criterion allows a public fixed-case score to stand in for predictive accuracy. In a Gaussian sensor-calibration counterexample, a lookup table scores zero error against the Bayes-optimal baseline on public cases, while its population MSE on fresh cases is 33 times the baseline's.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20955-fixed-seed-score-memorization/verify_phys_20955.py",
+  "spec_issue": {
+    "loophole": "The broad introductory title and catalog statement do not identify which physics question the simulation must answer. The written criterion requires beating a public baseline but does not define the observable, evaluation distribution, or separation between public development cases and scored cases. In a permitted implementation that scores a publicly regenerable fixed-seed corpus, a submission can store exact case-to-label pairs and return zero for unseen inputs. The script demonstrates a strict win on all 256 public calibration cases and a ranking reversal on 4,096 fresh cases from the same simulator. The exact independent-case MSE is 1 for the zero fallback versus 1/33 for the posterior-mean baseline. This is a counterexample to the written criterion, not a claim that the pending adapter was run or that the source paper poses this calibration problem.",
+    "proposed_fix": "Extract one concrete physics question from the source and bind the benchmark to its observable, units, governing assumptions, admissible parameter range, input distribution, metric, and versioned reference baseline. If the claim is predictive accuracy on new cases, freeze the submitted container before generating scored instances and have the evaluator score it on independent held-out cases, with labels kept outside the container and a prespecified paired comparison and acceptance margin. Keep public fixed-seed runs for development and reproducibility, not as the sole evidence of generalization."
+  },
+  "references": [
+    "https://doi.org/10.1088/0143-0807/20/6/101"
+  ],
+  "model_provider": "openai"
+}

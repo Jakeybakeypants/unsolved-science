@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21012",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-21012 (OpenAlex W2898975770, 'Microworld_42. Unsolved Problems of Physics_ 2'): the entry states no concrete problem, yet is assigned tier1_formal with an exact_numeric_verifier pending, so a spec-literal verifier accepts tautologies and mutually contradictory physical claims. The repro demonstrates this.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21012-vacuous-exact-verifier-no-target/verify_phys_21012.py",
+  "spec_issue": {
+    "loophole": "PHYS-21012's statement is a generic template ('Ready for anti-loophole formalization') with no concrete target quantity, theorem or reference value. It is paired with tier1_formal / exact_numeric_verifier and criteria demanding 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. The source is a popular-style survey of unsolved physics problems (Nuclear Physics subfield, 0 citations), and the verifier_repo is still 'pending'. With no identifiable target, an exact verifier can only check internal consistency, so a tautology (1 == 1) or two contradictory proton-radius claims (0.84087 fm and 0.8751 fm) each pass with Fraction arithmetic. 'Zero approximation' is also undefined: float arithmetic fails 0.1+0.2==0.3 while Fraction passes, and irrational physical constants cannot be exact in rationals. Empirical nuclear physics is mismatched with a formal/exact tier. The attached script demonstrates all of this.",
+    "proposed_fix": "Replace the template with one concrete, self-contained statement extracted from the source (a precise theorem or a quantity with a pinned reference value, units and tolerance). Either reclassify to an empirical/statistical tier with an explicit tolerance and held-out data, or specify a Lean 4 statement that the submission must prove. Define the claim schema and the exact-arithmetic type (rational or symbolic), and publish the verifier before marking the entry open."
+  },
+  "references": [
+    "https://openalex.org/W2898975770"
+  ]
+}

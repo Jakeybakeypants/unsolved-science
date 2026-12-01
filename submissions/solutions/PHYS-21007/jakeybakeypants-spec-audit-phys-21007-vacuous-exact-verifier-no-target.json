@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21007",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-21007: the entry pairs a philosophical, essay-style title on quantum theory vs classical physics with a tier1_formal / exact_numeric_verifier spec that has no concrete target. Any trivially true exact identity satisfies the criteria, and opposite theses get identical verdicts. The subfield is also misclassified as Astrophysics & Cosmology.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21007-vacuous-exact-verifier-no-target/verify_phys_21007.py",
+  "spec_issue": {
+    "loophole": "PHYS-21007 has five defects. (1) The statement is the generic catalog template and states no problem. The title ('Quantum Theory – a Genius Invention or a Proof of Unsatisfactory Knowledge of the Classic Physics?') is a qualitative, essay-style dichotomy with no formal, falsifiable or quantitative content. (2) The criteria ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation') define no target quantity, theorem statement, reference value, payload schema, or link to the source paper (OpenAlex W2962192229). In the attached repro, a mock verifier implementing the criteria literally accepts a payload whose only claim is 2 == 2, accepts exact Bohr-model ratios, and gives the same ACCEPT verdict to two payloads with contradictory theses (quantum theory as 'genius invention' vs 'proof of unsatisfactory classical knowledge'). It rejects only arithmetically false claims, so the verdict carries no information about the stated question. (3) Tier/adapter mismatch: tier1_formal implies a Lean/Coq-checked theorem, but the adapter is exact_numeric_verifier, and the criteria join the two regimes with an 'or' that lets a contributor pick the weaker one. (4) The verifier_repo 'verifiers/pending/phys-21007' is pending, so no executable verifier or fixed statement exists, and 'zero approximation' is undefined for non-exact constants such as G or alpha. (5) The subfield 'Astrophysics & Cosmology' (T11960) does not match the title's topic, quantum foundations and history/philosophy of physics, and the title is a mangled scrape of a series chapter ('Microworld_56 ... Xxvi').",
+    "proposed_fix": "Either retire the entry as non-formalizable (a philosophical essay) or replace it with one precisely stated, machine-checkable claim extracted from the source (for example a specific derivation or inequality, stated as a Lean 4 theorem or as an exact rational/symbolic identity with a fixed JSON schema and declared constants). Make the verifier check that the payload proves exactly that statement, not any true statement, and ship it in verifiers/ rather than 'pending'. Pick a single tier consistent with the adapter (formal OR exact-numeric), and reclassify the subfield to Quantum Physics / Foundations of Physics. Clean the title."
+  },
+  "references": [
+    "https://openalex.org/W2962192229"
+  ]
+}

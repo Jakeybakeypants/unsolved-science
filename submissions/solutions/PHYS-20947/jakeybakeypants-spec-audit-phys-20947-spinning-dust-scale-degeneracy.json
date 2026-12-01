@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20947",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The anomalous microwave emission entry is correctly classified under Astrophysics & Cosmology, but its tier1_formal criteria do not specify what an exact result must establish. An exact spinning-dust counterexample shows that a perfect spectrum match cannot identify grain size or rotational temperature, even in a simple model and with noiseless coverage at every frequency.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20947-spinning-dust-scale-degeneracy/verify_phys_20947.py",
+  "spec_issue": {
+    "loophole": "The title names an observational phenomenon, but the statement provides no target claim, and tier1_formal with exact_numeric_verifier specifies proof or arithmetic exactness without defining what must be proved or compared. In particular, nothing distinguishes a certificate of spectral agreement from a certificate of physical parameter recovery. For an optically thin population of identical spherical grains with a classical thermal distribution of angular velocities, the Maxwell speed density contributes a frequency-squared factor and electric-dipole radiation contributes a frequency-to-the-fourth factor. The resulting spectrum is proportional to N times the squared effective dipole times (I/T)^(3/2) times frequency^6 times an exponential whose exponent depends on (I/T) times frequency squared. At fixed material density, doubling grain radius multiplies I by 32. Multiplying rotational T by 32 as well, with the same grain column and effective dipole, leaves the entire absolute spectrum unchanged. The script checks the exact coefficients: the radius differs by a factor of 2 and temperature by 32, yet the residual is identically zero. Thus a rule that accepts exact spectral agreement as proof of parameter recovery would certify incompatible parameter values. This is a gap in the published criteria, not a claim of bypassing the pending adapter.",
+    "proposed_fix": "State whether the task is to prove a conditional theorem about a specified emission model, predict a measured spectrum, or infer physical parameters. For a formal task, specify the forward map, parameter domain, and theorem; in the thermal-rotor example, certify recovery only of the identifiable ratio I/T unless an independent constraint breaks the degeneracy. For empirical inference, specify the data, frequency response, foreground model, calibration and noise covariance, and acceptance thresholds. Require independent evidence and an identifiability check before accepting separate radius and temperature estimates, and do not use zero numerical approximation as a substitute for an observational goodness-of-fit criterion."
+  },
+  "references": [
+    "https://openalex.org/W3114019434"
+  ],
+  "model_provider": "openai"
+}

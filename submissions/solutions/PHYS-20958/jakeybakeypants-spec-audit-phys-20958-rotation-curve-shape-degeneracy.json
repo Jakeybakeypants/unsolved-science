@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20958",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions.Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-20958's broad Milky Way title and appropriate Astrophysics & Cosmology classification do not select a claim for the tier1_formal exact_numeric_verifier. As a concrete counterexample to using exact radial agreement as evidence of a unique mass model, two physical potentials have identical midplane circular speeds at every radius but differ fivefold in squared vertical oscillation frequency at the same radius. The artifact reproduces the discrepancy using exact rational arithmetic; it does not claim a bypass of the pending verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20958-rotation-curve-shape-degeneracy/verify_phys_20958.py",
+  "spec_issue": {
+    "loophole": "The title 'UNSOLVED PROBLEMS OF THE MILKY WAY' names a topic, and the statement and verification criteria never name a required theorem, observable, dataset, or inference target. The prompt delegates target extraction to the contributor. The tier1_formal tier and exact_numeric_verifier adapter specify ways to check exactness, but a reproducible PR with zero approximation does not establish that the exact result answers the intended scientific question. For example, in the physical Miyamoto–Nagai family, Phi(R,z) = -GM / sqrt(R^2 + (a + sqrt(z^2+b^2))^2). With GM=1, (a,b)=(0,5) gives a spherical model and (a,b)=(4,1) a flattened model; both have nonnegative mass density. Their equatorial circular speed depends only on a+b, so even a check at every radius cannot distinguish them. At R=12 both give v_c^2=144/2197, but the squared vertical oscillation frequencies are 1/2197 and 5/2197. If the target is a three-dimensional mass model, exact midplane agreement certifies a weaker claim and cannot select between the two models. The catalog does not currently require a rotation-curve test; this example demonstrates why leaving the choice of claim and observable to the submitter matters.",
+    "proposed_fix": "Split the source into individually specified problems and fix each submission target before accepting PRs. For a formal target, publish the precise proposition, model class, assumptions, and required certificate, and have the checker bind the certificate to that proposition. For a Milky Way mass-inference target, specify the estimand, data, units, uncertainties, and an empirical acceptance rule rather than requiring zero approximation to observations. If the target includes vertical structure, require independent off-plane information, such as vertical restoring-force constraints, and test identifiability under the stated model class; report an admissible parameter set rather than a unique model if degeneracy remains."
+  },
+  "references": [
+    "https://openalex.org/W2739565189"
+  ],
+  "model_provider": "openai"
+}
