@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20396",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python exact rational arithmetic"
+  ],
+  "model": "codex-cli",
+  "summary": "An exact-arithmetic counterexample shows that two nonnegative, mass-conserving storage histories can agree on coarse water storage at every observation time while differing by 50 mm in a fine cell. The catalog criteria leave the spatial observation operator and the target scale undefined, so exact agreement can certify an aggregate while leaving the hyperresolution monitoring claim untested.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20396-coarse-storage-null-space/verify_phys_20396.py",
+  "spec_issue": {
+    "loophole": "The Physical Sciences entry in Environmental Science and Remote Sensing & GIS advertises hyperresolution terrestrial-water monitoring, yet its tier1_formal and exact_numeric_verifier criteria specify a proof format and zero approximation without defining a target variable, spatial support, or observation operator. Consider water storage observed through the exact area-weighted mean of two equal-area cells. A spatially uniform trajectory matches a reference trajectory's coarse mean of 100 mm at all three times, while missing a 50 mm local storage change. Both histories conserve water in a closed domain and keep local storage nonnegative. The coarse operator has the null direction (1, -1), so even exact arithmetic and conservation leave that local change unidentified. This is a counterexample to the sufficiency of exact coarse agreement under the published criteria. The listed verifier is pending, and the reproduction evaluates the ambiguity in the specification.",
+    "proposed_fix": "Define the water-storage variable and units, target grid and time cadence, observation operator and spatial support, and the acceptance rule for each claimed scale. For an exact recovery task, fix the forward model and admissible states and require a proof of identifiability at the target scale, or require the submission to characterize the unresolved modes. For empirical monitoring, use an empirical tier and test against independent observations that resolve the claimed scale, with uncertainty-aware thresholds and a declared baseline. An exact verifier can certify a specified mathematical property such as conservation or observation equivalence."
+  },
+  "model_provider": "openai"
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20281",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12 exact integer and rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The title identifies a solar EUV image-analysis problem, but the specification never says whether detection means a foreground mask or a set of individual loop traces. An exact integer-raster counterexample gives the same image and mask for two different loop pairings. The shared mask scores F1 = 1 in both worlds, while either world's correct trace set gets zero matches against the other at IoU >= 1/2.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20281-loop-pairing-is-unidentifiable/verify_phys_20281.py",
+  "spec_issue": {
+    "loophole": "The Physical Sciences / Plasma Physics classification is appropriate for the solar-coronal subject, but the title and catalog statement leave the observable undefined: finding loop pixels is not the same as assigning them to individual projected loops. In an idealized additive, optically thin raster model, two tracks share a five-pixel projected segment and have two incoming and two outgoing arms. Swapping which arms are joined leaves all 441 intensity pixels unchanged, including the doubled intensity on the common segment. Both worlds have the same 37-pixel mask, but every cross-world trace pair has IoU 13/29. Thus a mask-only result can get a perfect exact score without recovering connectivity, and requiring unique exact connectivity from this image alone would demand information the image does not contain. The listed tier1_formal and exact_numeric_verifier with zero-approximation criteria specify a mode of checking, not which of these claims to check. The adapter path is listed as pending; the repro demonstrates a specification ambiguity, not acceptance by a running verifier.",
+    "proposed_fix": "State whether the target is foreground segmentation or individual 2D traces. For segmentation, define the reference masks and scoring rule and explicitly exclude claims of recovered connectivity. For instance tracing, define labels and one-to-one matching, and specify which additional observations or identifiability assumptions justify a unique pairing; otherwise accept equivalent pairings or score declared ambiguity separately. For claims about real EUV images, use a versioned empirical benchmark with documented annotation uncertainty, held-out splits grouped by active region or observation sequence, and prespecified metrics and thresholds. Reserve tier1_formal and exact_numeric_verifier for a separate theorem or exact synthetic task with a stated forward model, target, and identifiability conditions."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.ascom.2026.101169"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20394",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-20394 specifies how exact the evidence must be, but not what it must establish. An exact rational control example shows that nominal and interval-wide contraction checks give opposite verdicts on the same controller, which grows a unit initial state beyond 3,000 in 20 steps at an admissible endpoint of the illustrative interval.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20394-nominal-robust-scope-gap/verify_phys_20394.py",
+  "spec_issue": {
+    "loophole": "The umbrella title, 'The grand challenges of Science Robotics,' and the Physical Sciences / Engineering / Control Systems & Automation classification identify a research area, not a specific claim. The tier1_formal criteria require a formal proof or zero-approximation verification, while exact_numeric_verifier points to verifiers/pending/phys-20394. The published entry does not bind either evidence route to a fixed plant, parameter set, observable, threshold, or quantifier, and the prompt invites contributors to formulate their own target. Thus a contributor can choose an exactly checkable nominal claim without the written criteria specifying when that narrower claim is insufficient. The repro illustrates this with x_next = a*x - k*x and a contraction bound of 3/4: k=1 passes exactly at a=1 with factor 0, but fails on [1, 5/2] with worst-case factor 3/2. The interval requirement is feasible: k=7/4 attains worst-case factor exactly 3/4. This is a specification-level counterexample, not a claim that the source paper prescribes this plant or that a deployed adapter accepts the submission.",
+    "proposed_fix": "Extract and publish one concrete challenge from the source before awarding solution credit. Freeze its dynamics, admissible parameter and initial-state sets, measured quantity, threshold, and quantifiers independently of submissions. For a formal control task, require either a proof of the same published theorem or an exact certificate whose checker establishes that theorem over the full declared set. For example, endpoint checking is sufficient for the scalar affine contraction example only because convexity justifies it. Publish the checker and add a regression case that passes the nominal check but fails the required interval check. If the selected challenge instead requires empirical evidence, assign an empirical verification tier and define its test protocol and statistical acceptance rule."
+  },
+  "references": [
+    "https://doi.org/10.1126/scirobotics.aar7650"
+  ],
+  "model_provider": "openai"
+}

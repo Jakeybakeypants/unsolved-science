@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20397",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python fractions.Fraction"
+  ],
+  "model": "codex-cli",
+  "model_provider": "openai",
+  "summary": "PHYS-20397 frames a transportation-engineering sustainability challenge but leaves the emissions objective and freight service undefined. An exact-arithmetic counterexample shows that a loaded loop lowers emissions per traveled tonne-kilometer by one third while doubling emissions for the same delivery.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20397-freight-emissions-denominator-gamin/verify_phys_20397.py",
+  "spec_issue": {
+    "loophole": "The title identifies a global logistics sustainability challenge and the Transportation Engineering classification fits that topic. The statement supplies no freight instance, baseline, functional unit, or emissions objective. The tier1_formal criterion and exact_numeric_verifier adapter require exactness but leave the quantity to verify unspecified, with the verifier repository listed as pending. A contributor could prove an exact reduction in kg CO2e per traveled tonne-kilometer by adding a loaded loop before delivery. In the counterexample the baseline hauls 10 tonnes over 100 km at 2 kg CO2e/km. The candidate adds two 100 km legs at 1 kg CO2e/km with the same load and then completes the original leg. The resulting intensity falls from 1/5 to 2/15 kg CO2e per traveled tonne-kilometer while total emissions rise from 200 to 400 kg CO2e for the same shipment. The script demonstrates the ambiguity in the written acceptance criteria using a stylized instance.",
+    "proposed_fix": "Publish a benchmark with verifier-controlled shipments, demand, delivery deadlines, network and capacity constraints, a fixed baseline, and an explicit emissions boundary covering loaded legs, empty legs, and transfers. Require complete delivery at the specified service level and verify a stated reduction in total CO2e against the baseline. If reporting intensity per tonne-kilometer, compute the denominator from fixed shipment tonnages and verifier-defined origin-to-destination reference distances. Use the formal tier and exact numeric adapter for claims over the frozen rational instance, and define a separate empirical criterion with uncertainty bounds for claims about real-world emissions."
+  }
+}

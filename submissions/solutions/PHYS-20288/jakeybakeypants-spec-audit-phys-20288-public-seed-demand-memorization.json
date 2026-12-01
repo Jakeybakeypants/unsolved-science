@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20288",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python 3.12"
+  ],
+  "model": "codex-cli",
+  "summary": "The tier2_simulation criterion for this district heating and cooling entry permits a docker_benchmark scored on a contributor-visible fixed seed. In a synthetic heating-load forecast, a lookup keyed only by outdoor temperature reduces public-seed MSE from 64 to 0 kW² while doubling expected MSE on fresh draws from 64 to 128 kW².",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20288-public-seed-demand-memorization/verify_phys_20288.py",
+  "spec_issue": {
+    "loophole": "The title describes a review in Physical Sciences, Engineering, and Energy Systems & Power Engineering. The catalog entry supplies no specific prediction target or evaluation split. Its tier2_simulation docker_benchmark criterion allows a reproducible fixed-seed baseline comparison without specifying whether scoring seeds or outcomes must be held out from contributors. The repro implements a district heating demand forecast with weather-driven load and an independent, unobserved ±8 kW load fluctuation. A temperature lookup containing the public realization wins by 100% on public-seed MSE. At each same temperature on a fresh draw, it predicts the wrong fluctuation sign with probability one half, yielding expected squared error of 128 kW² versus 64 kW² for the weather baseline. The audit demonstrates a failure of a benchmark design allowed by the published criteria. The catalog lists the verifier as pending.",
+    "proposed_fix": "Choose a concrete task from the review and specify the target, units, forecast horizon, information available at prediction time, baseline, and metric. Use public seeds for development. For acceptance, freeze the submitted predictor and have the verifier score it and the baseline on identical evaluator-controlled scenarios with multiple seeds and outcomes withheld from contributors. Specify the required improvement and the paired statistical acceptance rule in advance. For an across-site deployment claim, also hold out entire sites and define the site-level aggregation."
+  },
+  "model_provider": "openai"
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20238",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions.Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-20238's survey-level title and control-systems classification do not identify a theorem for its tier1_formal exact_numeric_verifier to check. An exact rational counterexample shows why that omission matters: every fixed matrix in a convex family has spectral radius at most 3/4, yet alternating two members amplifies a state by 9/4 every two steps. Exact verification of the fixed-parameter claim does not verify the switching claim.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20238-frozen-versus-switched-stability/verify_phys_20238.py",
+  "spec_issue": {
+    "loophole": "The entry titled 'Open problems in mathematical systems theory and control' is classified under Physical Sciences / Engineering / Control Systems & Automation, but neither its statement nor its criteria select a control problem, state a theorem, or fix its quantifiers. The tier1_formal label and exact_numeric_verifier adapter specify an evidence standard, not a target claim; the verifier path is marked pending. The prompt delegates target extraction to the contributor. For a concrete demonstration of the resulting claim-substitution risk, the artifact uses one rational matrix family: an exact certificate proves Schur stability for every constant parameter in the full interval, while an exact product disproves stability when the parameter may change at each step. Thus even exhaustive coverage of the frozen parameter interval and zero approximation cannot rule out credit for the weaker proposition. This is a counterexample to the adequacy of the written criteria, not a claim that the source poses this example or that a deployed verifier accepted it.",
+    "proposed_fix": "Split the survey entry into separately identified problems. For each, publish a source locator and a maintainer-owned theorem statement fixing the dynamics, admissible systems, parameter and time quantifiers, and conclusion. For a stability problem, distinguish constant parameters from allowed switching signals and specify any uniformity requirement. Bind Lean or Coq checks to the published theorem, not a contributor-supplied conclusion. Use the exact numeric adapter only where it checks a certificate that establishes the full published claim; otherwise use a proof adapter or leave the entry pending. Add the frozen-versus-switched family as a regression test for any stability adapter supporting both semantics."
+  },
+  "references": [
+    "https://openalex.org/W1930646265"
+  ],
+  "model_provider": "openai"
+}

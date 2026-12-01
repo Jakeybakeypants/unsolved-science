@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20383",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The catalog does not specify whether bistable stabilization requires only two locally attracting equilibria or also convergence to them from a prescribed region. Two polynomial systems with identical equilibria and Jacobians give opposite convergence outcomes on an open set. The distinction is exact, not a numerical tolerance issue.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20383-local-sinks-hide-cycles/verify_phys_20383.py",
+  "spec_issue": {
+    "loophole": "The title and Control Systems & Automation classification identify a topic, but the catalog statement supplies no plant, admissible feedback class, initial-state domain, or convergence quantifier. The tier1_formal criteria name proof and exact arithmetic, but do not specify the proposition either route must establish; exact_numeric_verifier points to a pending path. In the reproduction, both polynomial systems have exactly the same three equilibria, with identical Jacobians at all three: two sinks and one saddle. Yet from the open set x>0 and y²+z²>1, one system converges to the positive sink while the other approaches an attracting periodic orbit of radius 2. In particular, from (1,2,0) the latter stays exactly squared distance 4 from the positive sink. Thus even an exact certificate of the full equilibrium set and its local stability would not establish a basin-wide or almost-global convergence requirement. This is a counterexample to the sufficiency of exact local verification, not a claim about what the cited paper requires or what an implemented verifier accepts.",
+    "proposed_fix": "Extract the precise open question from the cited paper and state the plant, admissible feedback, solution concept, target equilibria, and quantified stability and convergence requirements. If convergence is required outside an exceptional set, specify the initial-state domain and what exceptional sets are permitted. Bind acceptance to that exact theorem. If retaining exact_numeric_verifier, publish a certificate format and a soundness argument showing why its exact checks imply the full theorem. Otherwise use a formal theorem checker for the formal tier and treat equilibrium and Jacobian checks only as partial evidence."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.sysconle.2004.09.008"
+  ],
+  "model_provider": "openai"
+}

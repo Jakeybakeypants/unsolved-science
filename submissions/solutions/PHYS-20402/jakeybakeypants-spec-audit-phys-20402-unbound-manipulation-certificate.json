@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20402",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "PHYS-20402 specifies exact verification without defining what a manipulation certificate must prove. In an exact integer-geometry transport example, two trajectories achieve zero endpoint error. The shorter trajectory crosses an obstacle with minimum squared center separation 0, while the detour maintains 9 against a required separation squared greater than 4.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20402-unbound-manipulation-certificate/verify_phys_20402.py",
+  "spec_issue": {
+    "loophole": "The title describes a broad robotics challenge, and the Physical Sciences / Engineering / Computer & Software Engineering classification does not specify a manipulation task, physical model, or success predicate. The tier1_formal criteria prescribe proof or zero-approximation computation, but leave the proposition or quantity to be verified undefined. The exact_numeric_verifier adapter points to a pending verifier and the specification supplies no bridge from a Lean or Coq proof to a common acceptance predicate. In the reproduction, a carried disk reaches the exact target by either an 8-unit direct route or a 14-unit detour. The direct route intersects an obstacle even though the endpoint identity is exact and the route is shorter. The reproduction demonstrates that an exact endpoint certificate can omit a physically decisive constraint, without assuming that the pending adapter actually implements an endpoint check.",
+    "proposed_fix": "Extract a named manipulation task from the source and publish its admissible inputs, physical model, and acceptance predicate before assigning a verifier. For an exact planar transport task, fix the object footprint, obstacle geometry, contact convention, trajectory representation, and start and goal conditions. Have the adapter check collision constraints over every point of the trajectory as well as endpoint conditions. If Lean or Coq proofs remain eligible, require a proof of the same catalog-defined predicate on the same instance and witness. Keep tier1_formal for explicitly modeled exact claims and specify an empirical protocol and tier separately for claims about performance in real human environments."
+  },
+  "references": [
+    "https://doi.org/10.1109/mra.2007.339604"
+  ],
+  "model_provider": "openai"
+}

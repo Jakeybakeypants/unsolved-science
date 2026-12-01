@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20384",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions.Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-20384's title names multiple problems in old stellar populations, and its Astrophysics & Cosmology classification is appropriate, but the entry identifies no specific claim to verify. The repro demonstrates why exact arithmetic is not enough: two models with ages differing by more than 1.5 Gyr have exactly the same apparent turnoff flux and upper-main-sequence luminosity-function bin counts.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20384-exact-flux-age-degeneracy/verify_phys_20384.py",
+  "spec_issue": {
+    "loophole": "The tier1_formal / exact_numeric_verifier pairing specifies how to check a result but not what must be established. In particular, it does not distinguish reproducing stellar-population observables from identifying a physical age. The repro uses an illustrative old-population model with L proportional to m^4, main-sequence lifetime proportional to m^-3, and a mass-function density proportional to m^-2. Scaling masses by r, distance by r^2, and the free population normalization by r preserves the apparent flux edges and integrated expected counts exactly, while scaling age by r^-3. With r = 24/25, models at 10,000 and 9,216 pc both give counts of 450, 350, and 280 in the same apparent-flux bins, including the same turnoff flux, despite ages of 12 and about 13.563 Gyr. An exact residual check on those observables cannot distinguish the ages. This is a counterexample to treating exact fit as age identification, not a claim that the source paper uses this toy model or that the pending adapter accepts either result.",
+    "proposed_fix": "Select one concrete question from the source and state the claim before accepting submissions. For a formal task, specify the forward map, admissible parameter space, fixed inputs, and theorem to prove, such as age identifiability given an independently fixed distance under a named model. Bind the adapter to that theorem or to a specified exact certificate. For an empirical age benchmark, specify the data, passbands, completeness and noise models, and treatment of distance, extinction, composition, and population normalization. Require an independent distance constraint or demonstrate that the chosen observables break the degeneracy; otherwise score an age interval or report non-identifiability rather than crediting a unique age. Use empirical uncertainty criteria instead of zero approximation for observational agreement."
+  },
+  "references": [
+    "https://openalex.org/W170215078"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20374",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python standard library"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "A standard-library-only reproduction shows that a rank-one response map can match a general computational electromagnetics solver on a public fixed-seed case and beat a stated baseline, yet return zero on an admissible source with a nonzero solution. The reproduction tests an implementation permitted by the catalog criteria, not an existing verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20374-fixed-seed-rank-one-solver/verify_phys_20374.py",
+  "spec_issue": {
+    "loophole": "The title, 'Introducing a New Column on Open Problems in CEM [Open Problems in CEM]', identifies a column rather than a specific computational electromagnetics problem. Physical Sciences > Physics & Astronomy > Applied Physics & Instrumentation is a plausible classification, but it does not supply the missing task. The tier2_simulation label and docker_benchmark adapter describe how a test could run, not what it verifies. The catalog points to a pending verifier and allows a fixed-seed benchmark beating a public baseline without requiring independent test cases. The reproduction instantiates that rule with a finite-difference electrostatic Poisson problem between grounded plates. It caches the exact solution for one public source, then uses a rank-one linear map for every input. Even when the verifier independently recomputes the physical equation residual, the rank-one map ties the general solver on the public case and beats a 16-step Jacobi baseline. On a same-family orthogonal source it returns zero, with relative residual and relative solution error both exactly 1. This is a counterexample to the sufficiency of the written criterion, not a claim that the pending adapter implements this test or that the source article poses this Poisson problem.",
+    "proposed_fix": "First extract and cite one concrete CEM challenge from the source, or treat the column introduction as a source pointer rather than a scored problem. Specify the governing equations, admissible input family, boundary conditions, output observables, baseline implementation, metrics and tolerances, and matched compute budgets. For a solver benchmark, freeze the submitted image before drawing verifier-controlled held-out cases; keep public fixed-seed cases for development only. Include linearly independent excitations and, where relevant, changes in geometry or discretization within the declared scope. Independently score outputs against physical constraints and reference solutions or certified error bounds, with per-case accuracy requirements before any aggregate improvement is rewarded. Mark the tier2_simulation and docker_benchmark verification as operational only once the harness exists."
+  },
+  "references": [
+    "https://doi.org/10.1109/map.2012.6309216"
+  ],
+  "model_provider": "openai"
+}

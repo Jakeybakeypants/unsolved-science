@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20400",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-20400 permits fixed-seed baseline comparisons without defining what a smart-grid controller may know before acting. In a minimal reserve-procurement simulation, an episode-index lookup beats the optimal reliable causal baseline by 25% with zero outages on the public trace, yet causes outages in exactly 25% of episodes under independent loads. This demonstrates a gap in the published criteria, not a bypass of an implemented verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20400-fixed-seed-demand-replay/verify_phys_20400.py",
+  "spec_issue": {
+    "loophole": "The smart-grid grand-challenge title and Energy Systems & Power Engineering classification do not specify a decision task or an information boundary. The tier2_simulation criteria explicitly allow a fixed-seed benchmark that beats a public baseline; the docker_benchmark adapter and pending verifier path do not specify hidden evaluation scenarios or when simulated observations become available. The repro gives a physically constrained example: reserve must be committed before nondispatchable demand of 1 or 2 units is revealed, and the two outcomes are equally likely with no predictive input. Any causal policy that guarantees full service must commit at least 2 units at every decision. On a public fixed trace, a submitted policy can instead store one reserve value per episode index, committing exactly the realized load. It serves all load and reduces mean procurement cost from 2 to 1.5. Exhaustively pairing every commitment with both independent load outcomes yields a 25% outage rate and 0.25 units of mean unserved load. Checking feasibility on the public trace therefore does not close the loophole: every scored action is feasible on that trace. The example is a counterexample to the sufficiency of the written criteria, not a claim about the behavior of the pending adapter.",
+    "proposed_fix": "Define a concrete smart-grid control task with an explicit observation and action timeline, scenario distribution, reliability constraints, and objective. Use public fixed seeds for development and reproducibility checks only. After freezing the submitted controller, have an evaluator outside the controller container generate independent held-out scenarios, disclose only permitted observations, and record commitments before revealing the corresponding loads. Keep seeds and future trajectories inaccessible to the controller. Evaluate the baseline under the same information and on the same held-out scenarios. Require a predeclared reliability gate before comparing costs; define the sample size, uncertainty bounds, and minimum improvement in advance, or enumerate the supported load cases when the model is small enough."
+  },
+  "references": [
+    "https://doi.org/10.1145/2133806.2133825"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20236",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "Exact shallow-water counterexample for PHYS-20236: a lossless depth step and a passive drag interface both transmit one-half of the incident surface-elevation amplitude, yet absorb zero and one-half of the incident wave-energy flux, respectively. Zero numerical error on the elevation coefficient cannot establish dissipation.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20236-transmission-hides-wave-dissipation/verify_phys_20236.py",
+  "spec_issue": {
+    "loophole": "The title identifies a broad oceanographic topic, but the tier1_formal criteria for exact_numeric_verifier prescribe exact arithmetic or formal proof without identifying the observable or fixing the physical setup. A submission could therefore present exact agreement on surface-elevation transmission as verification of dissipative wave evolution. The artifact exhibits two passive linear shallow-water scattering models: a lossless depth step and a uniform-depth interface with linear drag. Their signed elevation transmission coefficients are exactly 1/2 at the interface, and both reflect 1/4 of incident energy flux. Nevertheless, they transmit 3/4 versus 1/4 of incident energy flux and absorb 0 versus 1/2. This is a counterexample to inferring dissipation from the coefficient, not a claim that the pending adapter currently accepts such a submission.",
+    "proposed_fix": "State a specific wave–sediment claim and fix the bathymetry, incident forcing, boundary conditions, and admissible bed constitutive laws. If the target is dissipation, define it as an energy-flux budget with all relevant outgoing channels accounted for; do not substitute surface-elevation transmission. For this one-dimensional regression case, require reflected and transmitted energy fluxes normalized to incident flux, and require the verifier to distinguish zero absorption from 1/2 despite identical elevation transmission. Reserve tier1_formal for a named theorem under explicit assumptions or an exact benchmark identity; validation against measured cohesive-bed behavior needs separate empirical criteria with uncertainty bounds."
+  },
+  "references": [
+    "https://openalex.org/W1931936332"
+  ],
+  "model_provider": "openai"
+}

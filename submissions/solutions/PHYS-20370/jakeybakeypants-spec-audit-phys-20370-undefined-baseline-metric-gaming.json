@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20370",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-20370: the entry wraps a 2013 conference-abstract title on MLFMA-accelerated locally corrected Nystrom CFIE solvers without defining any concrete problem. The criteria ask to 'beat the public baseline' on a 'fixed-seed benchmark' but name no baseline, metric, geometry, frequency, tolerance or held-out seeds. A stdlib-only repro shows a lookup-table solver beats the baseline on the fixed seed and fails on held-out seeds, and that residual and true-error metrics give opposite verdicts.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20370-undefined-baseline-metric-gaming/verify_phys_20370.py",
+  "spec_issue": {
+    "loophole": "PHYS-20370 is a title-only catalog entry (a 2013 IEEE conference abstract on error-controllable MLFMA-accelerated locally corrected Nystrom solutions of the CFIE in 3D). Its verification block (tier2_simulation / docker_benchmark / 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline') defines no baseline, no metric, no scattering geometry, no frequency or electrical size, no discretization order, no error tolerance and no held-out instances, and verifier_repo is still 'pending'. Two code-demonstrated exploits follow. (1) Fixed-seed overfitting: on a seeded dense SPD benchmark, a lookup-table 'solver' that returns a memorised answer gets 0.0 error on the fixed seed and strictly beats a pivoted Gaussian-elimination baseline, but its error is above 1e-2 on every held-out seed, over 1e6 times worse than the baseline. (2) Metric conflation: on an ill-conditioned 2x2 system, a wrong candidate (error about 1.41) has a residual more than 100 times smaller than a good baseline (error 1e-6), so 'beating the baseline' flips with the unspecified choice of residual, true error, RCS error, runtime or memory. For CFIE/MLFMA, where the residual, the far-field error and the near-field error differ, this ambiguity is material. Also, compute_runs_on is 'contributor_local', so any speed or accuracy figures are self-reported and non-reproducible without a pinned image and hardware.",
+    "proposed_fix": "Replace the title-only entry with a concrete task: fixed canonical 3D PEC targets (e.g. sphere and NASA almond) at stated electrical sizes, with a reference bistatic RCS from Mie series or a high-accuracy solver. Pin the metric to RMS dB error of RCS over a stated angle grid, plus iteration count to a stated GMRES tolerance, plus wall-clock and memory on a stated pinned image. Name the exact baseline implementation and version. Score on hidden or randomised geometries and seeds not shipped with the container. Require the true error against the reference, not only the residual. Forbid embedded precomputed answers and report results over multiple runs."
+  },
+  "references": [
+    "https://doi.org/10.1109/map.2013.6586691"
+  ]
+}

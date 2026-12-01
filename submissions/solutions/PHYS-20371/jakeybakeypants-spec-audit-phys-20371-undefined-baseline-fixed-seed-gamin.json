@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20371",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-20371 (CEM high-precision computation intro paper): the docker_benchmark criteria 'fixed-seed benchmark container objectively beating the public baseline' define no observable, metric, baseline, seed policy or precision target. A stdlib repro on a slowly convergent lattice-sum stand-in shows a seed-memorising lookup table gets zero error and beats the baseline, then fails on held-out seeds.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "The catalog statement is a generic template ('Ready for anti-loophole formalization') and does not state a concrete problem from the source paper on high-precision electromagnetic computations. The verification criteria ('Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline') leave the following undefined: (1) the observable (Green's function lattice sums, singular integrals, scattering cross sections, etc.); (2) the error metric (max-abs, RMS, relative, digits of precision); (3) what 'the public baseline' is, so the same honest solver can win or lose depending on the truncation chosen; (4) the seed policy. The container runs on contributor_local with a fixed seed, so a lookup table of precomputed answers scores zero error on the benchmark. The repro uses a slowly convergent periodic-Green's-function sum with a closed-form reference. A memorising cheater gets exactly 0 max error against a truncated-sum baseline of about 1e-2 on the fixed seed, but is more than 5x worse than that baseline on held-out seeds. Because verifier_repo is 'verifiers/pending', no checker exists to catch this. The adapter is also mismatched: a benchmark with an exact analytic reference should use an exact or high-precision reference comparison, not an empirical fixed-seed benchmark.",
+    "proposed_fix": "Replace the template with a concrete problem from the paper (for example a specific singular or slowly convergent CEM integral or lattice sum) and fix the observable, input domain, and a reference computed in arbitrary precision (mpmath or interval arithmetic). Define the baseline as a pinned, versioned code artifact with its own error figure and a required error-reduction factor, name the metric (max relative error over the domain, plus a runtime cap), and have the verifier draw hidden or fresh seeds at evaluation time (or verify over a continuous domain with certified bounds). Reject solutions that embed lookup tables or precomputed outputs, and keep the baseline definition identical across submissions."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20371-undefined-baseline-fixed-seed-gamin/verify_phys_20371.py",
+  "references": [
+    "https://doi.org/10.1109/map.2013.6529387"
+  ]
+}

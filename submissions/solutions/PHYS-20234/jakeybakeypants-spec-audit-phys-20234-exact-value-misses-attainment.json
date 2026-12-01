@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20234",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions.Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "An exact rational optimal-control example shows that the same dynamics, endpoints, objective, and exact supremum (1/12) yield opposite answers to whether an optimizer exists when only control regularity changes. PHYS-20234's published criterion demands exactness but does not state the proposition an exact result must establish.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20234-exact-value-misses-attainment/verify_phys_20234.py",
+  "spec_issue": {
+    "loophole": "The title 'An Open Problem of Optimal Control Theory' and the Physical Sciences / Engineering / Control Systems & Automation classification identify a topic, not a mathematical claim. The tier1_formal criteria allow either formal proof or exact algebraic/numeric verification, while the exact_numeric_verifier is listed at a pending path and the entry does not state which proposition either route must certify. In particular, it specifies neither the admissible control class nor whether an exact optimal value, its attainment, or both must be established. The repro isolates why exactness cannot substitute for those requirements: a bounded integrator with fixed zero endpoints has exact supremum 1/12 for both measurable and continuous controls. A bang-bang control attains it in the measurable class; in the continuous class, rational piecewise-polynomial trajectories approach it but no optimizer exists. Thus an exact value certificate alone cannot distinguish the two claims, even with zero numerical error. This is a counterexample to the sufficiency of the catalog criterion, not a claim that the example is the cited paper's system or that the pending adapter accepts it.",
+    "proposed_fix": "Extract the precise question from the cited paper and publish its dynamics, horizon, endpoint and state constraints, objective, admissible control and trajectory spaces, and the exact proposition with its quantifiers. State whether a supremal value, an attaining feasible control, a nonattainment proof, or a general theorem is required. Bind Lean/Coq acceptance to the published proposition. Enable the exact numeric route only if a documented certificate checker verifies the same claim, including feasibility and a global bound when certifying an attained optimum. Otherwise use a proof-only adapter or label finite-instance checks as a separate benchmark rather than a solution."
+  },
+  "references": [
+    "https://doi.org/10.1023/b:joth.0000023086.45164.f9"
+  ],
+  "model_provider": "openai"
+}

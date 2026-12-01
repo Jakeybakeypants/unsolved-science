@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20357",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of PHYS-20357 ('Collisions of Rigid Bodies - An Open Problem'): the catalog specification omits the governing impact/restitution formulation (Newton, Poisson, vs. Stronge), physical passivity invariants, and Painleve regularization rules, while relying on a pending local fixed-seed benchmark verifier. Exact planar rigid-rod simulations show Newton kinematic restitution creates up to +4.23% spurious kinetic energy in slip-reversal regimes and diverges by >27% from Stronge's law despite scoring identically on nominal fixed-seed tests.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20357-ambiguous-collision-law-spec/verify_phys_20357.py",
+  "spec_issue": {
+    "loophole": "PHYS-20357 has three concrete specification and verification loopholes. (1) Missing contact/impact formulation and physical invariants: 'Collisions of Rigid Bodies - An Open Problem' does not specify the restitution law (Newton kinematic, Poisson kinetic, or Stronge energetic), Coulomb-friction switching/compliance regularization in Painleve regimes, or thermodynamic passivity (Delta T <= 0 for e <= 1). As demonstrated in verify_phys_20357.py for an oblique frictional slender rod (theta=45 deg, mu=0.5, e=0.96, vt0=0.5, vn0=-1.0), Newton, Stronge, and Poisson laws yield diverging post-impact normal velocities (0.9600 vs. 0.7533 vs. 0.6982, a 27.4% Newton-vs-Stronge discrepancy) on the exact same initial condition, and Newton restitution violates energy conservation with Delta T = +0.0264 (+4.23% spurious energy gain). Across a 320-case passive parameter sweep, Newton's law violates passivity in dozens of valid cases while Stronge's law has 0 violations. At mu=2.0 > 5/3 (vt0=-1.0), rigid impulse equations enter the Painleve paradox (dvn/dPn = -0.5 < 0) with no unique solution without compliance/impact-map specification. (2) Fixed-seed & missing-verifier gaming: verification.verifier_repo ('verifiers/pending/phys-20357') is unimplemented, compute_runs_on='contributor_local', and criteria accepts a 'fixed-seed benchmark container objectively beating the public baseline'. On nominal non-reversing seeds (e.g., vt0=0.0, mu=0.2), all three laws coincide to machine precision, allowing an unphysical Newton-restitution or seed-overfit solver to match/beat a fixed-seed baseline while breaking passivity and OOD generalization. (3) Generic placeholder statement: the catalog statement omits all mathematical definitions, benchmark baselines, and metrics from OpenAlex W2917800557.",
+    "proposed_fix": "Replace the generic placeholder statement with a concrete, self-contained formulation extracted from OpenAlex W2917800557 specifying exact rigid-body geometry, friction/contact model, compliance or measure-differential inclusion choice for Painleve and multi-impact regimes, and explicit physical invariants. Implement verifiers/phys-20357 with mandatory invariant checks (linear/angular momentum conservation, Signorini complementarity, Coulomb friction cone, and strict passivity Delta T <= 0 for passive impacts), remove single fixed-seed acceptance in favor of a held-out multi-regime evaluation suite covering slip reversal and Painleve regimes, and require reproducible container execution on non-contributor or deterministic CI verification."
+  },
+  "references": [
+    "https://openalex.org/W2917800557"
+  ]
+}

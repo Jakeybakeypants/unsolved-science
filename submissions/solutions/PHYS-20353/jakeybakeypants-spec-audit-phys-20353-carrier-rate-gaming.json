@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20353",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python 3.12"
+  ],
+  "model": "codex-cli",
+  "summary": "A deterministic power-electronics simulation demonstrates that a WTHD-only baseline comparison can reward a higher carrier rate without evidence of a benefit from synchronous saw-tooth injection. At matched fundamental voltage and fixed DC bus, the same zero-injection PWM law achieves over fivefold lower WTHD by using ten times as many switching transitions.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20353-carrier-rate-gaming/verify_phys_20353.py",
+  "spec_issue": {
+    "loophole": "The title asks for an explanation of WTHD reduction with synchronous saw-tooth injection, but the tier2_simulation criterion for docker_benchmark requires only a reproducible simulation or fixed-seed benchmark that beats a public baseline. It specifies neither a matched switching budget nor a comparison with injection disabled. The repro uses ordinary bipolar saw-tooth PWM with zero injection in both runs and holds the DC bus, fundamental frequency, and fundamental voltage amplitude fixed. Increasing the carrier from 60 to 600 cycles per fundamental period lowers WTHD by more than fivefold while increasing voltage transitions from 120 to 1200. The script integrates the waveform piecewise and uses Parseval to include all harmonics under inverse-order weighting. This is a counterexample to the written acceptance criterion using an illustrative baseline. The catalog provides a pending verifier path, so the repro does not establish acceptance by a deployed verifier.",
+    "proposed_fix": "Publish the reference controller, converter model, operating points, measured voltage, and exact WTHD formula. Have the benchmark generate switching events and recompute WTHD from the simulated waveform while enforcing matched DC bus, fundamental frequency and voltage amplitude, carrier frequency, and per-device switching-event budgets. Require paired injection-on and injection-off runs with identical conditions and an explicit improvement threshold. Define what analytical or experimentally falsifiable explanation of the reduction is required for a full solution, since an improved simulation score alone does not establish the mechanism."
+  },
+  "model_provider": "openai"
+}

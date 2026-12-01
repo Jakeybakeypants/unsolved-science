@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20328",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The published criterion does not distinguish sampled overlap from continuous collision detection. In 3,000 reproducible two-body trials, an endpoint-only detector gets all 6,000 frame labels right but misses all 1,000 collisions that occur strictly between frames, yielding 50% swept-contact recall. This demonstrates a gap in the written criterion, not an observed pass against a deployed verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20328-sampled-contact-tunneling/verify_phys_20328.py",
+  "spec_issue": {
+    "loophole": "The title and mechanical-engineering domain encompass both discrete overlap and continuous collision detection, but the statement selects neither. The tier2_simulation criterion for docker_benchmark asks for a reproducible simulation or fixed-seed benchmark beating an unspecified public baseline; the listed verifier path is pending. It does not define the observable, the correctness gate, or the improvement metric. In the repro, two unit spheres with linear relative motion can pass through each other or miss each other while producing the same two negative endpoint labels. An endpoint-only method therefore ties exact frame-label correctness while omitting every swept closest-approach check and missing every interior-only collision. A benchmark that checks only frame labels before ranking speed cannot reject the omission. The operation count is illustrative, not a runtime measurement or a claim about an existing baseline.",
+    "proposed_fix": "Declare separate tasks for discrete overlap and continuous collision detection. For a continuous track, specify shapes, admissible trajectories and interpolation, the closed time interval, contact and tangency conventions, and any time-of-impact tolerance. Use verifier-owned ground truth and require a correctness gate before scoring speed, with separate checks for interior-only contacts, initial overlaps, grazing contacts, and close misses. Publish the baseline version, timing protocol, and required improvement. Freeze submissions before generating held-out cases from verifier-controlled seeds and record those seeds for replay."
+  },
+  "references": [
+    "https://doi.org/10.1177/14644193261425501"
+  ],
+  "model_provider": "openai"
+}

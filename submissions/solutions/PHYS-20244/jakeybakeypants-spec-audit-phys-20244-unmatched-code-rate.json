@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20244",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python standard library"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The LiFi LDPC benchmark does not specify whether candidate and baseline must transmit the same payload at the same code rate. A standard-library repro shows a 10.26-fold reduction in bit-error rate obtained by sending three rather than seven information bits in the same 21 optical symbol slots. Expected correct payload bits per slot fall by 56.03%, reversing the ranking.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20244-unmatched-code-rate/verify_phys_20244.py",
+  "spec_issue": {
+    "loophole": "The title concerns impairment-driven LDPC design for indoor LiFi, which fits the Telecommunications Engineering classification. But the tier2_simulation criteria for the docker_benchmark adapter require only that a reproducible simulation or fixed-seed container beat a public baseline. The supplied entry points to a pending verifier and does not identify the baseline, scored observable, or required rate and resource match. With a BER-only score, two 21-symbol sparse-parity-check codes on the same illustrative hard-decision OOK channel rank the lower-rate code first: exact BER falls from 0.028000 to 0.002728, while expected correct payload bits per slot fall from 0.324000 to 0.142467. This reversal holds in expectation, so changing the seed or increasing the number of trials cannot fix it. The example demonstrates ambiguity in the written criteria, not acceptance by a deployed verifier.",
+    "proposed_fix": "Publish and version the baseline, the indoor optical impairment model and operating points, and the primary metric before accepting submissions. For fixed-rate code comparisons, enforce equal information-bit count and transmitted symbol budget, accounting for puncturing, shortening, framing, and retransmissions. Match modulation, symbol rate, average and peak optical power, and the declared decoder budget. Predefine the scoring rule, such as block-error rate at those matched operating points, and a paired test with a prespecified confidence and improvement threshold on held-out channel draws. If variable-rate submissions are allowed, instead rank delivered payload per unit time at a fixed reliability target under the same physical constraints; do not treat lower raw BER alone as a win."
+  },
+  "references": [
+    "https://doi.org/10.1515/joc-2026-0453"
+  ],
+  "model_provider": "openai"
+}

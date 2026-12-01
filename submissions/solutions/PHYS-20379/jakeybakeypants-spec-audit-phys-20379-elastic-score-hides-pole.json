@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20379",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "An elastic-cross-section benchmark permitted by the PHYS-20379 criteria can award zero error to a model that predicts a virtual state instead of a bound state. The reproduction demonstrates exact non-identifiability in a unitary low-energy s-wave example; it does not claim a bypass of a deployed verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20379-elastic-score-hides-pole/verify_phys_20379.py",
+  "spec_issue": {
+    "loophole": "The title describes multiple theoretical questions in atomic, molecular and optical physics, but the tier2_simulation criteria for docker_benchmark do not name a molecule, observable, or scientific claim that beating the baseline must establish. In particular, they permit an elastic-cross-section-only score to be used as evidence for a near-threshold binding claim. In the zero-range s-wave model, f(k)=1/(-1/a-ik) and sigma_el(k)=4*pi/(a^(-2)+k^2). Both signs of a give unitary scattering and identical elastic cross sections at every real k, but the pole at k=i/a is a bound-state pole for a>0 and a virtual-state pole for a<0. The script shows that a=-8 bohr achieves zero RMSE against an a=+8 bohr reference and beats an illustrative a=+4 bohr baseline while getting the bound-state count wrong. Denser grids or hidden seeds cannot remove this degeneracy. This is a counterexample to the sufficiency of the written criteria, not a result from the pending adapter or a claim that a particular molecule obeys the zero-range model.",
+    "proposed_fix": "State a separate benchmark task for each scientific claim. For a binding task, specify the molecule and its state, Hamiltonian or reference data, dissociation threshold, channels, units, energy range, and numerical tolerances. Require a bound-versus-virtual classification supported by a normalizable state below the specified threshold or a reference-checked pole location and sheet; do not let cross-section error substitute for this check. If using a signed scattering length or phase-sensitive observable as an additional check, specify conventions and the regime in which it diagnoses the pole. If the intended task is only elastic-cross-section prediction, say so explicitly and limit credited claims to that observable. Publish the baseline, scoring rule, and reference provenance for the adapter."
+  },
+  "references": [
+    "https://openalex.org/W1552007328"
+  ],
+  "model_provider": "openai"
+}

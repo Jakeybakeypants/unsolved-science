@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20372",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "Demonstrates a specification loophole in the tier2_simulation criterion for the pending docker_benchmark adapter. In a supply-chain allocation benchmark consistent with the stated criterion, an index lookup serves 100% of public fixed-seed demand cases but only 12.5% of fresh cases, versus 75% for the forecast baseline on fresh cases. This is a counterexample to the published criterion, not an exploit verified against a deployed adapter.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20372-fixed-seed-demand-memorization/verify_phys_20372.py",
+  "spec_issue": {
+    "loophole": "The infrastructure and supply-chain title and Civil & Structural Engineering classification do not identify a decision task, observation protocol, or protected evaluation set. The tier2_simulation criterion requires only a reproducible simulation or fixed-seed container that beats a public baseline; it does not require fresh scenarios or prohibit encoding scored outcomes in the submitted policy. In the repro, one unit must be placed at one of eight sites after a forecast but before demand is revealed. A policy that keys memorized demands by case position beats the forecast baseline on the public suite while ignoring the forecast entirely. Exact enumeration under the same demand law on fresh cases reverses the ranking: 12.5% service for the lookup versus 75% for the baseline. The pending Docker adapter path provides no published implementation against which to test this; the gap is that the written criterion permits this benchmark design.",
+    "proposed_fix": "Define a specific decision task from the source paper, including the service observable, resource constraints, what each policy may observe before acting, and the scenario distribution. Publish development cases and baseline code, but score immutable submissions and the baseline on paired scenarios generated or withheld by the evaluator after submission commitment. Withhold evaluation seeds and realized demand until decisions are recorded. Preregister the sample size, minimum meaningful improvement, and paired uncertainty rule for acceptance. Preserve reproducibility by recording the container digest, generator version, and evaluation seeds for audit without reusing disclosed cases for acceptance."
+  },
+  "references": [
+    "https://doi.org/10.2478/v10158-012-0032-1"
+  ],
+  "model_provider": "openai"
+}

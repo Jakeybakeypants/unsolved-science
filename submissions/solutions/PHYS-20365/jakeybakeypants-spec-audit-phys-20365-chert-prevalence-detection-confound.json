@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20365",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "Demonstrates that a reproducible benchmark can beat a reference at predicting recorded Early Jurassic radiolarian chert finds without identifying whether the cherts themselves are rare. Two simulated worlds with 2% and 40% site prevalence have exactly the same single-visit data distribution.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20365-chert-prevalence-detection-confound/verify_phys_20365.py",
+  "spec_issue": {
+    "loophole": "The title concerns rare Early Jurassic radiolarian chert occurrences in the Dinaric-Hellenic Belt, a question that fits Earth & Planetary Sciences / Paleontology. But the catalog statement does not say whether rarity means a low rate of recorded finds or a low prevalence of preserved chert in a defined geological sampling frame. The tier2_simulation / docker_benchmark criterion requires only reproducibility and beating a public baseline; it specifies neither an observation protocol nor an estimand, metric, or baseline artifact. In a one-visit survey with no false positives, the find probability is prevalence times detection conditional on presence. The repro gives exact observational equivalence: 2% prevalence at 80% detection and 40% prevalence at 4% detection both yield a 1.6% find rate and identical likelihoods for every one-visit dataset under independent sampling. A model that estimates only this find rate beats an illustrative 5% reference on held-out log loss in either world. More single-visit sites or a hidden seed cannot resolve the ambiguity. This demonstrates what the published criterion leaves open, not a bypass of the pending adapter.",
+    "proposed_fix": "Specify whether the task predicts recorded finds, estimates preserved-chert prevalence, or tests a geological explanation. For prevalence, define the eligible sections or outcrops, age and taxonomic confirmation rules, sampling design, and detection protocol. Require calibrated detection data or repeat surveys with explicit assumptions and checks for detection heterogeneity and dependence. Under the repro's homogeneous, conditionally independent two-visit model with no false positives, prevalence is the squared single-visit positive rate divided by the double-positive rate. Publish the dataset or simulation generator, baseline artifact, split protocol, and acceptance thresholds; score prevalence error and uncertainty separately from find prediction, including paired synthetic cases with the same marginal find rate. Keep Tier 2 for the simulation claim. A claim about actual belt-wide prevalence or its geological causes should also require independently reviewable field and stratigraphic evidence."
+  },
+  "references": [
+    "https://openalex.org/W2741577632"
+  ],
+  "model_provider": "openai"
+}

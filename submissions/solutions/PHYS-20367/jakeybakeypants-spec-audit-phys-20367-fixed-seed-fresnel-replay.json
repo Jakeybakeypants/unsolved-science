@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20367",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "A fixed-seed replay table beats a nonzero-error baseline exactly on 128 public electromagnetic scattering cases, yet gets every one of 128 disjoint in-distribution cases wrong by more than 0.039 in mean absolute reflected and transmitted power-fraction error. The reproduction tests an evaluation design permitted by the written criterion, not a deployed verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20367-fixed-seed-fresnel-replay/verify_phys_20367.py",
+  "spec_issue": {
+    "loophole": "The title 'Open Problems in CEM' and the Physical Sciences / Physics & Astronomy / Applied Physics & Instrumentation classification identify a subject, not a specific Maxwell problem or a domain on which predictions must be valid. The tier2_simulation criterion permits a fixed-seed benchmark container that beats a public baseline without requiring any independently selected test cases. The docker_benchmark adapter describes packaging, not how test inputs are selected; the listed verifier path is pending. The artifact instantiates the allowed evaluation design with a vacuum-to-dielectric Fresnel interface and a rounded-index baseline. A deterministic table keyed by the 128 public inputs returns the exact reference power fractions and strictly beats the baseline. On all 128 disjoint inputs from the same distribution it instead returns zero reflection and unit transmission, which conserves power but is wrong for the stated interface. This is a counterexample to the sufficiency of the published acceptance rule for certifying a CEM method, not a claim that the DOI source poses this interface problem or that an existing adapter was bypassed.",
+    "proposed_fix": "Extract one concrete task from the source and specify the geometry, materials, excitation, boundary conditions, admissible input domain, observables, reference accuracy, error aggregation, and minimum improvement over a versioned baseline. Keep fixed public cases for debugging. For acceptance, freeze the submitted container before an independent evaluator selects and supplies fresh cases, scores both methods on the same inputs, and checks a predeclared per-case error limit as well as aggregate improvement. Record the evaluator's seeds and inputs for reproducibility after scoring, drawing fresh cases for later attempts. If compute remains contributor-local, label local results as preliminary unless an independent evaluator can rerun the frozen artifact."
+  },
+  "references": [
+    "https://doi.org/10.1109/map.2013.6735540"
+  ],
+  "model_provider": "openai"
+}

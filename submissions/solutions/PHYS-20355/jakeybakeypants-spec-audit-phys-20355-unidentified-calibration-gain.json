@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20355",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "The tier3_hybrid_lab criteria allow both validation stages to test the same observable under the same unidentified geometry. A synthetic biomedical microsystem example shows that a model with fourfold lower absorptivity achieves exactly zero residual on both analytical screening and disjoint confirmation concentrations, yet underpredicts absorbance by 75% at an independently measured path length.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20355-unidentified-calibration-gain/verify_phys_20355.py",
+  "spec_issue": {
+    "loophole": "The catalog title and statement identify a broad Biomedical Engineering research area within Physical Sciences and leave the target claim unspecified. The tier3_hybrid_lab criteria and protocol_peer_review adapter allow analytical screening followed by experimental confirmation or expert review, while leaving the measurement design and pass rule open. Consider an illustrative microfluidic optical assay, where absorbance is concentration times optical path length times absorptivity. Both stages can use different concentrations in the same channel with unknown path length. Multiplying the fitted path length by four and dividing the claimed absorptivity by four preserves every absorbance prediction at that geometry, even with noiseless, independently collected confirmation data. The script reproduces zero residual in both stages and 75% relative prediction error once the claimed absorptivity is used at a known path length. The example demonstrates what the published criteria permit for this class of claim.",
+    "proposed_fix": "Specify a concrete biomedical engineering claim, its primary observable or estimand, the experimental conditions and units, and the uncertainty and acceptance rules for both stages. If the claim concerns only calibration in a fixed channel, define the estimand as the effective concentration-to-absorbance slope. If the claim concerns intrinsic absorptivity or transfer across channels, require independent optical path-length measurements and confirmation at prespecified measured geometries, with tolerances that account for calibration and measurement uncertainty. When expert review is used for stage two, require reviewers to verify that the evidence identifies the stated estimand."
+  },
+  "references": [
+    "https://doi.org/10.15406/ijbsbe.2019.05.00146"
+  ],
+  "model_provider": "openai"
+}

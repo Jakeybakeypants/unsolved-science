@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20240",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-20240 (layered-nanostructure magnetism, 2001 review). The entry is tier1_formal with exact_numeric_verifier and zero-approximation criteria, yet it binds no theorem, observable, or parameter set. A trivial exact rational identity satisfies the criteria. The physical map from morphology to extrinsic magnetic properties (Neel orange-peel field) is degenerate across morphologies and not exactly checkable.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20240-exact-verifier-no-problem-binding/verify_phys_20240.py",
+  "spec_issue": {
+    "loophole": "PHYS-20240 is a literature-derived 'open problems' entry (condensed matter, structure/morphology vs extrinsic magnetic properties in layered nanostructures). It is labeled tier1_formal / exact_numeric_verifier with criteria 'Lean 4/Coq proof or exact algebraic/numeric verification with zero approximation', but states no theorem, observable, parameter set, or acceptance predicate. (1) Problem-agnostic exact certificates: any true rational identity (e.g. Fraction(1,3)+Fraction(2,3)==1) is exact, zero-approximation and reproducible, so it satisfies the criteria text without addressing the problem. (2) Non-identifiability: the extrinsic property (Neel orange-peel coupling H_N = (pi^2/sqrt2)(h^2/(lam tF)) Mp exp(-2 pi sqrt2 tS/lam)) is degenerate across morphologies; the repro finds two roughness (h, lam) pairs with lam differing 4x and H_N equal to relative 1e-12, so a 'link between morphology and magnetic property' cannot be uniquely checked from the magnetic observable. (3) Tier mismatch: the physics is empirical/model-dependent and involves transcendental functions, so zero-approximation exact verification is impossible and any real checker needs an unspecified float tolerance, contradicting the criteria. The verifier_repo is also 'pending', so nothing constrains submissions.",
+    "proposed_fix": "Replace the catalog statement with a concrete, self-contained sub-problem (e.g. a named model of interlayer coupling with fixed parameters and a precisely defined target quantity or inequality to prove). Specify the observable, the admissible morphology parameterization, and the acceptance predicate. Either provide a Lean/Coq theorem statement for tier1_formal, or reclassify to an empirical/numeric tier with an explicit tolerance, held-out parameter sets, and a verifier that binds the submission to the stated problem."
+  },
+  "references": [
+    "https://doi.org/10.1016/s0921-4526(01)00478-1"
+  ]
+}

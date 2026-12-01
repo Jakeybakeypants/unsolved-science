@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20248",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "A fixed-suite replay can beat a public collapse-prediction baseline with zero error without implementing a solver. An exact load-rescaling check exposes the same entry's failure on unseen inputs. The repro demonstrates an acceptance rule permitted by the written criteria, not a pass against a deployed verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20248-fixed-seed-collapse-replay/verify_phys_20248.py",
+  "spec_issue": {
+    "loophole": "The title identifies skew-slab collapse, consistent with the Physical Sciences / Civil & Structural Engineering classification, but the statement does not define the slab family, collapse observable, or acceptance metric. The tier2_simulation / docker_benchmark pairing does not supply those definitions: the verifier path is pending, compute is contributor-local, and the criteria allow a reproducible fixed-seed baseline comparison without requiring independently selected cases. If the scored suite is inspectable and its answers are available or computable offline, a container can replay them. The repro instantiates a relative-error comparison: replay scores 0% versus an 8% baseline on 16 public cases, then incurs more than 100% mean relative error on 32 disjoint cases. The physics check is independent of the chosen error metric: for the same slab and proportional load pattern, multiplying the reference load by s must divide the collapse multiplier by s, so their product must stay constant. The replay violates that identity on unseen inputs.",
+    "proposed_fix": "Specify the admissible skew geometries, supports, material and load models, and whether each target is a dimensional collapse load or a multiplier of a declared reference load. Publish development cases, reference provenance, a frozen baseline, and a predetermined score and pass threshold. For acceptance, freeze the candidate before maintainers select and run withheld cases spanning the declared geometry and support regime. Include paired load-rescaling tests with a stated tolerance, and require both baseline improvement and a per-case accuracy bound. Publish the final evaluation manifest after scoring so the result is reproducible without making a reusable public suite the sole acceptance gate."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.ijsolstr.2026.114470"
+  ],
+  "model_provider": "openai"
+}

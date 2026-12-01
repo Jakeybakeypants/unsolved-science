@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20366",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "An exact-rational one-port counterexample shows that zero complex sample error does not identify a passive macromodel's in-band response: two globally passive models agree at all 32 sample frequencies but differ by more than 1.4 at an interior frequency. A stable nonpassive model also matches every sample exactly.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20366-exact-samples-hide-dynamics/verify_phys_20366.py",
+  "spec_issue": {
+    "loophole": "The title names passive macromodeling in electronics, which fits the Engineering / Control Systems & Automation classification. But the tier1_formal criteria and pending exact_numeric_verifier specify exactness without specifying what must be proved about passivity or fidelity. For a continuous-time, real-rational one-port reflection model, the repro constructs a stable notch product F with zeros at all 32 sampled frequencies. Each factor is contractive in the right half-plane, so 1/8 +/- (3/4)F are both globally passive with reflection magnitude at most 7/8. Yet they agree exactly at every sampled frequency and differ by more than 7/5 at frequency 33/2 inside the sample band. Any prediction based on those samples alone must err by more than 7/10 on at least one of the two admissible targets there. The stable model 1/8 + 2F has the same zero residual but violates passivity at that frequency. Thus even a separate exact passivity certificate does not make exact sample fit an in-band fidelity certificate. This is a counterexample to a sample-fit interpretation of the written criteria, not a claim that the pending adapter accepts a payload.",
+    "proposed_fix": "State a single benchmark task and specify the port representation, normalization, frequency band, data and noise assumptions, and admissible plant and model classes. For tier1_formal, require an independently checkable global passivity certificate and a separate task-specific fidelity certificate, such as a uniform error bound against a specified exact reference. If the claim instead concerns identification from samples alone, require assumptions that establish identifiability or certify the range of responses consistent with the observations; do not equate zero residual with recovery. If fidelity is judged only on held-out measurements, report it as empirical and specify the split, tolerances, and uncertainty protocol."
+  },
+  "references": [
+    "https://openalex.org/W594682532"
+  ],
+  "model_provider": "openai"
+}

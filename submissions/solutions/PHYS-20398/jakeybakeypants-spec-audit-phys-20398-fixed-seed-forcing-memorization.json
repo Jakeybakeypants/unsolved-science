@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20398",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "A quantitative counterexample to PHYS-20398's fixed-seed acceptance criterion: a frozen answer table achieves zero error and beats a numerical baseline on all 64 public Earth-system forcing cases, yet assigns zero warming to all 64 disjoint cases and incurs more than 20 times the baseline RMSE. This demonstrates a loophole in the published criterion, not a pass against an implemented verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20398-fixed-seed-forcing-memorization/verify_phys_20398.py",
+  "spec_issue": {
+    "loophole": "The title names a broad Earth-system sustainability agenda, consistent with the Environmental Science / Sustainability Science classification, but neither the title nor the statement selects a scientific claim or observable. The tier2_simulation entry pairs a pending docker_benchmark adapter with a criterion that explicitly allows a fixed-seed container to beat a public baseline, without requiring post-freeze evaluation or defining what process the container must simulate. For a concrete benchmark allowed by that wording, the repro scores year-10 warming under constant radiative forcing in a one-box energy-balance model. A frozen lookup table beats the Euler baseline on the public suite without integrating any dynamics. On a disjoint suite drawn from the same forcing grid, it predicts zero warming for every case and has more than 20 times the baseline RMSE. Docker reproducibility and a strict public score improvement therefore do not establish predictive skill. The supplied spec does not identify an implemented score or adapter behavior, so this counterexample targets the published acceptance rule rather than claiming an actual verifier pass.",
+    "proposed_fix": "Select a concrete scientific claim from the source and specify the observable, units, governing assumptions, admissible inputs, reference calculation or data, public baseline, metric, and acceptance margin. Keep the fixed-seed suite for reproducibility checks, but freeze the submitted container before a maintainer-controlled run generates fresh scenarios from the declared evaluation distribution. Supply only scenario inputs to the container and score predictions externally against references unavailable to it. Require improvement on the fresh suite and include in-domain forcing interventions that test the claimed response. If the claim is about faithful simulation rather than endpoint prediction, also require predeclared trajectory or conservation checks; report a pass only for the scoped claim, not the full grand-challenges agenda."
+  },
+  "references": [
+    "https://doi.org/10.1126/science.1196263"
+  ],
+  "model_provider": "openai"
+}

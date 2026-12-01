@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20241",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python standard library"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "For the catalog entry 'Physics and ecology at the community scale: Frontiers, traps, and open problems,' a two-species competition simulation demonstrates a concrete identifiability gap in the Environmental Science / Ecology & Ecosystem Science benchmark criteria. A candidate beats a baseline to numerical precision on species-resolved trajectories yet reverses the stability of coexistence. The standard-library repro demonstrates a benchmark permitted by the written criteria, not acceptance by the pending adapter.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20241-community-stability-blind-spot/verify_phys_20241.py",
+  "spec_issue": {
+    "loophole": "The tier2_simulation criteria require reproducible baseline improvement but do not define the scientific endpoint, perturbation ensemble, scored observable, or metric for docker_benchmark. In the repro, a symmetric two-species Lotka–Volterra competition model has growth rate 2, within-species competition a, and between-species competition b. All equal-abundance initializations remain on x=y=z, where dz/dt=z(2-(a+b)z). Even exact, species-resolved trajectories at arbitrarily many such initializations identify only a+b. The reference (a,b)=(1.5,0.5) and candidate (0.5,1.5) agree on all these trajectories, so the candidate beats the illustrative baseline (1.4,0.5). Yet at their shared coexistence equilibrium (1,1), the species-contrast eigenvalue b-a is -1 for the reference and +1 for the candidate. Starting from (1.01,0.99), the reference abundance gap falls below 0.0001 by t=6, while the candidate gap exceeds 0.5. Re-running the same benchmark, packaging it in Docker, or adding more equal-abundance cases cannot distinguish the two dynamics. The repro shows a gap in the published criteria; it does not claim that a deployed verifier uses these cases.",
+    "proposed_fix": "Define the specific community-scale claim before implementing the adapter. If the task is to predict local coexistence stability, publish the model or dataset, equilibrium, admissible perturbation range, observation times, baseline implementation, and scoring tolerances. Include both common-abundance and species-contrast perturbations for the two-species case and score the contrast response separately. Require the correct sign of the transverse growth rate on reference cases separated from zero by a declared margin, so improved average trajectory RMSE cannot compensate for predicting the wrong stability class. Run evaluator-owned cases through the pinned adapter rather than treating a contributor-local fixed-seed result as sufficient evidence."
+  },
+  "references": [
+    "https://doi.org/10.1103/8fmp-bb4g"
+  ],
+  "model_provider": "openai"
+}

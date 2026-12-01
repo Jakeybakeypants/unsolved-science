@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20360",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-20360's fixed-seed criterion does not require evaluation on unseen wall geometries. In a reproducible stepped-wall benchmark consistent with the published criterion, a lookup table keyed by unordered thicknesses achieves zero public error but twice the baseline RMSE on held-out walls with the same thicknesses in reversed vertical order.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20360-fixed-seed-geometry-lookup/verify_phys_20360.py",
+  "spec_issue": {
+    "loophole": "The title identifies a Civil & Structural Engineering modelling problem where the location of a geometric irregularity matters. Yet the tier2_simulation criteria for docker_benchmark allow a reproducible fixed-seed baseline win without requiring independent test cases. The repro instantiates that rule with 64 stepped walls in a small-deflection elastic cantilever model. The lower half contributes seven times the bending-moment-squared integral of the upper half under a horizontal tip load. Swapping 150 and 300 mm base/top thickness changes reference tip deflection by a factor of 3.8. A candidate that memorizes public responses by sorted thickness pair beats a homogenized baseline with exactly zero public RMSE while ignoring where the step is. On the disjoint swapped cases, the baseline is the midpoint of the two reference responses, so the lookup has exactly twice its RMSE. This is a quantitative counterexample to the sufficiency of the published criterion, not a claim that the pending adapter already implements this fixture or exposes test labels.",
+    "proposed_fix": "Publish a concrete wall-modelling task with ordered geometry, material assumptions, boundary and loading conditions, reference-generation method, observable, units, metric, tolerance, and baseline. Keep fixed-seed public cases for development only. For acceptance, freeze the candidate before evaluator-controlled testing on both position-swapped pairs and unseen geometry families. Specify the required baseline improvement on the held-out set and an explicit error tolerance on the position-swapped cases, so performance on other geometries cannot hide failure to respond to the placement of an irregularity."
+  },
+  "references": [
+    "https://openalex.org/W3195337424"
+  ],
+  "model_provider": "openai"
+}

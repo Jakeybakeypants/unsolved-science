@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20399",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The Biomedical Engineering knee-load challenge does not require separate verification of medial and lateral tibiofemoral contact forces. A synthetic counterexample swaps those compartments, preserving the total-force waveform exactly while producing over 800 N RMSE in each compartment and reversing which compartment carries more load at every sample.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20399-knee-load-compartment-swap/verify_phys_20399.py",
+  "spec_issue": {
+    "loophole": "The title identifies an in vivo knee-load prediction challenge, but the tier3_hybrid_lab criteria and protocol_peer_review adapter description specify a review process without defining the required load observables. Neither stage explicitly requires comparison of labeled medial and lateral tibiofemoral contact-force waveforms against compartment-resolved reference data. Thus the written criteria do not rule out screening and confirming only the summed force. The repro proves that two nonnegative compartment predictions can have identical total forces at every sample while disagreeing by up to 1200 N per compartment. In the stated two-contact geometry their contact moments also have opposite signs, with a peak discrepancy of 60 N m. This is a counterexample to the sufficiency of aggregate-only confirmation, not a claim that the pending verifier accepts it.",
+    "proposed_fix": "Define the required outputs as labeled medial and lateral tibiofemoral compressive-force time series, with units, sign conventions, and a fixed time-alignment rule. Identify the instrumented-implant reference dataset and document how compartment reference loads are obtained and their uncertainty. Predefine held-out trials, scoring and aggregation rules, and separate acceptance thresholds for each compartment. Require the lab confirmation or expert review to check those compartment-level results; report total-force agreement as a secondary metric, not a substitute."
+  },
+  "references": [
+    "https://doi.org/10.1002/jor.22023"
+  ],
+  "model_provider": "openai"
+}

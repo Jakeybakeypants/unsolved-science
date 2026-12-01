@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20368",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python-stdlib"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-20368 (cumulative risk assessment of EDC mixtures): the tier2_simulation/docker_benchmark criteria ('fixed-seed benchmark objectively beating the public baseline') define no baseline, metric, dataset or mixture model. A stdlib repro shows a seed-memorizing lookup table beats all baselines on the fixed seed but loses on fresh seeds.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "The verification criteria require a 'fixed-seed benchmark container objectively beating the public baseline', but no public baseline, scoring metric, mixture-interaction model (dose addition vs independent action vs hazard index), compound set, or held-out data is specified, and the source is a 2013 abstract with no formal problem. A fixed seed lets a submission memorize the benchmark outputs: in the repro a lookup table of seed-1234 outputs reaches MAE ~0 and beats every baseline on that seed, yet is worse than the independent-action baseline averaged over 20 fresh seeds. The choice of baseline (independent action vs max-single-compound) also changes whether a given model 'beats' it, so the result is unidentifiable.",
+    "proposed_fix": "Specify an explicit mixture ground-truth model, compound set and parameters, a named baseline (e.g. hazard index and independent action) with a fixed metric (MAE or calibration), and score on hidden seeds or held-out mixtures resampled at verification time. Require beating the baseline on a statistical test across many seeds and forbid embedded lookup tables of benchmark outputs."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20368-fixed-seed-undefined-baseline-edc/verify_phys_20368.py"
+}

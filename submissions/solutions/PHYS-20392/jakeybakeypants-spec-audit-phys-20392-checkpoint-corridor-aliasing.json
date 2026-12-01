@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20392",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions.Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The Stanley entry's tier1_formal / exact_numeric_verifier pairing specifies arithmetic precision but not what counts as successful autonomous traversal. Two smooth trajectories on an illustrative route segment have identical exact endpoint positions, velocities, and accelerations, identical speed profiles, and the same 40 m finish in 8 s. One stays inside the corridor; the other leaves it by 0.25 m. The repro demonstrates a specification-level counterexample, not a bypass of a deployed verifier or a reconstruction of Stanley's run.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-20392-checkpoint-corridor-aliasing/verify_phys_20392.py",
+  "spec_issue": {
+    "loophole": "The title identifies a historical autonomous-driving result in Transportation Engineering, but the generic statement and tier1_formal criteria do not say whether a submission must verify finish timing, sampled route agreement, or continuous corridor compliance. The exact_numeric_verifier is listed at a pending path, and the published criteria supply no acceptance predicate that distinguishes these claims. In the repro, an exact checkpoint-and-finish certificate cannot distinguish two trajectories with opposite corridor-compliance outcomes, even if supplemented with the entire scalar speed profile. Thus a weaker exact certificate can be presented as verification of a stronger driving claim without contradicting any stated trajectory requirement. Requiring zero approximation does not repair the missing predicate.",
+    "proposed_fix": "State a concrete claim before assigning a verification tier. For a formal traversal benchmark, publish the route corridor, vehicle footprint or reference-point convention, admissible dynamics and trajectory representation, and finish and time conditions. Require all-time containment between checkpoints, proved by exact segment bounds or by a sound certificate derived from stated motion bounds. Make the repro's excursion a rejection test. If the intended claim instead concerns Stanley's historical run, use an empirical verification procedure based on specified race records or telemetry and report their sampling and measurement limits separately from any formal model certificate."
+  },
+  "references": [
+    "https://doi.org/10.1002/rob.20147"
+  ],
+  "model_provider": "openai"
+}
