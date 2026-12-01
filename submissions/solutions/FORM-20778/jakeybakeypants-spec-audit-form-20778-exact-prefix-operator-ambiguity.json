@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20778",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "Exact finite coefficient agreement does not certify a global property of an analytic integral operator. The repro constructs two operators with identical exact coefficient blocks at any prescribed cutoff, although one has Hardy-space operator norm 1 and the other sends the unit input 1 outside the space.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20778-exact-prefix-operator-ambiguity/verify_form_20778.py",
+  "spec_issue": {
+    "loophole": "The title refers to several open problems in analysis, but the catalog statement selects none and specifies neither an operator nor a function space or theorem. The tier1_formal criteria allow exact numeric verification via exact_numeric_verifier without requiring a proof that the checked quantities imply the claim. For a concrete example in the stated domain, let T_g f be the integral from 0 to z of f(w)g'(w) dw on the unit disk. On Hardy H2, compare g=z with g=z+z^(N+1)/(1-z). For every analytic input, their output coefficients through degree N agree exactly: the difference integrand vanishes to order at least N. Thus a check of only those output coefficients cannot distinguish the operators, even if it checks the entire coefficient block with rational arithmetic. Yet T_z has operator norm 1, while the second operator sends the unit input 1 to a function whose squared coefficient sum through degree M is 1+M-N for every M>N, so it does not map H2 into H2. The repro demonstrates a gap in the published criterion, not a bypass of a deployed verifier or a claim about which theorem the source paper asks.",
+    "proposed_fix": "Split the source's open questions into distinct entries and state each theorem with its operator formula, domain and codomain, norms, parameter ranges, and quantifiers. Retain tier1_formal only with a kernel-checked proof of that theorem or a certificate checker with a proved implication from acceptance to the stated conclusion. If using exact coefficient checks for a global conclusion, specify and justify how the verifier controls the unchecked tail or prove a finite reduction. Otherwise label the finite checks as benchmarks rather than formal verification."
+  },
+  "references": [
+    "https://openalex.org/W1877374752"
+  ],
+  "model_provider": "openai"
+}

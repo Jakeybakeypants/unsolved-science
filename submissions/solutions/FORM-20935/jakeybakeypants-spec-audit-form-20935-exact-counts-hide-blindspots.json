@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20935",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python standard library"
+  ],
+  "model": "codex-cli",
+  "summary": "FORM-20935 leaves the verification target undefined. A synthetic classification counterexample gives two detectors identical exact pooled confusion counts and 5/6 pooled recall on the same labeled examples, while recall on a prespecified subgroup drops from 4/5 to zero.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20935-exact-counts-hide-blindspots/verify_form_20935.py",
+  "spec_issue": {
+    "loophole": "The title describes a survey spanning blockchain security, and the Computer Science / Cybersecurity & Cryptography classification identifies its subject area. The catalog statement identifies no specific security task or theorem. The tier1_formal criteria allow a formal proof or exact arithmetic without defining the proposition or the observable that the exact_numeric_verifier should check. For a classifier evaluation drawn from this subject area, the synthetic fixture demonstrates the consequence of allowing an exact pooled score to stand in for a subgroup detection claim. Both classifiers have TP=100, FN=20, FP=0 and TN=200 on the same labeled examples, so any score computed solely from the pooled confusion matrix ties exactly. On the prespecified group B, one detects 16 of 20 positives and the other detects zero of 20. This is a counterexample to the sufficiency of an exact pooled check permitted by the underspecified criteria. No deployed verifier behavior was tested.",
+    "proposed_fix": "Extract a specific problem from the survey and state its acceptance claim in the catalog. For an empirical detection task, define the prediction unit, labels, held-out split and required evaluation groups before submissions. Specify per-group positive counts and recall thresholds where the claim requires subgroup coverage, and have the verifier recompute the pooled and per-group confusion counts from submitted predictions and verifier-controlled labels. Use an empirical tier for benchmark performance. To retain tier1_formal, publish an explicit theorem with its assumptions or a fully specified exact predicate and bind the proof checker or numeric adapter to that target."
+  },
+  "model_provider": "openai"
+}

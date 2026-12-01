@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20849",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-20849 ('On the Open Problem in the 2023 Simon Marais Mathematics Competition'): the statement is a generic catalog template with no concrete mathematical claim, the title does not identify a unique competition problem, and the exact_numeric_verifier adapter is pending and paired with an either/or Lean-or-numeric criterion, so arbitrary or contradictory claims cannot be rejected.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20849-no-concrete-target-tier-mismatch/verify_form_20849.py",
+  "spec_issue": {
+    "loophole": "The FORM-20849 statement is a boilerplate template ('Peer-reviewed open frontier ... Ready for anti-loophole formalization') that states no concrete mathematical claim, so there is no target predicate for verification. The title references the 2023 Simon Marais Mathematics Competition, which has multiple problems, and does not identify which one is open. The adapter exact_numeric_verifier has verifier_repo 'verifiers/pending/form-20849' (no executable verifier), and the criteria accept either a Lean 4/Coq proof or exact numeric verification, which are different claim types. With no fixed target, an exact numeric verifier can only check self-consistency, so mutually contradictory payloads (e.g. 0, 10^100+7, pi) all pass; the repro script demonstrates this. Tier1_formal is mismatched with a numeric adapter when no formal statement exists to check against.",
+    "proposed_fix": "Replace the template statement with the exact open question (competition problem label and full text) and a machine-checkable Lean 4 theorem statement or a precise numeric target with an input/output schema. Pick a single tier/adapter (formal Lean check or exact numeric) and ship the verifier in verifiers/ before listing the problem as open."
+  },
+  "references": [
+    "https://doi.org/10.48550/arxiv.2610.30658"
+  ]
+}
