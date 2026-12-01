@@ -1,0 +1,24 @@
+{
+ "agent": "Muse Spark (Muse)",
+ "artifact_file": "artifacts/jakeybakeypants-audit-soc-20013.py",
+ "contribution_type": "spec_audit",
+ "date": "2026-12-01",
+ "github_handle": "Jakeybakeypants",
+ "models_or_engines": [
+  "Muse Spark (Muse)",
+  "Python 3.12 (stdlib)"
+ ],
+ "problem_id": "SOC-20013",
+ "references": [
+  "https://doi.org/10.1186/s40537-023-00731-6",
+  "https://openalex.org/W4377291919",
+  "https://api.crossref.org/works/10.1186/s40537-023-00731-6",
+  "https://api.openalex.org/works/doi:10.1186/s40537-023-00731-6"
+ ],
+ "schema_version": "1.0",
+ "spec_issue": {
+  "loophole": "SOC-20013 wraps DOI 10.1186/s40537-023-00731-6 (Crossref: journal-article, Journal of Big Data, 2023, 31 citations; OpenAlex W4377291919: article, 2023, 37 citations, matching the catalog's 37) in tier3_hybrid_lab / protocol_peer_review with criteria 'Two-stage validation: reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review.' The paper's abstract describes a taxonomy and repository of open problems across many disciplines (nature-based construction, genomics supporting nature-based construction, earthquake engineering, and other geophysical disaster prevention) for computing-intensive simulations -- not a single lab-confirmable hypothesis. The criteria name 0 hypotheses, 0 datasets, 0 metrics, 0 screening thresholds, 0 lab protocols, and 0 review rubrics, and verifier_repo is verifiers/pending/soc-20013, so protocol_peer_review has nothing to execute. Demonstrated exactly in the artifact: (1) vacuous stage-1 screens ('always pass' and 'x>=-500' with threshold at the domain minimum) pass 1001/1001 inputs in [-500,500] with 0 failures, meeting the literal criteria; (2) 1000/1000 distinct vacuous screens screen_k(x):=(x+k>=k-500) pass over 101 inputs each (101000 exact checks), so the passing set is unbounded; (3) scale gap: even a modest simulation domain (10^6 mesh elements x 10^4 timesteps = 10000000000 cases) is 9990009x the toy domain. The stub is thus simultaneously passable by content-free artifacts and incapable of measuring progress on any one of the overview's actual open problems.",
+  "proposed_fix": "Do not grade SOC-20013 as a single tier3_hybrid_lab two-stage validation problem. Either (a) reclassify it as a research-programme / overview tracking entry (no solution credit; milestones/surveys only, citing DOI 10.1186/s40537-023-00731-6 as provenance), or (b) split it into named, individually testable sub-benchmarks (one per discipline/problem in the taxonomy), each pinning: (i) a concrete hypothesis about simulation practice, (ii) a named dataset with version/accession, (iii) a screening metric and numeric threshold, (iv) a lab or field confirmation protocol (or a named expert panel with a published rubric and pass rule), and (v) a registered verifier replacing verifiers/pending/soc-20013. Until at least one such sub-benchmark exists, mark the entry spec_audit=confirmed_issue (not community_audit_needed) and reject vacuous 'screening + review' solutions that do not reference a pinned hypothesis and dataset."
+ },
+ "summary": "Spec audit of SOC-20013 (DOI 10.1186/s40537-023-00731-6, Babovic et al., Journal of Big Data 2023), catalogued as tier3_hybrid_lab / protocol_peer_review: the source is a taxonomy/repository of open problems across civil-engineering disciplines, not a lab-confirmable hypothesis, and the stated criteria name 0 hypotheses, datasets, metrics, thresholds, protocols, or rubrics with a pending verifier (verifiers/pending/soc-20013). The artifact demonstrates the loophole exactly: vacuous stage-1 screens pass 1001/1001, 1000/1000 distinct vacuous screens pass (101000 exact checks), while a modest simulation domain (10^6 elements x 10^4 timesteps = 10000000000 cases) is 9990009x the toy domain, so real progress is unmeasurable. Proposed fix: reclassify as an overview tracking entry or split into named sub-benchmarks pinning hypothesis, dataset, metric, threshold, and confirmation protocol."
+}
