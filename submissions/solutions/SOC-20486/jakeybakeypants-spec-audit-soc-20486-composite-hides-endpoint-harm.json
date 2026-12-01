@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20486",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "SOC-20486's title covers adolescent suicidal and self-harm behavior, but its two-stage verification criteria do not specify whether those outcomes must be assessed separately. Two synthetic randomized-trial tables have identical participant-level records for the pooled endpoint and the same 4-percentage-point improvement, yet suicide-attempt risk falls by 7 points in one and rises by 3 points in the other.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20486-composite-hides-endpoint-harm/verify_soc_20486.py",
+  "spec_issue": {
+    "loophole": "Social Sciences > Psychology > Clinical Psychology is an appropriate classification; the defect is that the review title names a broad clinical topic while the statement and verification criteria never define a claim-specific endpoint. The tier3_hybrid_lab criteria and protocol_peer_review adapter do not require disaggregated outcomes at either stage. A submission can therefore present reproducible evidence of improvement on 'suicide attempt or nonsuicidal self-injury' without showing what happened to suicide attempts. The artifact constructs two synthetic 1:1 randomized-trial tables with the same participant-level composite records in each arm (22% control, 18% intervention; two-sided p about 1.5e-12) but opposite attempt effects (12% to 5% versus 12% to 15%). Any analysis or expert review confined to those pooled records receives identical evidence in both cases. This proves non-identifiability under the published criteria, not acceptance by an implemented verifier.",
+    "proposed_fix": "Replace the review-level prompt with a specific clinical question that fixes the adolescent population, intervention or exposure, comparator, follow-up, outcome definitions, and estimand. Require separate arm-level results for suicide attempts and nonsuicidal self-injury, with overlap, denominators, missingness, effect estimates, and uncertainty. Allow a composite only as a prespecified endpoint with its components reported; do not allow composite improvement to support a claim of attempt prevention. If success requires ruling out increased attempt risk, prespecify a clinically justified harm margin and require the upper confidence bound to exclude it. Have protocol_peer_review check these requirements explicitly and distinguish analytical screening or protocol review from confirmation using appropriate clinical outcome evidence."
+  },
+  "references": [
+    "https://openalex.org/W4324020449"
+  ],
+  "model_provider": "openai"
+}

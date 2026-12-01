@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20428",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "Two synthetic corpora yield the same pooled association between multinational-enterprise and grand-challenge tags (+20 percentage points, Pearson p = 0.004678), yet their publication-period-standardized associations have opposite signs (-10 and +20 percentage points). The verification criteria leave both estimands open, so a contributor can select the pooled result and claim a positive association even when the association is negative in every period.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20428-pooled-association-sign-reversal/verify_soc_20428.py",
+  "spec_issue": {
+    "loophole": "The International Business title frames a bibliometric and thematic association, but the tier3_hybrid_lab criteria and protocol_peer_review adapter only specify reproducible analytical screening followed by lab confirmation or expert review. They leave the association estimand, publication-period adjustment, and evidence required for a directional claim undefined. The reproducible counterexample holds fixed the pooled document-level tag counts and each period's total and grand-challenge-tagged document counts. One corpus shows a pooled +20-point gap while both periods show -10 points. The second corpus has the same pooled gap and p-value while both periods show +20 points. A pooled table and its reproducible p-value therefore cannot establish the direction of the within-period association. The counterexample concerns the published criteria and uses synthetic data.",
+    "proposed_fix": "Define the corpus snapshot, document as the unit of analysis, and the rules for assigning both tags. Prespecify whether the primary claim concerns pooled co-occurrence or association within publication periods. For a period-adjusted claim, fix the strata, target weights, support requirements, and uncertainty method before analysis. Require the protocol_peer_review evidence to include stratum-level contingency tables, the pooled and standardized estimates, and an explanation of any sign reversal. Specify expert review as the confirmation route for the bibliometric claim."
+  },
+  "references": [
+    "https://doi.org/10.3390/su16156472"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20422",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of SOC-20422 (media coverage of the Gates Foundation Grand Challenges in Global Health): the tier3_hybrid_lab / protocol_peer_review criteria are a generic template that does not fit a descriptive content-analysis study. A stdlib-only repro shows that contradictory claims pass the literal gate, one fixed corpus yields opposite verdicts under equally plausible operationalisations, and an unspecified reliability metric can be gamed.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20422-hybrid-lab-tier-media-study-mismatc/verify_soc_20422.py",
+  "spec_issue": {
+    "loophole": "SOC-20422 is a 2009 descriptive media content analysis (J Med Ethics) but is tagged tier3_hybrid_lab with adapter protocol_peer_review. Its criteria ('reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review') are a generic template. (1) No wet lab exists for this subject, so stage 2 reduces to the 'or expert review' branch, which has no named reviewers, rubric, or pass rule. verifier_repo is 'pending', so nothing machine-checks the claim. The repro shows a hard-coded constant claim and its exact negation both pass the literal gate, since stage 1 only checks self-consistency of output. (2) The statement defines no open problem and no observable: no corpus (outlets, dates, search terms), no unit of analysis (headline vs body, article vs circulation-weighted), no tone coding scheme, no handling of neutral items, and no acceptance threshold. On one fixed synthetic corpus, 8 plausible operationalisations give both 'predominantly positive' and 'not predominantly positive' verdicts, so conflicting submissions can each claim to satisfy the spec. (3) No inter-coder reliability statistic or threshold is named. The repro builds coder data with 95% raw agreement but Cohen's kappa of about 0.26, so a submitter can pick whichever metric passes. (4) The scoring tier (hybrid lab) is mismatched with the science (social-science content analysis), and nothing prevents fixed-seed or hard-coded outputs from passing the reproducibility stage.",
+    "proposed_fix": "Replace the template with a concrete, checkable problem. Fix a corpus (named outlets, date range, query string, and a deposited article-ID list). Fix the unit of analysis, a written codebook with tone categories and neutral handling, and the weighting scheme. Name the reliability statistic and threshold (for example Krippendorff's alpha >= 0.8 on a double-coded random sample of at least 200 items). Define the target estimand and its pass tolerance. Reclassify the tier to an analytical or expert-review tier with a real verifier: a script that recomputes the estimand from the deposited coded data and checks alpha, plus a named review rubric. Drop the lab-confirmation language and the 'or expert review' escape hatch. Require held-out articles or seeds so a hard-coded answer cannot pass."
+  },
+  "references": [
+    "https://doi.org/10.1136/jme.2008.025353"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20420",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of SOC-20420 ('Grand challenges in interdisciplinary physics'): the source DOI is a Frontiers in Physics paper but the entry is filed under Social Sciences / Organizational Behavior; the statement is a generic template with no problem; tier3_hybrid_lab / protocol_peer_review has no pass predicate or quorum, and its verifier is pending.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "Verified by the attached script using only the catalog record. (1) Taxonomy mismatch: the title is 'Grand challenges in interdisciplinary physics' and the DOI prefix 10.3389/fphy is Frontiers in Physics, yet the entry is classified Social Sciences > Business & Management > Organizational Behavior & Human Resources. Title and taxonomy share zero content tokens, and the statement never mentions physics. (2) Template statement: the text is fully determined by year, citation count and field name. No title words appear in it, so no concrete open problem is stated, and a solver cannot tell what to solve. (3) Tier/verifier mismatch and no pass predicate: tier3_hybrid_lab and adapter protocol_peer_review require 'experimental lab confirmation or expert review'. The criteria contain zero numeric tokens, thresholds, metrics, reviewer counts or quorum, and Stage 2 is a disjunction, so unfalsifiable expert opinion can replace the experiment. Stage 1 has no defined observable, so any self-reported contributor_local output passes. With n=5 reviewers and a 30% chance of waving through a vacuous submission, the pass probability ranges from 0.832 (quorum 1) to 0.0024 (quorum 5), a spread of over 300x, so the acceptance outcome is unidentifiable. (4) verifier_repo is 'verifiers/pending/soc-20420', so no executable verifier exists.",
+    "proposed_fix": "Re-source the entry to one concrete, self-contained challenge from the paper (10.3389/fphy.2014.00058) and reclassify it to Physics / Interdisciplinary Physics (or justify the Social Sciences placement). Rewrite the statement to include the actual problem. Replace the generic hybrid-lab criteria with a machine-checkable Stage 1: a declared observable, dataset or simulator, tolerance, and fixed-seed-independent held-out test. Make Stage 2 a conjunction with an explicit reviewer count, quorum, blinding, and rubric. Alternatively downgrade the tier to a documented expert-review tier until the verifier in verifiers/pending/soc-20420 is implemented."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20420-physics-title-vs-orgbehavior-peer-r/verify_soc_20420.py",
+  "references": [
+    "https://doi.org/10.3389/fphy.2014.00058"
+  ]
+}

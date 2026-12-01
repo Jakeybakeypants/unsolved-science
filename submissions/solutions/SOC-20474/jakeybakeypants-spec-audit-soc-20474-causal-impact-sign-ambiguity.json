@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20474",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "For SOC-20474, “Social and humanitarian measurement of responses to grand challenges” (Social Sciences; Business & Management; Entrepreneurship & Innovation), the published criteria do not distinguish measuring observed recovery from estimating recovery attributable to a response. An exact-rational reproduction gives two aid-allocation models with identical observable distributions and identical optimal prediction scores, but causal recovery effects of +40 and −20 percentage points.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20474-causal-impact-sign-ambiguity/verify_soc_20474.py",
+  "spec_issue": {
+    "loophole": "The title and statement do not specify whether the target is descriptive, predictive, or causal. The tier3_hybrid_lab tier and protocol_peer_review adapter specify a process, but the criterion permits reproducible analytical screening followed by expert review without requiring evidence that identifies a causal effect when one is claimed. A submission can label the exactly reproducible 70% versus 30% recovery contrast as a +40-point aid effect and validate its outcome predictor on fresh observational data. The reproduction shows that this contrast is causal in a randomized model but that aid decreases recovery by 20 points in a model with an unrecorded allocation factor and positive treatment probability in every stratum. The entire observed joint distribution is identical, not just the contrast or Brier score. No increase in sample size or independent replication of the same observational design distinguishes the signs. This is a missing acceptance constraint in the published specification, not a claim that an implemented verifier or an actual reviewer accepts the submission.",
+    "proposed_fix": "Specify the target population, intervention, comparator, recovery endpoint, time horizon, and whether the primary estimand is descriptive, predictive, or causal. For a causal claim, require the reviewer to check a design and explicit identification assumptions that connect the observed data to that estimand, such as randomized allocation or a justified quasi-experiment, along with uncertainty and sensitivity or partial-identification bounds where appropriate. Do not accept a directional impact claim if the required uncertainty or sensitivity bounds permit both signs. If only predictive or descriptive evidence is available, score that target separately and prohibit interpreting its score as confirmation of impact. Under protocol_peer_review, make these checks mandatory at the second stage and specify what counts as confirmation for a social-science field design rather than relying on the hybrid-lab label."
+  },
+  "references": [
+    "https://doi.org/10.31857/s0869-5873894384-389"
+  ],
+  "model_provider": "openai"
+}

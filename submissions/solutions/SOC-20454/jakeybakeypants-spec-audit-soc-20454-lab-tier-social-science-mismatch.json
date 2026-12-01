@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20454",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of SOC-20454 (Business & Management > Entrepreneurship & Innovation, 2019 paper on concepts and laws of science and technology development). The entry pairs a social-science policy-analysis topic with tier3_hybrid_lab and a protocol_peer_review adapter whose criteria (in-silico screening, then lab confirmation OR expert review) have no concrete claim, rubric, panel size or threshold. The verifier_repo is a pending stub. A script shows the pass probability of a vacuous submission spans more than 10^4x across equally valid readings.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "SOC-20454 has four defects, checked by the attached script. (1) Tier/domain mismatch: the topic is a conceptual analysis of 'concepts and laws' of S&T development in the Social Sciences, yet it is assigned tier3_hybrid_lab, which requires 'experimental lab confirmation'. No wet-lab or physical experiment exists for it. (2) The lab stage is optional: criteria say 'lab confirmation or expert review', so the OR makes P(stage 2) = 1-(1-P_lab)(1-P_review) >= P_review. The lab branch never binds, and the whole check reduces to an unspecified expert opinion. (3) Non-identifiable acceptance: the criteria contain zero numeric parameters and no rubric, panel size k, required accepts m, inter-rater rule, or falsifiable claim. For a content-free submission with per-reviewer accept probability q in {0.3, 0.5, 0.7}, P(pass) ranges from about 2e-5 (k=9, m=9, q=0.3) to 0.97 (k=9, m=1, q=0.7). That is a span of more than 10^4x, and every reading is consistent with the text. (4) The statement is a catalog template: none of the title's content words appear in it, it names no concrete open problem, and verifier_repo is the stub 'verifiers/pending/soc-20454'. A submission restating the title therefore cannot be falsified or scored.",
+    "proposed_fix": "Reclassify to a non-lab tier (e.g. an expert-review or bibliometric/empirical-data tier) and drop the 'experimental lab confirmation' wording. Replace the template statement with one concrete, falsifiable question from the source paper (10.24891/ea.18.12.2190), for example a specific proposed law of S&T development with a named dataset and a pre-registered quantitative test. Specify the review protocol: rubric, number of independent reviewers k, required accepts m, conflict-of-interest rules, and an explicit rejection criterion for restatements of the title. Replace the pending verifier stub with a real verifier or an explicit manual-review marker."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20454-lab-tier-social-science-mismatch/verify_soc_20454.py",
+  "references": [
+    "https://doi.org/10.24891/ea.18.12.2190"
+  ]
+}

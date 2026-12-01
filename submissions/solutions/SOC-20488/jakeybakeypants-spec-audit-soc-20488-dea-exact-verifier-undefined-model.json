@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20488",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "summary": "Spec audit of SOC-20488 (1995 DEA survey): the statement is a generic template with no concrete problem, and tier1_formal is paired with an exact_numeric_verifier whose model is undefined. A stdlib-only exact-rational repro shows one dataset yields three different 'exact' efficiency scores for the same DMU (4/9, 1/2, 4/7) depending on unstated DEA choices.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "SOC-20488 wraps a 1995 survey ('Some unsolved problems in data envelopment analysis') in a template statement that names no concrete problem, instance, or target quantity. Its verification block is also inconsistent: tier1_formal says 'Lean 4 / Coq proof or exact algebraic/numeric verification', the adapter is exact_numeric_verifier, the verifier_repo is 'pending', and compute runs on contributor_local, so no input schema or acceptance predicate exists. DEA 'efficiency' is not a single observable. The attached script uses exact Fractions on a 4-DMU single-input, single-output dataset. For DMU D it gets CCR (constant returns to scale) efficiency 4/9, BCC (variable returns to scale) input-oriented efficiency 1/2, and BCC output-oriented efficiency 4/7 (phi = 7/4). All three are exact, zero-approximation, and mutually inconsistent. A verifier that does not fix returns to scale, orientation, slack and non-Archimedean epsilon treatment, or multiplier normalization cannot tell a right answer from a wrong one. Any contributor can pick the convention that matches their claim and still pass 'exact verification'. Multiplier (weight) vectors are generally non-unique, so verifying weights is also ill-posed.",
+    "proposed_fix": "Replace the template with one concrete open problem from the survey, for example a precise statement about a named DEA model (CCR or BCC, fixed orientation, explicit treatment of slacks and epsilon). Specify an input schema (X, Y matrices as rational numbers), the exact target quantity, and a verifier that checks LP primal-dual optimality certificates in rational arithmetic. Align the tier with the adapter: either a Lean/Coq statement or a rational-certificate checker, not both. Publish the verifier repo before listing the problem as open."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20488-dea-exact-verifier-undefined-model/verify_soc_20488.py",
+  "references": [
+    "https://doi.org/10.1016/0925-5273(94)00059-j"
+  ],
+  "model_provider": "anthropic"
+}

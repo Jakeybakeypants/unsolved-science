@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20459",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The written criteria allow reproducible analysis followed by expert review without specifying which population the evidence must support. In a randomized service-evaluation counterexample, two populations produce identical observed feedback and a +40 percentage-point respondent-only gain, yet their true population effects are +40 and -56 points. The artifact demonstrates a specification-level identification failure, not acceptance by a deployed verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20459-service-feedback-sign-reversal/verify_soc_20459.py",
+  "spec_issue": {
+    "loophole": "The title frames inductive research on service grand challenges, while the catalog assigns Social Sciences / Education / Assessment & Evaluation. Neither the title nor the statement specifies a target service population, outcome, or whether the deliverable is a qualitative finding or a population-level effectiveness claim. The tier3_hybrid_lab criteria explicitly allow expert review after reproducible screening, and the protocol_peer_review adapter has no stated requirement that this review examine evidence capable of distinguishing a respondent-only gain from a population gain. The artifact gives two randomized service-evaluation models with the same full observable distribution of assignment, response status, and reported outcome, including the same 20% response rate in both arms. Both imply a reproducible +40-point gain among respondents, but the population effect is +40 points in one model and -56 in the other; the sharp bounds are [-72, +88] points. A submitter can therefore present an exactly reproducible respondent gain as population improvement without violating any stated rule about the estimand or missing outcomes. More data collected through the same feedback mechanism, or another review of those data, cannot rule out a reversal. This is a constructed counterexample to the written criteria, not a claim about the source paper's data or the behavior of the pending verifier.",
+    "proposed_fix": "Extract a concrete deliverable from the source and specify the service setting, target population, and unit of inference. If the deliverable is inductive and qualitative, require traceable evidence and review of disconfirming cases, and limit claims to what that evidence supports. If the deliverable asserts effectiveness, preregister the comparator, outcome, follow-up window, population estimand, and success threshold. Require stage two to assess identification using outcome ascertainment for a probability sample that includes initial nonrespondents, or require prespecified missing-outcome bounds under justified assumptions. Reject a positive population claim when its lower bound does not exceed the success threshold. State which evidence expert review can validate and whether it can substitute for independent outcome data."
+  },
+  "references": [
+    "https://doi.org/10.1108/josm-01-2026-0061"
+  ],
+  "model_provider": "openai"
+}

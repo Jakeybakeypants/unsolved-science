@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20469",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of SOC-20469 ('Five progressive responses to the grand challenges of the 21st century: An introduction'): exposes three concrete verification loopholes including ingestion of a qualitative editorial introduction with a pending verifier repo, unpinned public baseline and observable ambiguity, and fixed-seed benchmark overfitting under contributor-local execution.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20469-fixed-seed-missing-baseline/verify_soc_20469.py",
+  "spec_issue": {
+    "loophole": "SOC-20469 fails verification soundness on three grounds: (1) Non-computational source & missing verifier: the cited source (doi:10.1177/07255136211059215) is a qualitative symposium introduction ('An introduction') in Thesis Eleven with no quantitative task, dataset, or baseline, while verification.verifier_repo ('verifiers/pending/soc-20469') is an unimplemented placeholder. (2) Fixed-seed reward hacking: verification.criteria explicitly accepts a 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline' run on 'contributor_local'. As demonstrated quantitatively in verify_soc_20469.py, a zero-skill null model (true expected gain = 0.0) passes >50% of runs by chance and achieves z > 3.0 apparent improvement over baseline simply by searching over 1,000 seeds and shipping a single cherry-picked fixed seed. (3) Unspecified observable & baseline: because no canonical political-economy welfare function or frozen baseline dataset is specified, conflicting standard metrics (e.g., mean income vs inequality-adjusted dispersion) reverse policy rankings on identical synthetic distributions.",
+    "proposed_fix": "Replace the generic catalog template with an explicit, formal quantitative problem statement grounded in measurable empirical or game-theoretic variables, or reclassify/archive SOC-20469 if the source introduction contains no formalizable quantitative problem. If retained under tier2_simulation, require: (a) a deployed, maintainer-controlled verifier_repo with a frozen public dataset and pinned baseline score; (b) a single unambiguous primary objective metric plus secondary constraint bounds; and (c) multi-seed out-of-sample evaluation (e.g., >=30 held-out verifier-controlled seeds with a pre-registered statistical significance threshold and Bonferroni/holm correction) executed outside contributor-controlled seed selection."
+  },
+  "references": [
+    "https://doi.org/10.1177/07255136211059215"
+  ],
+  "model_provider": "google"
+}

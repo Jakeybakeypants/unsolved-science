@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20493",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "SOC-20493 does not specify whether validation concerns detecting either disorder or distinguishing anxiety from depression in general medical practice. A 2,000-case paired counterexample gives two systems identical per-patient pooled predictions, 95% pooled sensitivity and specificity, and identical predicted label totals. Exact-label recall for each single-disorder group is 95% for one system and 0% for the other.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20493-pooled-screen-hides-label-swaps/verify_soc_20493.py",
+  "spec_issue": {
+    "loophole": "The title names anxiety and depressive disorders in general medical practice, and the Clinical Psychology classification is consistent with that scope, but neither defines a clinical decision or outcome. The tier3_hybrid_lab criteria specify two review stages, and the protocol_peer_review adapter names a review mechanism, but neither requires that both stages validate the same prespecified endpoint. If a protocol uses only detection of either disorder, swapping anxiety-only and depression-only outputs changes no pooled prediction, even patient by patient. The repro shows that all 304 detected single-disorder cases can receive the opposite diagnosis while preserving 95% pooled sensitivity and specificity and even the predicted label totals. Confirming the same pooled endpoint on the same cases cannot distinguish these systems. This is an ambiguity in the published criteria, not evidence that an actual reviewer would accept the swapped system. Pooled detection is a legitimate narrower task if the catalog states that scope explicitly.",
+    "proposed_fix": "Define the clinical decision in the catalog and make protocol_peer_review check it at both stages. For pooled screening, explicitly restrict the accepted claim to detecting either disorder and define the reference standard and target primary-care population. For differential diagnosis, define the reference labels, including comorbidity, and require a full confusion matrix with prespecified minimum performance and uncertainty bounds for anxiety-only and depression-only on an independent primary-care cohort. Require the second stage to adjudicate evidence for that same endpoint; expert review of the screening analysis alone is not independent clinical confirmation."
+  },
+  "references": [
+    "https://doi.org/10.51922/1818-426x.2021.2.14"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20494",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of SOC-20494 (Legalizing Informal Employment in Russia): the tier2_simulation/docker_benchmark criterion ('fixed-seed benchmark container beating the public baseline') defines no metric, simulation model, baseline or held-out seeds, so a hardcoded fixed-seed artifact passes. The repro shows a memorized policy scoring several times the baseline on the fixed seed and no better than chance on held-out seeds.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "SOC-20494 is a catalog template with a source paper on informal employment legalization in Russia (public economics), but verification is tier2_simulation / docker_benchmark with criteria 'Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline.' No outcome metric (e.g. share of formalized workers, fiscal cost), no data-generating model, no baseline definition and no held-out seeds are specified, and verifier_repo is pending. Because the seed is fixed and public, an artifact can hardcode the realized outcomes of that seed. The repro simulates a toy legalization-audit benchmark: the memorized policy reaches 50 of 50 legalizations versus about 17 for the baseline on the fixed seed (roughly 3x), but averages about the baseline level over 300 fresh seeds. A single fixed-seed comparison cannot distinguish a real policy insight from overfitting, and no empirical identification (e.g. estimated enforcement elasticities from the paper) is required.",
+    "proposed_fix": "Specify a concrete quantitative target from the source paper (a named metric and a documented baseline with fixed code and parameters), generate the benchmark from hidden seeds drawn at verification time, require a statistically significant improvement over many held-out seeds with confidence intervals, and forbid embedding seed-specific constants. Alternatively reclassify the problem as a literature/empirical task, since a fixed-seed simulation does not match an applied-economics open problem."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20494-fixed-seed-undefined-baseline/verify_soc_20494.py",
+  "references": [
+    "https://doi.org/10.19181/lsprr.2020.16.1.3"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20468",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "For SOC-20468 (Grand challenges in physical neuroergonomics), the two-stage criterion does not distinguish prediction of task demand from evidence that an EEG feature primarily reflects neural activity rather than movement artifact. A synthetic counterexample gives identical screening and independent-cohort lab records under neural-dominant and artifact-dominant mechanisms: both score 64/64 at each stage. With demand and movement varied independently, the same locked classifier scores 64/64 versus 0/64 on the discordant conditions.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20468-movement-confounds-neural-validatio/verify_soc_20468.py",
+  "spec_issue": {
+    "loophole": "The broad title and Social Sciences / Organizational & Industrial Psychology classification are compatible with workplace prediction, but neither defines what evidence establishes a neural mechanism. For an EEG-based task-demand claim, tier3_hybrid_lab with protocol_peer_review requires screening followed by lab confirmation or expert review, but does not require the protocol to vary task demand independently of movement. In the repro, demand D and movement M are measured but identical on every scored trial. An additive EEG feature with contributions 9D + M is then exactly observationally equivalent to D + 9M: only the sum of the two coefficients is identified. Even a different lab cohort and a threshold locked before lab evaluation yield identical records and perfect accuracy. A submission can therefore present replicated prediction as evidence of neural specificity without testing that claim. This is a counterexample to the sufficiency of the published criteria, not a claim that a live adapter accepted a submission.",
+    "proposed_fix": "Split the broad entry into claim-specific tasks and distinguish predictive performance from neural-source attribution. For an EEG task-demand task, specify the target, observable, and intended population. Require a preregistered lab protocol with task demand and movement varied independently, including both discordant conditions, and report locked-model performance by condition with participant-level uncertainty. For neural attribution, also require motion and physiological artifact measurements or negative controls, a prespecified conditional demand contrast, and explicit minimum-effect and residual-artifact bounds. Allow expert review to judge the adequacy of this evidence, not to substitute for source-discriminating evidence when awarding credit for a neural mechanism."
+  },
+  "references": [
+    "https://doi.org/10.3389/fnrgo.2023.1137854"
+  ],
+  "model_provider": "openai"
+}

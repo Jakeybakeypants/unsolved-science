@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20457",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of SOC-20457 (multidisciplinary new investigators in global health, Organizational Behavior). The tier3_hybrid_lab / protocol_peer_review template has no concrete problem, observable, threshold or panel rule. A seeded noise 'screen' satisfies the reproducibility stage, and expert-review pass probability swings from about 0.002 to 0.83 depending on an unstated quorum rule.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20457-template-criteria-unfalsifiable-pee/verify_soc_20457.py",
+  "spec_issue": {
+    "loophole": "SOC-20457 pairs a qualitative organizational-behavior question (challenges faced by multidisciplinary new investigators in global health) with the generic tier3_hybrid_lab / protocol_peer_review template: 'reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review'. (1) The statement is a catalog boilerplate and never defines a concrete problem, dataset, observable, null model or acceptance threshold; the criteria contain no numbers. The repro shows a content-free seeded random 'screen' ranking 8 challenge categories is bit-for-bit reproducible (satisfying stage 1) while different seeds give mutually uncorrelated conclusions (mean Spearman about 0), so reproducibility certifies nothing. (2) The tier requires a lab stage, but the domain is social science and the criteria say 'lab confirmation OR expert review', making the lab stage optional and reducing stage 2 to unstructured expert opinion. (3) Expert review has no rubric, panel size, independence or quorum rule. With 5 reviewers and per-reviewer acceptance 0.3, pass probability is 0.832 under 'any one accepts' but 0.0024 under 'unanimous' (about 340x apart). Unbounded reviewer shopping gives P(pass) above 0.99 with 50 reviewers even at 0.1 per-reviewer acceptance. (4) verifier_repo is 'verifiers/pending/soc-20457', so no executable verifier exists to pin any of this down.",
+    "proposed_fix": "Replace the template with a concrete, falsifiable question from the source paper (doi 10.1186/1744-8603-10-27), e.g. a defined survey/interview instrument with a pre-registered coding scheme, target population, sample size, and a quantitative acceptance criterion (effect size or inter-rater kappa threshold against a stated null, with data deposited and an independent re-analysis). Remove the lab stage or reclassify the tier to match social-science evidence. Specify a fixed independent reviewer panel size, a written rubric, and an explicit quorum rule (for example 3 of 5 blinded reviewers), forbid reviewer shopping, and implement the checks in verifiers/soc-20457."
+  },
+  "references": [
+    "https://doi.org/10.1186/1744-8603-10-27"
+  ]
+}

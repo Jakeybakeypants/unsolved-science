@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20476",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of SOC-20476 (Bryant, Chadwick, & Kluwe 2011, 'Savoring'): the catalog reduces a multi-topic review paper to a generic boilerplate statement with a pending verifier (verifiers/pending/soc-20476) and unconstrained two-stage screening criteria, enabling multi-endpoint p-hacking under null effects and confounded trait-affect regression to pass stage-1 validation.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20476-unconstrained-savoring-spec/verify_soc_20476.py",
+  "spec_issue": {
+    "loophole": "SOC-20476 exhibits three concrete specification loopholes. First, the catalog statement ('Peer-reviewed open frontier (2011, 261 citations) in Psychology > Health Psychology') ingests an entire agenda paper (doi:10.5502/ijw.v1i1.18) containing numerous distinct open questions (temporal savoring subscales, cognitive vs. behavioral regulation, dampening, neural substrates, and cross-cultural moderation) without selecting a single falsifiable hypothesis, target observable, or effect-size threshold. Second, verification.verifier_repo points to a non-existent 'verifiers/pending/soc-20476' with compute_runs_on='contributor_local' and generic 'Two-stage validation' criteria lacking a locked primary endpoint or family-wise error control: our repro script shows that evaluating 12 correlated savoring/affect indicators under a true null effect (delta=0, N=80/group) yields a ~23-30% false-positive pass rate for a directional p<0.05 claim (peak spurious d>0.35, p<0.005). Third, stage-1 'analytical screening' omits causal identifiability and discriminant-validity requirements against baseline trait Positive Affect (PA): when trait PA confounds both self-reported savoring and well-being with zero true causal savoring effect (beta_true=0), an unadjusted analytical screen passes with beta~0.53, R2~0.28, and p<1e-30, whereas adjusting for trait PA collapses the estimate to zero.",
+    "proposed_fix": "1) Replace the generic boilerplate statement with one concrete, self-contained problem extracted from Bryant et al. (2011) (e.g., isolating whether moment-focused savoring interventions produce incremental positive-affect gains over active control after adjusting for baseline trait PA and dampening). 2) Implement 'verifiers/pending/soc-20476' with a locked primary endpoint, explicit pre-registered covariate/baseline adjustment and discriminant-validity checks against trait PA, and Bonferroni/FDR correction across any secondary subscales. 3) Require held-out/external validation data for stage-1 screening rather than contributor-chosen local synthetic datasets, and explicitly define the quantitative stage-2 protocol_peer_review falsification threshold."
+  },
+  "references": [
+    "https://doi.org/10.5502/ijw.v1i1.18"
+  ]
+}

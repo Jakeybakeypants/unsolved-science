@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20671",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "The title and Obstetrics & Gynecology classification fit the question of delivery timing in gestational diabetes. The tier2_simulation criterion with the pending docker_benchmark adapter leaves the causal effect of a timing policy undefined. An exact synthetic example gives the same historical data and apparent 4-percentage-point baseline improvement in two worlds where the preferred delivery timing reverses.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-hlth-20671-delivery-timing-confounding/verify_hlth_20671.py",
+  "spec_issue": {
+    "loophole": "The stated criterion permits reproducible scoring on historical timing groups without requiring that the score estimate outcomes under an assigned delivery policy. In the repro, 40 of 1,000 historically early deliveries and 120 of 1,000 historically late deliveries have the synthetic adverse outcome. Scoring the early policy using its historical subgroup gives 4% versus 8% for usual care. Two valid potential-outcome tables produce identical observed data. In world A the population risks under early and late policies are 3% and 16%. In world B they are 17% and 6%, so the apparent winner increases risk by 9 percentage points versus usual care. Repeating the evaluation with a fixed seed preserves the ambiguity. The scoring rule is illustrative and demonstrates what the published criterion permits while the adapter is pending.",
+    "proposed_fix": "Define the eligible population and decision time, specify each timing policy and how it handles spontaneous labor or subsequent clinical indications, and prespecify maternal and neonatal outcomes, follow-up, and the policy comparison. For tier2_simulation, require the Docker verifier to score submitted policies on the same target population under modeled interventions, using verifier-controlled held-out scenarios with known policy risks. Include observationally identical scenarios with different causal effects as a test of any claimed identification method. For claims based on clinical data, require an explicit identification strategy and uncertainty analysis, and allow a partially identified result when the data cannot establish the preferred timing."
+  },
+  "model_provider": "openai"
+}

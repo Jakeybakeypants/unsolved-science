@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20473",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "For the public-administration question of how federal Grand Challenge use changes over time, the same complete program census shows a 20-percentage-point decline when agencies count equally and a 28-percentage-point increase when programs count equally. The published criteria do not specify which result answers the benchmark.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20473-grand-challenge-weighting/verify_soc_20473.py",
+  "spec_issue": {
+    "loophole": "The title 'Use of Grand Challenges in the Federal Government' and the Social Sciences / Public Administration & Policy catalog entry do not define an outcome for measuring use. For a descriptive trend claim, the mean within-agency share of Grand Challenge programs and the share across all federal programs are distinct, defensible estimands. The repro holds the agency roster, program counts, and input records fixed: the equal-agency mean falls from 50% to 30%, while the pooled program share rises from 18% to 46%. Both calculations are exact and reproducible, so the screening stage can rule out arithmetic error but cannot rule out choosing a weighting rule after seeing the desired direction. The tier3_hybrid_lab criteria permit expert review through protocol_peer_review, but give reviewers no binding rule for choosing the estimand. This demonstrates ambiguity in the published criteria, not an observed acceptance by the pending verifier or a claim about actual federal trends.",
+    "proposed_fix": "State a concrete public-administration question and define the eligible agency and program rosters, time windows, and Grand Challenge coding rules. If the target is the federal program share, require total qualifying programs divided by total eligible programs in each period, with rules for missing records and cross-agency duplicates. If the target is the average agency's program share, specify equal agency weights and a rule for agencies with no eligible programs. Name one primary estimand before analysis and label the other as secondary. For this descriptive task, specify the expert-review branch of the hybrid tier: reviewers should independently check record provenance and coding, then recompute the preregistered statistic from the submitted records. Laboratory confirmation is not a substitute for these checks."
+  },
+  "references": [
+    "https://openalex.org/W3206518373"
+  ],
+  "model_provider": "openai"
+}

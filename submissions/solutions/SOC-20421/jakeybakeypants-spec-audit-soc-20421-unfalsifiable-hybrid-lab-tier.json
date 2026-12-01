@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20421",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of SOC-20421 ('Grand challenges in educational psychology'): the statement is a generic catalog template with no concrete problem, the tier3_hybrid_lab/protocol_peer_review pairing demands in-silico screening plus lab confirmation that cannot apply, the verifier is a pending placeholder, and the peer-review acceptance rule is unspecified, so verdicts are arbitrary. Repro script included.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20421-unfalsifiable-hybrid-lab-tier/verify_soc_20421.py",
+  "spec_issue": {
+    "loophole": "SOC-20421 has four verified defects. (1) The statement contains no concrete problem or quantitative target; its only numbers are the year and citation count (0 targets found by the repro). It is the generic 'ready for anti-loophole formalization' template. (2) Tier/verifier mismatch: tier3_hybrid_lab requires reproducible in-silico screening followed by experimental lab confirmation, but the title suggests an overview of research directions in educational psychology, with no defined model, dataset, or lab assay. (3) The criteria define no panel size, rubric, score scale, threshold, or aggregation rule, and verifier_repo is the placeholder 'verifiers/pending/soc-20421'. In a simulation of 20000 five-reviewer panels, any-one, mean, median and unanimity rules at the same score cutoff disagree on a large fraction of panels (e.g. [9,9,8,2,1] is accepted under any-one, mean and median rules but rejected under unanimity), so acceptance is determined by an unstated choice. (4) The 'or expert review' clause lets any submission bypass the lab stage entirely, making the two-stage validation vacuous.",
+    "proposed_fix": "Replace the template with one concrete, falsifiable question drawn from the source paper (doi 10.3389/fpsyg.2010.00157), with explicit measurable acceptance criteria such as an outcome measure, effect size, sample size and preregistered analysis. Re-tier it to a tier matching its evidence type (for example an empirical or meta-analytic tier) rather than hybrid lab. If peer review stays, specify panel size, rubric, score scale, threshold and aggregation rule, and remove the 'or expert review' bypass. Replace the pending verifier placeholder with an actual verifier."
+  },
+  "references": [
+    "https://doi.org/10.3389/fpsyg.2010.00157"
+  ]
+}

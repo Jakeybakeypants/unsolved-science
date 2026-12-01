@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20496",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of SOC-20496 (EU VAT legal-framework policy note, 2018). The statement is a generic template with no VAT, e-book or platform content. The tier3_hybrid_lab / protocol_peer_review criteria require lab confirmation for a legal-fiscal policy question and contain no quantitative or machine-checkable predicate. A grader built literally from the criteria accepts contradictory claims.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "Verified by the repro script. (1) Unidentifiable problem: the statement ('Peer-reviewed open frontier (2018, 6 citations) in Business & Management > Finance & Accounting...') shares zero topic terms with the title. It never mentions VAT, EU law, hosting platforms or e-books, and states no question, quantity or target. After masking field names it is identical to the same template instantiated for Physics. (2) Tier/domain mismatch: tier3_hybrid_lab requires 'experimental lab confirmation or expert review', but the source is a legal and fiscal policy note with no experimental component; the only feasible branch is an undefined 'expert review'. (3) No machine-checkable criterion: the criteria text contains no number, metric, threshold, dataset, schema or ground truth, and verifier_repo is the stub 'verifiers/pending/soc-20496'. (4) Gaming vector: a grader built literally from the criteria (non-empty 'screening' plus non-empty 'review') accepts mutually contradictory claims, e.g. a 0% VAT rate and a 100% VAT rate for platform-hosted e-books, and arbitrary text. Nothing ties acceptance to the source paper's content. (5) The title is 'Policy note: ... Reveal Unsolved Problems on the Horizon', which names no specific unsolved problem. The 'Finance & Accounting' subfield also hides that the content is EU tax law and policy.",
+    "proposed_fix": "Replace the template statement with one concrete, self-contained question extracted from the paper, e.g. a specific VAT place-of-supply or rate-treatment rule for electronic publications or hosting platforms, with a precise formal or legal-analytic target. Drop tier3_hybrid_lab and protocol_peer_review in favor of a documentation-based expert-rubric tier. The rubric should cite named EU directives and CJEU cases, use fixed scoring dimensions, and have at least two independent reviewers. Alternatively, define a checkable computational artifact, such as a rate-compliance test suite over a fixed set of cross-border B2C transactions with expected outcomes. Publish the verifier in place of the pending stub, and reclassify the field as Law / Public Finance & Taxation."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20496-vat-policy-note-lab-tier-mismatch/verify_soc_20496.py",
+  "references": [
+    "https://doi.org/10.54648/taxi2018072"
+  ]
+}

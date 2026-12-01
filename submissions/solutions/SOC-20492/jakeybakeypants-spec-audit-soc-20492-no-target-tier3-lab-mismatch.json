@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20492",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of SOC-20492 (1995 review on cost-effectiveness of community mental health services): generic template statement, no concrete target, tier3_hybrid_lab mismatched with a health-economics topic, placeholder verifier, and unfixed economic parameters that flip verdicts.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20492-no-target-tier3-lab-mismatch/verify_soc_20492.py",
+  "spec_issue": {
+    "loophole": "SOC-20492 wraps a 1995 narrative review of cost-effectiveness evaluation in community mental health in the catalog template, with no concrete open problem. (1) The criteria promise 'experimental lab confirmation' under tier3_hybrid_lab, which is meaningless for health-services economics, so the tier does not match the problem. The verifier repo is a pending placeholder, so protocol_peer_review reduces to unfalsifiable expert opinion. (2) Nothing fixes perspective (health system vs societal), willingness-to-pay threshold, outcome measure, time horizon or discounting. The attached script shows identical cost/QALY data yielding opposite cost-effectiveness verdicts (dominant vs ICER 60000/QALY, accepted at WTP 100000 and rejected at 30000), so any claim can be made to pass or fail.",
+    "proposed_fix": "Extract one concrete, quantified question from the source paper, fixing perspective, comparator, outcome metric (e.g. QALY), WTP threshold, horizon, discount rate and a public dataset, and verify it with an exact analytical checker (e.g. tier1) rather than lab confirmation. Otherwise mark the entry as a non-benchmarkable survey and remove the lab-confirmation criterion."
+  },
+  "references": [
+    "https://doi.org/10.1097/00004850-199501005-00006"
+  ]
+}
