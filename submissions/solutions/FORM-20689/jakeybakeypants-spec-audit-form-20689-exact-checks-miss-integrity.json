@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20689",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python integer arithmetic"
+  ],
+  "model": "codex-cli",
+  "summary": "FORM-20689 catalogs a review on verifiable fully homomorphic encryption under Formal Sciences, Computer Science, and Cybersecurity & Cryptography. Its tier1_formal criteria allow exact verification without specifying a claim about incorrect outputs. An exhaustive finite-field counterexample shows that an exact checksum and a full output comparison both accept all 289 honest results, while the checksum also accepts 4,624 incorrect input-output pairs.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20689-exact-checks-miss-integrity/verify_form_20689.py",
+  "spec_issue": {
+    "loophole": "The review title names integrity and proofs, but the catalog statement selects no concrete integrity claim. The tier1_formal criteria accept formal proof or exact algebraic or numeric verification, and the exact_numeric_verifier adapter is listed at a pending path. The criteria specify no output relation, adversary quantifier, or soundness bound. The repro isolates the missing integrity requirement with a toy two-coordinate computation over the field of 17 elements. For each input with prescribed output (a,b), a checksum accepts every (a+t,b-t) modulo 17, including 16 incorrect outputs. An exhaustive honest-output check agrees with full equality on all 289 inputs while leaving 4,624 incorrect pairs accepted. This is a counterexample to treating exact honest-output verification as evidence of integrity under the written criteria. It makes no claim about the pending adapter's implementation.",
+    "proposed_fix": "Select a single concrete verifiable FHE problem from the review and specify the scheme, circuit and input scope, setup assumptions, and the relation binding each accepted result to the claimed computation. State honest correctness and integrity separately. For computational soundness, quantify over the adversary class and setup randomness and give the permitted probability of accepting a result that violates the relation as a function of the security parameter. Require a proof of that statement for a general tier1_formal claim. Permit an exact numeric verifier for an explicitly bounded claim when it checks the full stated relation and covers the quantified cases directly or validates a certificate establishing their coverage."
+  },
+  "model_provider": "openai"
+}

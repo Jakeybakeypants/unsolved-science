@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20751",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "Python 3.12",
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "An exact integer check of the cubic lattice NLS resonance graph can accept an incomplete graph even when the cutoff contains both tangential modes and a genuine edge. A one-edge answer matches the full induced graph at radius 32, misses two edges at radius 33, and matches just 1 of 65 edges at radius 64. The omitted edges form an infinite family. This demonstrates a coverage gap in the published criterion, not a bypass of an implemented verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20751-cutoff-hides-resonant-edges/verify_form_20751.py",
+  "spec_issue": {
+    "loophole": "The title names a collection of NLS energy-graph open problems, and Formal Sciences / Mathematics / Analysis & PDEs is an appropriate classification. But the entry does not select a conjecture, define the graph and its parameters, or state the quantifier domain. The tier1_formal criterion allows the pending exact_numeric_verifier route based on zero approximation without specifying how exact finite checks establish an unbounded claim. In the standard cubic lattice resonance construction, take tangential modes A=(-32,-32) and B=(32,32). Within the integer box [-32,32]^2, the one-edge answer containing only the pair-sum (red) edge agrees exactly with the induced normal-mode graph. Yet the normal modes x=(-32+t,-32-t) and y=(32+t,32-t) give a momentum-transfer (black) edge for every nonzero integer t: x+B=y+A and the corresponding sums of squared norms are equal. The script checks both edge types by exact integer arithmetic. The failure is missing coverage, not rounding error or an empty test case. The witness is a graph-completeness example, not a claim about which conjecture the source paper poses or what the pending adapter currently accepts.",
+    "proposed_fix": "Split the source into individually stated conjectures. For each one, pin down the NLS nonlinearity, lattice dimension, tangential-mode assumptions, graph definition, and exact conclusion with its quantifiers. Keep tier1_formal for an unbounded claim only if the submission provides a kernel-checked proof or a checkable exact certificate with a proved reduction covering the entire domain. If the adapter only compares finite induced graphs, specify the cutoff and boundary semantics and score that check as a bounded milestone, not as verification of the unbounded conjecture."
+  },
+  "references": [
+    "https://doi.org/10.1142/s021819671340016x"
+  ],
+  "model_provider": "openai"
+}

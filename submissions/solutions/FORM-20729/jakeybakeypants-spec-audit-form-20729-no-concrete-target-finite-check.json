@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20729",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-20729 (Jesmanowicz' conjecture on primitive Pythagorean triples): the statement is a generic catalog template that names no concrete claim, and the exact_numeric_verifier criteria admit a finite bounded integer search as 'verification' of a universally quantified conjecture.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20729-no-concrete-target-finite-check/verify_form_20729.py",
+  "spec_issue": {
+    "loophole": "FORM-20729's statement is the generic template 'Peer-reviewed open frontier ... Ready for anti-loophole formalization' and never states the target claim (for every primitive triple a^2+b^2=c^2, a^x+b^y=c^z has only (2,2,2) in positive integers), nor the exact open sub-problem of the 2019 paper. The verification criteria ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation') under tier1_formal with the exact_numeric_verifier adapter allow a bounded exact integer search to be offered as verification. The attached script enumerates all primitive triples with c<=400 and exponents 1..14, finds only (2,2,2) in every case, and passes an exact zero-approximation check, yet this covers a measure-zero part of an infinite domain and proves nothing. The criteria also do not fix the primitivity hypothesis, the quantifier structure, or the exact sub-case (a specific family or parameter range) that counts as solved, and the verifier_repo is a pending stub, so there is no machine-checkable acceptance predicate. Tier and adapter mismatch: tier1_formal needs a formal proof of a statement fixed in Lean, but an exact numeric adapter can only certify finite instances.",
+    "proposed_fix": "State the exact theorem or sub-case from doi:10.3336/gm.54.2.02 as a Lean 4 statement (with explicit primitivity and all-exponent quantifiers) and require a kernel-checked proof of that statement; or, for a numeric variant, define a specific finite instance with explicit bounds and mark it as a milestone, not a resolution. Remove 'or exact numeric verification' for universal claims, and ship a real verifier at verifiers/pending/form-20729 that checks a fixed theorem statement hash."
+  },
+  "references": [
+    "https://doi.org/10.3336/gm.54.2.02"
+  ]
+}
