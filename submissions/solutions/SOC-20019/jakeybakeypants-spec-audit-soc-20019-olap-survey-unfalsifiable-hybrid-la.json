@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20019",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of SOC-20019 (OLAP/data warehousing over Big Data survey, 2015). The entry has no concrete problem, observable or metric, and its tier3_hybrid_lab/protocol_peer_review criteria ('lab confirmation or expert review') can be satisfied by contradictory, seed-tuned or empty claims. A stdlib-only repro demonstrates this.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20019-olap-survey-unfalsifiable-hybrid-la/verify_soc_20019.py",
+  "spec_issue": {
+    "loophole": "SOC-20019 wraps a literature survey (Data warehousing and OLAP over Big Data, 2015) in a boilerplate statement that states no concrete open problem, workload, dataset, metric, baseline or acceptance threshold. It is assigned tier3_hybrid_lab with adapter protocol_peer_review, whose criteria require 'reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review'. (1) A tier/domain mismatch: a wet-lab-style 'experimental lab confirmation' stage is meaningless for an information-systems survey, and the 'or expert review' branch makes it optional, so the only real gate is an unspecified, non-independent reviewer. (2) 'Reproducible' screening is undefined, so rerunning with the same seed passes. Since the submitter picks the seed and there is no pre-registered data or held-out set, the repro shows two contradictory claims about a zero-effect process ('technique improves' vs 'technique worsens') each passing by seed search, while fresh-seed support rates are below 50%. (3) An empty/constant claim is trivially reproducible and passes. (4) verifier_repo is 'verifiers/pending/soc-20019', so there is no executable verifier, and nothing prevents self-review. Together, contradictory or content-free submissions are accepted with zero lab work.",
+    "proposed_fix": "Replace the survey-level entry with a concrete, self-contained problem, for example an optimal materialized-view selection or cube-maintenance cost bound on a named benchmark such as TPC-H/SSB at specified scale factors, with an explicit metric (query latency or cost model), baseline and numeric threshold. Use an executable verifier with pre-registered or held-out seeds and data instead of submitter-chosen seeds. Reclassify the tier to a computational or analytical tier instead of tier3_hybrid_lab. If expert review is retained, require at least two independent reviewers who are not the submitter, with a rubric, and remove the 'lab confirmation or' disjunction."
+  },
+  "references": [
+    "https://doi.org/10.1504/ijbpim.2015.073665"
+  ]
+}

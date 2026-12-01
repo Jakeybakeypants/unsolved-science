@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21516",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-21516 (Nucl. Phys. B 2011, AGT as HS duality, five-dimensional extension): the statement is a generic template with no concrete claim, the exact_numeric_verifier has no defined target quantity, and the subfield is Astrophysics & Cosmology although the topic is gauge theory / mathematical physics.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21516-vacuous-exact-verifier/verify_phys_21516.py",
+  "spec_issue": {
+    "loophole": "The statement contains no formal claim: it never states what 'proving the AGT conjecture as HS duality in five dimensions' means (which gauge group, matter content, which 5D Nekrasov partition function, which q-deformed Virasoro/W-algebra conformal block, which Hecke/HS algebra identification). The tier1_formal criteria require 'exact algebraic/numeric verification with zero approximation' but define no expected quantity, input schema or parameter set, so an exact check is satisfied by any self-chosen true identity. The attached repro shows a verifier of that form accepting an unrelated Fraction identity and a 4D U(1) hook-length identity (sum 1/H^2 = 1/n!) verified exactly for n<=8, neither of which addresses the 5D claim. Also, the tier mixes Lean/Coq proof with numeric checking, which are not equivalent (finite exact checks cannot prove an all-order duality). Finally, the subfield 'Astrophysics & Cosmology' is a misclassification for a supersymmetric gauge theory / integrable systems paper.",
+    "proposed_fix": "State a concrete theorem, for example equality of the 5D U(N) Nekrasov partition function with a specified q-Virasoro/W_N conformal block as formal series in the instanton counting parameter, with fixed N, matter content and parameter ranges, and require a Lean 4 or Coq proof of that statement; drop the exact_numeric_verifier or restrict it to checking coefficients up to a stated order as a milestone only. Reclassify the subfield to Mathematical Physics / High Energy Theory."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.nuclphysb.2011.09.021"
+  ]
+}

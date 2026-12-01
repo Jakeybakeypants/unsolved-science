@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20023",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Exact integer flow enumeration"
+  ],
+  "model": "codex-cli",
+  "summary": "SOC-20023, Resource Sharing Networks: Overview and an Open Problem, requires zero approximation without specifying which resource-sharing model to verify. Two connected unit-capacity cycles with identical per-node supplies, demands, and degrees both have an exact pooled optimum of 4. Their exact edge-constrained optima are 2 and 4, certified by feasible flows and matching cut bounds.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20023-pooled-balance-false-positive/verify_soc_20023.py",
+  "spec_issue": {
+    "loophole": "The Operations & Supply Chain Management entry never defines admissible resource transfers or the claim to verify. Its tier1_formal criteria permit a formal proof or exact numerical verification, but neither route identifies the feasible set for the exact_numeric_verifier to enforce. For the same connected four-node instance, unrestricted pooling gives an exact optimum of 4 while sharing along unit-capacity links gives an exact optimum of 2. A submission can prove the pooled result with zero arithmetic error and overstate achievable delivery by 100% under the link-constrained model. A second connected cycle with the same per-node supplies, demands, and degrees attains 4 under both models, so those summaries cannot resolve the discrepancy. This reproduces an ambiguity in the published criteria. The catalog points to a pending verifier, and the script checks the two mathematical models directly.",
+    "proposed_fix": "State the source-derived open claim explicitly, with its quantifiers, instance class, decision variables, feasible transfers, and objective. Specify whether connectivity implies pooling or whether edges constrain transfers. If the task asks for exact maximum delivery on a finite capacitated flow instance, require the adapter to validate a feasible flow against the supplied graph and a matching cut bound using exact arithmetic. If the task asks for a universal theorem, publish the precise formal statement and require a proof of that statement."
+  },
+  "references": [
+    "https://doi.org/10.1287/13-ssy130"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21446",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The Vaiont landslide entry specifies exact verification but no empirical acceptance target. An exact rational Mohr–Coulomb example gives two admissible parameter sets that agree at onset and on every stability label along the calibration path, yet predict opposite stability under the same idealized drawdown. This demonstrates a specification gap, not an observed pass by the pending verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21446-exact-onset-nonidentifiability/verify_phys_21446.py",
+  "spec_issue": {
+    "loophole": "The title frames an empirical landslide investigation in Natural Hazards & Disaster Science, but the statement selects no scientific claim, observable, or validation data. The tier1_formal criterion accepts formal proof or exact computation as evidence formats; neither it nor the exact_numeric_verifier declaration identifies what must be proved or computed. In particular, the criteria do not rule out presenting an exact onset fit as validation of a stability model. The synthetic repro shows why that interpretation is insufficient: at effective normal stress 60 kPa and net driving stress 50 kPa, both (cohesion, friction) = (20 kPa, 1/2) and (5 kPa, 3/4) satisfy the exact onset equation c + 60*mu = 50. With normal and driving stresses fixed, both assign the same stability labels for every pore pressure. Under an independent load case representing reduced pore pressure and reduced buttressing, their safety margins are -1 and +3/2 kPa, giving opposite stability predictions. Exact arithmetic cannot resolve the missing constraint. The repro is not a reconstruction of the Vaiont event or a test of a deployed adapter.",
+    "proposed_fix": "Select a specific Vaiont hypothesis from the source and define the target observable, governing assumptions, data and units, boundary conditions, and acceptance rule. If using a two-parameter Mohr–Coulomb model, require independent constraints on cohesion and friction: for example, two onset measurements at distinct effective normal stresses give a full-rank system when those stresses are known. Propagate measurement uncertainty, report any remaining non-identifiability, and score predictions on independent load cases rather than the onset used to fit the model. If the necessary evidence is unavailable, narrow the claim rather than treating an exact fit as empirical validation. Reserve tier1_formal and exact_numeric_verifier for a separately stated theorem or exact benchmark with fixed inputs and an explicit checked predicate; evaluate field claims using uncertainty-aware criteria."
+  },
+  "references": [
+    "https://openalex.org/W2769911486"
+  ],
+  "model_provider": "openai"
+}

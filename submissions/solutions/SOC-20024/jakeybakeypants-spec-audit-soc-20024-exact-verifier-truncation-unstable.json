@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20024",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of SOC-20024 (greedy server systems review): the entry names no concrete open problem, and its tier1_formal / exact_numeric_verifier pairing cannot decide stability, which is a limit/almost-sure property of stochastic processes. A repro shows exact-rational certificates on truncated chains pass for stable, critical and unstable queues alike.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "SOC-20024 wraps a 2011 review (Queueing Systems, doi 10.1007/s11134-011-9235-0) whose statement is only a generic template: it names no concrete open problem, system model, parameter regime, or stability definition (positive recurrence, Harris recurrence, or rate stability). Its verification pairs tier1_formal and exact_numeric_verifier with the criterion 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. The verifier_repo is 'pending', so no input schema or predicate exists. Stability of a greedy server system is an asymptotic property of an infinite-state stochastic process, so no finite exact numeric computation can decide it. The repro builds a birth-death queue truncated at N states and solves it in exact Fractions. For stable (p=1/3,q=2/3), critical (1/2,1/2) and unstable (2/3,1/3) chains it produces exact, zero-approximation certificates (sum=1, positivity, detailed balance) that all pass for N=25..200. The unstable chain has mean queue about N-1 and grows without bound, while the stable one stays at 1. An 'exact numeric' verifier that checks only exactness therefore accepts a truncated stationary distribution as a stability certificate for a transient system, so a contributor can claim a stability result for any parameter set. The either/or 'Lean or numeric' criterion also lets a non-formal numeric submission satisfy a tier1_formal entry, and the two routes are not equivalent in strength.",
+    "proposed_fix": "State one concrete theorem-level problem from the paper, for example a precise greedy-server model (arrival process, service rule, metric space) together with a specific conjecture on its stability region. Require a Lean 4/Coq statement fixed by the maintainers, with the formal definition of stability (positive recurrence or a Foster-Lyapunov drift criterion) checked by the proof kernel. Drop the numeric alternative for tier1_formal, or move the problem to an empirical tier with seeds, confidence intervals, and explicit convergence-in-N checks. Specify the verifier input schema in verifiers/soc-20024 and reject certificates that depend on a truncation level."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20024-exact-verifier-truncation-unstable/verify_soc_20024.py",
+  "references": [
+    "https://doi.org/10.1007/s11134-011-9235-0"
+  ]
+}

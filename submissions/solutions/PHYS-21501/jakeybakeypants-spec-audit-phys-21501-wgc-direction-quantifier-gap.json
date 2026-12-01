@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21501",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions.Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "An exact rational counterexample shows that testing the weak gravity bound on each signed charge axis is not equivalent to testing it in every charge direction. Two spectra have identical axis scores of 5/4, but only one passes the convex-hull condition.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21501-wgc-direction-quantifier-gap/verify_phys_21501.py",
+  "spec_issue": {
+    "loophole": "The title names causality, unitarity, and the weak gravity conjecture, but the Astrophysics & Cosmology catalog entry does not state a theorem connecting them or select a version of the conjecture. The tier1_formal criterion and pending exact_numeric_verifier specify exactness without specifying what must be proved. This permits a concrete weaker check if the intended target is the standard two-U(1) convex-hull condition with unit-disk-normalized extremality: the four charge-to-mass vectors (±5/4,0) and (0,±5/4) pass every signed-axis bound exactly, yet their squared support in direction (1,1) divided by the squared norm of that direction is 25/32, below the required 1. Adding the four square corners (±1,±1) gives a spectrum whose hull contains the unit disk without changing any signed-axis support. The script demonstrates that exact axis scores cannot distinguish the two targets; it does not claim that the pending adapter currently accepts either submission.",
+    "proposed_fix": "State a source-linked theorem with explicit theory assumptions, charge sector, extremality normalization, and the precise roles of causality and unitarity. If the target is the multi-charge convex-hull condition, require containment in the correct direction: the convex hull of the specified charge-to-mass vectors must contain the normalized extremality body. For a finite rational spectrum and a unit ball, an exact instance verifier can check full dimensionality and a complete list of hull facets, then verify for each inequality a·x <= b that b >= 0 and b^2 >= a·a. Do not accept coordinate-axis or sampled-direction checks as a universal certificate. Label finite-instance checks separately from a formal proof of the general implication, and reserve tier1_formal solution credit for a proof or a sound, complete certificate for the stated claim."
+  },
+  "references": [
+    "https://doi.org/10.1007/jhep03(2022)083"
+  ],
+  "model_provider": "openai"
+}

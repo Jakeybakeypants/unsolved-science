@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21447",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "An exact two-configuration nuclear spectroscopy counterexample shows that identical level energies, configuration probabilities, and total transition strength can hide a 49-fold difference in an individual line. PHYS-21447's criteria specify exact arithmetic but no observable or proposition that distinguishes these cases.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21447-isospectral-transition-ambiguity/verify_phys_21447.py",
+  "spec_issue": {
+    "loophole": "The Nuclear Physics classification matches the title, but the title names multiple open questions and the catalog statement selects none. The tier1_formal criteria accept formal proof or zero-approximation verification, and the pending exact_numeric_verifier has no published target proposition, inputs, or required observables in this entry. This leaves a concrete target-substitution ambiguity: an exact level-energy check can be treated as evidence for a spectroscopic prediction it does not determine. The repro constructs two real symmetric Hamiltonians in the same two-configuration spin-parity sector. Both have exact energies 1 and 26, identical lower-state configuration probabilities (9/25, 16/25), and total transition strength 2 from a fixed initial state. With the same transition operator in the same basis, the lower-line strengths are 49/25 and 1/25. This is not a basis rephasing of the entire model: rephasing one configuration would change the corresponding probe amplitude as well, and the probe is held fixed. The repro demonstrates non-identifiability under an energy-only check, not acceptance by a deployed adapter.",
+    "proposed_fix": "Extract one source question as a standalone task. For a spectroscopic prediction, specify the nucleus, state labels, model space, transition operator and normalization, and which resolved line strengths or ratios must be predicted. Check those observables directly, or require a proof of their identifiability under the stated assumptions; include the fixed-probe isospectral pair as a regression case if the task claims energies determine strengths. Keep tier1_formal for a named theorem or exact model identity with a concrete verification contract. If the task instead tests agreement with measurements, use empirical verification with named data, uncertainties, and a predeclared acceptance rule."
+  },
+  "references": [
+    "https://doi.org/10.1007/s10751-011-0312-x"
+  ],
+  "model_provider": "openai"
+}

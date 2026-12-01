@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21513",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python-fractions"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of PHYS-21513 (Barausse, Cardoso, Khanna, PRD 84, 104006): the statement is a generic template with no concrete claim, and the tier1_formal / exact_numeric_verifier pairing demanding 'zero approximation' cannot encode a self-force / radiation-reaction problem. A rational-arithmetic repro shows an exact geodesic overspin check passes, while a toy dissipative correction of the same order flips the verdict.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "(1) The statement is a boilerplate sentence with no precise claim, so nothing defines what an exact verifier should check. Cosmic censorship is a conjecture, and the source paper's content (point-particle overspin attempts of near-extremal Kerr, including radiation reaction and self-force) is not formalized. (2) The criteria offer two disjoint verification routes with one adapter: a Lean 4/Coq proof OR exact algebraic/numeric verification with zero approximation. exact_numeric_verifier cannot check a Lean/Coq proof. Self-force physics is a perturbative expansion in the mass ratio and is inherently approximate, so 'zero approximation' is a tier/verifier mismatch. (3) Because the physical model is unpinned, an exact rational-arithmetic computation of the pure geodesic (test-particle) overspin condition a + L > (1+E)^2 with capture E >= Omega_H L is 'exact' and would pass. The repro uses a = 9999/10001, E = 1/100 and marginal capture L = E/Omega_H. It gives an overspin margin of about 1.04e-4, the same order as E^2 = 1e-4, which is the order of the neglected second-order self-force terms. Adding a toy dissipative loss (1% of E and 2% of L radiated) gives margin < 0 and the verdict flips, with both computations exact. A submission could therefore claim a 'verified' censorship violation or non-violation simply by choosing the model, and the spec gives no way to reject it. There is also no required parameter regime (mass ratio, spin, E, L), no ordering of self-force corrections, and no stated accepted outcome (violation / no violation).",
+    "proposed_fix": "Replace the template with a concrete, formalizable statement, for example: 'For Kerr with spin a/M = 1 - delta and a point particle of energy E, angular momentum L, mass ratio q, prove or refute overspin to a stated order in q including the dissipative flux terms.' Specify the exact model (geodesic, flux-balance, or first-order self-force), the parameter domain, and the pass/fail predicate. Split the criteria into one tier per route: Lean/Coq proofs under a formal adapter, and numeric checks under an interval-arithmetic or rigorous-error-bound adapter instead of 'zero approximation'. Require submissions to declare the model and to show the verdict is stable under the next-order correction."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21513-exact-verifier-model-unpinned-self/verify_phys_21513.py",
+  "references": [
+    "https://doi.org/10.1103/physrevd.84.104006"
+  ]
+}

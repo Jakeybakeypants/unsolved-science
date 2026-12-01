@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20042",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of SOC-20042 (EMS and sustainable development, identification of open problems). A qualitative management-science review is assigned tier1_formal / exact_numeric_verifier with no formal statement, target value or dataset, so any trivial or contradictory exact-arithmetic payload satisfies the criteria. Repro script included.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20042-formal-tier-on-qualitative-review/verify_soc_20042.py",
+  "spec_issue": {
+    "loophole": "SOC-20042 is a 2020 literature item on Environmental Management Systems whose deliverable is the identification of open problems (a qualitative, conceptual list in Operations & Supply Chain Management). It is nonetheless assigned verification.tier=tier1_formal with adapter exact_numeric_verifier and criteria 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. The statement is a generic catalog template, and the spec has no formal proposition, target constant, dataset, model or expected output, and the verifier_repo is only 'pending'. Because nothing binds a payload to the paper, a verifier faithful to the criteria accepts any exact identity. The repro shows that (a) 2+2=4 is accepted, (b) two contradictory 'findings' (EMS reduces waste vs. EMS increases waste) are both accepted, (c) 1000 of 1000 random unrelated rational identities are accepted, and (d) the criteria string is identical across unrelated problems, so it cannot discriminate. A trivial Lean theorem such as 1+1=2 would equally satisfy the text. This is a tier/verifier mismatch plus a missing-target loophole: a reward can be claimed with zero scientific content, and no genuine solution can be distinguished from a trivial one.",
+    "proposed_fix": "Either (1) reclassify the problem to a non-formal tier, such as expert or literature review, with a rubric-based or human-adjudicated adapter, or (2) before keeping tier1_formal, state a concrete mathematical proposition derived from the paper, for example a formal optimization or supply-chain model with explicit parameters and a theorem to prove or a precise exact numeric target. Ship the verifier (replacing verifiers/pending/soc-20042) so that it checks the payload against that fixed statement and rejects payloads that do not reference the specified theorem or target."
+  },
+  "references": [
+    "https://doi.org/10.35784/pe.2020.2.14"
+  ]
+}

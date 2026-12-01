@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20038",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "For the Polya-based OPBL scenario in 2D text animation, two synthetic classroom studies expose identical student-level records and a +10-point baseline-matched gain contrast, but their true average intervention effects are +10 and -10 points. The published hybrid review criteria neither define an efficacy claim nor require a design that can identify one.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20038-matched-gains-hide-harm/verify_soc_20038.py",
+  "spec_issue": {
+    "loophole": "The title and Education / Curriculum & Instruction classification identify an instructional scenario, but the statement does not say whether success means delivering a usable scenario, demonstrating implementation fidelity, or improving student learning. The tier3_hybrid_lab criteria, paired with protocol_peer_review and a pending verifier path, require reproducible screening followed by confirmation or expert review, but do not require reviewers to distinguish a reproducible association from an identified treatment effect. A submission can present a +10-point gain advantage in each baseline stratum as efficacy evidence. The artifact constructs 400 identical observed records under two bounded potential-outcome models: in one, OPBL helps every student by 10 points; in the other, it harms every student by 10 points and students with higher untreated posttest scores are selected into OPBL within each baseline stratum. The score scale and observed records alone give sharp finite-sample average-effect bounds of [-45, +55] points. Re-running the calculation or reviewing those same records cannot distinguish the two models. This demonstrates a gap in the written review criteria, not a bypass of an implemented verifier or a claim about the source paper's results.",
+    "proposed_fix": "Separate scenario design and implementation claims from causal efficacy claims in the statement and adapter checklist. For a design-only contribution, specify the required lesson artifacts, Polya-stage fidelity rubric, and reviewer acceptance rule, and do not award efficacy credit. For efficacy, preregister the target population, intervention, comparator, primary outcome and scoring rubric, measurement time, estimand, and minimum educationally meaningful effect. Require randomized assignment at the appropriate unit (such as the classroom if contamination is likely), or an explicitly justified alternative identification strategy with sensitivity analysis. Require the review stage to verify assignment and attrition records and apply a prespecified uncertainty and acceptance rule that accounts for clustering when applicable; reproducing matched gains alone should not count as causal confirmation."
+  },
+  "references": [
+    "https://doi.org/10.23887/janapati.v9i3.28018"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20068",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of SOC-20068 (OpenAlex 10.1142/s0219198913400203, open problems from coalitional games in medicine): the catalog entry is a generic template with no concrete game, solution concept, metric or baseline, yet is assigned tier2_simulation/docker_benchmark with criteria 'fixed-seed benchmark beating the public baseline'. A repro script shows the criteria are trivially gameable.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20068-fixed-seed-baseline-undefined-game/verify_soc_20068.py",
+  "spec_issue": {
+    "loophole": "SOC-20068 pairs a generic template statement with tier2_simulation / docker_benchmark criteria ('fixed-seed benchmark container objectively beating the public baseline'), but specifies no coalitional game (characteristic function), solution concept (Shapley value, nucleolus, core), error metric, or baseline, and verifiers/pending/soc-20068 does not exist yet. The repro shows three exploits: (1) metric choice: an equal-split allocation scores zero error and beats the Shapley baseline on 200/200 random games when the metric is distance to equal split; (2) fixed-seed overfitting: a seed-specific offset beats the baseline on the published seed but not on held-out seeds; (3) no efficiency/axiom check, so an allocation inflated by 1.5x is not penalized. The source paper poses medical coalitional-game questions (axiomatic and structural), which a simulation benchmark cannot establish.",
+    "proposed_fix": "Extract one concrete question from the paper (e.g. a specific characteristic function with a claimed property of a named solution concept) and verify it exactly (tier1 proof or exact computation) instead of a simulation benchmark. If a benchmark is kept, define the game family, solution concept, metric, and baseline, require efficiency and other axioms, and evaluate on hidden held-out seeds with confidence intervals."
+  },
+  "references": [
+    "https://doi.org/10.1142/s0219198913400203"
+  ]
+}

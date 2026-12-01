@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20054",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of SOC-20054 (Virus Safety of Blood and Plasma Products in Germany, 2000 review): tier1_formal with exact_numeric_verifier is mismatched to an empirical transfusion-safety review. The spec names no target quantity, so a script modelling the criteria literally accepts content-free identities and mutually contradictory residual-risk answers differing by over 100x.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20054-untargeted-exact-verifier-tier-mism/verify_soc_20054.py",
+  "spec_issue": {
+    "loophole": "SOC-20054 is a catalog template wrapping a 2000 literature review on virus safety of blood and plasma products in Germany. Its verification block claims tier1_formal / exact_numeric_verifier with criteria 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. (1) No theorem, target quantity, input schema or reference answer is defined, so the only checkable content is exact equality of numbers the submitter chooses. The repro shows trivial identities such as 1/2+1/3=5/6 satisfy the criteria, and a self-declared value equal to its own computation always passes. (2) The underlying science (residual transfusion-transmitted virus risk) is an empirical estimate depending on unspecified incidence, window period, assay (serology vs NAT), virus, year and product. The repro computes the incidence x window-period model for three defensible parameter sets; all are accepted as exact, yet they differ by over 100x, so the spec has no identifiability and cannot rank answers. (3) Tier/adapter mismatch: an epidemiological state-of-knowledge review has no formal-proof content, and the verifier_repo is still 'verifiers/pending/soc-20054'. The domain/field classification (Social Sciences / Business & Management / Operations & Supply Chain) is also questionable for a transfusion-medicine and virology topic. The criteria also say 'or', so a proof or a numeric check are interchangeable, which weakens the 'zero approximation' guarantee.",
+    "proposed_fix": "Either withdraw the problem from tier1_formal, or replace it with one concrete, self-contained quantitative problem extracted from the paper. That problem should fix the virus, assay and window period, the donor incidence dataset and year, and the exact formula, with a hidden or reference answer and an explicit tolerance or interval-based empirical tier. Require the verifier to compare against the fixed reference rather than any submitter-declared value, and reclassify the subfield to transfusion medicine, epidemiology or public health, or to a proper supply-chain model, such as blood-inventory or screening-cost optimization, with an exactly specified formulation."
+  },
+  "references": [
+    "https://doi.org/10.1159/000053541"
+  ]
+}

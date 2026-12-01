@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20047",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "SOC-20047 does not specify whether it verifies ultimate ruin or ruin by a calendar deadline. Two Segerdahl–Tichy models agree exactly on the entire ultimate ruin curve yet differ by more than 15 percentage points in one-unit ruin probability. The artifact demonstrates this separation with deterministic bounds, not simulation.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20047-ruin-clock-not-identified/verify_soc_20047.py",
+  "spec_issue": {
+    "loophole": "The title points to a review of actuarial first-passage theory, not a single result. Finance & Accounting is a reasonable application classification, but neither the statement nor protocol_peer_review identifies the observable or time units. In the Segerdahl–Tichy model with drift a(1+x), Poisson claim intensity a, and unit-rate exponential claim sizes, changing a is a deterministic time change. For every a>0, strict ultimate ruin has probability u(x)=exp(-x)/2. To verify this analytically, extend u to equal 1 below zero. The post-claim expectation at x>=0 is exp(-x)(1+x/2), so the stopped generator annihilates u. On survival the reserve tends to infinity: the discounted claim sum converges almost surely, and its limit has no atom at x+1 by conditioning on the first claim size. The bounded stopped martingale then identifies u as the ultimate ruin probability. Yet at x=0.25 and calendar deadline T=1, the a=0.1 model has ruin probability at most 1-exp(-0.1), while the a=10 model has a first-claim-only lower bound more than 0.15 above that upper bound. Thus even exact agreement at every reserve on an ultimate-ruin screen cannot identify deadline risk. The tier3_hybrid_lab criteria allow expert review, but do not require reviewers to distinguish these observables. This is a specification counterexample, not a claim that the pending adapter was run or accepted a submission.",
+    "proposed_fix": "Extract a named open question from the review and state its exact target: for example, P_x(tau<infinity) or P_x(tau<=T), with tau defined by strict negative reserve. For deadline ruin, fix the time units, drift and claim rates in those units, claim law, initial reserve, and deadline. Include both time-scaled cases as a verifier regression test: their ultimate results must agree, but their deadline results must respect the nonoverlapping bounds. Do not accept an ultimate-ruin result as evidence for deadline accuracy. Specify the required proof or numerical error tolerance and have the expert-review stage verify that same claim. If the selected question is purely analytical, use an analytical verification tier where available rather than implying that experimental lab confirmation is needed."
+  },
+  "references": [
+    "https://doi.org/10.3390/risks7040117"
+  ],
+  "model_provider": "openai"
+}

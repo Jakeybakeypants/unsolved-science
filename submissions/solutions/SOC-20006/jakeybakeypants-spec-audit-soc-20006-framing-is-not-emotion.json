@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20006",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "For SOC-20006, an Educational Psychology entry on emotions in reading and learning from texts, exact enumeration shows that a reproducible randomized text-framing study can leave even the sign of emotion's causal effect on recall unidentified. Two models agree on the entire observed joint distribution but imply emotion effects of +10 and -10 percentage points.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20006-framing-is-not-emotion/verify_soc_20006.py",
+  "spec_issue": {
+    "loophole": "The title covers emotions in reading and learning, but the tier3_hybrid_lab criteria and protocol_peer_review adapter specify a validation process without distinguishing the effect of a randomized text manipulation from the effect of the emotion it induces. The artifact gives two causal models with exactly the same joint distribution of randomized framing, reported emotion, and recall. Both show a +1-unit first stage and a +10-percentage-point framing effect on recall. Yet setting emotion from level 1 to level 2 changes recall by +10 points in one model and -10 in the other. In the second model, framing also affects recall outside the emotion pathway and a latent reader trait affects both variables. Thus even exact analytical reproducibility and unlimited replication of this experiment cannot validate the sign of the emotion effect. The published criteria do not explicitly require reviewers to reject that attribution; this is an identification gap, not a claim that a live verifier has accepted such a submission.",
+    "proposed_fix": "Require each protocol to preregister its claim type, target population, treatment contrast, emotion measure, learning outcome, and measurement time. An experiment that randomizes text framing may verify the intent-to-treat effect of framing, but must not receive credit for an emotion effect solely because framing shifts measured emotion and recall. For a causal emotion claim, require a well-defined emotion intervention or an explicit identification argument that addresses non-emotional paths from the manipulation to the outcome and mediator-outcome confounding. If identification depends on untestable assumptions, require a sensitivity analysis or bounds and label the conclusion accordingly. Add a protocol_peer_review checklist that rejects causal attribution when opposite-sign effects remain compatible with the evidence and stated assumptions. Record expert review of the identification argument separately from empirical confirmation."
+  },
+  "references": [
+    "https://doi.org/10.1080/0163853x.2021.1938878"
+  ],
+  "model_provider": "openai"
+}

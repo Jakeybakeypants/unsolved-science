@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21512",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "Exact integer counterexample for PHYS-21512: a linear and a quadratic local Schmidt law predict identical integrated protostar counts for four fixed, distinct extinction maps, yet disagree by a factor of two on the expected high-extinction protostar fraction. Exact verification of cloud totals cannot establish the local slope.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21512-cloud-totals-hide-schmidt-slope/verify_phys_21512.py",
+  "spec_issue": {
+    "loophole": "The title and Physical Sciences / Physics & Astronomy / Astrophysics & Cosmology classification are consistent with the source, but the catalog does not specify whether the observable is the local protostar surface density as a function of extinction or the integrated cloud count. The tier1_formal / exact_numeric_verifier entry points to a pending verifier, and its generic zero-approximation criterion does not require a spatially resolved observable. A reproducible submission could therefore certify exact agreement of integrated counts without testing the local Schmidt exponent. The artifact holds each gas map fixed and uses one common normalization per law across four clouds. At normalized extinctions x=1,2,4, the laws 2x and x^2 have equal integrated predictions whenever the area at x=1 is eight times the area at x=4, regardless of the area at x=2. The four maps yield exactly 28, 64, 60 and 152 expected protostars under both laws, but the first cloud's high-extinction fraction is 2/7 versus 4/7. With independent Poisson bin counts, the full cloud-total distributions also coincide, so more precise totals cannot distinguish the laws on this design. This is a counterexample to totals-only verification allowed by the written criteria, not a claim about the published data or a bypass of a deployed verifier.",
+    "proposed_fix": "State explicitly whether the target is a local protostar surface-density law or a cloud-integrated prediction. For a local-law benchmark, freeze the extinction maps, footprint masks, effective areas, protostar selection and completeness treatment. Require a prespecified likelihood or predictive score on spatially resolved or extinction-binned counts, and state how normalization, slope, and any threshold are shared or fitted. Check identifiability on the specified design and report uncertainty. Use an empirical verification tier for observational claims; reserve tier1_formal and exact_numeric_verifier for a separately stated theorem or exact calculation with defined inputs and outputs."
+  },
+  "references": [
+    "https://doi.org/10.1088/0004-637x/778/2/133"
+  ],
+  "model_provider": "openai"
+}

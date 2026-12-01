@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21509",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions.Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-21509 does not specify which weak-gravity claim the pending exact verifier must decide. The repro gives two integer-charge spectra with identical exact support on 4,224 integer directions, all of which pass the extremality check, but opposite verdicts on full convex-hull containment. Zero approximation does not make a bounded direction check a formal certificate.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21509-bounded-direction-wgc-false-pass/verify_phys_21509.py",
+  "spec_issue": {
+    "loophole": "The title names generalized symmetry breaking scales and weak gravity conjectures, but the Astrophysics & Cosmology catalog summary defines neither a breaking-scale observable nor a WGC variant, theory class, or quantifier. The tier1_formal criterion permits 'exact algebraic/numeric verification with zero approximation' under a pending exact_numeric_verifier without specifying what the arithmetic must certify. For a standard two-U(1) electric convex-hull formulation, with canonical normalization and no scalar forces, the charge-to-mass hull must contain the unit extremality disk. The repro constructs two finite spectra with integer charges and positive masses. Both return identical exact hull support values and meet the extremality bound for every nonzero integer direction in [-32,32]^2, including both gauge axes. Yet in direction (1155,68) one has only 148095/148096 of the required support, while the other contains a rotated unit square and thus the whole disk. The construction extends to any even probe bound by taking m = bound + 2. This is a counterexample to treating a bounded exact probe check as a formal verdict, not a claim that the pending repository already implements such a check.",
+    "proposed_fix": "Extract a specific claim from the source and state the theory class, gauge and charge-lattice normalization, extremality surface, breaking-scale observable if relevant, and all quantifiers. If the task is finite two-U(1) convex-hull containment, require an exact complete hull certificate or recompute all hull facets. For each outward facet a·z <= b, require b >= 0 and b² >= a·a in canonical coordinates; also validate dimension and certificate completeness. If the intended claim instead quantifies over theories or infinite spectra, require a checked proof of that claim or a proved reduction to a finite exact decision procedure. Label bounded directional testing as a benchmark or milestone, not a tier1_formal solution."
+  },
+  "references": [
+    "https://doi.org/10.1007/jhep11(2022)154"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20067",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of SOC-20067 (Open Problem Learning / MPMP with PMI Indonesia Chapter, Education > Curriculum & Instruction). The entry is assigned tier3_hybrid_lab with criteria requiring in-silico screening plus lab confirmation, which cannot apply to a classroom pedagogy report. The statement is boilerplate with no defined problem, endpoint or threshold, and a simulation shows that an unspecified endpoint lets a null intervention pass about 40 percent of the time.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "Four defects. (1) Tier/verifier mismatch: verification.tier is tier3_hybrid_lab and criteria demand 'reproducible in-silico / analytical screening followed by experimental lab confirmation or expert review', but the source (doi 10.20885/rpi.vol1.iss2.art6) is a 2019 Indonesian-language classroom report in Education > Curriculum & Instruction. There is no simulator, assay or lab, so stage 1 is undefined, and the 'or expert review' clause makes stage 2 unconstrained. (2) The statement is catalog boilerplate; no hypothesis, outcome measure, population, sample size, comparison group, effect-size threshold or alpha is given, and the verifier_repo is a pending placeholder. (3) Keyword conflation: 'Open Problem Learning' is the name of a teaching method, not an unsolved scientific problem, yet status is 'open'. (4) Because no primary endpoint is fixed, a submitter can report the best of many outcomes: the repro simulates a true null (N=30 per arm, 12 candidate outcomes, t-test alpha 0.05) and finds about 0.46 false-positive rate versus 0.05 for one pre-declared outcome (about 9x inflation), so a null intervention would be 'validated' roughly 40 percent of the time.",
+    "proposed_fix": "Re-tier the entry to a human/expert-review tier with an adapter that matches the Education domain, or remove it from the catalog as it is not a well-posed open problem. If kept, replace the boilerplate with a concrete, pre-registered question: a single primary outcome (e.g. a rubric-scored project-planning assessment), the comparison condition, minimum N, test, alpha with multiplicity correction (e.g. Bonferroni over declared secondary outcomes), a minimum effect size, and a required public dataset. Remove the vacuous 'in-silico / lab' language, define what 'expert review' accepts with a numeric rubric, and publish the verifier instead of the pending placeholder."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20067-education-lab-tier-mismatch-no-endp/verify_soc_20067.py",
+  "references": [
+    "https://doi.org/10.20885/rpi.vol1.iss2.art6"
+  ]
+}

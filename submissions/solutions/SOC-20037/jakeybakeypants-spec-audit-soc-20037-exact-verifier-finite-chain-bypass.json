@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20037",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python-fractions"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of SOC-20037 (wide-sense regeneration for Harris recurrent Markov processes). The verification block (tier1_formal / exact_numeric_verifier, 'exact algebraic/numeric verification') cannot express the open problem, a general-state-space existence claim. A stdlib-only script shows exact rational checks pass trivially on a finite chain, and equally on a non-recurrent chain.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "SOC-20037 has no concrete problem statement; it is the generic catalog template with no definition of wide-sense regeneration or acceptance predicate. The verification block pairs tier1_formal with exact_numeric_verifier and criteria of 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. The underlying 2011 Queueing Systems problem asks whether every Harris recurrent Markov process on a general (possibly non-atomic) state space admits a wide-sense regenerative structure. That is a universal measure-theoretic existence claim, and no finite exact numeric payload can express or settle it. The repro script (Fractions only, no numpy) shows the exact numeric route is vacuous. (1) For a finite irreducible 3-state chain, which is trivially Harris recurrent with an atom, it enumerates all histories up to T<=6 and verifies in exact rational arithmetic that the conditional law of the post-T path is identical for every history, so the 'zero approximation' regeneration check passes without addressing the open problem. (2) For a 2-state chain with an absorbing state and a transient state, the exact return probability is 1/2<1, so the chain is not recurrent and not Harris. The same exact check still passes, so the verifier does not test the Harris hypothesis. The 'or' in the criteria also lets a submission satisfy the exact-numeric branch with a trivial finite instance. The domain/field is also mislabeled: this is pure probability theory (math.PR), not Social Sciences / Operations & Supply Chain Management.",
+    "proposed_fix": "State a precise target, such as: 'Construct a Harris recurrent Markov process on a general state space with no regeneration structure, or prove that wide-sense regeneration always exists', with definitions of wide-sense regeneration (stopping times, shift-coupling or distributional conditions). Restrict the tier to tier1_formal with a Lean 4/Coq proof checker and drop exact_numeric_verifier, since a finite numeric payload cannot encode the claim. Reject finite or atomic state-space instances as trivial. Reclassify the domain to Mathematics / Probability Theory."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20037-exact-verifier-finite-chain-bypass/verify_soc_20037.py",
+  "references": [
+    "https://doi.org/10.1007/s11134-011-9238-x"
+  ]
+}

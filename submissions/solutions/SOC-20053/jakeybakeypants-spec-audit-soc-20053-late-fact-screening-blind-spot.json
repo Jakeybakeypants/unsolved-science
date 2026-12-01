@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20053",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "SOC-20053 leaves the correctness oracle and workload coverage unspecified. In a representative incremental warehouse task, an event-time watermark matches full recomputation at all 101 ordered checkpoints and undercounts the same committed facts by 99% when one earlier fact arrives last.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20053-late-fact-screening-blind-spot/verify_soc_20053.py",
+  "spec_issue": {
+    "loophole": "The title covers open problems in data warehousing, and the Social Sciences / Business & Management / Information Systems & Digital Business classification supplies context without defining a specific warehouse task. The tier3_hybrid_lab tier and protocol_peer_review adapter allow reproducible analytical screening followed by expert review, but the criteria specify no correctness oracle, required workload cases, or review rejection rule. For an incremental aggregation task, a contributor could submit a reproducible screen with an exact oracle at every checkpoint while restricting commit order to increasing event time. The artifact shows that an event-time watermark passes all 101 checkpoints on that workload. Moving one fact to the last commit preserves the final fact multiset, but the implementation reports 100 instead of the correct 10,000. The posted criteria do not require either stage to test this distinction. The artifact demonstrates a gap in the stated criteria and makes no claim about the behavior of a deployed verifier or an actual reviewer.",
+    "proposed_fix": "Extract a specific warehouse research question from the cited source and publish its acceptance criteria. For an incremental aggregation task that supports late-arriving facts, define each expected result as full recomputation over the facts committed by that checkpoint, then require exact agreement across both ordered and late-arrival workloads before scoring performance. Include evaluator-controlled commit permutations and require expert reviewers to reject a submission when a mandatory case is missing or fails. For a purely computational task, use a machine-verifiable tier and adapter when an executable oracle is available, with expert review for claims the oracle cannot test."
+  },
+  "model_provider": "openai"
+}

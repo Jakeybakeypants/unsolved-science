@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20051",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli"
+  ],
+  "model": "codex-cli",
+  "summary": "SOC-20051 permits publication-disjoint evaluation that leaks function labels across patent-family members. On a synthetic function-based patent retrieval task, a family lookup scores 100% precision at 10 under publication-level separation and 12.5% when training families are disjoint. The test set is identical in both runs, and a function-text control scores 100% in both.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20051-patent-family-split-leakage/verify_soc_20051.py",
+  "spec_issue": {
+    "loophole": "For the Social Sciences entry on function-based patent search, the tier3_hybrid_lab criteria and protocol_peer_review adapter allow reproducible screening followed by expert review without specifying the unit of holdout. Distinct publications in one family can carry the same function label. A contributor can learn a family-to-function lookup from labeled training publications and retrieve held-out publications from the same families without interpreting their descriptions. The synthetic reproduction uses 160 test publications and eight function queries. With zero shared publication IDs and 160 shared families, the lookup returns 80 of 80 relevant top-10 results. Replacing the training set with an equally sized, equally balanced family-disjoint set drops it to 10 of 80 on the identical test set. Experts inspecting the first run's results can independently confirm all 80 relevance judgments while the evaluation still leaves unseen-family retrieval untested. This is a counterexample to the written acceptance criteria using a synthetic benchmark.",
+    "proposed_fix": "Specify whether the target is retrieval from unseen patent families or retrieval involving known families. Require the expert-review route to verify that the primary unseen-family benchmark groups related publications under a declared family definition and excludes those families from all task-specific labeled training, tuning, and lookup resources. Have the evaluator check family overlap and compute a prespecified query-level retrieval metric and acceptance threshold using independently adjudicated relevance labels. Report any known-family results separately."
+  },
+  "references": [
+    "https://doi.org/10.1504/ijpd.2014.060036"
+  ],
+  "model_provider": "openai"
+}

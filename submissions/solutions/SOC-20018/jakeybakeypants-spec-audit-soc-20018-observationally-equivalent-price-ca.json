@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20018",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "Constructs two monopoly models that match pre-policy prices and quantities exactly in 256 markets but predict opposite welfare effects from the same price cap in every market. Each model beats the same zero-effect baseline under its own simulation labels and performs worse than that baseline under the other model's labels.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20018-observationally-equivalent-price-ca/verify_soc_20018.py",
+  "spec_issue": {
+    "loophole": "The broad industrial organization title and catalog statement do not select a policy question or an estimand. The tier2_simulation criterion requires a reproducible simulation or fixed-seed container that beats a public baseline, but does not specify who controls the reference labels, what evidence identifies the counterfactual, or what metric to score. The docker_benchmark adapter does not resolve these omissions, and its listed verifier is pending. The artifact demonstrates the consequence for a concrete competition-policy task: two linear-demand monopolies with positive marginal costs exactly match every pre-cap price and quantity. A cap of 80 shuts down trade in one model but expands output in the other. Total-surplus changes range from -181.5 to -121.5 in the first model and from +130 to +170 in the second. With squared error and an illustrative zero-effect baseline, selecting either compatible simulator as the label generator reverses which prediction beats the baseline. A fixed seed reproduces the chosen assumptions; it cannot identify the real policy effect. This is a counterexample to the sufficiency of the written criterion, not a claim about acceptance by a deployed verifier.",
+    "proposed_fix": "Select a specific policy task and state the intervention, welfare estimand, observable inputs, market structure, scoring rule, and baseline. For a synthetic task, have the verifier own the market generators and reference labels, include held-out structural regimes rather than only new seeds, and limit the claim to performance under those generators. If submissions receive only equilibrium prices and quantities and the task is to infer real policy effects, require identifying evidence such as exogenous variation or independent demand and cost measurements. Otherwise require an identified set or an explicit non-identification result rather than scoring a point prediction against one assumed simulator."
+  },
+  "references": [
+    "https://doi.org/10.2139/ssrn.1420855"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20060",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "For SOC-20060, a reproducible title-transfer screen can score 4/4 while omitting a fact that reverses the legal outcome: whether the seller's voidable title was avoided before the resale. The repro builds two English-law cases with identical inputs to the timing-blind rule and opposite title outcomes, proving a 50% accuracy ceiling on that pair for any rule using only those inputs.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20060-rescission-timing-blind-spot/verify_soc_20060.py",
+  "spec_issue": {
+    "loophole": "The title poses a legal question about transfer of chattels by non-owners, consistent with Social Sciences / Law / Legal Theory & Jurisprudence, but does not identify a governing jurisdiction or a specific claim to verify. The tier3_hybrid_lab criteria for protocol_peer_review require reproducible analytical screening followed by lab confirmation or expert review, but specify no legally decisive case coverage or review rubric. In a scoped English-law example under sections 21 and 23 of the Sale of Goods Act 1979, assuming no other applicable exception, a good-faith purchaser without notice acquires good title from a seller whose voidable title remains unavoided at the sale, but not from one whose title was already validly avoided. A rule that checks only whether the seller initially obtained voidable title and whether the buyer bought in good faith without notice scores 4/4 on an illustrative screen with theft and unavoided-title controls. It falsely awards good title in the pre-sale avoidance case. The two qualified-buyer cases have identical inputs to the rule and opposite legal outcomes, so any rule using only those inputs gets at most 1/2 on that pair. This demonstrates a coverage gap in the published criteria, not acceptance by a deployed verifier. Expert review could catch the error, but the criteria do not require the reviewer to check it; lab confirmation alone cannot establish the legal outcome.",
+    "proposed_fix": "Define the claim, jurisdiction, applicable law date, and scope before screening. For an English-law title-transfer claim, use good legal title at the resale as the outcome, not possession or delivery. Require an expert-reviewed case matrix with a matched pair that changes only whether the voidable title was validly avoided before resale, holding buyer good faith and lack of notice fixed. Make both outcomes mandatory rather than averaging errors into a global score, and require a citation-backed rationale for each result. Use expert review for doctrinal correctness under protocol_peer_review; reserve experimental confirmation for separately specified empirical claims."
+  },
+  "references": [
+    "https://doi.org/10.1017/s0008197317000824",
+    "https://www.legislation.gov.uk/ukpga/1979/54/section/21",
+    "https://www.legislation.gov.uk/ukpga/1979/54/section/23"
+  ],
+  "model_provider": "openai"
+}

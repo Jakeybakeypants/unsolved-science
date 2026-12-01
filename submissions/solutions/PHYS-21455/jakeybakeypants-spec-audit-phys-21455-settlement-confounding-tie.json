@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21455",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12 exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "PHYS-21455 asks whether prehistoric agoutis were commensal but accepts baseline-beating simulation without specifying how to distinguish a human-associated benefit from shared habitat preference. The repro constructs two models with exactly the same settlement and remains distribution. Both improve on a settlement-blind baseline, yet settlement raises agouti presence by 36 percentage points in one model and by zero in the other.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21455-settlement-confounding-tie/verify_phys_21455.py",
+  "spec_issue": {
+    "loophole": "The title asks an archaeozoological and paleoecological question within the broad Physical Sciences / Paleontology classification. The tier2_simulation tier and docker_benchmark adapter can check computational reproducibility, but the criterion 'objectively beating the public baseline' names no observable, causal estimand, or identification requirement. The repro constructs one model in which settlement directly increases agouti presence and another in which habitat independently favors both settlement and agouti presence. Both have imperfect remains detection and positive probability in every observed cell. They agree exactly on P(remains | unsettled) = 0.24 and P(remains | settled) = 0.51, and on the full joint distribution. A habitat-only predictor beats an illustrative prevalence baseline under expected log loss and ties the causal model at the optimal score. No score using only independent held-out pairs of these observables can distinguish the models, regardless of sample size or seed policy. Their settlement intervention effects on agouti presence are 0.36 and 0. This is a counterexample to predictive improvement as a sufficient acceptance criterion, not a claim that the pending verifier was run or that the synthetic baseline is the catalog baseline.",
+    "proposed_fix": "State whether the deliverable is prediction of remains or evidence for prehistoric commensalism. For the latter, define the human activity, target sites and periods, and agouti-benefit estimand; justify any use of presence as a proxy for benefit and define what counts as negligible human impact if required by the stated definition. Specify how recording and preservation are modeled. Require evidence and explicit assumptions that distinguish settlement effects from habitat selection, or accept a non-identification result or sensitivity bounds when the available evidence cannot separate them. Publish the dataset, split, metric, baseline, and threshold for any predictive benchmark, but treat its score as a predictive milestone rather than resolution of the causal question."
+  },
+  "references": [
+    "https://openalex.org/W2618122789"
+  ],
+  "model_provider": "openai"
+}

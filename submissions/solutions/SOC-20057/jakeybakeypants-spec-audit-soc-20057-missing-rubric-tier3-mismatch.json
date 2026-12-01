@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "SOC-20057",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of SOC-20057 ('Levels of teachers' listening in working with open problems'): exposes three concrete verification loopholes—boilerplate statement omitting any operationalized listening-level coding rubric or inter-rater reliability threshold (allowing 90%+ raw agreement at kappa=0), ordinal label non-identifiability, and a tier3_hybrid_lab / pending verifier mismatch allowing unconstrained p-hacking (>64% false pass rate across 20 checks).",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-soc-20057-missing-rubric-tier3-mismatch/verify_soc_20057.py",
+  "spec_issue": {
+    "loophole": "SOC-20057 exhibits three concrete specification flaws: (1) Boilerplate catalog statement without an operationalized problem or coding rubric—neither the listening-level taxonomy (e.g., evaluative, interpretive, hermeneutic listening), unit of analysis, dataset, nor minimum chance-corrected inter-rater reliability (Cohen's kappa / Krippendorff's alpha) is defined. Under realistic class imbalance (90%/7%/3% across levels), a trivial constant predictor achieves 0.900 raw agreement while having kappa=0.000 and macro-F1=0.316, and reversing level ordering preserves Shannon entropy and self-kappa (1.000) while inverting the ordinal construct (Spearman rho=-1.000). (2) Tier and adapter mismatch—classroom discourse analysis in STEM Education is assigned tier3_hybrid_lab ('experimental lab confirmation') with an unimplemented verifier_repo ('verifiers/pending/soc-20057'). (3) Unconstrained 'reproducible in-silico / analytical screening'—without preregistered primary outcomes or multiple-testing controls, evaluating 20 unpreregistered screening checks under a pure null model yields a >64% false-positive pass rate.",
+    "proposed_fix": "Replace the generic boilerplate statement with a concrete formalization grounded in OpenAlex W2989466513 specifying: (a) an explicit ordinal coding rubric for teachers' listening levels and turn-level segmentation rules; (b) a mandatory benchmark corpus or preregistered empirical classroom protocol requiring chance-corrected inter-rater reliability (Krippendorff's alpha >= 0.70 and macro-F1 >= 0.65) plus ordinal consistency checks (no label-permutation ambiguity); (c) single preregistered primary hypotheses with multiplicity correction; and (d) reclassify verification.tier from tier3_hybrid_lab to an empirical/observational protocol tier aligned with protocol_peer_review and a concrete verifier implementation."
+  },
+  "references": [
+    "https://openalex.org/W2989466513"
+  ],
+  "model_provider": "google"
+}

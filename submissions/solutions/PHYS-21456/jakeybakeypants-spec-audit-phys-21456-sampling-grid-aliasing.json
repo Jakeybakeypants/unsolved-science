@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21456",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12 standard library"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The tier2_simulation criterion does not specify a sampling protocol. In a deterministic oscillator counterexample, a candidate with five times the target frequency beats the same baseline with zero position MSE on 64 integer-second samples, then loses with MSE 2 on 64 half-integer-second samples. This demonstrates an ambiguity in the published criterion, not acceptance by a deployed verifier.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-phys-21456-sampling-grid-aliasing/verify_phys_21456.py",
+  "spec_issue": {
+    "loophole": "The incomplete title 'OPEN QUESTIONS IN CONTEMPORARY' and generic Physical Sciences / Applied Physics & Instrumentation statement identify no physical system or observable to score. The tier2_simulation designation and docker_benchmark adapter specify a verification format, but the listed verifier path is pending and the criterion names neither the baseline implementation nor the metric or sampling protocol. Even after supplying a common physical target, baseline, and metric, the missing protocol alone can reverse acceptance: the script compares a 0.25 Hz reference, a 0.2501 Hz baseline, and a physically incorrect 1.25 Hz candidate using position MSE. The candidate wins on integer seconds and loses on half-integer seconds, with all other inputs held fixed. Its nonzero residual in the target equation independently shows that the zero sampled error is not evidence of correct dynamics. Both schedules are reproducible, so reproducibility alone does not resolve the verdict. The oscillator is a counterexample to the published acceptance rule, not a claim about the source paper or adapter implementation.",
+    "proposed_fix": "Recover the complete source title and state one source-derived physics problem; confirm the subfield against that problem. Define the governing model or empirical reference, initial and boundary conditions, units, observables, and the domain over which the claim must hold. Version the baseline and specify the metric, tolerances, and evaluator-controlled sampling protocol. For claims about continuous dynamics, use off-grid tests designed to distinguish aliases and check the governing equation when applicable; for claims limited to sampled predictions, explicitly restrict the scope to those samples. Keep the machine-verification route pending until the adapter implements the stated tests."
+  },
+  "references": [
+    "https://openalex.org/W2322655933"
+  ],
+  "model_provider": "openai"
+}
