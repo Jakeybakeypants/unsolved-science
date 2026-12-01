@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20821",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The title identifies a module-theory survey, and its Formal Sciences / Mathematics / Algebra classification is appropriate, but the entry does not select a theorem from the survey. The repro shows why the tier1_formal criterion cannot treat zero-approximation checks as a substitute for proof without specifying a complete verification procedure: a split embedding and a non-pure embedding pass the same 99 exact tensor-injectivity checks, then have kernel sizes 1 and 101 at the first omitted modulus.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20821-exact-tests-miss-impurity/verify_form_20821.py",
+  "spec_issue": {
+    "loophole": "The survey title and catalog statement do not identify a fixed mathematical proposition, and the tier1_formal criteria allow exact algebraic/numeric verification without requiring that the checks imply that proposition. For a concrete purity claim over Z, compare Z → Z² given by x ↦ (x,0), which splits, with x ↦ (101x,0). After tensoring with Z/mZ, both maps are injective for every m from 2 to 100. At m=101, the second map is zero with a 101-element kernel, so it is not pure. This is not a rounding issue: for any finite list of test moduli, the multiplier 1 + lcm(list) is coprime to every listed modulus but fails the test at its own modulus. Thus a fixed suite of exact modular checks can give an all-pass result for a false purity claim. The repro demonstrates a gap in the published criteria, not acceptance by a deployed verifier or a counterexample to a conjecture in the survey.",
+    "proposed_fix": "Select one specific open question from the survey and publish its source location and full statement, including the ring, module class, maps, and quantifiers. Bind proof submissions to that exact statement. Retain tier1_formal for an exact numeric or algebraic adapter only if its certificate checks are proved sufficient for the stated conclusion. For example, for a fixed integer matrix representing an embedding Z^r → Z^s, a verified Smith normal form certificate can establish purity by checking full column rank and that all nonzero invariant factors are 1. This decides the fixed-matrix claim; it does not by itself establish a theorem over a class of modules. Label bounded tests as partial evidence unless their completeness for the specified claim is proved."
+  },
+  "references": [
+    "https://doi.org/10.36347/sjpms.2026.v13i10.002"
+  ],
+  "model_provider": "openai"
+}

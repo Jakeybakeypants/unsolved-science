@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20465",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-20465 is appropriately classified under Analysis & PDEs, but its title and catalog statement do not identify the Jacobian observable or the quantified claim. The exact-numeric branch of its tier1_formal criteria leaves that distinction unchecked: a planar vortex and a constant map both have zero pointwise determinant almost everywhere, but their distributional Jacobians differ by a Dirac mass of weight pi. The artifact reproduces the discrepancy with exact rational arithmetic after normalization by pi.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20465-pointwise-weak-jacobian-mismatch/verify_form_20465.py",
+  "spec_issue": {
+    "loophole": "The criteria allow exact algebraic or numeric verification without stating which assertion must be certified. On the unit disk the unit vortex u(x,y)=(x,y)/r has rank-one derivative off the origin and hence det Du=0 almost everywhere, just like a constant unit map. Yet with the convention Ju=(1/2)d(u_1 du_2-u_2 du_1), the vortex has Ju=pi times the Dirac mass at zero, while the constant map has Ju=0. Thus an exact determinant identity can erase the entire weak Jacobian, even if it holds almost everywhere and is not merely checked on a finite grid. The script computes the respective normalized test pairings 0 and 1 and gives exact rational bounds for the same singular mass using smooth regularizations and a smooth cutoff. This is a counterexample to substituting the pointwise observable for the distributional one under the written criteria, not a claim about acceptance by the pending adapter or about the source paper's own definitions.",
+    "proposed_fix": "State the precise source question, including its dimensions, domain and target, function spaces, hypotheses, quantifiers, and definition of the Jacobian. If the assertion concerns a distributional Jacobian, require the certificate to establish the stated distributional claim against the full test-function class or via a proved equivalent characterization. Keep tier1_formal for proof-checked submissions; permit exact numeric certificates at that tier only if the verifier also checks a sound reduction from the full stated claim to the certificate. Treat exact determinant checks on examples as regression tests, not solution certificates."
+  },
+  "references": [
+    "https://doi.org/10.1016/s1631-073x(03)00367-4"
+  ],
+  "model_provider": "openai"
+}

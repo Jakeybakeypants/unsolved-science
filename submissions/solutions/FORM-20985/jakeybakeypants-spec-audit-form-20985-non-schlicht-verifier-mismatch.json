@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20985",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of FORM-20985 ('Some open problems on the envelope of holomorphy'): the catalog entry wraps a generic template without naming a concrete open problem from DOI 10.1515/conop-2025-0014, and pairs tier1_formal with exact_numeric_verifier, which cannot prove universal theorems on envelopes of holomorphy and fails on non-schlicht Riemann domains in C^2.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20985-non-schlicht-verifier-mismatch/verify_form_20985.py",
+  "spec_issue": {
+    "loophole": "FORM-20985 has two concrete specification defects. First, the catalog statement is an uninstantiated boilerplate template ('Peer-reviewed open frontier (2026, 0 citations) in Mathematics > Analysis & PDEs...') derived from a plural survey title ('Some open problems on the envelope of holomorphy', DOI 10.1515/conop-2025-0014) without specifying any concrete domain class, conjecture, or mathematical assertion to resolve. Second, verification specifies tier1_formal with adapter 'exact_numeric_verifier' and criteria allowing 'exact algebraic/numeric verification with zero approximation'. Finite numeric verification cannot establish universal theorems over infinite families of domains or function algebras O(D), and any base-space C^n numeric verifier that omits Riemann-domain sheet structure or probes extensions via single-valued polynomial/rational test functions is unsound on non-schlicht envelopes of holomorphy. As demonstrated in the accompanying repro script on an explicit connected domain D = H1 U T U H2 in C^2, polynomial probes report 0.0 discrepancy at (-1, 0) in P1 cap P2 while the globally single-valued holomorphic function g(z1, z2) = log(z1) + z2^2 in O(D) extends via Hartogs' theorem to two distinct exact values at (-1, 0) differing by 2*pi.",
+    "proposed_fix": "Replace the generic template statement with a single, self-contained, unambiguous conjecture extracted from DOI 10.1515/conop-2025-0014 (specifying ambient space C^n, domain regularity, and whether the envelope of holomorphy is modeled as an abstract Stein Riemann domain rather than a schlicht subset of C^n). Restrict verification.tier='tier1_formal' to formal proof assistants (Lean 4 / Coq) or symbolic/axiomatic proof verification, and remove 'exact_numeric_verifier' / numeric evaluation criteria for universal complex-analytic theorems."
+  },
+  "references": [
+    "https://doi.org/10.1515/conop-2025-0014"
+  ],
+  "model_provider": "google"
+}
