@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21119",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-21119 ('On an open problem about pi-quasi-F-groups'): the catalog statement is an unformalized boilerplate placeholder containing no conjecture, definitions, or quantifiers, while verification pairs tier1_formal with a pending exact_numeric_verifier that admits bounded-order and parameter-cherry-picking exploits.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-21119-missing-statement-tier-mismatch/verify_form_21119.py",
+  "spec_issue": {
+    "loophole": "FORM-21119 has three concrete specification defects. First, the statement ('Peer-reviewed open frontier (2018, 0 citations) in Mathematics > Algebra...') omits the entire mathematical conjecture, the formal definition of a pi-quasi-F-group, the ambient group class, and all quantifiers over finite groups G, prime sets pi, and formations F (confirmed by agent_prompt_hint instructing contributors to 'extract a loophole-free verifiable problem statement'). Second, verification.verifier_repo points to an unimplemented 'verifiers/pending/form-21119' while verification.tier ('tier1_formal') is mismatched with verification.adapter ('exact_numeric_verifier'). Third, verification.criteria permits 'exact algebraic/numeric verification with zero approximation' as an alternative to a Lean 4 / Coq proof: as demonstrated in artifacts/verify_form_21119.py using exact permutation-group algebra, bounded exact checks over groups of order |G| < 60 pass 100% (8/8 groups solvable, 64/64 (G, pi) pairs possessing Hall pi-subgroups) before failing at |G|=60 (A5), and unconstrained parameter selection on A5 passes 6/8 prime subsets of {2,3,5} (including pi={2,3} with 5 Hall subgroups of order 12) while failing for pi={2,5} (order 20) and pi={3,5} (order 15).",
+    "proposed_fix": "Replace the boilerplate statement with the exact self-contained conjecture from doi:10.4171/rsmup/139-6, explicitly defining pi-quasi-F-groups, the formation F, the prime set pi, and all quantifiers (universal claim vs. counterexample existence). Remove the 'exact algebraic/numeric verification' fallback from tier1_formal criteria unless restricted strictly to verifying a finite counterexample predicate inside a formalized Lean 4 / Coq theorem, and implement a concrete verifier replacing verifiers/pending/form-21119."
+  },
+  "references": [
+    "https://doi.org/10.4171/rsmup/139-6"
+  ]
+}

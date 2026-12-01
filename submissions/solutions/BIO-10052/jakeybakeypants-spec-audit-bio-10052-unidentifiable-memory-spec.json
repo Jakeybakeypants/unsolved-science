@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-10052",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of BIO-10052 ('Learning and memory'): identifies four distinct defects including bundling four uncoupled cross-scale questions into one problem, misclassifying cognition and synaptic neurobiology under Microbiology, omitting all quantitative thresholds in the tier3_hybrid_lab criteria, and mathematical non-identifiability of candidate synaptic-tagging molecules from standard in-silico LTP screening.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-bio-10052-unidentifiable-memory-spec/verify_bio_10052.py",
+  "spec_issue": {
+    "loophole": "BIO-10052 exhibits four specification and verifiability loopholes. First, it bundles four distinct open-ended interrogatives spanning systems memory engrams, behavioral learning enhancement, cognitive taxonomy (explicit vs implicit memory), and molecular synaptic tagging without specifying whether solving one sub-question or all four satisfies the entry. Second, it misclassifies the problem under subfield 'Microbiology' (biology__microbiology) despite the Wikipedia anchor '#Cognition_and_psychology' and explicit references to cognitive memory and metazoan synapses. Third, verification.verifier_repo points to 'verifiers/pending/bio-10052' and verification.criteria provides zero quantitative metrics, effect-size bounds, model organisms, or multiple-testing controls, enabling trivial threshold-free screening hacks (in pure-noise null simulations across 50 candidates, ~50% show spurious positive learning gains up to ~0.77 SD). Fourth, the synaptic-tagging sub-question is mathematically non-identifiable from standard in-silico late-LTP screening alone: a cooperative dimeric tag (tau=90 min, Hill n=2, K=0.5) and a monomeric tag with half the lifetime (tau=45 min, Hill n=1, K=0.25) yield identical capture kinetics and late-LTP amplitudes (max abs difference 0.0 across all stimulation intervals 15-180 min).",
+    "proposed_fix": "Split BIO-10052 into separate, single-observable problems and reclassify under Neuroscience / Cognitive Biology (not Microbiology). For the synaptic tagging question, require orthogonal causal perturbation observables (e.g., pharmacological/genetic knock-in dissociation of tag lifetime tau vs stoichiometry n, plus sub-compartmental localization constraints) rather than macroscopic LTP rescue curves alone. For any learning-enhancement sub-problem, require pre-registered primary endpoints, minimum standardized effect sizes, sample-size power bounds, and family-wise error control in verification.criteria before deploying the verifier."
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_biology#Cognition_and_psychology"
+  ]
+}
