@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20580",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-20580 ('Some open problems in infinite group theory'): the catalog entry provides only a generic 144-character template from a plural-titled survey without selecting a concrete problem, pairs tier1_formal with an unimplemented exact_numeric_verifier, and allows bypassing formal proof via exact numeric checks that fail mathematically on infinite groups.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20580-infinite-group-numeric-mismatch/verify_form_20580.py",
+  "spec_issue": {
+    "loophole": "FORM-20580 has three severe specification loopholes. First, its title ('Some open problems in infinite group theory') refers to a multi-problem 2001 survey (DOI 10.21711/231766362001/rmc215) while its 144-character statement is pure catalog boilerplate naming zero groups, presentations, or target conjectures, allowing a solver to claim completion on any trivial sub-question. Second, verification mixes tier='tier1_formal' with adapter='exact_numeric_verifier' and a non-existent verifier_repo='verifiers/pending/form-20580'. Third, verification.criteria uses a disjunctive escape hatch ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'), which allows bypassing Lean 4 / Coq theorem proving entirely using finite exact numeric verification. As proved in the accompanying repro script, finite exact numeric verification is fundamentally unsound for infinite group theory: (a) in the non-residually-finite infinite Baumslag-Solitar group BS(2,3), the commutator u = [a*b*a^-1, b] evaluates to 1 in 100% of finite homomorphisms (including non-abelian images in S_5 and Aff(Z/mZ)), yet Britton's Lemma proves u != 1 in BS(2,3); (b) Higman's infinite group H collapses to 0 non-trivial homomorphisms across all finite groups tested; and (c) bounded-order finite checks satisfy false universal identities such as x^lcm(1..N) = 1 at 100% pass rate.",
+    "proposed_fix": "Replace the generic boilerplate with a single, self-contained, unambiguously stated open conjecture extracted from DOI 10.21711/231766362001/rmc215 (including exact definitions of the infinite group class and predicate). For tier1_formal, remove adapter='exact_numeric_verifier' and remove the 'or exact algebraic/numeric verification' escape hatch from verification.criteria, requiring a verified Lean 4 or Coq formal proof (with zero sorry/admit axioms) rather than finite numeric checks."
+  },
+  "references": [
+    "https://doi.org/10.21711/231766362001/rmc215"
+  ]
+}

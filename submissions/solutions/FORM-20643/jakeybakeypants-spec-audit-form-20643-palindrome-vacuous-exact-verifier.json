@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20643",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-20643 (Open Problems Related to Palindrome Recognition). The entry has no concrete mathematical claim, a self-referential yes/no title, and a tier1_formal/exact_numeric_verifier pairing whose criteria accept any exact finite check. The repro shows that an exhaustive check up to length 12 passes, and that one-tape TM and RAM costs differ (quadratic vs linear), so the unspecified model makes the problem unidentifiable.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20643-palindrome-vacuous-exact-verifier/verify_form_20643.py",
+  "spec_issue": {
+    "loophole": "FORM-20643 has no formal target. The title 'Are There Open Problems Related to Palindrome Recognition?' is self-referential and trivially answered 'yes', and the statement is a generic catalog template that names no theorem, bound, instance family or computational model. The criteria ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation') are mismatched with the exact_numeric_verifier adapter, since nothing numeric is defined to check. Any exactly true finite computation therefore satisfies the literal criteria. The repro (verify_form_20643.py) runs a mock verifier that accepts an exhaustive check of a palindrome recognizer on all 8191 binary strings of length up to 12 with zero approximation, even though this says nothing about any open problem. The cost of 'palindrome recognition' is also model-dependent and unspecified. A one-tape Turing machine needs about n^2/4 head moves (ratio steps/n^2 stabilizes near 0.25 for n=50 to 800), while a RAM two-pointer scan needs exactly n//2 comparisons. Both 'linear' and 'quadratic' claims are exactly verifiable and contradictory under the same title. The catalog also gives no distinction between recognition, online/streaming recognition, or palindromic-substring problems.",
+    "proposed_fix": "Replace the entry with one precisely stated open problem from the source paper (W2578278707). Fix the computational model (e.g. multitape TM, real-time, streaming with space bound s), the input alphabet and the target bound (for example, a specific lower or upper bound on time or space). Give a machine-checkable certificate format, either a Lean 4 theorem statement to be proved or a schema for exact counterexample/witness data. State that finite exhaustive checks and model-specific instance counts do not count as solutions. Drop the self-referential title and the generic template statement."
+  },
+  "references": [
+    "https://openalex.org/W2578278707"
+  ]
+}

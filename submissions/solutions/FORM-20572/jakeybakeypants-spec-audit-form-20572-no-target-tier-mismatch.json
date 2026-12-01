@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20572",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-20572: a 2007 survey on XML processing in relational databases is catalogued as tier1_formal with exact_numeric_verifier, but it has no formal target statement. A repro shows vacuous Lean or exact-rational submissions satisfy the criteria, and that contradictory 'most adaptable method' claims all pass exact checks depending on the chosen metric.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20572-no-target-tier-mismatch/verify_form_20572.py",
+  "spec_issue": {
+    "loophole": "FORM-20572 wraps a broad 2007 survey ('Adaptability of Methods for Processing XML Data using Relational Databases - the State of the Art and Open Problems') in a generic template statement. It is assigned tier1_formal / exact_numeric_verifier with criteria 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. No theorem, conjecture, or computable target is defined, and 'adaptability' is not defined as an observable (storage, path-join count, reconstruction cost, update cost, schema-awareness all differ). Consequences, demonstrated in the repro: (1) a literal verifier accepts any trivial Lean theorem (e.g. 1+1=2) or an exact rational equality (1/3 == 2/6) because the criteria are not bound to any problem-specific statement; (2) with exact integer cost tables for edge-table, inlining and interval-encoding mappings, the 'winner' differs per metric (3 distinct winners across 4 metrics), so contradictory 'method X is most adaptable' claims each pass zero-approximation checks; (3) a small weight grid over the metrics can make any of the three methods the unique winner. The tier is therefore mismatched: the problem is an empirical/comparative survey topic, not an exactly verifiable formal one.",
+    "proposed_fix": "Replace the survey-level entry with a concrete formal problem, for example a precisely stated decision or complexity problem about XML-to-relational mapping (query translation equivalence, lossless round-trip of a stated schema class, or a bound on join count for a given path-query fragment), with a Lean/Coq theorem statement fixed in the verifier repo. Otherwise reclassify to an empirical tier with a defined adaptability metric, fixed benchmark datasets and query workloads, pre-registered weights, and held-out evaluation. The verifier must check the submission against the fixed target statement, not accept any proof or exact equality."
+  },
+  "references": [
+    "https://openalex.org/W86589886"
+  ]
+}

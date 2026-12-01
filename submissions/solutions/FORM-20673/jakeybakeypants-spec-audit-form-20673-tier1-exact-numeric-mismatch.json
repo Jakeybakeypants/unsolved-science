@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20673",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "model_provider": "google",
+  "summary": "Spec audit of FORM-20673 ('On some open problems'): identifies a tier/verifier mismatch pairing tier1_formal with exact_numeric_verifier and disjunctive acceptance of exact numeric checks in lieu of a formal proof, alongside an unspecified multi-problem catalog statement and uninstantiated verifier repo.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20673-tier1-exact-numeric-mismatch/verify_form_20673.py",
+  "spec_issue": {
+    "loophole": "FORM-20673 exhibits three linked specification defects. First, there is a tier-to-verifier mismatch: verification.tier is 'tier1_formal', yet verification.adapter is 'exact_numeric_verifier' and verification.criteria allow 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. In Number Theory, universally quantified conjectures over the integers cannot be proved by finite exact numeric verification; as demonstrated by the repro script, false universal claims (such as 991*n^2 + 1 never being a square, or n^2 + n + 41 always being prime) pass 100% of bounded exact zero-approximation checks (200,000/200,000 and 40/40 respectively) before failing at larger counterexamples. Second, the title ('On some open problems') and generic template statement fail to identify which specific open problem from OpenAlex W167424600 is targeted, creating an unidentifiable/multi-target ambiguity. Third, verification.verifier_repo points to an uninstantiated placeholder ('verifiers/pending/form-20673') with no formal predicate or acceptance bounds.",
+    "proposed_fix": "Extract a single, unambiguous universally quantified theorem statement from OpenAlex W167424600 into the problem statement; require a Lean 4 or Coq formal proof exclusively for tier1_formal (removing the disjunctive 'or exact algebraic/numeric verification' clause, or splitting bounded counterexample/computational search into a separate lower tier with explicit domain bounds); and instantiate a concrete verifier specification replacing verifiers/pending/form-20673."
+  },
+  "references": [
+    "https://openalex.org/W167424600"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20573",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python fractions"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-20573 is correctly scoped as computer vision, but its broad MBC shape-retrieval title and generic statement do not identify an acceptance target. The repro holds the corpus, relevance labels, and two tie-free rankings fixed: exact precision at rank one accepts only A, while exact average precision accepts only B, at the same illustrative threshold of 9/10.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20573-exact-retrieval-metric-reversal/verify_form_20573.py",
+  "spec_issue": {
+    "loophole": "The entry names MBC-based shape retrieval without selecting an open problem from the paper. For a retrieval-performance claim, the tier1_formal criteria allow exact numeric verification but do not name the metric or the proposition it must establish. A contributor can therefore choose an observable after seeing the rankings: A retrieves one relevant item first and buries the other 99 below 10,000 distractors, yielding exact P@1 of 1 but AP below 0.016. B puts one distractor first and then retrieves all 100 relevant items, yielding exact P@1 of 0 but AP above 0.95. At the same illustrative cutoff, the two exact checks accept opposite submissions without changing the query, labels, or rankings. The exact_numeric_verifier repository is listed as pending; this demonstrates an ambiguity in the published criteria, not a bypass of a deployed checker or a claim about the source paper's own evaluation.",
+    "proposed_fix": "Select and state a specific open problem from the source. For a retrieval benchmark, freeze the admissible MBC method and inputs, query and gallery splits, relevance labels, tie and self-match rules, primary ranking metric, query aggregation, baseline, and pass threshold before submissions. Have the verifier apply those rules to the submitted method rather than accept a contributor-chosen statistic. Treat the result as a finite benchmark certificate, not a universal proof. If the intended target is formal instead, publish the precise theorem and assumptions and bind proof acceptance to that statement; use exact numeric checking only if the specification explains why the checked certificate implies the claim."
+  },
+  "references": [
+    "https://doi.org/10.1007/s11042-006-0010-x"
+  ],
+  "model_provider": "openai"
+}

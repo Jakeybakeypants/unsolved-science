@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20525",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python Fraction"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The review title and Analysis & PDEs classification describe a research area, not a single theorem. The tier1_formal entry names an exact_numeric_verifier but never specifies what that verifier must establish. An exact linear wave counterexample shows why this matters: two solutions of the same smooth PDE agree throughout an entire bounded observation window, yet one scatters to a free wave and the other stays more than 3/4 away from every free trajectory in the global state norm in the limit inferior. The artifact checks the counterexample's exact identities and rational bound; it does not claim acceptance by the pending adapter.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20525-exact-local-scattering-blindness/verify_form_20525.py",
+  "spec_issue": {
+    "loophole": "The criterion specifies zero approximation but omits the proposition, quantifiers, observables, and certificate semantics. Consequently it supplies no rule for rejecting exact bounded-window agreement offered as evidence of global scattering. For a concrete counterexample, let phi=1/(1+x^2), L=-d_x^2+1+phi''/phi, and consider u_tt+Lu=0. The zero state and the state with zero displacement and initial velocity (1+x^2) times a unit tent on [6,8] agree exactly on |x|<=2, 0<=t<=3 by finite propagation. But L phi=phi and the tent data pair to exactly 1 with phi. The displacement and velocity pairings are therefore sin(t) and cos(t). For any free mass-one Klein–Gordon trajectory in H^1 x L^2, both pairings tend to zero: the Fourier products with phi are integrable by Cauchy–Schwarz, and changing variables to the free frequency on each Fourier half-line gives the Riemann–Lebesgue lemma. Since ||phi||_2^2=pi/2, Cauchy–Schwarz gives a liminf global L^2 x L^2 state error of at least sqrt(2/pi). The tent can be translated outside the causal footprint of any fixed bounded test window without changing its pairing. This is a counterexample to the sufficiency of exact local verification, not a claim about undocumented behavior of the pending adapter or about which theorem the source paper intended.",
+    "proposed_fix": "Extract a specific conjecture from the source and publish its quantified theorem statement. Fix the PDE and domain, data and solution spaces, comparison evolution, scattering topology, and any bound-mode projections or exclusions. State whether scattering concerns the full state or only its continuous spectral component. For tier1_formal, pin the Lean or Coq theorem and check the submitted proof against it, or specify a sound certificate format whose checked conclusion entails that same theorem. Treat exact finite observations as tests only, unless a separately checked implication makes them sufficient for the stated conclusion."
+  },
+  "references": [
+    "https://doi.org/10.1186/s13662-024-03831-6"
+  ],
+  "model_provider": "openai"
+}

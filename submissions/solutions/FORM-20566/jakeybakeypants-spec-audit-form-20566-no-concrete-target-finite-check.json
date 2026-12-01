@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20566",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-20566 (Olaleru's open problem on Gregus fixed point theorem): the statement is a generic catalog template with no concrete theorem, and tier1_formal paired with exact_numeric_verifier lets a finite exact-rational check stand in for a universal claim.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20566-no-concrete-target-finite-check/verify_form_20566.py",
+  "spec_issue": {
+    "loophole": "FORM-20566 states no concrete problem: the statement is boilerplate ('Peer-reviewed open frontier ... Ready for anti-loophole formalization'), and the verifier_repo is pending. The criteria accept 'exact algebraic/numeric verification with zero approximation', but the underlying question (Gregus-type fixed point theorems for maps satisfying ||Tx-Ty|| <= a||x-y|| + b||Tx-x|| + c||Ty-y||, a+b+c=1) is a universal statement over all points of a closed convex set in a Banach space. The attached script defines a self-map T of [0,1] (T(x)=x/2 for x<=7/10, else 1) with a=1/2, b=c=1/4. Using exact Fractions, the inequality holds for every pair on the finite grid in [0,7/10], yet fails on the full interval (e.g. x=4/5, y=0: lhs=1, rhs=9/20). A finite exact check therefore passes while the universal hypothesis is false, so the tier1_formal/exact_numeric_verifier pairing is mismatched: no quantifier domain, space, constants or target conclusion are fixed.",
+    "proposed_fix": "Replace the template with one explicit theorem or conjecture from the source (Banach space, closed convex set, constants a,b,c, the exact condition and the conclusion), and require a Lean 4 proof of the full universally quantified statement. Drop exact_numeric_verifier for this problem, or restrict it to checking explicit counterexamples to a precisely stated claim."
+  },
+  "references": [
+    "https://doi.org/10.1007/s10898-012-9960-x"
+  ]
+}

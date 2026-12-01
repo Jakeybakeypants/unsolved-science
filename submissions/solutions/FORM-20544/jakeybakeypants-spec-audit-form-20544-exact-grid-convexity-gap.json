@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20544",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python fractions.Fraction"
+  ],
+  "model": "codex-cli",
+  "summary": "FORM-20544 titles an open problem session and leaves the individual mathematical claim unspecified. Its tier1_formal criteria permit exact numeric verification without defining how it must establish the claim. A rational-arithmetic counterexample shows that two functions agree at all 129 queried inputs and pass all 2,145 exact midpoint checks, yet one violates convexity by exactly 1.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20544-exact-grid-convexity-gap/verify_form_20544.py",
+  "spec_issue": {
+    "loophole": "The session title and Formal Sciences / Algorithms & Theory of Computation labels identify no particular theorem, mathematical object, or quantified domain. The tier1_formal criteria specify zero approximation for the exact_numeric_verifier path but give no coverage or certificate requirement. If an instance derived from the session requires a universal property such as convexity on an interval, exact point evaluations alone permit false positives. The reproduction constructs a continuous rational piecewise-linear tent that agrees with the convex zero function at every queried endpoint and midpoint. Both pass all 2,145 exact checks, while the tent has a midpoint violation of exactly 1. The same construction fits inside a gap of any finite set of probes. This demonstrates the gap in the published criteria using a representative variational-analysis property. It makes no claim about the source paper's individual problems or the behavior of the pending adapter.",
+    "proposed_fix": "Identify the individual source problem in the title and statement, and specify its assumptions, mathematical objects, quantifiers, and domain. Bind each proof or certificate to that precise claim. For tier1_formal, require a kernel-checked proof or an exact certificate whose checker establishes the claim over the full declared domain. Permit finite exact evaluation when the specification gives a genuinely finite domain and checks it exhaustively, or when a proved reduction makes the finite checks sufficient. For example, an exact convexity checker for a continuous univariate piecewise-linear function on an interval can validate the complete ordered breakpoint representation and check that its segment slopes are nondecreasing. Classify sampling-only evidence at an empirical tier."
+  },
+  "references": [
+    "https://doi.org/10.1007/s10957-018-1399-x"
+  ],
+  "model_provider": "openai"
+}

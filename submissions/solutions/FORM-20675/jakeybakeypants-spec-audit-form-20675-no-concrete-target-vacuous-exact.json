@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20675",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-20675 (DOI 10.1080/10236190008808225, 'Progress report on open problems and conjectures', Dynamical Systems): the statement is a catalog template naming no concrete conjecture or target, while the tier1_formal / exact_numeric_verifier criteria accept any exact result, so the problem is vacuous and unverifiable as specified.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "FORM-20675 names no concrete mathematical target. The statement is a generic template ('Peer-reviewed open frontier ... Ready for anti-loophole formalization'), and the title is a progress report covering many unspecified open problems and conjectures. The verification criteria ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation') do not bind a submission to any specific claim, and verifier_repo points to a pending placeholder. Any exactly true identity (e.g. the logistic map 4x(1-x) fixing 3/4 in rational arithmetic) is accepted, so the exact verifier is vacuous. The criteria also mix two non-equivalent evidence types (formal proof vs numeric check) under a single tier1_formal/exact_numeric_verifier label, and 'exact numeric' is ill-defined for a problem on difference equations and dynamics where conjectures concern asymptotic behavior. The attached repro demonstrates acceptance of trivial and unrelated exact payloads.",
+    "proposed_fix": "Select one specific conjecture from the source paper and state it formally (explicit recurrence or map, parameters, and the exact claim, e.g. global asymptotic stability of a given equilibrium). Provide a verifier that checks a Lean 4 proof against a fixed theorem statement, or an exact rational counterexample check for that statement. Split the entry into one problem per conjecture, and drop the either/or criteria wording."
+  },
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20675-no-concrete-target-vacuous-exact/verify_form_20675.py",
+  "references": [
+    "https://doi.org/10.1080/10236190008808225"
+  ]
+}

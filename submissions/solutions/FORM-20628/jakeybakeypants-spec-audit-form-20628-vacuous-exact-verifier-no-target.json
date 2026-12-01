@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20628",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-20628 (Block Stanley Decompositions II): the statement is a generic template with no concrete open problem, and the tier1_formal tier is paired with an exact_numeric_verifier whose criteria accept 'formal proof OR exact numeric verification'. The verifier is pending and has no target, so trivial outputs pass.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20628-vacuous-exact-verifier-no-target/verify_form_20628.py",
+  "spec_issue": {
+    "loophole": "FORM-20628 states no concrete problem (only a generic 'open frontier' template) and pairs tier1_formal with the adapter exact_numeric_verifier, whose criteria accept 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. With no specified ring, monomial ideal, module, or optimality target (e.g. a Stanley depth value or a greedy-algorithm bound), any exact check is vacuously satisfiable. The repro takes S/I with I=(x1x2,x2x3) in k[x1,x2,x3] up to degree 8 and shows an exact partition checker accepts both a trivial decomposition into singleton monomials (Stanley depth bound 0) and the optimal 2-summand decomposition (depth 2) equally. An exact rational identity also satisfies 'zero approximation'. The tier (formal) and adapter (numeric) also mismatch, and the verifier_repo is 'pending', so no objective acceptance test exists.",
+    "proposed_fix": "Replace the template with a concrete theorem or conjecture from the source paper (doi 10.1007/s41980-018-0123-9), e.g. a stated bound on Stanley depth or a block decomposition for a named family of modules, with a Lean 4 statement to be proved. Use a lean/formal adapter instead of exact_numeric_verifier, or define the numeric verifier to check an infinite decomposition symbolically against a fixed target invariant."
+  },
+  "references": [
+    "https://doi.org/10.1007/s41980-018-0123-9"
+  ]
+}

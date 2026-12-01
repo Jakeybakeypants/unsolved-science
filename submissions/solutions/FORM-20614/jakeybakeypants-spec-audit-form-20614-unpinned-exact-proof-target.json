@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20614",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python exact rational arithmetic"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-20614 requires exact verification but does not pin the proposition to verify. The repro proves two finite claims exhaustively with exact rational arithmetic; one fails the corresponding universal claim at the first omitted input. This demonstrates why checking exactness cannot substitute for checking that the submission proves the catalog's intended theorem.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20614-unpinned-exact-proof-target/verify_form_20614.py",
+  "spec_issue": {
+    "loophole": "The title refers to an article about a cited open problem, but does not state the problem. The Formal Sciences / Mathematics / Analysis & PDEs classification and the catalog statement supply no hypotheses, quantifiers, domains, or conclusion. The prompt hint asks contributors to extract the target themselves. The tier1_formal criteria permit either Lean/Coq or exact algebraic/numeric verification, but neither route specifies how to bind the checked claim to a maintainer-approved theorem. The exact_numeric_verifier adapter is listed at a pending path, so the repro does not claim a live verifier bypass or purport to reproduce the source theorem. It demonstrates goal substitution at the specification level: a degree-64 rational polynomial and the zero polynomial both pass an exhaustive, zero-approximation proof of vanishing on the declared domain {0,...,63}; the former equals 1 at 64 and 65 at 65. The finite certificate is valid for its own proposition, not merely a noisy estimate. A criterion that checks only exactness cannot distinguish proof of a weakened extraction from proof of the intended claim.",
+    "proposed_fix": "Identify the precise question or theorem in the cited source and make its assumptions, quantifiers, domains, and conclusion part of the catalog entry. Clarify whether the task is to formalize the cited paper's result or resolve a specified question that remains open. Pin a versioned canonical formal statement and check that the submitted theorem has that statement under the approved definitions and axioms. For the exact numeric route, publish a certificate format and a verifier that checks implication of the same canonical claim. Accept finite exhaustive certificates only when the target domain is finite or a checked reduction establishes completeness; otherwise treat exact finite checks as partial evidence, not tier1_formal completion."
+  },
+  "references": [
+    "https://doi.org/10.3233/jifs-222637"
+  ],
+  "model_provider": "openai"
+}

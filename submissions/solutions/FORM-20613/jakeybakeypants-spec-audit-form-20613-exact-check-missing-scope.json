@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20613",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-20613 requires exact verification but does not bind an artifact to a particular theorem or quantifier scope. The repro gives an enumerative claim that passes all 65 exact prefix checks, fails at the next index, and undercounts by over 99 percent at n=256.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20613-exact-check-missing-scope/verify_form_20613.py",
+  "spec_issue": {
+    "loophole": "The Formal Sciences / Combinatorics & Discrete Mathematics classification fits the title, but the title names three open problems while the statement defines none of their acceptance targets. The tier1_formal entry permits an exact_numeric_verifier route and requires zero approximation, but does not say which proposition an artifact must establish, whether credit requires one or all three, or what makes an exact finite computation sufficient. The repro demonstrates the resulting scope ambiguity with two genuine counting observables: unrestricted compositions of n and compositions of n into at most 64 parts. Their counts agree exactly for n=0 through 64; at n=65 the latter excludes the all-ones composition, and at n=256 it excludes over 99 percent of the unrestricted class. The construction works for any positive cutoff by setting the part bound to that cutoff. A finite equality certificate is true and reproducible, but cannot certify the corresponding universal equality. The composition example is a witness to the missing acceptance constraint, not a claim about a theorem in the cited paper or about what the pending adapter accepts.",
+    "proposed_fix": "Give each of the three source problems a stable ID and a self-contained proposition specifying the counted objects, parameters, quantifiers, and any equivalence conventions. State whether a submission resolves one subproblem or the whole entry. Bind each accepted proof or certificate to the corresponding canonical proposition. Permit exact enumeration as a resolution only when the proposition is finite and the verifier checks complete coverage, or when a checked completeness argument proves that the computations imply the full proposition. Otherwise treat finite checks as partial evidence, not tier1_formal resolution."
+  },
+  "references": [
+    "https://doi.org/10.26855/jamc.2023.03.004"
+  ],
+  "model_provider": "openai"
+}

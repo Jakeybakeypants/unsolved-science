@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20576",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of FORM-20576 ('Open problems related to the p-Laplacian'): identifies a tier1_formal vs exact_numeric_verifier mismatch, an unimplemented pending verifier repo, a generic boilerplate statement lacking any concrete conjecture or domain/exponent bounds, and a two-sided numerical verification flaw where trivial rational functions achieve zero residual while genuine p-Laplacian eigenvalues are transcendental and incur non-zero IEEE-754 truncation error.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20576-p-laplacian-tier-verifier-gap/verify_form_20576.py",
+  "spec_issue": {
+    "loophole": "FORM-20576 exhibits four compounding specification defects. First, verification.tier is set to 'tier1_formal' while verification.adapter is 'exact_numeric_verifier' and verification.verifier_repo points to an unimplemented placeholder ('verifiers/pending/form-20576'). Second, the criteria string introduces an OR-branch ('Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'), allowing numeric claims to bypass formal theorem proving. Third, the statement is generic OpenAlex boilerplate paired with a plural survey title ('Open problems related to the p-Laplacian') without specifying a concrete conjecture, spatial dimension N, domain Omega, boundary conditions, or exponent range for p. Fourth, as demonstrated quantitatively in artifacts/verify_form_20576.py, without parameter and theorem bounds, trivial rational solutions (such as 2D p=2 harmonic polynomials or 1D affine p-harmonic functions u(x)=3x+5) achieve an exact Fraction(0,1) PDE residual with zero approximation, whereas genuine non-trivial p-Laplacian observables such as the 1D first Dirichlet eigenvalue lambda_1(p) = (p-1)*(pi/(p*sin(pi/p)))^p for p in {3,5,7} are transcendental and exhibit non-zero IEEE-754 float64 truncation error (~1e-15), making literal 'zero approximation' numeric verification simultaneously gameable on trivial instances and impossible on genuine ones.",
+    "proposed_fix": "Extract a single concrete, self-contained open conjecture from the 2004 p-Laplacian source paper (specifying exact domain Omega, dimension N, boundary conditions, and exponent range p), align verification.tier ('tier1_formal') with a Lean 4 / Coq proof adapter (removing the ambiguous numeric OR-branch, or splitting numerical benchmarks into a separate bounded-tolerance tier with explicit error thresholds and non-triviality constraints), and implement the corresponding verifier repository before accepting submissions."
+  },
+  "references": [
+    "https://openalex.org/W42261774"
+  ],
+  "model_provider": "google"
+}

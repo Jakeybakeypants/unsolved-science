@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20620",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "The exact verification criterion does not specify whether it must certify one oscillatory solution or a theorem about all admissible solutions. The artifact gives a single first-order neutral delay equation with an exactly certified oscillatory solution and a strictly positive solution. These two claims therefore differ even with zero approximation.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20620-exact-witness-quantifier-gap/verify_form_20620.py",
+  "spec_issue": {
+    "loophole": "The title and mathematical classification identify an analysis topic, but the catalog statement does not state an equation, an admissible solution class, or a target proposition. The tier1_formal criterion allows an exact_numeric_verifier path without specifying what proposition its certificate must imply. The repro uses the standard neutral delay equation (x(t)-p x(t-1))' + q x(t-1)=0 with 0<p<1 and q>0. For the same fixed coefficients and smooth histories, it verifies a zero characteristic residual for an oscillatory mode and 1,000 exact sign changes from a sequence that continues indefinitely. Rational bounds also certify a real characteristic root, yielding an everywhere positive solution. Thus a numerically exact certificate can establish even infinitely many sign changes of one genuine solution while the universal oscillation claim is false for that equation. This demonstrates ambiguity in the written acceptance contract, not a bypass of a deployed verifier or a counterexample to the source paper's unstated hypotheses.",
+    "proposed_fix": "Extract the precise open proposition from the cited source and publish it as the acceptance target. Specify the equation, coefficient and delay hypotheses, admissible histories, solution regularity, the definition of oscillation, and all quantifiers over coefficients and solutions. Keep tier1_formal for a kernel-checked proof of that proposition or an exact certificate whose checked soundness theorem implies it. Do not treat characteristic residuals or sign changes of a selected trajectory as certification of a universal claim. If such checks are useful, publish them as separately scoped milestones."
+  },
+  "references": [
+    "https://doi.org/10.1155/2020/9383481"
+  ],
+  "model_provider": "openai"
+}

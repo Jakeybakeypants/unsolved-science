@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20550",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "Exact counterexample to design-independent variance-component identifiability in a Gaussian mixed-effects model: two distinct variance splits induce identical observation laws at every singleton sample size and force worst-case mean squared error of at least 1 for the random-intercept variance. Two observations per group identify the split through within-group covariance.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20550-singleton-variance-aliasing/verify_form_20550.py",
+  "spec_issue": {
+    "loophole": "The title and Probability Theory classification are consistent with a broad mixed-effects topic, but the statement fixes no theorem, estimand, or sequence of sampling designs. This omission changes the truth of a natural asymptotic claim. In a Gaussian random-intercept model with independent groups and residuals, variance pairs (1,3) and (3,1) give exactly the same observed law for every sample size when each group has one observation. No estimator can be consistent for the random-intercept variance at both points. With two observations per group and an increasing number of independent groups, within-group covariance identifies the random-intercept variance, and empirical covariance consistently estimates it. An exact proof for the replicated design would satisfy the advertised proof format without resolving whether singletons are in scope. The tier1_formal criteria and exact_numeric_verifier adapter specify a proof or computation format, but no target theorem or certificate semantics that bind these assumptions. This is a specification counterexample, not a claimed acceptance by the pending verifier.",
+    "proposed_fix": "State one source-grounded target theorem with the model, estimand, admissible group-size sequences, parameter space, and convergence quantifiers. For a variance-component consistency target, require a design with enough independent replicated groups and an identifiable covariance map, or explicitly limit singleton designs to the identifiable sum of variances. Bind tier1_formal acceptance to a checked theorem statement with those hypotheses. If the numeric adapter is retained, specify a sound exact certificate and explain how checking it entails the stated theorem; exact checks at selected sample sizes are not a proof of an asymptotic claim."
+  },
+  "references": [
+    "https://openalex.org/W2725994749"
+  ],
+  "model_provider": "openai"
+}

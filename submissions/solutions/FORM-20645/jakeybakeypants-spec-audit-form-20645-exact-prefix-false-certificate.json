@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20645",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "Exact rational verification of arbitrarily large truncations can give zero checked residual even when the infinite nonlocal PDE has no solution in the intended norm. The repro demonstrates this failure for a system in the class named by the title and identifies the missing acceptance conditions; it does not claim a bypass of an implemented verifier or reproduce the source paper's equations.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20645-exact-prefix-false-certificate/verify_form_20645.py",
+  "spec_issue": {
+    "loophole": "The Formal Sciences / Analysis & PDEs classification fits the title, but the title names multiple open problems and the statement selects no theorem, solution space, or index-tail condition. The tier1_formal criteria permit exact algebraic/numeric verification through the pending exact_numeric_verifier without requiring a finite certificate to imply the infinite claim. As a countermodel to that acceptance rule, on the unit periodic interval take -d/dx[(1+u_n^2) d u_n/dx] + u_n - integral(u_{n+1}) = 1/n for all n >= 1. Imposing u_{N+1}=0 gives constant rational profiles u_n = sum_{j=n}^N 1/j with exactly zero residual in every checked equation. After zero extension the full squared residual is less than 1/N, yet the profiles' norms diverge. Integrating the infinite equations forces m_{n+1}=m_n-1/n, so the means diverge and no solution belongs to ell^2(L^2). The same recurrence with m_1=0 gives a smooth componentwise solution if no index summability is required. Thus even exact componentwise satisfaction does not settle existence until the solution space is specified. This is a gap in the published criteria, not a claim about what the pending adapter actually accepts.",
+    "proposed_fix": "Extract a specific theorem from the source and state the equations, data, boundary conditions, quantifiers, solution concept, sequence space, and required index-tail behavior. Retain tier1_formal only for a machine-checked proof of that theorem or an exact certificate with a proved soundness implication covering all indices and the stated space. If using truncations, require a justified passage to the limit, including the necessary uniform bounds or compactness and convergence of the nonlocal terms. Otherwise publish exact finite-truncation checks as separate milestones, not as verification of the infinite theorem."
+  },
+  "references": [
+    "https://openalex.org/W1227083420"
+  ],
+  "model_provider": "openai"
+}

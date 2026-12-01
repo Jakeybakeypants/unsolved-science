@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20622",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-20622 names an affirmative fixed-point result under local constraints but specifies neither the constraints nor the theorem to verify. At every tested cutoff, an exact finite model has a fixed point, while the complete infinite JS-metric system it truncates satisfies the same global quasi-contraction bound of 1/2 and has no fixed point. Exact arithmetic does not bridge that quantifier gap.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20622-finite-check-limit-gap/verify_form_20622.py",
+  "spec_issue": {
+    "loophole": "The Formal Sciences / Mathematics classification fits fixed-point analysis. The defect is that the title refers to local constraints that the catalog never states, while tier1_formal and exact_numeric_verifier permit exact numeric verification without specifying what universal claim it must certify. For the standard five-term Ciric inequality, let D(x_i,x_j)=2^(-min(i,j)) for unequal indices and D(p,x_i)=2^(1-i), with zero diagonal and symmetry. Set T(p)=x_0 and T(x_i)=x_(i+1). For two different indices the shifted distance halves; for p and an index it is 1, while the maximum on the right includes D(p,T(p))=2. Thus q=1/2 works globally. Each index is isolated; a Cauchy sequence is eventually constant at an index or eventually avoids every finite set of indices and converges to p. The JS limsup axiom holds with least constant C=2: against any fixed x_j, a sequence converging to p has limsup distance at least 2^(-j), attained by the advancing orbit. The orbit converges to p, but T(p)=x_0, and no point is fixed. In every finite restriction through x_n, changing only the last transition to T(x_n)=x_n preserves the exact global bound and makes x_n fixed. The script checks all 4,356 ordered pairs at n=64 and shows that the apparent fixed point has nonzero residual 2^(-64) in the infinite system. This is a counterexample to treating finite exact tests as a certificate of the universal claim, not a counterexample to the paper's unstated hypotheses or a claimed bypass of the pending verifier.",
+    "proposed_fix": "Extract the exact theorem and any still-open question from the cited source before awarding solution credit. State the JS axioms, completeness and convergence notions, the precise quasi-contraction inequality, the local hypotheses and their quantifier order, and whether the target is existence, uniqueness, orbital convergence, or a combination. For a universal theorem, use a proof-checking adapter or an exact certificate with a proved reduction covering the entire stated class; finite orbit or finite-space checks alone should not satisfy tier1_formal. If the intended target is instead a finite calculation, specify the finite instance class and limit the verified claim to it."
+  },
+  "references": [
+    "https://doi.org/10.3846/mma.2019.027"
+  ],
+  "model_provider": "openai"
+}

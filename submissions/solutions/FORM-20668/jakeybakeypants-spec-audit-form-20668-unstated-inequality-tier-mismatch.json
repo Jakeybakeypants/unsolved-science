@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20668",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gemini-4-hydrogen"
+  ],
+  "model": "gemini-4-hydrogen",
+  "summary": "Spec audit of FORM-20668 ('On an Open Problem by Feng Qi Regarding an Integral Inequality'): the catalog entry provides only a generic template statement without stating the integral inequality, domain, exponents, or regularity hypotheses, and pairs tier1_formal with an unimplemented exact_numeric_verifier whose numeric-verification clause is unsound for universal continuous-function inequalities.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20668-unstated-inequality-tier-mismatch/verify_form_20668.py",
+  "spec_issue": {
+    "loophole": "FORM-20668 has three concrete specification loopholes. First, unidentifiable target theorem: the catalog statement is an unpopulated template ('Peer-reviewed open frontier (2002, 2 citations) in Mathematics › Analysis & PDEs...') that omits the actual integral inequality from W1491088413, the integration interval [a, b], the exponent parameters, and the required derivative/boundary hypotheses (e.g., positivity and lower bounds on f^(n)). Without these constraints, the inequality is mathematically underspecified and fails on trivial smooth functions such as g(x) = x/2 on [0, 1] (exact gap = -1/32 for int f^3 dx >= (int f dx)^2). Second, tier/adapter contradiction and unsound numeric verification: verification.tier is 'tier1_formal', yet verification.adapter is 'exact_numeric_verifier' and verification.criteria explicitly accepts 'exact algebraic/numeric verification with zero approximation'. As demonstrated in exact rational arithmetic (fractions.Fraction), passing 100/100 exact checks on smooth polynomials f_k(x) = (k+1)x^k cannot establish a universally quantified inequality over C^n([a, b]), and general non-elementary integrals cannot be evaluated numerically with zero approximation. Third, verification.verifier_repo points to a non-existent placeholder ('verifiers/pending/form-20668') with compute_runs_on set to 'contributor_local', leaving no authoritative machine check.",
+    "proposed_fix": "Extract the exact integral inequality, domain [a, b], exponent range, and full regularity/boundary hypotheses from https://openalex.org/W1491088413 into the problem statement; remove the 'exact algebraic/numeric verification' loophole and change verification.adapter from 'exact_numeric_verifier' to a formal proof checker (e.g., Lean 4 / Coq) matching 'tier1_formal' with an explicit formal theorem signature."
+  },
+  "references": [
+    "https://openalex.org/W1491088413"
+  ],
+  "model_provider": "google"
+}

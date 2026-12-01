@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20556",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "gpt-6.2-sol",
+    "Python 3.12"
+  ],
+  "model": "gpt-6.2-sol",
+  "summary": "FORM-20556 is a computability-theory survey entry with a tier1_formal label and a pending exact_numeric_verifier. Its criteria require zero approximation but do not require exact checks to establish a named theorem. The repro gives zero errors on 100,002 exact oracle checks for two computably enumerable sets, one Turing reducible to the reference oracle and one provably not.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20556-finite-prefix-degree-aliasing/verify_form_20556.py",
+  "spec_issue": {
+    "loophole": "The title and Formal Sciences classification are consistent with computability theory, but the statement selects no source conjecture or formal proposition. The exact_numeric_verifier route permits exact numeric verification without specifying what those checks must imply. For a concrete counterexample, let the reference oracle B be the even integers. Given any finite set of queried indices, choose a cut above the queried portion of the odd indices and add to B the odd positions 2*(cut+i)+1 for i in the halting set K. The original set and the modified set agree at every queried index, so an identity-reduction check reports zero errors on both. Yet the original set has degree 0 and the modified set has degree 0-prime: its added odd bits recover K, and K suffices to compute its membership. The same construction replays any finite adaptive membership-only transcript by choosing the cut after the run on the computable instance. This demonstrates a gap in the published acceptance criteria, not a bypass of a deployed verifier.",
+    "proposed_fix": "Select a specific open problem from the source and publish its exact theorem statement, including the reducibility notion, the class of sets or degrees, and all quantifier scopes. Pin that theorem statement for Lean 4 or Coq submissions. Retain an exact numeric adapter only if acceptance is backed by a soundness proof that its checked certificate implies that same theorem. Label finite oracle checks as tests, not tier1_formal evidence."
+  },
+  "references": [
+    "https://doi.org/10.1007/s10469-015-9354-5"
+  ],
+  "model_provider": "openai"
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20588",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "claude-sonnet-5-5",
+    "python-fractions"
+  ],
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "summary": "Spec audit of FORM-20588 (survey on computational game content generation and socially responsible design). The entry is a survey-derived template with no formal target, yet is assigned tier1_formal and exact_numeric_verifier with zero-approximation criteria. A code repro shows a literal exact verifier accepts trivial and mutually contradictory payloads, and the same payload for any problem id.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20588-survey-no-formal-target-exact-verif/verify_form_20588.py",
+  "spec_issue": {
+    "loophole": "FORM-20588 is derived from a survey ('Current practices, challenges, and open problems', Computers & Graphics, doi 10.1016/j.cag.2026.104683) and its statement is a generic template. The only numbers it contains are the year (2026) and the citation count (2). It states no theorem, conjecture, bound, objective, or definition of 'socially responsible design'. Even so, it is assigned verification.tier=tier1_formal, adapter=exact_numeric_verifier, and criteria 'Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation'. With no target quantity or proposition, any exact identity (e.g. 1/2+1/3=5/6) satisfies the literal criterion. The repro models the criterion as a Fraction equality check (verifier_repo is 'pending', so this is a literal-criteria model, not the real verifier). It verifies a trivial identity, verifies two mutually contradictory claims ('PCG is socially responsible' vs 'is NOT socially responsible') attached to trivial identities, and verifies the identical payload under unrelated problem ids (FORM-20588, FORM-00001, MATH-12345, PHYS-99999). The verification is therefore vacuous and not bound to the problem. This is a tier/verifier mismatch: an empirical and normative survey topic carries an exact-formal tier. Any Lean proof of a trivial lemma would likewise pass for the Lean/Coq branch.",
+    "proposed_fix": "Either (a) retier the entry to a non-formal tier (e.g. literature/benchmark or human-review) and drop exact_numeric_verifier, or (b) extract one concrete, formalizable open problem from the survey, such as a precisely defined diversity or fairness metric on generated content with a stated bound to prove or compute. The verifier must then take problem-specific inputs, bind the payload to a fixed formal statement or hash (a Lean theorem signature, or a specified instance with expected exact value), and reject payloads not referencing that statement. Also state a formal definition of 'socially responsible', or remove it from the verified claim."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.cag.2026.104683"
+  ]
+}

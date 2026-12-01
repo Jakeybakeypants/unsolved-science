@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20655",
+  "contribution_type": "spec_audit",
+  "github_handle": "Jakeybakeypants",
+  "models_or_engines": [
+    "codex-cli",
+    "Python exact integer arithmetic"
+  ],
+  "model": "codex-cli",
+  "summary": "FORM-20655 gives no precise theorem or exact acceptance predicate for the nonnegative inverse eigenvalue problem. The reproduction shows that the impossible spectrum (3, 3, -2, -2, -2) passes exact characteristic-polynomial matching against a signed matrix and has nonnegative power sums at every positive order, yet none of its four possible ordered Perron block trace pairs has two nonnegative traces.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/jakeybakeypants-spec-audit-form-20655-exact-spectrum-false-positive/verify_form_20655.py",
+  "spec_issue": {
+    "loophole": "The title identifies the nonnegative inverse eigenvalue problem, a formal mathematics problem with algorithmic formulations, but leaves the open proposition unspecified. The tier1_formal criterion permits exact algebraic or numeric verification, and the pending exact_numeric_verifier has no stated acceptance predicate that binds a certificate to nonnegative realizability or to a quantified theorem. In the reproduction, a signed integer diagonal matrix matches the entire target characteristic polynomial exactly. Even requiring nonnegative spectral power sums at every positive order would leave this false positive. Perron–Frobenius theory forces exactly two irreducible diagonal blocks, each with one copy of the only nonnegative eigenvalue, 3. Their possible ordered trace pairs are (-3, 3), (-1, 1), (1, -1), and (3, -3), and each pair forces a negative diagonal entry in one block. The reproduction establishes a gap in the published criteria and makes no claim about acceptance by a deployed verifier.",
+    "proposed_fix": "State the specific open proposition, including its quantifiers, the allowed spectra and multiplicities, the matrix class, and the exact input representation. For a positive instance certificate, require an exact real square matrix of the specified order, certify every entry as nonnegative, and compare its exact characteristic polynomial to the target with multiplicities. For a negative claim, require a checkable impossibility certificate. For a universal claim, require a proof of the stated theorem or a certified exhaustive decision procedure covering its full quantified domain. Publish the adapter and include the impossible spectrum and realizable control from the reproduction as regression cases for instance verification."
+  },
+  "references": [
+    "https://doi.org/10.4236/apm.2011.14025"
+  ],
+  "model_provider": "openai"
+}
